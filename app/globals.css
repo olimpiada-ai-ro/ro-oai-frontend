@@ -2143,6 +2143,8 @@ body:has(.home-page-shell) {
     --platform-violet-strong: oklch(0.36 0.22 291);
     --platform-citron: oklch(0.89 0.185 116);
     --platform-coral: oklch(0.72 0.18 32);
+    /* Focus indicators need >= 3:1 against paper; light coral is ~2.5:1. */
+    --platform-focus: oklch(0.58 0.19 32);
     --platform-on-accent: oklch(0.2 0.045 282);
     --platform-line: oklch(0.79 0.04 289);
     --platform-line-strong: oklch(0.62 0.06 287);
@@ -2183,6 +2185,7 @@ body:has(.platform-page-shell) {
     --platform-violet-strong: oklch(0.77 0.17 292);
     --platform-citron: oklch(0.86 0.17 116);
     --platform-coral: oklch(0.74 0.17 32);
+    --platform-focus: var(--platform-coral);
     --platform-line: oklch(0.34 0.055 287);
     --platform-line-strong: oklch(0.5 0.07 287);
 }
@@ -2198,6 +2201,8 @@ body:has(.platform-page-shell) {
     --platform-violet-strong: oklch(0.36 0.22 291);
     --platform-citron: oklch(0.89 0.185 116);
     --platform-coral: oklch(0.72 0.18 32);
+    /* Focus indicators need >= 3:1 against paper; light coral is ~2.5:1. */
+    --platform-focus: oklch(0.58 0.19 32);
     --platform-on-accent: oklch(0.2 0.045 282);
     --platform-line: oklch(0.79 0.04 289);
     --platform-line-strong: oklch(0.62 0.06 287);
@@ -2213,6 +2218,7 @@ body:has(.platform-page-shell) {
     --platform-violet-strong: oklch(0.77 0.17 292);
     --platform-citron: oklch(0.86 0.17 116);
     --platform-coral: oklch(0.74 0.17 32);
+    --platform-focus: var(--platform-coral);
     --platform-line: oklch(0.34 0.055 287);
     --platform-line-strong: oklch(0.5 0.07 287);
 }
@@ -2641,6 +2647,7 @@ html[data-interface-theme='onia-v1'] :where(.platform-page-shell, .platform-over
     --platform-violet-strong: hsl(var(--primary-hover));
     --platform-citron: hsl(var(--accent));
     --platform-coral: hsl(var(--info));
+    --platform-focus: var(--platform-coral);
     --platform-on-accent: hsl(var(--primary-foreground));
     --platform-line: hsl(var(--border));
     --platform-line-strong: color-mix(in oklch, hsl(var(--border)) 78%, hsl(var(--foreground)));

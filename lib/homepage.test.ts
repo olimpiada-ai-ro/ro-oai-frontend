@@ -3,9 +3,11 @@ import { describe, expect, it } from 'vitest';
 import {
     getHomepageCompetitionPreview,
     getHomepageCompetitionCount,
+    getHomepageTakeoverCompetitions,
     getNextCompetitionBoundary,
     getOngoingCompetitions,
     isHomepageCompetition,
+    isHomepageTakeoverCompetition,
     shouldUseHomepageCompetitionMode,
 } from '@/lib/homepage';
 import type { CompetitionUserListResponse } from '@/lib/types';
@@ -25,6 +27,60 @@ function competition(
         ...overrides,
     };
 }
+
+describe('homepage takeover by time-boxed events', () => {
+    const now = new Date('2026-12-01T10:00:00.000Z');
+
+    it('lets an official round of a few hours take over the homepage', () => {
+        const round = competition({
+            startTime: '2026-12-01T08:00:00.000Z',
+            endTime: '2026-12-01T12:00:00.000Z',
+        });
+
+        expect(isHomepageTakeoverCompetition(round)).toBe(true);
+        expect(getHomepageTakeoverCompetitions([round], now)).toEqual([round]);
+    });
+
+    it('keeps a months-long training competition from hiding practice', () => {
+        const training = competition({
+            id: 32,
+            startTime: '2026-08-13T13:25:00.000Z',
+            endTime: '2026-12-31T21:59:00.000Z',
+        });
+
+        expect(getOngoingCompetitions([training], now)).toEqual([training]);
+        expect(isHomepageTakeoverCompetition(training)).toBe(false);
+        expect(getHomepageTakeoverCompetitions([training], now)).toEqual([]);
+    });
+
+    it('treats the 72-hour default as inclusive and rejects inverted or invalid windows', () => {
+        expect(
+            isHomepageTakeoverCompetition(
+                competition({
+                    startTime: '2026-12-01T00:00:00.000Z',
+                    endTime: '2026-12-04T00:00:00.000Z',
+                }),
+            ),
+        ).toBe(true);
+        expect(
+            isHomepageTakeoverCompetition(
+                competition({
+                    startTime: '2026-12-01T00:00:00.000Z',
+                    endTime: '2026-12-04T00:00:01.000Z',
+                }),
+            ),
+        ).toBe(false);
+        expect(
+            isHomepageTakeoverCompetition(
+                competition({
+                    startTime: '2026-12-02T00:00:00.000Z',
+                    endTime: '2026-12-01T00:00:00.000Z',
+                }),
+            ),
+        ).toBe(false);
+        expect(isHomepageTakeoverCompetition(competition({ endTime: 'not-a-date' }))).toBe(false);
+    });
+});
 
 describe('homepage competition curation', () => {
     it('filters competitions carrying the explicit public fixture sentinel', () => {

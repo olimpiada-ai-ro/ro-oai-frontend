@@ -13,7 +13,8 @@ import {
     Loader2Icon,
     ShieldCheckIcon,
 } from 'lucide-react';
-import { signIn, useSession } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import { useLocale, useTranslations } from 'next-intl';
 import Script from 'next/script';
 
@@ -410,7 +411,7 @@ export function ProblemColabWorkspaceCard({
                             <Button
                                 type="button"
                                 className="h-auto min-h-11 w-full whitespace-normal rounded-none bg-[var(--platform-violet)] py-3 text-center text-sm font-bold leading-5 text-white hover:bg-[var(--platform-violet-strong)] dark:text-[var(--platform-on-accent)]"
-                                onClick={() => signIn('keycloak')}
+                                onClick={() => signInWithKeycloak({ locale })}
                                 disabled={status === 'loading'}
                             >
                                 {t('signIn')}

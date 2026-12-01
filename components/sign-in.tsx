@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowRight, Loader2, ShieldCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { getProviders, signIn, useSession } from 'next-auth/react';
+import { getKeycloakAuthorizationParams } from '@/lib/keycloak-sign-in';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
@@ -114,7 +115,15 @@ export function SignIn() {
             }
 
             setPhase('redirecting');
-            await withAuthRequestTimeout(signIn(provider.id, { callbackUrl: callbackPath }));
+            await withAuthRequestTimeout(
+                signIn(
+                    provider.id,
+                    { callbackUrl: callbackPath },
+                    provider.id === 'keycloak'
+                        ? getKeycloakAuthorizationParams({ locale })
+                        : undefined,
+                ),
+            );
         } catch (error) {
             setErrorCode(
                 error instanceof AuthRequestTimeoutError

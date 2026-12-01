@@ -143,7 +143,7 @@ export function ProblemSearchCombobox({
                     aria-expanded={open}
                     aria-haspopup="listbox"
                     disabled={disabled}
-                    className="mt-2 flex min-h-12 w-full items-center justify-between gap-3 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-start text-sm text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-2 flex min-h-12 w-full items-center justify-between gap-3 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-start text-sm text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <span className="min-w-0 flex-1">
                         <span
@@ -195,7 +195,7 @@ export function ProblemSearchCombobox({
                                 <button
                                     type="button"
                                     onClick={() => setRetry((current) => current + 1)}
-                                    className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] px-3 text-sm font-bold text-[var(--platform-ink)] hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                    className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] px-3 text-sm font-bold text-[var(--platform-ink)] hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                                 >
                                     <RefreshCw className="h-4 w-4" aria-hidden="true" />
                                     {t('retry')}

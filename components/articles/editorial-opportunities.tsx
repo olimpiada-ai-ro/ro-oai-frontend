@@ -107,7 +107,7 @@ export function EditorialOpportunities() {
                     <button
                         type="button"
                         onClick={() => setAttempt((current) => current + 1)}
-                        className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)] transition-colors hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)] transition-colors hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                     >
                         <RefreshCw className="h-4 w-4" aria-hidden="true" />
                         {t('error.retry')}
@@ -250,7 +250,7 @@ function OpportunityGroup({
                         aria-controls={`${id}-list`}
                         aria-expanded={expanded}
                         onClick={() => onExpandedChange(!expanded)}
-                        className="min-h-11 px-2 text-sm font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)]"
+                        className="min-h-11 px-2 text-sm font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                     >
                         {expanded ? showLessLabel : showAllLabel}
                     </button>
@@ -269,7 +269,7 @@ function ProblemWithoutEditorial({ problem }: { problem: EditorialOpportunityPro
             <Link
                 href={`/writing/new?problemId=${problem.id}`}
                 aria-label={t('writeFor', { title: problem.title })}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-[var(--platform-violet)] bg-[var(--platform-violet)] px-3 text-sm font-bold text-[var(--platform-on-accent)] transition-colors hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] sm:w-auto"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-[var(--platform-violet)] bg-[var(--platform-violet)] px-3 text-sm font-bold text-[var(--platform-on-accent)] transition-colors hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] sm:w-auto"
             >
                 <FilePenLine className="h-4 w-4" aria-hidden="true" />
                 {t('writeEditorial')}
@@ -296,7 +296,7 @@ function ProblemWithEditorial({
                         <Link
                             href={`/articles/${editorial.slug}`}
                             locale={editorial.language}
-                            className="group inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-semibold text-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)]"
+                            className="group inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-semibold text-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                         >
                             <span className="truncate underline decoration-[var(--platform-line-strong)] underline-offset-4 group-hover:decoration-[var(--platform-coral)]">
                                 {editorial.title}
@@ -323,7 +323,7 @@ function ProblemLink({ problem, label }: { problem: EditorialOpportunityProblem;
         <Link
             href={`/problems/${problem.id}`}
             aria-label={label}
-            className="group grid min-h-11 min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-3 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+            className="group grid min-h-11 min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-3 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
         >
             <span className="font-mono text-xs font-bold tabular-nums text-[var(--platform-violet)]">
                 #{problem.id}

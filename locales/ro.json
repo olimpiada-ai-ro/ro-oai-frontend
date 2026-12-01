@@ -67,7 +67,9 @@
         "myQuestions": "Întrebările mele",
         "myRecentSubmissions": "Trimiterile mele recente",
         "logout": "Deconectare",
-        "login": "Autentificare"
+        "login": "Autentificare",
+        "learn": "Învață",
+        "createAccount": "Creează cont"
     },
     "articles": {
         "metaTitle": "Articole și editoriale - MLCompete",
@@ -664,7 +666,25 @@
             "primaryAction": "Începe o propunere",
             "guideAction": "Citește ghidul evaluatorului"
         },
-        "proposeProblem": "Propune o problemă"
+        "proposeProblem": "Propune o problemă",
+        "categoryNames": {
+            "imageClassification": "Clasificarea imaginilor",
+            "textClassification": "Clasificarea textelor",
+            "structuredData": "ML pe date structurate",
+            "imageProcessing": "Procesarea imaginilor",
+            "unsupervisedLearning": "Învățare nesupervizată"
+        },
+        "quickActions": {
+            "label": "Acțiuni pentru problemă",
+            "download": "Descarcă",
+            "submit": "Trimite",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Începe aici",
+            "description": "Probleme ușoare, potrivite pentru prima ta trimitere.",
+            "viewAll": "Toate problemele ușoare"
+        }
     },
     "difficulty": {
         "easy": "Ușor",
@@ -864,7 +884,9 @@
         "rankLabel": "Locul {rank}: {username} cu {score} puncte",
         "currentLanguage": "Limba curentă: {language}",
         "languageOptions": "Opțiuni limbă",
-        "highlightedCompetition": "Competiție evidențiată"
+        "highlightedCompetition": "Competiție evidențiată",
+        "bestScoreLabel": "Cel mai bun scor al tău: {score}",
+        "bestScoreNone": "Cel mai bun scor al tău: neîncercată încă"
     },
     "languages": {
         "en": "English",
@@ -1358,7 +1380,9 @@
     },
     "roadmap": {
         "title": "Plan de învățare",
-        "description": "Urmează un parcurs clar pentru a te pregăti pentru competițiile de învățare automată."
+        "description": "Urmează un parcurs clar pentru a te pregăti pentru competițiile de învățare automată.",
+        "lessonDescription": "Lecție din planul de învățare MLCompete pentru Olimpiada de Inteligență Artificială.",
+        "lessonKeywords": "învățare automată, inteligență artificială, olimpiada de inteligență artificială, ONIA, plan de învățare"
     },
     "myQuestions": {
         "title": "Întrebările Mele",
@@ -1502,7 +1526,10 @@
                 "liceu": "Liceu",
                 "facultate": "Facultate"
             }
-        }
+        },
+        "completeSubtitle": "Totul e pregătit. Rezolvă o problemă ca să obții primul tău scor.",
+        "solveFirstProblem": "Rezolvă prima problemă",
+        "continueWithProblem": "Continuă cu această problemă"
     },
     "profileCompletion": {
         "incomplete": "Incomplet",

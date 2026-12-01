@@ -10,6 +10,7 @@ import { getCurrentCompetitionState } from '@/lib/current-competition';
 import * as Sentry from '@sentry/nextjs';
 import {
     buildLocalePath,
+    buildProfileConfirmationPath,
     getProtectedRouteContext,
     isCompetitionRestrictedRoute,
     isProfileConfirmationRoute,
@@ -43,6 +44,7 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
         participantName: null,
         avatar: null,
         username: null,
+        unavailable: false,
         authenticated: false,
     };
 
@@ -52,6 +54,16 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
 
     const data = await getCurrentCompetitionState();
 
+    // If the state could not be loaded, render without route gates instead of failing
+    // every page; the backend keeps enforcing competition mode on its own APIs.
+    if (data.unavailable) {
+        return (
+            <ProtectedDataProvider value={{ ...data, authenticated: !!session }}>
+                {children}
+            </ProtectedDataProvider>
+        );
+    }
+
     // Profile confirmation gating - do this check early before rendering anything
     if (session) {
         if (isOnConfirmPage) {
@@ -60,9 +72,10 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
                 redirect(buildLocalePath('/', currentLocale));
             }
         } else {
-            // For any other protected route, require profile confirmation
+            // For any other protected route, require profile confirmation, then return
+            // the student to the page they were on.
             if (!data.isProfileConfirmed) {
-                redirect(buildLocalePath('/profile/confirm', currentLocale));
+                redirect(buildProfileConfirmationPath(headerUrl, currentLocale));
             }
         }
     }

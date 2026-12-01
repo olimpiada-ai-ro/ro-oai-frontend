@@ -188,7 +188,7 @@ export function ArticleSolutionPanel({
                                 <button
                                     type="button"
                                     aria-controls={sourceRegionId}
-                                    className="inline-flex min-h-11 items-center justify-center gap-2 bg-[var(--platform-violet)] px-4 text-sm font-bold text-white hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-on-accent)]"
+                                    className="inline-flex min-h-11 items-center justify-center gap-2 bg-[var(--platform-violet)] px-4 text-sm font-bold text-white hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-on-accent)]"
                                 >
                                     <Code2 className="h-4 w-4" aria-hidden="true" />
                                     {open ? t('hideSource') : t('viewSource')}
@@ -206,7 +206,7 @@ export function ArticleSolutionPanel({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 referrerPolicy="no-referrer"
-                                className="inline-flex min-h-11 items-center justify-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-4 text-sm font-bold text-[var(--platform-ink)] hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                className="inline-flex min-h-11 items-center justify-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-4 text-sm font-bold text-[var(--platform-ink)] hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                             >
                                 <Download className="h-4 w-4" aria-hidden="true" />
                                 {t('download')}
@@ -234,7 +234,7 @@ export function ArticleSolutionPanel({
                                 <button
                                     type="button"
                                     onClick={() => void handleCopy()}
-                                    className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-bold text-[var(--platform-violet-strong)] hover:bg-[var(--platform-paper)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)]"
+                                    className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-bold text-[var(--platform-violet-strong)] hover:bg-[var(--platform-paper)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                                     aria-live="polite"
                                 >
                                     {copied ? (

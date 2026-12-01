@@ -240,18 +240,20 @@ export async function generateMetadata({
             openGraph: metadata.openGraph,
             twitter: metadata.twitter,
             alternates: metadata.alternates,
-            robots: metadata.robots,
+            // Most users are minors: keep profiles out of search results until users can
+            // opt in to indexing. Links stay followable so leaderboards remain crawlable.
+            robots: { index: false, follow: true },
         };
     } catch (error) {
         console.error('[SEO] Failed to generate profile metadata:', error);
-        // Return indexable metadata even on error - the page will handle the error display
+        // The page handles the error display; profiles are never indexed (see above).
         return {
             title: { absolute: `${tProfile('title')} - MLCompete` },
             description:
                 locale === 'ro'
                     ? 'Profil de utilizator pe platforma MLCompete.'
                     : 'User profile on MLCompete.',
-            robots: { index: true, follow: true },
+            robots: { index: false, follow: true },
         };
     }
 }
@@ -613,8 +615,8 @@ function StateAction({
     );
     const className =
         variant === 'outline'
-            ? 'relative inline-flex min-h-11 items-center justify-center gap-2 rounded-none border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-8 text-sm font-medium text-[var(--platform-ink)] shadow-none transition-colors hover:bg-[var(--platform-paper-strong)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-coral)]'
-            : 'relative inline-flex min-h-11 items-center justify-center gap-2 rounded-none bg-[var(--platform-violet)] px-8 text-sm font-medium text-white shadow-[3px_3px_0_var(--platform-citron)] transition-colors hover:bg-[var(--platform-violet-strong)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-coral)] dark:text-[var(--platform-on-accent)]';
+            ? 'relative inline-flex min-h-11 items-center justify-center gap-2 rounded-none border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-8 text-sm font-medium text-[var(--platform-ink)] shadow-none transition-colors hover:bg-[var(--platform-paper-strong)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-focus)]'
+            : 'relative inline-flex min-h-11 items-center justify-center gap-2 rounded-none bg-[var(--platform-violet)] px-8 text-sm font-medium text-white shadow-[3px_3px_0_var(--platform-citron)] transition-colors hover:bg-[var(--platform-violet-strong)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-focus)] dark:text-[var(--platform-on-accent)]';
 
     return reload ? (
         <a href={href} className={className}>

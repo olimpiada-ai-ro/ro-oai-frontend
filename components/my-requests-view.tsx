@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { signIn, useSession } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
@@ -159,7 +160,9 @@ export function MyRequestsView() {
                     <Button
                         type="button"
                         className="min-h-11 rounded-none"
-                        onClick={() => signIn('keycloak', { callbackUrl: window.location.href })}
+                        onClick={() =>
+                            signInWithKeycloak({ callbackUrl: window.location.href, locale })
+                        }
                     >
                         {t('navigation.login')}
                     </Button>

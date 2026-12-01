@@ -67,7 +67,9 @@
         "myQuestions": "My Questions",
         "myRecentSubmissions": "My Recent Submissions",
         "logout": "Sign out",
-        "login": "Sign in"
+        "login": "Sign in",
+        "learn": "Learn",
+        "createAccount": "Create account"
     },
     "articles": {
         "metaTitle": "Articles and editorials - MLCompete",
@@ -664,7 +666,25 @@
             "primaryAction": "Start a problem proposal",
             "guideAction": "Read the evaluator guide"
         },
-        "proposeProblem": "Propose a problem"
+        "proposeProblem": "Propose a problem",
+        "categoryNames": {
+            "imageClassification": "Image Classification",
+            "textClassification": "Text Classification",
+            "structuredData": "ML with Structured Data",
+            "imageProcessing": "Image Processing",
+            "unsupervisedLearning": "Unsupervised Learning"
+        },
+        "quickActions": {
+            "label": "Problem actions",
+            "download": "Download",
+            "submit": "Submit",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Start here",
+            "description": "Easy problems that make a good first submission.",
+            "viewAll": "All easy problems"
+        }
     },
     "difficulty": {
         "easy": "Easy",
@@ -911,7 +931,9 @@
         "rankLabel": "Rank {rank}: {username} with {score} points",
         "currentLanguage": "Current language: {language}",
         "languageOptions": "Language options",
-        "highlightedCompetition": "Highlighted competition"
+        "highlightedCompetition": "Highlighted competition",
+        "bestScoreLabel": "Your best score: {score}",
+        "bestScoreNone": "Your best score: not attempted yet"
     },
     "languages": {
         "en": "English",
@@ -1391,7 +1413,9 @@
     },
     "roadmap": {
         "title": "Roadmap",
-        "description": "The steps you should follow to prepare for machine learning competitions"
+        "description": "The steps you should follow to prepare for machine learning competitions",
+        "lessonDescription": "A lesson from the MLCompete learning plan for the Artificial Intelligence Olympiad.",
+        "lessonKeywords": "machine learning, artificial intelligence, AI olympiad, learning plan"
     },
     "myQuestions": {
         "title": "My Questions",
@@ -1488,7 +1512,10 @@
                 "liceu": "High School",
                 "facultate": "University"
             }
-        }
+        },
+        "completeSubtitle": "You're all set. Solve a problem to get your first score.",
+        "solveFirstProblem": "Solve your first problem",
+        "continueWithProblem": "Continue with this problem"
     },
     "profileCompletion": {
         "incomplete": "Incomplete",

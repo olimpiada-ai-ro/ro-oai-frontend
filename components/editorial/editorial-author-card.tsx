@@ -32,7 +32,7 @@ export function EditorialAuthorCard({ author, onViewSource }: EditorialAuthorCar
             <Link
                 href={profileUrl}
                 aria-label={author.username}
-                className="shrink-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] focus-visible:ring-offset-2"
+                className="shrink-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2"
             >
                 <UserAvatar
                     avatar={author.avatar}
@@ -49,7 +49,7 @@ export function EditorialAuthorCard({ author, onViewSource }: EditorialAuthorCar
                 <div className="flex flex-wrap items-center gap-2">
                     <Link
                         href={profileUrl}
-                        className="group inline-flex min-h-11 min-w-0 max-w-full items-center font-semibold text-inherit focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                        className="group inline-flex min-h-11 min-w-0 max-w-full items-center font-semibold text-inherit focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                         data-testid="author-profile-link"
                     >
                         <UserIdentityPresentation

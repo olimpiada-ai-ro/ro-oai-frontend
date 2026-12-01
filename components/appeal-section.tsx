@@ -246,7 +246,7 @@ function SubmittedAppealRow({
                 onClick={() => setExpanded((value) => !value)}
                 aria-expanded={expanded}
                 aria-controls={detailsId}
-                className="grid min-h-20 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-[color-mix(in_oklch,var(--platform-paper-strong)_80%,transparent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-coral)] sm:px-6"
+                className="grid min-h-20 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-[color-mix(in_oklch,var(--platform-paper-strong)_80%,transparent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-focus)] sm:px-6"
             >
                 <span
                     className={cn('grid h-10 w-10 shrink-0 place-items-center', config.iconSurface)}
@@ -357,7 +357,7 @@ function DraftProblemRow({
                                 type="button"
                                 onClick={onRemove}
                                 aria-label={t('removeAppealAria', { problem: problemTitle })}
-                                className="grid h-11 w-11 place-items-center text-[var(--platform-ink-muted)] transition-colors hover:bg-red-100 hover:text-red-700 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:hover:bg-red-950/40 dark:hover:text-red-300 sm:opacity-70 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+                                className="grid h-11 w-11 place-items-center text-[var(--platform-ink-muted)] transition-colors hover:bg-red-100 hover:text-red-700 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:hover:bg-red-950/40 dark:hover:text-red-300 sm:opacity-70 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
                             >
                                 <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </button>
@@ -749,7 +749,7 @@ export function AppealSection({ competition }: AppealSectionProps) {
                                     <button
                                         type="button"
                                         onClick={addAllProblems}
-                                        className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)] sm:justify-start"
+                                        className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)] sm:justify-start"
                                     >
                                         {t('selectAll', { count: addableProblems.length })}
                                     </button>
@@ -773,7 +773,7 @@ export function AppealSection({ competition }: AppealSectionProps) {
                                             }
                                             aria-pressed={isSelected}
                                             className={cn(
-                                                'grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border px-3 py-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-coral)]',
+                                                'grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border px-3 py-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-focus)]',
                                                 isSelected
                                                     ? 'border-[var(--platform-violet)] bg-[color-mix(in_oklch,var(--platform-citron)_16%,var(--platform-paper))] text-[var(--platform-ink)] shadow-[3px_3px_0_color-mix(in_oklch,var(--platform-violet)_24%,transparent)]'
                                                     : 'border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)] hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)]',

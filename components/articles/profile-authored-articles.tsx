@@ -92,7 +92,7 @@ export function ProfileAuthoredArticles({
                 {isOwnProfile && articles.length > 0 ? (
                     <Link
                         href="/writing/new"
-                        className="inline-flex min-h-11 items-center justify-center gap-2 self-start border border-[var(--platform-violet)] bg-[var(--platform-violet)] px-4 text-sm font-bold text-white transition-colors hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-on-accent)] sm:self-auto"
+                        className="inline-flex min-h-11 items-center justify-center gap-2 self-start border border-[var(--platform-violet)] bg-[var(--platform-violet)] px-4 text-sm font-bold text-white transition-colors hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-on-accent)] sm:self-auto"
                     >
                         <PenLine className="h-4 w-4" aria-hidden="true" />
                         {t('profile.writeArticle')}
@@ -124,7 +124,7 @@ export function ProfileAuthoredArticles({
                             <div className="border-t border-[var(--platform-line-strong)] p-4 sm:p-6">
                                 <Link
                                     href={`/articles?authorId=${encodeURIComponent(authorId)}`}
-                                    className="inline-flex min-h-11 items-center gap-2 font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)]"
+                                    className="inline-flex min-h-11 items-center gap-2 font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                                 >
                                     {t('profile.viewAll')}
                                     <ArrowRight
@@ -175,7 +175,7 @@ export function ProfileAuthoredArticles({
 
                             <Link
                                 href="/achievements"
-                                className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)]"
+                                className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                             >
                                 {t('profile.journey.viewAchievements')}
                                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -205,7 +205,7 @@ function ProfileArticleRow({
             <Link
                 href={`/articles/${article.slug}`}
                 locale={article.language}
-                className="group grid min-h-32 grid-cols-[2rem_minmax(0,1fr)] items-start gap-4 p-4 transition-colors hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-coral)] sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-center sm:p-6"
+                className="group grid min-h-32 grid-cols-[2rem_minmax(0,1fr)] items-start gap-4 p-4 transition-colors hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-focus)] sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-center sm:p-6"
             >
                 <span className="font-mono text-xs font-bold tabular-nums text-[var(--platform-violet)]">
                     {String(index + 1).padStart(2, '0')}
@@ -371,7 +371,7 @@ function ProfileWritingEmptyState() {
                 </p>
                 <Link
                     href="/writing/new"
-                    className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 bg-[var(--platform-violet)] px-5 text-sm font-bold text-white shadow-[4px_4px_0_var(--platform-citron)] transition-colors hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-on-accent)]"
+                    className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 bg-[var(--platform-violet)] px-5 text-sm font-bold text-white shadow-[4px_4px_0_var(--platform-citron)] transition-colors hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-on-accent)]"
                 >
                     <PenLine className="h-4 w-4" aria-hidden="true" />
                     {t('profile.startWriting')}

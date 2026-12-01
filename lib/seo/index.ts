@@ -86,12 +86,7 @@ export {
 } from './structured-data';
 
 // Sitemap Generation
-export {
-    generateSitemap,
-    generateStaticPagesSitemap,
-    generateProblemsSitemap,
-    generateProfilesSitemap,
-} from './sitemap';
+export { generateSitemap, generateStaticPagesSitemap, generateProblemsSitemap } from './sitemap';
 
 // Robots.txt Configuration
 export {

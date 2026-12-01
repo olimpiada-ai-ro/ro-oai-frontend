@@ -11,7 +11,7 @@ import { getCompetitionStatus } from '@/lib/competition-utils';
 import {
     getHomepageCompetitionPreview,
     getNextCompetitionBoundary,
-    getOngoingCompetitions,
+    getHomepageTakeoverCompetitions,
     shouldUseHomepageCompetitionMode,
     type HomepageProblem,
 } from '@/lib/homepage';
@@ -58,7 +58,8 @@ export async function HomeContent({
     const t = await getTranslations();
     const now = new Date();
     const serverNow = now.toISOString();
-    const ongoingCompetitions = getOngoingCompetitions(competitions, now);
+    // Only time-boxed rounds take over the hero; long training contests stay in the preview.
+    const ongoingCompetitions = getHomepageTakeoverCompetitions(competitions, now);
     const primaryOngoingCompetition =
         ongoingCompetitions.find((competition) => competition.joined) ?? ongoingCompetitions[0];
     // A valid public event controls the rich live UI. If the catalog is unavailable,

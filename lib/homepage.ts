@@ -15,6 +15,11 @@ const CONFIGURED_EXCLUDED_COMPETITION_IDS = new Set(
         .filter(Number.isFinite),
 );
 
+/** True for smoke-test records explicitly named "[NOT A REAL COMPETITION]". */
+export function isFixtureCompetitionName(...names: Array<string | null | undefined>): boolean {
+    return names.filter(Boolean).join(' ').toLowerCase().includes(FIXTURE_SENTINEL);
+}
+
 /**
  * Keeps obvious fixtures and smoke-test records out of the public homepage preview.
  * They remain available in the full competition archive, but never take over the
@@ -25,8 +30,7 @@ export function isHomepageCompetition(competition: CompetitionUserListResponse):
         return false;
     }
 
-    const searchableName = [competition.name, competition.nameEn].filter(Boolean).join(' ');
-    return !searchableName.toLowerCase().includes(FIXTURE_SENTINEL);
+    return !isFixtureCompetitionName(competition.name, competition.nameEn);
 }
 
 export function getOngoingCompetitions(
@@ -38,6 +42,39 @@ export function getOngoingCompetitions(
             isHomepageCompetition(competition) &&
             getCompetitionStatus(competition.startTime, competition.endTime, now) === 'in_progress',
     );
+}
+
+const DEFAULT_TAKEOVER_MAX_HOURS = 72;
+const configuredTakeoverHours = Number(process.env.HOMEPAGE_TAKEOVER_MAX_HOURS);
+const HOMEPAGE_TAKEOVER_MAX_MS =
+    (Number.isFinite(configuredTakeoverHours) && configuredTakeoverHours > 0
+        ? configuredTakeoverHours
+        : DEFAULT_TAKEOVER_MAX_HOURS) *
+    60 *
+    60 *
+    1000;
+
+/**
+ * Only time-boxed events (official rounds, simulations) may take over the homepage.
+ * Long-running training competitions still appear in the preview, but they never hide
+ * the practice paths for weeks at a time.
+ */
+export function isHomepageTakeoverCompetition(competition: CompetitionUserListResponse): boolean {
+    const start = Date.parse(competition.startTime);
+    const end = Date.parse(competition.endTime);
+
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
+        return false;
+    }
+
+    return end - start <= HOMEPAGE_TAKEOVER_MAX_MS;
+}
+
+export function getHomepageTakeoverCompetitions(
+    competitions: CompetitionUserListResponse[],
+    now: Date = new Date(),
+): CompetitionUserListResponse[] {
+    return getOngoingCompetitions(competitions, now).filter(isHomepageTakeoverCompetition);
 }
 
 export function getHomepageCompetitionPreview(

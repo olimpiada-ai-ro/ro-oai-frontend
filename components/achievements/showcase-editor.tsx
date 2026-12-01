@@ -126,7 +126,7 @@ export function ShowcaseEditor({
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent
-                className="platform-overlay-surface flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl flex-col gap-0 overflow-hidden rounded-none border-2 border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-0 text-[var(--platform-ink)] shadow-[10px_10px_0_color-mix(in_oklch,var(--platform-violet)_28%,transparent)] [&>button]:end-4 [&>button]:top-4 [&>button]:rounded-none [&>button]:focus-visible:ring-[var(--platform-coral)]"
+                className="platform-overlay-surface flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl flex-col gap-0 overflow-hidden rounded-none border-2 border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-0 text-[var(--platform-ink)] shadow-[10px_10px_0_color-mix(in_oklch,var(--platform-violet)_28%,transparent)] [&>button]:end-4 [&>button]:top-4 [&>button]:rounded-none [&>button]:focus-visible:ring-[var(--platform-focus)]"
                 onKeyDown={handleDialogKeyDown}
                 aria-describedby="showcase-editor-description"
             >
@@ -375,7 +375,7 @@ function AvailableAchievementItem({
         <li>
             <button
                 type="button"
-                className="group flex min-h-16 w-full items-center gap-3 px-2 py-2 text-start transition-colors hover:bg-[var(--platform-paper)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--platform-coral)] disabled:cursor-not-allowed disabled:opacity-45"
+                className="group flex min-h-16 w-full items-center gap-3 px-2 py-2 text-start transition-colors hover:bg-[var(--platform-paper)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--platform-focus)] disabled:cursor-not-allowed disabled:opacity-45"
                 onClick={onAdd}
                 disabled={disabled}
                 aria-label={`${t('availableAchievements')}: ${name}, ${rarityText}. ${description}`}
