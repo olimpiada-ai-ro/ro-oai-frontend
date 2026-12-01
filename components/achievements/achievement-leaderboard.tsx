@@ -221,7 +221,7 @@ function LeaderboardRow({
             ? 'bg-[var(--platform-paper-strong)] shadow-[inset_0_0_0_2px_var(--platform-citron)]'
             : 'hover:bg-[var(--platform-paper-strong)]',
         onClick &&
-            'cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--platform-coral)]',
+            'cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--platform-focus)]',
     );
 
     const rowContent = (

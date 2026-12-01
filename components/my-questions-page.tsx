@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { signIn, useSession } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { AlertTriangle, ChevronLeft, ChevronRight, LogIn, MessageSquare } from 'lucide-react';
@@ -230,8 +231,9 @@ export function MyQuestionsPage() {
                         type="button"
                         className="min-h-11 rounded-none"
                         onClick={() =>
-                            signIn('keycloak', {
+                            signInWithKeycloak({
                                 callbackUrl: window.location.href,
+                                locale,
                             })
                         }
                     >

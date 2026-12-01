@@ -40,7 +40,7 @@ export function FeaturedSolutionCard({
                         <Link
                             href={getProfileUrl(solution.userId, solution.username)}
                             aria-label={solution.username}
-                            className="shrink-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] focus-visible:ring-offset-2"
+                            className="shrink-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2"
                         >
                             <UserAvatar
                                 avatar={solution.avatar}
@@ -57,7 +57,7 @@ export function FeaturedSolutionCard({
                             <div className="flex flex-wrap items-center gap-2">
                                 <Link
                                     href={getProfileUrl(solution.userId, solution.username)}
-                                    className="inline-flex min-h-11 min-w-0 items-center truncate font-semibold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)]"
+                                    className="inline-flex min-h-11 min-w-0 items-center truncate font-semibold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                                     data-testid="solution-author-link"
                                 >
                                     {solution.username}
@@ -157,7 +157,7 @@ function SourceFileBlock({ file }: SourceFileBlockProps) {
                     download={file.fileName}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm font-semibold text-[var(--platform-violet-strong)] transition-colors duration-200 hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)] sm:w-auto"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm font-semibold text-[var(--platform-violet-strong)] transition-colors duration-200 hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)] sm:w-auto"
                     data-testid="download-source-link"
                 >
                     <DownloadIcon className="h-4 w-4" aria-hidden="true" />

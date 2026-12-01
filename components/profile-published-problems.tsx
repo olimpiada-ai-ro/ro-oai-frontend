@@ -86,7 +86,7 @@ export function ProfilePublishedProblems({
                     {retryHref ? (
                         <a
                             href={`/${locale}${retryHref}`}
-                            className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-4 text-sm font-bold text-[var(--platform-ink)] transition-colors hover:border-[var(--platform-violet)] hover:text-[var(--platform-violet)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                            className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-4 text-sm font-bold text-[var(--platform-ink)] transition-colors hover:border-[var(--platform-violet)] hover:text-[var(--platform-violet)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                         >
                             <RotateCcw className="h-4 w-4" aria-hidden="true" />
                             {t('retry')}

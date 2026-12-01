@@ -94,7 +94,7 @@ export function WritingWorkspace({
                 </div>
                 <Link
                     href="/writing/new"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 bg-[var(--platform-violet)] px-5 text-sm font-bold text-white shadow-[4px_4px_0_var(--platform-line)] transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-on-accent)]"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 bg-[var(--platform-violet)] px-5 text-sm font-bold text-white shadow-[4px_4px_0_var(--platform-line)] transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-on-accent)]"
                 >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     {t('newArticle')}
@@ -109,7 +109,7 @@ export function WritingWorkspace({
                     action={
                         <Link
                             href="/writing/new"
-                            className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                            className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                         >
                             <Plus className="h-4 w-4" aria-hidden="true" />
                             {t('empty.action')}
@@ -129,7 +129,7 @@ export function WritingWorkspace({
                             >
                                 <Link
                                     href={`/writing/${article.id}`}
-                                    className="group grid min-h-40 gap-5 px-2 py-6 transition-[background-color,padding] hover:bg-[var(--platform-paper-strong)] hover:px-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-coral)] sm:grid-cols-[3rem_minmax(0,1fr)_13rem_auto] sm:items-center sm:px-4 sm:hover:px-6"
+                                    className="group grid min-h-40 gap-5 px-2 py-6 transition-[background-color,padding] hover:bg-[var(--platform-paper-strong)] hover:px-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-focus)] sm:grid-cols-[3rem_minmax(0,1fr)_13rem_auto] sm:items-center sm:px-4 sm:hover:px-6"
                                 >
                                     <span className="font-mono text-xs font-bold tabular-nums text-[var(--platform-violet)]">
                                         {String(index + 1).padStart(2, '0')}

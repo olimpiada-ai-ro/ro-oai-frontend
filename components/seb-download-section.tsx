@@ -95,7 +95,7 @@ export function SebDownloadSection({
                                 href={url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex min-h-11 items-center justify-between gap-3 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm font-semibold text-[var(--platform-ink)] transition-colors duration-200 hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                className="inline-flex min-h-11 items-center justify-between gap-3 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm font-semibold text-[var(--platform-ink)] transition-colors duration-200 hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                             >
                                 <span className="flex min-w-0 items-center gap-2">
                                     <Icon
@@ -121,7 +121,7 @@ export function SebDownloadSection({
                 <a
                     href={configDownloadUrl}
                     download
-                    className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 bg-[var(--platform-violet)] px-5 text-sm font-semibold text-[oklch(0.98_0.01_292)] shadow-[4px_4px_0_var(--platform-coral)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] active:translate-y-0 active:scale-[0.98] dark:text-[var(--platform-on-accent)] motion-reduce:transform-none sm:w-auto"
+                    className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 bg-[var(--platform-violet)] px-5 text-sm font-semibold text-[oklch(0.98_0.01_292)] shadow-[4px_4px_0_var(--platform-coral)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] active:translate-y-0 active:scale-[0.98] dark:text-[var(--platform-on-accent)] motion-reduce:transform-none sm:w-auto"
                 >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     {t('download.downloadConfig')}

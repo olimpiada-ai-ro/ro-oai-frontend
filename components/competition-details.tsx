@@ -22,7 +22,8 @@ import {
 } from '@/components/anti-cheat-connection-provider';
 import { DisqualificationBanner } from '@/components/disqualification-banner';
 import { useDisqualificationNotifications } from '@/components/disqualification-notification-provider';
-import { useSession, signIn } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -188,8 +189,9 @@ function HeaderActionsInner({
 
         if (!isAuthenticated) {
             e.preventDefault();
-            signIn('keycloak', {
+            signInWithKeycloak({
                 callbackUrl: `/${locale}/competitions/${competition.id}/join`,
+                locale,
             });
         }
     };

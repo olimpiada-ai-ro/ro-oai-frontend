@@ -16,6 +16,7 @@ import {
     type OnboardingProfileUpdate,
 } from '@/lib/onboarding-profile';
 import { Button } from '@/components/ui/button';
+import { usePathname, useRouter } from '@/i18n/routing';
 
 export type WizardStep = 'profile' | 'institution' | 'complete';
 
@@ -57,6 +58,10 @@ export function OnboardingWizard({
     const { trackOnboarding } = useGTMTracker();
     const t = useTranslations('onboarding');
     const tCommon = useTranslations('common');
+    const pathname = usePathname();
+    const router = useRouter();
+    // Students who signed up from a problem page should stay on that problem.
+    const isOnProblemPage = /^\/problems\/\d+/.test(pathname);
     const tInstitutions = useTranslations('institutions');
     const tSettings = useTranslations('settings');
 
@@ -311,6 +316,13 @@ export function OnboardingWizard({
         }
     };
 
+    const handleCompleteAction = async () => {
+        await handleDismiss();
+        if (!isOnProblemPage) {
+            router.push({ pathname: '/problems', query: { difficulty: 'Easy' } });
+        }
+    };
+
     if (!state.isVisible) return null;
 
     return (
@@ -381,15 +393,21 @@ export function OnboardingWizard({
                         >
                             <div>
                                 <p className="font-bold">{t('welcome')}</p>
-                                <p className="mt-1 text-sm leading-6 opacity-80">{t('subtitle')}</p>
+                                <p className="mt-1 text-sm leading-6 opacity-80">
+                                    {t('completeSubtitle')}
+                                </p>
                             </div>
                             <Button
                                 type="button"
-                                onClick={handleDismiss}
+                                onClick={handleCompleteAction}
                                 disabled={state.isDismissing}
                                 className="min-h-11 shrink-0 rounded-none bg-[var(--platform-violet-strong)] px-5 text-white shadow-none hover:bg-[var(--platform-violet)] dark:text-[var(--platform-on-accent)]"
                             >
-                                {state.isDismissing ? tCommon('saving') : tCommon('continue')}
+                                {state.isDismissing
+                                    ? tCommon('saving')
+                                    : isOnProblemPage
+                                      ? t('continueWithProblem')
+                                      : t('solveFirstProblem')}
                             </Button>
                         </div>
                     )}

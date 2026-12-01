@@ -171,7 +171,7 @@ export function ArticleSubmissionSelector({
                         <button
                             type="button"
                             onClick={() => setRetry((current) => current + 1)}
-                            className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)] hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                            className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)] hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                         >
                             <RefreshCw className="h-4 w-4" aria-hidden="true" />
                             {t('retry')}
@@ -212,7 +212,7 @@ export function ArticleSubmissionSelector({
                                         id={inputId}
                                         value={String(submission.id)}
                                         disabled={disabled || !selectable}
-                                        className="h-5 w-5 border-[var(--platform-line-strong)] text-[var(--platform-violet)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                        className="h-5 w-5 border-[var(--platform-line-strong)] text-[var(--platform-violet)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                                     />
                                     <span className="min-w-0">
                                         <span className="flex flex-wrap items-center gap-2">
@@ -299,7 +299,7 @@ export function ArticleSubmissionSelector({
                             checked={consent}
                             onCheckedChange={(checked) => onConsentChange(checked === true)}
                             disabled={disabled || !canManageSelectedConsent}
-                            className="mt-0.5 h-5 w-5 rounded-none border-[var(--platform-line-strong)] data-[state=checked]:bg-[var(--platform-violet)] data-[state=checked]:text-white focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                            className="mt-0.5 h-5 w-5 rounded-none border-[var(--platform-line-strong)] data-[state=checked]:bg-[var(--platform-violet)] data-[state=checked]:text-white focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                         />
                         <label
                             htmlFor="article-source-sharing-consent"

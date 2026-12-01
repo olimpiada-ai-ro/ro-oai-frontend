@@ -53,3 +53,31 @@ export function buildLocalePath(path: string, locale: Locale): string {
     const normalizedPath = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
     return `/${locale}${normalizedPath}`;
 }
+
+/** Next.js adds this to client-navigation requests; it must not end up in a return URL. */
+const INTERNAL_SEARCH_PARAMS = ['_rsc'];
+
+/**
+ * Profile confirmation that sends the student back to the page they were on, e.g. the
+ * problem they wanted to submit to. The confirmation page re-validates the return path
+ * (same origin, no confirmation loop) before using it.
+ */
+export function buildProfileConfirmationPath(url: string, locale: Locale): string {
+    const confirmationPath = buildLocalePath('/profile/confirm', locale);
+    let returnPath: string;
+
+    try {
+        const parsed = new URL(url, 'http://localhost');
+        INTERNAL_SEARCH_PARAMS.forEach((param) => parsed.searchParams.delete(param));
+        returnPath = `${parsed.pathname}${parsed.search}`;
+    } catch {
+        return confirmationPath;
+    }
+
+    const { routePath } = getProtectedRouteContext(returnPath);
+    if (routePath === '/' || isProfileConfirmationRoute(routePath)) {
+        return confirmationPath;
+    }
+
+    return `${confirmationPath}?callbackUrl=${encodeURIComponent(returnPath)}`;
+}

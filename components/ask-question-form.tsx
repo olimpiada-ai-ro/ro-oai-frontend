@@ -99,7 +99,7 @@ export function AskQuestionForm({ problemId, onQuestionCreated }: AskQuestionFor
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     placeholder={t('askQuestion')}
-                    className="min-h-32 resize-y rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-sm text-[var(--platform-ink)] placeholder:text-[var(--platform-ink-muted)] focus-visible:ring-[var(--platform-coral)] sm:text-base"
+                    className="min-h-32 resize-y rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-sm text-[var(--platform-ink)] placeholder:text-[var(--platform-ink-muted)] focus-visible:ring-[var(--platform-focus)] sm:text-base"
                     disabled={isSubmitting}
                     maxLength={MAX_CHARS}
                     aria-label={t('askQuestion')}

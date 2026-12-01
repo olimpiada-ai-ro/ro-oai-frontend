@@ -101,7 +101,7 @@ export function DismissibleAlert({
                 <button
                     type="button"
                     onClick={handleDismiss}
-                    className="grid h-11 w-11 shrink-0 place-items-center self-center border border-transparent text-[var(--platform-ink-muted)] transition-colors duration-150 hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper)] hover:text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-coral)] focus-visible:ring-offset-2"
+                    className="grid h-11 w-11 shrink-0 place-items-center self-center border border-transparent text-[var(--platform-ink-muted)] transition-colors duration-150 hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper)] hover:text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2"
                     aria-label={tCommon('close')}
                 >
                     <XIcon className="h-5 w-5" aria-hidden="true" />

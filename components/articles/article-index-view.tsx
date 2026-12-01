@@ -98,7 +98,7 @@ export function ArticleIndexView({
                         </dl>
                         <Link
                             href="/writing/new"
-                            className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-[var(--platform-violet)] bg-[var(--platform-violet)] px-4 text-sm font-bold text-white shadow-[4px_4px_0_var(--platform-citron)] transition-[background-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] motion-reduce:transform-none dark:text-[var(--platform-on-accent)]"
+                            className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-[var(--platform-violet)] bg-[var(--platform-violet)] px-4 text-sm font-bold text-white shadow-[4px_4px_0_var(--platform-citron)] transition-[background-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] motion-reduce:transform-none dark:text-[var(--platform-on-accent)]"
                         >
                             <FilePlus2 className="h-4 w-4" aria-hidden="true" />
                             {labels.writeArticle}
@@ -124,7 +124,7 @@ export function ArticleIndexView({
                         <Link
                             href={`/articles/${featured.slug}`}
                             locale={featured.language}
-                            className="group grid overflow-hidden border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] shadow-[7px_7px_0_var(--platform-line)] transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] lg:grid-cols-[0.88fr_1.12fr]"
+                            className="group grid overflow-hidden border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] shadow-[7px_7px_0_var(--platform-line)] transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] lg:grid-cols-[0.88fr_1.12fr]"
                         >
                             <ArticleKindVisual
                                 kind={featured.kind}
@@ -191,7 +191,7 @@ export function ArticleIndexView({
                                     <Link
                                         href={`/articles/${article.slug}`}
                                         locale={article.language}
-                                        className="group grid min-h-44 gap-5 px-2 py-6 transition-[background-color,padding] duration-200 hover:bg-[var(--platform-paper-strong)] hover:px-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-coral)] sm:grid-cols-[3rem_minmax(0,1fr)_9rem_auto] sm:items-center sm:px-4 sm:hover:px-6"
+                                        className="group grid min-h-44 gap-5 px-2 py-6 transition-[background-color,padding] duration-200 hover:bg-[var(--platform-paper-strong)] hover:px-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-focus)] sm:grid-cols-[3rem_minmax(0,1fr)_9rem_auto] sm:items-center sm:px-4 sm:hover:px-6"
                                     >
                                         <span className="font-mono text-xs font-bold tabular-nums text-[var(--platform-violet)]">
                                             {formatter.format(index + 2)}

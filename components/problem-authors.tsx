@@ -34,7 +34,7 @@ export function ProblemAuthors({
                                 author.userId ? (
                                     <Link
                                         href={getProfileUrl(author.userId, author.username)}
-                                        className="font-bold text-inherit underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                        className="font-bold text-inherit underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                                     >
                                         {author.displayName}
                                     </Link>

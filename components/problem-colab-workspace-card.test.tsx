@@ -159,7 +159,8 @@ describe('ProblemColabWorkspaceCard', () => {
         await user.click(screen.getByRole('button', { name: messages.signIn }));
         await user.click(screen.getByText(messages.manualTitle));
 
-        expect(mocks.signIn).toHaveBeenCalledWith('keycloak');
+        // Keycloak opens in the platform language.
+        expect(mocks.signIn).toHaveBeenCalledWith('keycloak', undefined, { ui_locales: 'en' });
         expect(screen.getByText(messages.manualSignInHint)).toBeInTheDocument();
         const publicNotebook = screen.getByRole('link', { name: messages.openPublicNotebook });
         expect(publicNotebook).toHaveAttribute('href', PUBLIC_COLAB_NOTEBOOK_URL);

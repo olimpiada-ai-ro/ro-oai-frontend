@@ -23,17 +23,19 @@ import {
     RefreshCw,
     SettingsIcon,
     UserIcon,
+    UserPlus,
 } from 'lucide-react';
-import { signIn } from 'next-auth/react';
 import { handleLogout } from '@/lib/auth';
+import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import { useCurrentUser } from '@/components/providers/current-user-provider';
 import { useCommentNotificationContext } from '@/components/comment-notification-provider';
 import { ProfileCompletionIndicator } from '@/components/profile-completion-indicator';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { getProfileUrl, getProfileUrlWithTab } from '@/lib/profile-utils';
 import * as Sentry from '@sentry/nextjs';
 import { cn } from '@/lib/utils';
 import {
+    headerActiveControlClassName,
     headerControlClassName,
     headerMenuItemClassName,
     headerMenuSurfaceClassName,
@@ -44,10 +46,16 @@ type UserDropdownProps = {
     className?: string;
 };
 
+// Visible where the header has room: small tablets (no desktop nav yet) and wide desktops.
+// Phones get the same action in the mobile menu.
+const createAccountButtonClassName =
+    'hidden h-10 min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-[var(--header-radius)] border px-3 text-[0.8125rem] font-semibold leading-none transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--header-focus)] active:translate-y-px sm:inline-flex lg:hidden xl:inline-flex';
+
 export function UserDropdown({ className }: UserDropdownProps) {
     const { user, status, sessionId, profileStatus, refetch } = useCurrentUser();
     const { unreadCount } = useCommentNotificationContext();
     const t = useTranslations();
+    const locale = useLocale();
 
     useEffect(() => {
         if (status === 'authenticated') {
@@ -76,15 +84,25 @@ export function UserDropdown({ className }: UserDropdownProps) {
 
     if (status === 'unauthenticated') {
         return (
-            <button
-                type="button"
-                className={cn(headerControlClassName, className)}
-                onClick={() => signIn('keycloak')}
-                aria-label={t('navigation.login')}
-            >
-                <UserIcon className="h-4 w-4" />
-                <span className="sr-only">{t('navigation.login')}</span>
-            </button>
+            <>
+                <button
+                    type="button"
+                    className={cn(createAccountButtonClassName, headerActiveControlClassName)}
+                    onClick={() => signInWithKeycloak({ locale, register: true })}
+                >
+                    <UserPlus className="h-4 w-4" aria-hidden="true" />
+                    <span>{t('navigation.createAccount')}</span>
+                </button>
+                <button
+                    type="button"
+                    className={cn(headerControlClassName, className)}
+                    onClick={() => signInWithKeycloak({ locale })}
+                    aria-label={t('navigation.login')}
+                >
+                    <UserIcon className="h-4 w-4" />
+                    <span className="sr-only">{t('navigation.login')}</span>
+                </button>
+            </>
         );
     }
 

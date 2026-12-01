@@ -176,14 +176,8 @@ export function generateProblemSchema(problem: Problem, locale: string = 'en'): 
         additionalType: 'MachineLearningProblem',
         author: problemAuthorSchemas(problem, locale),
         difficulty: problem.difficulty,
-        aggregateRating: problem.topScore
-            ? {
-                  '@type': 'AggregateRating',
-                  ratingValue: problem.topScore,
-                  bestRating: 100,
-                  worstRating: 0,
-              }
-            : undefined,
+        // No aggregateRating: schema.org ratings describe reviews, and a leaderboard top
+        // score published as one is misleading structured data.
     };
 }
 

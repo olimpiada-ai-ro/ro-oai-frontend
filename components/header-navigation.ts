@@ -18,19 +18,18 @@ export type HeaderNavigationGroups = {
     mobile: HeaderNavigationHref[];
 };
 
-/** Keep engagement destinations visible while reserving the directory for supporting pages. */
+/**
+ * Keep practice and learning destinations visible while reserving the directory for
+ * supporting pages. During competition mode the practice routes are restricted, so
+ * they leave the navigation entirely instead of redirecting.
+ */
 export function getHeaderNavigationGroups(
     isAnyCompetitionOngoing: boolean,
 ): HeaderNavigationGroups {
     const primary: HeaderNavigationHref[] = isAnyCompetitionOngoing
         ? ['/competitions', '/leaderboard', '/articles']
-        : ['/problems', '/competitions', '/articles', '/leaderboard'];
-    const directory: HeaderNavigationHref[] = [
-        '/roadmap',
-        '/institutions',
-        '/countries',
-        '/achievements',
-    ];
+        : ['/problems', '/roadmap', '/competitions', '/articles', '/leaderboard'];
+    const directory: HeaderNavigationHref[] = ['/institutions', '/countries', '/achievements'];
 
     return {
         primary,

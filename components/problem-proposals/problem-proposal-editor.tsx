@@ -74,6 +74,7 @@ import {
     type ProblemProposalSubtask,
     type ProblemProposalValidationRun,
 } from '@/lib/problem-proposals';
+import { localizeCategoryName } from '@/lib/category-names';
 import type { Category } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -221,6 +222,7 @@ export function ProblemProposalEditor({
 }) {
     const t = useTranslations('problemProposals');
     const hostingT = useTranslations('competitionHosting.problemEditor');
+    const tCategoryNames = useTranslations('problems.categoryNames');
     const locale = useLocale();
     const router = useRouter();
     const editorContext = useMemo<ProblemProposalEditorContext>(() => {
@@ -914,7 +916,9 @@ export function ProblemProposalEditor({
                                             onChange={() => toggleCategory(category.id)}
                                             className="h-4 w-4 accent-[var(--platform-violet)]"
                                         />
-                                        {category.name}
+                                        {localizeCategoryName(category.name, (key) =>
+                                            tCategoryNames(key),
+                                        )}
                                     </label>
                                 );
                             })}

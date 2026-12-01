@@ -54,7 +54,7 @@ export const WizardBanner = forwardRef<HTMLDivElement, WizardBannerProps>(functi
                         type="button"
                         onClick={onClose}
                         disabled={busy}
-                        className="absolute end-3 top-3 inline-flex min-h-11 items-center justify-center gap-2 border border-transparent px-3 text-sm font-bold text-[var(--platform-ink-muted)] transition-colors hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper)] hover:text-[var(--platform-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-coral)] disabled:cursor-wait disabled:opacity-50 sm:end-5 sm:top-5"
+                        className="absolute end-3 top-3 inline-flex min-h-11 items-center justify-center gap-2 border border-transparent px-3 text-sm font-bold text-[var(--platform-ink-muted)] transition-colors hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper)] hover:text-[var(--platform-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-focus)] disabled:cursor-wait disabled:opacity-50 sm:end-5 sm:top-5"
                         aria-label={t('dismissAriaLabel')}
                         title={t('dismissTooltip')}
                     >

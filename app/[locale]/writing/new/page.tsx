@@ -58,14 +58,14 @@ export default async function NewArticlePage({ params, searchParams }: Props) {
                             <div className="flex flex-col gap-3 sm:flex-row">
                                 <a
                                     href={`/${locale}/writing/new?problemId=${problemId}`}
-                                    className="inline-flex min-h-11 items-center justify-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                    className="inline-flex min-h-11 items-center justify-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                                 >
                                     <RotateCcw className="h-4 w-4" aria-hidden="true" />
                                     {t('retry')}
                                 </a>
                                 <Link
                                     href="/articles"
-                                    className="inline-flex min-h-11 items-center justify-center gap-2 px-4 text-sm font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)]"
+                                    className="inline-flex min-h-11 items-center justify-center gap-2 px-4 text-sm font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                                 >
                                     <ArrowLeft
                                         className="h-4 w-4 rtl:rotate-180"

@@ -68,7 +68,7 @@ export function ArticleAuthors({
                         <li key={author.userId}>
                             <Link
                                 href={getProfileUrl(author.userId, author.username)}
-                                className="group inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pe-3 ps-1.5 text-sm font-semibold text-[var(--platform-ink)] transition-colors hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                className="group inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pe-3 ps-1.5 text-sm font-semibold text-[var(--platform-ink)] transition-colors hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                             >
                                 <UserAvatar
                                     avatar={author.avatar}

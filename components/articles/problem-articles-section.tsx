@@ -48,7 +48,7 @@ export function ProblemArticlesSection({
                         <Link
                             href={`/articles/${article.slug}`}
                             locale={article.language}
-                            className="group grid min-h-36 gap-4 p-5 transition-colors hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-coral)] sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-center sm:px-7"
+                            className="group grid min-h-36 gap-4 p-5 transition-colors hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--platform-focus)] sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-center sm:px-7"
                         >
                             <span className="font-mono text-xs font-bold text-[var(--platform-violet)]">
                                 {String(index + 1).padStart(2, '0')}
@@ -84,7 +84,7 @@ export function ProblemArticlesSection({
                 <div className="border-t border-[var(--platform-line-strong)] px-5 py-4 sm:px-7">
                     <Link
                         href={`/articles?problemId=${problemId}`}
-                        className="inline-flex min-h-11 items-center gap-2 font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)]"
+                        className="inline-flex min-h-11 items-center gap-2 font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                     >
                         {t('problem.viewAll')}
                         <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />

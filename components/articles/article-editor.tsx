@@ -109,9 +109,9 @@ const PREVIEW_PANEL_ID = 'article-editor-preview-panel';
 const ARTICLE_DIALOG_SURFACE_CLASS_NAME =
     'platform-overlay-surface max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[36rem] overflow-y-auto overscroll-contain rounded-none border-2 border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-5 text-[var(--platform-ink)] shadow-[8px_8px_0_var(--platform-line)] sm:p-6';
 const ARTICLE_DIALOG_CANCEL_CLASS_NAME =
-    'min-h-11 w-full rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-5 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-ink)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--platform-paper)] sm:w-auto';
+    'min-h-11 w-full rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-5 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-ink)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--platform-paper)] sm:w-auto';
 const ARTICLE_DIALOG_ACTION_CLASS_NAME =
-    'min-h-11 w-full rounded-none bg-[var(--platform-violet)] px-5 text-white shadow-none hover:bg-[var(--platform-violet-strong)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--platform-paper)] dark:text-[var(--platform-on-accent)] sm:w-auto';
+    'min-h-11 w-full rounded-none bg-[var(--platform-violet)] px-5 text-white shadow-none hover:bg-[var(--platform-violet-strong)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--platform-paper)] dark:text-[var(--platform-on-accent)] sm:w-auto';
 
 function fieldsFromArticle(
     article: OwnedArticle | null,
@@ -763,7 +763,7 @@ export function ArticleEditor({
                 <header className="border-b border-[var(--platform-line-strong)] pb-7">
                     <Link
                         href="/writing"
-                        className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] dark:text-[var(--platform-violet)]"
+                        className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                     >
                         <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                         {t('editor.back')}
@@ -1007,7 +1007,7 @@ export function ArticleEditor({
                             aria-labelledby={PREVIEW_TAB_ID}
                             tabIndex={0}
                             hidden={!showPreview}
-                            className="min-h-[35rem] border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] sm:p-8"
+                            className="min-h-[35rem] border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] sm:p-8"
                         >
                             {previewIsCurrent && previewSnapshot.failed ? (
                                 <p className="text-sm text-[var(--platform-ink-muted)]">
@@ -1038,7 +1038,7 @@ export function ArticleEditor({
                             aria-labelledby={WRITE_TAB_ID}
                             tabIndex={0}
                             hidden={showPreview}
-                            className="focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                            className="focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                         >
                             <div className="mb-2 flex items-end justify-between gap-4">
                                 <div
@@ -1180,7 +1180,7 @@ export function ArticleEditor({
                                 onChange={(event) => setField('title', event.target.value)}
                                 disabled={Boolean(busy) || isReadOnly}
                                 maxLength={180}
-                                className="mt-2 min-h-11 rounded-none border-[var(--platform-line-strong)] focus-visible:scale-100 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                className="mt-2 min-h-11 rounded-none border-[var(--platform-line-strong)] focus-visible:scale-100 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                                 placeholder={t('fields.title.placeholder')}
                             />
                         </div>
@@ -1197,7 +1197,7 @@ export function ArticleEditor({
                                 onChange={(event) => setField('excerpt', event.target.value)}
                                 disabled={Boolean(busy) || isReadOnly}
                                 maxLength={500}
-                                className="mt-2 min-h-32 resize-y rounded-none border-[var(--platform-line-strong)] focus-visible:scale-100 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                className="mt-2 min-h-32 resize-y rounded-none border-[var(--platform-line-strong)] focus-visible:scale-100 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                                 placeholder={t('fields.excerpt.placeholder')}
                             />
                             <p className="mt-1 text-end font-mono text-xs tabular-nums text-[var(--platform-ink-muted)]">
@@ -1240,7 +1240,7 @@ export function ArticleEditor({
                                 disabled={
                                     Boolean(busy) || isReadOnly || Boolean(article?.structureLocked)
                                 }
-                                className="mt-2 min-h-11 w-full border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] disabled:opacity-45"
+                                className="mt-2 min-h-11 w-full border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] disabled:opacity-45"
                             >
                                 <option value="GENERAL">{t('kinds.GENERAL')}</option>
                                 <option value="PROBLEM_EDITORIAL">
@@ -1264,7 +1264,7 @@ export function ArticleEditor({
                                 disabled={
                                     Boolean(busy) || isReadOnly || Boolean(article?.structureLocked)
                                 }
-                                className="mt-2 min-h-11 w-full border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] disabled:opacity-45"
+                                className="mt-2 min-h-11 w-full border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm text-[var(--platform-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] disabled:opacity-45"
                             >
                                 {SUPPORTED_LOCALES.map((language) => (
                                     <option key={language} value={language}>
@@ -1336,7 +1336,7 @@ export function ArticleEditor({
                                 disabled={
                                     Boolean(busy) || isReadOnly || Boolean(article?.structureLocked)
                                 }
-                                className="mt-2 min-h-11 rounded-none border-[var(--platform-line-strong)] font-mono focus-visible:scale-100 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                className="mt-2 min-h-11 rounded-none border-[var(--platform-line-strong)] font-mono focus-visible:scale-100 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                                 placeholder={t('fields.slug.placeholder')}
                             />
                             <p className="mt-2 text-xs leading-5 text-[var(--platform-ink-muted)]">
@@ -1385,7 +1385,7 @@ export function ArticleEditor({
                                 id="article-rationale"
                                 value={rationale}
                                 onChange={(event) => setRationale(event.target.value)}
-                                className="mt-2 min-h-32 resize-y rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-[var(--platform-ink)] placeholder:text-[var(--platform-ink-muted)] focus-visible:scale-100 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--platform-paper)]"
+                                className="mt-2 min-h-32 resize-y rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-[var(--platform-ink)] placeholder:text-[var(--platform-ink-muted)] focus-visible:scale-100 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--platform-paper)]"
                                 placeholder={t('dialogs.rationalePlaceholder')}
                             />
                         </div>
@@ -1437,7 +1437,7 @@ export function ArticleEditor({
                                     window.location.assign(destination);
                                 }
                             }}
-                            className="min-h-11 w-full rounded-none bg-red-700 px-5 text-white shadow-none hover:bg-red-800 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--platform-paper)] sm:w-auto"
+                            className="min-h-11 w-full rounded-none bg-red-700 px-5 text-white shadow-none hover:bg-red-800 focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--platform-paper)] sm:w-auto"
                         >
                             {t('dialogs.leave.confirm')}
                         </AlertDialogAction>
