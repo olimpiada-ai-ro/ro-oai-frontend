@@ -97,6 +97,7 @@ import { getProblemAuthors } from '@/lib/problem-authors';
 import { ProblemPreviewImage } from '@/components/problem-preview-image';
 import { hasLiveFinalScores } from '@/lib/competition-utils';
 import { ProblemColabWorkspaceCard } from '@/components/problem-colab-workspace-card';
+import { reportDatasetDownload } from '@/lib/funnel-events';
 
 const DismissibleAlert = dynamic(
     () =>
@@ -1489,6 +1490,7 @@ export function ProblemDetails({
                                             href={problem.datasetUrl}
                                             rel="noopener noreferrer"
                                             download
+                                            onClick={() => void reportDatasetDownload(problem.id)}
                                         >
                                             <DownloadIcon className="me-2 h-4 w-4" />
                                             {t('downloadFiles')}
@@ -1800,6 +1802,7 @@ export function ProblemDetails({
                             target="_blank"
                             rel="noopener noreferrer"
                             download
+                            onClick={() => void reportDatasetDownload(problem.id)}
                             className={quickActionClassName}
                         >
                             <DownloadIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
