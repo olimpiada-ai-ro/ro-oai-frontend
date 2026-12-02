@@ -180,8 +180,9 @@ export function HeroSection({
             className="home-grid-paper relative isolate overflow-hidden bg-[var(--home-paper)]"
             aria-label={ariaLabel}
         >
+            {/* Until lg the headline is short, so the shape sits higher to stay clear of the subtitle. */}
             <div
-                className="home-hero-decoration absolute -start-20 top-20 hidden h-40 w-40 rotate-12 bg-[var(--home-coral)] opacity-90 sm:block sm:h-56 sm:w-56"
+                className="home-hero-decoration absolute -start-20 top-20 hidden h-40 w-40 rotate-12 bg-[var(--home-coral)] opacity-90 sm:-top-6 sm:block sm:h-56 sm:w-56 lg:top-20"
                 aria-hidden="true"
             />
             <div
@@ -191,7 +192,8 @@ export function HeroSection({
 
             <div className="relative mx-auto grid max-w-[90rem] items-center gap-12 px-5 py-[clamp(4rem,8vw,7rem)] sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 xl:px-12">
                 <div className="min-w-0 max-w-3xl">
-                    <p className="home-hero-eyebrow mb-6 flex items-center gap-3 text-sm font-semibold text-[var(--home-violet)]">
+                    {/* The paper backing keeps this line readable where it crosses the coral decoration. */}
+                    <p className="home-hero-eyebrow -ms-3 mb-6 flex w-fit items-center gap-3 bg-[var(--home-paper)] px-3 py-1.5 text-sm font-semibold text-[var(--home-violet)]">
                         <span className="h-2.5 w-2.5 bg-[var(--home-coral)]" aria-hidden="true" />
                         {eyebrow}
                     </p>
