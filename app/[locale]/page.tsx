@@ -86,7 +86,8 @@ async function HomePageFeed({ locale }: { locale: Locale }) {
             loadPage<HomepageProblem>(problemsUrl, 'problems'),
             loadPage<CompetitionUserListResponse>(competitionsUrl, 'competitions'),
             getCurrentCompetitionState(),
-            getPublishedArticles({ page: 0, size: 3, locale })
+            // Publication order, so editing an article doesn't move it to the front.
+            getPublishedArticles({ page: 0, size: 3, locale, sort: 'published' })
                 .then((data) => ({ data, unavailable: false }))
                 .catch((error) => {
                     console.error('Error loading articles on the homepage:', error);

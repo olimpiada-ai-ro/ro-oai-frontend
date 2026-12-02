@@ -151,6 +151,20 @@ describe('article API adapter', () => {
         ).toBe('fr');
     });
 
+    it('requests publication order only when asked', async () => {
+        fetchPublicApiMock.mockImplementation(async () =>
+            jsonResponse({ items: [], page: 0, size: 3, totalElements: 0, totalPages: 0 }),
+        );
+
+        await getPublishedArticles({ size: 3, sort: 'published' });
+        await getPublishedArticles({ size: 3 });
+
+        const sorted = new URL(String(fetchPublicApiMock.mock.calls[0]?.[0]));
+        const unsorted = new URL(String(fetchPublicApiMock.mock.calls[1]?.[0]));
+        expect(sorted.searchParams.get('sort')).toBe('published');
+        expect(unsorted.searchParams.has('sort')).toBe(false);
+    });
+
     it('normalizes a null backend username without exposing an unsafe value', async () => {
         fetchPublicApiMock.mockResolvedValue(
             jsonResponse({
