@@ -18,7 +18,7 @@ class OnboardingProfileError extends Error {
     }
 }
 
-export function OnboardingProvider() {
+export function OnboardingProvider({ firstProblemId = null }: { firstProblemId?: number | null }) {
     const { data: session, status } = useSession();
     const locale = useLocale();
     const tCommon = useTranslations('common');
@@ -184,6 +184,7 @@ export function OnboardingProvider() {
             userProfile={userProfile}
             onDismiss={handleDismiss}
             onProfileRefresh={handleProfileRefresh}
+            firstProblemId={firstProblemId}
         />
     );
 }

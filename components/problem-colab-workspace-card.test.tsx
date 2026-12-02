@@ -200,6 +200,7 @@ describe('ProblemColabWorkspaceCard', () => {
             { cells: [] },
             'A'.repeat(43),
             'https://api.platform.test',
+            null,
         );
         expect(mocks.uploadNotebook).toHaveBeenCalledWith(
             'google-access-token',
@@ -211,6 +212,48 @@ describe('ProblemColabWorkspaceCard', () => {
         expect(mocks.clipboardWrite).not.toHaveBeenCalled();
         expect(screen.queryByText('A'.repeat(43))).not.toBeInTheDocument();
     });
+
+    it.each([
+        { isInOngoingCompetition: false, autoSubmit: true },
+        { isInOngoingCompetition: true, autoSubmit: false },
+    ])(
+        'passes the problem baseline and submits on Run all only outside competitions (%o)',
+        async ({ isInOngoingCompetition, autoSubmit }) => {
+            mocks.authStatus = 'authenticated';
+            mocks.fetchApi.mockResolvedValue({
+                ok: true,
+                status: 201,
+                json: async () => ({
+                    ticket: 'A'.repeat(43),
+                    expiresAt: '2099-07-21T10:30:00.000Z',
+                    baselineCode: 'print("baseline")\n',
+                }),
+            });
+            vi.spyOn(window.location, 'assign').mockImplementation(() => undefined);
+            const user = userEvent.setup();
+            render(
+                <ProblemColabWorkspaceCard
+                    problemId={42}
+                    problemTitle="Classifier"
+                    isInOngoingCompetition={isInOngoingCompetition}
+                />,
+            );
+
+            await waitFor(() =>
+                expect(screen.getByRole('button', { name: messages.openInColab })).toBeEnabled(),
+            );
+            await user.click(screen.getByRole('button', { name: messages.openInColab }));
+
+            await waitFor(() =>
+                expect(mocks.injectTicket).toHaveBeenCalledWith(
+                    { cells: [] },
+                    'A'.repeat(43),
+                    'https://api.platform.test',
+                    { code: 'print("baseline")\n', autoSubmit },
+                ),
+            );
+        },
+    );
 
     it('shows a safe, actionable message when the Google popup is closed', async () => {
         mocks.authStatus = 'authenticated';

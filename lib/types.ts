@@ -106,6 +106,8 @@ export type Problem = {
     topScore?: number;
     partialTopScore: number;
     datasetUrl?: string;
+    /** How the evaluator reads submissions: CSV, TXT, JSON, ZIP, NPY or NPZ. */
+    evaluationType?: string;
     inputFormat?: string;
     outputFormat?: string;
     subtasks: null | { metricName: string; subtaskName: string }[];

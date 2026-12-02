@@ -5,6 +5,8 @@ import {
     buildNotebookFilename,
     COLAB_API_BASE_URL_PLACEHOLDER,
     COLAB_BOOTSTRAP_TAG,
+    COLAB_SOLUTION_TAG,
+    COLAB_SUBMIT_TAG,
     COLAB_WORKSPACE_PLACEHOLDER,
     ColabLaunchError,
     DEFAULT_COLAB_TEMPLATE_SHA256,
@@ -36,6 +38,40 @@ function template(): NotebookDocument {
         nbformat: 4,
         nbformat_minor: 5,
     };
+}
+
+/** The canonical template's shape: bootstrap, solution, run and submit cells. */
+function templateWithSolutionCells(): NotebookDocument {
+    const notebook = template();
+    notebook.cells.push(
+        {
+            cell_type: 'code',
+            metadata: { tags: [COLAB_SOLUTION_TAG] },
+            source: [
+                '%%writefile {WORKSPACE}/solution.py\n',
+                'raise NotImplementedError("Implement the solution for this problem.")\n',
+            ],
+            execution_count: null,
+            outputs: [],
+        },
+        {
+            cell_type: 'code',
+            metadata: { tags: [COLAB_SUBMIT_TAG] },
+            source: ['# submission = submit_mlcompete(OUTPUT_PATH)\n'],
+            execution_count: null,
+            outputs: [],
+        },
+    );
+    return notebook;
+}
+
+function cellSource(notebook: NotebookDocument, tag: string): string {
+    const cell = notebook.cells.find((candidate) => {
+        const tags = candidate.metadata?.tags;
+        return Array.isArray(tags) && tags.includes(tag);
+    });
+    if (!cell) throw new Error(`missing ${tag}`);
+    return Array.isArray(cell.source) ? cell.source.join('') : cell.source;
 }
 
 async function sha256(value: string): Promise<string> {
@@ -119,6 +155,58 @@ describe('Google Colab launch helpers', () => {
         expect(() => injectLaunchTicket(source, ticket, 'http://api.example')).toThrow(
             ColabLaunchError,
         );
+    });
+
+    it('writes the baseline as solution.py and makes Run all submit', () => {
+        const source = templateWithSolutionCells();
+        const ticket = 'B'.repeat(43);
+
+        const personalized = injectLaunchTicket(source, ticket, 'https://api.example', {
+            code: 'import pandas as pd\r\nprint("baseline")',
+            autoSubmit: true,
+        });
+
+        expect(cellSource(personalized, COLAB_SOLUTION_TAG)).toBe(
+            '%%writefile {WORKSPACE}/solution.py\nimport pandas as pd\nprint("baseline")\n',
+        );
+        expect(cellSource(personalized, COLAB_SUBMIT_TAG)).toContain(
+            'submission = submit_mlcompete(OUTPUT_PATH, SOURCE_PATH if SOURCE_REQUIRED else None)',
+        );
+        expect(cellSource(personalized, COLAB_SUBMIT_TAG)).not.toMatch(/^# submission/m);
+        expect(cellSource(source, COLAB_SOLUTION_TAG)).toContain('NotImplementedError');
+    });
+
+    it('keeps the submit cell commented out during a running competition', () => {
+        const personalized = injectLaunchTicket(
+            templateWithSolutionCells(),
+            'C'.repeat(43),
+            'https://api.example',
+            { code: 'print("baseline")\n', autoSubmit: false },
+        );
+
+        expect(cellSource(personalized, COLAB_SOLUTION_TAG)).toContain('print("baseline")');
+        expect(cellSource(personalized, COLAB_SUBMIT_TAG)).toBe(
+            '# submission = submit_mlcompete(OUTPUT_PATH)\n',
+        );
+    });
+
+    it('leaves older templates and empty or oversized baselines unchanged', () => {
+        const older = injectLaunchTicket(template(), 'D'.repeat(43), 'https://api.example', {
+            code: 'print("baseline")\n',
+            autoSubmit: true,
+        });
+        expect(JSON.stringify(older)).not.toContain('baseline');
+
+        for (const code of ['  \n', 'x'.repeat(64 * 1024 + 1)]) {
+            const personalized = injectLaunchTicket(
+                templateWithSolutionCells(),
+                'E'.repeat(43),
+                'https://api.example',
+                { code, autoSubmit: true },
+            );
+            expect(cellSource(personalized, COLAB_SOLUTION_TAG)).toContain('NotImplementedError');
+            expect(cellSource(personalized, COLAB_SUBMIT_TAG)).toMatch(/^# submission/);
+        }
     });
 
     it('requests only drive.file and returns the access token through the callback', async () => {

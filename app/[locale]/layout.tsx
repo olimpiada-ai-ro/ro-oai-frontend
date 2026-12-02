@@ -36,6 +36,7 @@ import { createAppearanceBootstrapScript } from '@/lib/appearance';
 import { getServerAppearancePreferences } from '@/lib/appearance-server';
 import { notFound } from 'next/navigation';
 import { OG_IMAGE_DIMENSIONS, SITE_CONFIG } from '@/lib/seo/config';
+import { parseFirstProblemId } from '@/lib/practice-paths';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -192,7 +193,12 @@ export default async function LocaleLayout({ children, params }: Props) {
                                                                             </main>
                                                                             <Footer />
                                                                         </div>
-                                                                        <OnboardingProvider />
+                                                                        <OnboardingProvider
+                                                                            firstProblemId={parseFirstProblemId(
+                                                                                process.env
+                                                                                    .FIRST_PROBLEM_ID,
+                                                                            )}
+                                                                        />
                                                                         <ConsentBanner />
                                                                         <RadixToaster />
                                                                     </LevelNotificationProvider>

@@ -2,13 +2,27 @@ export const GOOGLE_DRIVE_FILE_SCOPE = 'https://www.googleapis.com/auth/drive.fi
 export const COLAB_BOOTSTRAP_TAG = 'mlcompete-bootstrap';
 export const COLAB_WORKSPACE_PLACEHOLDER = '__MLCOMPETE_WORKSPACE_CODE__';
 export const COLAB_API_BASE_URL_PLACEHOLDER = '__MLCOMPETE_API_BASE_URL__';
+/** The cell that writes solution.py; a problem's baseline replaces its body. */
+export const COLAB_SOLUTION_TAG = 'mlcompete-solution';
+/** The cell that submits the artifact; commented out unless "Run all" should submit. */
+export const COLAB_SUBMIT_TAG = 'mlcompete-submit';
+export const MAX_BASELINE_CODE_LENGTH = 64 * 1024;
+
+const SOLUTION_CELL_HEADER = '%%writefile {WORKSPACE}/solution.py\n';
+const AUTO_SUBMIT_SOURCE = `# Run all submits the baseline's predictions, so you get a first score right away.
+# Improve solution.py above, then run the notebook again: each run submits your new version.
+if OUTPUT_PATH.exists():
+    submission = submit_mlcompete(OUTPUT_PATH, SOURCE_PATH if SOURCE_REQUIRED else None)
+else:
+    print("There is no submission file to send yet.")
+`;
 
 export const DEFAULT_COLAB_TEMPLATE_URL =
-    'https://raw.githubusercontent.com/olimpiada-ai-ro/ro-oai-assets/f3aee0e105d8cadfe798da32e2150bd6a6cd20f8/notebooks/mlcompete/problem-workspace.ipynb';
+    'https://raw.githubusercontent.com/olimpiada-ai-ro/ro-oai-assets/b9b6f7adb7b839824fba33a40ca7abf7f190658f/notebooks/mlcompete/problem-workspace.ipynb';
 export const DEFAULT_COLAB_TEMPLATE_SHA256 =
-    'a114caa0d238a5209e4faec22004d33de76d49ef8df3e6d6f332de4201ea957a';
+    'bbc7014ad2c286e7a08f879d96610017525ef95efd2af1ebe3dcc2b1276dd8b6';
 export const PUBLIC_COLAB_NOTEBOOK_URL =
-    'https://colab.research.google.com/github/olimpiada-ai-ro/ro-oai-assets/blob/f3aee0e105d8cadfe798da32e2150bd6a6cd20f8/notebooks/mlcompete/problem-workspace.ipynb';
+    'https://colab.research.google.com/github/olimpiada-ai-ro/ro-oai-assets/blob/b9b6f7adb7b839824fba33a40ca7abf7f190658f/notebooks/mlcompete/problem-workspace.ipynb';
 
 const MAX_TEMPLATE_BYTES = 2 * 1024 * 1024;
 const DRIVE_UPLOAD_URL =
@@ -252,10 +266,56 @@ export async function fetchAndVerifyNotebookTemplate(
     return notebook;
 }
 
+/** A problem's starter solution for its Colab workspace (task T-03). */
+export type NotebookBaseline = {
+    /** The full solution.py source. */
+    code: string;
+    /** Whether "Run all" should also submit; never during a running competition. */
+    autoSubmit: boolean;
+};
+
+function toSourceLines(text: string): string[] {
+    const parts = text.split('\n');
+    const lines = parts.slice(0, -1).map((line) => `${line}\n`);
+    const last = parts[parts.length - 1];
+    return last ? [...lines, last] : lines;
+}
+
+function findSingleTaggedCodeCell(notebook: NotebookDocument, tag: string): NotebookCell | null {
+    const cells = notebook.cells.filter((cell) => {
+        const tags = cell.metadata?.tags;
+        return Array.isArray(tags) && tags.includes(tag);
+    });
+    return cells.length === 1 && cells[0].cell_type === 'code' ? cells[0] : null;
+}
+
+function normalizeBaselineCode(code: string): string | null {
+    const normalized = code.replace(/\r\n?/g, '\n');
+    if (!normalized.trim() || normalized.length > MAX_BASELINE_CODE_LENGTH) return null;
+    return normalized.endsWith('\n') ? normalized : `${normalized}\n`;
+}
+
+/**
+ * Puts the baseline into the solution cell and, when asked, turns on the submit cell.
+ * Templates without the tagged cells keep their generic starter.
+ */
+function applyBaseline(notebook: NotebookDocument, baseline: NotebookBaseline): void {
+    const code = normalizeBaselineCode(baseline.code);
+    const solutionCell = code ? findSingleTaggedCodeCell(notebook, COLAB_SOLUTION_TAG) : null;
+    if (!code || !solutionCell) return;
+
+    solutionCell.source = toSourceLines(`${SOLUTION_CELL_HEADER}${code}`);
+    if (!baseline.autoSubmit) return;
+
+    const submitCell = findSingleTaggedCodeCell(notebook, COLAB_SUBMIT_TAG);
+    if (submitCell) submitCell.source = toSourceLines(AUTO_SUBMIT_SOURCE);
+}
+
 export function injectLaunchTicket(
     template: NotebookDocument,
     launchTicket: string,
     apiBaseUrl: string,
+    baseline?: NotebookBaseline | null,
 ): NotebookDocument {
     if (!LAUNCH_TICKET_PATTERN.test(launchTicket)) {
         throw new ColabLaunchError('templateInvalid');
@@ -286,6 +346,7 @@ export function injectLaunchTicket(
         typeof bootstrapCell.source === 'string'
             ? replacePlaceholders(bootstrapCell.source)
             : bootstrapCell.source.map(replacePlaceholders);
+    if (baseline) applyBaseline(notebook, baseline);
 
     const serializedNotebook = JSON.stringify(notebook);
     if (

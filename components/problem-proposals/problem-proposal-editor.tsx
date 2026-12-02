@@ -126,6 +126,7 @@ const ASSET_ROLES: ProblemProposalAssetRole[] = [
     'GROUND_TRUTH',
     'EVALUATOR_SCRIPT',
     'SAMPLE_SUBMISSION',
+    'BASELINE_SCRIPT',
     'REFERENCE_SUBMISSION',
     'SUPPORTING_FILE',
 ];
@@ -1285,6 +1286,7 @@ export function ProblemProposalEditor({
                                 'GROUND_TRUTH',
                                 'EVALUATOR_SCRIPT',
                                 'SAMPLE_SUBMISSION',
+                                'BASELINE_SCRIPT',
                             ] as ProblemProposalAssetRole[]
                         ).map((role) => {
                             const present = (proposal?.assets ?? []).some(

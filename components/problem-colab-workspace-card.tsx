@@ -44,6 +44,8 @@ type ColabWorkspaceSession = {
 type ColabLaunchTicket = {
     ticket: string;
     expiresAt: string;
+    /** The problem's starter solution.py, when it has one. */
+    baselineCode?: string | null;
 };
 
 type CopyState = 'copied' | 'manual' | null;
@@ -69,16 +71,20 @@ function isColabLaunchTicket(value: unknown): value is ColabLaunchTicket {
         typeof candidate.ticket === 'string' &&
         /^[A-Za-z0-9_-]{43}$/.test(candidate.ticket) &&
         typeof candidate.expiresAt === 'string' &&
-        !Number.isNaN(Date.parse(candidate.expiresAt))
+        !Number.isNaN(Date.parse(candidate.expiresAt)) &&
+        (candidate.baselineCode == null || typeof candidate.baselineCode === 'string')
     );
 }
 
 export function ProblemColabWorkspaceCard({
     problemId,
     problemTitle,
+    isInOngoingCompetition = false,
 }: {
     problemId: number;
     problemTitle: string;
+    /** A running competition never submits on "Run all": submissions there are limited. */
+    isInOngoingCompetition?: boolean;
 }) {
     const { status } = useSession();
     const locale = useLocale();
@@ -222,6 +228,9 @@ export function ProblemColabWorkspaceCard({
                 template,
                 ticketPayload.ticket,
                 apiBaseUrl,
+                ticketPayload.baselineCode
+                    ? { code: ticketPayload.baselineCode, autoSubmit: !isInOngoingCompetition }
+                    : null,
             );
             setLaunchStage('drive');
             const fileId = await uploadPrivateNotebookToDrive(

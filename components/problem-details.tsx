@@ -1,7 +1,7 @@
 'use client';
 
 import type React from 'react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -90,6 +90,13 @@ import {
     validateProblemUploadFiles,
     type ProblemUploadValidationError,
 } from '@/lib/problem-upload';
+import {
+    isEvaluationType,
+    precheckSubmission,
+    submissionAcceptFor,
+    type PrecheckIssue,
+    type SubmissionFormat,
+} from '@/lib/submission-precheck';
 import { ProblemArticlesSection } from '@/components/articles/problem-articles-section';
 import type { ArticleSummary } from '@/lib/articles';
 import { ProblemAuthors } from '@/components/problem-authors';
@@ -204,6 +211,11 @@ export function ProblemDetails({
     const [submittedSubmission, setSubmittedSubmission] = useState<Submission | null>(null);
     const [uploadError, setUploadError] = useState<string | null>(null);
     const [fileValidationError, setFileValidationError] = useState<string | null>(null);
+    // T-04: issues found in the chosen file before upload; the student can still submit.
+    const [precheckIssues, setPrecheckIssues] = useState<PrecheckIssue[]>([]);
+    const [precheckRunning, setPrecheckRunning] = useState(false);
+    const precheckFileRef = useRef<File | null>(null);
+    const submissionFormatRef = useRef<Promise<SubmissionFormat | null> | null>(null);
     // Local list so we can append newly created submissions without a full page reload
     const [submissionPage, setSubmissionPage] = useState<Page<Submission> | null>(submissions);
     const [submissionsLoading, setSubmissionsLoading] = useState(false);
@@ -421,6 +433,44 @@ export function ProblemDetails({
         return `${tSubmissionStatus('uploadError')} ${error.fileName}: ${t('fileTypes')}; ${t('sourceFileTypes')}`;
     };
 
+    const evaluationType = isEvaluationType(problem.evaluationType) ? problem.evaluationType : null;
+
+    // The expected rows and IDs of a CSV problem, loaded once per page.
+    const loadSubmissionFormat = (): Promise<SubmissionFormat | null> => {
+        submissionFormatRef.current ??= (async () => {
+            try {
+                const response = await fetchApi(
+                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/problems/${encodeURIComponent(problem.id)}/submission-format`,
+                );
+                return response.status === 200
+                    ? ((await response.json()) as SubmissionFormat)
+                    : null;
+            } catch {
+                return null;
+            }
+        })();
+        return submissionFormatRef.current;
+    };
+
+    const runPrecheck = async (candidate: File) => {
+        precheckFileRef.current = candidate;
+        setPrecheckIssues([]);
+        if (!evaluationType) return;
+        setPrecheckRunning(true);
+        try {
+            const format =
+                evaluationType === 'CSV' && status === 'authenticated'
+                    ? await loadSubmissionFormat()
+                    : null;
+            const issues = await precheckSubmission(candidate, evaluationType, format);
+            if (precheckFileRef.current === candidate) setPrecheckIssues(issues);
+        } catch (error) {
+            console.error('[Precheck] Unable to check the submission file:', error);
+        } finally {
+            if (precheckFileRef.current === candidate) setPrecheckRunning(false);
+        }
+    };
+
     const selectSubmissionFile = (candidate: File) => {
         const validationError = validateProblemUploadFiles(candidate, sourceFile);
         if (validationError) {
@@ -430,6 +480,7 @@ export function ProblemDetails({
 
         setFile(candidate);
         setFileValidationError(null);
+        void runPrecheck(candidate);
 
         // Selecting a valid artifact is the first strong signal that work has started.
         try {
@@ -613,6 +664,8 @@ export function ProblemDetails({
             // Clear file selections and reset inputs
             setFile(null);
             setSourceFile(null);
+            precheckFileRef.current = null;
+            setPrecheckIssues([]);
             const fileInput = document.getElementById('dropzone-file') as HTMLInputElement;
             if (fileInput) fileInput.value = '';
             const srcInput = document.getElementById('source-file') as HTMLInputElement;
@@ -1610,7 +1663,10 @@ export function ProblemDetails({
                                                     <input
                                                         id="dropzone-file"
                                                         type="file"
-                                                        accept={SUBMISSION_FILE_ACCEPT}
+                                                        accept={submissionAcceptFor(
+                                                            evaluationType,
+                                                            SUBMISSION_FILE_ACCEPT,
+                                                        )}
                                                         className="sr-only"
                                                         onChange={handleFileChange}
                                                         aria-describedby="submission-file-constraints problem-upload-size-limit"
@@ -1717,6 +1773,35 @@ export function ProblemDetails({
                                             {fileValidationError}
                                         </div>
                                     )}
+                                    {precheckRunning && (
+                                        <p
+                                            className="text-sm text-[var(--platform-ink-muted)]"
+                                            role="status"
+                                        >
+                                            {t('precheck.checking')}
+                                        </p>
+                                    )}
+                                    {precheckIssues.length > 0 && (
+                                        <div
+                                            className="border border-amber-700/40 bg-amber-400/15 px-3 py-3 text-sm leading-6 text-[var(--platform-ink)]"
+                                            role="alert"
+                                        >
+                                            <p className="font-semibold">{t('precheck.title')}</p>
+                                            <ul className="mt-1 list-disc space-y-1 ps-5">
+                                                {precheckIssues.map((issue) => {
+                                                    const { code, ...values } = issue;
+                                                    return (
+                                                        <li key={code}>
+                                                            {t(`precheck.issues.${code}`, values)}
+                                                        </li>
+                                                    );
+                                                })}
+                                            </ul>
+                                            <p className="mt-2 text-xs text-[var(--platform-ink-muted)]">
+                                                {t('precheck.hint')}
+                                            </p>
+                                        </div>
+                                    )}
                                     {status !== 'authenticated' ? (
                                         <>
                                             <p className="text-xs leading-5 text-[var(--platform-ink-muted)]">
@@ -1741,7 +1826,11 @@ export function ProblemDetails({
                                             loading={uploading}
                                         >
                                             <UploadIcon className="me-2 h-4 w-4" />
-                                            {uploading ? t('uploading') : t('uploadAndEvaluate')}
+                                            {uploading
+                                                ? t('uploading')
+                                                : precheckIssues.length > 0
+                                                  ? t('precheck.submitAnyway')
+                                                  : t('uploadAndEvaluate')}
                                         </Button>
                                     )}
                                 </CardContent>
@@ -1765,6 +1854,7 @@ export function ProblemDetails({
                                 <ProblemColabWorkspaceCard
                                     problemId={problem.id}
                                     problemTitle={problem.title}
+                                    isInOngoingCompetition={Boolean(problem.isInOngoingCompetition)}
                                 />
                             </div>
                         </aside>
