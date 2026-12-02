@@ -120,6 +120,15 @@ function examples(values: Iterable<string>): string {
     return [...values].slice(0, EXAMPLE_COUNT).join(', ');
 }
 
+/** A column naming each row's task (ONIA's "subtaskID"), so an id may appear once per task. */
+const TASK_COLUMN = /subtask/i;
+
+function countValues(values: string[]): Map<string, number> {
+    const counts = new Map<string, number>();
+    for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+    return counts;
+}
+
 function isNumber(value: string): boolean {
     return value.trim() !== '' && Number.isFinite(Number(value));
 }
@@ -164,14 +173,21 @@ export function checkCsv(text: string, format: SubmissionFormat | null): Prechec
 
     if (idIndex >= 0) {
         const ids = data.map((cells) => (cells[idIndex] ?? '').trim());
-        const seen = new Set<string>();
-        const duplicate = ids.find((id) => (seen.has(id) ? true : (seen.add(id), false)));
-        if (duplicate !== undefined) issues.push({ code: 'duplicateIds', id: duplicate });
 
         if (format?.ids) {
-            const expected = new Set(format.ids.map((id) => id.trim()));
-            const missing = [...expected].filter((id) => !seen.has(id));
-            const unknown = [...seen].filter((id) => !expected.has(id));
+            // Compare how often each id occurs, not only whether it occurs: in a file with a row
+            // per task, the same id appears once per task, as often as in the ground truth.
+            const found = countValues(ids);
+            const expected = countValues(format.ids.map((id) => id.trim()));
+            const duplicate = ids.find(
+                (id) => expected.has(id) && (found.get(id) ?? 0) > (expected.get(id) ?? 0),
+            );
+            if (duplicate !== undefined) issues.push({ code: 'duplicateIds', id: duplicate });
+
+            const missing = [...expected]
+                .filter(([id, count]) => (found.get(id) ?? 0) < count)
+                .map(([id]) => id);
+            const unknown = [...found.keys()].filter((id) => !expected.has(id));
             if (missing.length > 0) {
                 issues.push({
                     code: 'missingIds',
@@ -186,6 +202,23 @@ export function checkCsv(text: string, format: SubmissionFormat | null): Prechec
                     examples: examples(unknown),
                 });
             }
+        } else if (!TASK_COLUMN.test(header[idIndex])) {
+            // Without the ground truth, an id may still repeat once per task. When the id column
+            // is the task column itself (ONIA's "subtaskID" first), repeats are expected.
+            const taskIndex = header.findIndex(
+                (cell, index) => index !== idIndex && TASK_COLUMN.test(cell),
+            );
+            const keys =
+                taskIndex >= 0
+                    ? data.map(
+                          (cells, row) => `${(cells[taskIndex] ?? '').trim()}\u0000${ids[row]}`,
+                      )
+                    : ids;
+            const seen = new Set<string>();
+            const repeated = keys.findIndex((key) =>
+                seen.has(key) ? true : (seen.add(key), false),
+            );
+            if (repeated >= 0) issues.push({ code: 'duplicateIds', id: ids[repeated] });
         }
     }
 
