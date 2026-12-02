@@ -596,6 +596,7 @@ export async function getPublishedArticles({
     problemId,
     authorId,
     locale,
+    sort,
 }: {
     page?: number;
     size?: number;
@@ -603,6 +604,11 @@ export async function getPublishedArticles({
     problemId?: number;
     authorId?: string;
     locale?: Locale;
+    /**
+     * `updated` (the API default) lists the most recently updated article first.
+     * `published` lists the most recently published first, so edits don't reorder it.
+     */
+    sort?: 'updated' | 'published';
 } = {}): Promise<ArticlePage> {
     const url = apiUrl('/articles');
     url.searchParams.set('page', String(Math.max(0, page)));
@@ -610,6 +616,7 @@ export async function getPublishedArticles({
     if (kind) url.searchParams.set('kind', kind);
     if (problemId != null) url.searchParams.set('problemId', String(problemId));
     if (authorId) url.searchParams.set('authorId', authorId);
+    if (sort) url.searchParams.set('sort', sort);
 
     // Publication and withdrawal are moderation decisions. Until the backend
     // can trigger on-demand Next.js invalidation, do not retain a public
