@@ -25,7 +25,8 @@ export type ProblemProposalAssetRole =
     | 'EVALUATOR_SCRIPT'
     | 'SAMPLE_SUBMISSION'
     | 'REFERENCE_SUBMISSION'
-    | 'SUPPORTING_FILE';
+    | 'SUPPORTING_FILE'
+    | 'BASELINE_SCRIPT';
 
 export type ProblemProposalAssetVisibility = 'PUBLIC_AFTER_APPROVAL' | 'REVIEWERS_ONLY';
 
@@ -214,13 +215,17 @@ export const PROBLEM_PROPOSAL_ASSET_VISIBILITY: Record<
     SAMPLE_SUBMISSION: 'REVIEWERS_ONLY',
     REFERENCE_SUBMISSION: 'REVIEWERS_ONLY',
     SUPPORTING_FILE: 'PUBLIC_AFTER_APPROVAL',
+    // The baseline becomes the starter code in every student's Colab notebook.
+    BASELINE_SCRIPT: 'PUBLIC_AFTER_APPROVAL',
 };
 
 export function problemProposalAssetAccept(
     role: ProblemProposalAssetRole,
     evaluationType: ProblemProposalEvaluationType,
 ): string {
-    if (role === 'EVALUATOR_SCRIPT') return '.py,text/x-python,text/plain';
+    if (role === 'EVALUATOR_SCRIPT' || role === 'BASELINE_SCRIPT') {
+        return '.py,text/x-python,text/plain';
+    }
     if (role === 'GROUND_TRUTH') return '.csv,.txt,.json,.zip';
     if (role === 'PUBLIC_DATASET') return '.zip,.csv,.txt,.json';
     if (role === 'SUPPORTING_FILE') {
@@ -295,6 +300,7 @@ def compute_scores(predictions_df, ground_truth_df):
             SAMPLE_SUBMISSION: 25 * 1024 * 1024,
             REFERENCE_SUBMISSION: 100 * 1024 * 1024,
             SUPPORTING_FILE: 25 * 1024 * 1024,
+            BASELINE_SCRIPT: 64 * 1024,
         },
     },
 };

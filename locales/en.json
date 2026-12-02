@@ -1,9 +1,9 @@
 {
     "seo": {
         "home": {
-            "title": "MLCompete - Machine Learning Competition Platform",
-            "description": "Evaluate your machine learning models and compete with others in exciting challenges. Join our community of data scientists and ML enthusiasts.",
-            "keywords": "machine learning, ML competition, data science, AI challenges, model evaluation"
+            "title": "ONIA 2027 practice | MLCompete, the Romanian AI Olympiad platform",
+            "description": "Practise for the Romanian National Olympiad in Artificial Intelligence (ONIA) on real machine learning problems, scored automatically. Free, from your first model to the national team.",
+            "keywords": "ONIA, AI olympiad, Romanian olympiad, olympiad practice, machine learning, ML problems, AI for students"
         },
         "problems": {
             "title": "Problems - MLCompete",
@@ -515,6 +515,20 @@
         "title": "MLCompete",
         "subtitle": "Explore and solve machine learning challenges. Test your models and climb the leaderboard.",
         "ctaExplore": "Explore Problems",
+        "oniaTitle": "Prepare for ONIA {season}",
+        "oniaSubtitle": "Real machine learning problems, scored automatically and explained in Romanian. Free, from your first model to the national team.",
+        "ctaPractice": "Start practising",
+        "entryPathsLabel": "Choose your path",
+        "oniaStages": {
+            "local": "local stage",
+            "county": "county stage",
+            "national": "national stage"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season} {stage}: {days, plural, one {tomorrow} other {in # days}}",
+            "month": "ONIA {season} {stage}: in {month}",
+            "today": "The ONIA {season} {stage} is today. Good luck!"
+        },
         "platformTitle": "Your Machine Learning Platform",
         "platformSubtitle": "Join our community and participate in exciting competitions"
     },
@@ -635,6 +649,32 @@
         "loginToSubmit": "Sign in to upload a submission.",
         "loginForUpload": "Sign in to upload",
         "uploadAndEvaluate": "Submit for evaluation",
+        "precheck": {
+            "checking": "Checking the file…",
+            "title": "We found problems in the file",
+            "hint": "Fix them and choose the file again. If you're sure it's fine, you can still submit it.",
+            "submitAnyway": "Submit anyway",
+            "issues": {
+                "spreadsheet": "This looks like an Excel file. Save the table as CSV, for example with df.to_csv('submission.csv', index=False).",
+                "notUtf8": "The file isn't saved as UTF-8. Save it as \"CSV UTF-8\" or write it with pandas.",
+                "notZip": "The file isn't a ZIP archive.",
+                "notNpy": "The file isn't a NumPy .npy file. Save it with np.save('submission.npy', predictions).",
+                "invalidJson": "The file isn't valid JSON.",
+                "noRows": "The file has no prediction rows.",
+                "semicolonDelimiter": "The columns are separated by \";\" or tabs. Use commas, for example with df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "The first row holds values, not column names. Add the header row.",
+                "indexColumn": "The first column ({column}) looks like the pandas index. Write the file with index=False.",
+                "duplicateColumns": "The column \"{column}\" appears twice.",
+                "raggedRow": "Row {row} has {actual} values instead of {expected}.",
+                "missingIdColumn": "The \"{column}\" ID column is missing.",
+                "duplicateIds": "The ID {id} appears more than once.",
+                "rowCount": "The file has {actual, plural, one {# prediction row} other {# prediction rows}}, but the problem expects {expected}.",
+                "missingIds": "{count, plural, one {# test ID is} other {# test IDs are}} missing, for example {examples}.",
+                "unknownIds": "{count, plural, one {# ID is} other {# IDs are}} not in the test set, for example {examples}. Did you predict for train.csv?",
+                "emptyValues": "{count, plural, one {# value is} other {# values are}} missing (the first on row {row}).",
+                "wrongExtension": "The problem expects a .{expected} file, and the chosen file is .{actual}."
+            }
+        },
         "uploading": "Uploading...",
         "uploadFailed": "Upload failed",
         "info": "Info",
@@ -992,6 +1032,21 @@
         "downloadSubmission": "Download Submission",
         "downloadSource": "Download Source",
         "evaluationMessage": "Evaluation Message",
+        "hints": {
+            "title": "What this means and how to fix it",
+            "indexColumn": "The file contains the pandas index (\"Unnamed: 0\"). Write it with index=False.",
+            "missingColumn": "The evaluator can't find the \"{column}\" column. Check the column names in the statement or the sample file.",
+            "emptyFile": "The evaluator found no predictions in the file. Check that you saved the predictions before uploading.",
+            "encoding": "The file isn't UTF-8. Save it as \"CSV UTF-8\" or write it with pandas.",
+            "tooLarge": "The file is too large. Submit only the columns the statement asks for.",
+            "zip": "The ZIP archive is empty or damaged. Create it again with the files the statement asks for.",
+            "csvFormat": "The file can't be read as CSV: some rows have a different number of columns. Check the separator (comma) and the quotes.",
+            "nonNumeric": "A column that must hold numbers contains text. Check that the values use the required format and that none are missing.",
+            "rowCount": "The number of predictions doesn't match the test set. Submit one prediction per row of the test file.",
+            "nan": "The file contains missing values (NaN). Fill them in before submitting.",
+            "duplicates": "Some IDs appear more than once. Keep one row per ID.",
+            "timeout": "The evaluation took too long. Try again, and if it happens again, ask in the problem's questions section."
+        },
         "stdout": "Standard Output",
         "stderr": "Standard Error",
         "noOutput": "No output",
@@ -1515,7 +1570,33 @@
         },
         "completeSubtitle": "You're all set. Solve a problem to get your first score.",
         "solveFirstProblem": "Solve your first problem",
-        "continueWithProblem": "Continue with this problem"
+        "continueWithProblem": "Continue with this problem",
+        "paths": {
+            "title": "How do you want to start?",
+            "subtitle": "Pick the path that fits you. The others stay one click away, on the home page.",
+            "opensInNewTab": "(opens in a new tab)",
+            "BEGINNER": {
+                "title": "Beginner",
+                "description": "You haven't trained a model yet. Problem 0 guides you step by step, in Google Colab, to your first score."
+            },
+            "INTERMEDIATE": {
+                "title": "Intermediate",
+                "description": "You've solved machine learning problems before. Practise on the ONIA 2026 local stage problems."
+            },
+            "ADVANCED": {
+                "title": "Advanced",
+                "description": "You're preparing for the national team or IOAI. Enter the advanced arena and review the theory in the syllabus."
+            },
+            "links": {
+                "firstProblem": "Start with Problem 0",
+                "easyProblems": "Solve an easy problem",
+                "academyPython": "New to Python? Start with the AI Academy",
+                "oniaLocalSet": "Local stage problems",
+                "learningPlan": "The learning plan",
+                "advancedArena": "Enter the advanced arena",
+                "syllabus": "The ONIA syllabus"
+            }
+        }
     },
     "profileCompletion": {
         "incomplete": "Incomplete",
@@ -2362,6 +2443,10 @@
                 "SAMPLE_SUBMISSION": {
                     "title": "Sample submission",
                     "description": "A private validation example that must match the selected submission format. It is deleted automatically after review and is never published."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Colab baseline",
+                    "description": "A Python solution.py with a main(dataset_path, output_path) function that trains a simple model and writes the submission file (for example submission.csv). Once approved, it becomes the starter code in every participant's Colab notebook."
                 },
                 "REFERENCE_SUBMISSION": {
                     "title": "Reference submission (optional)",

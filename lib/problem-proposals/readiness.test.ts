@@ -58,7 +58,7 @@ const validation: ProblemProposalValidationRun = {
 };
 
 describe('problem proposal readiness', () => {
-    it('requires only the four backend-required file roles', () => {
+    it('requires only the five backend-required file roles', () => {
         const result = buildProblemProposalReadiness(
             draft,
             [
@@ -66,6 +66,7 @@ describe('problem proposal readiness', () => {
                 asset('GROUND_TRUTH'),
                 asset('EVALUATOR_SCRIPT'),
                 asset('SAMPLE_SUBMISSION'),
+                asset('BASELINE_SCRIPT'),
             ],
             validation,
             12,
@@ -80,6 +81,23 @@ describe('problem proposal readiness', () => {
             scoring: true,
             ready: true,
         });
+    });
+
+    it('is not ready without the Colab baseline', () => {
+        const result = buildProblemProposalReadiness(
+            draft,
+            [
+                asset('PUBLIC_DATASET'),
+                asset('GROUND_TRUTH'),
+                asset('EVALUATOR_SCRIPT'),
+                asset('SAMPLE_SUBMISSION'),
+            ],
+            validation,
+            12,
+            7,
+        );
+
+        expect(result).toMatchObject({ files: false, ready: false });
     });
 
     it('does not count an unconfirmed upload or an old validation', () => {

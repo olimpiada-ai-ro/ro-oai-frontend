@@ -1,9 +1,9 @@
 {
     "seo": {
         "home": {
-            "title": "MLCompete - Platformă de Competiții Machine Learning",
-            "description": "Evaluează-ți modelele de machine learning și concurează cu alții în provocări captivante. Alătură-te comunității noastre de data scientists și entuziaști ML.",
-            "keywords": "machine learning, competiție ML, știința datelor, provocări IA, evaluare modele"
+            "title": "Pregătire pentru ONIA 2027 | MLCompete, platforma Olimpiadei de Inteligență Artificială",
+            "description": "Exersează pentru Olimpiada Națională de Inteligență Artificială (ONIA) pe probleme reale de machine learning, evaluate automat. Gratuit, în română, de la primul tău model până la Lot.",
+            "keywords": "ONIA, olimpiada de inteligență artificială, olimpiadă, pregătire olimpiadă, machine learning, probleme ML, inteligență artificială pentru elevi"
         },
         "problems": {
             "title": "Probleme - MLCompete",
@@ -515,6 +515,20 @@
         "title": "MLCompete",
         "subtitle": "Învață prin practică: antrenează modele, rezolvă provocări reale și urcă în clasament.",
         "ctaExplore": "Explorează problemele",
+        "oniaTitle": "Pregătește-te pentru ONIA {season}",
+        "oniaSubtitle": "Probleme reale de machine learning, evaluate automat și explicate în română. Gratuit, de la primul tău model până la Lot.",
+        "ctaPractice": "Începe să exersezi",
+        "entryPathsLabel": "Alege-ți drumul",
+        "oniaStages": {
+            "local": "Etapa locală",
+            "county": "Etapa județeană",
+            "national": "Etapa națională"
+        },
+        "oniaCountdown": {
+            "days": "{stage} ONIA {season}: {days, plural, one {mâine} few {în # zile} other {în # de zile}}",
+            "month": "{stage} ONIA {season}: în {month}",
+            "today": "{stage} ONIA {season} este azi. Succes!"
+        },
         "platformTitle": "Platforma ta de machine learning",
         "platformSubtitle": "Alătură-te comunității noastre și participă la competiții captivante"
     },
@@ -635,6 +649,32 @@
         "loginToSubmit": "Autentifică-te pentru a încărca o trimitere.",
         "loginForUpload": "Autentificare pentru încărcare",
         "uploadAndEvaluate": "Trimite pentru evaluare",
+        "precheck": {
+            "checking": "Verific fișierul…",
+            "title": "Am găsit probleme în fișier",
+            "hint": "Corectează-le și alege din nou fișierul. Dacă ești sigur că e bun, îl poți trimite oricum.",
+            "submitAnyway": "Trimite oricum",
+            "issues": {
+                "spreadsheet": "Acesta pare un fișier Excel. Salvează tabelul ca CSV, de exemplu cu df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Fișierul nu este salvat în UTF-8. Salvează-l ca „CSV UTF-8” sau scrie-l cu pandas.",
+                "notZip": "Fișierul nu este o arhivă ZIP.",
+                "notNpy": "Fișierul nu este un fișier NumPy .npy. Salvează-l cu np.save('submission.npy', predictii).",
+                "invalidJson": "Fișierul nu este un JSON valid.",
+                "noRows": "Fișierul nu are niciun rând cu predicții.",
+                "semicolonDelimiter": "Coloanele sunt separate prin „;” sau tab. Folosește virgula, de exemplu cu df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Primul rând conține valori, nu numele coloanelor. Adaugă rândul cu numele coloanelor.",
+                "indexColumn": "Prima coloană ({column}) pare indexul din pandas. Scrie fișierul cu index=False.",
+                "duplicateColumns": "Coloana „{column}” apare de două ori.",
+                "raggedRow": "Rândul {row} are {actual} valori în loc de {expected}.",
+                "missingIdColumn": "Lipsește coloana „{column}” cu ID-urile.",
+                "duplicateIds": "ID-ul {id} apare de mai multe ori.",
+                "rowCount": "Fișierul are {actual, plural, one {un rând} few {# rânduri} other {# de rânduri}} cu predicții, dar problema așteaptă {expected}.",
+                "missingIds": "{count, plural, one {Lipsește un ID} few {Lipsesc # ID-uri} other {Lipsesc # de ID-uri}} din setul de test, de exemplu {examples}.",
+                "unknownIds": "{count, plural, one {Un ID nu este} few {# ID-uri nu sunt} other {# de ID-uri nu sunt}} în setul de test, de exemplu {examples}. Ai prezis pentru train.csv?",
+                "emptyValues": "{count, plural, one {O valoare lipsește} few {# valori lipsesc} other {# de valori lipsesc}} (prima pe rândul {row}).",
+                "wrongExtension": "Problema așteaptă un fișier .{expected}, iar fișierul ales este .{actual}."
+            }
+        },
         "uploading": "Se încarcă...",
         "uploadFailed": "Încărcarea a eșuat",
         "info": "Info",
@@ -945,6 +985,21 @@
         "downloadSubmission": "Descarcă Soluția",
         "downloadSource": "Descarcă Sursa",
         "evaluationMessage": "Mesaj Evaluare",
+        "hints": {
+            "title": "Ce înseamnă și cum repari",
+            "indexColumn": "Fișierul conține indexul din pandas („Unnamed: 0”). Scrie-l cu index=False.",
+            "missingColumn": "Evaluatorul nu găsește coloana „{column}”. Verifică numele coloanelor în enunț sau în fișierul exemplu.",
+            "emptyFile": "Evaluatorul nu a găsit nicio predicție în fișier. Verifică dacă ai salvat predicțiile înainte să încarci fișierul.",
+            "encoding": "Fișierul nu este în UTF-8. Salvează-l ca „CSV UTF-8” sau scrie-l cu pandas.",
+            "tooLarge": "Fișierul este prea mare. Trimite doar coloanele cerute în enunț.",
+            "zip": "Arhiva ZIP este goală sau deteriorată. Creeaz-o din nou cu fișierele cerute în enunț.",
+            "csvFormat": "Fișierul nu poate fi citit ca CSV: unele rânduri au alt număr de coloane. Verifică separatorul (virgula) și ghilimelele.",
+            "nonNumeric": "O coloană care trebuie să conțină numere conține text. Verifică dacă ai trimis valorile în formatul cerut și dacă lipsesc valori.",
+            "rowCount": "Numărul de predicții nu se potrivește cu setul de test. Trimite câte o predicție pentru fiecare rând din fișierul de test.",
+            "nan": "Fișierul conține valori lipsă (NaN). Completează-le înainte să trimiți.",
+            "duplicates": "Unele ID-uri apar de mai multe ori. Păstrează un singur rând pentru fiecare ID.",
+            "timeout": "Evaluarea a durat prea mult. Încearcă din nou, iar dacă se repetă, întreabă în secțiunea de întrebări a problemei."
+        },
         "stdout": "Ieșire Standard",
         "stderr": "Erori Standard",
         "noOutput": "Fără ieșire",
@@ -1529,7 +1584,33 @@
         },
         "completeSubtitle": "Totul e pregătit. Rezolvă o problemă ca să obții primul tău scor.",
         "solveFirstProblem": "Rezolvă prima problemă",
-        "continueWithProblem": "Continuă cu această problemă"
+        "continueWithProblem": "Continuă cu această problemă",
+        "paths": {
+            "title": "Cum vrei să începi?",
+            "subtitle": "Alege drumul potrivit pentru tine. Celelalte rămân la un clic distanță, pe pagina principală.",
+            "opensInNewTab": "(se deschide într-o filă nouă)",
+            "BEGINNER": {
+                "title": "Începător",
+                "description": "N-ai antrenat încă un model. Problema 0 te ghidează pas cu pas, în Google Colab, până la primul tău scor."
+            },
+            "INTERMEDIATE": {
+                "title": "Intermediar",
+                "description": "Ai mai rezolvat probleme de machine learning. Exersează pe problemele de la Etapa Locală ONIA 2026."
+            },
+            "ADVANCED": {
+                "title": "Avansat",
+                "description": "Te pregătești pentru Lot sau pentru IOAI. Intră în arena avansată și recapitulează teoria din programă."
+            },
+            "links": {
+                "firstProblem": "Începe cu Problema 0",
+                "easyProblems": "Rezolvă o problemă ușoară",
+                "academyPython": "Nu ai mai scris Python? Începe cu Academia AI",
+                "oniaLocalSet": "Problemele de la Etapa Locală",
+                "learningPlan": "Planul de învățare",
+                "advancedArena": "Intră în arena avansată",
+                "syllabus": "Programa ONIA"
+            }
+        }
     },
     "profileCompletion": {
         "incomplete": "Incomplet",
@@ -2362,6 +2443,10 @@
                 "SAMPLE_SUBMISSION": {
                     "title": "Trimitere exemplu",
                     "description": "Un exemplu privat pentru validare, în formatul de trimitere selectat. Este șters automat după review și nu este publicat."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Baseline pentru Colab",
+                    "description": "Un fișier Python solution.py cu o funcție main(dataset_path, output_path) care antrenează un model simplu și scrie fișierul de trimitere (de exemplu submission.csv). După aprobare, devine codul de pornire din notebook-ul Colab al fiecărui participant."
                 },
                 "REFERENCE_SUBMISSION": {
                     "title": "Trimitere de referință (opțională)",

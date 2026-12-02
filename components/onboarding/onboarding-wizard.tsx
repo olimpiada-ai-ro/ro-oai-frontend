@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -9,7 +9,14 @@ import { WizardProgress } from './wizard-progress';
 import { ProfileSetupStep } from './profile-setup-step';
 import { InstitutionSelectionStep } from './institution-selection-step';
 import { UserProfile, MembershipRequest } from '@/lib/types';
-import { getMyMembershipRequests, updateOnboardingDismissed, updateUserProfile } from '@/lib/api';
+import {
+    fetchApi,
+    getMyMembershipRequests,
+    updateOnboardingDismissed,
+    updateUserProfile,
+} from '@/lib/api';
+import { getPracticePaths, savePracticeLevel, type PracticePath } from '@/lib/practice-paths';
+import { PracticePathChooser } from './practice-path-chooser';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import {
     isOnboardingProfileComplete,
@@ -34,6 +41,8 @@ interface OnboardingWizardProps {
     userProfile: UserProfile;
     onDismiss: () => void;
     onProfileRefresh?: () => Promise<void>;
+    /** The published Problem 0 (T-02); the beginner path starts there. */
+    firstProblemId?: number | null;
 }
 
 interface OnboardingWizardState {
@@ -53,6 +62,7 @@ export function OnboardingWizard({
     userProfile,
     onDismiss,
     onProfileRefresh,
+    firstProblemId = null,
 }: OnboardingWizardProps) {
     // GTM tracking hook
     const { trackOnboarding } = useGTMTracker();
@@ -316,11 +326,20 @@ export function OnboardingWizard({
         }
     };
 
+    const practicePaths = useMemo(() => getPracticePaths(firstProblemId), [firstProblemId]);
+
     const handleCompleteAction = async () => {
         await handleDismiss();
         if (!isOnProblemPage) {
             router.push({ pathname: '/problems', query: { difficulty: 'Easy' } });
         }
+    };
+
+    // The end of onboarding (T-05): save the chosen path, then take its first step.
+    const handleChoosePath = async (path: PracticePath) => {
+        void savePracticeLevel(path.level, fetchApi);
+        await handleDismiss();
+        router.push(path.primary.href);
     };
 
     if (!state.isVisible) return null;
@@ -387,28 +406,36 @@ export function OnboardingWizard({
 
                     {state.currentStep === 'complete' && (
                         <div
-                            className="flex flex-col gap-4 border border-[var(--platform-line-strong)] bg-[var(--platform-citron)] p-5 text-[var(--platform-on-accent)] sm:flex-row sm:items-center sm:justify-between"
-                            role="status"
-                            aria-live="polite"
+                            className={
+                                isOnProblemPage
+                                    ? 'flex flex-col gap-4 border border-[var(--platform-line-strong)] bg-[var(--platform-citron)] p-5 text-[var(--platform-on-accent)] sm:flex-row sm:items-center sm:justify-between'
+                                    : 'flex flex-col gap-4 border border-[var(--platform-line-strong)] bg-[var(--platform-citron)] p-5 text-[var(--platform-on-accent)]'
+                            }
                         >
-                            <div>
+                            <div role="status" aria-live="polite">
                                 <p className="font-bold">{t('welcome')}</p>
                                 <p className="mt-1 text-sm leading-6 opacity-80">
                                     {t('completeSubtitle')}
                                 </p>
                             </div>
-                            <Button
-                                type="button"
-                                onClick={handleCompleteAction}
-                                disabled={state.isDismissing}
-                                className="min-h-11 shrink-0 rounded-none bg-[var(--platform-violet-strong)] px-5 text-white shadow-none hover:bg-[var(--platform-violet)] dark:text-[var(--platform-on-accent)]"
-                            >
-                                {state.isDismissing
-                                    ? tCommon('saving')
-                                    : isOnProblemPage
-                                      ? t('continueWithProblem')
-                                      : t('solveFirstProblem')}
-                            </Button>
+                            {isOnProblemPage ? (
+                                <Button
+                                    type="button"
+                                    onClick={handleCompleteAction}
+                                    disabled={state.isDismissing}
+                                    className="min-h-11 shrink-0 rounded-none bg-[var(--platform-violet-strong)] px-5 text-white shadow-none hover:bg-[var(--platform-violet)] dark:text-[var(--platform-on-accent)]"
+                                >
+                                    {state.isDismissing
+                                        ? tCommon('saving')
+                                        : t('continueWithProblem')}
+                                </Button>
+                            ) : (
+                                <PracticePathChooser
+                                    paths={practicePaths}
+                                    busy={state.isDismissing}
+                                    onChoose={handleChoosePath}
+                                />
+                            )}
                         </div>
                     )}
                 </div>

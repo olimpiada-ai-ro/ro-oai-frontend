@@ -28,6 +28,8 @@ import { HomeArticlesSection } from '@/components/home-articles-section';
 import { LearningMaterialsCTA } from '@/components/learning-materials-cta';
 import { HomeBoundaryRefresh } from '@/components/home-boundary-refresh';
 import { platformDisplay, platformSans } from '@/lib/platform-fonts';
+import { getUpcomingOniaStage, ONIA_SEASON, parseOniaStageDates } from '@/lib/onia-calendar';
+import { getPracticePaths, parseFirstProblemId } from '@/lib/practice-paths';
 import type { ArticleSummary } from '@/lib/articles';
 
 type HomeContentProps = {
@@ -56,6 +58,7 @@ export async function HomeContent({
     articlesUnavailable,
 }: HomeContentProps) {
     const t = await getTranslations();
+    const tPaths = await getTranslations('onboarding.paths');
     const now = new Date();
     const serverNow = now.toISOString();
     // Only time-boxed rounds take over the hero; long training contests stay in the preview.
@@ -155,6 +158,35 @@ export async function HomeContent({
         };
     });
 
+    // T-01: outside competition mode the hero leads with the next ONIA stage.
+    const upcomingStage = getUpcomingOniaStage(
+        now,
+        parseOniaStageDates(process.env.ONIA_STAGE_DATES),
+    );
+    const leadsWithOnia = !isCompetitionMode && upcomingStage !== null;
+    let oniaCountdown: string | null = null;
+    if (upcomingStage) {
+        const stage = t(`hero.oniaStages.${upcomingStage.key}`);
+        oniaCountdown =
+            upcomingStage.daysLeft === null
+                ? t('hero.oniaCountdown.month', {
+                      stage,
+                      season: ONIA_SEASON,
+                      month: new Intl.DateTimeFormat(locale, {
+                          month: 'long',
+                          timeZone: 'UTC',
+                      }).format(upcomingStage.month),
+                  })
+                : upcomingStage.daysLeft === 0
+                  ? t('hero.oniaCountdown.today', { stage, season: ONIA_SEASON })
+                  : t('hero.oniaCountdown.days', {
+                        stage,
+                        season: ONIA_SEASON,
+                        days: upcomingStage.daysLeft,
+                    });
+    }
+    const practicePaths = getPracticePaths(parseFirstProblemId(process.env.FIRST_PROBLEM_ID));
+
     const primaryHref = primaryOngoingCompetition
         ? `/competitions/${primaryOngoingCompetition.id}`
         : isCompetitionMode
@@ -166,7 +198,7 @@ export async function HomeContent({
             : t('competitions.details.join')
         : isCompetitionMode
           ? t('competitions.home.viewAll')
-          : t('hero.ctaExplore');
+          : t('hero.ctaPractice');
     const secondaryHref = isCompetitionMode
         ? primaryOngoingCompetition
             ? '/competitions'
@@ -191,9 +223,11 @@ export async function HomeContent({
 
             <HeroSection
                 ariaLabel={t('accessibility.heroSection')}
-                eyebrow={t('hero.platformTitle')}
-                title={t('hero.title')}
-                subtitle={t('hero.subtitle')}
+                eyebrow={leadsWithOnia && oniaCountdown ? oniaCountdown : t('hero.platformTitle')}
+                title={
+                    leadsWithOnia ? t('hero.oniaTitle', { season: ONIA_SEASON }) : t('hero.title')
+                }
+                subtitle={leadsWithOnia ? t('hero.oniaSubtitle') : t('hero.subtitle')}
                 primaryLabel={primaryLabel}
                 primaryHref={primaryHref}
                 secondaryLabel={secondaryLabel}
@@ -221,25 +255,13 @@ export async function HomeContent({
 
             {!isCompetitionMode && (
                 <HomeJourney
-                    ariaLabel={t('hero.platformTitle')}
+                    ariaLabel={t('hero.entryPathsLabel')}
                     locale={locale}
-                    steps={[
-                        {
-                            href: '/roadmap',
-                            title: t('roadmap.title'),
-                            description: t('roadmap.description'),
-                        },
-                        {
-                            href: '/problems',
-                            title: t('problems.latestProblems'),
-                            description: t('problems.latestSubtitle'),
-                        },
-                        {
-                            href: '/competitions',
-                            title: t('competitions.list.title'),
-                            description: t('competitions.list.subtitle'),
-                        },
-                    ]}
+                    steps={practicePaths.map((path) => ({
+                        href: path.primary.href,
+                        title: tPaths(`${path.level}.title`),
+                        description: tPaths(`${path.level}.description`),
+                    }))}
                 />
             )}
 
