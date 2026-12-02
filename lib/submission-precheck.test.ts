@@ -126,4 +126,63 @@ describe('submission precheck', () => {
             precheckSubmission(file('s.csv', 'id,label\n1,0\n1,1\n'), 'CSV', null),
         ).resolves.toEqual([{ code: 'duplicateIds', id: '1' }]);
     });
+
+    // ONIA problems put every task in one file: the same id repeats once per task, exactly as
+    // often as in the ground truth ("GLOBAL" rows, or a museum id that is also a task number).
+    it('accepts ids that repeat once per task, as in the ground truth', async () => {
+        const format: SubmissionFormat = {
+            idColumn: 'id',
+            rowCount: 4,
+            ids: ['GLOBAL', 'GLOBAL', 'a', 'b'],
+        };
+        const content = 'id,subtaskID,answer\nGLOBAL,1,5\nGLOBAL,2,3\na,3,0\nb,3,1\n';
+        await expect(
+            precheckSubmission(file('submission.csv', content), 'CSV', format),
+        ).resolves.toEqual([]);
+    });
+
+    it('still counts every id after a repeated one', async () => {
+        // The first repeated id used to stop the count, so every later id looked missing.
+        const format: SubmissionFormat = {
+            idColumn: 'id',
+            rowCount: 5,
+            ids: ['1', '2', '1', '3', '4'],
+        };
+        const content = 'id,subtaskID,answer\n1,1,9\n2,2,8\n1,6,0\n3,6,0\n';
+        await expect(
+            precheckSubmission(file('submission.csv', content), 'CSV', format),
+        ).resolves.toEqual([
+            { code: 'missingIds', count: 1, examples: '4' },
+            { code: 'rowCount', expected: 5, actual: 4 },
+        ]);
+    });
+
+    it('flags an id that repeats more often than in the ground truth', async () => {
+        const format: SubmissionFormat = { idColumn: 'id', rowCount: 3, ids: ['GLOBAL', 'a', 'b'] };
+        const content = 'id,subtaskID,answer\nGLOBAL,1,5\nGLOBAL,1,6\na,2,0\nb,2,1\n';
+        await expect(
+            precheckSubmission(file('submission.csv', content), 'CSV', format),
+        ).resolves.toEqual(expect.arrayContaining([{ code: 'duplicateIds', id: 'GLOBAL' }]));
+    });
+
+    it('without a format, lets an id repeat once per task', async () => {
+        await expect(
+            precheckSubmission(file('s.csv', 'id,subtaskID,answer\n1,1,5\n1,6,0\n'), 'CSV', null),
+        ).resolves.toEqual([]);
+        await expect(
+            precheckSubmission(file('s.csv', 'id,subtaskID,answer\n1,6,5\n1,6,0\n'), 'CSV', null),
+        ).resolves.toEqual([{ code: 'duplicateIds', id: '1' }]);
+    });
+
+    it('does not count repeats in a task id column when the ids are not listed', async () => {
+        // Above 20,000 rows the backend names the id column but leaves the ids out.
+        const format = { idColumn: 'subtaskID', rowCount: 3, ids: null };
+        await expect(
+            precheckSubmission(
+                file('s.csv', 'subtaskID,datapointID,answer\n1,1,5\n2,1,a\n2,2,b\n'),
+                'CSV',
+                format,
+            ),
+        ).resolves.toEqual([]);
+    });
 });
