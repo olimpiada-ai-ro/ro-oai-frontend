@@ -2980,7 +2980,7 @@ html[data-interface-theme='plain']
 }
 
 html[data-interface-theme='plain'] body {
-    font-family: 'YS Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 html[data-interface-theme='plain'] :where(.platform-page-eyebrow, .platform-section-eyebrow) {
