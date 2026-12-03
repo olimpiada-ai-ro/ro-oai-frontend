@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import { ArrowRight, ArrowUpRight, Trophy, UserRound } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -92,6 +93,7 @@ export function ProblemList({
     const tAccessibility = useTranslations('accessibility');
     const tDifficulty = useTranslations('difficulty');
     const locale = useLocale() as Locale;
+    const idPrefix = useId();
 
     if (isLoading) {
         return <ProblemListSkeleton variant={variant} />;
@@ -115,8 +117,11 @@ export function ProblemList({
                 };
                 const problemContent = getProblemContent(problem, locale);
                 const problemAuthorNames = formatProblemAuthorNames(problem, locale);
-                const lastAttemptedScore = problem.lastAttemptedScore;
-                const hasScore = lastAttemptedScore !== null;
+                // The API names this lastAttemptedScore, but the backend fills it from the user's
+                // max-scored submission (findUserScoresForProblems): it is the best score.
+                const bestScore = problem.lastAttemptedScore;
+                const hasScore = bestScore !== null;
+                const idBase = `${idPrefix}-p${problem.id}`;
 
                 if (variant === 'ledger') {
                     return (
@@ -128,7 +133,8 @@ export function ProblemList({
                             <Link
                                 href={`/problems/${problem.id}`}
                                 className="group grid min-h-44 grid-cols-[2.5rem_minmax(0,1fr)_2.75rem] gap-x-3 px-3 py-5 text-[var(--platform-ink)] hover:bg-[var(--platform-paper-strong)] sm:grid-cols-[3rem_minmax(0,1fr)_3rem] sm:gap-x-5 sm:px-5 sm:py-6"
-                                aria-label={`${t('problem')}: ${problemContent.title}, ${t('difficulty')}: ${tDifficulty(difficultyKey)}`}
+                                aria-labelledby={`${idBase}-title ${idBase}-difficulty`}
+                                aria-describedby={`${idBase}-description ${idBase}-author ${idBase}-score`}
                             >
                                 <span
                                     className="pt-1 font-mono text-xs font-bold tabular-nums text-[var(--platform-violet)]"
@@ -145,6 +151,7 @@ export function ProblemList({
                                                 ledgerDifficultyStyles[difficultyKey] ??
                                                     'bg-[var(--platform-line)] text-[var(--platform-ink)]',
                                             )}
+                                            id={`${idBase}-difficulty`}
                                             aria-label={tAccessibility('difficultyLabel', {
                                                 difficulty: tDifficulty(difficultyKey),
                                             })}
@@ -160,10 +167,16 @@ export function ProblemList({
                                         </span>
                                     </div>
 
-                                    <h2 className="mt-3 text-pretty text-xl font-semibold leading-tight tracking-[-0.025em] sm:text-[1.35rem]">
+                                    <h2
+                                        id={`${idBase}-title`}
+                                        className="mt-3 text-pretty text-xl font-semibold leading-tight tracking-[-0.025em] sm:text-[1.35rem]"
+                                    >
                                         {problemContent.title}
                                     </h2>
-                                    <p className="mt-2 line-clamp-2 max-w-3xl text-pretty text-sm leading-6 text-[var(--platform-ink-muted)]">
+                                    <p
+                                        id={`${idBase}-description`}
+                                        className="mt-2 line-clamp-2 max-w-3xl text-pretty text-sm leading-6 text-[var(--platform-ink-muted)]"
+                                    >
                                         {problemContent.shortDescription}
                                     </p>
 
@@ -177,7 +190,7 @@ export function ProblemList({
                                                 className="h-3.5 w-3.5 shrink-0"
                                                 aria-hidden="true"
                                             />
-                                            <span className="truncate">
+                                            <span id={`${idBase}-author`} className="truncate">
                                                 {t('author')}:{' '}
                                                 <strong className="font-semibold text-[var(--platform-ink)]">
                                                     {problemAuthorNames}
@@ -196,6 +209,7 @@ export function ProblemList({
                                             />
                                             <span>{t('yourBest')}:</span>
                                             <strong
+                                                id={`${idBase}-score`}
                                                 className={cn(
                                                     'font-mono font-bold tabular-nums',
                                                     hasScore
@@ -204,15 +218,13 @@ export function ProblemList({
                                                 )}
                                                 aria-label={
                                                     hasScore
-                                                        ? tAccessibility('lastAttemptLabel', {
-                                                              score: lastAttemptedScore,
+                                                        ? tAccessibility('bestScoreLabel', {
+                                                              score: bestScore,
                                                           })
-                                                        : tAccessibility('lastAttemptNone')
+                                                        : tAccessibility('bestScoreNone')
                                                 }
                                             >
-                                                {hasScore
-                                                    ? lastAttemptedScore.toFixed(2)
-                                                    : tCommon('na')}
+                                                {hasScore ? bestScore.toFixed(2) : tCommon('na')}
                                             </strong>
                                         </span>
                                     </div>
@@ -235,7 +247,8 @@ export function ProblemList({
                         <Link
                             href={`/problems/${problem.id}`}
                             className="group relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-2xl border border-border/75 bg-card p-5 shadow-[0_18px_55px_-44px_hsl(var(--foreground)/0.55)] transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_24px_65px_-42px_hsl(var(--primary)/0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-6"
-                            aria-label={`${t('problem')}: ${problemContent.title}, ${t('difficulty')}: ${tDifficulty(difficultyKey)}`}
+                            aria-labelledby={`${idBase}-title ${idBase}-difficulty`}
+                            aria-describedby={`${idBase}-description ${idBase}-author ${idBase}-score`}
                         >
                             <div className="flex items-start justify-between gap-4">
                                 <div className="flex items-center gap-2.5">
@@ -250,6 +263,7 @@ export function ProblemList({
                                             'inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-semibold',
                                             difficulty.label,
                                         )}
+                                        id={`${idBase}-difficulty`}
                                         aria-label={tAccessibility('difficultyLabel', {
                                             difficulty: tDifficulty(difficultyKey),
                                         })}
@@ -270,10 +284,16 @@ export function ProblemList({
                             </div>
 
                             <div className="mt-7">
-                                <h2 className="text-xl font-semibold leading-tight tracking-[-0.02em] text-card-foreground text-pretty transition-colors duration-200 group-hover:text-primary sm:text-[1.35rem]">
+                                <h2
+                                    id={`${idBase}-title`}
+                                    className="text-xl font-semibold leading-tight tracking-[-0.02em] text-card-foreground text-pretty transition-colors duration-200 group-hover:text-primary sm:text-[1.35rem]"
+                                >
                                     {problemContent.title}
                                 </h2>
-                                <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground text-pretty">
+                                <p
+                                    id={`${idBase}-description`}
+                                    className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground text-pretty"
+                                >
                                     {problemContent.shortDescription}
                                 </p>
                             </div>
@@ -288,7 +308,7 @@ export function ProblemList({
                                         className="h-3.5 w-3.5 shrink-0"
                                         aria-hidden="true"
                                     />
-                                    <span className="truncate">
+                                    <span id={`${idBase}-author`} className="truncate">
                                         {t('author')}:{' '}
                                         <strong className="font-medium text-foreground">
                                             {problemAuthorNames}
@@ -307,19 +327,20 @@ export function ProblemList({
                                     />
                                     <span>{t('yourBest')}:</span>
                                     <strong
+                                        id={`${idBase}-score`}
                                         className={cn(
                                             'font-mono font-semibold tabular-nums',
                                             hasScore ? 'text-primary' : 'text-muted-foreground',
                                         )}
                                         aria-label={
                                             hasScore
-                                                ? tAccessibility('lastAttemptLabel', {
-                                                      score: lastAttemptedScore,
+                                                ? tAccessibility('bestScoreLabel', {
+                                                      score: bestScore,
                                                   })
-                                                : tAccessibility('lastAttemptNone')
+                                                : tAccessibility('bestScoreNone')
                                         }
                                     >
-                                        {hasScore ? lastAttemptedScore.toFixed(2) : tCommon('na')}
+                                        {hasScore ? bestScore.toFixed(2) : tCommon('na')}
                                     </strong>
                                 </span>
                             </div>

@@ -1,9 +1,9 @@
 {
     "seo": {
         "home": {
-            "title": "MLCompete - Machine Learning Competition Platform",
-            "description": "Evaluate your machine learning models and compete with others in exciting challenges. Join our community of data scientists and ML enthusiasts.",
-            "keywords": "machine learning, ML competition, data science, AI challenges, model evaluation"
+            "title": "ONIA 2027 practice | MLCompete, the AI Olympiad platform",
+            "description": "Practise for the Romanian National Olympiad in Artificial Intelligence (ONIA) on real machine learning problems, scored automatically. Free to use.",
+            "keywords": "ONIA, AI olympiad, Romanian olympiad, olympiad practice, machine learning, ML problems, AI for students"
         },
         "problems": {
             "title": "Problems - MLCompete",
@@ -67,7 +67,9 @@
         "myQuestions": "My Questions",
         "myRecentSubmissions": "My Recent Submissions",
         "logout": "Sign out",
-        "login": "Sign in"
+        "login": "Sign in",
+        "learn": "Learn",
+        "createAccount": "Create account"
     },
     "articles": {
         "metaTitle": "Articles and editorials - MLCompete",
@@ -513,6 +515,20 @@
         "title": "MLCompete",
         "subtitle": "Explore and solve machine learning challenges. Test your models and climb the leaderboard.",
         "ctaExplore": "Explore Problems",
+        "oniaTitle": "Prepare for ONIA {season}",
+        "oniaSubtitle": "Real machine learning problems, scored automatically and explained in Romanian. Free, from your first model to the national team.",
+        "ctaPractice": "Start practising",
+        "entryPathsLabel": "Choose your path",
+        "oniaStages": {
+            "local": "local stage",
+            "county": "county stage",
+            "national": "national stage"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season} {stage}: {days, plural, one {tomorrow} other {in # days}}",
+            "month": "ONIA {season} {stage}: in {month}",
+            "today": "The ONIA {season} {stage} is today. Good luck!"
+        },
         "platformTitle": "Your Machine Learning Platform",
         "platformSubtitle": "Join our community and participate in exciting competitions"
     },
@@ -633,6 +649,32 @@
         "loginToSubmit": "Sign in to upload a submission.",
         "loginForUpload": "Sign in to upload",
         "uploadAndEvaluate": "Submit for evaluation",
+        "precheck": {
+            "checking": "Checking the file…",
+            "title": "We found problems in the file",
+            "hint": "Fix them and choose the file again. If you're sure it's fine, you can still submit it.",
+            "submitAnyway": "Submit anyway",
+            "issues": {
+                "spreadsheet": "This looks like an Excel file. Save the table as CSV, for example with df.to_csv('submission.csv', index=False).",
+                "notUtf8": "The file isn't saved as UTF-8. Save it as \"CSV UTF-8\" or write it with pandas.",
+                "notZip": "The file isn't a ZIP archive.",
+                "notNpy": "The file isn't a NumPy .npy file. Save it with np.save('submission.npy', predictions).",
+                "invalidJson": "The file isn't valid JSON.",
+                "noRows": "The file has no prediction rows.",
+                "semicolonDelimiter": "The columns are separated by \";\" or tabs. Use commas, for example with df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "The first row holds values, not column names. Add the header row.",
+                "indexColumn": "The first column ({column}) looks like the pandas index. Write the file with index=False.",
+                "duplicateColumns": "The column \"{column}\" appears twice.",
+                "raggedRow": "Row {row} has {actual} values instead of {expected}.",
+                "missingIdColumn": "The \"{column}\" ID column is missing.",
+                "duplicateIds": "The ID {id} appears more than once.",
+                "rowCount": "The file has {actual, plural, one {# prediction row} other {# prediction rows}}, but the problem expects {expected}.",
+                "missingIds": "{count, plural, one {# test ID is} other {# test IDs are}} missing, for example {examples}.",
+                "unknownIds": "{count, plural, one {# ID is} other {# IDs are}} not in the test set, for example {examples}. Did you predict for train.csv?",
+                "emptyValues": "{count, plural, one {# value is} other {# values are}} missing (the first on row {row}).",
+                "wrongExtension": "The problem expects a .{expected} file, and the chosen file is .{actual}."
+            }
+        },
         "uploading": "Uploading...",
         "uploadFailed": "Upload failed",
         "info": "Info",
@@ -664,7 +706,25 @@
             "primaryAction": "Start a problem proposal",
             "guideAction": "Read the evaluator guide"
         },
-        "proposeProblem": "Propose a problem"
+        "proposeProblem": "Propose a problem",
+        "categoryNames": {
+            "imageClassification": "Image Classification",
+            "textClassification": "Text Classification",
+            "structuredData": "ML with Structured Data",
+            "imageProcessing": "Image Processing",
+            "unsupervisedLearning": "Unsupervised Learning"
+        },
+        "quickActions": {
+            "label": "Problem actions",
+            "download": "Download",
+            "submit": "Submit",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Start here",
+            "description": "Easy problems that make a good first submission.",
+            "viewAll": "All easy problems"
+        }
     },
     "difficulty": {
         "easy": "Easy",
@@ -913,7 +973,9 @@
         "rankLabel": "Rank {rank}: {username} with {score} points",
         "currentLanguage": "Current language: {language}",
         "languageOptions": "Language options",
-        "highlightedCompetition": "Highlighted competition"
+        "highlightedCompetition": "Highlighted competition",
+        "bestScoreLabel": "Your best score: {score}",
+        "bestScoreNone": "Your best score: not attempted yet"
     },
     "languages": {
         "en": "English",
@@ -972,6 +1034,21 @@
         "downloadSubmission": "Download Submission",
         "downloadSource": "Download Source",
         "evaluationMessage": "Evaluation Message",
+        "hints": {
+            "title": "What this means and how to fix it",
+            "indexColumn": "The file contains the pandas index (\"Unnamed: 0\"). Write it with index=False.",
+            "missingColumn": "The evaluator can't find the \"{column}\" column. Check the column names in the statement or the sample file.",
+            "emptyFile": "The evaluator found no predictions in the file. Check that you saved the predictions before uploading.",
+            "encoding": "The file isn't UTF-8. Save it as \"CSV UTF-8\" or write it with pandas.",
+            "tooLarge": "The file is too large. Submit only the columns the statement asks for.",
+            "zip": "The ZIP archive is empty or damaged. Create it again with the files the statement asks for.",
+            "csvFormat": "The file can't be read as CSV: some rows have a different number of columns. Check the separator (comma) and the quotes.",
+            "nonNumeric": "A column that must hold numbers contains text. Check that the values use the required format and that none are missing.",
+            "rowCount": "The number of predictions doesn't match the test set. Submit one prediction per row of the test file.",
+            "nan": "The file contains missing values (NaN). Fill them in before submitting.",
+            "duplicates": "Some IDs appear more than once. Keep one row per ID.",
+            "timeout": "The evaluation took too long. Try again, and if it happens again, ask in the problem's questions section."
+        },
         "stdout": "Standard Output",
         "stderr": "Standard Error",
         "noOutput": "No output",
@@ -1215,6 +1292,34 @@
             "starts": "Starts",
             "ends": "Ends"
         },
+        "hybrid": {
+            "entryCheck": "Review competition entry requirements",
+            "format": "Theory test + project",
+            "theory": "Theory test",
+            "project": "Project",
+            "theoryReceived": "Your final answers have been received.",
+            "theoryMissing": "No answers were submitted.",
+            "theoryInstructions": "Choose one answer for each question. You can submit the test once. Your answers are final when you submit.",
+            "points": "{value, plural, one {# point} other {# points}}",
+            "evaluationCriteria": "Project evaluation criteria",
+            "maximum": "Maximum score: {maximum}.",
+            "submitTheory": "Submit final answers",
+            "submitting": "Submitting…",
+            "score": "Score: {score} / {maximum}",
+            "projectReceived": "Submitted file: {filename}",
+            "projectMissing": "No project was submitted.",
+            "fileLabel": "Project file",
+            "fileHelp": "Upload your project as a ZIP or PDF file (up to 20 MiB). You can replace it until the competition closes.",
+            "replaceProject": "Replace submitted file",
+            "uploadProject": "Submit project",
+            "uploading": "Uploading…",
+            "feedback": "Jury feedback",
+            "unavailable": "The organizers have not published the test and project brief yet.",
+            "denied": "You do not currently have access to these materials.",
+            "failed": "The request could not be completed. Refresh your submission status and try again.",
+            "fileError": "Choose a non-empty ZIP or PDF file up to 20 MiB.",
+            "conflict": "Your submission status has changed. Refresh it before trying again."
+        },
         "scoring": {
             "visible": "Final scores visible",
             "visibleDescription": "Final scores and final leaderboards are visible throughout this competition."
@@ -1241,6 +1346,7 @@
                 "recoveryDescription": "If you experience internet connectivity issues after the competition ends, simply re-open the MLCompete Companion App. This will automatically restore your normal internet access."
             },
             "tabs": {
+                "hybrid": "Test and project",
                 "description": "Description",
                 "rules": "Rules",
                 "problems": "Problems",
@@ -1259,7 +1365,10 @@
                 "saveSuccess": "Recording link saved successfully",
                 "saveError": "Failed to save recording link"
             },
+            "hybridCountdown": "Less than 10 minutes remain. Check that you have submitted your test and project.",
             "finishEarly": {
+                "hybridDescription": "Finishing early closes your test, project upload and practical submissions. Check that you have submitted all your work.",
+                "hybridConfirm": "Finish your participation now? You can view your work again once the competition ends.",
                 "title": "Finish Competition Early",
                 "description": "If you have finished all problems and want to complete your session, you can do so here. Once you finish, you will no longer be able to submit solutions or view the problems until the competition ends.",
                 "button": "Finish competition early",
@@ -1312,9 +1421,58 @@
             "viewAll": "View all competitions"
         }
     },
+    "competitionSeries": {
+        "eyebrow": "Competition series",
+        "metadataDescription": "Follow every event and result in {name}.",
+        "modes": {
+            "multiRound": "Multi-round",
+            "divisions": "Divisions"
+        },
+        "tabs": {
+            "overview": "Overview",
+            "children": "Rounds and divisions",
+            "combined": "Combined leaderboard"
+        },
+        "period": "Overall date range",
+        "periodHint": "Calculated automatically from the earliest event start and latest event end.",
+        "starts": "Starts",
+        "ends": "Ends",
+        "events": "{count, plural, one {# event} other {# events}}",
+        "problems": "{count, plural, one {# problem} other {# problems}}",
+        "roundLabel": "Round {number}",
+        "divisionLabel": "Division {number}",
+        "childrenTitle": "Competition schedule",
+        "childrenMultiRoundDescription": "Every round keeps its own date and time. Open it to join, solve its problems, or inspect its individual leaderboard.",
+        "childrenDivisionsDescription": "Choose the division that applies to you. Each division keeps its own competition and leaderboard.",
+        "viewCompetition": "Open competition",
+        "viewLeaderboard": "View leaderboard",
+        "openSeries": "Open competition series {name}",
+        "combinedTitle": "Combined leaderboard",
+        "combinedDescription": "Cumulative totals based on the scores currently visible in each round, with round and problem breakdowns.",
+        "childLeaderboardsTitle": "Event leaderboards",
+        "childLeaderboardsDescription": "A quick view of each event. Open the competition for the complete standings.",
+        "rank": "Rank",
+        "participant": "Participant",
+        "total": "Total",
+        "roundTotals": "Round totals",
+        "problemScores": "Problem scores",
+        "noResults": "No results have been published yet.",
+        "unavailable": "The combined leaderboard is not available yet.",
+        "errorTitle": "This competition series could not be loaded",
+        "errorDescription": "The series may be temporarily unavailable. Please try again.",
+        "retry": "Try again",
+        "loading": "Loading competition series",
+        "childBanner": {
+            "round": "Round {number}",
+            "division": "Division {number}",
+            "backToSeries": "Back to {name}"
+        }
+    },
     "roadmap": {
         "title": "Roadmap",
-        "description": "The steps you should follow to prepare for machine learning competitions"
+        "description": "The steps you should follow to prepare for machine learning competitions",
+        "lessonDescription": "A lesson from the MLCompete learning plan for the Artificial Intelligence Olympiad.",
+        "lessonKeywords": "machine learning, artificial intelligence, AI olympiad, learning plan"
     },
     "myQuestions": {
         "title": "My Questions",
@@ -1411,6 +1569,35 @@
                 "liceu": "High School",
                 "facultate": "University"
             }
+        },
+        "completeSubtitle": "You're all set. Solve a problem to get your first score.",
+        "solveFirstProblem": "Solve your first problem",
+        "continueWithProblem": "Continue with this problem",
+        "paths": {
+            "title": "How do you want to start?",
+            "subtitle": "Pick the path that fits you. The others stay one click away, on the home page.",
+            "opensInNewTab": "(opens in a new tab)",
+            "BEGINNER": {
+                "title": "Beginner",
+                "description": "You haven't trained a model yet. Problem 0 guides you step by step, in Google Colab, to your first score."
+            },
+            "INTERMEDIATE": {
+                "title": "Intermediate",
+                "description": "You've solved machine learning problems before. Practise on the ONIA 2026 local stage problems."
+            },
+            "ADVANCED": {
+                "title": "Advanced",
+                "description": "You're preparing for the national team or IOAI. Enter the advanced arena and review the theory in the syllabus."
+            },
+            "links": {
+                "firstProblem": "Start with Problem 0",
+                "easyProblems": "Solve an easy problem",
+                "academyPython": "New to Python? Start with the AI Academy",
+                "oniaLocalSet": "Local stage problems",
+                "learningPlan": "The learning plan",
+                "advancedArena": "Enter the advanced arena",
+                "syllabus": "The ONIA syllabus"
+            }
         }
     },
     "profileCompletion": {
@@ -1419,6 +1606,7 @@
         "dismissIndicator": "Dismiss profile completion reminder"
     },
     "join": {
+        "inviteLinkRequired": "To join this competition, open the invitation link from the organizer.",
         "registerFailedInitialMessage": "Registration failed. Please check your details and try again.",
         "registerFailedGenericMessage": "Unexpected error. Please try again later.",
         "participantId": "Participant ID",
@@ -2257,6 +2445,10 @@
                 "SAMPLE_SUBMISSION": {
                     "title": "Sample submission",
                     "description": "A private validation example that must match the selected submission format. It is deleted automatically after review and is never published."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Colab baseline",
+                    "description": "A Python solution.py with a main(dataset_path, output_path) function that trains a simple model and writes the submission file (for example submission.csv). Once approved, it becomes the starter code in every participant's Colab notebook."
                 },
                 "REFERENCE_SUBMISSION": {
                     "title": "Reference submission (optional)",

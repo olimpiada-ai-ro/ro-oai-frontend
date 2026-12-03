@@ -13,15 +13,18 @@ import {
     Globe2,
     LayoutGrid,
     ListChecks,
+    LogIn,
     Medal,
     Menu,
     Newspaper,
     Trophy,
+    UserPlus,
     X,
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { useCompetitionData } from '@/components/competition-data-provider';
+import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import {
     headerActiveControlClassName,
     headerControlClassName,
@@ -65,8 +68,13 @@ const UserDropdown = dynamic(
 type NavigationItem = {
     href: string;
     label: string;
+    /** Compact label for the desktop bar; menus always show the full label. */
+    shortLabel?: string;
     icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
 };
+
+const mobileAuthButtonClassName =
+    'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm border border-[var(--header-line-strong)] px-4 text-sm font-semibold text-[var(--header-ink)] transition-colors duration-150 hover:border-[var(--header-accent)] hover:bg-[var(--header-surface-strong)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--header-focus)]';
 
 const RTL_LOCALES = new Set(['ar', 'he']);
 
@@ -119,7 +127,7 @@ function DesktopNavigationLink({
             )}
         >
             <Icon className="h-4 w-4" aria-hidden="true" />
-            <span>{item.label}</span>
+            <span>{item.shortLabel ?? item.label}</span>
         </Link>
     );
 }
@@ -293,6 +301,7 @@ export function Header() {
             '/roadmap': {
                 href: '/roadmap',
                 label: t('navigation.roadmap'),
+                shortLabel: t('navigation.learn'),
                 icon: BookOpenCheck,
             },
             '/institutions': {
@@ -448,6 +457,36 @@ export function Header() {
                                     ))}
                                 </div>
                             </nav>
+
+                            {!authenticated && (
+                                <div className="grid gap-2 border-t border-[var(--header-line)] px-4 py-4 sm:grid-cols-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setIsOpen(false);
+                                            void signInWithKeycloak({ locale, register: true });
+                                        }}
+                                        className={cn(
+                                            mobileAuthButtonClassName,
+                                            headerActiveControlClassName,
+                                        )}
+                                    >
+                                        <UserPlus className="h-4 w-4" aria-hidden="true" />
+                                        {t('navigation.createAccount')}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setIsOpen(false);
+                                            void signInWithKeycloak({ locale });
+                                        }}
+                                        className={mobileAuthButtonClassName}
+                                    >
+                                        <LogIn className="h-4 w-4" aria-hidden="true" />
+                                        {t('navigation.login')}
+                                    </button>
+                                </div>
+                            )}
 
                             <div className="border-t border-[var(--header-line)] bg-[var(--header-surface-strong)] px-4 py-4">
                                 <div className="grid gap-2 sm:grid-cols-2">

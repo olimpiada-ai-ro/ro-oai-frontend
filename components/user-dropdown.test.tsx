@@ -36,6 +36,7 @@ vi.mock('@/components/profile-completion-indicator', () => ({
 }));
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string) =>
         ({
             'common.error': 'Error',

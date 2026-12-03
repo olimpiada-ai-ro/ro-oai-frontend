@@ -31,24 +31,26 @@ describe('header navigation routing', () => {
         expect(isHeaderRouteActive('/ro/problems', '/')).toBe(false);
     });
 
-    it('promotes leaderboard into primary navigation without an overflow duplicate', () => {
+    it('promotes practice, learning and leaderboard into primary navigation', () => {
         const groups = getHeaderNavigationGroups(false);
 
-        expect(groups.primary).toEqual(['/problems', '/competitions', '/articles', '/leaderboard']);
-        expect(groups.directory).toEqual([
+        expect(groups.primary).toEqual([
+            '/problems',
             '/roadmap',
-            '/institutions',
-            '/countries',
-            '/achievements',
+            '/competitions',
+            '/articles',
+            '/leaderboard',
         ]);
-        expect(groups.directory).not.toContain('/leaderboard');
+        expect(groups.directory).toEqual(['/institutions', '/countries', '/achievements']);
         expect(groups.mobile.filter((href) => href === '/leaderboard')).toHaveLength(1);
+        expect(groups.mobile.filter((href) => href === '/roadmap')).toHaveLength(1);
     });
 
-    it('keeps leaderboard primary during an ongoing competition', () => {
+    it('hides restricted practice routes during an ongoing competition', () => {
         const groups = getHeaderNavigationGroups(true);
 
         expect(groups.primary).toEqual(['/competitions', '/leaderboard', '/articles']);
-        expect(groups.directory).not.toContain('/leaderboard');
+        expect(groups.mobile).not.toContain('/problems');
+        expect(groups.mobile).not.toContain('/roadmap');
     });
 });

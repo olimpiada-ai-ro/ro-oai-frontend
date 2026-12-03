@@ -131,7 +131,7 @@ export function AchievementNotificationToast({
             className={cn(
                 'platform-overlay-surface relative w-full overflow-hidden rounded-sm border border-[var(--platform-line-strong)]',
                 'bg-[var(--platform-paper)] text-[var(--platform-ink)] shadow-[4px_4px_0_var(--platform-violet)]',
-                'focus-within:outline-none focus-within:ring-2 focus-within:ring-[var(--platform-coral)] focus-within:ring-offset-2 focus-within:ring-offset-[var(--platform-paper)]',
+                'focus-within:outline-none focus-within:ring-2 focus-within:ring-[var(--platform-focus)] focus-within:ring-offset-2 focus-within:ring-offset-[var(--platform-paper)]',
             )}
             style={{ zIndex } as CSSProperties}
             role="status"

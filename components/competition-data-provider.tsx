@@ -31,6 +31,7 @@ export function useCompetitionData(): CompetitionData {
             participantName: null,
             avatar: null,
             username: null,
+            unavailable: false,
             authenticated: false,
         }
     );

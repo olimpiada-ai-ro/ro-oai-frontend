@@ -1,9 +1,9 @@
 {
     "seo": {
         "home": {
-            "title": "MLCompete - Platformă de Competiții Machine Learning",
-            "description": "Evaluează-ți modelele de machine learning și concurează cu alții în provocări captivante. Alătură-te comunității noastre de data scientists și entuziaști ML.",
-            "keywords": "machine learning, competiție ML, știința datelor, provocări IA, evaluare modele"
+            "title": "Pregătire pentru ONIA 2027 | MLCompete",
+            "description": "Exersează pentru Olimpiada Națională de Inteligență Artificială (ONIA) pe probleme reale de machine learning, evaluate automat. Gratuit, în română.",
+            "keywords": "ONIA, olimpiada de inteligență artificială, olimpiadă, pregătire olimpiadă, machine learning, probleme ML, inteligență artificială pentru elevi"
         },
         "problems": {
             "title": "Probleme - MLCompete",
@@ -67,7 +67,9 @@
         "myQuestions": "Întrebările mele",
         "myRecentSubmissions": "Trimiterile mele recente",
         "logout": "Deconectare",
-        "login": "Autentificare"
+        "login": "Autentificare",
+        "learn": "Învață",
+        "createAccount": "Creează cont"
     },
     "articles": {
         "metaTitle": "Articole și editoriale - MLCompete",
@@ -513,6 +515,20 @@
         "title": "MLCompete",
         "subtitle": "Învață prin practică: antrenează modele, rezolvă provocări reale și urcă în clasament.",
         "ctaExplore": "Explorează problemele",
+        "oniaTitle": "Pregătește-te pentru ONIA {season}",
+        "oniaSubtitle": "Probleme reale de machine learning, evaluate automat și explicate în română. Gratuit, de la primul tău model până la Lot.",
+        "ctaPractice": "Începe să exersezi",
+        "entryPathsLabel": "Alege-ți drumul",
+        "oniaStages": {
+            "local": "Etapa locală",
+            "county": "Etapa județeană",
+            "national": "Etapa națională"
+        },
+        "oniaCountdown": {
+            "days": "{stage} ONIA {season}: {days, plural, one {mâine} few {în # zile} other {în # de zile}}",
+            "month": "{stage} ONIA {season}: în {month}",
+            "today": "{stage} ONIA {season} este azi. Succes!"
+        },
         "platformTitle": "Platforma ta de machine learning",
         "platformSubtitle": "Alătură-te comunității noastre și participă la competiții captivante"
     },
@@ -633,6 +649,32 @@
         "loginToSubmit": "Autentifică-te pentru a încărca o trimitere.",
         "loginForUpload": "Autentificare pentru încărcare",
         "uploadAndEvaluate": "Trimite pentru evaluare",
+        "precheck": {
+            "checking": "Verific fișierul…",
+            "title": "Am găsit probleme în fișier",
+            "hint": "Corectează-le și alege din nou fișierul. Dacă ești sigur că e bun, îl poți trimite oricum.",
+            "submitAnyway": "Trimite oricum",
+            "issues": {
+                "spreadsheet": "Acesta pare un fișier Excel. Salvează tabelul ca CSV, de exemplu cu df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Fișierul nu este salvat în UTF-8. Salvează-l ca „CSV UTF-8” sau scrie-l cu pandas.",
+                "notZip": "Fișierul nu este o arhivă ZIP.",
+                "notNpy": "Fișierul nu este un fișier NumPy .npy. Salvează-l cu np.save('submission.npy', predictii).",
+                "invalidJson": "Fișierul nu este un JSON valid.",
+                "noRows": "Fișierul nu are niciun rând cu predicții.",
+                "semicolonDelimiter": "Coloanele sunt separate prin „;” sau tab. Folosește virgula, de exemplu cu df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Primul rând conține valori, nu numele coloanelor. Adaugă rândul cu numele coloanelor.",
+                "indexColumn": "Prima coloană ({column}) pare indexul din pandas. Scrie fișierul cu index=False.",
+                "duplicateColumns": "Coloana „{column}” apare de două ori.",
+                "raggedRow": "Rândul {row} are {actual} valori în loc de {expected}.",
+                "missingIdColumn": "Lipsește coloana „{column}” cu ID-urile.",
+                "duplicateIds": "ID-ul {id} apare de mai multe ori.",
+                "rowCount": "Fișierul are {actual, plural, one {un rând} few {# rânduri} other {# de rânduri}} cu predicții, dar problema așteaptă {expected}.",
+                "missingIds": "{count, plural, one {Lipsește un ID} few {Lipsesc # ID-uri} other {Lipsesc # de ID-uri}} din setul de test, de exemplu {examples}.",
+                "unknownIds": "{count, plural, one {Un ID nu este} few {# ID-uri nu sunt} other {# de ID-uri nu sunt}} în setul de test, de exemplu {examples}. Ai prezis pentru train.csv?",
+                "emptyValues": "{count, plural, one {O valoare lipsește} few {# valori lipsesc} other {# de valori lipsesc}} (prima pe rândul {row}).",
+                "wrongExtension": "Problema așteaptă un fișier .{expected}, iar fișierul ales este .{actual}."
+            }
+        },
         "uploading": "Se încarcă...",
         "uploadFailed": "Încărcarea a eșuat",
         "info": "Info",
@@ -664,7 +706,25 @@
             "primaryAction": "Începe o propunere",
             "guideAction": "Citește ghidul evaluatorului"
         },
-        "proposeProblem": "Propune o problemă"
+        "proposeProblem": "Propune o problemă",
+        "categoryNames": {
+            "imageClassification": "Clasificarea imaginilor",
+            "textClassification": "Clasificarea textelor",
+            "structuredData": "ML pe date structurate",
+            "imageProcessing": "Procesarea imaginilor",
+            "unsupervisedLearning": "Învățare nesupervizată"
+        },
+        "quickActions": {
+            "label": "Acțiuni pentru problemă",
+            "download": "Descarcă",
+            "submit": "Trimite",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Începe aici",
+            "description": "Probleme ușoare, potrivite pentru prima ta trimitere.",
+            "viewAll": "Toate problemele ușoare"
+        }
     },
     "difficulty": {
         "easy": "Ușor",
@@ -866,7 +926,9 @@
         "rankLabel": "Locul {rank}: {username} cu {score} puncte",
         "currentLanguage": "Limba curentă: {language}",
         "languageOptions": "Opțiuni limbă",
-        "highlightedCompetition": "Competiție evidențiată"
+        "highlightedCompetition": "Competiție evidențiată",
+        "bestScoreLabel": "Cel mai bun scor al tău: {score}",
+        "bestScoreNone": "Cel mai bun scor al tău: neîncercată încă"
     },
     "languages": {
         "en": "English",
@@ -925,6 +987,21 @@
         "downloadSubmission": "Descarcă Soluția",
         "downloadSource": "Descarcă Sursa",
         "evaluationMessage": "Mesaj Evaluare",
+        "hints": {
+            "title": "Ce înseamnă și cum repari",
+            "indexColumn": "Fișierul conține indexul din pandas („Unnamed: 0”). Scrie-l cu index=False.",
+            "missingColumn": "Evaluatorul nu găsește coloana „{column}”. Verifică numele coloanelor în enunț sau în fișierul exemplu.",
+            "emptyFile": "Evaluatorul nu a găsit nicio predicție în fișier. Verifică dacă ai salvat predicțiile înainte să încarci fișierul.",
+            "encoding": "Fișierul nu este în UTF-8. Salvează-l ca „CSV UTF-8” sau scrie-l cu pandas.",
+            "tooLarge": "Fișierul este prea mare. Trimite doar coloanele cerute în enunț.",
+            "zip": "Arhiva ZIP este goală sau deteriorată. Creeaz-o din nou cu fișierele cerute în enunț.",
+            "csvFormat": "Fișierul nu poate fi citit ca CSV: unele rânduri au alt număr de coloane. Verifică separatorul (virgula) și ghilimelele.",
+            "nonNumeric": "O coloană care trebuie să conțină numere conține text. Verifică dacă ai trimis valorile în formatul cerut și dacă lipsesc valori.",
+            "rowCount": "Numărul de predicții nu se potrivește cu setul de test. Trimite câte o predicție pentru fiecare rând din fișierul de test.",
+            "nan": "Fișierul conține valori lipsă (NaN). Completează-le înainte să trimiți.",
+            "duplicates": "Unele ID-uri apar de mai multe ori. Păstrează un singur rând pentru fiecare ID.",
+            "timeout": "Evaluarea a durat prea mult. Încearcă din nou, iar dacă se repetă, întreabă în secțiunea de întrebări a problemei."
+        },
         "stdout": "Ieșire Standard",
         "stderr": "Erori Standard",
         "noOutput": "Fără ieșire",
@@ -1168,6 +1245,34 @@
             "starts": "Începe",
             "ends": "Se termină"
         },
+        "hybrid": {
+            "entryCheck": "Verifică cerințele de acces la concurs",
+            "format": "Test teoretic + proiect",
+            "theory": "Test teoretic",
+            "project": "Proiect",
+            "theoryReceived": "Răspunsurile tale finale au fost înregistrate.",
+            "theoryMissing": "Nu ai trimis răspunsuri.",
+            "theoryInstructions": "Alege un singur răspuns la fiecare întrebare. Poți trimite testul o singură dată. După trimitere, răspunsurile sunt definitive.",
+            "points": "{value, plural, one {# punct} few {# puncte} other {# de puncte}}",
+            "evaluationCriteria": "Criterii de evaluare a proiectului",
+            "maximum": "Punctaj maxim: {maximum}.",
+            "submitTheory": "Trimite răspunsurile finale",
+            "submitting": "Se trimite…",
+            "score": "Punctaj: {score} / {maximum}",
+            "projectReceived": "Fișier trimis: {filename}",
+            "projectMissing": "Nu ai trimis niciun proiect.",
+            "fileLabel": "Fișierul proiectului",
+            "fileHelp": "Încarcă proiectul în format ZIP sau PDF (maximum 20 MiB). Poți înlocui fișierul până la încheierea concursului.",
+            "replaceProject": "Înlocuiește fișierul trimis",
+            "uploadProject": "Trimite proiectul",
+            "uploading": "Se încarcă…",
+            "feedback": "Observațiile juriului",
+            "unavailable": "Organizatorii nu au publicat încă testul și tema proiectului.",
+            "denied": "Momentan nu ai acces la aceste materiale.",
+            "failed": "Cererea nu a putut fi finalizată. Actualizează starea trimiterilor și încearcă din nou.",
+            "fileError": "Alege un fișier ZIP sau PDF de maximum 20 MiB, care să nu fie gol.",
+            "conflict": "Starea trimiterii s-a schimbat. Actualizeaz-o înainte de a încerca din nou."
+        },
         "scoring": {
             "visible": "Scoruri finale vizibile",
             "visibleDescription": "Scorurile finale și clasamentele finale sunt vizibile pe tot parcursul acestei competiții."
@@ -1194,6 +1299,7 @@
                 "recoveryDescription": "Dacă întâmpini probleme de conectivitate la internet după terminarea competiției, pur și simplu redeschide aplicația MLCompete Companion. Aceasta va restabili automat accesul normal la internet."
             },
             "tabs": {
+                "hybrid": "Test și proiect",
                 "description": "Descriere",
                 "rules": "Regulament",
                 "problems": "Probleme",
@@ -1212,7 +1318,10 @@
                 "saveSuccess": "Link-ul de înregistrare a fost salvat cu succes",
                 "saveError": "Eroare la salvarea link-ului de înregistrare"
             },
+            "hybridCountdown": "Au mai rămas mai puțin de 10 minute. Verifică dacă ai trimis testul și proiectul.",
             "finishEarly": {
+                "hybridDescription": "Dacă închei concursul acum, se închid testul, încărcarea proiectului și trimiterile la problemele practice. Verifică dacă ai trimis tot ce ai lucrat.",
+                "hybridConfirm": "Închei acum participarea la concurs? Vei putea revedea ce ai trimis după terminarea concursului.",
                 "title": "Finalizează Competiția Mai Devreme",
                 "description": "Dacă ai terminat toate problemele și dorești să închei sesiunea, o poți face aici. Odată ce finalizezi, nu vei mai putea trimite soluții sau vizualiza problemele până la terminarea competiției.",
                 "button": "Finalizează competiția mai devreme",
@@ -1265,7 +1374,55 @@
             "viewAll": "Vezi toate competițiile"
         }
     },
+    "competitionSeries": {
+        "eyebrow": "Serie de competiții",
+        "metadataDescription": "Urmărește toate etapele și rezultatele din {name}.",
+        "modes": {
+            "multiRound": "Mai multe etape",
+            "divisions": "Divizii"
+        },
+        "tabs": {
+            "overview": "Prezentare",
+            "children": "Etape și divizii",
+            "combined": "Clasament cumulat"
+        },
+        "period": "Intervalul general",
+        "periodHint": "Calculat automat de la prima pornire până la ultima încheiere dintre toate etapele.",
+        "starts": "Începe",
+        "ends": "Se încheie",
+        "events": "{count, plural, one {# etapă} few {# etape} other {# de etape}}",
+        "problems": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+        "roundLabel": "Etapa {number}",
+        "divisionLabel": "Divizia {number}",
+        "childrenTitle": "Programul competiției",
+        "childrenMultiRoundDescription": "Fiecare etapă își păstrează propria zi și propriul interval orar. Deschide-o pentru înscriere, probleme sau clasament.",
+        "childrenDivisionsDescription": "Alege divizia potrivită. Fiecare divizie are competiția și clasamentul propriu.",
+        "viewCompetition": "Deschide competiția",
+        "viewLeaderboard": "Vezi clasamentul",
+        "openSeries": "Deschide seria de competiții {name}",
+        "combinedTitle": "Clasament cumulat",
+        "combinedDescription": "Totaluri calculate din scorurile vizibile în acest moment în fiecare etapă, cu detalii pe etape și probleme.",
+        "childLeaderboardsTitle": "Clasamentele etapelor",
+        "childLeaderboardsDescription": "O privire rapidă asupra fiecărei etape. Deschide competiția pentru clasamentul complet.",
+        "rank": "Loc",
+        "participant": "Participant",
+        "total": "Total",
+        "roundTotals": "Totaluri pe etape",
+        "problemScores": "Scoruri pe probleme",
+        "noResults": "Nu au fost publicate încă rezultate.",
+        "unavailable": "Clasamentul cumulat nu este încă disponibil.",
+        "errorTitle": "Seria de competiții nu a putut fi încărcată",
+        "errorDescription": "Seria poate fi temporar indisponibilă. Încearcă din nou.",
+        "retry": "Încearcă din nou",
+        "loading": "Se încarcă seria de competiții",
+        "childBanner": {
+            "round": "Etapa {number}",
+            "division": "Divizia {number}",
+            "backToSeries": "Înapoi la {name}"
+        }
+    },
     "join": {
+        "inviteLinkRequired": "Pentru a te înscrie, deschide linkul de invitație primit de la organizator.",
         "registerFailedInitialMessage": "Înregistrarea a eșuat. Te rugăm să verifici datele și să încerci din nou.",
         "registerFailedGenericMessage": "Eroare neașteptată. Te rugăm să încerci din nou mai târziu.",
         "participantId": "ID participant",
@@ -1280,7 +1437,9 @@
     },
     "roadmap": {
         "title": "Plan de învățare",
-        "description": "Urmează un parcurs clar pentru a te pregăti pentru competițiile de învățare automată."
+        "description": "Urmează un parcurs clar pentru a te pregăti pentru competițiile de învățare automată.",
+        "lessonDescription": "Lecție din planul de învățare MLCompete pentru Olimpiada de Inteligență Artificială.",
+        "lessonKeywords": "învățare automată, inteligență artificială, olimpiada de inteligență artificială, ONIA, plan de învățare"
     },
     "myQuestions": {
         "title": "Întrebările Mele",
@@ -1423,6 +1582,35 @@
                 "gimnaziu": "Gimnaziu",
                 "liceu": "Liceu",
                 "facultate": "Facultate"
+            }
+        },
+        "completeSubtitle": "Totul e pregătit. Rezolvă o problemă ca să obții primul tău scor.",
+        "solveFirstProblem": "Rezolvă prima problemă",
+        "continueWithProblem": "Continuă cu această problemă",
+        "paths": {
+            "title": "Cum vrei să începi?",
+            "subtitle": "Alege drumul potrivit pentru tine. Celelalte rămân la un clic distanță, pe pagina principală.",
+            "opensInNewTab": "(se deschide într-o filă nouă)",
+            "BEGINNER": {
+                "title": "Începător",
+                "description": "N-ai antrenat încă un model. Problema 0 te ghidează pas cu pas, în Google Colab, până la primul tău scor."
+            },
+            "INTERMEDIATE": {
+                "title": "Intermediar",
+                "description": "Ai mai rezolvat probleme de machine learning. Exersează pe problemele de la Etapa Locală ONIA 2026."
+            },
+            "ADVANCED": {
+                "title": "Avansat",
+                "description": "Te pregătești pentru Lot sau pentru IOAI. Intră în arena avansată și recapitulează teoria din programă."
+            },
+            "links": {
+                "firstProblem": "Începe cu Problema 0",
+                "easyProblems": "Rezolvă o problemă ușoară",
+                "academyPython": "Nu ai mai scris Python? Începe cu Academia AI",
+                "oniaLocalSet": "Problemele de la Etapa Locală",
+                "learningPlan": "Planul de învățare",
+                "advancedArena": "Intră în arena avansată",
+                "syllabus": "Programa ONIA"
             }
         }
     },
@@ -2257,6 +2445,10 @@
                 "SAMPLE_SUBMISSION": {
                     "title": "Trimitere exemplu",
                     "description": "Un exemplu privat pentru validare, în formatul de trimitere selectat. Este șters automat după review și nu este publicat."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Baseline pentru Colab",
+                    "description": "Un fișier Python solution.py cu o funcție main(dataset_path, output_path) care antrenează un model simplu și scrie fișierul de trimitere (de exemplu submission.csv). După aprobare, devine codul de pornire din notebook-ul Colab al fiecărui participant."
                 },
                 "REFERENCE_SUBMISSION": {
                     "title": "Trimitere de referință (opțională)",

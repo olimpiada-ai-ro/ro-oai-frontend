@@ -2,11 +2,40 @@ import { describe, expect, it } from 'vitest';
 
 import {
     buildLocalePath,
+    buildProfileConfirmationPath,
     getProtectedRouteContext,
     isCompetitionRestrictedRoute,
     isProfileConfirmationRoute,
     isProtectedGateAllowlisted,
 } from '@/lib/protected-routing';
+
+describe('profile confirmation return path', () => {
+    it('brings the student back to the problem they were viewing', () => {
+        expect(
+            buildProfileConfirmationPath(
+                'https://platform.example/ro/problems/364?tab=submit',
+                'ro',
+            ),
+        ).toBe('/ro/profile/confirm?callbackUrl=%2Fro%2Fproblems%2F364%3Ftab%3Dsubmit');
+    });
+
+    it('drops the internal client-navigation parameter', () => {
+        expect(
+            buildProfileConfirmationPath(
+                'https://platform.example/en/problems/7?_rsc=abc123',
+                'en',
+            ),
+        ).toBe('/en/profile/confirm?callbackUrl=%2Fen%2Fproblems%2F7');
+    });
+
+    it.each([
+        ['https://platform.example/ro', 'ro'],
+        ['https://platform.example/ro/profile/confirm?callbackUrl=%2Fro', 'ro'],
+        ['', 'en'],
+    ] as const)('needs no return path for "%s"', (url, locale) => {
+        expect(buildProfileConfirmationPath(url, locale)).toBe(`/${locale}/profile/confirm`);
+    });
+});
 
 describe('protected route parsing', () => {
     it('uses the locale-stripped pathname and ignores query text', () => {

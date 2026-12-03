@@ -9,8 +9,10 @@
  * - /sitemap/static.xml -> Static pages for all locales
  * - /sitemap/problems.xml -> Problems for all locales
  * - /sitemap/competitions.xml -> Competitions for all locales
- * - /sitemap/profiles.xml -> Profiles for all locales
  * - /sitemap/articles.xml -> Published articles for all locales
+ *
+ * User profiles are deliberately absent: most users are minors, so profiles stay out of
+ * search engines unless the user opts in (not implemented yet).
  */
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
@@ -25,7 +27,6 @@ function generateSitemapIndexXml(): string {
         { loc: `${BASE_URL}/sitemap/static.xml`, lastmod },
         { loc: `${BASE_URL}/sitemap/problems.xml`, lastmod },
         { loc: `${BASE_URL}/sitemap/competitions.xml`, lastmod },
-        { loc: `${BASE_URL}/sitemap/profiles.xml`, lastmod },
         { loc: `${BASE_URL}/sitemap/articles.xml`, lastmod },
     ];
 

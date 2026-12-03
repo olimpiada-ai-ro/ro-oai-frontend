@@ -13,7 +13,8 @@ import {
     Loader2Icon,
     ShieldCheckIcon,
 } from 'lucide-react';
-import { signIn, useSession } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import { useLocale, useTranslations } from 'next-intl';
 import Script from 'next/script';
 
@@ -43,6 +44,8 @@ type ColabWorkspaceSession = {
 type ColabLaunchTicket = {
     ticket: string;
     expiresAt: string;
+    /** The problem's starter solution.py, when it has one. */
+    baselineCode?: string | null;
 };
 
 type CopyState = 'copied' | 'manual' | null;
@@ -68,16 +71,20 @@ function isColabLaunchTicket(value: unknown): value is ColabLaunchTicket {
         typeof candidate.ticket === 'string' &&
         /^[A-Za-z0-9_-]{43}$/.test(candidate.ticket) &&
         typeof candidate.expiresAt === 'string' &&
-        !Number.isNaN(Date.parse(candidate.expiresAt))
+        !Number.isNaN(Date.parse(candidate.expiresAt)) &&
+        (candidate.baselineCode == null || typeof candidate.baselineCode === 'string')
     );
 }
 
 export function ProblemColabWorkspaceCard({
     problemId,
     problemTitle,
+    isInOngoingCompetition = false,
 }: {
     problemId: number;
     problemTitle: string;
+    /** A running competition never submits on "Run all": submissions there are limited. */
+    isInOngoingCompetition?: boolean;
 }) {
     const { status } = useSession();
     const locale = useLocale();
@@ -221,6 +228,9 @@ export function ProblemColabWorkspaceCard({
                 template,
                 ticketPayload.ticket,
                 apiBaseUrl,
+                ticketPayload.baselineCode
+                    ? { code: ticketPayload.baselineCode, autoSubmit: !isInOngoingCompetition }
+                    : null,
             );
             setLaunchStage('drive');
             const fileId = await uploadPrivateNotebookToDrive(
@@ -410,7 +420,7 @@ export function ProblemColabWorkspaceCard({
                             <Button
                                 type="button"
                                 className="h-auto min-h-11 w-full whitespace-normal rounded-none bg-[var(--platform-violet)] py-3 text-center text-sm font-bold leading-5 text-white hover:bg-[var(--platform-violet-strong)] dark:text-[var(--platform-on-accent)]"
-                                onClick={() => signIn('keycloak')}
+                                onClick={() => signInWithKeycloak({ locale })}
                                 disabled={status === 'loading'}
                             >
                                 {t('signIn')}

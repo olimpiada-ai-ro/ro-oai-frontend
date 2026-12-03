@@ -76,7 +76,7 @@ export function SourceCodeModal({ files, isOpen, onClose, authorName }: SourceCo
                             type="button"
                             variant="ghost"
                             aria-label={tCommon('close')}
-                            className="absolute end-3 top-3 h-11 w-11 rounded-none p-0 text-[var(--platform-ink-muted)] shadow-none hover:bg-[var(--platform-paper)] hover:text-[var(--platform-ink)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] sm:end-4 sm:top-4"
+                            className="absolute end-3 top-3 h-11 w-11 rounded-none p-0 text-[var(--platform-ink-muted)] shadow-none hover:bg-[var(--platform-paper)] hover:text-[var(--platform-ink)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] sm:end-4 sm:top-4"
                         >
                             <XIcon className="h-5 w-5" aria-hidden="true" />
                         </Button>
@@ -113,7 +113,7 @@ export function SourceCodeModal({ files, isOpen, onClose, authorName }: SourceCo
                                 <TabsContent
                                     key={file.id}
                                     value={file.id.toString()}
-                                    className="m-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                    className="m-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                                 >
                                     <SingleFileView file={file} />
                                 </TabsContent>
@@ -158,7 +158,7 @@ function SingleFileView({ file }: { file: SourceFileResponse }) {
                     download={file.fileName}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-[var(--platform-violet)] px-4 text-sm font-semibold text-[oklch(0.98_0.01_292)] shadow-[3px_3px_0_var(--platform-coral)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)] active:translate-y-0 active:scale-[0.98] dark:text-[var(--platform-on-accent)] motion-reduce:transform-none sm:w-auto"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-[var(--platform-violet)] px-4 text-sm font-semibold text-[oklch(0.98_0.01_292)] shadow-[3px_3px_0_var(--platform-coral)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] active:translate-y-0 active:scale-[0.98] dark:text-[var(--platform-on-accent)] motion-reduce:transform-none sm:w-auto"
                 >
                     <DownloadIcon className="h-4 w-4" aria-hidden="true" />
                     {t('download')}

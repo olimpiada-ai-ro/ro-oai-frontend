@@ -55,7 +55,7 @@ export function ProblemContributionInvite() {
                 <div className="grid gap-3 sm:grid-cols-2 lg:min-w-64 lg:grid-cols-1">
                     <Link
                         href="/problem-proposals/new"
-                        className="group inline-flex min-h-12 items-center justify-between gap-3 bg-[var(--platform-violet)] px-5 py-3 text-sm font-bold text-white outline-none transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] focus-visible:ring-4 focus-visible:ring-[var(--platform-coral)] focus-visible:ring-offset-2 dark:text-[var(--platform-on-accent)]"
+                        className="group inline-flex min-h-12 items-center justify-between gap-3 bg-[var(--platform-violet)] px-5 py-3 text-sm font-bold text-white outline-none transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] focus-visible:ring-4 focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2 dark:text-[var(--platform-on-accent)]"
                     >
                         {t('primaryAction')}
                         <ArrowRight
@@ -65,7 +65,7 @@ export function ProblemContributionInvite() {
                     </Link>
                     <Link
                         href="/problem-proposals/evaluator-guide"
-                        className="group inline-flex min-h-12 items-center justify-between gap-3 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-5 py-3 text-sm font-bold text-[var(--platform-ink)] outline-none transition-colors duration-200 ease-out hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:ring-4 focus-visible:ring-[var(--platform-coral)]"
+                        className="group inline-flex min-h-12 items-center justify-between gap-3 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-5 py-3 text-sm font-bold text-[var(--platform-ink)] outline-none transition-colors duration-200 ease-out hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] focus-visible:ring-4 focus-visible:ring-[var(--platform-focus)]"
                     >
                         <span className="inline-flex items-center gap-2">
                             <BookOpenText className="h-4 w-4" aria-hidden="true" />

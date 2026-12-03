@@ -95,7 +95,7 @@ export function CommentsSection({ problemId }: CommentsSectionProps) {
                 <CollapsibleTrigger asChild>
                     <button
                         type="button"
-                        className="flex min-h-16 w-full items-center justify-between gap-4 border-0 bg-[var(--platform-paper-strong)] px-5 py-4 text-start transition-colors hover:bg-[color-mix(in_oklch,var(--platform-citron)_18%,var(--platform-paper))] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-coral)] sm:px-7"
+                        className="flex min-h-16 w-full items-center justify-between gap-4 border-0 bg-[var(--platform-paper-strong)] px-5 py-4 text-start transition-colors hover:bg-[color-mix(in_oklch,var(--platform-citron)_18%,var(--platform-paper))] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-focus)] sm:px-7"
                         aria-expanded={isOpen}
                         aria-controls="comments-content"
                     >

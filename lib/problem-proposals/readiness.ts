@@ -10,6 +10,7 @@ export const REQUIRED_PROBLEM_PROPOSAL_ASSET_ROLES: ProblemProposalAssetRole[] =
     'GROUND_TRUTH',
     'EVALUATOR_SCRIPT',
     'SAMPLE_SUBMISSION',
+    'BASELINE_SCRIPT',
 ];
 
 export type ProblemProposalReadiness = {

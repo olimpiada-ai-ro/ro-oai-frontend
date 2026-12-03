@@ -203,6 +203,8 @@ function normalizeAssetRole(value: unknown): ProblemProposalAssetRole | null {
         SUPPORTING: 'SUPPORTING_FILE',
         SUPPORTING_FILE: 'SUPPORTING_FILE',
         EXTRA: 'SUPPORTING_FILE',
+        BASELINE: 'BASELINE_SCRIPT',
+        BASELINE_SCRIPT: 'BASELINE_SCRIPT',
     };
     return aliases[normalized] ?? null;
 }

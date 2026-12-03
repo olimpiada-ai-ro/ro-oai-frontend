@@ -244,7 +244,7 @@ function FilterPanelContent({
             )}
 
             <div
-                className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--platform-coral)] sm:[scrollbar-gutter:stable]"
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--platform-focus)] sm:[scrollbar-gutter:stable]"
                 data-testid="problem-filter-scroll-region"
                 role="group"
                 aria-label={`${t('filters.title')}: ${t('filters.difficulty')}, ${t('filters.categories')}, ${t('filters.competitions')}`}
@@ -730,7 +730,7 @@ export function ProblemFilterPanel(props: ProblemFilterPanelProps) {
                                 <Button
                                     type="button"
                                     variant="ghost"
-                                    className="h-11 w-11 shrink-0 rounded-none border border-transparent p-0 text-[var(--platform-ink-muted)] shadow-none hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper)] hover:text-[var(--platform-ink)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-coral)]"
+                                    className="h-11 w-11 shrink-0 rounded-none border border-transparent p-0 text-[var(--platform-ink-muted)] shadow-none hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper)] hover:text-[var(--platform-ink)] focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)]"
                                     aria-label={t('common.close')}
                                 >
                                     <X className="h-5 w-5" aria-hidden="true" />

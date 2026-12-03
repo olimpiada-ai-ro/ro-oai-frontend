@@ -14,6 +14,7 @@ import {
 import { getProblemContent, type TranslatableProblem } from '@/lib/problem-translations';
 import type { Locale, Submission } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { explainEvaluationError } from '@/lib/evaluation-hints';
 import { BarChart3Icon, CheckCircle2Icon, DownloadIcon, LogsIcon, XIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -37,6 +38,11 @@ export function SubmissionDetails({ submission, onClose }: SubmissionDetailsProp
         !!submission.subtasks &&
         submission.subtasks.length > 0;
     const tabCount = 1 + (hasLogs ? 1 : 0) + (hasSubtasks ? 1 : 0);
+    // T-04: a Romanian explanation for common evaluator failures, above the raw message.
+    const hint =
+        submission.status === 'ERROR'
+            ? explainEvaluationError(submission.evaluationMessage, submission.stderr)
+            : null;
     const statusLabel =
         submission.status === 'EVALUATED'
             ? t('evaluated')
@@ -163,6 +169,19 @@ export function SubmissionDetails({ submission, onClose }: SubmissionDetailsProp
                 </TabsList>
 
                 <TabsContent value="details" className="mt-5 focus-visible:outline-none">
+                    {hint && (
+                        <div
+                            className="mb-4 border border-amber-700/40 bg-amber-400/15 px-4 py-3 text-sm leading-6"
+                            role="note"
+                        >
+                            <p className="font-semibold">{t('hints.title')}</p>
+                            <p className="mt-1">
+                                {hint.key === 'missingColumn'
+                                    ? t('hints.missingColumn', { column: hint.column })
+                                    : t(`hints.${hint.key}`)}
+                            </p>
+                        </div>
+                    )}
                     <section className="border border-[oklch(0.79_0.04_289)] dark:border-[oklch(0.34_0.055_287)]">
                         <div className="border-b border-[oklch(0.79_0.04_289)] bg-[oklch(0.952_0.026_292)] px-4 py-3 dark:border-[oklch(0.34_0.055_287)] dark:bg-[oklch(0.215_0.046_286)]">
                             <h3 className="font-semibold">{t('details')}</h3>

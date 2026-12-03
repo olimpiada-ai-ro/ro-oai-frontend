@@ -21,7 +21,6 @@
 
 import { SitemapEntry } from './types';
 import { SITEMAP_CONFIG, SUPPORTED_LOCALES, DEFAULT_LOCALE, getFullUrl } from './config';
-import { toProfileSlug } from '@/lib/profile-utils';
 import type { Locale } from '@/lib/types';
 
 /**
@@ -318,72 +317,6 @@ export async function generateArticlesSitemap(): Promise<SitemapEntry[]> {
 // Profiles Sitemap
 // ============================================================================
 
-/**
- * Profile entry from the sitemap API
- */
-interface ProfileSitemapEntry {
-    username: string;
-    lastModified: string | null;
-}
-
-/**
- * Generate sitemap entries for public user profiles
- * Only includes profiles that are marked as public
- * Uses URL-friendly slugs for profile URLs
- */
-export async function generateProfilesSitemap(): Promise<SitemapEntry[]> {
-    const entries: SitemapEntry[] = [];
-
-    try {
-        // Fetch public profiles from the sitemap API endpoint
-        const response = await simpleFetch(
-            `${process.env.NEXT_PUBLIC_API_BASE_URL}/sitemap/profiles`,
-        );
-
-        if (!response.ok) {
-            // If endpoint doesn't exist or fails, log and return empty
-            console.warn('[Sitemap] Failed to fetch public profiles:', response.status);
-            return entries;
-        }
-
-        const profiles: ProfileSitemapEntry[] = await response.json();
-
-        // Generate entries for each public profile
-        for (const profile of profiles) {
-            // Convert username to URL-friendly slug
-            const slug = toProfileSlug(profile.username);
-            if (!slug) {
-                console.warn(
-                    `[Sitemap] Skipping profile with invalid username: ${profile.username}`,
-                );
-                continue;
-            }
-
-            const path = `/profile/${slug}`;
-            const lastModified = profile.lastModified ? new Date(profile.lastModified) : new Date();
-
-            // Add entries for all locales (including default)
-            for (const locale of SUPPORTED_LOCALES) {
-                entries.push({
-                    url: getFullUrl(path, locale),
-                    lastModified,
-                    changeFrequency: SITEMAP_CONFIG.changeFrequency.profiles,
-                    priority: SITEMAP_CONFIG.priority.profiles,
-                    alternateRefs: generateAlternateRefs(path),
-                });
-            }
-        }
-
-        console.debug(
-            `[Sitemap] Generated ${entries.length} profile entries for ${profiles.length} profiles`,
-        );
-    } catch (error) {
-        console.error('[Sitemap] Error generating profiles sitemap:', error);
-    }
-
-    return entries;
-}
-
 // ============================================================================
 // Helper Functions
 // ============================================================================
@@ -580,15 +513,6 @@ export async function generateSitemap(): Promise<SitemapEntry[]> {
     } catch (error) {
         console.error('[Sitemap] Error generating competitions sitemap:', error);
         // Continue without competition entries
-    }
-
-    // Try to include profile pages
-    try {
-        const profileEntries = await generateProfilesSitemap();
-        entries.push(...profileEntries);
-    } catch (error) {
-        console.error('[Sitemap] Error generating profiles sitemap:', error);
-        // Continue without profile entries
     }
 
     // Try to include published article pages

@@ -1,7 +1,7 @@
 'use client';
 
 import type React from 'react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -30,6 +30,7 @@ import {
     ArrowLeftIcon,
     FileArchiveIcon,
     Loader2Icon,
+    NotebookPenIcon,
     RotateCcwIcon,
 } from 'lucide-react';
 import type {
@@ -44,7 +45,8 @@ import { SubmissionStatus } from '@/components/submission-status';
 import { SubmissionDetails } from '@/components/submission-details';
 import { fetchApi, getSubmissions } from '@/lib/api';
 import { LeaderboardView } from '@/components/leaderboard-view';
-import { useSession, signIn } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import { InlineLoadingIndicator } from '@/components/loading';
 import { Link } from '@/i18n/routing';
 import dynamic from 'next/dynamic';
@@ -88,6 +90,13 @@ import {
     validateProblemUploadFiles,
     type ProblemUploadValidationError,
 } from '@/lib/problem-upload';
+import {
+    isEvaluationType,
+    precheckSubmission,
+    submissionAcceptFor,
+    type PrecheckIssue,
+    type SubmissionFormat,
+} from '@/lib/submission-precheck';
 import { ProblemArticlesSection } from '@/components/articles/problem-articles-section';
 import type { ArticleSummary } from '@/lib/articles';
 import { ProblemAuthors } from '@/components/problem-authors';
@@ -95,6 +104,7 @@ import { getProblemAuthors } from '@/lib/problem-authors';
 import { ProblemPreviewImage } from '@/components/problem-preview-image';
 import { hasLiveFinalScores } from '@/lib/competition-utils';
 import { ProblemColabWorkspaceCard } from '@/components/problem-colab-workspace-card';
+import { reportDatasetDownload } from '@/lib/funnel-events';
 
 const DismissibleAlert = dynamic(
     () =>
@@ -163,6 +173,9 @@ const dialogSurfaceClass = cn(
     'rounded-none border-2 border-[oklch(0.62_0.06_287)] bg-[oklch(0.978_0.014_292)] p-0 text-[oklch(0.22_0.055_282)] shadow-[8px_8px_0_oklch(0.43_0.235_291/0.24)] dark:border-[oklch(0.5_0.07_287)] dark:bg-[oklch(0.18_0.038_286)] dark:text-[oklch(0.94_0.016_292)] [&>button]:grid [&>button]:h-11 [&>button]:w-11 [&>button]:place-items-center [&>button]:rounded-none',
 );
 
+const quickActionClassName =
+    'inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm font-semibold text-[var(--platform-ink)] transition-colors duration-150 hover:bg-[var(--platform-paper-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2';
+
 type ProblemDetailsProps = {
     problem: Problem;
     submissions: Page<Submission> | null;
@@ -198,6 +211,11 @@ export function ProblemDetails({
     const [submittedSubmission, setSubmittedSubmission] = useState<Submission | null>(null);
     const [uploadError, setUploadError] = useState<string | null>(null);
     const [fileValidationError, setFileValidationError] = useState<string | null>(null);
+    // T-04: issues found in the chosen file before upload; the student can still submit.
+    const [precheckIssues, setPrecheckIssues] = useState<PrecheckIssue[]>([]);
+    const [precheckRunning, setPrecheckRunning] = useState(false);
+    const precheckFileRef = useRef<File | null>(null);
+    const submissionFormatRef = useRef<Promise<SubmissionFormat | null> | null>(null);
     // Local list so we can append newly created submissions without a full page reload
     const [submissionPage, setSubmissionPage] = useState<Page<Submission> | null>(submissions);
     const [submissionsLoading, setSubmissionsLoading] = useState(false);
@@ -415,6 +433,44 @@ export function ProblemDetails({
         return `${tSubmissionStatus('uploadError')} ${error.fileName}: ${t('fileTypes')}; ${t('sourceFileTypes')}`;
     };
 
+    const evaluationType = isEvaluationType(problem.evaluationType) ? problem.evaluationType : null;
+
+    // The expected rows and IDs of a CSV problem, loaded once per page.
+    const loadSubmissionFormat = (): Promise<SubmissionFormat | null> => {
+        submissionFormatRef.current ??= (async () => {
+            try {
+                const response = await fetchApi(
+                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/problems/${encodeURIComponent(problem.id)}/submission-format`,
+                );
+                return response.status === 200
+                    ? ((await response.json()) as SubmissionFormat)
+                    : null;
+            } catch {
+                return null;
+            }
+        })();
+        return submissionFormatRef.current;
+    };
+
+    const runPrecheck = async (candidate: File) => {
+        precheckFileRef.current = candidate;
+        setPrecheckIssues([]);
+        if (!evaluationType) return;
+        setPrecheckRunning(true);
+        try {
+            const format =
+                evaluationType === 'CSV' && status === 'authenticated'
+                    ? await loadSubmissionFormat()
+                    : null;
+            const issues = await precheckSubmission(candidate, evaluationType, format);
+            if (precheckFileRef.current === candidate) setPrecheckIssues(issues);
+        } catch (error) {
+            console.error('[Precheck] Unable to check the submission file:', error);
+        } finally {
+            if (precheckFileRef.current === candidate) setPrecheckRunning(false);
+        }
+    };
+
     const selectSubmissionFile = (candidate: File) => {
         const validationError = validateProblemUploadFiles(candidate, sourceFile);
         if (validationError) {
@@ -424,6 +480,7 @@ export function ProblemDetails({
 
         setFile(candidate);
         setFileValidationError(null);
+        void runPrecheck(candidate);
 
         // Selecting a valid artifact is the first strong signal that work has started.
         try {
@@ -607,6 +664,8 @@ export function ProblemDetails({
             // Clear file selections and reset inputs
             setFile(null);
             setSourceFile(null);
+            precheckFileRef.current = null;
+            setPrecheckIssues([]);
             const fileInput = document.getElementById('dropzone-file') as HTMLInputElement;
             if (fileInput) fileInput.value = '';
             const srcInput = document.getElementById('source-file') as HTMLInputElement;
@@ -1027,6 +1086,17 @@ export function ProblemDetails({
                                                                 <LeaderboardView
                                                                     leaderboard={leaderboard}
                                                                     simple
+                                                                    identitySurface={
+                                                                        problem.competitionType ===
+                                                                            'CLASSIC' ||
+                                                                        problem.competitionType ===
+                                                                            'HYBRID'
+                                                                            ? 'RESTRICTED_COMPETITION_LEADERBOARD'
+                                                                            : problem.competitionType ===
+                                                                                'CASUAL'
+                                                                              ? 'CASUAL_COMPETITION_LEADERBOARD'
+                                                                              : 'PROBLEM_LEADERBOARD'
+                                                                    }
                                                                     showMetric={
                                                                         problem.metricPreference !==
                                                                         'FASTER_SUBMISSION_IS_BETTER'
@@ -1473,6 +1543,7 @@ export function ProblemDetails({
                                             href={problem.datasetUrl}
                                             rel="noopener noreferrer"
                                             download
+                                            onClick={() => void reportDatasetDownload(problem.id)}
                                         >
                                             <DownloadIcon className="me-2 h-4 w-4" />
                                             {t('downloadFiles')}
@@ -1481,7 +1552,10 @@ export function ProblemDetails({
                                 </CardContent>
                             </Card>
 
-                            <Card className="rounded-none border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] shadow-[6px_6px_0_var(--platform-violet)]">
+                            <Card
+                                id="problem-submit"
+                                className="scroll-mt-24 rounded-none border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] shadow-[6px_6px_0_var(--platform-violet)]"
+                            >
                                 <CardHeader className="border-b border-[var(--platform-line)] bg-[var(--platform-paper-strong)] px-5 py-4">
                                     <CardTitle className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                                         <span className="text-base sm:text-lg font-bold">
@@ -1529,7 +1603,7 @@ export function ProblemDetails({
                                                     onDragLeave={handleDragLeave}
                                                     onDrop={handleDrop}
                                                     className={cn(
-                                                        'flex h-32 w-full cursor-pointer flex-col items-center justify-center rounded-none border border-dashed transition-[background-color,border-color,transform] duration-200 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-[var(--platform-coral)]',
+                                                        'flex h-32 w-full cursor-pointer flex-col items-center justify-center rounded-none border border-dashed transition-[background-color,border-color,transform] duration-200 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-[var(--platform-focus)]',
                                                         isDragging
                                                             ? 'border-[var(--platform-violet)] bg-[var(--platform-paper-strong)] translate-y-px'
                                                             : file
@@ -1589,7 +1663,10 @@ export function ProblemDetails({
                                                     <input
                                                         id="dropzone-file"
                                                         type="file"
-                                                        accept={SUBMISSION_FILE_ACCEPT}
+                                                        accept={submissionAcceptFor(
+                                                            evaluationType,
+                                                            SUBMISSION_FILE_ACCEPT,
+                                                        )}
                                                         className="sr-only"
                                                         onChange={handleFileChange}
                                                         aria-describedby="submission-file-constraints problem-upload-size-limit"
@@ -1616,7 +1693,7 @@ export function ProblemDetails({
                                                     onDragLeave={handleSourceDragLeave}
                                                     onDrop={handleSourceDrop}
                                                     className={cn(
-                                                        'flex h-32 w-full cursor-pointer flex-col items-center justify-center rounded-none border border-dashed transition-[background-color,border-color,transform] duration-200 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-[var(--platform-coral)]',
+                                                        'flex h-32 w-full cursor-pointer flex-col items-center justify-center rounded-none border border-dashed transition-[background-color,border-color,transform] duration-200 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-[var(--platform-focus)]',
                                                         isSourceDragging
                                                             ? 'border-[var(--platform-violet)] bg-[var(--platform-paper-strong)] translate-y-px'
                                                             : sourceFile
@@ -1696,6 +1773,35 @@ export function ProblemDetails({
                                             {fileValidationError}
                                         </div>
                                     )}
+                                    {precheckRunning && (
+                                        <p
+                                            className="text-sm text-[var(--platform-ink-muted)]"
+                                            role="status"
+                                        >
+                                            {t('precheck.checking')}
+                                        </p>
+                                    )}
+                                    {precheckIssues.length > 0 && (
+                                        <div
+                                            className="border border-amber-700/40 bg-amber-400/15 px-3 py-3 text-sm leading-6 text-[var(--platform-ink)]"
+                                            role="alert"
+                                        >
+                                            <p className="font-semibold">{t('precheck.title')}</p>
+                                            <ul className="mt-1 list-disc space-y-1 ps-5">
+                                                {precheckIssues.map((issue) => {
+                                                    const { code, ...values } = issue;
+                                                    return (
+                                                        <li key={code}>
+                                                            {t(`precheck.issues.${code}`, values)}
+                                                        </li>
+                                                    );
+                                                })}
+                                            </ul>
+                                            <p className="mt-2 text-xs text-[var(--platform-ink-muted)]">
+                                                {t('precheck.hint')}
+                                            </p>
+                                        </div>
+                                    )}
                                     {status !== 'authenticated' ? (
                                         <>
                                             <p className="text-xs leading-5 text-[var(--platform-ink-muted)]">
@@ -1703,7 +1809,7 @@ export function ProblemDetails({
                                             </p>
                                             <Button
                                                 className="min-h-11 w-full rounded-none bg-[var(--platform-violet)] text-sm text-white hover:bg-[var(--platform-violet-strong)] dark:text-[var(--platform-on-accent)]"
-                                                onClick={() => signIn('keycloak')}
+                                                onClick={() => signInWithKeycloak({ locale })}
                                             >
                                                 {t('loginForUpload')}
                                             </Button>
@@ -1720,7 +1826,11 @@ export function ProblemDetails({
                                             loading={uploading}
                                         >
                                             <UploadIcon className="me-2 h-4 w-4" />
-                                            {uploading ? t('uploading') : t('uploadAndEvaluate')}
+                                            {uploading
+                                                ? t('uploading')
+                                                : precheckIssues.length > 0
+                                                  ? t('precheck.submitAnyway')
+                                                  : t('uploadAndEvaluate')}
                                         </Button>
                                     )}
                                 </CardContent>
@@ -1740,10 +1850,13 @@ export function ProblemDetails({
                                 />
                             </div>
 
-                            <ProblemColabWorkspaceCard
-                                problemId={problem.id}
-                                problemTitle={problem.title}
-                            />
+                            <div id="problem-colab" className="scroll-mt-24">
+                                <ProblemColabWorkspaceCard
+                                    problemId={problem.id}
+                                    problemTitle={problem.title}
+                                    isInOngoingCompetition={Boolean(problem.isInOngoingCompetition)}
+                                />
+                            </div>
                         </aside>
                     </div>
 
@@ -1762,8 +1875,46 @@ export function ProblemDetails({
                             <CommentsSection problemId={Number(problem.id)} />
                         </CommentsErrorBoundary>
                     </section>
+                    {/* Keeps the last content clear of the mobile action bar. */}
+                    <div className="h-20 xl:hidden" aria-hidden="true" />
                 </div>
             </PlatformPageShell>
+
+            {/* Below xl the action panel follows the whole statement: keep the next step in reach. */}
+            <nav
+                aria-label={t('quickActions.label')}
+                className="platform-overlay-surface fixed inset-x-0 bottom-0 z-40 border-t border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_30px_-22px_rgb(0_0_0/0.6)] xl:hidden"
+            >
+                <div className="mx-auto flex max-w-3xl gap-2">
+                    {problem.datasetUrl && (
+                        <a
+                            href={problem.datasetUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            download
+                            onClick={() => void reportDatasetDownload(problem.id)}
+                            className={quickActionClassName}
+                        >
+                            <DownloadIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            {t('quickActions.download')}
+                        </a>
+                    )}
+                    <a href="#problem-colab" className={quickActionClassName}>
+                        <NotebookPenIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        {t('quickActions.colab')}
+                    </a>
+                    <a
+                        href="#problem-submit"
+                        className={cn(
+                            quickActionClassName,
+                            'border-[var(--platform-violet)] bg-[var(--platform-violet)] text-white hover:bg-[var(--platform-violet-strong)] dark:text-[var(--platform-on-accent)]',
+                        )}
+                    >
+                        <UploadIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        {t('quickActions.submit')}
+                    </a>
+                </div>
+            </nav>
 
             {/* Submission Status Dialog */}
             <Dialog
