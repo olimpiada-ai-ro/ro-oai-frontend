@@ -112,6 +112,15 @@ export function shouldUseHomepageCompetitionMode({
     );
 }
 
+/**
+ * Whether the homepage shows the articles. They are tutorials and editorials, which the
+ * backend closes for a caller competition mode restricts (task Q-07): for them the
+ * section is left out, instead of saying that articles are unavailable for a moment.
+ */
+export function shouldShowHomepageArticles(authoritativeCompetitionMode: boolean): boolean {
+    return !authoritativeCompetitionMode;
+}
+
 export function getNextCompetitionBoundary(
     competitions: CompetitionUserListResponse[],
     now: Date = new Date(),

@@ -96,6 +96,11 @@ export function generateStaticPagesSitemap(): SitemapEntry[] {
             priority: SITEMAP_CONFIG.priority.static,
         },
         {
+            path: '/theory',
+            changeFrequency: SITEMAP_CONFIG.changeFrequency.static,
+            priority: SITEMAP_CONFIG.priority.static,
+        },
+        {
             path: '/privacy',
             changeFrequency: SITEMAP_CONFIG.changeFrequency.static,
             priority: SITEMAP_CONFIG.priority.static,

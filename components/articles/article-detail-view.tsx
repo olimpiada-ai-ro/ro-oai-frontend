@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { ArticleAuthors } from '@/components/articles/article-authors';
 import { ArticleContent } from '@/components/articles/article-content';
 import { ArticleKindVisual } from '@/components/articles/article-kind-visual';
+import { EditorialReadTracker } from '@/components/editorial/editorial-read-tracker';
 import { ArticleSolutionPanel } from '@/components/articles/article-solution-panel';
 import { PlatformPageShell } from '@/components/platform-page-shell';
 import { Link } from '@/i18n/routing';
@@ -120,7 +121,13 @@ export async function ArticleDetailView({
                 <ArticleSolutionPanel submission={article.sharedSubmission} locale={locale} />
             ) : null}
 
-            <ArticleContent html={article.sanitizedHtml} language={article.language} />
+            {article.kind === 'PROBLEM_EDITORIAL' ? (
+                <EditorialReadTracker target={{ kind: 'article', slug: article.slug }}>
+                    <ArticleContent html={article.sanitizedHtml} language={article.language} />
+                </EditorialReadTracker>
+            ) : (
+                <ArticleContent html={article.sanitizedHtml} language={article.language} />
+            )}
         </PlatformPageShell>
     );
 }

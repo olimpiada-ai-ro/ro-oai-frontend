@@ -22,6 +22,8 @@ import type {
     HostedCompetitionParticipant,
     HostedCompetitionPermissions,
     HostedCompetitionProblem,
+    LibraryImport,
+    LibraryProblem,
 } from '@/lib/competition-hosting/types';
 import type { ProblemProposal } from '@/lib/problem-proposals';
 
@@ -267,6 +269,7 @@ function defaultHostedPermissions(): HostedCompetitionPermissions {
         canSubmitProblems: false,
         canManageParticipants: false,
         canInviteParticipants: false,
+        canImportLibraryProblems: false,
     };
 }
 
@@ -345,6 +348,10 @@ export function normalizeHostedCompetition(value: unknown): HostedCompetition {
                   canInviteParticipants: asBoolean(
                       permissions.canInviteParticipants ?? permissions.canInvite,
                       defaults.canInviteParticipants,
+                  ),
+                  canImportLibraryProblems: asBoolean(
+                      permissions.canImportLibraryProblems,
+                      defaults.canImportLibraryProblems,
                   ),
               }
             : defaults,
@@ -499,6 +506,37 @@ async function runHostingRequestAction(
         : getMyCompetitionHostingRequest(request.id);
 }
 
+/**
+ * A new draft request made from an earlier request or from a hosted competition (task
+ * R-10). The copy takes the texts and the settings; it has no dates, problems or
+ * participants, and it goes through review like any other request.
+ */
+async function cloneIntoDraft(path: string): Promise<CompetitionHostingRequest> {
+    const response = await fetchApi(apiUrl(path), { method: 'POST' });
+    if (!response.ok) throw await parseError(response, 'Unable to clone this competition');
+    return normalizeCompetitionHostingRequest(await response.json());
+}
+
+export const cloneCompetitionHostingRequest = (id: number) =>
+    cloneIntoDraft(`/me/competition-hosting-requests/${encodeURIComponent(id)}/clone`);
+
+export const cloneHostedCompetition = (id: number) =>
+    cloneIntoDraft(`/me/hosted-competitions/${encodeURIComponent(id)}/clone`);
+
+/**
+ * A description or rules as participants will see them: Markdown rendered to sanitized
+ * HTML (task R-10). At most 20,000 characters; the server limits how often it is asked.
+ */
+export async function previewCompetitionHostingMarkdown(markdown: string): Promise<string> {
+    const response = await fetchApi(apiUrl('/me/competition-hosting/preview'), {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ markdown }),
+    });
+    if (!response.ok) throw await parseError(response, 'Unable to render the preview');
+    return asString(asRecord(await response.json())?.html);
+}
+
 export const submitCompetitionHostingRequest = (
     request: CompetitionHostingRequest,
     note?: string,
@@ -552,6 +590,88 @@ export async function saveHostedCompetition(
     });
     if (!response.ok) throw await parseError(response, 'Unable to save this competition');
     return normalizeHostedCompetition(await response.json());
+}
+
+function normalizeLibraryProblem(value: unknown): LibraryProblem {
+    const row = asRecord(value) ?? {};
+    const id = asNumber(row.id);
+    return {
+        id,
+        title: asString(row.title, `#${id}`),
+        difficulty: asString(row.difficulty).toUpperCase(),
+        skillTags: Array.isArray(row.skillTags)
+            ? row.skillTags.filter((tag): tag is string => typeof tag === 'string')
+            : [],
+        evaluationType: asString(row.evaluationType),
+        imported: asBoolean(row.imported),
+    };
+}
+
+function normalizeLibraryImport(value: unknown): LibraryImport {
+    const row = asRecord(value) ?? {};
+    const problemId = asNumber(row.problemId);
+    return {
+        problemId,
+        sourceProblemId: asNumber(row.sourceProblemId),
+        title: asString(row.title, `#${problemId}`),
+        importedAt: asString(row.importedAt),
+    };
+}
+
+/** Public practice problems an organizer may import into a hosted round (task R-10). */
+export async function searchLibraryProblems(
+    competitionId: number,
+    { search = '', page = 0, size = 20 }: { search?: string; page?: number; size?: number } = {},
+): Promise<CompetitionHostingPage<LibraryProblem>> {
+    const url = apiUrl(`/me/hosted-competitions/${encodeURIComponent(competitionId)}/library`);
+    url.searchParams.set('search', search.trim());
+    url.searchParams.set('page', String(Math.max(0, page)));
+    url.searchParams.set('size', String(Math.max(1, Math.min(50, size))));
+    const response = await fetchApi(url);
+    if (!response.ok) throw await parseError(response, 'Unable to load the problem library');
+    return normalizePage(await response.json(), normalizeLibraryProblem, page, size);
+}
+
+/** The library problems a hosted round has imported. */
+export async function getLibraryImports(competitionId: number): Promise<LibraryImport[]> {
+    const response = await fetchApi(
+        apiUrl(`/me/hosted-competitions/${encodeURIComponent(competitionId)}/library-imports`),
+    );
+    if (!response.ok) throw await parseError(response, 'Unable to load the imported problems');
+    const payload = (await response.json()) as unknown;
+    return Array.isArray(payload) ? payload.map(normalizeLibraryImport) : [];
+}
+
+/**
+ * Copies a public practice problem into a hosted round. The error codes
+ * `LIBRARY_IMPORT_NOT_ALLOWED`, `LIBRARY_IMPORT_DUPLICATE` and `LIBRARY_IMPORT_LIMIT`
+ * say why an import was refused.
+ */
+export async function importLibraryProblem(
+    competitionId: number,
+    problemId: number,
+): Promise<LibraryImport> {
+    const response = await fetchApi(
+        apiUrl(`/me/hosted-competitions/${encodeURIComponent(competitionId)}/library-imports`),
+        {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ problemId }),
+        },
+    );
+    if (!response.ok) throw await parseError(response, 'Unable to import this problem');
+    return normalizeLibraryImport(await response.json());
+}
+
+/** Takes an imported copy out of a hosted round; possible only before the round starts. */
+export async function removeLibraryImport(competitionId: number, problemId: number): Promise<void> {
+    const response = await fetchApi(
+        apiUrl(
+            `/me/hosted-competitions/${encodeURIComponent(competitionId)}/library-imports/${encodeURIComponent(problemId)}`,
+        ),
+        { method: 'DELETE' },
+    );
+    if (!response.ok) throw await parseError(response, 'Unable to remove this problem');
 }
 
 export async function getHostedCompetitionProblemProposals(
@@ -641,7 +761,8 @@ export function normalizeCompetitionParticipantInvitation(
         username: asNullableString(row.username ?? user?.username),
         displayName: asNullableString(row.displayName ?? user?.displayName),
         email,
-        maskedEmail: asNullableString(row.maskedEmail) ?? email,
+        // Never fall back to a raw address: the organizer list shows only the masked one.
+        maskedEmail: asNullableString(row.maskedEmail),
         status,
         expiresAt: asNullableString(row.expiresAt),
         createdAt: asNullableString(row.createdAt),

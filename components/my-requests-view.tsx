@@ -290,7 +290,7 @@ export function MyRequestsView() {
                                                 {t('myRequests.processedBy')}
                                             </dt>
                                             <dd className="mt-1 font-semibold text-[var(--platform-ink)]">
-                                                {request.processedBy}
+                                                {request.processedByUsername ?? request.processedBy}
                                             </dd>
                                         </div>
                                     ) : null}

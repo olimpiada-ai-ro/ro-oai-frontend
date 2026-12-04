@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertCircle, Award, Crown, Medal, Trophy } from 'lucide-react';
+import { AlertCircle, ArrowDownWideNarrow, Award, Crown, Medal, Trophy } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { CountryFlag } from '@/components/country-flag';
+import { RatingBadge } from '@/components/rating/rating-badge';
 import { PlatformEmptyState, PlatformSectionHeading } from '@/components/platform-page-shell';
 import { UserAvatar } from '@/components/user-avatar';
 import { UserIdentityPresentation } from '@/components/user-identity-presentation';
@@ -31,6 +32,8 @@ type LeaderboardViewProps = {
     error?: string | null;
     onRetry?: () => void;
     identitySurface?: IdentityPresentationSurface;
+    /** Adds the rating column (task T-11), which can also order the table. */
+    showRating?: boolean;
 };
 
 const scoreFormatterOptions: Intl.NumberFormatOptions = {
@@ -97,6 +100,7 @@ export function LeaderboardView({
     error = null,
     onRetry,
     identitySurface = 'RESTRICTED_COMPETITION_LEADERBOARD',
+    showRating = false,
 }: LeaderboardViewProps) {
     const { data: session } = useSession();
     const currentUserId = session?.id ?? session?.user?.email;
@@ -116,13 +120,23 @@ export function LeaderboardView({
     const formatScore = (score: number) => scoreFormatter.format(score);
     const shouldProgressivelyRender = !simple && !problems?.length;
     const [visibleBatchCount, setVisibleBatchCount] = useState(1);
+    const [sortByRating, setSortByRating] = useState(false);
+    const orderedLeaderboard = useMemo(
+        () =>
+            showRating && sortByRating
+                ? [...leaderboard].sort(
+                      (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || a.rank - b.rank,
+                  )
+                : leaderboard,
+        [leaderboard, showRating, sortByRating],
+    );
     const visibleRowCount = shouldProgressivelyRender
         ? Math.min(visibleBatchCount * LEADERBOARD_BATCH_SIZE, leaderboard.length)
         : leaderboard.length;
 
     const visibleEntries = shouldProgressivelyRender
-        ? leaderboard.slice(0, visibleRowCount)
-        : leaderboard;
+        ? orderedLeaderboard.slice(0, visibleRowCount)
+        : orderedLeaderboard;
     const currentUserEntry = currentUserId
         ? leaderboard.find((entry) => entry.userId === currentUserId)
         : undefined;
@@ -428,10 +442,52 @@ export function LeaderboardView({
                                     ))}
                                     <th
                                         scope="col"
+                                        aria-sort={
+                                            showRating && !sortByRating ? 'descending' : undefined
+                                        }
                                         className="h-12 min-w-24 px-3 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)] sm:px-4"
                                     >
-                                        {t('score')}
+                                        {showRating ? (
+                                            <button
+                                                type="button"
+                                                onClick={() => setSortByRating(false)}
+                                                aria-label={t('sortByScore')}
+                                                className="inline-flex min-h-11 items-center gap-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-violet)]"
+                                            >
+                                                {!sortByRating ? (
+                                                    <ArrowDownWideNarrow
+                                                        className="h-3.5 w-3.5"
+                                                        aria-hidden="true"
+                                                    />
+                                                ) : null}
+                                                {t('score')}
+                                            </button>
+                                        ) : (
+                                            t('score')
+                                        )}
                                     </th>
+                                    {showRating ? (
+                                        <th
+                                            scope="col"
+                                            aria-sort={sortByRating ? 'descending' : undefined}
+                                            className="h-12 min-w-24 px-3 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)] sm:px-4"
+                                        >
+                                            <button
+                                                type="button"
+                                                onClick={() => setSortByRating(true)}
+                                                aria-label={t('sortByRating')}
+                                                className="inline-flex min-h-11 items-center gap-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-violet)]"
+                                            >
+                                                {sortByRating ? (
+                                                    <ArrowDownWideNarrow
+                                                        className="h-3.5 w-3.5"
+                                                        aria-hidden="true"
+                                                    />
+                                                ) : null}
+                                                {t('rating')}
+                                            </button>
+                                        </th>
+                                    ) : null}
                                     {showMetric ? (
                                         <th
                                             scope="col"
@@ -563,6 +619,21 @@ export function LeaderboardView({
                                             <td className="px-3 py-2.5 text-end align-middle font-semibold tabular-nums sm:px-4">
                                                 {formatScore(entry.totalScore)}
                                             </td>
+                                            {showRating ? (
+                                                <td className="px-3 py-2.5 text-end align-middle sm:px-4">
+                                                    {entry.rating != null ? (
+                                                        <RatingBadge
+                                                            rating={entry.rating}
+                                                            tier={entry.ratingTier}
+                                                            showTier={false}
+                                                        />
+                                                    ) : (
+                                                        <span className="text-[var(--platform-ink-muted)]">
+                                                            —
+                                                        </span>
+                                                    )}
+                                                </td>
+                                            ) : null}
                                             {showMetric ? (
                                                 <td className="px-4 py-2.5 text-end align-middle font-semibold tabular-nums">
                                                     {entry.metric}

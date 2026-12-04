@@ -7,12 +7,22 @@ import { toast } from 'sonner';
 
 import { CountryRankingsView } from '@/components/country-rankings-view';
 import { InstitutionLeaderboardView } from '@/components/institution-leaderboard-view';
+import {
+    LeaderboardScopeToggle,
+    type LeaderboardScope,
+} from '@/components/leaderboard-scope-toggle';
 import { LeaderboardView } from '@/components/leaderboard-view';
 import { TabNavigation, type TabConfig } from '@/components/tab-navigation';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { useRouter } from '@/i18n/routing';
 import { getCountryRankings } from '@/lib/api';
 import { fetchPublicApi } from '@/lib/public-api';
+import {
+    fetchSeasonBoard,
+    formatSeason,
+    seasonOf,
+    type SeasonBoard,
+} from '@/lib/season-leaderboard';
 import type { CountryRanking, GenericLeaderboardEntry, InstitutionRanking } from '@/lib/types';
 
 type TabId = 'users' | 'institutions' | 'countries';
@@ -62,6 +72,32 @@ export function TabbedLeaderboardView({
     const hasLoadedCountries = useRef(false);
     const hasTrackedInitialView = useRef(false);
     const scrollPositionRef = useRef<Partial<Record<TabId, number>>>({ users: 0 });
+    const [scope, setScope] = useState<LeaderboardScope>('all');
+    const [seasonBoard, setSeasonBoard] = useState<SeasonBoard | null>(null);
+    const [isLoadingSeason, setIsLoadingSeason] = useState(false);
+    const [seasonError, setSeasonError] = useState<string | null>(null);
+    const [seasonLabel] = useState(() => formatSeason(seasonOf(new Date())));
+
+    // Task T-12: the season's board is loaded the first time it is chosen.
+    const loadSeason = async () => {
+        setIsLoadingSeason(true);
+        setSeasonError(null);
+        try {
+            setSeasonBoard(await fetchSeasonBoard());
+        } catch (error) {
+            console.error('[TabbedLeaderboardView] Error fetching the season leaderboard:', error);
+            setSeasonError(tRankings('loadError'));
+        } finally {
+            setIsLoadingSeason(false);
+        }
+    };
+
+    const handleScopeChange = (next: LeaderboardScope) => {
+        setScope(next);
+        if (next === 'season' && !seasonBoard && !isLoadingSeason) {
+            void loadSeason();
+        }
+    };
 
     useEffect(() => {
         if (hasTrackedInitialView.current) return;
@@ -243,17 +279,42 @@ export function TabbedLeaderboardView({
                         tabIndex={0}
                         className="focus:outline-none"
                     >
-                        <LeaderboardView
-                            leaderboard={initialUserLeaderboard}
-                            simple={isCompetition}
-                            identitySurface={
-                                isCompetition
-                                    ? 'RESTRICTED_COMPETITION_LEADERBOARD'
-                                    : 'GLOBAL_LEADERBOARD'
-                            }
-                            error={initialUserError}
-                            onRetry={() => router.refresh()}
-                        />
+                        {!isCompetition ? (
+                            <div className="mb-6">
+                                <LeaderboardScopeToggle
+                                    scope={scope}
+                                    season={
+                                        seasonBoard ? formatSeason(seasonBoard.season) : seasonLabel
+                                    }
+                                    onChange={handleScopeChange}
+                                />
+                            </div>
+                        ) : null}
+                        {scope === 'season' && !isCompetition ? (
+                            <LeaderboardView
+                                key="season"
+                                leaderboard={seasonBoard?.entries ?? []}
+                                identitySurface="GLOBAL_LEADERBOARD"
+                                isLoading={isLoadingSeason}
+                                error={seasonError}
+                                onRetry={() => void loadSeason()}
+                                showRating
+                            />
+                        ) : (
+                            <LeaderboardView
+                                key="all"
+                                leaderboard={initialUserLeaderboard}
+                                simple={isCompetition}
+                                identitySurface={
+                                    isCompetition
+                                        ? 'RESTRICTED_COMPETITION_LEADERBOARD'
+                                        : 'GLOBAL_LEADERBOARD'
+                                }
+                                error={initialUserError}
+                                onRetry={() => router.refresh()}
+                                showRating={!isCompetition}
+                            />
+                        )}
                     </div>
                 ) : null}
 

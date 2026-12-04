@@ -69,6 +69,39 @@ export type HostedCompetitionPermissions = {
     canSubmitProblems: boolean;
     canManageParticipants: boolean;
     canInviteParticipants: boolean;
+    /**
+     * Whether public practice problems may be imported (task R-10): only into a private,
+     * approved round that has not started.
+     */
+    canImportLibraryProblems: boolean;
+};
+
+/** How many library problems one round may import. */
+export const LIBRARY_IMPORT_LIMIT = 20;
+
+/** The longest text the organizer preview renders at once, in characters. */
+export const HOSTING_PREVIEW_MAX_LENGTH = 20_000;
+
+/** A public practice problem an organizer may import into a hosted round (task R-10). */
+export type LibraryProblem = {
+    id: number;
+    title: string;
+    /** `EASY`, `MEDIUM` or `HARD`. */
+    difficulty: string;
+    skillTags: string[];
+    evaluationType: string;
+    /** Whether the round already has a copy of it. */
+    imported: boolean;
+};
+
+/** A copy of a library problem in a hosted round (task R-10). */
+export type LibraryImport = {
+    /** The copy in the hosted round; this is the id an import is removed by. */
+    problemId: number;
+    /** The public practice problem it was copied from. */
+    sourceProblemId: number;
+    title: string;
+    importedAt: string;
 };
 
 export type HostedCompetitionProblem = {

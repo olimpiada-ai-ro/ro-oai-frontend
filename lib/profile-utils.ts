@@ -101,8 +101,9 @@ export function getUsernameSlugValidationMessage(
  */
 export function getProfileUrl(userId: string, username?: string | null): string {
     // If username is available, use it directly (URL-encoded for safety)
-    // The backend will match it exactly or by case-insensitive comparison
-    if (username && username.trim() !== '') {
+    // The backend will match it exactly or by case-insensitive comparison.
+    // An email-shaped username never goes into a URL; the user ID is used instead.
+    if (username && username.trim() !== '' && !username.includes('@')) {
         // encodeURIComponent handles special characters safely
         return `/profile/${encodeURIComponent(username.trim())}`;
     }

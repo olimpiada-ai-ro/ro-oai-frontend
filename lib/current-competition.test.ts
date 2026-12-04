@@ -29,11 +29,38 @@ describe('current competition state', () => {
 
         await expect(loadCurrentCompetitionState()).resolves.toEqual({
             isAnyCompetitionOngoing: true,
+            // An older backend does not say why practice is closed.
+            competitionModeScope: null,
             isProfileConfirmed: true,
             participantName: null,
             avatar: null,
             username: null,
             unavailable: false,
+        });
+    });
+
+    it('keeps why practice is closed for the caller, and nothing when it is open', async () => {
+        const answer = (body: object) =>
+            mocks.fetchApi.mockResolvedValueOnce(
+                new Response(JSON.stringify(body), { status: 200 }),
+            );
+
+        answer({ isAnyCompetitionOngoing: true, competitionModeScope: 'EVERYONE' });
+        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
+            competitionModeScope: 'EVERYONE',
+        });
+        answer({ isAnyCompetitionOngoing: true, competitionModeScope: 'PARTICIPANTS' });
+        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
+            competitionModeScope: 'PARTICIPANTS',
+        });
+        answer({ isAnyCompetitionOngoing: true, competitionModeScope: 'SOMETHING_NEW' });
+        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
+            competitionModeScope: null,
+        });
+        answer({ isAnyCompetitionOngoing: false, competitionModeScope: 'EVERYONE' });
+        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
+            isAnyCompetitionOngoing: false,
+            competitionModeScope: null,
         });
     });
 

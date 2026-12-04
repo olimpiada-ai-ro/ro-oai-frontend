@@ -16,6 +16,9 @@ import {
 import { StructuredData } from '@/components/structured-data';
 import { BASE_URL, ORGANIZATION_CONFIG, generateHomeOgImageUrl } from '@/lib/seo/config';
 import { getPublishedArticles } from '@/lib/articles';
+import { getServerSession } from 'next-auth/next';
+import { authOptions } from '@/lib/auth';
+import { fetchToday } from '@/lib/today';
 
 type Props = {
     params: Promise<{ locale: string }>;
@@ -81,7 +84,7 @@ async function HomePageFeed({ locale }: { locale: Locale }) {
     competitionsUrl.searchParams.set('page', '0');
     competitionsUrl.searchParams.set('size', '100');
 
-    const [problemsResult, competitionsResult, currentCompetitionState, articlesResult] =
+    const [problemsResult, competitionsResult, currentCompetitionState, articlesResult, today] =
         await Promise.all([
             loadPage<HomepageProblem>(problemsUrl, 'problems'),
             loadPage<CompetitionUserListResponse>(competitionsUrl, 'competitions'),
@@ -93,6 +96,8 @@ async function HomePageFeed({ locale }: { locale: Locale }) {
                     console.error('Error loading articles on the homepage:', error);
                     return { data: null, unavailable: true };
                 }),
+            // "Astăzi" for signed-in students (task T-27); visitors skip the request.
+            getServerSession(authOptions).then((session) => (session ? fetchToday() : null)),
         ]);
 
     const competitionPage = competitionsResult.data;
@@ -113,6 +118,7 @@ async function HomePageFeed({ locale }: { locale: Locale }) {
             authoritativeCompetitionMode={currentCompetitionState.isAnyCompetitionOngoing}
             articles={articlesResult.data?.content ?? []}
             articlesUnavailable={articlesResult.unavailable}
+            today={today}
         />
     );
 }

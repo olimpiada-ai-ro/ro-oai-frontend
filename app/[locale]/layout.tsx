@@ -5,6 +5,7 @@ import { Inter } from 'next/font/google';
 import '../globals.css';
 import 'katex/dist/katex.min.css';
 import { Header } from '@/components/header';
+import { SiteSwitcher } from '@/components/site-switcher';
 import { Footer } from '@/components/footer';
 import SessionProvider from '@/components/session-provider';
 import ProtectedLayout from '@/app/(protected)/layout';
@@ -183,6 +184,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                                                                         <KeyboardShortcuts />
                                                                         <TranslationDevTools />
                                                                         <div className="flex flex-col min-h-screen">
+                                                                            <SiteSwitcher />
                                                                             <Header />
                                                                             <main
                                                                                 id="main-content"

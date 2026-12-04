@@ -44,6 +44,19 @@ vi.mock('next-intl', () => ({
             'filters.allProblems': 'All Problems',
             'filters.attempted': 'Attempted',
             'filters.unattempted': 'Not Attempted',
+            'filters.status': 'Status',
+            'filters.statusOptions.all': 'All Problems',
+            'filters.statusOptions.solved': 'Solved',
+            'filters.statusOptions.improvable': 'Can improve',
+            'filters.statusOptions.attempted': 'Attempted, no score',
+            'filters.statusOptions.unattempted': 'Not Attempted',
+            'filters.statusHint': 'Solved means 100 points.',
+            'filters.sources': 'Source',
+            'filters.sourceOptions.ONIA_LOCAL': 'ONIA – local stage',
+            'filters.sourceOptions.ONIA_COUNTY': 'ONIA – county stage',
+            'filters.sourceOptions.ONIA_NATIONAL': 'ONIA – national stage',
+            'filters.sourceOptions.LOT': 'National team (Lot)',
+            'filters.sourceOptions.IOAI': 'IOAI',
             'filters.clearAll': 'Clear all filters',
             'filters.clearAllAriaLabel': 'Clear all active filters',
             'filters.openFilters': 'Open filters',
@@ -52,6 +65,12 @@ vi.mock('next-intl', () => ({
             'filters.applyingFilters': 'Applying filters...',
             'filters.removeFilter': 'Remove filter',
             'filters.problemsCount': 'problems',
+            'filters.skillTags': 'Skills',
+            'skillTags.groups.TASK': 'Task',
+            'skillTags.groups.DATA': 'Data',
+            'skillTags.tags.CLASSIFICATION': 'Classification',
+            'skillTags.tags.NLP': 'Text (NLP)',
+            'skillTags.tags.AUDIO': 'Audio',
             'common.loading': 'Loading...',
             'common.close': 'Close',
             'difficulty.easy': 'Easy',
@@ -115,7 +134,9 @@ const emptyFilters: ProblemFilters = {
     difficulty: [],
     categoryIds: [],
     competitionIds: [],
-    attemptedStatus: null,
+    sources: [],
+    tags: [],
+    status: null,
 };
 
 describe('ProblemFilterPanel', () => {
@@ -139,7 +160,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -164,7 +186,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -195,7 +218,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -223,7 +247,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -254,7 +279,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -279,7 +305,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={onDifficultyToggle}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -308,7 +335,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -337,7 +365,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -362,7 +391,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={onCategoryToggle}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -386,12 +416,67 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
 
             expect(screen.getByText('No categories available')).toBeInTheDocument();
+        });
+    });
+
+    describe('Skill tags (T-28)', () => {
+        it('offers tags with problems, and selected ones, and toggles them', () => {
+            const onTagToggle = vi.fn();
+            render(
+                <ProblemFilterPanel
+                    filters={{ ...emptyFilters, tags: ['AUDIO'] }}
+                    categories={mockCategories}
+                    competitions={mockCompetitions}
+                    difficultyCounts={mockDifficultyCounts}
+                    categoryCounts={mockCategoryCounts}
+                    competitionCounts={mockCompetitionCounts}
+                    skillTagCounts={{ CLASSIFICATION: 3, NLP: 2, REGRESSION: 0 }}
+                    onSearchChange={vi.fn()}
+                    onDifficultyToggle={vi.fn()}
+                    onCategoryToggle={vi.fn()}
+                    onCompetitionToggle={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onTagToggle={onTagToggle}
+                    onStatusChange={vi.fn()}
+                    onClearAll={vi.fn()}
+                />,
+            );
+
+            expect(screen.getAllByRole('group', { name: 'Skills' }).length).toBeGreaterThan(0);
+            expect(
+                screen.getByRole('checkbox', { name: 'Classification (3 problems)' }),
+            ).toBeInTheDocument();
+            // A selected tag stays offered even without problems; empty ones are not.
+            expect(screen.getByRole('checkbox', { name: 'Audio (0 problems)' })).toBeChecked();
+            expect(
+                screen.queryByRole('checkbox', { name: /skillTags\.tags\.REGRESSION/ }),
+            ).toBeNull();
+
+            fireEvent.click(screen.getByRole('checkbox', { name: 'Text (NLP) (2 problems)' }));
+            expect(onTagToggle).toHaveBeenCalledWith('NLP');
+        });
+
+        it('shows a chip for each chosen tag that removes it', () => {
+            const onRemoveFilter = vi.fn();
+            render(
+                <ActiveFilters
+                    filters={{ ...emptyFilters, tags: ['NLP'] }}
+                    categories={[]}
+                    competitions={[]}
+                    onRemoveFilter={onRemoveFilter}
+                    onClearAll={vi.fn()}
+                />,
+            );
+
+            fireEvent.click(screen.getByRole('button', { name: 'Remove filter: Text (NLP)' }));
+            expect(onRemoveFilter).toHaveBeenCalledWith('tag', 'NLP');
         });
     });
 
@@ -402,7 +487,9 @@ describe('ProblemFilterPanel', () => {
                 difficulty: ['Easy'],
                 categoryIds: [1],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -417,7 +504,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -438,7 +526,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -453,7 +542,9 @@ describe('ProblemFilterPanel', () => {
                 difficulty: ['Easy'],
                 categoryIds: [1],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -468,7 +559,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={onClearAll}
                 />,
             );
@@ -487,7 +579,9 @@ describe('ProblemFilterPanel', () => {
                 difficulty: ['Easy', 'Medium'],
                 categoryIds: [1],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -502,7 +596,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                 />,
             );
@@ -531,7 +626,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                     isAuthenticated
                 />,
@@ -566,7 +662,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                     isAuthenticated
                     variant="mobile"
@@ -637,7 +734,8 @@ describe('ProblemFilterPanel', () => {
                     onDifficultyToggle={vi.fn()}
                     onCategoryToggle={vi.fn()}
                     onCompetitionToggle={vi.fn()}
-                    onAttemptedStatusChange={vi.fn()}
+                    onSourceToggle={vi.fn()}
+                    onStatusChange={vi.fn()}
                     onClearAll={vi.fn()}
                     variant="mobile"
                     showSearch={false}
@@ -672,7 +770,9 @@ describe('ActiveFilters', () => {
                 difficulty: [],
                 categoryIds: [],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -695,7 +795,9 @@ describe('ActiveFilters', () => {
                 difficulty: ['Easy', 'Hard'],
                 categoryIds: [],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -718,7 +820,9 @@ describe('ActiveFilters', () => {
                 difficulty: [],
                 categoryIds: [1, 2],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -744,7 +848,9 @@ describe('ActiveFilters', () => {
                 difficulty: [],
                 categoryIds: [],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -776,7 +882,9 @@ describe('ActiveFilters', () => {
                 difficulty: ['Easy'],
                 categoryIds: [],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -809,7 +917,9 @@ describe('ActiveFilters', () => {
                 difficulty: [],
                 categoryIds: [1],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -844,7 +954,9 @@ describe('ActiveFilters', () => {
                 difficulty: ['Easy'],
                 categoryIds: [],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -866,7 +978,9 @@ describe('ActiveFilters', () => {
                 difficulty: [],
                 categoryIds: [],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -889,7 +1003,9 @@ describe('ActiveFilters', () => {
                 difficulty: ['Easy'],
                 categoryIds: [],
                 competitionIds: [],
-                attemptedStatus: null,
+                sources: [],
+                tags: [],
+                status: null,
             };
 
             render(
@@ -923,5 +1039,89 @@ describe('ActiveFilters', () => {
 
             expect(container.firstChild).toBeNull();
         });
+    });
+});
+
+describe('Status and source filters (task T-08)', () => {
+    afterEach(() => {
+        cleanup();
+    });
+
+    const renderPanel = (
+        overrides: Partial<React.ComponentProps<typeof ProblemFilterPanel>> = {},
+    ) => {
+        const props: React.ComponentProps<typeof ProblemFilterPanel> = {
+            filters: emptyFilters,
+            categories: mockCategories,
+            competitions: mockCompetitions,
+            difficultyCounts: mockDifficultyCounts,
+            categoryCounts: mockCategoryCounts,
+            competitionCounts: mockCompetitionCounts,
+            sourceCounts: { ONIA_LOCAL: 4, IOAI: 12, LOT: 0 },
+            onSearchChange: vi.fn(),
+            onDifficultyToggle: vi.fn(),
+            onCategoryToggle: vi.fn(),
+            onCompetitionToggle: vi.fn(),
+            onSourceToggle: vi.fn(),
+            onStatusChange: vi.fn(),
+            onClearAll: vi.fn(),
+            isAuthenticated: true,
+            ...overrides,
+        };
+        render(<ProblemFilterPanel {...props} />);
+        return props;
+    };
+
+    it('offers the four statuses and reports the chosen one', async () => {
+        const user = userEvent.setup();
+        const props = renderPanel();
+
+        for (const name of ['All Problems', 'Solved', 'Can improve', 'Attempted, no score']) {
+            expect(screen.getByRole('radio', { name })).toBeInTheDocument();
+        }
+        expect(screen.getByRole('radio', { name: 'Not Attempted' })).toBeInTheDocument();
+        expect(screen.getByText('Solved means 100 points.')).toBeInTheDocument();
+
+        await user.click(screen.getByRole('radio', { name: 'Can improve' }));
+        expect(props.onStatusChange).toHaveBeenCalledWith('improvable');
+    });
+
+    it('hides the status filter from visitors', () => {
+        renderPanel({ isAuthenticated: false });
+        expect(screen.queryByRole('radio', { name: 'Solved' })).not.toBeInTheDocument();
+    });
+
+    it('offers only sources that have problems, unless one is already selected', async () => {
+        const user = userEvent.setup();
+        const props = renderPanel();
+
+        expect(screen.getByRole('checkbox', { name: /ONIA – local stage/ })).toBeInTheDocument();
+        expect(screen.getByRole('checkbox', { name: /IOAI/ })).toBeInTheDocument();
+        expect(screen.queryByRole('checkbox', { name: /National team/ })).not.toBeInTheDocument();
+
+        await user.click(screen.getByRole('checkbox', { name: /IOAI/ }));
+        expect(props.onSourceToggle).toHaveBeenCalledWith('IOAI');
+
+        cleanup();
+        renderPanel({ filters: { ...emptyFilters, sources: ['LOT'] } });
+        expect(screen.getByRole('checkbox', { name: /National team/ })).toBeChecked();
+    });
+
+    it('shows removable chips for sources and the status', () => {
+        const onRemoveFilter = vi.fn();
+        render(
+            <ActiveFilters
+                filters={{ ...emptyFilters, sources: ['ONIA_COUNTY'], status: 'solved' }}
+                categories={[]}
+                competitions={[]}
+                onRemoveFilter={onRemoveFilter}
+                onClearAll={vi.fn()}
+            />,
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: /ONIA – county stage/ }));
+        expect(onRemoveFilter).toHaveBeenCalledWith('source', 'ONIA_COUNTY');
+        fireEvent.click(screen.getByRole('button', { name: /Remove filter: Solved/ }));
+        expect(onRemoveFilter).toHaveBeenCalledWith('status');
     });
 });

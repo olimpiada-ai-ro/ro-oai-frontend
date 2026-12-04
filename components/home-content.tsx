@@ -12,6 +12,7 @@ import {
     getHomepageCompetitionPreview,
     getNextCompetitionBoundary,
     getHomepageTakeoverCompetitions,
+    shouldShowHomepageArticles,
     shouldUseHomepageCompetitionMode,
     type HomepageProblem,
 } from '@/lib/homepage';
@@ -31,6 +32,8 @@ import { platformDisplay, platformSans } from '@/lib/platform-fonts';
 import { getUpcomingOniaStage, ONIA_SEASON, parseOniaStageDates } from '@/lib/onia-calendar';
 import { getPracticePaths, parseFirstProblemId } from '@/lib/practice-paths';
 import type { ArticleSummary } from '@/lib/articles';
+import type { Today } from '@/lib/today';
+import { HomeTodayPanel } from '@/components/home-today-panel';
 
 type HomeContentProps = {
     locale: Locale;
@@ -43,6 +46,8 @@ type HomeContentProps = {
     authoritativeCompetitionMode: boolean;
     articles: ArticleSummary[];
     articlesUnavailable: boolean;
+    /** The signed-in student's "Astăzi" panel (task T-27); null for visitors. */
+    today?: Today | null;
 };
 
 export async function HomeContent({
@@ -56,6 +61,7 @@ export async function HomeContent({
     authoritativeCompetitionMode,
     articles,
     articlesUnavailable,
+    today = null,
 }: HomeContentProps) {
     const t = await getTranslations();
     const tPaths = await getTranslations('onboarding.paths');
@@ -185,7 +191,8 @@ export async function HomeContent({
                         days: upcomingStage.daysLeft,
                     });
     }
-    const practicePaths = getPracticePaths(parseFirstProblemId(process.env.FIRST_PROBLEM_ID));
+    const firstProblemId = parseFirstProblemId(process.env.FIRST_PROBLEM_ID);
+    const practicePaths = getPracticePaths(firstProblemId);
 
     const primaryHref = primaryOngoingCompetition
         ? `/competitions/${primaryOngoingCompetition.id}`
@@ -240,6 +247,14 @@ export async function HomeContent({
                 spotlight={spotlight}
             />
 
+            {today && !isCompetitionMode && (
+                <HomeTodayPanel
+                    today={today}
+                    locale={locale}
+                    firstProblemHref={firstProblemId ? `/problems/${firstProblemId}` : '/problems'}
+                />
+            )}
+
             {primaryOngoingCompetition && featuredCompetitionContent && (
                 <CompetitionModeBanner
                     serverNow={serverNow}
@@ -292,30 +307,32 @@ export async function HomeContent({
                 />
             )}
 
-            <HomeArticlesSection
-                locale={locale}
-                articles={articles}
-                unavailable={articlesUnavailable}
-                eyebrow={t('articles.home.eyebrow')}
-                title={t('articles.home.title')}
-                description={t('articles.home.description')}
-                readLabel={t('articles.readArticle')}
-                viewAllLabel={t('articles.home.viewAll')}
-                authorsLabel={t('articles.authors')}
-                authorFallback={t('articles.authorFallback')}
-                editorialLabel={t('articles.kinds.problemEditorial')}
-                generalLabel={t('articles.kinds.general')}
-                emptyTitle={t('articles.home.emptyTitle')}
-                emptyDescription={t('articles.home.emptyDescription')}
-                unavailableTitle={t('articles.error.title')}
-                unavailableDescription={t('articles.error.description')}
-                contributeEyebrow={t('articles.home.contributeEyebrow')}
-                contributeTitle={t('articles.home.contributeTitle')}
-                contributeDescription={t('articles.home.contributeDescription')}
-                writeLabel={t('articles.home.writeArticle')}
-                proposeLabel={t('problems.proposeProblem')}
-                reviewNote={t('articles.home.reviewNote')}
-            />
+            {shouldShowHomepageArticles(authoritativeCompetitionMode) && (
+                <HomeArticlesSection
+                    locale={locale}
+                    articles={articles}
+                    unavailable={articlesUnavailable}
+                    eyebrow={t('articles.home.eyebrow')}
+                    title={t('articles.home.title')}
+                    description={t('articles.home.description')}
+                    readLabel={t('articles.readArticle')}
+                    viewAllLabel={t('articles.home.viewAll')}
+                    authorsLabel={t('articles.authors')}
+                    authorFallback={t('articles.authorFallback')}
+                    editorialLabel={t('articles.kinds.problemEditorial')}
+                    generalLabel={t('articles.kinds.general')}
+                    emptyTitle={t('articles.home.emptyTitle')}
+                    emptyDescription={t('articles.home.emptyDescription')}
+                    unavailableTitle={t('articles.error.title')}
+                    unavailableDescription={t('articles.error.description')}
+                    contributeEyebrow={t('articles.home.contributeEyebrow')}
+                    contributeTitle={t('articles.home.contributeTitle')}
+                    contributeDescription={t('articles.home.contributeDescription')}
+                    writeLabel={t('articles.home.writeArticle')}
+                    proposeLabel={t('problems.proposeProblem')}
+                    reviewNote={t('articles.home.reviewNote')}
+                />
+            )}
 
             {!isCompetitionMode && (
                 <LearningMaterialsCTA

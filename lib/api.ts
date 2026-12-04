@@ -750,7 +750,8 @@ export async function getInstitutionById(
         return {
             ...data,
             createdAt: new Date(data.createdAt),
-            moderators: (data.moderators || []).map((mod: any) => ({
+            // Public pages never keep a moderator's email, even if an older API sends one.
+            moderators: (data.moderators || []).map(({ email: _email, ...mod }: any) => ({
                 ...mod,
                 assignedAt: new Date(mod.assignedAt),
             })),
@@ -1319,7 +1320,8 @@ export async function createInstitution(request: {
         return {
             ...data,
             createdAt: new Date(data.createdAt),
-            moderators: (data.moderators || []).map((mod: any) => ({
+            // Public pages never keep a moderator's email, even if an older API sends one.
+            moderators: (data.moderators || []).map(({ email: _email, ...mod }: any) => ({
                 ...mod,
                 assignedAt: new Date(mod.assignedAt),
             })),
@@ -1391,7 +1393,8 @@ export async function updateInstitution(
         return {
             ...data,
             createdAt: new Date(data.createdAt),
-            moderators: (data.moderators || []).map((mod: any) => ({
+            // Public pages never keep a moderator's email, even if an older API sends one.
+            moderators: (data.moderators || []).map(({ email: _email, ...mod }: any) => ({
                 ...mod,
                 assignedAt: new Date(mod.assignedAt),
             })),
@@ -2129,6 +2132,7 @@ export async function updateUserProfile(updates: {
     location?: string;
     website?: string;
     github?: string;
+    /** Omitted or null leaves the country unchanged; send '' to clear it. */
     countryCode?: string | null;
     isPublic?: boolean;
     visibleInLeaderboards?: boolean;

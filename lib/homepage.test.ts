@@ -8,6 +8,7 @@ import {
     getOngoingCompetitions,
     isHomepageCompetition,
     isHomepageTakeoverCompetition,
+    shouldShowHomepageArticles,
     shouldUseHomepageCompetitionMode,
 } from '@/lib/homepage';
 import type { CompetitionUserListResponse } from '@/lib/types';
@@ -185,5 +186,12 @@ describe('homepage competition curation', () => {
                 competitionCatalogUnavailable: false,
             }),
         ).toBe(true);
+    });
+
+    it('leaves the articles out only for a caller competition mode restricts (Q-07)', () => {
+        // The backend closes tutorials and editorials for a participant of the round.
+        expect(shouldShowHomepageArticles(true)).toBe(false);
+        // Everybody else reads them as usual, also while a round runs.
+        expect(shouldShowHomepageArticles(false)).toBe(true);
     });
 });

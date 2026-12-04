@@ -1,3 +1,5 @@
+import { looksLikeEmail } from '@/lib/privacy/email';
+
 export type UserIdentity = {
     userId?: string | null;
     firstName?: string | null;
@@ -85,11 +87,14 @@ export function getUserDisplayName(identity: UserIdentity): string {
     const lastName = normalizeIdentityValue(identity.lastName);
     const fullName = [firstName, lastName].filter(Boolean).join(' ');
 
+    // The email is never a display name: this name is used for other people too
+    // (for example in profile JSON-LD).
+    const displayName = normalizeIdentityValue(identity.displayName);
+    const username = normalizeIdentityValue(identity.username);
     return (
-        fullName ||
-        normalizeIdentityValue(identity.displayName) ||
-        normalizeIdentityValue(identity.username) ||
-        normalizeIdentityValue(identity.email) ||
+        (looksLikeEmail(fullName) ? '' : fullName) ||
+        (looksLikeEmail(displayName) ? '' : displayName) ||
+        (looksLikeEmail(username) ? '' : username) ||
         'User'
     );
 }

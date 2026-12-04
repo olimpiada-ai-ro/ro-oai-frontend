@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 import type { ComponentType } from 'react';
 import {
     BookOpenCheck,
+    GraduationCap,
     Building2,
     ChevronDown,
     ChevronRight,
@@ -301,8 +302,12 @@ export function Header() {
             '/roadmap': {
                 href: '/roadmap',
                 label: t('navigation.roadmap'),
-                shortLabel: t('navigation.learn'),
                 icon: BookOpenCheck,
+            },
+            '/theory': {
+                href: '/theory',
+                label: t('navigation.theory'),
+                icon: GraduationCap,
             },
             '/institutions': {
                 href: '/institutions',

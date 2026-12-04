@@ -156,7 +156,7 @@ export default function RoadmapDetails({
     showTitle?: boolean;
 }) {
     const tCommon = useTranslations('common');
-    const tNavigation = useTranslations('navigation');
+    const tPath = useTranslations('path');
     const locale = useLocale();
     const articleRef = useRef<HTMLElement>(null);
     const mobileNavigationRef = useRef<HTMLDetailsElement>(null);
@@ -308,14 +308,14 @@ export default function RoadmapDetails({
                             className="h-5 w-5 text-[var(--roadmap-violet)]"
                             aria-hidden="true"
                         />
-                        {tNavigation('roadmap')}
+                        {tPath('library.title')}
                         <ChevronDown
                             className="ms-auto h-4 w-4 group-open:rotate-180"
                             aria-hidden="true"
                         />
                     </summary>
                     <nav
-                        aria-label={tNavigation('roadmap')}
+                        aria-label={tPath('library.title')}
                         className="max-h-[60dvh] overflow-y-auto border-t border-[var(--roadmap-line)] p-3"
                     >
                         <NavTree
@@ -341,10 +341,10 @@ export default function RoadmapDetails({
                                 className="h-4 w-4 text-[var(--roadmap-violet)]"
                                 aria-hidden="true"
                             />
-                            {tNavigation('roadmap')}
+                            {tPath('library.title')}
                         </div>
                         <nav
-                            aria-label={tNavigation('roadmap')}
+                            aria-label={tPath('library.title')}
                             className="max-h-[calc(100dvh-10.5rem)] overflow-y-auto p-3"
                         >
                             <NavTree nodes={tree} activeSlug={page.slug} locale={locale} />

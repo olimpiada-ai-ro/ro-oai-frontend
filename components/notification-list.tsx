@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRouter } from '@/i18n/routing';
+import { notificationHref } from '@/lib/notification-links';
 import type { Notification } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -162,16 +163,9 @@ function NotificationItem({ notification, onMarkAsRead }: NotificationItemProps)
             void onMarkAsRead(notification.id);
         }
 
-        const { relatedEntityType, relatedEntityId } = notification;
-
-        if (relatedEntityType === 'PROBLEM' && relatedEntityId) {
-            router.push(`/problems/${relatedEntityId}`);
-        } else if (relatedEntityType === 'COMPETITION' && relatedEntityId) {
-            router.push(`/competitions/${relatedEntityId}`);
-        } else if (relatedEntityType === 'INSTITUTION' && relatedEntityId) {
-            router.push(`/institutions/${relatedEntityId}`);
-        } else if (relatedEntityType === 'ACHIEVEMENT') {
-            router.push('/achievements');
+        const href = notificationHref(notification);
+        if (href) {
+            router.push(href);
         }
     };
 

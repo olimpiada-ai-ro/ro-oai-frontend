@@ -35,6 +35,7 @@ import { generatePersonSchema } from '@/lib/seo/structured-data';
 import { getProfileIdentityPresentation } from '@/lib/profile-identity-presentation';
 import { limitProfileBio } from '@/lib/profile-bio';
 import { StructuredData } from '@/components/structured-data';
+import { loadAcademyProgress } from '@/lib/academy-progress';
 import { getSession } from '@/lib/auth';
 import { getProfileArticles, type ArticlePage } from '@/lib/articles';
 import {
@@ -50,6 +51,16 @@ import { AlertTriangle, CircleUserRound, Home, LockKeyhole, RotateCcw, Trophy } 
  */
 // revalidate is replaced by "use cache" and cacheLife in Next.js 16
 // export const revalidate = 3600; // 1 hour
+
+/**
+ * The email shown on a profile page: what other people see. The owner gets their account
+ * email in `settings.email`, but their own page shows only the address they chose to make
+ * public (or none), so it matches what visitors see.
+ */
+function publicProfileEmail(settings: ProfileResponse['settings']): string | null {
+    if (settings.emailVisibility) return settings.emailVisibility.shownEmail ?? null;
+    return settings.email ?? null;
+}
 
 interface ProfileResponse {
     profile: {
@@ -71,7 +82,13 @@ interface ProfileResponse {
         username: string;
         firstName: string | null;
         lastName: string | null;
+        /**
+         * For anyone but the owner: only the address the owner chose to show, or null.
+         * For the owner: their account email (private; see emailVisibility).
+         */
         email: string | null;
+        /** Present only when the viewer is the owner. */
+        emailVisibility?: { shownEmail: string | null } | null;
         location: null | string;
         website: null | string;
         github: null | string;
@@ -196,7 +213,7 @@ export async function generateMetadata({
             username: settings.username,
             firstName: settings.firstName,
             lastName: settings.lastName,
-            email: settings.email,
+            email: publicProfileEmail(settings),
             joinedAt: new Date(settings.joinDate),
             avatar: settings.avatar,
             bio: limitProfileBio(settings.bio),
@@ -448,7 +465,7 @@ export default async function ProfilePage({
         username: settings.username,
         firstName: settings.firstName,
         lastName: settings.lastName,
-        email: settings.email,
+        email: publicProfileEmail(settings),
         joinedAt: new Date(settings.joinDate),
         avatar: settings.avatar,
         bio: limitProfileBio(settings.bio),
@@ -532,9 +549,11 @@ export default async function ProfilePage({
         // Continue without level data
     }
 
-    const [authoredArticles, publishedProblemsResult] = await Promise.all([
+    // Academy progress is the student's own business: it is loaded for their profile only.
+    const [authoredArticles, publishedProblemsResult, academyProgress] = await Promise.all([
         authoredArticlesPromise,
         publishedProblemsPromise,
+        isOwnProfile ? loadAcademyProgress() : Promise.resolve(null),
     ]);
 
     return (
@@ -557,6 +576,7 @@ export default async function ProfilePage({
                 achievementStats={achievementStats}
                 allAchievements={allAchievements}
                 userLevel={userLevel}
+                academyProgress={academyProgress}
             />
         </>
     );

@@ -41,16 +41,26 @@ describe('header navigation routing', () => {
             '/articles',
             '/leaderboard',
         ]);
-        expect(groups.directory).toEqual(['/institutions', '/countries', '/achievements']);
+        expect(groups.directory).toEqual([
+            '/theory',
+            '/institutions',
+            '/countries',
+            '/achievements',
+        ]);
         expect(groups.mobile.filter((href) => href === '/leaderboard')).toHaveLength(1);
         expect(groups.mobile.filter((href) => href === '/roadmap')).toHaveLength(1);
     });
 
-    it('hides restricted practice routes during an ongoing competition', () => {
+    it('hides what competition mode closes for a participant of its rounds', () => {
         const groups = getHeaderNavigationGroups(true);
 
-        expect(groups.primary).toEqual(['/competitions', '/leaderboard', '/articles']);
+        expect(groups.primary).toEqual(['/competitions', '/leaderboard']);
         expect(groups.mobile).not.toContain('/problems');
         expect(groups.mobile).not.toContain('/roadmap');
+        // Articles are tutorials and editorials: closed for them as well (task Q-07).
+        expect(groups.mobile).not.toContain('/articles');
+        // The theory trainer is practice too.
+        expect(groups.directory).toEqual(['/institutions', '/countries', '/achievements']);
+        expect(groups.mobile).not.toContain('/theory');
     });
 });

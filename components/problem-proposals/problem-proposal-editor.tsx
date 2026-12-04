@@ -33,6 +33,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
 import { ArticleRichTextEditor } from '@/components/articles/article-rich-text-editor';
+import { splitDisplayName } from '@/lib/problem-proposals/author-name';
+import { looksLikeEmail } from '@/lib/privacy/email';
 import { ApprovedProblemProposalNotice } from '@/components/problem-proposals/approved-problem-proposal-notice';
 import {
     AlertDialog,
@@ -130,11 +132,6 @@ const ASSET_ROLES: ProblemProposalAssetRole[] = [
     'REFERENCE_SUBMISSION',
     'SUPPORTING_FILE',
 ];
-
-function splitDisplayName(displayName?: string | null): [string, string] {
-    const parts = displayName?.trim().split(/\s+/).filter(Boolean) ?? [];
-    return [parts[0] ?? '', parts.slice(1).join(' ')];
-}
 
 function blankFields(defaultAuthorName?: string | null): ProblemProposalDraftInput {
     const [authorFirstName, authorLastName] = splitDisplayName(defaultAuthorName);
@@ -838,6 +835,15 @@ export function ProblemProposalEditor({
                             />
                         </div>
                     </div>
+                    {looksLikeEmail(fields.authorFirstName) ||
+                    looksLikeEmail(fields.authorLastName) ? (
+                        <p
+                            role="alert"
+                            className="mt-3 text-sm font-semibold text-[var(--platform-coral)]"
+                        >
+                            {t('fields.author.noEmail')}
+                        </p>
+                    ) : null}
                 </div>
                 <div>
                     <label htmlFor="proposal-difficulty" className="text-sm font-bold">

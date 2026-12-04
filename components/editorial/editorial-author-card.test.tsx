@@ -35,7 +35,11 @@ describe('EditorialAuthorCard', () => {
             fc.assert(
                 fc.property(
                     userIdArbitrary,
-                    fc.string({ minLength: 1 }).filter((username) => username.trim().length > 0),
+                    fc
+                        .string({ minLength: 1 })
+                        .filter(
+                            (username) => username.trim().length > 0 && !username.includes('@'),
+                        ),
                     (userId, username) => {
                         const normalizedUsername = username.trim();
                         expect(getProfileUrl(userId, username)).toBe(
@@ -43,6 +47,14 @@ describe('EditorialAuthorCard', () => {
                         );
                     },
                 ),
+            );
+        });
+
+        it('never puts an email-shaped username in the URL', () => {
+            fc.assert(
+                fc.property(userIdArbitrary, fc.emailAddress(), (userId, email) => {
+                    expect(getProfileUrl(userId, email)).toBe(`/profile/${userId}`);
+                }),
             );
         });
     });

@@ -9,6 +9,9 @@ import dynamic from 'next/dynamic';
 import { AlertTriangle, RotateCcw, Trophy } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { getServerSession } from 'next-auth/next';
+import { authOptions } from '@/lib/auth';
+import { fetchSimulationState, type SimulationState } from '@/lib/simulation';
 
 import { CompetitionDetailsWithOnboarding } from '@/components/competition-details-with-onboarding';
 import {
@@ -196,6 +199,18 @@ export default async function CompetitionDetailsPage({ params }: PageProps) {
         console.error(`[Competitions] Failed to load leaderboard for ${id}:`, error);
     }
 
+    // Finished competitions can be re-run as a timed simulation (task T-07).
+    let simulationState: SimulationState | null = null;
+    let signedIn = false;
+    if (Date.parse(competition.endTime) < Date.now()) {
+        const [session, state] = await Promise.all([
+            getServerSession(authOptions),
+            fetchSimulationState(competition.id),
+        ]);
+        signedIn = !!session;
+        simulationState = state;
+    }
+
     const mappedLeaderboard: {
         partialLeaderboard: GenericLeaderboardEntry[];
         completeLeaderboard: GenericLeaderboardEntry[] | null;
@@ -228,6 +243,8 @@ export default async function CompetitionDetailsPage({ params }: PageProps) {
                     leaderboard={mappedLeaderboard}
                     leaderboardUnavailable={leaderboardUnavailable}
                     organizerDataConsent={organizerDataConsent}
+                    simulationState={simulationState}
+                    signedIn={signedIn}
                 />
             </PageTransition>
         </>

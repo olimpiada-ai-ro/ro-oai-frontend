@@ -8,6 +8,7 @@ export type HeaderNavigationHref =
     | '/leaderboard'
     | '/articles'
     | '/roadmap'
+    | '/theory'
     | '/institutions'
     | '/countries'
     | '/achievements';
@@ -20,16 +21,22 @@ export type HeaderNavigationGroups = {
 
 /**
  * Keep practice and learning destinations visible while reserving the directory for
- * supporting pages. During competition mode the practice routes are restricted, so
- * they leave the navigation entirely instead of redirecting.
+ * supporting pages. Competition mode closes practice only for the callers it restricts,
+ * normally the participants of its rounds (task Q-07), and `isAnyCompetitionOngoing` is
+ * true only for them: for them the closed routes leave the navigation entirely instead
+ * of redirecting.
  */
 export function getHeaderNavigationGroups(
     isAnyCompetitionOngoing: boolean,
 ): HeaderNavigationGroups {
+    // Articles hold tutorials and editorials, which the backend closes for them too.
     const primary: HeaderNavigationHref[] = isAnyCompetitionOngoing
-        ? ['/competitions', '/leaderboard', '/articles']
+        ? ['/competitions', '/leaderboard']
         : ['/problems', '/roadmap', '/competitions', '/articles', '/leaderboard'];
-    const directory: HeaderNavigationHref[] = ['/institutions', '/countries', '/achievements'];
+    // The theory trainer is practice too, so it leaves with the practice routes.
+    const directory: HeaderNavigationHref[] = isAnyCompetitionOngoing
+        ? ['/institutions', '/countries', '/achievements']
+        : ['/theory', '/institutions', '/countries', '/achievements'];
 
     return {
         primary,

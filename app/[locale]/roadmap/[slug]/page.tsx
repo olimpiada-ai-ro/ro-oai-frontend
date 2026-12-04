@@ -155,7 +155,7 @@ export default async function RoadmapPage({ params }: { params: Promise<{ slug: 
         <PlatformPageShell>
             <StructuredData data={[articleSchema, breadcrumbSchema]} />
             <PlatformPageHeader
-                eyebrow={t('navigation.roadmap')}
+                eyebrow={t('path.library.title')}
                 icon={BookOpen}
                 title={page.title}
                 description={t('roadmap.description')}

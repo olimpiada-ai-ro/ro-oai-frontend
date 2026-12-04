@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { CloneCompetitionButton } from '@/components/competition-hosting/clone-competition-button';
 import { Link, usePathname } from '@/i18n/routing';
 import type { HostedCompetition } from '@/lib/competition-hosting';
 import { cn } from '@/lib/utils';
@@ -50,15 +51,21 @@ export function HostedCompetitionShell({
                             <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                             {t('organizer.back')}
                         </Link>
-                        {competition.access === 'PUBLIC' ? (
-                            <Link
-                                href={`/competitions/${competition.id}`}
-                                className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)]"
-                            >
-                                {t('organizer.publicPage')}
-                                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                            </Link>
-                        ) : null}
+                        <div className="flex flex-wrap items-center gap-2">
+                            <CloneCompetitionButton
+                                source={{ kind: 'competition', id: competition.id }}
+                                name={competition.name}
+                            />
+                            {competition.access === 'PUBLIC' ? (
+                                <Link
+                                    href={`/competitions/${competition.id}`}
+                                    className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] px-4 text-sm font-bold text-[var(--platform-ink)]"
+                                >
+                                    {t('organizer.publicPage')}
+                                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                                </Link>
+                            ) : null}
+                        </div>
                     </div>
                     <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                         <div>

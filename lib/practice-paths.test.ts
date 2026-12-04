@@ -27,7 +27,7 @@ describe('practice paths', () => {
             primary: { kind: 'firstProblem', href: '/problems/371', external: false },
             secondary: { kind: 'academyPython', href: ACADEMY_PYTHON_URL, external: true },
         });
-        expect(intermediate.primary.href).toBe('/problems?competitionIds=11&competitionIds=12');
+        expect(intermediate.primary.href).toBe('/problem-sets/onia-2026-etapa-locala');
         expect(advanced.primary.href).toBe('/competitions/28');
         expect(advanced.secondary.href).toBe('/roadmap/programa');
     });
