@@ -23,6 +23,7 @@ import { getProblemArticles } from '@/lib/articles';
 import { fetchSimulationState } from '@/lib/simulation';
 import { fetchProblemEditorial, fetchProblemHints } from '@/lib/problem-guidance';
 import type { RunningSimulation } from '@/components/simulation-banner';
+import { withMessages } from '@/lib/page-messages';
 
 /**
  * Generate metadata for problem page with problem details
@@ -96,11 +97,7 @@ export async function generateMetadata({
     }
 }
 
-export default async function ProblemPage({
-    params: paramsPromise,
-}: {
-    params: Promise<{ id: string }>;
-}) {
+async function ProblemPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
     const t = await getTranslations('problems');
     const tCommon = await getTranslations('common');
     const tNavigation = await getTranslations('navigation');
@@ -267,3 +264,25 @@ async function getProblemStats(id: string): Promise<ProblemStats | null> {
         return null;
     }
 }
+
+export default withMessages(
+    [
+        'accessibility',
+        'articles',
+        'competitions',
+        'difficulty',
+        'editorial',
+        'errorBoundary',
+        'leaderboard',
+        'myQuestions',
+        'problemGuidance',
+        'problems',
+        'profile',
+        'rankings',
+        'rating',
+        'simulation',
+        'skillTags',
+        'stats',
+    ],
+    ProblemPage,
+);

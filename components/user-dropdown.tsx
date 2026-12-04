@@ -26,7 +26,7 @@ import {
     UserPlus,
     UsersRound,
 } from 'lucide-react';
-import { handleLogout } from '@/lib/auth';
+import { handleLogout } from '@/lib/logout';
 import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import { useCurrentUser } from '@/components/providers/current-user-provider';
 import { useCommentNotificationContext } from '@/components/comment-notification-provider';

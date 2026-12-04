@@ -80,8 +80,8 @@ describe('HostingMarkdownField (R-10)', () => {
         expect(panel.querySelector('h1')).toBeNull();
         expect(panel.querySelector('.themed-html')).not.toBeNull();
         expect(panel.querySelector('.themed-html li')).toHaveTextContent('Lucrezi singur');
-        // Formulas are drawn as on the competition page.
-        expect(panel.querySelector('.latex-formula')).not.toBeNull();
+        // Formulas are drawn as on the competition page, once KaTeX has loaded.
+        await waitFor(() => expect(panel.querySelector('.latex-formula')).not.toBeNull());
         expect(screen.getByLabelText('Descriere completă')).not.toBeVisible();
     });
 

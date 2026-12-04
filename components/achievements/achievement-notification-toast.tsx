@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Sparkles, Trophy, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { CSSProperties, FocusEvent, KeyboardEvent } from 'react';
@@ -120,7 +120,7 @@ export function AchievementNotificationToast({
     };
 
     return (
-        <motion.article
+        <m.article
             initial={prefersReducedMotion ? false : { opacity: 0, x: isRtl ? -24 : 24, y: 8 }}
             animate={
                 isExiting
@@ -215,7 +215,7 @@ export function AchievementNotificationToast({
                     ) : null}
                 </div>
             </div>
-        </motion.article>
+        </m.article>
     );
 }
 

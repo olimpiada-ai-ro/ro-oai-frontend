@@ -30,6 +30,7 @@ import {
     getCompetitionOrganizerDataConsent,
     type CompetitionOrganizerDataConsent,
 } from '@/lib/competition-hosting';
+import { withMessages } from '@/lib/page-messages';
 
 const PageTransition = dynamic(
     () => import('@/components/page-transition').then((mod) => ({ default: mod.PageTransition })),
@@ -105,7 +106,7 @@ export async function generateMetadata({
     }
 }
 
-export default async function CompetitionDetailsPage({ params }: PageProps) {
+async function CompetitionDetailsPage({ params }: PageProps) {
     const { id } = await params;
     const [t, tCommon, locale] = await Promise.all([
         getTranslations('competitions.list'),
@@ -250,3 +251,25 @@ export default async function CompetitionDetailsPage({ params }: PageProps) {
         </>
     );
 }
+
+export default withMessages(
+    [
+        'accessibility',
+        'appeals',
+        'competitionSeries',
+        'competitions',
+        'difficulty',
+        'editorial',
+        'leaderboard',
+        'organizerDataConsent',
+        'problems',
+        'rankings',
+        'rating',
+        'requiredFields',
+        'seb',
+        'simulation',
+        'skillTags',
+        'stats',
+    ],
+    CompetitionDetailsPage,
+);

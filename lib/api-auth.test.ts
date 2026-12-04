@@ -12,6 +12,9 @@ vi.mock('next-auth/react', () => ({
 
 vi.mock('@/lib/auth', () => ({
     getSession: vi.fn(),
+}));
+
+vi.mock('@/lib/logout', () => ({
     handleLogout: mocks.handleLogout,
 }));
 

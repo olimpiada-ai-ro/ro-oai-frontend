@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "אישור כתובת ליצירת קשר",
+        "verifying": "מאשרים את הכתובת...",
+        "success": "הכתובת אושרה. מעכשיו היא מוצגת בפרופיל {username}.",
+        "successNoUser": "הכתובת אושרה. מעכשיו היא מוצגת בפרופיל.",
+        "expired": "תוקף קישור האישור הזה פג. בעל החשבון יכול לשלוח קישור חדש מדף ההגדרות.",
+        "invalid": "קישור האישור הזה אינו תקין או שכבר נעשה בו שימוש.",
+        "missingToken": "בקישור חסר קוד האישור.",
+        "error": "משהו השתבש. נסו שוב מאוחר יותר.",
+        "goToSettings": "מעבר להגדרות",
+        "goHome": "מעבר לדף הבית"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - פלטפורמת תחרויות למידת מכונה",
-            "description": "הערך את מודלי למידת המכונה שלך והתחרה עם אחרים באתגרים מרגשים. הצטרף לקהילת מדעני הנתונים וחובבי ה-ML שלנו.",
-            "keywords": "למידת מכונה, תחרות ML, מדעי נתונים, אתגרי AI, הערכת מודלים"
+            "title": "תרגול ONIA 2027 | MLCompete, אתר אולימפיאדת הבינה המלאכותית",
+            "description": "התאמנו לקראת האולימפיאדה הלאומית של רומניה בבינה מלאכותית (ONIA) על בעיות אמיתיות בלמידת מכונה, עם ציון אוטומטי. השימוש חינמי.",
+            "keywords": "ONIA, אולימפיאדת בינה מלאכותית, אולימפיאדה רומנית, תרגול לאולימפיאדה, למידת מכונה, בעיות ML, בינה מלאכותית לתלמידים"
         },
         "problems": {
             "title": "בעיות - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "הישגים - MLCompete",
             "description": "צבור הישגים על ידי פתרון בעיות והתחרות. הצג את ההישגים שלך ועקוב אחר ההתקדמות שלך."
+        },
+        "path": {
+            "title": "מסלול ONIA – הכנה לאולימפיאדת הבינה המלאכותית, שבוע אחר שבוע",
+            "description": "התכוננו ל-ONIA במודולים שבועיים: שיעורים ב-Academia AI, בעיות תחרות וסימולציות של סבבים קודמים. ההתקדמות שלכם נשמרת."
+        },
+        "theory": {
+            "title": "מאמן תיאוריה בבינה מלאכותית – חידון יומי | MLCompete",
+            "description": "שאלות תיאוריה לפי הסילבוס של IOAI: חידון יומי של חמש שאלות, חזרה על הטעויות שלכם וסימולציות עם הגבלת זמן, ולכל שאלה הסבר."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "אתה",
         "selected": "נבחר",
         "none": "ללא",
+        "latexCopied": "הנוסחה הועתקה",
+        "clickToCopyFormula": "לחצו להעתקת הנוסחה",
         "copyCode": "העתק קוד",
-        "codeCopied": "הקוד הועתק"
+        "codeCopied": "הקוד הועתק",
+        "skipToContent": "דילוג לתוכן הראשי",
+        "loadingMoreItems": "טוען עוד..."
     },
     "navigation": {
         "problems": "בעיות",
@@ -56,14 +80,20 @@
         "leaderboard": "טבלת מובילים",
         "articles": "מאמרים",
         "myWriting": "הכתיבה שלי",
+        "myProblemProposals": "הצעות הבעיות שלי",
+        "myCompetitions": "התחרויות שבניהולי",
         "achievements": "הישגים",
-        "roadmap": "מפת לימוד",
+        "roadmap": "מסלול ONIA",
         "profile": "פרופיל",
         "settings": "הגדרות",
         "myQuestions": "השאלות שלי",
         "myRecentSubmissions": "ההגשות האחרונות שלי",
         "logout": "התנתק",
-        "login": "התחבר"
+        "login": "התחבר",
+        "learn": "למידה",
+        "createAccount": "יצירת חשבון",
+        "theory": "תיאוריה",
+        "myClasses": "הכיתות שלי"
     },
     "articles": {
         "metaTitle": "מאמרים ופתרונות מוסברים - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "החדש מהקהילה",
             "title": "ללמוד מדרך החשיבה של אחרים",
             "description": "מרחב חדש להסברים מדויקים, שיטות שימושיות ופתרונות שהופכים בעיות קשות לנגישות יותר.",
-            "viewAll": "לכל המאמרים"
+            "viewAll": "לכל המאמרים",
+            "emptyTitle": "ההסבר המועיל הראשון יכול להתחיל אצלכם",
+            "emptyDescription": "שתפו שיטה שעבדה, פרקו לגורמים בעיה קשה או תעדו את השיעור שהייתם רוצים למצוא מוקדם יותר.",
+            "contributeEyebrow": "נבנה על ידי הקהילה",
+            "contributeTitle": "מצאתם גישה מועילה? שתפו אותה.",
+            "contributeDescription": "פרסמו מאמר או פתרון מוסבר, או הפכו רעיון חזק בלמידת מכונה לאתגר שלם עבור משתתפים אחרים.",
+            "writeArticle": "כתיבת מאמר או פתרון מוסבר",
+            "reviewNote": "מאמרים והצעות בעיות מתפרסמים רק לאחר בדיקה."
         },
         "pagination": {
             "label": "עמודי מאמרים",
@@ -104,12 +141,75 @@
             "description": "המאמרים אינם זמינים כרגע. נסו שוב בעוד רגע.",
             "retry": "לנסות שוב"
         },
+        "editorialOpportunities": {
+            "eyebrow": "לבעיות שחיברתם",
+            "title": "הפכו את הבעיות שלכם להסברים שנשארים",
+            "description": "ראו אילו מהבעיות שפרסמתם עדיין זקוקות לפתרון מוסבר, וחזרו להסברים שכבר שותפו עם הקהילה.",
+            "total": "{count, plural, one {# בעיה שפורסמה} two {# בעיות שפורסמו} other {# בעיות שפורסמו}}",
+            "loading": "הבעיות שפרסמתם נטענות",
+            "without": {
+                "title": "ממתינות לפתרון מוסבר",
+                "description": "לבעיות אלה עדיין אין פתרון מוסבר שפורסם.",
+                "count": "{count, plural, one {# בעיה ללא פתרון מוסבר} two {# בעיות ללא פתרון מוסבר} other {# בעיות ללא פתרון מוסבר}}",
+                "empty": "לכל בעיה שפורסמה ומשויכת אליכם כבר יש פתרון מוסבר."
+            },
+            "with": {
+                "title": "פתרון מוסבר פורסם",
+                "description": "הבעיות שלכם שכבר יש להן לפחות פתרון מוסבר אחד שפורסם.",
+                "count": "{count, plural, one {# בעיה עם פתרון מוסבר} two {# בעיות עם פתרון מוסבר} other {# בעיות עם פתרון מוסבר}}",
+                "empty": "הפתרון המוסבר הראשון שתפרסמו יופיע כאן."
+            },
+            "writeEditorial": "כתיבת פתרון מוסבר",
+            "writeFor": "כתיבת פתרון מוסבר עבור {title}",
+            "openProblem": "פתיחת הבעיה {title}",
+            "showAll": "הצגת כל ה-{count}",
+            "showLess": "הצגת פחות",
+            "empty": {
+                "title": "עדיין אין בעיות שפורסמו ומשויכות אליכם",
+                "description": "כשבעיה שפורסמה תציין את חשבון הפלטפורמה שלכם כמחבר, היא תופיע כאן אוטומטית."
+            },
+            "error": {
+                "title": "לא ניתן לטעון את הבעיות שלכם",
+                "description": "האזור האישי הזה אינו זמין כרגע. ספריית המאמרים עדיין זמינה למטה.",
+                "retry": "לנסות שוב"
+            }
+        },
         "detail": {
             "errorTitle": "לא ניתן לטעון את המאמר הזה",
             "errorDescription": "המאמר אינו זמין כרגע. נסו שוב.",
             "backToArticles": "כל המאמרים",
             "relatedProblem": "ליישם בפועל",
-            "viewProblem": "פתיחת הבעיה"
+            "problemAuthor": "מחבר הבעיה",
+            "problemAuthors": "הבעיה נוצרה על ידי {names}",
+            "viewProblem": "פתיחת הבעיה",
+            "solution": {
+                "eyebrow": "ההגשה המוערכת של המחבר",
+                "sharedWithConsent": "שותף על ידי המחבר",
+                "title": "קוד המקור של הפתרון",
+                "submission": "הגשה #{id}",
+                "score": "ציון: {value}",
+                "metric": "מדד: {value}",
+                "fileFallback": "קובץ מקור",
+                "viewSource": "הצגת הקוד",
+                "hideSource": "הסתרת הקוד",
+                "download": "הורדה",
+                "downloadOnly": "לא ניתן להציג תצוגה מקדימה של הקובץ הזה בדפדפן באופן בטוח. עדיין אפשר להוריד את הקובץ המקורי.",
+                "previewTitle": "תצוגה מקדימה של הקוד",
+                "copy": "העתקת הקוד",
+                "copied": "הועתק",
+                "loading": "קוד המקור נטען...",
+                "previewUnavailableTitle": "התצוגה המקדימה אינה זמינה",
+                "errors": {
+                    "binary": "הקובץ אינו טקסט פשוט בקידוד UTF-8. הורידו את הקובץ המקורי כדי לבדוק אותו במחשב שלכם.",
+                    "tooLarge": "הקובץ חורג ממגבלת התצוגה המקדימה של 512 KB. הורידו את הקובץ המקורי כדי לבדוק אותו במחשב שלכם.",
+                    "unavailable": "לא ניתן לטעון את קוד המקור כרגע. ייתכן שעדיין אפשר להוריד את הקובץ המקורי."
+                },
+                "notebook": {
+                    "codeCell": "תא קוד {number}",
+                    "markdownCell": "תא Markdown {number}",
+                    "emptyCell": "תא ריק"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "דף הבית"
@@ -194,6 +294,12 @@
             "description": "מרחב התורמים אינו זמין כרגע. נסו שוב.",
             "retry": "לנסות שוב"
         },
+        "editorialPreselection": {
+            "title": "הבעיה הזו אינה זמינה כרגע לכתיבת פתרון מוסבר",
+            "description": "ייתכן שהיא כבר אינה ציבורית, או שלא ניתן היה לטעון את פרטיה. לא פתחנו את הטופס של מאמר כללי, כדי שלא תתחילו בטעות טיוטה מסוג אחר.",
+            "retry": "לנסות לטעון אותה שוב",
+            "back": "חזרה למאמרים"
+        },
         "editor": {
             "back": "חזרה לכתיבה שלי",
             "editEyebrow": "עריכת מאמר",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "סוג המאמר"
             },
+            "language": {
+                "label": "שפת המאמר",
+                "help": "בחרו את השפה של הכותרת ושל תוכן המאמר. לאחר הפרסום היא הופכת לחלק מהזהות של המאמר במנועי החיפוש."
+            },
             "problem": {
                 "label": "בעיה",
                 "placeholder": "בחירת בעיה",
@@ -241,8 +351,39 @@
                 "searchLabel": "חיפוש בעיות",
                 "searching": "מחפש בעיות...",
                 "searchError": "לא ניתן לטעון את הבעיות. נסו שוב.",
+                "retry": "לנסות שוב",
                 "noResults": "לא נמצאו בעיות מתאימות.",
+                "yourProblems": "הבעיות שלכם",
+                "otherProblems": "בעיות אחרות",
+                "authoredByYou": "אתם בין המחברים",
+                "authorNames": "מחברים: {names}",
                 "help": "לאחר הפרסום, הפתרון יקושר לבעיה זו. לא ניתן לשנות את הקישור בהמשך."
+            },
+            "solution": {
+                "title": "שיתוף פתרון שהוגש (אופציונלי)",
+                "description": "בחרו אחת מההגשות המוערכות שלכם לבעיה זו. אם המאמר יאושר, הקוראים יוכלו לצפות בקובץ המקור שלה ולהוריד אותו.",
+                "remove": "הסרת הפתרון",
+                "loading": "ההגשות המוערכות שלכם נטענות...",
+                "error": "לא ניתן לטעון את ההגשות שלכם. הטיוטה שלכם שמורה; נסו שוב כשתהיו מוכנים.",
+                "retry": "לנסות שוב",
+                "emptyTitle": "עדיין אין קובץ מקור מוערך שמוכן לשיתוף",
+                "emptyDescription": "הגישו פתרון עם קובץ מקור לבעיה זו וקבלו עליו הערכה, ואז חזרו כדי לצרף אותו. אפשר גם לפרסם את הפתרון המוסבר בלי פתרון מצורף.",
+                "listLabel": "הגשות מוערכות שזמינות לשיתוף",
+                "submission": "הגשה #{id}",
+                "recommended": "התוצאה הטובה ביותר",
+                "evaluated": "הוערכה",
+                "statuses": {
+                    "PROCESSING": "בעיבוד",
+                    "EVALUATED": "הוערכה",
+                    "ERROR": "שגיאת הערכה"
+                },
+                "score": "ציון: {value}",
+                "metric": "מדד: {value}",
+                "sourceUnavailable": "אין קובץ מקור",
+                "notEvaluated": "טרם הוערכה",
+                "consent": "אני מסכים/ה לפרסם את הגשה #{id}, כולל קוד המקור שלה, הציון והמדד שהתקבלו בהערכה, תאריך ההגשה והמזהה. כל אחד יוכל לצפות בפרטים אלה ולהוריד את קוד המקור יחד עם המאמר.",
+                "consentHelp": "פרטים אלה יהפכו לציבוריים רק אם צוות העריכה יאשר את הגרסה הזו. בחירת הגשה אינה מהווה הסכמה אוטומטית.",
+                "consentOwnerOnly": "רק בעל ההגשה יכול לשנות את ההסכמה, וזאת כל עוד הפתרון זמין לשיתוף. עורכים אחרים של המאמר יכולים לשמור את הקובץ המצורף או להסיר אותו."
             },
             "slug": {
                 "label": "כתובת אינטרנט",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "תוכן המאמר",
                 "placeholder": "התחילו ברעיון המרכזי, ואז בנו את ההסבר שלב אחר שלב...",
-                "help": "יש תמיכה ב-Markdown, בקטעי קוד, בקישורים, ברשימות ובנוסחאות LaTeX. התצוגה המקדימה מעובדת ומסוננת בידי הפלטפורמה."
+                "help": "כתבו בעורך החזותי או עברו ל-Markdown לשליטה מדויקת. יש תמיכה בקטעי קוד, בקישורים, בטבלאות, בתמונות, ברשימות ובנוסחאות LaTeX."
             }
+        },
+        "images": {
+            "help": "PNG או JPEG, עד {size} MB לכל תמונה ועד {count} תמונות בגרסה הניתנת לעריכה. תמונות שנשמרות רק עבור הגרסה שפורסמה אינן תופסות מקום.",
+            "quota": "{used}/{total} תמונות",
+            "uploading": "מעלה {count}...",
+            "listLabel": "תמונות שהועלו למאמר זה",
+            "item": "תמונה {number}",
+            "publishedOnly": "הגרסה שפורסמה",
+            "publishedOnlyHelp": "התמונה נשמרת עבור המאמר שמפורסם כעת ואינה תופסת מקום של תמונה בגרסה הניתנת לעריכה.",
+            "delete": "מחיקת תמונה {number}",
+            "saveFirst": "הוסיפו כותרת כדי שאפשר יהיה לשמור את הטיוטה לפני העלאת תמונה.",
+            "sizeError": "התמונה גדולה מ-1 MB.",
+            "typeError": "בחרו תמונה בפורמט PNG או JPEG.",
+            "limitError": "מאמר יכול להכיל לכל היותר {count} תמונות.",
+            "uploadError": "לא ניתן להעלות את התמונה.",
+            "deleteError": "לא ניתן למחוק את התמונה.",
+            "removeFromContentFirst": "הסירו את התמונה מהמאמר ושמרו את הטיוטה לפני מחיקת הקובץ."
         },
         "validation": {
             "title": "הוסיפו כותרת לפני השמירה.",
             "excerpt": "הוסיפו הקדמה קצרה לפני השליחה לבדיקה.",
             "markdown": "הוסיפו את תוכן המאמר לפני השליחה לבדיקה.",
-            "problem": "הזינו מזהה בעיה תקין עבור פתרון זה."
+            "problem": "הזינו מזהה בעיה תקין עבור פתרון זה.",
+            "sourceConsent": "אשרו שאתם מסכימים לפרסום קוד המקור של ההגשה שנבחרה לפני השליחה לבדיקה."
         },
         "errors": {
             "save": "לא ניתן לשמור את הטיוטה.",
             "preview": "לא ניתן להציג את התצוגה המקדימה.",
+            "editorParse": "העורך החזותי לא הצליח לקרוא חלק מתוכן ה-Markdown. עברו למצב Markdown כדי לתקן אותו בלי לאבד את המקור.",
             "action": "לא ניתן לעדכן את בקשת הבדיקה.",
+            "pendingLimit": "ניתן להחזיק לכל היותר 3 מאמרים שממתינים לבדיקה בו-זמנית. המתינו להחלטה או בטלו בקשה אחת לפני שליחת בקשה נוספת.",
             "conflict": "קיימת גרסה חדשה יותר של המאמר. טענו אותה מחדש לפני שתמשיכו כדי שעבודתו של אף אחד לא תידרס.",
             "forbidden": "אין לכם עוד גישה לעריכת המאמר.",
             "reload": "טעינת הגרסה האחרונה"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "הערה לעורכים (אופציונלי)",
             "rationalePlaceholder": "הוסיפו הקשר שיעזור בבדיקה...",
+            "sharedSolutionNotice": "הבדיקה הזו כוללת את הגשה #{id}. קוד המקור שלה, הציון והמדד שהתקבלו בהערכה, תאריך ההגשה והמזהה יהפכו לציבוריים אם הגרסה הזו תאושר.",
             "keepEditing": "להמשיך לערוך"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "חדש",
         "title": "חומרי לימוד חדשים זמינים!",
-        "description": "הוספנו מפת לימוד מקיפה עם משאבים, מדריכים והנחיות שיעזרו לך להתכונן לתחרויות למידת מכונה.",
-        "feature1Title": "מסלול לימוד מובנה",
-        "feature1Description": "עקוב אחר צעדים ברורים ומתקדמים לשליטה במושגי למידת מכונה",
+        "description": "מסלול ONIA: מודולים שבועיים עם שיעורים ב-Academia AI, בעיות בפלטפורמה וסימולציות של סבבים אמיתיים. הפלטפורמה זוכרת איפה עצרתם.",
+        "feature1Title": "מודולים שבועיים",
+        "feature1Description": "כל מודול: שיעורים, שתיים-שלוש בעיות וסימולציית ביקורת.",
         "feature2Title": "משאבים נבחרים",
         "feature2Description": "גישה לחומרים איכותיים לכל רמת ניסיון",
-        "ctaButton": "חקור את מפת הלימוד",
+        "ctaButton": "פתיחת מסלול ONIA",
         "secondaryButton": "צפה בבעיות"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "חקור ופתור אתגרי למידת מכונה. בדוק את המודלים שלך וטפס בטבלת המובילים.",
         "ctaExplore": "חקור בעיות",
+        "oniaTitle": "התכוננו ל-ONIA {season}",
+        "oniaSubtitle": "בעיות אמיתיות בלמידת מכונה, עם ציון אוטומטי והסברים ברומנית. בחינם, מהמודל הראשון שלכם ועד לנבחרת הלאומית.",
+        "ctaPractice": "התחילו לתרגל",
+        "entryPathsLabel": "בחרו את המסלול שלכם",
+        "oniaStages": {
+            "local": "השלב המקומי",
+            "county": "השלב המחוזי",
+            "national": "השלב הארצי"
+        },
+        "oniaCountdown": {
+            "days": "{stage} של ONIA {season}: {days, plural, one {מחר} two {בעוד יומיים} other {בעוד # ימים}}",
+            "month": "{stage} של ONIA {season}: בחודש {month}",
+            "today": "{stage} של ONIA {season} מתקיים היום. בהצלחה!"
+        },
         "platformTitle": "הפלטפורמה שלך ללמידת מכונה",
         "platformSubtitle": "הצטרף לקהילה שלנו והשתתף בתחרויות מרגשות"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "צפה בכל הבעיות הזמינות",
         "difficulty": "רמת קושי",
         "author": "מחבר",
+        "authors": "מחברים",
         "topScore": "הגבוה ביותר",
         "lastScore": "אחרון",
         "yourBest": "הציון הטוב ביותר שלך",
+        "stats": {
+            "label": "סטטיסטיקות פתרון",
+            "attempted": "{count, plural, one {# ניסה} two {# ניסו} other {# ניסו}}",
+            "solved": "{count, plural, one {# פתר} two {# פתרו} other {# פתרו}}",
+            "noAttempts": "עדיין אף אחד לא ניסה אותה",
+            "typical": "כ-{time}",
+            "typicalLabel": "זמן אופייני להשגת 100 נקודות: {time}",
+            "minutes": "{minutes} דק׳",
+            "hours": "{hours} שע׳",
+            "hoursMinutes": "{hours} שע׳ {minutes} דק׳",
+            "attemptedTitle": "ניסו",
+            "solvedTitle": "פתרו (100 נקודות)",
+            "typicalTitle": "זמן אופייני",
+            "typicalUnknown": "עדיין יש מעט מדי פתרונות עם מדידת זמן",
+            "typicalHelp": "הזמן החציוני להשגת 100 נקודות, מרגע הורדת הנתונים, פתיחת Colab או תחילת הסבב."
+        },
+        "progressStatus": {
+            "SOLVED": "נפתרה",
+            "IMPROVABLE": "אפשר לשפר",
+            "ATTEMPTED": "נוסתה",
+            "UNATTEMPTED": "לא נוסתה"
+        },
         "submissions": "הגשות",
         "solved": "נפתרו",
         "average": "ממוצע",
@@ -430,6 +629,17 @@
         "actions": "פעולות",
         "details": "פרטים",
         "evaluating": "מעריך...",
+        "queue": {
+            "position": "מקום {position} בתור",
+            "positionWithWait": "מקום {position} בתור · {wait}",
+            "newSubmission": "תור ההערכה: {wait}",
+            "newSubmissionWaiting": "תור ההערכה: {count, plural, one {# הגשה ממתינה} two {# הגשות ממתינות} other {# הגשות ממתינות}}",
+            "wait": {
+                "seconds": "בערך {count, plural, one {# שנייה} two {# שניות} other {# שניות}}",
+                "minutes": "בערך {count, plural, one {# דקה} two {# דקות} other {# דקות}}",
+                "overHour": "יותר משעה"
+            }
+        },
         "files": "קבצים",
         "downloadFiles": "הורד קבצי בעיה",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "הבעיה הזו מתחברת…",
             "creatingNotebook": "המחברת הפרטית שלכם נוצרת…",
             "openingColab": "Google Colab נפתח…",
-            "googleAccountHint": "בשימוש הראשון, Google עשויה לבקש מכם לבחור חשבון.",
-            "configurationUnavailable": "הפתיחה בלחיצה אחת אינה זמינה כרגע; השתמשו באפשרות הידנית שלמטה.",
+            "googleAccountHint": "Google עשויה לבקש מכם לבחור חשבון.",
+            "configurationUnavailable": "הפתיחה דרך Drive אינה זמינה כרגע. השתמשו בקוד הזמני שלמטה.",
             "privacyNote": "MLCompete יכול לגשת רק למחברת שהוא יוצר ב-Google Drive, ולא לקבצים האחרים שלכם.",
             "manualTitle": "לא נפתח? השתמשו בקוד זמני",
             "manualDescription": "צרו את הקוד כאן, פתחו את המחברת הציבורית והזינו אותו כשהתא הראשון מבקש.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "הגש פתרון",
         "submitSolutionsRemaining": "הגשות נותרו {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "ההגשות ייסגרו בשעה {time}, שעון רומניה.",
+            "closed": "ההגשות נסגרו בשעה {time}, שעון רומניה. בחמש הדקות האחרונות של הסבב לא מתקבלים פתרונות."
+        },
         "submitSolutionDesc": "העלו את קובץ התוצאות ידנית. אפשר לצרף גם את קוד המקור.",
         "submitSolutionAndSourceCodeDesc": "העלו את קובץ התוצאות ואת קוד המקור ידנית.",
         "submissionFile": "קובץ הגשה",
@@ -496,6 +710,32 @@
         "loginToSubmit": "התחבר כדי להעלות הגשה.",
         "loginForUpload": "התחבר להעלאה",
         "uploadAndEvaluate": "שליחה להערכה",
+        "precheck": {
+            "checking": "הקובץ נבדק…",
+            "title": "מצאנו שגיאות בקובץ",
+            "hint": "תקנו אותן ובחרו את הקובץ שוב. אם אתם בטוחים שהוא תקין, אפשר להגיש אותו בכל זאת.",
+            "submitAnyway": "הגשה בכל זאת",
+            "issues": {
+                "spreadsheet": "נראה שזה קובץ Excel. שמרו את הטבלה כ-CSV, למשל באמצעות df.to_csv('submission.csv', index=False).",
+                "notUtf8": "הקובץ לא נשמר בקידוד UTF-8. שמרו אותו כ-\"CSV UTF-8\" או כתבו אותו באמצעות pandas.",
+                "notZip": "הקובץ אינו ארכיון ZIP.",
+                "notNpy": "הקובץ אינו קובץ NumPy מסוג .npy. שמרו אותו באמצעות np.save('submission.npy', predictions).",
+                "invalidJson": "הקובץ אינו JSON תקין.",
+                "noRows": "אין בקובץ שורות חיזוי.",
+                "semicolonDelimiter": "העמודות מופרדות באמצעות \";\" או טאבים. השתמשו בפסיקים, למשל באמצעות df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "השורה הראשונה מכילה ערכים ולא שמות עמודות. הוסיפו שורת כותרת.",
+                "indexColumn": "העמודה הראשונה ({column}) נראית כמו האינדקס של pandas. כתבו את הקובץ עם index=False.",
+                "duplicateColumns": "העמודה \"{column}\" מופיעה פעמיים.",
+                "raggedRow": "בשורה {row} יש {actual} ערכים במקום {expected}.",
+                "missingIdColumn": "עמודת המזהים \"{column}\" חסרה.",
+                "duplicateIds": "המזהה {id} מופיע יותר מפעם אחת.",
+                "rowCount": "בקובץ יש {actual, plural, one {# שורת חיזוי} two {# שורות חיזוי} other {# שורות חיזוי}}, אבל הבעיה מצפה ל-{expected, number}.",
+                "missingIds": "{count, plural, one {חסר # מזהה מקבוצת המבחן} two {חסרים # מזהים מקבוצת המבחן} other {חסרים # מזהים מקבוצת המבחן}}, למשל {examples}.",
+                "unknownIds": "{count, plural, one {# מזהה אינו נמצא} two {# מזהים אינם נמצאים} other {# מזהים אינם נמצאים}} בקבוצת המבחן, למשל {examples}. האם יצרתם חיזויים עבור train.csv?",
+                "emptyValues": "{count, plural, one {חסר # ערך} two {חסרים # ערכים} other {חסרים # ערכים}} (הראשון בשורה {row}).",
+                "wrongExtension": "הבעיה מצפה לקובץ .{expected}, והקובץ שנבחר הוא .{actual}."
+            }
+        },
         "uploading": "מעלה...",
         "uploadFailed": "ההעלאה נכשלה",
         "info": "מידע",
@@ -509,6 +749,7 @@
             "reload": "רענן עמוד"
         },
         "selectionDetails": "בחר עד {selectionLimit} הגשות לטבלת המובילים הסופית של התחרות — {selectedSubmissions}/{selectionLimit} נבחרו",
+        "competitionSubmissionAlert": "אל תשכח לבחור את ההגשות הטובות ביותר שלך לטבלת המובילים הסופית של התחרות!",
         "backToCompetition": "חזרה ל-{competitionName}",
         "competition": "תחרות: {competitionName}",
         "competitionEnded": "התחרות הסתיימה",
@@ -517,7 +758,34 @@
         "of": "מתוך",
         "previousPage": "העמוד הקודם",
         "nextPage": "העמוד הבא",
-        "competitionSubmissionAlert": "אל תשכח לבחור את ההגשות הטובות ביותר שלך לטבלת המובילים הסופית של התחרות!"
+        "contribution": {
+            "headerAction": "יש לכם רעיון? הציעו בעיה",
+            "eyebrow": "תרמו לקטלוג",
+            "title": "בנו את האתגר שהייתם רוצים לפתור",
+            "description": "רכזו את ניסוח הבעיה, הנתונים, המעריך ומודל הניקוד בטיוטה פרטית. אם ההצעה תתקבל, הבעיה שתפורסם תיזקף לזכותכם ותופיע בפרופיל שלכם.",
+            "reviewNote": "הטיוטה והמעריך שלכם נשארים פרטיים בזמן שצוות הפלטפורמה בודק את הבטיחות, הבהירות והניקוד.",
+            "primaryAction": "התחלת הצעת בעיה",
+            "guideAction": "קריאת מדריך המעריך"
+        },
+        "proposeProblem": "הצעת בעיה",
+        "categoryNames": {
+            "imageClassification": "סיווג תמונות",
+            "textClassification": "סיווג טקסט",
+            "structuredData": "ML על נתונים מובנים",
+            "imageProcessing": "עיבוד תמונה",
+            "unsupervisedLearning": "למידה לא מונחית"
+        },
+        "quickActions": {
+            "label": "פעולות לבעיה",
+            "download": "הורדה",
+            "submit": "הגשה",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "כדאי להתחיל כאן",
+            "description": "בעיות קלות שמתאימות להגשה ראשונה.",
+            "viewAll": "כל הבעיות הקלות"
+        }
     },
     "difficulty": {
         "easy": "קל",
@@ -575,6 +843,22 @@
             "noDataDescription": "אין עדיין מדינות עם משתתפים",
             "errorTitle": "נכשל בטעינת דירוגים",
             "errorMessage": "לא ניתן לטעון דירוגי מדינות. נסה שוב."
+        },
+        "rating": "רייטינג",
+        "sortByRating": "מיון לפי רייטינג",
+        "sortByScore": "מיון לפי ציון",
+        "scope": {
+            "ariaLabel": "תקופת טבלת המובילים",
+            "all": "כל הזמנים",
+            "season": "עונת {season}",
+            "seasonHint": "נקודות שנצברו מאז 1 בספטמבר, לפי אותם כללים של טבלת המובילים של כל הזמנים."
+        },
+        "seasonSection": {
+            "title": "טבלת המובילים של עונת {season}",
+            "institutionDescription": "התלמידים של בית הספר הזה, לפי הנקודות שצברו מאז 1 בספטמבר.",
+            "countyDescription": "תלמידים מהמחוז הזה, לפי הנקודות שצברו מאז 1 בספטמבר.",
+            "empty": "עדיין לאף אחד כאן אין נקודות בעונה הזו.",
+            "error": "לא הצלחנו לטעון את טבלת המובילים של העונה."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "פרופיל פרטי",
         "privateDescription": "משתמש זה הגדיר את הפרופיל שלו כפרטי. ניתן לצפות רק בפרופילים ציבוריים.",
         "viewLeaderboardCta": "צפה בטבלת מובילים",
-        "goHome": "עבור לדף הבית"
+        "goHome": "עבור לדף הבית",
+        "publishedProblems": {
+            "eyebrow": "חיבור בעיות",
+            "title": "בעיות שפורסמו",
+            "description": "בעיות ציבוריות שנזקפו לזכות המחבר הזה ב-MLCompete.",
+            "count": "{count, plural, =0 {אין בעיות שפורסמו} =1 {# בעיה שפורסמה} two {# בעיות שפורסמו} other {# בעיות שפורסמו}}",
+            "countUnavailable": "המספר אינו זמין",
+            "listLabel": "בעיות שפרסם המחבר הזה",
+            "openProblem": "פתיחת {title}",
+            "emptyTitle": "עדיין אין בעיות שפורסמו",
+            "emptyDescription": "בעיות המשויכות למחבר הזה יופיעו כאן לאחר שיהפכו לציבוריות.",
+            "errorTitle": "לא ניתן לטעון את הבעיות שפורסמו",
+            "errorDescription": "הפרופיל עדיין זמין. נסו לטעון שוב את רשימת הבעיות.",
+            "retry": "לנסות שוב"
+        },
+        "metadataFallbackDescription": "פרופיל משתמש ב-MLCompete."
     },
     "settings": {
         "title": "הגדרות",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "הפוך את הדוא\"ל שלך לגלוי למשתמשים אחרים",
         "publicName": "שם ציבורי",
         "publicNameDesc": "הפוך את שמך הפרטי ושם המשפחה שלך לגלויים למשתמשים אחרים",
+        "practice": {
+            "title": "קצב התרגול שלכם",
+            "description": "סיכום שבועי בדוא״ל, סיכום אחרי כל סבב והרצף שאתם עוקבים אחריו בלוח ״היום״.",
+            "loading": "טוען…",
+            "loadError": "לא הצלחנו לטעון את ההעדפות שלכם. טענו מחדש את הדף.",
+            "digestLabel": "סיכום שבועי בדוא״ל",
+            "digestDescription": "בימי ראשון אחר הצהריים: בעיות חדשות, הסבבים של השבועיים הקרובים וההתקדמות שלכם. אפשר לבטל בכל עת, כאן או דרך הקישור בהודעה.",
+            "digestUnavailable": "הסיכום השבועי אינו זמין כרגע.",
+            "digestUnder16": "אם אתם מתחת לגיל 16, הפעילו אותו רק בהסכמת הורה.",
+            "recapLabel": "סיכום בדוא״ל אחרי כל סבב",
+            "recapDescription": "כשהתוצאות של סבב שהשתתפתם בו הופכות לסופיות, תקבלו הודעת דוא״ל עם המיקום והציון שלכם, השינוי ברייטינג וקישורים לדף הסבב, עם טבלת המובילים הסופית והבעיות. אפשר לבטל בכל עת, כאן או דרך הקישור בהודעה.",
+            "streakLabel": "איך נספר הרצף שלכם",
+            "streakDescription": "ימים ברצף עם לפחות הגשה מוערכת אחת, או שבועות ברצף, מיום שני עד יום ראשון, עם לפחות הגשה אחת.",
+            "streak": {
+                "DAILY": {
+                    "label": "יומי",
+                    "hint": "הגשה בכל יום"
+                },
+                "WEEKLY": {
+                    "label": "שבועי",
+                    "hint": "בעיה אחת בשבוע"
+                }
+            },
+            "saving": "שומר…",
+            "saved": "נשמר.",
+            "saveError": "לא הצלחנו לשמור. נסו שוב."
+        },
+        "emailVisibility": {
+            "title": "כתובת דוא״ל בפרופיל",
+            "description": "כברירת מחדל, כתובת הדוא״ל שלכם מוסתרת ממשתמשים אחרים. הפעילו אפשרות זו רק אם אתם רוצים שמי שפותח את הפרופיל שלכם יראה כתובת ליצירת קשר.",
+            "switchLabel": "הצגת כתובת דוא״ל בפרופיל שלי",
+            "switchDescription": "כבוי כברירת מחדל. אפשר לכבות בכל עת.",
+            "chooseLabel": "איזו כתובת יראו אחרים?",
+            "accountOption": "כתובת הדוא״ל של החשבון שלי",
+            "accountOptionHint": "הכתובת שבה אתם מתחברים: {email}",
+            "customOption": "כתובת אחרת",
+            "customLabel": "כתובת ליצירת קשר",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "נשלח קישור אישור לכתובת זו. היא תוצג רק לאחר שתאושר מתיבת הדואר הזו.",
+            "invalidAddress": "הזינו כתובת דוא״ל תקינה של 254 תווים לכל היותר.",
+            "save": "שמירת הגדרת הצגת הדוא״ל",
+            "saving": "שומר...",
+            "saved": "נשמר",
+            "statusHidden": "מוסתר. משתמשים אחרים לא רואים אף כתובת דוא״ל בפרופיל שלכם.",
+            "statusShown": "מוצג בפרופיל שלכם: {email}",
+            "statusPending": "ממתין לאישור. שלחנו קישור אל {email}; שום דבר לא יוצג עד לאישור.",
+            "enabledSince": "פעיל מאז {date}",
+            "resend": "שליחת הקישור שוב",
+            "resent": "שלחנו קישור אישור חדש.",
+            "tooSoon": "המתינו דקה לפני שליחת הודעת דוא״ל נוספת.",
+            "saveError": "לא ניתן לשמור את הגדרת הצגת הדוא״ל. נסו שוב."
+        },
         "consentGeneralAnouncements": "הכרזות כלליות",
         "consentGeneralAnouncementsDesc": "קבלת הודעות דוא\"ל על הכרזות כלליות של הפלטפורמה",
         "consentOlympiadAnouncements": "הכרזות אולימפיאדה",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "עדכן הגדרות פרטיות",
         "appearanceSettings": "מראה",
         "appearanceSettingsDesc": "התאם אישית את המראה וההתנהגות של הפלטפורמה.",
+        "appearanceMenuLabel": "הגדרות מראה",
+        "interfaceStyleLabel": "סגנון הפלטפורמה",
+        "interfaceStyleDescription": "בחרו את הסגנון החזותי של MLCompete. הבחירה נשמרת בחשבון שלכם ותחול בכל המכשירים שלכם.",
+        "oniaV2Name": "ONIA v2 · ברירת מחדל",
+        "oniaV2Description": "הסגנון הנוכחי בהשראת מחברת תחרות, עם צורות חדות והדגשות סגולות בולטות.",
+        "oniaV1Name": "ONIA v1 · קלאסי",
+        "oniaV1Description": "הסגנון המוכר מלפני העיצוב המחודש של 2026, עם משטחים מעוגלים והדגשות בכחול-סגול.",
+        "colorModeLabel": "מצב צבעים",
+        "colorModeDescription": "בחרו איך יוחלו צבעים בהירים וכהים. המצב הנוכחי: {mode}",
+        "appearanceSaving": "הבחירה נשמרת בחשבון שלכם…",
+        "appearanceSaved": "נשמר בחשבון שלכם. המראה הזה ישמש גם במכשירים האחרים שלכם.",
+        "appearanceSaveError": "לא הצלחנו לשמור את הבחירה. המראה האחרון ששמרתם שוחזר.",
         "themeLabel": "ערכת נושא",
         "themeDesc": "בחר את ערכת הנושא המועדפת עליך. ערכת נושא נוכחית: {theme}",
         "themeLight": "בהיר",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "הצעה:",
         "usernameInvalid": "שם המשתמש יכול לכלול רק אותיות קטנות, מספרים ומקפים. הצעה: {suggestion}",
         "clearCountry": "ניקוי מדינה",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "להסיר את תמונת הפרופיל?",
+        "removeAvatarDescription": "תמונת הפרופיל הנוכחית תוסר. תוכלו להעלות תמונה אחרת בכל עת.",
+        "removeAvatarConfirm": "הסרת תמונת הפרופיל",
+        "unsavedChangesTitle": "לבטל את השינויים שלא נשמרו?",
+        "unsavedChangesDescription": "השינויים בחלק הזה של ההגדרות לא נשמרו.",
+        "keepEditing": "להמשיך לערוך",
+        "discardChanges": "לבטל את השינויים",
+        "avatarZoom": "הגדלה",
+        "avatarPreview": "תצוגה מקדימה של תמונת הפרופיל",
+        "avatarPosition": "מיקום התמונה",
+        "avatarMoveUp": "הזזת התמונה למעלה",
+        "avatarMoveDown": "הזזת התמונה למטה",
+        "avatarMoveLeft": "הזזת התמונה שמאלה",
+        "avatarMoveRight": "הזזת התמונה ימינה",
+        "avatarResetPosition": "איפוס המיקום",
+        "avatarInvalidType": "בחרו תמונה בפורמט PNG, JPG או WebP.",
+        "avatarTooLarge": "גודל התמונה יכול להיות עד {size} MB.",
+        "avatarLoadError": "לא ניתן לטעון את התמונה. בחרו קובץ אחר."
     },
     "auth": {
         "signingIn": "מחבר אותך",
@@ -708,11 +1071,52 @@
         "accessDisabled": "הגישה מושבתת",
         "accessDisabledDesc": "הגישה שלך ל-{competition} הושבתה.",
         "accessDisabledMessage": "{name}, החשבון שלך מסומן כמושבת לתחרות זו. אם אתה מאמין שזו טעות, אנא צור קשר עם המארגנים.",
+        "unsubscribe": {
+            "title": "הסרה מרשימת התפוצה",
+            "description": "אשרו שאינכם רוצים לקבל עוד את הודעות הדוא״ל האלה.",
+            "question": "להפסיק לקבל את {topic}?",
+            "questionUnknown": "להפסיק לקבל את הודעות הדוא״ל האלה?",
+            "topic": {
+                "DIGEST": "הסיכום השבועי",
+                "GENERAL": "ההודעות הכלליות של MLCompete",
+                "OLYMPIAD": "ההודעות על האולימפיאדה",
+                "RECAP": "הודעות הסיכום אחרי הסבבים",
+                "ALL": "עלוני המידע של MLCompete"
+            },
+            "serviceNote": "עדיין תקבלו הודעות דוא״ל בנוגע לחשבון שלכם ותזכורות לסבבים שנרשמתם אליהם.",
+            "confirm": "כן, הסירו אותי",
+            "working": "ההסרה מתבצעת…",
+            "keep": "לא, להמשיך לקבל",
+            "invalid": "הקישור הזה כבר לא עובד: ייתכן שפג תוקפו או שהועתק רק בחלקו. אפשר לכבות את הודעות הדוא״ל בהגדרות לאחר ההתחברות.",
+            "error": "לא הצלחנו להשלים את ההסרה. נסו שוב בעוד כמה דקות.",
+            "settings": "מעבר להגדרות"
+        },
         "unsubscribeSuccess": {
             "title": "הסרת הרישום הצליחה",
             "description": "הוסרת בהצלחה מרשימת התפוצה שלנו.",
             "message": "חבל לנו שאתה עוזב. תוכל תמיד להירשם מחדש מהגדרות הפרופיל שלך אם תשנה את דעתך.",
             "goHome": "חזרה לדף הבית"
+        },
+        "signInPage": {
+            "eyebrow": "גישה מאובטחת",
+            "title": "התחברות",
+            "description": "התחברו בצורה מאובטחת והמשיכו בדיוק מהמקום שבו עצרתם בפלטפורמה.",
+            "secureTitle": "התחברות אחת. כל מסע הלמידה שלכם.",
+            "secureDescription": "הבעיות, התחרויות וההתקדמות שלכם נשארות מקושרות לאותו חשבון.",
+            "errorTitle": "לא ניתן היה להשלים את ההתחברות",
+            "errorDescription": "החיבור לספק הזהויות נקטע. אפשר לנסות שוב בבטחה.",
+            "deniedDescription": "הגישה בוטלה או נדחתה. נסו שוב כשתהיו מוכנים.",
+            "noProviderTitle": "שירות ההתחברות אינו זמין",
+            "noProviderDescription": "כרגע לא מוגדר אף ספק אימות. נסו שוב בעוד רגע.",
+            "destination": "לאחר ההתחברות"
+        },
+        "signOutPage": {
+            "eyebrow": "סשן",
+            "description": "אנחנו סוגרים גם את הסשן המקומי וגם את הסשן אצל ספק הזהויות.",
+            "inProgress": "מתבצעת התנתקות",
+            "inProgressDescription": "תועברו בבטחה לדף הבית של הפלטפורמה.",
+            "errorTitle": "לא ניתן היה להשלים את ההתנתקות",
+            "errorDescription": "הסשן לא נסגר במלואו. נסו שוב כדי לוודא שהתנתקתם."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "דירוג {rank}: {username} עם {score} נקודות",
         "currentLanguage": "שפה נוכחית: {language}",
         "languageOptions": "אפשרויות שפה",
-        "highlightedCompetition": "תחרות מודגשת"
+        "highlightedCompetition": "תחרות מודגשת",
+        "bestScoreLabel": "הציון הטוב ביותר שלכם: {score}",
+        "bestScoreNone": "הציון הטוב ביותר שלכם: טרם נוסתה"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "הייתה בעיה עם ההגשה שלך",
         "uploadSuccess": "ההגשה הועלתה בהצלחה.",
         "uploadError": "שגיאה בהעלאת ההגשה.",
+        "sebRequired": "תחרות זו מחייבת שימוש ב-Safe Exam Browser. הורידו את קובץ התצורה של SEB והגישו מתוך SEB.",
+        "sebVerificationFailed": "האימות של Safe Exam Browser נכשל. ודאו שאתם משתמשים בתצורת SEB הנכונה לתחרות זו.",
         "close": "סגור",
         "submissionId": "מזהה הגשה",
         "submittedAt": "הוגש ב"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "הורד הגשה",
         "downloadSource": "הורד מקור",
         "evaluationMessage": "הודעת הערכה",
+        "hints": {
+            "title": "מה זה אומר ואיך לתקן",
+            "indexColumn": "הקובץ מכיל את האינדקס של pandas (\"Unnamed: 0\"). כתבו אותו עם index=False.",
+            "missingColumn": "המעריך לא מוצא את העמודה \"{column}\". בדקו את שמות העמודות בניסוח הבעיה או בקובץ הדוגמה.",
+            "emptyFile": "המעריך לא מצא חיזויים בקובץ. ודאו ששמרתם את החיזויים לפני ההעלאה.",
+            "encoding": "הקובץ אינו בקידוד UTF-8. שמרו אותו כ-\"CSV UTF-8\" או כתבו אותו באמצעות pandas.",
+            "tooLarge": "הקובץ גדול מדי. הגישו רק את העמודות שנדרשות בניסוח הבעיה.",
+            "zip": "ארכיון ה-ZIP ריק או פגום. צרו אותו מחדש עם הקבצים שנדרשים בניסוח הבעיה.",
+            "csvFormat": "לא ניתן לקרוא את הקובץ כ-CSV: בחלק מהשורות יש מספר שונה של עמודות. בדקו את התו המפריד (פסיק) ואת המירכאות.",
+            "nonNumeric": "עמודה שאמורה להכיל מספרים מכילה טקסט. ודאו שהערכים בפורמט הנדרש ושאף ערך לא חסר.",
+            "rowCount": "מספר החיזויים אינו תואם לקבוצת המבחן. הגישו חיזוי אחד לכל שורה בקובץ המבחן.",
+            "nan": "הקובץ מכיל ערכים חסרים (NaN). השלימו אותם לפני ההגשה.",
+            "duplicates": "חלק מהמזהים מופיעים יותר מפעם אחת. השאירו שורה אחת לכל מזהה.",
+            "timeout": "ההערכה נמשכה זמן רב מדי. נסו שוב, ואם זה יחזור על עצמו, שאלו באזור השאלות של הבעיה."
+        },
         "stdout": "פלט סטנדרטי",
         "stderr": "שגיאה סטנדרטית",
         "noOutput": "אין פלט",
@@ -843,7 +1266,8 @@
         "customize": "התאם אישית",
         "savePreferences": "שמור העדפות",
         "privacyPolicy": "מדיניות פרטיות",
-        "learnMore": "למד עוד על אופן השימוש שלנו בעוגיות"
+        "learnMore": "למד עוד על אופן השימוש שלנו בעוגיות",
+        "eyebrow": "MLCompete / פרטיות"
     },
     "admin": {
         "userCountry": "מדינת משתמש",
@@ -1038,6 +1462,38 @@
             "starts": "מתחילה",
             "ends": "מסתיימת"
         },
+        "hybrid": {
+            "entryCheck": "בדיקת דרישות הכניסה לתחרות",
+            "format": "מבחן תיאוריה + פרויקט",
+            "theory": "מבחן תיאוריה",
+            "project": "פרויקט",
+            "theoryReceived": "התשובות הסופיות שלכם התקבלו.",
+            "theoryMissing": "לא הוגשו תשובות.",
+            "theoryInstructions": "בחרו תשובה אחת לכל שאלה. אפשר להגיש את המבחן פעם אחת בלבד. עם ההגשה, התשובות שלכם הופכות לסופיות.",
+            "points": "{value, plural, one {# נקודה} two {# נקודות} other {# נקודות}}",
+            "evaluationCriteria": "קריטריונים להערכת הפרויקט",
+            "maximum": "ציון מקסימלי: {maximum}.",
+            "submitTheory": "הגשת התשובות הסופיות",
+            "submitting": "שולח…",
+            "score": "ציון: {score} / {maximum}",
+            "projectReceived": "קובץ שהוגש: {filename}",
+            "projectMissing": "לא הוגש פרויקט.",
+            "fileLabel": "קובץ הפרויקט",
+            "fileHelp": "העלו את הפרויקט שלכם כקובץ ZIP או PDF (עד 20 MiB). אפשר להחליף אותו עד לסגירת התחרות.",
+            "replaceProject": "החלפת הקובץ שהוגש",
+            "uploadProject": "הגשת הפרויקט",
+            "uploading": "מעלה…",
+            "feedback": "משוב השופטים",
+            "unavailable": "המארגנים עדיין לא פרסמו את המבחן ואת הנחיות הפרויקט.",
+            "denied": "כרגע אין לכם גישה לחומרים אלה.",
+            "failed": "לא ניתן היה להשלים את הבקשה. רעננו את סטטוס ההגשה ונסו שוב.",
+            "fileError": "בחרו קובץ ZIP או PDF שאינו ריק, בגודל של עד 20 MiB.",
+            "conflict": "סטטוס ההגשה שלכם השתנה. רעננו אותו לפני שתנסו שוב."
+        },
+        "scoring": {
+            "visible": "הציונים הסופיים גלויים",
+            "visibleDescription": "הציונים הסופיים וטבלאות המובילים הסופיות גלויים לאורך כל התחרות."
+        },
         "details": {
             "join": "הצטרף לתחרות",
             "joinedBadge": "הצטרפת",
@@ -1051,21 +1507,41 @@
             "leaveSuccess": "עזבת את התחרות בהצלחה",
             "leaveFailed": "נכשל בעזיבת התחרות. נסה שוב.",
             "shareCompetition": "שתף תחרות",
+            "addToCalendar": "הוספה ליומן",
             "linkCopied": "קישור התחרות הועתק ללוח",
             "copyFailed": "נכשל בהעתקת הקישור",
+            "dnsBlocking": {
+                "title": "הגבלות אינטרנט פעילות",
+                "description": "תחרות זו משתמשת בחסימת DNS כדי להגביל את הגישה לאינטרנט לאתרים מאושרים בלבד. הגישה שלכם לאינטרנט מוגבלת כרגע.",
+                "recoveryTitle": "⚠️ חשוב: שחזור הגישה לאינטרנט",
+                "recoveryDescription": "אם תיתקלו בבעיות חיבור לאינטרנט לאחר סיום התחרות, פשוט פתחו מחדש את אפליקציית MLCompete Companion. כך הגישה הרגילה שלכם לאינטרנט תשוחזר אוטומטית."
+            },
             "tabs": {
+                "hybrid": "מבחן ופרויקט",
                 "description": "תיאור",
                 "rules": "חוקים",
                 "problems": "בעיות",
                 "partial": "טבלת מובילים חלקית",
                 "final": "טבלת מובילים סופית",
                 "editorial": "פתרון",
+                "recording": "הקלטה",
                 "finish": "סיום",
                 "diplomas": "תעודות"
             },
+            "recording": {
+                "title": "קישור להקלטה",
+                "description": "בתחרות זו עליכם לספק קישור להקלטה של סשן העבודה שלכם.",
+                "linkLabel": "קישור להקלטה (למשל Google Drive, YouTube וכדומה)",
+                "saveButton": "שמירת הקישור",
+                "saveSuccess": "הקישור להקלטה נשמר בהצלחה",
+                "saveError": "שמירת הקישור להקלטה נכשלה"
+            },
+            "hybridCountdown": "נותרו פחות מ-10 דקות. ודאו שהגשתם את המבחן ואת הפרויקט.",
             "finishEarly": {
+                "hybridDescription": "סיום מוקדם סוגר את המבחן, את העלאת הפרויקט ואת ההגשות לבעיות המעשיות. ודאו שהגשתם את כל העבודה שלכם.",
+                "hybridConfirm": "לסיים את ההשתתפות שלכם עכשיו? תוכלו לצפות שוב בעבודה שלכם לאחר סיום התחרות.",
                 "title": "סיום התחרות מוקדם",
-                "description": "אם סיימת את כל הבעיות וברצונך להשלים את סשן האנטי-צ'יט, תוכל לעשות זאת כאן. לאחר שתסיים, לא תוכל עוד להגיש פתרונות או לצפות בבעיות עד סיום התחרות.",
+                "description": "אם סיימתם את כל הבעיות ואתם רוצים לסיים את הסשן שלכם, אפשר לעשות זאת כאן. לאחר הסיום לא תוכלו עוד להגיש פתרונות או לצפות בבעיות עד שהתחרות תסתיים.",
                 "button": "סיום התחרות מוקדם",
                 "confirmTitle": "לסיים את התחרות מוקדם?",
                 "confirmDescription": "האם אתה בטוח שברצונך לסיים את התחרות מוקדם? לא תוכל להגיש פתרונות נוספים או לצפות בבעיות עד שהתחרות תסתיים.",
@@ -1077,34 +1553,38 @@
             "timerLabel": "זמן נותר: {days} ימים, {hours} שעות, {minutes} דקות, {seconds} שניות",
             "timerDays": "י",
             "timerEndsIn": "מסתיימת בעוד",
+            "countdownAlert": "נותרו פחות מ-10 דקות! אל תשכח לבחور את ההגשות הטوبות ביותר שלך לטבלת המובילים הסופית של התחרות!",
+            "finishTabAlert": "אל תשכח לבחور את ההגשות הטובות ביותר שלך לטבלת המובילים הסופية של התחרות!",
             "problemsRefreshed": "הבעיות רועננו בהצלחה",
             "refreshFailed": "רענון הבעיות נכשל",
             "problemsHiddenTitle": "בעיות מוסתרות",
+            "participantFinishedTitle": "התחרות הסתייمة",
             "missingRequiredFieldsMessage": "עליך למלא את כל שדות החובה כדי לצפות בבעיות.",
             "anticheatSessionNotOkMessage": "קיימת בעיה בסשן האנטי-צ'יט שלך. אנא ודא שהוא פועל כראוי.",
-            "sessionNotOkMessage": "הסשן הנוכחי אינו מורשה לתחרות. אנא צור קשר עם הוועדה הטכנית.",
             "competitionFinishedMessage": "בחרת לסיים את התחרות מוקדם. המשימות יהיו זמינות שוב לאחר סיומה.",
+            "sessionNotOkMessage": "הסשן הנוכחי אינו מורשה לתחרות. אנא צור קשר עם הוועדה הטכנית.",
             "refreshProblems": "רענן בעיות",
             "submissionSelection": {
-                "alert": "שים לב: עליך לבחור לכל היותר {count} הגשות לכל בעיה כדי שיילקחו בחשבון בדירוג הסופי. ניתן לבצע בחירה זו מספר פעמים שתרצה.",
+                "alert": "שימו לב: עליכם לבחור לכל היותר {count} הגשות לכל בעיה כדי שייכללו בטבלת המובילים הסופית. אפשר לבצע את הבחירה הזו כמה פעמים שתרצו. לתשומת לבכם, ב-5 הדקות האחרונות של התחרות לא ניתן לשלוח הגשות חדשות, ואפשר לבחור רק מבין ההגשות שכבר קיימות.",
                 "acknowledge": "הבנתי",
                 "confirmTitle": "אישור קריאה",
                 "confirmDescription": "האם אתה מאשר שהבנת שעליך לבחור ידנית הגשות לכל בעיה?",
                 "confirmButton": "אישור",
                 "cancelButton": "ביטול",
+                "participantId": "מזהה משתתף",
+                "participantIdPlaceholder": "הזינו את מזהה המשתתף שלכם",
+                "password": "סיסמת הגישה לבעיות",
+                "passwordPlaceholder": "הזינו את סיסמת הגישה לבעיות",
                 "modalTitle": "אמת את בחירת ההגשות שלך",
                 "modalDescription": "התחרות הסתיימה. אנא ודא שבחרת את ההגשות הטובות ביותר עבור כל בעיה. אלו ישמשו לטבלת המובילים הסופית.",
                 "noSubmissionsSelected": "לא נבחרו הגשות לבעיה זו!",
                 "reminderToSelect": "ניתן לבחור עוד {count} הגשות."
             },
-            "countdownAlert": "נותרו פחות מ-10 דקות! אל תשכח לבחور את ההגשות הטوبות ביותר שלך לטבלת המובילים הסופית של התחרות!",
-            "finishTabAlert": "אל תשכח לבחور את ההגשות הטובות ביותר שלך לטבלת המובילים הסופية של התחרות!",
             "diplomas": {
                 "title": "תעودות",
                 "description": "תעודת ההשתתפות שלך מוכנה להורדה.",
                 "downloadButton": "הורד תעודה"
-            },
-            "participantFinishedTitle": "התחרות הסתייمة"
+            }
         },
         "home": {
             "title": "תחרויות אחרונות",
@@ -1112,9 +1592,78 @@
             "viewAll": "צפה בכל התחרויות"
         }
     },
+    "competitionMode": {
+        "title": "אתם משתתפים בסבב במצב תחרות",
+        "badge": "מתקיים כעת",
+        "description": "עד לסיום הסבב, התרגול סגור עבורכם, כי אתם משתתפים בסבב שמתנהל במצב תחרות. לאחר סיום הסבב, הכול יהיה זמין שוב.",
+        "closedLabel": "סגור עבורכם עד אז",
+        "closed": {
+            "problems": "בעיות",
+            "path": "מסלול ONIA",
+            "theory": "תיאוריה",
+            "editorials": "פתרונות מוסברים",
+            "articles": "מאמרים"
+        },
+        "open": "הסבב שלכם ודף התחרויות נשארים פתוחים.",
+        "visitor": {
+            "title": "הפלטפורמה נמצאת במצב תחרות",
+            "description": "מתקיים סבב במצב תחרות, והתרגול סגור עד לסיומו. לאחר סיום הסבב, הכול יהיה זמין שוב.",
+            "closedLabel": "סגור עד אז",
+            "open": "דף התחרויות נשאר פתוח."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "סדרת תחרויות",
+        "metadataDescription": "עקבו אחר כל האירועים והתוצאות ב-{name}.",
+        "modes": {
+            "multiRound": "מרובת סבבים",
+            "divisions": "מחלקות"
+        },
+        "tabs": {
+            "overview": "סקירה",
+            "children": "סבבים ומחלקות",
+            "combined": "טבלת מובילים מצטברת"
+        },
+        "period": "טווח התאריכים הכולל",
+        "periodHint": "מחושב אוטומטית מתחילת האירוע המוקדם ביותר ועד סיום האירוע המאוחר ביותר.",
+        "starts": "מתחילה",
+        "ends": "מסתיימת",
+        "events": "{count, plural, one {# אירוע} two {# אירועים} other {# אירועים}}",
+        "problems": "{count, plural, one {# בעיה} two {# בעיות} other {# בעיות}}",
+        "roundLabel": "סבב {number}",
+        "divisionLabel": "מחלקה {number}",
+        "childrenTitle": "לוח הזמנים של התחרות",
+        "childrenMultiRoundDescription": "לכל סבב יש תאריך ושעה משלו. פתחו אותו כדי להצטרף, לפתור את הבעיות שלו או לעיין בטבלת המובילים שלו.",
+        "childrenDivisionsDescription": "בחרו את המחלקה המתאימה לכם. לכל מחלקה יש תחרות וטבלת מובילים משלה.",
+        "viewCompetition": "פתיחת התחרות",
+        "viewLeaderboard": "צפייה בטבלת המובילים",
+        "openSeries": "פתיחת סדרת התחרויות {name}",
+        "combinedTitle": "טבלת מובילים מצטברת",
+        "combinedDescription": "סכומים מצטברים על סמך הציונים הגלויים כרגע בכל סבב, עם פירוט לפי סבבים ובעיות.",
+        "childLeaderboardsTitle": "טבלאות המובילים של האירועים",
+        "childLeaderboardsDescription": "מבט מהיר על כל אירוע. פתחו את התחרות כדי לראות את הדירוג המלא.",
+        "rank": "דירוג",
+        "participant": "משתתף",
+        "total": "סך הכול",
+        "roundTotals": "סיכומים לפי סבב",
+        "problemScores": "ציונים לפי בעיה",
+        "noResults": "עדיין לא פורסמו תוצאות.",
+        "unavailable": "טבלת המובילים המצטברת עדיין אינה זמינה.",
+        "errorTitle": "לא ניתן לטעון את סדרת התחרויות הזו",
+        "errorDescription": "ייתכן שהסדרה אינה זמינה זמנית. נסו שוב.",
+        "retry": "לנסות שוב",
+        "loading": "סדרת התחרויות נטענת",
+        "childBanner": {
+            "round": "סבב {number}",
+            "division": "מחלקה {number}",
+            "backToSeries": "חזרה ל-{name}"
+        }
+    },
     "roadmap": {
-        "title": "מפת דרכים",
-        "description": "הצעדים שעליך לעקוב אחריהם כדי להתכונן לתחרויות למידת מכונה"
+        "title": "המסלול שלכם ל-ONIA",
+        "description": "מסמך מהספרייה של מסלול ONIA: הסילבוס, קורסים, מדריכים, פתרונות מוסברים וחומרי הנבחרת הלאומית.",
+        "lessonDescription": "שיעור מתוכנית הלימוד של MLCompete לקראת האולימפיאדה בבינה מלאכותית.",
+        "lessonKeywords": "למידת מכונה, בינה מלאכותית, אולימפיאדת בינה מלאכותית, תוכנית לימוד"
     },
     "myQuestions": {
         "title": "השאלות שלי",
@@ -1175,6 +1724,15 @@
                 "lastName": "שם משפחה",
                 "bio": "ביוגרפיה / אודותיי",
                 "location": "מיקום"
+            },
+            "validation": {
+                "required": "מלאו את השדה ״{field}״.",
+                "usernameTooShort": "שם המשתמש חייב להכיל לפחות {min, plural, one {# תו} other {# תווים}}.",
+                "usernameTooLong": "שם המשתמש יכול להכיל עד {max, plural, one {# תו} other {# תווים}}.",
+                "firstNameTooLong": "השם הפרטי יכול להכיל עד {max, plural, one {# תו} other {# תווים}}.",
+                "lastNameTooLong": "שם המשפחה יכול להכיל עד {max, plural, one {# תו} other {# תווים}}.",
+                "bioTooLong": "הביוגרפיה יכולה להכיל עד {max, plural, one {# תו} other {# תווים}}.",
+                "locationTooLong": "המיקום יכול להכיל עד {max, plural, one {# תו} other {# תווים}}."
             }
         },
         "institutionSelection": {
@@ -1211,7 +1769,37 @@
                 "liceu": "תיכון",
                 "facultate": "אוניברסיטה"
             }
-        }
+        },
+        "completeSubtitle": "הכול מוכן. פתרו בעיה כדי לקבל את הציון הראשון שלכם.",
+        "solveFirstProblem": "פתרו את הבעיה הראשונה שלכם",
+        "continueWithProblem": "המשיכו עם הבעיה הזו",
+        "paths": {
+            "title": "איך תרצו להתחיל?",
+            "subtitle": "בחרו את המסלול שמתאים לכם. האחרים יישארו במרחק לחיצה, בדף הבית.",
+            "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
+            "BEGINNER": {
+                "title": "מתחילים",
+                "description": "עדיין לא אימנתם מודל. בעיה 0 תדריך אתכם צעד אחר צעד, ב-Google Colab, עד לציון הראשון שלכם."
+            },
+            "INTERMEDIATE": {
+                "title": "ברמת ביניים",
+                "description": "כבר פתרתם בעיות בלמידת מכונה. תרגלו על הבעיות מהשלב המקומי של ONIA 2026."
+            },
+            "ADVANCED": {
+                "title": "מתקדמים",
+                "description": "אתם מתכוננים לנבחרת הלאומית או ל-IOAI. היכנסו לזירה המתקדמת וחזרו על התיאוריה שבסילבוס."
+            },
+            "links": {
+                "firstProblem": "התחילו עם בעיה 0",
+                "easyProblems": "פתרו בעיה קלה",
+                "academyPython": "חדשים ב-Python? התחילו עם Academia AI",
+                "oniaLocalSet": "בעיות השלב המקומי",
+                "learningPlan": "תוכנית הלימוד",
+                "advancedArena": "כניסה לזירה המתקדמת",
+                "syllabus": "הסילבוס של ONIA"
+            }
+        },
+        "wizardEyebrow": "MLCompete / הגדרה ראשונית"
     },
     "profileCompletion": {
         "incomplete": "לא הושלם",
@@ -1219,6 +1807,7 @@
         "dismissIndicator": "התעלם מתזכורת השלמת פרופיל"
     },
     "join": {
+        "inviteLinkRequired": "כדי להצטרף לתחרות זו, פתחו את קישור ההזמנה שקיבלתם מהמארגן.",
         "registerFailedInitialMessage": "ההרשמה נכשלה. בדוק את הפרטים שלך ונסה שוב.",
         "registerFailedGenericMessage": "שגיאה בלתי צפויה. נסה שוב מאוחר יותר.",
         "participantId": "מזהה משתתף",
@@ -1254,52 +1843,52 @@
         "hasSourceCode": "כולל קוד מקור"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "ערעורים",
+        "description": "בחרו את הבעיות שעליהן תרצו לערער וכתבו הסבר מפורט לכל אחת מהן.",
+        "loading": "טוען ערעורים",
+        "loadErrorTitle": "לא הצלחנו לטעון את הערעורים שלכם",
+        "loadErrorDescription": "נסו שוב כדי לראות את המצב הנוכחי של הערעורים שלכם.",
+        "retry": "לנסות שוב",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "ממתין",
+            "accepted": "התקבל",
+            "rejected": "נדחה"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "זמן שנותר: {time}",
+        "problemFallback": "בעיה #{id}",
+        "committeeResponse": "תשובת הוועדה",
+        "removeAppealAria": "הסרת הערעור על {problem}",
+        "removeProblem": "הסרת הבעיה",
+        "reasonLabel": "סיבת הערעור",
+        "reasonPlaceholder": "הסבירו מדוע אתם מערערים על הבעיה הזו...",
+        "explanationAria": "הסבר הערעור על {problem}",
+        "minimumCharacters": "לפחות {minimum} תווים ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {תו אחד} other {# תווים}}",
+        "completed": "הושלם",
+        "submitSuccess": "{count, plural, =1 {הערעור נשלח בהצלחה} other {# ערעורים נשלחו בהצלחה}}",
+        "submitError": "לא הצלחנו לשלוח את הערעורים שלכם. נסו שוב.",
+        "successTitle": "הערעורים נשלחו",
+        "successDescription": "נעדכן אתכם כשהוועדה תשיב.",
+        "problemsTitle": "בעיות",
+        "selectAll": "בחירת הכול ({count})",
+        "draftsTitle": "{count, plural, =1 {ערעור אחד לשליחה} other {# ערעורים לשליחה}}",
+        "selectPrompt": "בחרו למעלה בעיה אחת או יותר כדי להתחיל.",
+        "allAppealed": "כבר ערערתם על כל הבעיות הזמינות.",
+        "completedCount": "{completed}/{total} הושלמו",
+        "completedProgress": "{completed} מתוך {total} ערעורים הושלמו",
+        "cancel": "ביטול",
+        "submitting": "שולח...",
+        "submitCount": "{count, plural, =1 {שליחת הערעור} other {שליחת # ערעורים}}",
+        "yourAppeals": "הערעורים שלכם",
+        "appealOther": "ערעור על בעיות נוספות",
+        "submitAppeal": "הגשת ערעור",
+        "registeredTitle": "הערעור נרשם",
+        "registeredDescription": "הערעור שלכם נרשם. הפרטים שלו יופיעו כאן לאחר הטיפול בו.",
+        "expiredDescription": "תקופת הגשת הערעורים הסתיימה.",
+        "discardTitle": "לבטל את הערעורים האלה?",
+        "discardDescription": "ההסברים שלא נשמרו יאבדו אם תסגרו את הטופס.",
+        "continueEditing": "להמשיך לערוך",
+        "discard": "לבטל"
     },
     "achievements": {
         "title": "הישגים",
@@ -1395,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "צעדים ראשונים",
+            "FIRST_UPSOLVE": "רוח שנייה",
+            "FIRST_EDITORIAL_READ": "לומדים מהטובים ביותר",
+            "FIRST_SIMULATION": "חזרה גנרלית",
             "SOLVE_10": "מתחילים",
             "SOLVE_50": "צייד בעיות",
             "SOLVE_100": "מועדון המאה",
@@ -1427,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "בונה ידע",
             "ARTICLE_AUTHOR_25": "חוקר הקהילה",
             "FIRST_EDITORIAL": "מאיר הבעיות",
-            "EDITORIAL_AUTHOR_10": "מנטור עריכה"
+            "EDITORIAL_AUTHOR_10": "מנטור עריכה",
+            "THEORY_STREAK_7": "שבוע של תיאוריה"
         },
         "descriptions": {
             "FIRST_SOLVE": "פתור את הבעיה הראשונה שלך",
+            "FIRST_UPSOLVE": "פתור בעיה מסבב לאחר שהסבב הסתיים",
+            "FIRST_EDITORIAL_READ": "קרא את הפתרון המוסבר הראשון שלך",
+            "FIRST_SIMULATION": "סיים סימולציה של סבב קודם עם הגשה אחת לפחות",
             "SOLVE_10": "פתור 10 בעיות",
             "SOLVE_50": "פתור 50 בעיות",
             "SOLVE_100": "פתור 100 בעיות",
@@ -1463,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "קבל קרדיט על 10 מאמרים שפורסמו",
             "ARTICLE_AUTHOR_25": "קבל קרדיט על 25 מאמרים שפורסמו",
             "FIRST_EDITORIAL": "קבל קרדיט על פתרון הבעיה הראשון שלך שפורסם",
-            "EDITORIAL_AUTHOR_10": "קבל קרדיט על 10 פתרונות בעיות שפורסמו"
+            "EDITORIAL_AUTHOR_10": "קבל קרדיט על 10 פתרונות בעיות שפורסמו",
+            "THEORY_STREAK_7": "השלם את חידון התיאוריה היומי 7 ימים ברציפות"
         },
         "categories": {
             "PROBLEM_SOLVING": "פתרון בעיות",
@@ -1524,7 +2121,13 @@
             "EXPERT": "רמות 21-30: שולט ביסודות",
             "MASTER": "רמות 31-40: משיג מצוינות",
             "LEGEND": "רמות 41-50: סטטוס אגדי"
-        }
+        },
+        "levelTier": "רמה {level} • {tier}",
+        "totalXpValue": "סך XP: {xp}",
+        "progressValue": "התקדמות: {current} / {needed} XP",
+        "toNextLevel": "{percent} לרמה {level}",
+        "totalXpMaxLevel": "{xp} XP • רמה מקסימלית",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "מסננים",
@@ -1555,7 +2158,60 @@
         "noResultsDescription": "נסה להתאים את המסננים או שאילתת החיפוש",
         "resultsCount": "{count, plural, =0 {אין בעיות} =1 {בעיה אחת} other {# בעיות}}",
         "problemsCount": "{count, plural, =1 {בעיה} other {בעיות}}",
-        "applyingFilters": "מחיל מסננים..."
+        "applyingFilters": "מחיל מסננים...",
+        "status": "סטטוס",
+        "statusOptions": {
+            "all": "כל הבעיות",
+            "solved": "נפתרו",
+            "improvable": "אפשר לשפר",
+            "attempted": "נוסו, ללא ציון",
+            "unattempted": "לא נוסו"
+        },
+        "statusHint": "״נפתרו״ פירושו 100 נקודות. ״אפשר לשפר״: יש לכם ציון מתחת ל-100.",
+        "sources": "מקור",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – השלב המקומי",
+            "ONIA_COUNTY": "ONIA – השלב המחוזי",
+            "ONIA_NATIONAL": "ONIA – השלב הארצי",
+            "LOT": "הנבחרת הלאומית (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "מיון",
+        "sortOptions": {
+            "recommended": "מומלצות",
+            "easiest": "הקלות ביותר",
+            "mostSolved": "הכי הרבה פותרים",
+            "newest": "החדשות ביותר",
+            "unattempted": "קודם אלה שלא נוסו"
+        },
+        "skillTags": "מיומנויות"
+    },
+    "requiredFields": {
+        "title": "שדות חובה חסרים",
+        "description": "תחרות זו דורשת השלמת מידע נוסף לפני שתוכל להשתתף באופן מלא.",
+        "completeNow": "השלם כעת",
+        "dialog": {
+            "title": "מידע נדרש",
+            "description": "אנא ספק את המידע הבא הנדרש עבור {competitionName}."
+        },
+        "fields": {
+            "firstName": "שם פרטי",
+            "lastName": "שם משפחה",
+            "name": "שם מלא",
+            "grade": "כיתה/שכבה",
+            "phone": "מספר טלפון",
+            "competitionId": "מוסד",
+            "institutionId": "מוסד",
+            "coordinatorTeacher": "מורה מרכז",
+            "schoolTeacher": "מורה מרכז"
+        },
+        "selectInstitution": "בחר מוסד",
+        "loading": "בודק את המידע הנדרש...",
+        "loadErrorTitle": "לא הצלחנו לבדוק את המידע הנדרש",
+        "loadErrorDescription": "נסו שוב לפני שתמשיכו בתחרות הזו.",
+        "success": "המידע עודכן בהצלחה",
+        "error": "עדכון המידע נכשל",
+        "updateValues": "עדכון שדות חובה"
     },
     "antiCheat": {
         "badge": {
@@ -1597,11 +2253,12 @@
                 "title": "הורד אפליקציית Companion",
                 "description": "בחר את מערכת ההפעלה שלך להורדת המתקין:",
                 "windows": "Windows",
-                "windowsDesc": "Windows 10/11 (64-bit)",
+                "windowsDesc": "Windows 10/11 (64 סיביות)",
                 "macos": "macOS",
-                "macosDesc": "macOS 11+ (Intel & Apple Silicon)",
+                "macosDesc": "macOS 11 ומעלה (Intel ו-Apple Silicon)",
                 "linux": "Linux",
-                "linuxDesc": "Ubuntu, Debian, Fedora (64-bit)"
+                "linuxDesc": "Ubuntu, Debian, Fedora (64 סיביות)",
+                "downloadFor": "הורדה עבור {platform}"
             },
             "installSteps": {
                 "title": "שלבי התקנה",
@@ -1685,33 +2342,1717 @@
                 "checking": "בודק...",
                 "download": "הורד אפליקציה"
             }
+        },
+        "connectionGate": {
+            "checking": "החיבור לאפליקציית Companion נבדק...",
+            "retry": "לנסות שוב",
+            "connected": "אפליקציית Companion מחוברת",
+            "notConnected": {
+                "title": "נדרשת אפליקציית Companion",
+                "description": "תחרות זו מחייבת שאפליקציית MLCompete Companion תפעל. הפעילו את האפליקציה והתחברו כדי לגשת לתוכן התחרות.",
+                "steps": {
+                    "title": "כדי להמשיך:",
+                    "step1": "הורידו והתקינו את אפליקציית MLCompete Companion",
+                    "step2": "הפעילו את האפליקציה והתחברו עם החשבון שלכם",
+                    "step3": "בחרו את התחרות הזו באפליקציה"
+                },
+                "checkAgain": "בדיקת החיבור",
+                "download": "הורדת האפליקציה",
+                "startSetup": "התחלת ההגדרה"
+            },
+            "interrupted": {
+                "title": "החיבור נקטע",
+                "description": "החיבור לאפליקציית Companion אבד. ודאו שהאפליקציה פועלת כדי להימנע מפסילה.",
+                "lastSeen": "אות חיים אחרון: לפני {seconds} שניות",
+                "checkNow": "בדיקה עכשיו"
+            }
+        },
+        "onboardingGate": {
+            "title": "נדרשת הגדרה של דפדפן מאובטח",
+            "sebTitle": "הגדרת Safe Exam Browser",
+            "description": "השלימו את השלבים הבאים כדי להצטרף ל-{competitionName}.",
+            "sebDescription": "תחרות זו מחייבת שימוש ב-Safe Exam Browser (SEB) — דפדפן מאובטח שמונע גישה ליישומים אחרים במהלך הבחינה. בצעו את השלבים הבאים כדי להתחיל.",
+            "setupOnlyTitle": "השלמת ההגדרה של הדפדפן המאובטח",
+            "setupOnlyDescription": "נוספתם ל-{competitionName}. השלימו את השלבים הבאים כדי להגדיר את Safe Exam Browser ולגשת לבעיות התחרות.",
+            "cancelButton": "ביטול",
+            "loading": "סטטוס ההגדרה נבדק...",
+            "errorLoading": "לא ניתן לבדוק את סטטוס ההגדרה שלכם. נסו שוב.",
+            "retry": "לנסות שוב",
+            "stepIndicator": {
+                "ariaLabel": "התקדמות ההגדרה",
+                "stepComplete": "{step} - הושלם",
+                "stepActive": "{step} - שלב נוכחי",
+                "stepPending": "{step} - ממתין"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "הורדת Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) הוא דפדפן מאובטח וחינמי לבחינות מקוונות. הורידו והתקינו אותו במכשיר שלכם.",
+                    "downloadFor": "הורדה עבור {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64 סיביות)",
+                        "macos": "macOS 11 Big Sur ומעלה",
+                        "ios": "iOS/iPadOS 12 ומעלה"
+                    },
+                    "noLinux": "Safe Exam Browser אינו זמין ל-Linux. כדי להשתתף, השתמשו במכשיר עם Windows, macOS או iOS.",
+                    "confirmButton": "התקנתי את SEB",
+                    "learnMore": "מידע נוסף על Safe Exam Browser"
+                },
+                "install": {
+                    "title": "התקנה והפעלה",
+                    "description": "התקינו את Safe Exam Browser במכשיר שלכם וודאו שהוא נפתח כראוי.",
+                    "confirmButton": "התקנתי והפעלתי את SEB",
+                    "step1": "פתחו את קובץ ההתקנה שהורדתם",
+                    "step2": "פעלו לפי ההוראות שעל המסך כדי להשלים את ההתקנה",
+                    "step3": "הפעילו את Safe Exam Browser פעם אחת כדי לוודא שהוא עובד"
+                },
+                "sebConfig": {
+                    "title": "הורדת קובץ התצורה של התחרות",
+                    "description": "הורידו את קובץ התצורה שמחבר את Safe Exam Browser לתחרות הזו.",
+                    "downloadButton": "הורדת קובץ התצורה של SEB",
+                    "instructions": "לאחר ההורדה, לחצו לחיצה כפולה על קובץ ה-.seb. הפעולה תפתח אוטומטית את Safe Exam Browser עם ההגדרות הנכונות לתחרות זו.",
+                    "confirmButton": "פתחתי את קובץ התצורה"
+                },
+                "consent": {
+                    "title": "הסכמה והצטרפות",
+                    "description": "קראו את תנאי הבחינה ואשרו כדי להצטרף לתחרות.",
+                    "sebWarningTitle": "חשוב — קראו בעיון",
+                    "sebWarning1": "מרגע שתתחילו, Safe Exam Browser ינעל את המסך שלכם על דף התחרות. לא תוכלו לעבור ליישומים אחרים.",
+                    "sebWarning2": "סגירה של Safe Exam Browser או יציאה ממנו במהלך התחרות יגררו פסילה אוטומטית.",
+                    "sebWarning3": "ודאו שיש לכם חיבור יציב לאינטרנט לפני שתתחילו.",
+                    "sebCheckboxLabel": "ידוע לי שיציאה מ-Safe Exam Browser במהלך התחרות תגרום לפסילתי, ואני מסכים/ה להשתתף בתנאים אלה",
+                    "privacyLink": "צפייה במדיניות הפרטיות",
+                    "joinButton": "הצטרפות לתחרות",
+                    "joining": "ההצטרפות מתבצעת...",
+                    "completeSetupButton": "השלמת ההגדרה",
+                    "completing": "ההגדרה מסתיימת..."
+                }
+            },
+            "errors": {
+                "consentRequired": "עליכם להסכים לתנאי הבחינה כדי להמשיך.",
+                "joinFailed": "ההצטרפות לתחרות נכשלה. נסו שוב."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "סטטוס ההגנה נגד רמאות נבדק...",
+            "onboardingRequired": {
+                "title": "נדרשת הגדרה של מערכת נגד רמאות",
+                "description": "עליכם להשלים את הגדרת מערכת נגד הרמאות לפני הגישה לבעיות ב-{competitionName}.",
+                "startButton": "התחלת ההגדרה"
+            },
+            "connectionLost": {
+                "title": "החיבור אבד",
+                "description": "החיבור לאפליקציית Companion אבד. ודאו שהאפליקציה פועלת כדי להימנע מפסילה.",
+                "lastSeen": "אות חיים אחרון: לפני {seconds} שניות",
+                "reconnect": "בדיקת החיבור"
+            }
+        },
+        "setupRequired": {
+            "title": "נדרשת הגדרה",
+            "description": "נוספתם לתחרות זו, אך עליכם להשלים את הגדרת מערכת נגד הרמאות לפני הגישה לבעיות.",
+            "completeSetup": "השלמת ההגדרה"
         }
     },
-    "requiredFields": {
-        "title": "שדות חובה חסרים",
-        "description": "תחרות זו דורשת השלמת מידע נוסף לפני שתוכל להשתתף באופן מלא.",
-        "completeNow": "השלם כעת",
-        "dialog": {
-            "title": "מידע נדרש",
-            "description": "אנא ספק את המידע הבא הנדרש עבור {competitionName}."
+    "seb": {
+        "badge": {
+            "label": "נדרש SEB",
+            "ariaLabel": "תחרות זו מחייבת שימוש ב-Safe Exam Browser",
+            "tooltipTitle": "נדרש Safe Exam Browser",
+            "tooltipDescription": "עליכם להשתמש ב-Safe Exam Browser כדי להשתתף בתחרות זו."
+        },
+        "download": {
+            "title": "נדרש Safe Exam Browser",
+            "description": "תחרות זו מחייבת שימוש ב-Safe Exam Browser (SEB) להשתתפות מאובטחת.",
+            "whatIsSeb": "SEB הוא דפדפן מאובטח שמונע גישה ליישומים אחרים במהלך התחרות.",
+            "downloadConfig": "הורדת קובץ התצורה של SEB",
+            "downloadConfigDescription": "הורידו את הקובץ הזה ופתחו אותו באמצעות SEB כדי להתחיל את התחרות.",
+            "installers": {
+                "title": "התקנת Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "איך משתתפים",
+                "step1": "התקינו את Safe Exam Browser עבור מערכת ההפעלה שלכם",
+                "step2": "הורידו את קובץ התצורה של התחרות שלמטה",
+                "step3": "פתחו את קובץ ה-.seb כדי להפעיל את SEB במצב קיוסק",
+                "step4": "התחברו והשלימו את התחרות"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "הגבלות אינטרנט",
+        "description": "ההצטרפות ל-{competitionName} תפעיל הגבלות אינטרנט במכשיר שלכם:",
+        "restrictions": {
+            "title": "גישה מוגבלת לאינטרנט",
+            "description": "הגישה שלכם לאינטרנט תוגבל לאתרים שברשימה המאושרת בלבד. כך מובטחת תחרות הוגנת, כי נמנעת גישה למשאבים לא מורשים."
+        },
+        "blockedCategories": {
+            "title": "קטגוריות של אתרים חסומים",
+            "item1": "רשתות חברתיות ופלטפורמות להודעות",
+            "item2": "עוזרי בינה מלאכותית וכלים ליצירת קוד",
+            "item3": "כל שאר האתרים שאינם ברשימה המאושרת"
+        },
+        "automaticRemoval": {
+            "title": "הסרה אוטומטית",
+            "description": "ההגבלות יוסרו אוטומטית כשהתחרות תסתיים או כשתעזבו אותה. הגישה הרגילה שלכם לאינטרנט תשוחזר."
+        },
+        "cancel": "ביטול",
+        "acceptAndJoin": "אישור והצטרפות"
+    },
+    "problemProposals": {
+        "eyebrow": "מעבדת בעיות",
+        "title": "הפכו רעיון חזק לאתגר הבא",
+        "description": "בנו הצעת בעיה מלאה, בדקו את המעריך שלה בהרצת אימות מבודדת, ושלחו לצוות הפלטפורמה חבילה אחת לבדיקה.",
+        "newProposal": "הצעת בעיה חדשה",
+        "evaluatorGuide": "מדריך המעריך",
+        "untitled": "בעיה ללא כותרת",
+        "noSummary": "הוסיפו תקציר קצר שמסביר את האתגר.",
+        "updated": "עודכן {date}",
+        "stats": {
+            "total": "סך הכול",
+            "inReview": "בבדיקה",
+            "needsWork": "נדרשים שינויים"
+        },
+        "safety": {
+            "title": "פרטית עד שמנהל מערכת יאשר אותה",
+            "description": "ערכי האמת (ground truth), קוד המעריך והגשות האימות נגישים לבודקים בלבד. אישור מייבא טיוטת בעיה ללוח הניהול ולעולם אינו מפרסם אותה אוטומטית."
+        },
+        "library": {
+            "title": "ההצעות שלכם",
+            "description": "המשיכו טיוטה, הריצו אימות או הגיבו למשוב מהבודקים."
+        },
+        "empty": {
+            "title": "הבעיה הראשונה שלכם יכולה להתחיל כאן",
+            "description": "רכזו את הרעיון, ניסוח הבעיה, הקבצים, המעריך ומודל הניקוד. אפשר לשמור טיוטה פרטית עוד לפני שהכול מוכן.",
+            "action": "התחלת הצעה"
+        },
+        "readiness": {
+            "label": "מוכנות ההצעה"
+        },
+        "difficulty": {
+            "EASY": "קל",
+            "MEDIUM": "בינוני",
+            "HARD": "קשה"
+        },
+        "status": {
+            "DRAFT": "טיוטה",
+            "PENDING": "בבדיקה",
+            "CHANGES_REQUESTED": "נדרשים שינויים",
+            "APPROVED": "התקבלה · ממתינה לפרסום",
+            "REJECTED": "לא אושרה"
+        },
+        "pagination": {
+            "label": "עמודי הצעות הבעיות",
+            "previous": "העמוד הקודם",
+            "next": "העמוד הבא",
+            "page": "עמוד {page} מתוך {pages}"
+        },
+        "access": {
+            "title": "הצעות בעיות אינן זמינות לחשבון זה",
+            "description": "לחשבון שלכם עדיין אין גישה למרחב ההצעות של המשתתפים."
+        },
+        "error": {
+            "title": "לא ניתן לטעון את הצעות הבעיות שלכם",
+            "description": "מרחב ההצעות אינו זמין כרגע. נסו שוב.",
+            "retry": "לנסות שוב"
+        },
+        "steps": {
+            "label": "שלבי הצעת הבעיה",
+            "idea": {
+                "short": "רעיון",
+                "title": "הגדירו את האתגר",
+                "description": "תנו לבודקים את התיאור הקצר והמדויק ביותר של מה שהמשתתפים ילמדו ויפיקו."
+            },
+            "statement": {
+                "short": "ניסוח",
+                "title": "כתבו את ניסוח הבעיה למשתתפים",
+                "description": "הסבירו את המשימה, הנתונים, הפלט הצפוי, האילוצים והדוגמאות. יש תמיכה ב-Markdown, בטבלאות, בנוסחאות ובקטעי קוד."
+            },
+            "files": {
+                "short": "קבצים",
+                "title": "הרכיבו את החבילה לבדיקה",
+                "description": "לכל קובץ יש תפקיד ורמת חשיפה קבועים. קובצי הערכה פרטיים לעולם אינם נחשפים למשתתפים."
+            },
+            "evaluator": {
+                "short": "מעריך",
+                "title": "אמתו את חוזה המעריך",
+                "description": "הריצו את המעריך על קובץ הדוגמה ועל ערכי האמת שלכם לפני שתבקשו ממנהל מערכת לבדוק אותו."
+            },
+            "scoring": {
+                "short": "ניקוד",
+                "title": "הפכו את הניקוד לברור",
+                "description": "תנו לכל משימת משנה ולכל מדד בדיוק את השם שבו המשתתפים אמורים לראות אותם בתוצאות ההערכה."
+            },
+            "review": {
+                "short": "בדיקה",
+                "title": "שלחו חבילה אחת שלמה ובטוחה",
+                "description": "טפלו בכל בדיקות המוכנות, הוסיפו הקשר מועיל לבודקים, ואז שלחו את הגרסה הנוכחית."
+            }
+        },
+        "editor": {
+            "back": "חזרה להצעות שלי",
+            "newEyebrow": "טיוטת בעיה חדשה",
+            "editEyebrow": "עריכת הצעת בעיה",
+            "saving": "שומר...",
+            "autosavePending": "שמירה אוטומטית ממתינה",
+            "savedLocally": "שוחזר מקומית",
+            "saved": "כל השינויים נשמרו",
+            "save": "שמירת טיוטה",
+            "previous": "הקודם",
+            "next": "שמירה והמשך",
+            "submit": "שליחה לבדיקה",
+            "resubmit": "שליחת השינויים מחדש",
+            "cancelReview": "ביטול הבדיקה",
+            "inReview": "הבדיקה בתהליך",
+            "approved": "התקבלה · ממתינה לפרסום",
+            "reviewLockedTitle": "הבודקים בוחנים את הגרסה הזו.",
+            "reviewLockedDescription": "ההצעה זמינה לקריאה בלבד כל עוד היא בתור. בטלו את הבדיקה אם עליכם לערוך אותה שוב."
         },
         "fields": {
-            "firstName": "שם פרטי",
-            "lastName": "שם משפחה",
-            "name": "שם מלא",
-            "grade": "כיתה/שכבה",
-            "phone": "מספר טלפון",
-            "competitionId": "מוסד",
-            "institutionId": "מוסד",
-            "coordinatorTeacher": "מורה מרכז",
-            "schoolTeacher": "מורה מרכז"
+            "title": {
+                "label": "כותרת הבעיה",
+                "placeholder": "כותרת קליטה ומדויקת לאתגר"
+            },
+            "summary": {
+                "label": "תקציר קצר",
+                "placeholder": "מה המשתתפים צריכים לבנות, ומה הופך את האתגר למועיל?",
+                "help": "זה יהפוך לתיאור התמציתי שקל לסרוק בקטלוג הבעיות."
+            },
+            "difficulty": {
+                "label": "רמת קושי משוערת"
+            },
+            "evaluationType": {
+                "label": "פורמט ההגשה",
+                "help": "בחרו את הפורמט שהמעריך יקבל מהמשתתפים."
+            },
+            "statement": {
+                "label": "ניסוח הבעיה",
+                "placeholder": "התחילו במטרה, ואז תעדו את הנתונים, הפלט, האילוצים והדוגמאות...",
+                "help": "דאגו שהניסוח יהיה שלם בפני עצמו. קבצים מצורפים אופציונליים להורדה מנוהלים בשלב ״קבצים״; לעולם אל תדביקו כאן כתובות URL זמניות להעלאה או להורדה.",
+                "characters": "{count} תווים"
+            },
+            "author": {
+                "title": "קרדיט פומבי למחבר",
+                "help": "השם הפרטי ושם המשפחה יוצגו בדיוק בפורמט הזה אם ההצעה תאושר. אפשר לתת קרדיט למחבר המקורי של הבעיה.",
+                "firstName": "שם פרטי",
+                "lastName": "שם משפחה",
+                "noEmail": "שם המחבר הוא ציבורי. השתמשו בשם, לא בכתובת דוא״ל."
+            },
+            "categories": {
+                "label": "קטגוריות",
+                "help": "בחרו את הנושאים שיעזרו למשתתפים למצוא את הבעיה. אפשר לבחור עד 20."
+            },
+            "metricPreference": {
+                "label": "העדפת דירוג",
+                "help": "הגדרה זו קובעת איך ערכי מדד שווים או מתחרים מסודרים בטבלאות המובילים."
+            }
         },
-        "selectInstitution": "בחר מוסד",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
-        "success": "המידע עודכן בהצלחה",
-        "error": "עדכון המידע נכשל",
-        "updateValues": "עדכון שדות חובה"
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "ערך מדד גבוה יותר עדיף",
+            "SMALLER_IS_BETTER": "ערך מדד נמוך יותר עדיף",
+            "FASTER_SUBMISSION_IS_BETTER": "בשוויון, ההגשה המוקדמת יותר עדיפה"
+        },
+        "files": {
+            "privacyNotice": "קבצים שמסומנים ״לבודקים בלבד״ נמסרים דרך גישה פרטית שתוקפה פג. אל תכללו סיסמאות, אסימוני גישה, מידע אישי או סודות של צד שלישי באף קובץ שאתם מעלים.",
+            "reviewersOnly": "לבודקים בלבד",
+            "publicAfterApproval": "ציבורי לאחר אישור",
+            "maxSize": "עד {size}",
+            "choose": "בחירת קובץ",
+            "uploading": "מכינים העלאה מאובטחת...",
+            "hashing": "בדיקת הקובץ {percent}%",
+            "missing": "עדיין לא הועלה קובץ.",
+            "tooLarge": "הקובץ חורג מהמגבלה של {size}.",
+            "open": "פתיחת {name}",
+            "delete": "מחיקת {name}",
+            "statementImages": "קבצים נלווים הם קבצים מצורפים להורדה בלבד. לעולם אל תדביקו בניסוח הבעיה את כתובות ה-URL הזמניות שלהם להעלאה או להורדה.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "מערך הנתונים למשתתפים",
+                    "description": "מערך הנתונים או ארכיון הפתיחה שהמשתתפים מקבלים כשהבעיה מתפרסמת."
+                },
+                "GROUND_TRUTH": {
+                    "title": "ערכי האמת (ground truth)",
+                    "description": "הערכים הצפויים הפרטיים שבהם המעריך משתמש. העלו קובץ CSV, TXT, JSON או ZIP, ללא תלות בפורמט ההגשה של המשתתפים."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "מעריך מותאם אישית",
+                    "description": "קובץ Python שמממש את חוזה המעריך הנוכחי."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "הגשת דוגמה",
+                    "description": "דוגמה פרטית לאימות שחייבת להתאים לפורמט ההגשה שנבחר. היא נמחקת אוטומטית לאחר הבדיקה ולעולם אינה מתפרסמת."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "פתרון בסיס ל-Colab",
+                    "description": "קובץ Python בשם solution.py עם פונקציה main(dataset_path, output_path) שמאמנת מודל פשוט וכותבת את קובץ ההגשה (למשל submission.csv). לאחר האישור, הוא יהפוך לקוד ההתחלתי במחברת ה-Colab של כל משתתף."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "הגשת ייחוס (אופציונלי)",
+                    "description": "פלט פרטי אופציונלי שידוע כתקין, שנותן לבודקים דרך נוספת לאמת את הציונים ואת התנהגות המעריך."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "קובץ נלווה",
+                    "description": "תרשימים, תיעוד, רישיונות או קבצים מצורפים אחרים להורדה, לפי הצורך. הם אינם מוטמעים אוטומטית בניסוח הבעיה."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "החוזה הנוכחי רץ בסביבת עבודה מבודדת עם מגבלת זמן כוללת של {seconds} שניות.",
+            "openGuide": "פתיחת המדריך המלא",
+            "validationTitle": "אימות המעריך",
+            "validationDescription": "הפלטפורמה בודקת ייבואים, תאימות קבצים, ערכי החזרה, משימות משנה, מגבלות זמן והרצת ייחוס, בלי לפרסם אף קובץ.",
+            "run": "הרצת אימות",
+            "retry": "הרצת האימות מחדש",
+            "running": "האימות רץ",
+            "staleGuidance": "הבקשה הזו חרגה ממגבלת הזמן של האימות או שאינה תואמת עוד את הקבצים השמורים. התחילו הרצת אימות חדשה.",
+            "requiredFiles": "נדרשים להרצה",
+            "addFiles": "מעבר לקבצים"
+        },
+        "validationStatus": {
+            "NOT_RUN": "טרם אומת",
+            "QUEUED": "בתור",
+            "RUNNING": "רץ",
+            "PASSED": "האימות עבר",
+            "FAILED": "האימות נכשל",
+            "STALE": "האימות אינו עדכני"
+        },
+        "scoring": {
+            "subtasksTitle": "משימות משנה ומדדים",
+            "subtasksDescription": "שמות הפונקציות נשארים subtask1, subtask2 וכן הלאה. התוויות האלה מסבירות את התוצאות שלהן.",
+            "addSubtask": "הוספת משימת משנה",
+            "defaultSubtask": "משימת משנה {number}",
+            "name": "שם משימת המשנה",
+            "metric": "תווית המדד",
+            "metricPlaceholder": "דיוק, MAE, F1...",
+            "removeSubtask": "הסרת משימת משנה {number}"
+        },
+        "review": {
+            "feedbackTitle": "משוב מהבודקים",
+            "cancelChangesTitle": "לסגור את בקשת הבדיקה הזו?",
+            "cancelChangesDescription": "ההצעה והקבצים שלכם יישמרו, ההצעה תחזור להיות טיוטה רגילה ותוסר מתור הבדיקה הפעיל.",
+            "cancelChangesAction": "ביטול בקשת הבדיקה",
+            "checklistTitle": "רשימת בדיקות מוכנות",
+            "complete": "הושלם",
+            "incomplete": "לא הושלם",
+            "status": "מוכנות נוכחית",
+            "ready": "אפשר לשלוח את הגרסה הזו.",
+            "notReady": "השלימו את השלבים שנותרו לפני השליחה.",
+            "noteLabel": "הערה לבודקים (אופציונלי)",
+            "notePlaceholder": "הסבירו פורמטים חריגים של קבצים, החלטות במעריך או כל דבר שהבודקים צריכים לבדוק בקפידה...",
+            "noteHelp": "אל תדביקו פרטי גישה או קישורים פרטיים. הבודקים כבר מקבלים גישה מבוקרת לקבצים הפרטיים.",
+            "deleteDraftTitle": "מחיקת הטיוטה שלא נעשה בה שימוש",
+            "deleteDraftDescription": "זמין רק אם ההצעה מעולם לא נשלחה. לא ניתן יהיה לשחזר את הטיוטה ואת הקבצים שהועלו אליה.",
+            "deleteDraftAction": "מחיקת הטיוטה",
+            "deleteConfirmTitle": "למחוק לצמיתות את טיוטת הבעיה הזו?",
+            "deleteConfirmDescription": "פעולה זו מסירה את ההצעה ומתזמנת מחיקה מאובטחת של כל הקבצים שהועלו. לא ניתן לבטל פעולה זו.",
+            "deleteConfirmCancel": "השארת הטיוטה",
+            "deleteConfirmAction": "מחיקה לצמיתות",
+            "acceptedTitle": "התקבלה לקטלוג הבעיות",
+            "publicationPending": "כעת ממתינה למנהל מערכת טיוטת בעיה מוסתרת להכנה. היא תהיה זמינה למשתתפים רק לאחר שלב פרסום נפרד; לא נדרשת מכם כל פעולה.",
+            "checks": {
+                "idea": {
+                    "title": "רעיון ברור",
+                    "description": "הכותרת והתקציר מסבירים את המשימה של המשתתפים."
+                },
+                "statement": {
+                    "title": "ניסוח מלא",
+                    "description": "המפרט למשתתפים כולל מספיק פרטים כדי לפתור את המשימה."
+                },
+                "files": {
+                    "title": "קבצי חובה",
+                    "description": "מערך הנתונים, ערכי האמת, המעריך והגשת הדוגמה קיימים. הגשת ייחוס היא אופציונלית."
+                },
+                "evaluator": {
+                    "title": "אימות עדכני",
+                    "description": "הגרסה השמורה האחרונה עברה אימות מעריך בסביבה מבודדת."
+                },
+                "scoring": {
+                    "title": "תוויות ניקוד",
+                    "description": "לכל משימת משנה יש שם ומדד גלויים."
+                }
+            }
+        },
+        "validation": {
+            "title": "הוסיפו כותרת של 3 תווים לפחות.",
+            "summary": "הוסיפו תקציר קצר של 20 תווים לפחות.",
+            "statement": "כתבו לפחות 80 תווים בניסוח הבעיה.",
+            "authorFirstName": "הוסיפו את השם הפרטי של המחבר.",
+            "authorLastName": "הוסיפו את שם המשפחה של המחבר.",
+            "notReady": "השלימו את כל בדיקות המוכנות לפני שליחת הגרסה הזו."
+        },
+        "errors": {
+            "save": "לא ניתן לשמור את טיוטת הבעיה.",
+            "upload": "לא ניתן להעלות את הקובץ.",
+            "deleteAsset": "לא ניתן להסיר את הקובץ.",
+            "deleteProposal": "לא ניתן למחוק את טיוטת הבעיה.",
+            "validation": "לא ניתן להתחיל את אימות המעריך.",
+            "action": "לא ניתן לעדכן את בקשת הבדיקה.",
+            "editorParse": "העורך החזותי לא הצליח לקרוא חלק מתוכן ה-Markdown. עברו למצב Markdown כדי לתקן אותו בלי לאבד את המקור.",
+            "conflict": "קיימת גרסה חדשה יותר של ההצעה. טענו אותה מחדש לפני שתמשיכו, כדי ששום עבודה לא תידרס.",
+            "forbidden": "אין לכם עוד גישה לעריכת ההצעה הזו.",
+            "pendingLimit": "כבר יש לכם המספר המרבי של הצעות שממתינות לבדיקה. המתינו להחלטה או בטלו בקשה אחת.",
+            "reload": "טעינת הגרסה האחרונה"
+        },
+        "toasts": {
+            "saved": "טיוטת הבעיה נשמרה",
+            "fileUploaded": "הקובץ הועלה באופן מאובטח",
+            "validationStarted": "אימות המעריך התחיל",
+            "submitted": "ההצעה נשלחה לבדיקה",
+            "cancelled": "בקשת הבדיקה בוטלה",
+            "deleted": "טיוטת הבעיה נמחקה"
+        },
+        "guide": {
+            "back": "חזרה להצעות הבעיות",
+            "eyebrow": "חוזה המעריך v{version}",
+            "title": "כתבו מעריך שהבודקים יכולים לסמוך עליו",
+            "description": "השתמשו בחוזה הפונקציות שפורסם ובמימוש מינימלי ודטרמיניסטי. הרצת האימות בודקת תאימות באותה סביבה מוגבלת שמשמשת בבדיקה.",
+            "contract": {
+                "title": "חוזה Python מחייב",
+                "hash": "טביעת האצבע של החוזה",
+                "entrypoint": "נקודת הכניסה הראשית",
+                "returns": "ערך ההחזרה",
+                "subtasks": "משימות משנה אופציונליות",
+                "routing": "דגל ניתוב ידני",
+                "signatures": "כל צירופי הקלט הנתמכים",
+                "signatureCase": "{number}. הגשה: {submission}; ערכי אמת: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "dataframe מקובץ CSV, TXT, JSON, NPY או NPZ",
+                    "ZIP": "תיקיית ZIP מחולצת"
+                }
+            },
+            "template": {
+                "title": "תבנית התחלתית",
+                "copy": "העתקת התבנית",
+                "copied": "הועתק"
+            },
+            "files": {
+                "title": "בנו חבילת בדיקה שניתן לשחזר",
+                "optional": "אופציונלי",
+                "localTest": "פקודה לבדיקה מקומית",
+                "dataset": {
+                    "title": "מערך הנתונים למשתתפים",
+                    "description": "העלו בדיוק את מערך הנתונים הציבורי או את ארכיון הפתיחה שהמשתתפים צריכים כדי לפתור את המשימה."
+                },
+                "evaluator": {
+                    "title": "סקריפט המעריך",
+                    "description": "ספקו קובץ evaluator.py עם אחת מארבע החתימות הנתמכות ועם מבנה ההחזרה הנדרש של ארבעה ערכים."
+                },
+                "groundTruth": {
+                    "title": "ערכי האמת (ground truth)",
+                    "description": "השתמשו בשורות פרטיות מייצגות, עם העמודות והטיפוסים המדויקים שהמעריך מצפה להם."
+                },
+                "sample": {
+                    "title": "הגשת דוגמה",
+                    "description": "ספקו הגשת בדיקה פרטית שידוע שהיא תקינה, לצורך אימות. היא נמחקת אוטומטית לאחר הבדיקה ולעולם אינה מתפרסמת."
+                },
+                "reference": {
+                    "title": "הגשת ייחוס",
+                    "description": "אפשר לצרף גם פלט פרטי נוסף שידוע כתקין ושאתם יכולים להסביר את הציון שלו. הוא נמחק אוטומטית לאחר הבדיקה."
+                }
+            },
+            "security": {
+                "title": "המעריך הוא קוד, לא מקום לסודות",
+                "description": "האימות רץ ללא גישה יוצאת לרשת ועם מגבלות משאבים מחמירות. שמרו על הערכה דטרמיניסטית שמוגבלת ל-dataframes ולסביבת העבודה שסופקו."
+            },
+            "limits": {
+                "title": "מגבלות ריצה",
+                "timeout": "זמן ריצה כולל",
+                "seconds": "{count} שניות",
+                "script": "קובץ המעריך"
+            },
+            "libraries": {
+                "title": "ספריות זמינות"
+            },
+            "formats": {
+                "title": "פורמטי נתונים נתמכים"
+            },
+            "start": "התחלת הצעת בעיה"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "שיתוף פרטים נוספים מהחשבון ומההרשמה עם {organizer}",
+        "thirdPartyExplanation": "{organizer} הוא המארגן של תחרות זו, צד שלישי עצמאי. אם תבחרו להסכים, MLCompete ימסור את הפרטים הבאים, ככל שהם קיימים בחשבון שלכם או בהרשמה לתחרות, אך ורק כדי שהמארגן יוכל לאמת ולנהל את השתתפותכם בתחרות זו:",
+        "fields": {
+            "email": "כתובת דוא״ל",
+            "name": "שם פרטי ושם משפחה",
+            "grade": "שכבת גיל",
+            "institution": "מוסד"
+        },
+        "publicIdentityNotice": "השם הציבורי שלכם, שם המשתמש וסטטוס ההשתתפות יישארו גלויים למארגן בכל מקרה. בחירה זו קובעת רק את הפרטים הנוספים שמפורטים למעלה.",
+        "optionalAndReversible": "זוהי בחירה אופציונלית והיא אינה משפיעה על ההצטרפות. אפשר לשנות אותה בהמשך. כיבוי השיתוף ימנע מ-MLCompete להציג את הפרטים הנוספים האלה למארגן מעתה והלאה, אך לא יוכל לבטל גישה שכבר התרחשה. אם החוק המקומי מחייב אישור של הורה או אפוטרופוס לבחירה זו, בקשו את אישורם לפני שתסכימו.",
+        "explicitConsent": "אני נותן/ת את הסכמתי המפורשת לכך ש-MLCompete ימסור ל-{organizer} את הפרטים הנוספים האלה מהחשבון ומההרשמה שלי.",
+        "settings": {
+            "title": "שיתוף נתונים עם המארגן",
+            "controlLabel": "שיתוף הפרטים",
+            "shared": "השיתוף פעיל",
+            "notShared": "לא משותף",
+            "saving": "שומר…",
+            "error": "לא ניתן לשמור את הבחירה שלכם. היא לא שונתה."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "אירוח תחרויות",
+            "title": "קיימו תחרות עם הקהילה שלכם",
+            "description": "בקשו אירוח בחינם, הכינו בעיות שעוברות בדיקה ונהלו משתתפים ממרחב עבודה אחד.",
+            "newRequest": "בקשת אירוח בחינם",
+            "participants": "משתתפים",
+            "noDescription": "עדיין אין תיאור קצר.",
+            "updated": "עודכן {date}",
+            "managed": {
+                "title": "תחרויות שאתם מנהלים",
+                "description": "תחרויות שאושרו, שבהן אתם שולטים בפרטים, בבעיות, בהזמנות ובמשתתפים.",
+                "emptyTitle": "עדיין אין תחרויות בניהולכם",
+                "emptyDescription": "בקשת אירוח שאושרה תופיע כאן."
+            },
+            "requests": {
+                "title": "בקשות אירוח",
+                "description": "טיוטות ובקשות שצוות MLCompete בודק כעת.",
+                "emptyTitle": "עדיין לא ביקשתם לארח תחרות",
+                "emptyDescription": "תארו את האירוע ואת לוח הזמנים שלו. האירוח ב-MLCompete הוא בחינם."
+            }
+        },
+        "pagination": {
+            "label": "עמודי {section}",
+            "page": "עמוד {page} מתוך {pages}",
+            "previous": "הקודם",
+            "next": "הבא"
+        },
+        "status": {
+            "DRAFT": "טיוטה",
+            "PENDING": "בבדיקה",
+            "CHANGES_REQUESTED": "נדרשים שינויים",
+            "APPROVED": "אושרה",
+            "REJECTED": "לא אושרה",
+            "CANCELLED": "בוטלה"
+        },
+        "lifecycle": {
+            "UPCOMING": "בקרוב",
+            "ONGOING": "מתקיימת",
+            "ENDED": "הסתיימה"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "קודם התחרות",
+                "short": "הבעיות מתווספות לאחר האישור",
+                "description": "בקשו את התחרות עכשיו. לאחר האישור, שלחו כל בעיה לבדיקה ממרחב העבודה של המארגן."
+            },
+            "WITH_PROBLEMS": {
+                "title": "תחרות עם בעיות",
+                "short": "התחרות והבעיות יחד",
+                "description": "הכינו את התחרות ולפחות הצעת בעיה מלאה אחת לפני שליחת הבקשה."
+            }
+        },
+        "requestEditor": {
+            "back": "חזרה לתחרויות שלי",
+            "newEyebrow": "בקשת אירוח חדשה",
+            "editEyebrow": "בקשת אירוח",
+            "untitled": "תחרות ללא כותרת",
+            "feedback": "משוב מהבודקים",
+            "format": {
+                "title": "בחרו איך להתחיל",
+                "description": "אפשר לבקש רק את התחרות, או לכלול כבר מההתחלה הצעות בעיות לבדיקה."
+            },
+            "details": {
+                "title": "פרטי התחרות"
+            },
+            "settings": {
+                "title": "לוח זמנים והגדרות"
+            },
+            "problems": {
+                "title": "בעיות",
+                "withProblems": "יש לשלוח לבדיקה לפחות בעיה מקושרת אחת לפני שאפשר יהיה לשלוח את בקשת האירוח הזו.",
+                "later": "לאחר שהבקשה תאושר, הוסיפו ושלחו בעיות ממרחב העבודה של התחרות.",
+                "add": "הוספת בעיה",
+                "untitled": "בעיה ללא כותרת",
+                "empty": "עדיין לא קושרו הצעות בעיות."
+            },
+            "readiness": {
+                "title": "מוכנות לבדיקה",
+                "identity": "שם ותקציר",
+                "schedule": "לוח זמנים עתידי, עד 180 ימים",
+                "details": "תיאור וחוקים",
+                "problem": "בעיה אחת שנשלחה"
+            }
+        },
+        "fields": {
+            "name": "שם התחרות",
+            "shortDescription": "תיאור קצר",
+            "description": "תיאור מלא",
+            "rules": "חוקים",
+            "startTime": "מתחילה",
+            "endTime": "מסתיימת",
+            "competitionType": "מצב ניקוד",
+            "access": "גישה",
+            "selectionLimit": "הגשות נבחרות לכל בעיה",
+            "commentsEnabled": "הפעלת דיון",
+            "commentsEnabledHelp": "המשתתפים יכולים להשתמש באפשרויות הדיון של התחרות.",
+            "allowPublicQuestions": "התרת שאלות ציבוריות",
+            "allowPublicQuestionsHelp": "שאלות שאושרו עשויות להיות גלויות לכל המשתתפים."
+        },
+        "competitionType": {
+            "CLASSIC": "קלאסי, הציונים הסופיים מוסתרים עד הסוף",
+            "CASUAL": "לא רשמי, הציונים הסופיים גלויים מיד"
+        },
+        "access": {
+            "PRIVATE": "בהזמנה בלבד",
+            "PUBLIC": "גלויה לציבור"
+        },
+        "actions": {
+            "save": "שמירת טיוטה",
+            "saveChanges": "שמירת השינויים",
+            "cancelReview": "ביטול הבדיקה",
+            "manageCompetition": "ניהול התחרות",
+            "resubmit": "שליחת השינויים מחדש",
+            "submit": "שליחה לבדיקה",
+            "createDraft": "יצירת טיוטה",
+            "delete": "מחיקת הטיוטה"
+        },
+        "deleteDialog": {
+            "title": "למחוק את בקשת האירוח הזו?",
+            "description": "הטיוטה תוסר לצמיתות. לא ניתן לבטל פעולה זו.",
+            "cancel": "השארת הטיוטה",
+            "confirm": "מחיקה"
+        },
+        "validation": {
+            "name": "הזינו שם תחרות של 3 תווים לפחות.",
+            "schedule": "בחרו את התאריך והשעה שבהם התחרות מתחילה ומסתיימת.",
+            "problemRequired": "שלחו קודם לפחות הצעת בעיה מקושרת אחת.",
+            "notReady": "השלימו את פרטי החובה של התחרות לפני הבדיקה."
+        },
+        "toasts": {
+            "saved": "בקשת האירוח נשמרה",
+            "cancelled": "הבדיקה בוטלה",
+            "submitted": "בקשת האירוח נשלחה",
+            "deleted": "הטיוטה נמחקה",
+            "competitionSaved": "התחרות עודכנה"
+        },
+        "errors": {
+            "conflict": "הדף הזה אינו מעודכן. טענו אותו מחדש לפני שתבצעו שינוי נוסף.",
+            "save": "לא ניתן לשמור את בקשת האירוח.",
+            "action": "לא ניתן לעדכן את בקשת הבדיקה.",
+            "delete": "לא ניתן למחוק את הטיוטה.",
+            "hasLibraryImports": "בסבב הזה יש בעיות שיובאו מהספרייה, וסבב כזה חייב להישאר פרטי. כל עוד הסבב לא התחיל, אפשר להסיר את הבעיות המיובאות בדף ״בעיות״ ואז להפוך אותו לציבורי."
+        },
+        "clone": {
+            "action": "שכפול",
+            "dialogTitle": "לשכפל את ״{name}״?",
+            "dialogDescription": "העותק כולל את הטקסטים ואת ההגדרות. הוא אינו כולל את תאריכי ההתחלה והסיום, את הבעיות או את המשתתפים. זוהי בקשה חדשה, בסטטוס טיוטה: היא תעבור שוב בדיקה לפני שתתארח.",
+            "confirm": "שכפול",
+            "cancel": "ביטול",
+            "created": "העותק נוצר כטיוטה. בחרו את התאריכים של הסבב.",
+            "errors": {
+                "limit": "הגעתם למגבלת בקשות האירוח. מחקו טיוטה שאינכם צריכים עוד, או נסו שוב מאוחר יותר.",
+                "generic": "לא ניתן ליצור את העותק. נסו שוב."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: כתיבה ותצוגה מקדימה",
+            "write": "כתיבה",
+            "preview": "תצוגה מקדימה",
+            "hint": "עצבו את הטקסט באמצעות Markdown: כותרות (#), רשימות (-), **טקסט מודגש**, קישורים, טבלאות, קטעי קוד ונוסחאות LaTeX בין $…$. סקריפטים וסגנונות מוסרים.",
+            "loading": "התצוגה המקדימה נוצרת…",
+            "empty": "עדיין לא כתבתם שום דבר להצגה בתצוגה מקדימה.",
+            "blank": "לא נשאר מהטקסט הזה שום דבר להצגה.",
+            "tooLong": "התצוגה המקדימה פועלת עבור {max, number} תווים לכל היותר, ובטקסט יש {count, number}. עדיין אפשר לשמור את הטקסט.",
+            "retry": "לנסות שוב",
+            "errors": {
+                "limit": "ביקשתם יותר מדי תצוגות מקדימות בזמן קצר. המתינו דקה ונסו שוב.",
+                "generic": "לא ניתן להציג את התצוגה המקדימה. נסו שוב."
+            }
+        },
+        "library": {
+            "title": "בעיות מהספרייה",
+            "description": "הוסיפו לסבב שלכם בעיות תרגול ציבוריות. כל ייבוא הוא עותק: המשתתפים פותרים אותו במסגרת הסבב, והבעיה בספרייה נשארת כפי שהיא.",
+            "privateNote": "סבב עם בעיות מיובאות חייב להישאר פרטי: כל עוד הן בו, אי אפשר להפוך אותו לציבורי.",
+            "retry": "לנסות שוב",
+            "unavailable": {
+                "title": "ייבוא אינו זמין לסבב הזה",
+                "general": "ייבוא מהספרייה אפשרי רק לסבבים פרטיים שעדיין לא התחילו.",
+                "public": "הסבב הזה ציבורי.",
+                "started": "הסבב הזה כבר התחיל.",
+                "notApproved": "האירוח של הסבב הזה עדיין לא אושר."
+            },
+            "imported": {
+                "title": "יובאו לסבב הזה",
+                "count": "{count} מתוך {limit}",
+                "empty": "עדיין לא ייבאתם בעיה מהספרייה.",
+                "importedAt": "יובאה ב-{date}",
+                "remove": "הסרה",
+                "removeLabel": "הסרת הבעיה {title}",
+                "loadError": "לא ניתן לטעון את הבעיות המיובאות."
+            },
+            "remove": {
+                "title": "להסיר את ״{title}״ מהסבב?",
+                "description": "העותק בסבב שלכם יימחק. הבעיה בספרייה נשארת כפי שהיא, ואפשר לייבא אותה שוב כל עוד הסבב לא התחיל.",
+                "confirm": "הסרה",
+                "cancel": "השארת הבעיה"
+            },
+            "search": {
+                "title": "חיפוש בספרייה",
+                "label": "כותרת הבעיה",
+                "placeholder": "לדוגמה: סיווג",
+                "submit": "חיפוש",
+                "loading": "מחפש בספרייה…",
+                "results": "{count, plural, =0 {לא נמצאו בעיות} one {נמצאה # בעיה} two {נמצאו # בעיות} other {נמצאו # בעיות}}",
+                "empty": "אף בעיה ציבורית לא תואמת לחיפוש.",
+                "error": "לא ניתן לטעון את הספרייה.",
+                "import": "ייבוא",
+                "importLabel": "ייבוא הבעיה {title}",
+                "alreadyImported": "יובאה",
+                "alreadyImportedLabel": "יובאה: {title}",
+                "opensInNewTab": "(נפתח בכרטיסייה חדשה)"
+            },
+            "toasts": {
+                "imported": "הבעיה יובאה לסבב",
+                "removed": "הבעיה הוסרה מהסבב"
+            },
+            "errors": {
+                "notAllowed": "הייבוא כבר אינו אפשרי: הסבב חייב להיות פרטי, מאושר ועוד לא התחיל.",
+                "duplicate": "הבעיה הזו כבר יובאה לסבב הזה.",
+                "limit": "הגעתם למגבלה של {limit, plural, one {# בעיה מיובאת} two {# בעיות מיובאות} other {# בעיות מיובאות}} לסבב.",
+                "notFound": "הבעיה הזו כבר אינה זמינה בספרייה.",
+                "import": "לא ניתן לייבא את הבעיה. נסו שוב.",
+                "removeNotAllowed": "כבר אי אפשר להסיר את הבעיה הזו: אפשר להסיר בעיות מיובאות רק לפני תחילת הסבב.",
+                "remove": "לא ניתן להסיר את הבעיה. נסו שוב."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "טיוטה",
+            "PENDING": "בבדיקה",
+            "CHANGES_REQUESTED": "נדרשים שינויים",
+            "APPROVED": "אושרה",
+            "REJECTED": "לא אושרה"
+        },
+        "problemDifficulty": {
+            "EASY": "קלה",
+            "MEDIUM": "בינונית",
+            "HARD": "קשה"
+        },
+        "problemEditor": {
+            "back": "חזרה ל-{competition}",
+            "scopeLabel": "בעיית תחרות",
+            "scopeDescription": "ההצעה הזו שייכת ל-{competition}. היא עוברת את אותו אימות טכני ואותה בדיקה כמו כל הצעת בעיה ציבורית.",
+            "submit": "שליחת הבעיה לבדיקה",
+            "approvedTitle": "הבעיה אושרה",
+            "approvedDescription": "הבעיה שנבדקה מקושרת ל-{competition} ותהיה זמינה בהתאם ללוח הזמנים של התחרות."
+        },
+        "publicCta": {
+            "title": "רוצים לארח תחרות משלכם?",
+            "description": "האירוח הוא בחינם. הציעו את האירוע, שלחו בעיות לבדיקה והזמינו משתתפים ממרחב העבודה של המארגן.",
+            "action": "אירוח תחרות בחינם"
+        },
+        "organizer": {
+            "back": "חזרה לתחרויות שלי",
+            "publicPage": "פתיחת דף המשתתפים",
+            "eyebrow": "מרחב העבודה של המארגן",
+            "stats": {
+                "status": "סטטוס",
+                "problems": "בעיות",
+                "participants": "משתתפים"
+            },
+            "tabs": {
+                "label": "ניהול התחרות",
+                "overview": "סקירה",
+                "details": "פרטים",
+                "problems": "בעיות",
+                "participants": "משתתפים"
+            },
+            "overview": {
+                "title": "סקירת התחרות",
+                "noDescription": "הוסיפו תיאור קצר כדי שהמשתתפים יבינו את האירוע במבט אחד.",
+                "starts": "מתחילה",
+                "ends": "מסתיימת",
+                "access": "פורמט",
+                "attention": "במבט מהיר",
+                "pendingInvites": "הזמנות ממתינות",
+                "problemProposals": "הצעות בעיות",
+                "nextTitle": "הצעדים הבאים",
+                "actions": {
+                    "inviteTitle": "הזמנת משתתפים",
+                    "inviteDescription": "מצאו משתמשים בפלטפורמה או שלחו הזמנה מאובטחת בדוא״ל.",
+                    "problemTitle": "שליחת בעיה",
+                    "problemDescription": "בנו את מערך הנתונים ואת המעריך, ואז שלחו את הבעיה לבדיקה.",
+                    "detailsTitle": "בדיקת פרטי התחרות",
+                    "detailsDescription": "דאגו שלוח הזמנים, החוקים והנראות יהיו מדויקים."
+                }
+            },
+            "details": {
+                "title": "פרטי התחרות",
+                "description": "נהלו את התוכן שמוצג למשתתפים ואת ההגדרות שבטוח לשנות כרגע.",
+                "permissionTitle": "בקרות המארגן",
+                "permissionDescription": "השדות הזמינים תלויים בשלב הנוכחי של התחרות. השינויים מוגנים באמצעות בדיקות גרסה.",
+                "locked": "לא ניתן עוד לשנות הגדרות אלה בשלב הנוכחי של התחרות."
+            },
+            "problems": {
+                "title": "בעיות התחרות",
+                "description": "כל בעיה נשארת מקושרת לתחרות זו ועוברת אימות טכני ובדיקה של צוות העריכה.",
+                "add": "הוספת בעיה",
+                "emptyTitle": "עדיין אין בעיות",
+                "emptyDescription": "התחילו הצעה עם מערך הנתונים הציבורי, המעריך, ערכי האמת והגשת הדוגמה שלה."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "הזמנת משתתפים",
+                "description": "הזמינו משתמש קיים של MLCompete בלי לחשוף נתוני חשבון פרטיים, או שלחו קישור מאובטח לכתובת דוא״ל.",
+                "mode": {
+                    "PLATFORM_USER": "משתמש בפלטפורמה",
+                    "EMAIL": "כתובת דוא״ל"
+                },
+                "modeLabel": "נמען ההזמנה",
+                "searchLabel": "חיפוש משתמש",
+                "searchPlaceholder": "חיפוש לפי שם משתמש או שם",
+                "clearUser": "ניקוי המשתמש שנבחר",
+                "noUsers": "לא נמצאו משתמשים זמינים.",
+                "emailLabel": "כתובת הדוא״ל של המשתתף",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "הנמען יכול להתחבר או ליצור חשבון לפני קבלת ההזמנה.",
+                "messageLabel": "הודעה (אופציונלי)",
+                "messagePlaceholder": "הוסיפו הקשר מועיל למשתתף.",
+                "send": "שליחת ההזמנה",
+                "locked": "הזמנות זמינות רק לאחר אישור בקשת האירוח, וכל עוד התחרות פתוחה לניהול משתתפים."
+            },
+            "pending": {
+                "title": "הזמנות",
+                "description": "עברו על כל ההזמנות ונהלו את אלה שעדיין ממתינות. תוקף הקישורים המאובטחים פג לאחר שבעה ימים.",
+                "empty": "עדיין אין הזמנות.",
+                "resend": "שליחה חוזרת",
+                "retryEmail": "ניסיון חוזר לשליחת הדוא״ל",
+                "revoke": "ביטול",
+                "deliveryLabel": "מסירת הדוא״ל",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "הדוא״ל בתור לשליחה",
+                    "SENT": "הדוא״ל נשלח",
+                    "FAILED": "מסירת הדוא״ל נכשלה"
+                },
+                "status": {
+                    "PENDING": "ממתינה",
+                    "ACCEPTED": "התקבלה",
+                    "REVOKED": "בוטלה",
+                    "EXPIRED": "פג תוקפה"
+                }
+            },
+            "list": {
+                "title": "משתתפים",
+                "count": "{count, plural, one {# משתתף פעיל} two {# משתתפים פעילים} other {# משתתפים פעילים}}",
+                "empty": "עדיין אף משתתף לא הצטרף.",
+                "external": "חשבון משתתף",
+                "active": "פעיל",
+                "removed": "הוסר",
+                "removeLabel": "הסרת {name}",
+                "profileShared": "הפרופיל משותף",
+                "profileNotShared": "הפרופיל אינו משותף",
+                "personalFields": {
+                    "name": "שם",
+                    "email": "דוא״ל",
+                    "grade": "שכבת גיל",
+                    "institution": "מוסד"
+                }
+            },
+            "remove": {
+                "title": "להסיר את {name}?",
+                "description": "המשתתף יאבד את הגישה לתחרות זו.",
+                "withSubmissions": "המשתתף יאבד את הגישה, אך ההגשות הקיימות שלו והיסטוריית הביקורת יישמרו.",
+                "cancel": "השארת המשתתף",
+                "confirm": "הסרה"
+            },
+            "errors": {
+                "conflict": "המשתתף או ההזמנה כבר השתנו. רעננו ונסו שוב.",
+                "chooseUser": "בחרו קודם משתמש בפלטפורמה.",
+                "invitesLocked": "הזמנות אינן זמינות בשלב זה של התחרות.",
+                "email": "הזינו כתובת דוא״ל תקינה.",
+                "emailDeliveryFailed": "ההזמנה נוצרה, אבל לא ניתן היה למסור את הודעת הדוא״ל שלה. נסו שוב מתוך ההזמנה שלמטה.",
+                "invite": "לא ניתן לשלוח את ההזמנה.",
+                "resend": "לא ניתן לשלוח שוב את ההזמנה.",
+                "revoke": "לא ניתן לבטל את ההזמנה.",
+                "remove": "לא ניתן להסיר את המשתתף."
+            },
+            "toasts": {
+                "invited": "ההזמנה נשלחה",
+                "resent": "ההזמנה נשלחה שוב",
+                "emailQueued": "הודעת הדוא״ל של ההזמנה נכנסה לתור",
+                "emailSent": "הודעת הדוא״ל של ההזמנה נשלחה",
+                "emailFailed": "ההזמנה נוצרה, אבל מסירת הדוא״ל נכשלה",
+                "revoked": "ההזמנה בוטלה",
+                "removed": "המשתתף הוסר"
+            }
+        },
+        "invitation": {
+            "eyebrow": "הזמנה לתחרות",
+            "title": "הוזמנתם להתחרות",
+            "description": "קבלו את ההזמנה כדי להצטרף לתחרות זו עם חשבון ה-MLCompete שלכם.",
+            "unavailableTitle": "ההזמנה הזו אינה זמינה",
+            "unavailableDescription": "ייתכן שתוקף הקישור פג, שהוא בוטל או שכבר נעשה בו שימוש.",
+            "checking": "ההזמנה נבדקת באופן מאובטח…",
+            "retry": "לנסות שוב",
+            "browseCompetitions": "עיון בתחרויות",
+            "competition": "תחרות",
+            "organizer": "מארגן",
+            "recipient": "נמען",
+            "expires": "תפוגה",
+            "status": "סטטוס: {status}",
+            "accept": "אישור והצטרפות",
+            "accepting": "ההצטרפות מתבצעת…",
+            "signIn": "התחברו כדי לקבל",
+            "errors": {
+                "unavailable": "כבר לא ניתן לקבל את ההזמנה הזו.",
+                "generic": "לא הצלחנו לפתוח את ההזמנה הזו."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "אוספי בעיות",
+        "eyebrow": "תרגול לפי נושא",
+        "eyebrowSet": "אוסף בעיות",
+        "description": "בעיות שנבחרו על ידי צוות ONIA, בסדר שבו כדאי לפתור אותן. הפס מראה כמה מהן פתרתם עם 100 נקודות.",
+        "metaDescription": "אוספי בעיות נבחרים בלמידת מכונה להכנה ל-ONIA: בעיות ראשונות, השלבים של ONIA 2026, ראייה ממוחשבת ו-NLP.",
+        "allProblems": "כל הבעיות",
+        "problemCount": "{count, plural, one {# בעיה} two {# בעיות} other {# בעיות}}",
+        "progress": "{solved} מתוך {total} נפתרו",
+        "improvable": "{count} לשיפור",
+        "progressLabel": "התקדמות ב-{title}: {solved} מתוך {total} בעיות נפתרו",
+        "open": "פתיחת האוסף",
+        "start": "התחילו בבעיה הראשונה",
+        "continue": "המשך: {title}",
+        "completed": "פתרתם את כל הבעיות באוסף הזה. כל הכבוד!",
+        "signInForProgress": "התחברו כדי לראות כמה בעיות פתרתם מכל אוסף.",
+        "empty": "עדיין לא פורסמו אוספי בעיות.",
+        "errorLoading": "לא הצלחנו לטעון את אוספי הבעיות.",
+        "errorLoadingSet": "לא הצלחנו לטעון את אוסף הבעיות הזה.",
+        "backToSets": "כל האוספים",
+        "problemsInSet": "הבעיות באוסף הזה",
+        "noProblemsYet": "באוסף הזה עדיין אין בעיות ציבוריות.",
+        "rowTitle": "אוספי בעיות",
+        "rowDescription": "בעיות מקובצות לפי נושא ולפי שלב ב-ONIA, עם ההתקדמות שלכם.",
+        "viewAll": "כל האוספים"
+    },
+    "simulation": {
+        "title": "סימולציה של התחרות הזו",
+        "description": "פתרו את הבעיות תוך {duration}, כמשך הסבב המקורי. בסוף תראו באיזה מקום הייתם מסיימים בטבלת המובילים הסופית, מבין {count, plural, one {# משתתף} two {# משתתפים} other {# משתתפים}}.",
+        "rules": "נספר הציון הטוב ביותר שלכם בכל בעיה, מתוך ההגשות שתבצעו במהלך הסימולציה. בשונה מהסבב, אינכם בוחרים אילו הגשות ייספרו. אפשר לעצור את הסימולציה בכל עת.",
+        "start": "התחלת הסימולציה",
+        "starting": "הסימולציה מתחילה...",
+        "signIn": "התחברו כדי להתחיל סימולציה",
+        "runningElsewhere": "כבר יש לכם סימולציה פעילה. סיימו אותה לפני שתתחילו סימולציה אחרת.",
+        "goToRunning": "מעבר לסימולציה הפעילה",
+        "notYet": "הסימולציה תהיה זמינה לאחר פרסום התוצאות הסופיות.",
+        "runningTitle": "סימולציה בעיצומה",
+        "timeLeft": "הזמן שנותר",
+        "problemsTitle": "הבעיות בסימולציה",
+        "problem": "בעיה",
+        "yourScore": "הציון שלכם",
+        "bestOfficial": "הטוב ביותר בסבב",
+        "submissions": "הגשות",
+        "noScore": "–",
+        "finishNow": "סיום הסימולציה עכשיו",
+        "finishConfirm": "לסיים עכשיו? הגשות שיבוצעו אחרי כן לא ייספרו.",
+        "keepGoing": "להמשיך",
+        "finishing": "הסימולציה מסתיימת...",
+        "resultTitle": "תוצאת הסימולציה",
+        "rank": "הייתם מסיימים במקום {rank} מתוך {total}",
+        "tied": "{count, plural, one {בשוויון עם משתתף אחד} two {בשוויון עם # משתתפים} other {בשוויון עם # משתתפים}}",
+        "betterThan": "טוב יותר מ-{percent}% מהמשתתפים",
+        "totalScore": "הציון שלכם",
+        "topScore": "הטוב ביותר",
+        "medianScore": "חציון",
+        "pending": "{count, plural, one {הגשה אחת עדיין בהערכה} two {# הגשות עדיין בהערכה} other {# הגשות עדיין בהערכה}}; התוצאה עשויה להשתנות.",
+        "tryAgain": "סימולציה נוספת",
+        "previousAttempts": "הסימולציות הקודמות שלכם",
+        "attemptSummary": "{score} נקודות, מקום {rank} מתוך {total}",
+        "banner": "סימולציה בעיצומה",
+        "bannerLink": "צפייה בסימולציה",
+        "timeUp": "הזמן נגמר. התוצאה שלכם מחושבת...",
+        "error": "לא הצלחנו לעדכן את הסימולציה. נסו שוב.",
+        "durationHours": "{hours, plural, one {שעה אחת} two {שעתיים} other {# שעות}}",
+        "durationHoursMinutes": "{hours, plural, one {שעה אחת} two {שעתיים} other {# שעות}} ו-{minutes} דק׳",
+        "durationMinutes": "{minutes} דק׳"
+    },
+    "skillTags": {
+        "label": "מיומנויות",
+        "groups": {
+            "TASK": "סוג המשימה",
+            "DATA": "נתונים",
+            "TECHNIQUE": "טכניקה",
+            "METRIC": "מדד"
+        },
+        "tags": {
+            "CLASSIFICATION": "סיווג",
+            "REGRESSION": "רגרסיה",
+            "CLUSTERING": "ניתוח אשכולות",
+            "TABULAR": "נתונים טבלאיים",
+            "COMPUTER_VISION": "ראייה ממוחשבת",
+            "NLP": "טקסט (NLP)",
+            "AUDIO": "שמע",
+            "TIME_SERIES": "סדרות עיתיות",
+            "FEATURE_ENGINEERING": "הנדסת מאפיינים",
+            "METRIC_ACCURACY": "דיוק (Accuracy)",
+            "METRIC_F1": "F1, דייקנות (Precision), רגישות (Recall)",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (שגיאה מוחלטת)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (ניתוח אשכולות)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "מתאם (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "ציון ייחודי לבעיה"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "רמזים",
+            "progress": "{revealed} מתוך {total} נפתחו",
+            "hintNumber": "רמז {number}",
+            "open": "פתיחת רמז {number}",
+            "tryFirst": "נסו קודם לבד. הרמזים נפתחים אחד אחרי השני.",
+            "oneAtATime": "פתחו את הרמז הבא רק אם נתקעתם.",
+            "allOpen": "פתחתם את כל הרמזים.",
+            "signInPrompt": "הרמזים נפתחים אחד אחרי השני, לכל חשבון בנפרד.",
+            "signIn": "התחברו כדי לפתוח אותם",
+            "lockedRound": "הרמזים יופיעו לאחר סיום הסבב.",
+            "lockedSimulation": "הרמזים מוסתרים בזמן שאתם עושים סימולציה של הסבב הזה.",
+            "error": "לא הצלחנו לפתוח את הרמז. נסו שוב."
+        },
+        "editorial": {
+            "title": "פתרון מוסבר",
+            "lockedAttempt": "הפתרון המוסבר ייפתח לאחר ההגשה הראשונה שלכם לבעיה זו. קודם נסו, ואז קראו.",
+            "lockedSignIn": "התחברו והגישו פתרון כדי לפתוח את הפתרון המוסבר.",
+            "lockedSimulation": "הפתרון המוסבר מוסתר בזמן שאתם עושים סימולציה של הסבב הזה.",
+            "lockedRound": "הפתרון המוסבר יופיע לאחר סיום הסבב.",
+            "waitingOfficial": "הפתרון המוסבר הרשמי של הסבב, עם הפתרונות המומלצים, מחכה לכם.",
+            "waitingCommunity": "{count, plural, one {פתרון מוסבר אחד מהקהילה מחכה לכם.} two {# פתרונות מוסברים מהקהילה מחכים לכם.} other {# פתרונות מוסברים מהקהילה מחכים לכם.}}",
+            "signIn": "התחברות",
+            "officialTitle": "פתרון מוסבר רשמי · {competition}"
+        },
+        "next": {
+            "eyebrow": "פתרתם אותה",
+            "title": "הבא בתור: {title}",
+            "reasonSameTagHarder": "אותו נושא, צעד אחד קשה יותר.",
+            "reasonPath": "הבעיה הבאה במודול שלכם במסלול ONIA: {module}.",
+            "reasonRecommended": "מומלצת עבורכם, מבין הבעיות שעוד לא פתרתם.",
+            "open": "פתיחת הבעיה"
+        }
+    },
+    "path": {
+        "eyebrow": "מסלול ONIA",
+        "title": "המסלול שלכם ל-ONIA",
+        "description": "מודולים של כמה שבועות כל אחד: שיעורים ב-Academia AI, בעיות בפלטפורמה וסימולציה של סבב אמיתי. השבועות נספרים מהרגע שבו אתם מתחילים, וההתקדמות שלכם נשמרת.",
+        "errorLoading": "לא הצלחנו לטעון את מסלול ONIA.",
+        "retry": "לנסות שוב",
+        "startOption": "שבוע {week} · מודול {position}: {title}",
+        "start": {
+            "title": "התחלת המסלול",
+            "description": "בחרו מאיפה להתחיל. אם אתם כבר יודעים Python, דלגו על המודולים הראשונים; השבועות נספרים מהיום.",
+            "choose": "נקודת התחלה",
+            "submit": "התחלה",
+            "move": "הזזת נקודת ההתחלה",
+            "error": "לא הצלחנו לשמור. נסו שוב.",
+            "change": "שינוי נקודת ההתחלה",
+            "changeHint": "בחירת שבוע התחלה אחר מתחילה את הספירה מחדש מהיום. שיעורים ובעיות שכבר השלמתם יישארו מסומנים כבוצעו."
+        },
+        "signedOut": {
+            "title": "שמרו את ההתקדמות שלכם",
+            "description": "התחברו כדי לדעת תמיד איפה עצרתם: הפלטפורמה זוכרת את השיעורים שלכם ב-Academia AI, את הבעיות ואת הסימולציות.",
+            "signIn": "התחברות"
+        },
+        "week": "שבוע {week} מתוך {total}",
+        "continue": "המשיכו מאיפה שעצרתם",
+        "finished": "השלמתם את כל המסלול. כל הכבוד!",
+        "scheduled": "השבוע: מודול {position}, {title}",
+        "modulesTitle": "מודולים",
+        "modulesDescription": "{total, plural, one {# שבוע} two {שבועיים} other {# שבועות}}, מהתוכנית הראשונה שלכם ב-Python ועד סימולציה של השלב הארצי.",
+        "noModules": "המודולים יופיעו כאן בקרוב.",
+        "moduleAriaLabel": "מודול {position}: {title}",
+        "weeks": "שבועות {from}–{to}",
+        "youAreHere": "אתם כאן",
+        "yourWeek": "השבוע שלכם",
+        "status": {
+            "NOT_STARTED": "טרם התחיל",
+            "IN_PROGRESS": "בתהליך",
+            "DONE": "הושלם"
+        },
+        "stepsDone": "{done} מתוך {total} שלבים",
+        "progressLabel": "התקדמות ב-{title}",
+        "next": {
+            "kind": {
+                "LESSON": "שיעור ב-Academia AI",
+                "PROBLEM": "בעיה",
+                "CHECKPOINT": "סימולציית ביקורת"
+            },
+            "untitled": "השלב הבא",
+            "openLesson": "פתיחת השיעור",
+            "solveProblem": "פתרון הבעיה",
+            "simulate": "בחירת הסימולציה",
+            "opensAcademy": "(פותח את Academia AI בכרטיסייה חדשה)"
+        },
+        "library": {
+            "title": "ספרייה",
+            "description": "המסמכים של תוכנית הלימוד הקודמת: הסילבוס, סיכומי הקורסים, המדריכים, הפתרונות המוסברים וחומרי הנבחרת הלאומית. המודולים מקשרים אליהם היכן שהם מועילים."
+        },
+        "module": {
+            "back": "כל המודולים",
+            "eyebrow": "מודול {position} · שבועות {from}–{to}",
+            "startPath": "התחילו את המסלול כדי לראות איפה אתם נמצאים",
+            "signInForProgress": "התחברו כדי לראות מה השלמתם במודול הזה.",
+            "lessons": "שיעורים ב-Academia AI",
+            "lessonsHint": "שיעור מסומן כבוצע לאחר שפתרתם את התרגיל שלו ב-Academia AI עם אותו חשבון. השיעורים הם ברומנית.",
+            "done": "הושלם",
+            "openLesson": "פתיחת השיעור",
+            "problems": "בעיות",
+            "target": "יעד: {score, plural, one {# נקודה} two {# נקודות} other {# נקודות}}",
+            "anyScore": "כל ציון מעל 0",
+            "best": "הציון הטוב ביותר שלכם: {score}",
+            "openProblem": "פתיחה",
+            "checkpoint": "סימולציית ביקורת",
+            "checkpointHint": "עשו סימולציה של הסבב עם מגבלת הזמן שלו, כמו בתחרות, וראו באיזה מקום הייתם מסיימים.",
+            "checkpointHintChoice": "בחרו את הסבב שמתאים לשכבת הגיל שלכם ועשו לו סימולציה עם מגבלת הזמן שלו, כמו בתחרות. כל אחד מהם נחשב.",
+            "duration": "{minutes, plural, =0 {{hours} שע׳} other {{hours} שע׳ {minutes} דק׳}}",
+            "simulate": "סימולציה",
+            "readings": "מהספרייה",
+            "navigation": "מודולים סמוכים",
+            "previous": "המודול הקודם",
+            "next": "המודול הבא"
+        }
+    },
+    "today": {
+        "title": "היום",
+        "subtitle": "איפה עצרתם ומה לעשות עכשיו.",
+        "continue": {
+            "eyebrow": "המשיכו בבעיה שלכם",
+            "best": "הציון הטוב ביותר: {score}",
+            "noScore": "עדיין אין ציון",
+            "last": "הגשה אחרונה: {score}",
+            "lastEvaluating": "ההגשה האחרונה בהערכה",
+            "lastError": "בהגשה האחרונה הייתה שגיאה",
+            "firstEyebrow": "הבעיה הראשונה שלכם",
+            "firstTitle": "המודל הראשון שלכם",
+            "firstText": "עדיין לא הגשתם דבר. התחילו עם בעיה 0: ציון תוך 15 דקות."
+        },
+        "next": {
+            "eyebrow": "הבעיה הבאה",
+            "reasonSameTagHarder": "אותו נושא, צעד אחד קשה יותר",
+            "reasonPath": "מהמודול שלכם במסלול ONIA",
+            "reasonRecommended": "מומלצת עבורכם",
+            "allSolved": "פתרתם את כל הבעיות הציבוריות. מרשים!"
+        },
+        "path": {
+            "eyebrow": "מסלול ONIA",
+            "week": "מסלול ONIA · שבוע {week} מתוך {total}",
+            "module": "מודול {position}: {title}",
+            "title": "המסלול שלכם ל-ONIA",
+            "nextStep": "השלב הבא: {title}",
+            "untitled": "המשך המודול",
+            "finished": "השלמתם את כל המסלול.",
+            "startTitle": "התחילו את המסלול שלכם ל-ONIA",
+            "startText": "מודולים שבועיים עם שיעורים, בעיות וסימולציות של תחרויות."
+        },
+        "streak": {
+            "eyebrow": "הרצף שלכם",
+            "none": "אין רצף פעיל",
+            "days": "{count, plural, one {# יום ברצף} two {יומיים ברצף} other {# ימים ברצף}}",
+            "doneToday": "היום הושלם.",
+            "atRisk": "הגישו פתרון היום כדי לשמור על הרצף.",
+            "start": "הגישו פתרון היום כדי להתחיל רצף.",
+            "longest": "{count, plural, one {השיא שלכם: # יום.} two {השיא שלכם: יומיים.} other {השיא שלכם: # ימים.}}",
+            "weeks": "{count, plural, one {# שבוע ברצף} two {שבועיים ברצף} other {# שבועות ברצף}}",
+            "doneThisWeek": "השבוע הזה הושלם.",
+            "atRiskWeek": "הגישו פתרון עד יום ראשון בלילה כדי לשמור על הרצף.",
+            "startWeek": "הגישו פתרון השבוע כדי להתחיל רצף.",
+            "longestWeeks": "{count, plural, one {השיא שלכם: # שבוע.} two {השיא שלכם: שבועיים.} other {השיא שלכם: # שבועות.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "פרספטרון",
+            "NETWORK": "רשת",
+            "ENSEMBLE": "אנסמבל",
+            "TRANSFORMER": "טרנספורמר",
+            "SINGULARITY": "סינגולריות"
+        },
+        "title": "רייטינג",
+        "description": "מתעדכן אחרי כל סבב שנספר לרייטינג: הוא עולה כשאתם מסיימים מעל הציפיות ויורד כשאתם מסיימים מתחתן.",
+        "unrated": "עדיין אין רייטינג",
+        "unratedHint": "הרייטינג שלכם יופיע אחרי הסבב הראשון שנספר לרייטינג שבו תשתתפו.",
+        "unratedHintOther": "הרייטינג יופיע אחרי הסבב הראשון שנספר לרייטינג.",
+        "current": "רייטינג נוכחי",
+        "peak": "שיא",
+        "contests": "{count, plural, one {# סבב} two {# סבבים} other {# סבבים}}",
+        "nextTier": "עוד {points} נקודות עד {tier}.",
+        "topTier": "הדרגה הגבוהה ביותר.",
+        "chartLabel": "הרייטינג אחרי כל סבב",
+        "history": "הסבבים האחרונים",
+        "place": "{rank} מתוך {fieldSize}",
+        "loadError": "לא הצלחנו לטעון את הרייטינג.",
+        "start": "לפני הסבב הראשון שנספר לרייטינג"
+    },
+    "siteSwitcher": {
+        "label": "האתרים של אולימפיאדת הבינה המלאכותית",
+        "onia": "אתר ONIA",
+        "practice": "תרגול",
+        "learn": "למידה",
+        "oniaTitle": "האתר של ONIA",
+        "practiceTitle": "תרגול ב-MLCompete",
+        "learnTitle": "למידה ב-Academia AI"
+    },
+    "classes": {
+        "eyebrow": "כיתות",
+        "title": "הכיתות שלי",
+        "description": "מורים עוקבים אחר התלמידים שלהם ומקצים להם אוספי בעיות. תלמידים מצטרפים לכיתה דרך הקישור שהמורה שולח.",
+        "errorLoading": "לא הצלחנו לטעון את הכיתות שלכם.",
+        "errorLoadingClass": "לא הצלחנו לטעון את הכיתה הזו.",
+        "backToClasses": "הכיתות שלי",
+        "teaching": {
+            "title": "כיתות שאתם מלמדים",
+            "description": "פתחו כיתה כדי לראות את ההתקדמות של התלמידים, להקצות מטלות ולהוריד את הנתונים כקובץ CSV.",
+            "withdrawn": "החשבון שלכם כבר אינו מאושר כחשבון מורה, ולכן לא ניתן לפתוח את הכיתות האלה. הכיתות והתלמידים שבהן נשמרים."
+        },
+        "create": {
+            "title": "כיתה חדשה",
+            "hint": "לאחר שתיצרו אותה, צרו קישור הצטרפות ושלחו אותו לתלמידים שלכם.",
+            "name": "שם הכיתה",
+            "namePlaceholder": "לדוגמה: י׳2 או חוג בינה מלאכותית",
+            "description": "תיאור (אופציונלי)",
+            "descriptionPlaceholder": "מה התלמידים ימצאו כאן",
+            "submit": "יצירת הכיתה",
+            "nameRequired": "תנו לכיתה שם.",
+            "tooMany": "כבר יש לכם 30 כיתות, המספר המרבי. מחקו אחת כדי ליצור כיתה חדשה.",
+            "notApproved": "רק מורים שאושרו על ידי המארגנים יכולים ליצור כיתות.",
+            "error": "לא ניתן ליצור את הכיתה. נסו שוב."
+        },
+        "learning": {
+            "title": "כיתות שבהן אתם תלמידים",
+            "description": "כאן נמצאות המטלות שלכם וטבלת המובילים של הכיתה.",
+            "empty": "עדיין אינכם חברים באף כיתה",
+            "emptyHint": "המורה שולח לכם קישור. אתם פותחים אותו, קוראים מה המורה יוכל לראות, ומצטרפים."
+        },
+        "becomeTeacher": {
+            "title": "אתם מורים?",
+            "description": "כיתות נוצרות על ידי מורים שמארגני ONIA אישרו. כתבו לנו מכתובת הדוא״ל של בית הספר, וציינו את שם המשתמש שלכם בפלטפורמה:"
+        },
+        "card": {
+            "teaching": "אתם מלמדים",
+            "teacher": "מורה: {name}",
+            "studentsLabel": "תלמידים",
+            "students": "{count, plural, one {# תלמיד} two {# תלמידים} other {# תלמידים}}",
+            "assignmentsLabel": "מטלות פתוחות",
+            "openAssignments": "{count, plural, =0 {אין מטלות פתוחות} one {# מטלה פתוחה} two {# מטלות פתוחות} other {# מטלות פתוחות}}",
+            "open": "פתיחת הכיתה",
+            "openDashboard": "פתיחת לוח הבקרה של הכיתה"
+        },
+        "detail": {
+            "teacherEyebrow": "הכיתה שלכם"
+        },
+        "notApproved": {
+            "title": "לא ניתן לפתוח את הכיתה הזו",
+            "description": "החשבון שלכם כבר אינו מאושר כחשבון מורה. הכיתה והתלמידים שבה נשמרים. אם מדובר בטעות, כתבו לנו לכתובת contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "תלמידים ({count})",
+            "description": "שורה אחת לכל תלמיד: פעילות, בעיות שנפתרו, מסלול ONIA ומטלות.",
+            "scope": "רק בעיות ציבוריות נספרות. סבבים שמתקיימים כעת ותחרויות פרטיות אינם מופיעים כאן. כתובות הדוא״ל של התלמידים והקוד של הפתרונות שלהם אינם גלויים לכם.",
+            "downloadCsv": "הורדת CSV",
+            "downloadError": "לא ניתן להוריד את הקובץ.",
+            "caption": "ההתקדמות של התלמידים בכיתה הזו",
+            "empty": "עדיין אין תלמידים. צרו קישור הצטרפות למטה ושלחו אותו לכיתה.",
+            "student": "תלמיד",
+            "lastActivity": "פעילות אחרונה",
+            "never": "אין פעילות",
+            "submissions": "הגשות (7 / 30 ימים)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "נפתרו / נוסו",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "נקודות בעונה",
+            "path": "מסלול ONIA",
+            "pathValue": "שבוע {week} מתוך {total} · {done}/{steps} שלבים",
+            "pathNotStarted": "טרם התחיל",
+            "pathNotStartedSteps": "טרם התחיל · {done}/{steps} שלבים",
+            "assignments": "מטלות שהושלמו",
+            "assignmentsValue": "{finished} מתוך {total}",
+            "actions": "פעולות",
+            "removeLabel": "הסרה מהכיתה: {name}",
+            "removeTitle": "להסיר את {name} מהכיתה?",
+            "removeDescription": "לא תוכלו לראות עוד את ההתקדמות של התלמיד, והכיתה תוסר מהרשימה שלו. החשבון והפתרונות שלו יישארו כפי שהם. התלמיד יוכל לחזור באמצעות קישור ההצטרפות.",
+            "removeConfirm": "הסרה מהכיתה",
+            "removeError": "לא ניתן להסיר את התלמיד. נסו שוב."
+        },
+        "joinLink": {
+            "title": "קישור הצטרפות",
+            "description": "תלמידים מצטרפים בפתיחת הקישור לאחר שהתחברו. כל מי שיש לו את הקישור יכול להצטרף, לכן שלחו אותו רק לכיתה שלכם.",
+            "active": "לכיתה יש קישור הצטרפות פתוח. הקישור אינו נשמר בפלטפורמה: אם איבדתם אותו, צרו קישור חדש.",
+            "inactive": "לכיתה אין קישור פתוח. איש לא יוכל להצטרף עד שתיצרו קישור.",
+            "generate": "יצירת קישור",
+            "replace": "יצירת קישור חדש",
+            "revoke": "סגירת הקישור",
+            "newLink": "קישור ההצטרפות",
+            "copy": "העתקה",
+            "copied": "הועתק",
+            "shownOnce": "הקישור מוצג פעם אחת בלבד. העתיקו אותו עכשיו ושלחו אותו לתלמידים שלכם.",
+            "error": "הפעולה לא הצליחה. נסו שוב.",
+            "replaceTitle": "ליצור קישור חדש?",
+            "replaceDescription": "הקישור הישן יפסיק לעבוד. תלמידים שכבר הצטרפו יישארו בכיתה.",
+            "replaceConfirm": "יצירת קישור חדש",
+            "revokeTitle": "לסגור את קישור ההצטרפות?",
+            "revokeDescription": "איש לא יוכל להצטרף עם הקישור הנוכחי. תלמידים שכבר הצטרפו יישארו בכיתה."
+        },
+        "assignments": {
+            "title": "מטלות",
+            "teacherDescription": "מטלה היא אוסף בעיות עם תאריך הגשה. התלמידים מקבלים התראה, ואתם רואים מי סיים.",
+            "studentDescription": "אוספי הבעיות שהמורה הקצה לכם, כל אחד עם תאריך ההגשה שלו וההתקדמות שלכם.",
+            "emptyTeacher": "עדיין אין מטלות. בחרו אוסף בעיות למטה.",
+            "emptyStudent": "המורה עדיין לא הקצה לכם מטלות.",
+            "due": "להגשה עד:",
+            "dueWas": "מועד ההגשה היה:",
+            "problems": "{count, plural, one {# בעיה} two {# בעיות} other {# בעיות}}",
+            "completion": "סיימו: {finished} מתוך {total} · בזמן: {onTime}",
+            "perStudent": "צפייה בכל תלמיד",
+            "studentProgress": "{solved} מתוך {total} נפתרו · בזמן: {onTime}",
+            "remove": "מחיקת המטלה",
+            "removeTitle": "למחוק את המטלה?",
+            "removeDescription": "המטלה ״{title}״ תוסר מהכיתה. הבעיות והפתרונות של התלמידים יישארו כפי שהם.",
+            "removeError": "לא ניתן למחוק את המטלה. נסו שוב.",
+            "addTitle": "מטלה חדשה",
+            "set": "אוסף בעיות",
+            "setPlaceholder": "בחירת אוסף",
+            "setOption": "{title} ({count, plural, one {# בעיה} two {# בעיות} other {# בעיות}})",
+            "dueDay": "יום ההגשה",
+            "note": "הודעה לתלמידים (אופציונלי)",
+            "notePlaceholder": "לדוגמה: התחילו בשתי הבעיות הראשונות",
+            "addHint": "המטלה מסתיימת בשעה 23:59, שעון רומניה, ביום שנבחר. בעיה נחשבת פתורה ב-100 נקודות.",
+            "add": "הקצאה",
+            "chooseSet": "בחרו אוסף בעיות.",
+            "dueInFuture": "בחרו תאריך הגשה עתידי.",
+            "conflict": "האוסף הזה כבר הוקצה לכיתה, או שלכיתה כבר יש 40 מטלות, המספר המרבי.",
+            "invalid": "לא ניתן לשמור את המטלה. בדקו את האוסף ואת תאריך ההגשה, שיכול להיות לכל היותר בעוד שנה.",
+            "error": "לא ניתן לשמור את המטלה. נסו שוב.",
+            "noSets": "כרגע אין אוספי בעיות ציבוריים.",
+            "allAssigned": "כל אוספי הבעיות כבר הוקצו לכיתה הזו.",
+            "ownProgress": "{solved} מתוך {total} בעיות נפתרו",
+            "openSet": "פתיחת האוסף",
+            "status": {
+                "DONE_ON_TIME": "הושלמה בזמן",
+                "DONE_LATE": "הושלמה באיחור",
+                "IN_PROGRESS": "בתהליך",
+                "NOT_STARTED": "טרם התחילה",
+                "OVERDUE": "עבר מועד ההגשה"
+            }
+        },
+        "leaderboard": {
+            "title": "טבלת המובילים של הכיתה",
+            "description": "נקודות בעונת {season} על בעיות ציבוריות, רק בין התלמידים של הכיתה הזו.",
+            "caption": "טבלת המובילים של הכיתה לעונת {season}",
+            "empty": "טבלת המובילים תופיע לאחר שהתלמידים הראשונים יצטרפו.",
+            "rank": "דירוג",
+            "student": "תלמיד",
+            "solved": "נפתרו",
+            "points": "נקודות",
+            "you": "את/ה"
+        },
+        "settings": {
+            "title": "הגדרות הכיתה",
+            "name": "שם הכיתה",
+            "description": "תיאור (אופציונלי)",
+            "nameRequired": "תנו לכיתה שם.",
+            "saved": "נשמר.",
+            "error": "לא ניתן לשמור את השינויים. נסו שוב.",
+            "deleteTitle": "מחיקת הכיתה",
+            "deleteDescription": "הכיתה תימחק יחד עם רשימת התלמידים והמטלות שלה. החשבונות, הפתרונות והנקודות של התלמידים יישארו כפי שהם.",
+            "delete": "מחיקת הכיתה",
+            "deleteConfirmTitle": "למחוק את הכיתה ״{name}״?",
+            "deleteConfirmDescription": "לא ניתן לבטל פעולה זו. התלמידים לא יראו עוד את הכיתה או את המטלות שלה.",
+            "deleteError": "לא ניתן למחוק את הכיתה. נסו שוב."
+        },
+        "privacy": {
+            "title": "מה המורה שלכם רואה",
+            "student": "{teacher} רואה את השם ואת שם המשתמש שלכם, מתי הייתם פעילים וכמה פתרונות שלחתם, את הבעיות הציבוריות שפתרתם, את הנקודות שלכם בעונה, את ההתקדמות שלכם במסלול ONIA ואת המטלות שלכם. המורה אינו רואה את כתובת הדוא״ל שלכם, את הקוד של הפתרונות שלכם או כל דבר מסבבים שמתקיימים כעת. אפשר לעזוב את הכיתה בכל עת."
+        },
+        "leave": {
+            "button": "עזיבת הכיתה",
+            "title": "לעזוב את הכיתה ״{name}״?",
+            "description": "המורה לא יראה עוד את ההתקדמות שלכם, והמטלות של הכיתה יוסרו מהרשימה שלכם. הפתרונות והנקודות שלכם יישארו כפי שהם. אפשר לחזור באמצעות קישור ההצטרפות.",
+            "error": "לא הצלחנו להוציא אתכם מהכיתה. נסו שוב."
+        },
+        "join": {
+            "eyebrow": "כיתות",
+            "title": "הצטרפות לכיתה",
+            "description": "המורה שלכם שלח לכם קישור. למטה מופיעים פרטי הכיתה ומה המורה יוכל לעקוב אחריו; אחר כך תחליטו אם להצטרף.",
+            "loading": "הקישור נבדק…",
+            "invitedTo": "הוזמנתם לכיתה",
+            "teacher": "מורה: {name}",
+            "students": "{count, plural, one {# תלמיד} two {# תלמידים} other {# תלמידים}}",
+            "sees": {
+                "title": "המורה יראה",
+                "name": "את השם ואת שם המשתמש שלכם",
+                "activity": "מתי הייתם פעילים לאחרונה וכמה פתרונות שלחתם ב-7 וב-30 הימים האחרונים",
+                "solved": "כמה בעיות ציבוריות פתרתם ואת הנקודות שלכם בעונה",
+                "path": "איפה אתם נמצאים במסלול ONIA",
+                "assignments": "מה פתרתם מהמטלות של הכיתה, והאם זה היה בזמן"
+            },
+            "hidden": {
+                "title": "המורה לא יראה",
+                "email": "את כתובת הדוא״ל שלכם",
+                "code": "את הקוד ואת הקבצים של הפתרונות שלכם",
+                "rounds": "שום דבר מסבבים שמתקיימים כעת או מתחרויות פרטיות"
+            },
+            "join": "הצטרפות לכיתה",
+            "notNow": "לא עכשיו",
+            "leaveAnytime": "אפשר לעזוב את הכיתה בכל עת, מהדף שלה.",
+            "signInPrompt": "התחברו כדי להצטרף לכיתה. הקישור יישאר בתוקף בכרטיסייה הזו.",
+            "signIn": "התחברות",
+            "alreadyMember": "אתם כבר בכיתה הזו.",
+            "openClass": "פתיחת הכיתה",
+            "ownClass": "זו הכיתה שלכם: שלחו את הקישור לתלמידים שלכם.",
+            "openDashboard": "פתיחת לוח הבקרה של הכיתה",
+            "full": "הכיתה מלאה: יש בה כבר 150 תלמידים. עדכנו את המורה שלכם.",
+            "profileNeeded": "השלימו קודם את הפרופיל שלכם בפלטפורמה, ואז פתחו את הקישור שוב.",
+            "error": "לא הצלחנו להוסיף אתכם לכיתה. נסו שוב.",
+            "toMyClasses": "הכיתות שלי",
+            "missing": {
+                "title": "קישור ההצטרפות חסר",
+                "description": "פתחו את הקישור בדיוק כפי שהמורה שלח אותו. אם העתקתם אותו ידנית, ודאו שהוא שלם."
+            },
+            "invalid": {
+                "title": "הקישור הזה כבר אינו בתוקף",
+                "description": "המורה סגר או החליף את הקישור הזה. בקשו ממנו את הקישור החדש."
+            },
+            "failed": {
+                "title": "לא הצלחנו לבדוק את הקישור",
+                "description": "בדקו את החיבור לאינטרנט ופתחו את הקישור שוב."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "תיאוריה",
+        "title": "מאמן התיאוריה",
+        "description": "שאלות קצרות בנושאים שהסילבוס של IOAI דורש בתיאוריה, ולכל שאלה הסבר. חמש ביום מספיקות כדי לשמור על הידע רענן.",
+        "backToTrainer": "מאמן התיאוריה",
+        "backHome": "דף הבית",
+        "topicsTitle": "הסילבוס של IOAI, לפי נושא",
+        "topicsDescription": "מה מצבכם בכל נושא, לפי התשובה האחרונה שלכם לכל שאלה.",
+        "syllabus": "הסילבוס הרשמי של IOAI (PDF)",
+        "syllabusIntro": "השאלות עוקבות אחר הנושאים שמסומנים ״Theory״ (תיאוריה) או ״Both״ (שניהם) בסילבוס של האולימפיאדה הבינלאומית בבינה מלאכותית.",
+        "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
+        "answeredOf": "{answered} מתוך {total} שאלות",
+        "correctOf": "{correct} מתוך {answered} נכונות",
+        "notAnswered": "עדיין כלום",
+        "points": "{count, plural, one {# נקודה} two {# נקודות} other {# נקודות}}",
+        "signedOut": {
+            "title": "התחברו כדי לתרגל",
+            "description": "הפלטפורמה זוכרת את התשובות שלכם, מחזירה אליכם את הטעויות וסופרת את הימים הרצופים שלכם.",
+            "signIn": "התחברות"
+        },
+        "how": {
+            "title": "איך זה עובד",
+            "daily": {
+                "title": "החידון היומי",
+                "description": "חמש שאלות חדשות בכל יום, מחלקים שונים של הסילבוס. אחרי כל תשובה מוצג ההסבר."
+            },
+            "review": {
+                "title": "הטעויות שלכם",
+                "description": "שאלות שטעיתם בהן חוזרות עד שתענו עליהן נכון, כך שאתם חוזרים בדיוק על מה שעוד לא יודעים."
+            },
+            "simulation": {
+                "title": "סימולציה",
+                "description": "15 שאלות ב-45 דקות, מכל חמשת החלקים. התשובות הנכונות מוצגות בסוף, כמו במבחן אמיתי."
+            }
+        },
+        "soon": {
+            "title": "מאמן התיאוריה ייפתח בקרוב",
+            "description": "צוות ONIA בודק עכשיו את השאלות. חזרו בעוד כמה ימים."
+        },
+        "sections": {
+            "CLASSICAL_ML": "למידת מכונה קלאסית",
+            "NEURAL_NETWORKS": "רשתות נוירונים ולמידה עמוקה",
+            "COMPUTER_VISION": "ראייה ממוחשבת",
+            "NLP_AUDIO": "עיבוד שפה ושמע",
+            "REINFORCEMENT_LEARNING": "למידת חיזוק"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "רגרסיה לינארית",
+            "LOGISTIC_REGRESSION": "רגרסיה לוגיסטית",
+            "REGULARIZATION": "רגולריזציה L1 ו-L2",
+            "KNN": "K-NN",
+            "DECISION_TREES": "עצי החלטה",
+            "SVM": "SVM",
+            "KMEANS": "K-Means",
+            "PCA": "PCA",
+            "EVALUATION_METRICS": "מדדי הערכה",
+            "UNDERFITTING_OVERFITTING": "התאמת חסר והתאמת יתר",
+            "CONFUSION_MATRIX_ROC": "מטריצת בלבול ועקומת ROC",
+            "PERCEPTRON": "פרספטרון",
+            "GRADIENT_DESCENT": "מורד הגרדיאנט",
+            "BACKPROPAGATION": "פעפוע לאחור (Backpropagation)",
+            "ACTIVATION_FUNCTIONS": "פונקציות אקטיבציה",
+            "LOSS_FUNCTIONS": "פונקציות הפסד",
+            "MLP": "MLP",
+            "EMBEDDINGS": "ייצוגים וקטוריים (Embeddings)",
+            "POOLING": "איגום (Pooling)",
+            "ATTENTION": "מנגנון הקשב (Attention)",
+            "TRANSFORMERS": "טרנספורמרים",
+            "SGD_MINIBATCH": "SGD ומיני-אצוות",
+            "CONVOLUTIONAL_LAYERS": "שכבות קונבולוציה",
+            "PRETRAINED_TEXT_ENCODERS": "מקודדי טקסט מאומנים מראש",
+            "LANGUAGE_MODELING": "מידול שפה",
+            "AGENT_ENVIRONMENT_LOOP": "לולאת סוכן–סביבה",
+            "POLICIES_RETURNS_DISCOUNT": "מדיניות, תשואה והיוון",
+            "VALUE_FUNCTIONS": "פונקציות הערך V ו-Q"
+        },
+        "kinds": {
+            "DAILY": "חידון יומי",
+            "REVIEW": "חזרה על טעויות",
+            "SIMULATION": "סימולציית תיאוריה"
+        },
+        "daily": {
+            "eyebrow": "החידון היומי",
+            "title": "{total} שאלות להיום",
+            "resumeTitle": "עניתם על {answered} מתוך {total}",
+            "doneTitle": "סיימתם להיום: {correct} מתוך {total} נכונות",
+            "description": "זה לוקח כחמש דקות. אחרי כל תשובה מוצג ההסבר.",
+            "doneDescription": "מחר מחכות לכם עוד חמש שאלות. עד אז אפשר לחזור על הטעויות שלכם.",
+            "start": "התחלת החידון",
+            "resume": "המשך החידון",
+            "review": "צפייה בתשובות של היום"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {עדיין אין ימים ברצף} one {יום אחד ברצף} two {יומיים ברצף} other {# ימים ברצף}}",
+            "keep": "עשו את החידון של היום כדי לשמור על הרצף.",
+            "longest": "הרצף הארוך ביותר שלכם: {count, plural, one {יום אחד} two {יומיים} other {# ימים}}.",
+            "best": "זה הרצף הארוך ביותר שלכם.",
+            "none": "הרצף שלכם מתחיל עם החידון הראשון שתסיימו."
+        },
+        "mistakes": {
+            "title": "הטעויות שלכם",
+            "description": "{count, plural, one {שאלה אחת שהתשובה האחרונה שלכם עליה הייתה שגויה.} two {# שאלות שהתשובה האחרונה שלכם עליהן הייתה שגויה.} other {# שאלות שהתשובה האחרונה שלכם עליהן הייתה שגויה.}} חוזרים עליהן חמש בכל פעם.",
+            "none": "אין טעויות לחזור עליהן. שאלות שתטעו בהן יופיעו כאן.",
+            "start": "חזרה על הטעויות"
+        },
+        "simulation": {
+            "title": "סימולציית תיאוריה",
+            "description": "{questions} שאלות ב-{minutes} דקות, מכל חלקי הסילבוס. התשובות הנכונות מוצגות בסוף.",
+            "unavailable": "הסימולציות ייפתחו כשיפורסמו לפחות {questions} שאלות.",
+            "start": "התחלת סימולציה",
+            "resume": "המשך הסימולציה",
+            "recent": "הסימולציות האחרונות",
+            "score": "{score} מתוך {max} נקודות",
+            "timeLeft": "הזמן שנותר",
+            "answered": "נענו {answered}/{total}",
+            "handIn": "הגשה",
+            "handInTitle": "להגיש את המבחן?",
+            "handInDescription": "עניתם על כל השאלות. לאחר ההגשה לא תוכלו לשנות את התשובות.",
+            "handInUnanswered": "{count, plural, one {שאלה אחת נותרה ללא תשובה} two {# שאלות נותרו ללא תשובה} other {# שאלות נותרו ללא תשובה}}. לאחר ההגשה לא תוכלו לשנות את התשובות.",
+            "navigator": "שאלות הסימולציה",
+            "questionAnswered": "שאלה {number}, נענתה",
+            "questionOpen": "שאלה {number}, לא נענתה",
+            "previous": "חזרה",
+            "next": "הבא",
+            "saving": "שומר…",
+            "saved": "התשובה נשמרה. אפשר לשנות אותה עד ההגשה.",
+            "minutesLeft": "{minutes, plural, one {נותרה דקה אחת} two {נותרו # דקות} other {נותרו # דקות}}.",
+            "rules": "התשובות נשמרות ברגע שאתם בוחרים אותן, ואפשר לשנות אותן עד ההגשה. השעון ממשיך לרוץ גם אם תסגרו את הדף, ובסוף הזמן המבחן מוגש אוטומטית."
+        },
+        "player": {
+            "progress": "השאלות בתרגול הזה",
+            "questionOf": "שאלה {number} מתוך {total}",
+            "step": {
+                "current": "שאלה {number}, בתהליך",
+                "upcoming": "שאלה {number}, בהמשך",
+                "correct": "שאלה {number}, תשובה נכונה",
+                "wrong": "שאלה {number}, תשובה שגויה"
+            },
+            "pick": "בחרו אפשרות.",
+            "final": "לא ניתן לשנות את התשובה לאחר הבדיקה.",
+            "check": "בדיקה",
+            "correct": "נכון!",
+            "wrong": "לא נכון. התשובה הנכונה היא אפשרות {letter}.",
+            "next": "השאלה הבאה",
+            "seeResults": "צפייה בתוצאה"
+        },
+        "question": {
+            "optionLetter": "אפשרות {letter}:",
+            "explanation": "הסבר",
+            "correctAnswer": "התשובה הנכונה",
+            "yourAnswerCorrect": "התשובה שלכם, נכונה",
+            "yourAnswerWrong": "התשובה שלכם, שגויה"
+        },
+        "results": {
+            "title": "{correct} מתוך {total} נכונות",
+            "points": "{score} מתוך {max} נקודות",
+            "time": "{minutes, plural, one {הוגש לאחר דקה אחת} two {הוגש לאחר # דקות} other {הוגש לאחר # דקות}}",
+            "perfect": "אין תשובות שגויות. כל הכבוד!",
+            "mistakesHint": "השאלות שטעיתם בהן נמצאות עכשיו תחת ״הטעויות שלכם״: אפשר לחזור עליהן מהמאמן.",
+            "reviewHint": "שאלות שטעיתם בהן שוב נשארות תחת ״הטעויות שלכם״.",
+            "skippedHint": "שאלות ללא תשובה לא נכנסות ל״הטעויות שלכם״. ייתכן שתפגשו אותן שוב בחידונים היומיים ובסימולציות אחרות.",
+            "back": "חזרה למאמן",
+            "reviewTitle": "השאלות, אחת אחרי השנייה",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "תשובה נכונה",
+                "wrong": "תשובה שגויה",
+                "skipped": "ללא תשובה"
+            }
+        },
+        "errors": {
+            "load": "לא הצלחנו לטעון את מאמן התיאוריה.",
+            "session": "לא הצלחנו לטעון את התרגול הזה.",
+            "start": "לא ניתן להתחיל את התרגול. נסו שוב.",
+            "notEnough": "כרגע אין מספיק שאלות שפורסמו לשם כך.",
+            "answer": "לא ניתן לשמור את התשובה. בדקו את החיבור לאינטרנט ונסו שוב.",
+            "finish": "לא ניתן להגיש את המבחן. נסו שוב.",
+            "closed": "מאמן התיאוריה סגור עד לסיום הסבב שמתנהל במצב תחרות. הוא יחזור לאחר שהסבב יסתיים."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "השיעורים שהשלמתם ב-Academia AI. רק אתם רואים אותם. הם אינם מעניקים XP ואינם נספרים בדירוגים.",
+        "unavailable": "לא ניתן לקרוא כרגע את ההתקדמות שלכם ב-Academia AI. נסו שוב מאוחר יותר.",
+        "empty": "עדיין לא השלמתם שיעור ב-Academia AI. השיעורים מסבירים את הרעיונות שמאחורי הבעיות כאן.",
+        "lessons": "שיעורים שהושלמו",
+        "coursesFinished": "קורסים שהושלמו",
+        "lastLesson": "השיעור האחרון",
+        "courseProgress": "{done} מתוך {total} שיעורים",
+        "courseFinished": "{total, plural, one {שיעור אחד, הקורס הושלם} two {# שיעורים, הקורס הושלם} other {# שיעורים, הקורס הושלם}}",
+        "titlesUnavailable": "לא ניתן לקרוא כרגע את רשימת הקורסים מ-Academia AI. מספר השיעורים שלמעלה מעודכן.",
+        "continue": "המשך ב-Academia AI",
+        "start": "התחלה ב-Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "השלב האחרון",
+        "title": "השלימו את הפרופיל שלכם",
+        "description": "בחרו שם ציבורי שקל לזהות. תשתמשו בו בטבלאות המובילים, בתחרויות ובשיחות.",
+        "step": "שלב 01 / 01",
+        "panelTitle": "הזהות שלכם בפלטפורמה",
+        "panelDescription": "שם ברור מקל לעקוב אחר ההתקדמות שלכם ולשתף את הפרופיל שלכם.",
+        "benefitOne": "כתובת פרופיל שקל לזכור",
+        "benefitTwo": "זהות אחת בכל התחרויות",
+        "fieldTitle": "בחרו את השם הציבורי שלכם",
+        "fieldDescription": "תוכלו לבדוק אותו לפני שתמשיכו.",
+        "username": "שם משתמש",
+        "placeholder": "israel-israeli",
+        "hint": "3–20 תווים: אותיות קטנות באנגלית, ספרות ומקפים.",
+        "suggestion": "הצעה מומלצת",
+        "useSuggestion": "שימוש ב-{username}",
+        "validation": "בחרו שם משתמש באורך 3–20 תווים, שמכיל רק אותיות קטנות באנגלית, ספרות ומקפים.",
+        "taken": "שם המשתמש הזה כבר תפוס. נסו שם אחר.",
+        "saveError": "לא ניתן היה לאשר את הפרופיל שלכם. בדקו את החיבור ונסו שוב.",
+        "submit": "אישור הפרופיל"
+    },
+    "legal": {
+        "privacy": {
+            "title": "מדיניות פרטיות",
+            "description": "איך אנחנו אוספים, משתמשים ומגנים על הנתונים שלכם בפלטפורמה של האולימפיאדה הלאומית בבינה מלאכותית.",
+            "eyebrow": "הנתונים שלכם"
+        },
+        "terms": {
+            "title": "תנאים והגבלות",
+            "description": "הכללים הברורים ששומרים על הפלטפורמה הוגנת, בטוחה ומועילה לכל הקהילה.",
+            "eyebrow": "כללי הפלטפורמה"
+        },
+        "englishNotice": "מסמך משפטי זה זמין כרגע רק באנגלית. לשאלות הבהרה או לקבלת עותק נגיש, כתבו אל <email>contact@olimpiada-ai.ro</email>."
     }
 }

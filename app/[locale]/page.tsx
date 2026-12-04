@@ -19,6 +19,7 @@ import { getPublishedArticles } from '@/lib/articles';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import { fetchToday } from '@/lib/today';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string }>;
@@ -123,7 +124,7 @@ async function HomePageFeed({ locale }: { locale: Locale }) {
     );
 }
 
-export default async function Home({ params }: Props) {
+async function Home({ params }: Props) {
     const { locale: localeParam } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -149,3 +150,5 @@ export default async function Home({ params }: Props) {
         </>
     );
 }
+
+export default withMessages(['competitions'], Home);

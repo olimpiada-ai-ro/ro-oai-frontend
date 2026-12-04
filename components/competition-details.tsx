@@ -76,7 +76,7 @@ import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { AnalyticsEvents } from '@/lib/analytics';
 import { useLocale } from '@/hooks/use-locale';
 import { getCompetitionContent, TranslatableCompetition } from '@/lib/competition-translations';
-import { renderLatex } from '@/lib/render-latex';
+import { RichHtml } from '@/components/rich-html';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
 import { AppealSection } from '@/components/appeal-section';
 import { PlatformPageShell } from '@/components/platform-page-shell';
@@ -96,6 +96,11 @@ const competitionDialogClassName = cn(
 );
 
 /** Re-render exactly when a competition crosses a start/end/post-event boundary. */
+/** Authored HTML shown below the page's own h1: its h1 elements become h2. */
+function prepareAuthoredSection(html: string): string {
+    return normalizeAuthoredHtmlAnchorTargets(html.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>'));
+}
+
 function useCompetitionBoundaryTime(startTime: string, endTime: string): number {
     const [nowMs, setNowMs] = useState(() => Date.now());
 
@@ -417,25 +422,14 @@ function TabsInner({
         competition as unknown as TranslatableCompetition,
         locale,
     );
-    const renderedRules = useMemo(
-        () =>
-            normalizeAuthoredHtmlAnchorTargets(
-                renderLatex(
-                    competitionContent.rules.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>'),
-                    tCommon('clickToCopyFormula'),
-                ),
-            ),
-        [competitionContent.rules, tCommon],
+    // Rules and description: the page header owns the single h1, authored HTML starts at h2.
+    const rulesHtml = useMemo(
+        () => prepareAuthoredSection(competitionContent.rules),
+        [competitionContent.rules],
     );
-    const renderedDescription = useMemo(
-        () =>
-            normalizeAuthoredHtmlAnchorTargets(
-                renderLatex(
-                    competitionContent.description.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>'),
-                    tCommon('clickToCopyFormula'),
-                ),
-            ),
-        [competitionContent.description, tCommon],
+    const descriptionHtml = useMemo(
+        () => prepareAuthoredSection(competitionContent.description),
+        [competitionContent.description],
     );
     const onLatexClick = useMemo(() => createLatexClickHandler(tCommon('latexCopied')), [tCommon]);
     const onLatexKeyDown = useMemo(
@@ -1011,9 +1005,11 @@ function TabsInner({
                         competitionId={competition.id}
                         className="mb-6"
                     />
-                    <article
+                    <RichHtml
+                        as="article"
                         className="themed-html"
-                        dangerouslySetInnerHTML={{ __html: renderedRules }}
+                        html={rulesHtml}
+                        formulaTooltip={tCommon('clickToCopyFormula')}
                         onClick={onLatexClick}
                         onKeyDown={onLatexKeyDown}
                     />
@@ -1028,9 +1024,11 @@ function TabsInner({
                             disqualifiedAt={competition.disqualifiedAt}
                         />
                     )}
-                    <article
+                    <RichHtml
+                        as="article"
                         className="themed-html"
-                        dangerouslySetInnerHTML={{ __html: renderedDescription }}
+                        html={descriptionHtml}
+                        formulaTooltip={tCommon('clickToCopyFormula')}
                         onClick={onLatexClick}
                         onKeyDown={onLatexKeyDown}
                     />

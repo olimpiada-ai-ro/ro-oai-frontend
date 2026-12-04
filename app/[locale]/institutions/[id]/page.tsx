@@ -12,6 +12,7 @@ import {
     SUPPORTED_LOCALES,
 } from '@/lib/seo/config';
 import { generateMetadata as generateSeoMetadata } from '@/lib/seo/metadata';
+import { withMessages } from '@/lib/page-messages';
 
 type InstitutionDetailPageProps = {
     params: Promise<{ id: string; locale: string }>;
@@ -84,7 +85,7 @@ export async function generateMetadata({ params }: InstitutionDetailPageProps): 
     }
 }
 
-export default async function InstitutionDetailPage({ params }: InstitutionDetailPageProps) {
+async function InstitutionDetailPage({ params }: InstitutionDetailPageProps) {
     const { id } = await params;
     const institutionId = Number(id);
 
@@ -98,3 +99,8 @@ export default async function InstitutionDetailPage({ params }: InstitutionDetai
         </PlatformPageShell>
     );
 }
+
+export default withMessages(
+    ['accessibility', 'leaderboard', 'problems', 'rankings', 'rating', 'stats'],
+    InstitutionDetailPage,
+);

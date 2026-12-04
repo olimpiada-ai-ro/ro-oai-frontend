@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useState, useCallback, use
 import { useSession } from 'next-auth/react';
 import { fetchApi } from '@/lib/api';
 import type { IMessage } from '@stomp/stompjs';
-import { setAntiCheatCallback } from '@/lib/realtime/stomp-client';
+import { subscribeRealtime } from '@/lib/realtime/subscribe';
 
 /**
  * Anti-cheat session status from the backend
@@ -191,7 +191,7 @@ export function AntiCheatConnectionProvider({
         if (!token) return;
 
         // Register callback for anti-cheat messages and remove it when this scope changes.
-        return setAntiCheatCallback(handleWebSocketMessage, token);
+        return subscribeRealtime('antiCheat', handleWebSocketMessage, token);
     }, [authStatus, session, handleWebSocketMessage]);
 
     // Set up heartbeat counter (updates every second)

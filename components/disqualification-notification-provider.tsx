@@ -3,10 +3,16 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { IMessage } from '@stomp/stompjs';
-import { setDisqualificationCallback } from '@/lib/realtime/stomp-client';
-import { DisqualificationModal } from '@/components/disqualification-modal';
+import type { IMessage } from '@stomp/stompjs';
+import dynamic from 'next/dynamic';
+import { subscribeRealtime } from '@/lib/realtime/subscribe';
 import { useLocale } from 'next-intl';
+
+// Loaded only when a disqualification arrives (Q-11).
+const DisqualificationModal = dynamic(
+    () => import('@/components/disqualification-modal').then((m) => m.DisqualificationModal),
+    { ssr: false },
+);
 
 /**
  * Disqualification payload from WebSocket notification
@@ -170,7 +176,7 @@ export function DisqualificationNotificationProvider({
             return;
         }
 
-        return setDisqualificationCallback(handleDisqualificationMessage, accessToken);
+        return subscribeRealtime('disqualification', handleDisqualificationMessage, accessToken);
     }, [isAuthenticated, accessToken, handleDisqualificationMessage]);
 
     // Context value

@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Potrditev kontaktnega naslova",
+        "verifying": "Potrjevanje naslova...",
+        "success": "Naslov je potrjen. Zdaj je prikazan na profilu {username}.",
+        "successNoUser": "Naslov je potrjen. Zdaj je prikazan na profilu.",
+        "expired": "Ta potrditvena povezava je potekla. Lastnik računa lahko v svojih nastavitvah pošlje novo.",
+        "invalid": "Ta potrditvena povezava ni veljavna ali je bila že uporabljena.",
+        "missingToken": "Povezavi manjka potrditvena koda.",
+        "error": "Nekaj je šlo narobe. Poskusite znova pozneje.",
+        "goToSettings": "Pojdi na nastavitve",
+        "goHome": "Pojdi na domačo stran"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Platforma za tekmovanja v strojnem učenju",
-            "description": "Ocenite svoje modele strojnega učenja in tekmujte z drugimi v vznemirljivih izzivih. Pridružite se naši skupnosti podatkovnih znanstvenikov in navdušencev ML.",
-            "keywords": "strojno učenje, ML tekmovanje, podatkovna znanost, AI izzivi, ocenjevanje modelov"
+            "title": "Vadba za ONIA 2027 | MLCompete, platforma olimpijade iz UI",
+            "description": "Pripravite se na romunsko državno olimpijado iz umetne inteligence (ONIA) na pravih nalogah iz strojnega učenja s samodejnim ocenjevanjem. Brezplačno.",
+            "keywords": "ONIA, olimpijada iz UI, romunska olimpijada, priprave na olimpijado, strojno učenje, naloge iz ML, UI za dijake"
         },
         "problems": {
             "title": "Naloge - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Dosežki - MLCompete",
             "description": "Zaslužite dosežke z reševanjem nalog in tekmovanjem. Pokažite svoje dosežke in spremljajte napredek."
+        },
+        "path": {
+            "title": "Pot ONIA – tedenska priprava na olimpijado iz UI",
+            "description": "Na ONIA se pripravite v tedenskih modulih: lekcije Academia AI, tekmovalne naloge in simulacije preteklih krogov. Vaš napredek se shrani."
+        },
+        "theory": {
+            "title": "Vadnica teorije UI – dnevni kviz | MLCompete",
+            "description": "Vprašanja iz teorije po učnem načrtu IOAI: dnevni kviz s petimi vprašanji, ponavljanje napak in časovno omejene simulacije, vse z razlagami."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Vi",
         "selected": "izbrano",
         "none": "brez",
+        "latexCopied": "Formula kopirana",
+        "clickToCopyFormula": "Kliknite za kopiranje formule",
         "copyCode": "Kopiraj kodo",
-        "codeCopied": "Koda kopirana"
+        "codeCopied": "Koda kopirana",
+        "skipToContent": "Preskoči na glavno vsebino",
+        "loadingMoreItems": "Nalaganje dodatnih elementov..."
     },
     "navigation": {
         "problems": "Naloge",
@@ -54,16 +78,22 @@
         "institutions": "Institucije",
         "counties": "Občine",
         "leaderboard": "Lestvica",
+        "articles": "Članki",
+        "myWriting": "Moji članki",
+        "myProblemProposals": "Moji predlogi nalog",
+        "myCompetitions": "Moja organizirana tekmovanja",
         "achievements": "Dosežki",
-        "roadmap": "Učni načrt",
+        "roadmap": "Pot ONIA",
         "profile": "Profil",
         "settings": "Nastavitve",
         "myQuestions": "Moja vprašanja",
         "myRecentSubmissions": "Moje nedavne oddaje",
         "logout": "Odjava",
         "login": "Prijava",
-        "articles": "Članki",
-        "myWriting": "Moji članki"
+        "learn": "Učenje",
+        "createAccount": "Ustvari račun",
+        "theory": "Teorija",
+        "myClasses": "Moji razredi"
     },
     "articles": {
         "metaTitle": "Članki in rešitve nalog - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Najnovejše iz skupnosti",
             "title": "Učite se iz razmišljanja drugih",
             "description": "Novo mesto za stroge razlage, tehnike za večkratno uporabo in uvodnike, ki naredijo težke težave dostopne.",
-            "viewAll": "Raziščite vse članke"
+            "viewAll": "Raziščite vse članke",
+            "emptyTitle": "Prva uporabna razlaga se lahko začne pri vas",
+            "emptyDescription": "Delite tehniko, ki se je obnesla, razčlenite težko nalogo ali zapišite lekcijo, ki bi si jo želeli najti že prej.",
+            "contributeEyebrow": "Ustvarja skupnost",
+            "contributeTitle": "Ste našli uporaben pristop? Delite ga.",
+            "contributeDescription": "Objavite članek ali rešitev naloge ali pa dobro idejo iz strojnega učenja spremenite v celovit izziv za druge udeležence.",
+            "writeArticle": "Napiši članek ali rešitev naloge",
+            "reviewNote": "Članki in predlogi nalog so objavljeni šele po pregledu."
         },
         "pagination": {
             "label": "Strani s članki",
@@ -104,12 +141,75 @@
             "description": "Artikli začasno niso na voljo. Poskusite znova čez trenutek.",
             "retry": "Poskusite znova"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Za naloge, ki ste jih ustvarili",
+            "title": "Spremenite svoje naloge v trajne razlage",
+            "description": "Oglejte si, katerim od vaših objavljenih nalog še manjka rešitev, in se vrnite k razlagam, ki ste jih že delili s skupnostjo.",
+            "total": "{count, plural, one {# objavljena naloga} two {# objavljeni nalogi} few {# objavljene naloge} other {# objavljenih nalog}}",
+            "loading": "Nalaganje vaših objavljenih nalog",
+            "without": {
+                "title": "Čakajo na rešitev",
+                "description": "Te naloge še nimajo objavljene rešitve.",
+                "count": "{count, plural, one {# naloga brez rešitve} two {# nalogi brez rešitve} few {# naloge brez rešitve} other {# nalog brez rešitve}}",
+                "empty": "Vse objavljene naloge, ki so pripisane vam, že imajo rešitev."
+            },
+            "with": {
+                "title": "Rešitev objavljena",
+                "description": "Vaše naloge, ki že imajo vsaj eno objavljeno rešitev.",
+                "count": "{count, plural, one {# naloga z rešitvijo} two {# nalogi z rešitvijo} few {# naloge z rešitvijo} other {# nalog z rešitvijo}}",
+                "empty": "Tukaj se bo prikazala vaša prva objavljena rešitev."
+            },
+            "writeEditorial": "Napiši rešitev",
+            "writeFor": "Napiši rešitev za nalogo {title}",
+            "openProblem": "Odpri nalogo {title}",
+            "showAll": "Prikaži vse ({count})",
+            "showLess": "Prikaži manj",
+            "empty": {
+                "title": "Pripisana vam še ni nobena objavljena naloga",
+                "description": "Ko bo objavljena naloga kot avtorja navajala vaš račun na platformi, se bo samodejno prikazala tukaj."
+            },
+            "error": {
+                "title": "Vaših nalog ni bilo mogoče naložiti",
+                "description": "Ta prilagojeni razdelek trenutno ni na voljo. Knjižnica člankov je še vedno na voljo spodaj.",
+                "retry": "Poskusite znova"
+            }
+        },
         "detail": {
             "errorTitle": "Tega članka ni bilo mogoče naložiti",
             "errorDescription": "Članek trenutno ni na voljo. prosim poskusite znova",
             "backToArticles": "Vsi članki",
             "relatedProblem": "Uporabite to v praksi",
-            "viewProblem": "Odprta težava"
+            "problemAuthor": "Avtor naloge",
+            "problemAuthors": "Avtorstvo naloge: {names}",
+            "viewProblem": "Odpri nalogo",
+            "solution": {
+                "eyebrow": "Ovrednotena oddaja avtorja",
+                "sharedWithConsent": "Objavljeno s soglasjem avtorja",
+                "title": "Izvorna koda rešitve",
+                "submission": "Oddaja #{id}",
+                "score": "Rezultat: {value}",
+                "metric": "Metrika: {value}",
+                "fileFallback": "Izvorna datoteka",
+                "viewSource": "Prikaži izvorno kodo",
+                "hideSource": "Skrij izvorno kodo",
+                "download": "Prenesi",
+                "downloadOnly": "Te datoteke ni mogoče varno predogledati v brskalniku. Izvirnik lahko še vedno prenesete.",
+                "previewTitle": "Predogled izvorne kode",
+                "copy": "Kopiraj izvorno kodo",
+                "copied": "Kopirano",
+                "loading": "Nalaganje izvorne kode...",
+                "previewUnavailableTitle": "Predogled ni na voljo",
+                "errors": {
+                    "binary": "Ta datoteka ni navadno besedilo v kodiranju UTF-8. Prenesite izvirnik in ga preglejte lokalno.",
+                    "tooLarge": "Ta datoteka presega omejitev predogleda 512 KB. Prenesite izvirnik in ga preglejte lokalno.",
+                    "unavailable": "Izvorne kode trenutno ni bilo mogoče naložiti. Prenos izvirnika je morda še vedno na voljo."
+                },
+                "notebook": {
+                    "codeCell": "Celica s kodo {number}",
+                    "markdownCell": "Celica Markdown {number}",
+                    "emptyCell": "Prazna celica"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Domov"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Objavljeno delo",
             "title": "Članki tega avtorja",
-            "viewAll": "Oglejte si vse članke tega avtorja",
             "count": "{count, plural, one {# članek} two {# članka} few {# članki} other {# člankov}}",
+            "viewAll": "Oglejte si vse članke tega avtorja",
             "listLabel": "Objavljeni članki",
             "writeArticle": "Napiši članek",
             "startWriting": "Začni pisati",
@@ -194,6 +294,12 @@
             "description": "Delovni prostor sodelavca trenutno ni na voljo. prosim poskusite znova",
             "retry": "Poskusite znova"
         },
+        "editorialPreselection": {
+            "title": "Za to nalogo trenutno ni mogoče napisati rešitve",
+            "description": "Morda ni več javna ali pa njenih podrobnosti ni bilo mogoče naložiti. Obrazca za splošni članek nismo odprli, da ne bi začeli napačne vrste osnutka.",
+            "retry": "Poskusi znova naložiti",
+            "back": "Nazaj na članke"
+        },
         "editor": {
             "back": "Nazaj k mojemu pisanju",
             "editEyebrow": "Urejanje članka",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Vrsta artikla"
             },
+            "language": {
+                "label": "Jezik članka",
+                "help": "Izberite jezik, v katerem sta napisana naslov in besedilo članka. Po objavi postane del identitete članka v iskalnikih."
+            },
             "problem": {
                 "label": "Težava",
                 "placeholder": "Izberite težavo",
@@ -241,8 +351,39 @@
                 "searchLabel": "Težave z iskanjem",
                 "searching": "Težave pri iskanju ...",
                 "searchError": "Težav ni bilo mogoče naložiti. poskusi ponovno",
+                "retry": "Poskusite znova",
                 "noResults": "Ni ujemajočih se težav.",
+                "yourProblems": "Vaše naloge",
+                "otherProblems": "Druge naloge",
+                "authoredByYou": "Vi ste avtor",
+                "authorNames": "Avtorji: {names}",
                 "help": "Po objavi bo rešitev povezana s to nalogo. Te povezave pozneje ne bo mogoče spremeniti."
+            },
+            "solution": {
+                "title": "Delite oddano rešitev (neobvezno)",
+                "description": "Izberite eno od svojih ovrednotenih oddaj za to nalogo. Če bo članek odobren, si bodo bralci lahko ogledali in prenesli njeno izvorno datoteko.",
+                "remove": "Odstrani rešitev",
+                "loading": "Nalaganje vaših ovrednotenih oddaj...",
+                "error": "Vaših oddaj ni bilo mogoče naložiti. Vaš osnutek je varen; poskusite znova, ko boste pripravljeni.",
+                "retry": "Poskusite znova",
+                "emptyTitle": "Nobena ovrednotena izvorna datoteka še ni pripravljena za deljenje",
+                "emptyDescription": "Oddajte rešitev z izvorno datoteko za to nalogo, počakajte na vrednotenje in se nato vrnite, da jo priložite. Rešitev naloge lahko objavite tudi brez priložene oddaje.",
+                "listLabel": "Ovrednotene oddaje, ki jih lahko delite",
+                "submission": "Oddaja #{id}",
+                "recommended": "Najboljši rezultat",
+                "evaluated": "Vrednoteno",
+                "statuses": {
+                    "PROCESSING": "Obdelava",
+                    "EVALUATED": "Vrednoteno",
+                    "ERROR": "Napaka pri vrednotenju"
+                },
+                "score": "Rezultat: {value}",
+                "metric": "Metrika: {value}",
+                "sourceUnavailable": "Ni izvorne datoteke",
+                "notEvaluated": "Še ni ovrednoteno",
+                "consent": "Strinjam se z objavo oddaje #{id}, vključno z njeno izvorno kodo, ovrednotenim rezultatom in metriko, datumom oddaje in ID-jem. Vsakdo si bo lahko ogledal te podatke in skupaj s tem člankom prenesel izvorno kodo.",
+                "consentHelp": "Ti podatki postanejo javni le, če uredništvo odobri to različico. Izbira oddaje ne pomeni samodejnega soglasja.",
+                "consentOwnerOnly": "Soglasje lahko spremeni le lastnik oddaje, dokler je rešitev primerna za deljenje. Drugi uredniki članka lahko priponko ohranijo ali odstranijo."
             },
             "slug": {
                 "label": "Spletni naslov",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Telo članka",
                 "placeholder": "Začnite z osrednjo idejo, nato sestavite razlago korak za korakom ...",
-                "help": "Podprti so Markdown, bloki kode, povezave, seznami in formule LaTeX. Platforma ustvari in varnostno očisti predogled."
+                "help": "Pišite vizualno ali za natančen nadzor preklopite na Markdown. Podprti so bloki kode, povezave, tabele, slike, seznami in formule LaTeX."
             }
+        },
+        "images": {
+            "help": "PNG ali JPEG, največ {size} MB na sliko in največ {count} slik v različici za urejanje. Slike, ohranjene samo za objavljeno različico, ne zasedajo mesta.",
+            "quota": "{used}/{total} slik",
+            "uploading": "Nalaganje ({count})...",
+            "listLabel": "Slike, naložene v ta članek",
+            "item": "Slika {number}",
+            "publishedOnly": "Objavljena različica",
+            "publishedOnlyHelp": "Ta slika je ohranjena za trenutno objavljeni članek in ne zaseda mesta za slike v različici za urejanje.",
+            "delete": "Izbriši sliko {number}",
+            "saveFirst": "Dodajte naslov, da se osnutek lahko shrani, preden naložite sliko.",
+            "sizeError": "Ta slika je večja od 1 MB.",
+            "typeError": "Izberite sliko PNG ali JPEG.",
+            "limitError": "Članek lahko vsebuje največ {count} slik.",
+            "uploadError": "Slike ni bilo mogoče naložiti.",
+            "deleteError": "Slike ni bilo mogoče izbrisati.",
+            "removeFromContentFirst": "Preden izbrišete datoteko, odstranite to sliko iz članka in shranite osnutek."
         },
         "validation": {
             "title": "Pred shranjevanjem dodajte naslov.",
             "excerpt": "Pred oddajo v pregled dodajte kratek uvod.",
             "markdown": "Dodajte telo članka, preden ga pošljete v pregled.",
-            "problem": "Vnesite veljaven ID težave za ta uvodnik."
+            "problem": "Vnesite veljaven ID naloge, h kateri spada ta rešitev.",
+            "sourceConsent": "Preden članek pošljete v pregled, potrdite, da se strinjate z objavo izvorne kode izbrane oddaje."
         },
         "errors": {
             "save": "Osnutka ni bilo mogoče shraniti.",
             "preview": "Predogleda ni bilo mogoče upodobiti.",
+            "editorParse": "Vizualni urejevalnik ni mogel prebrati dela tega besedila Markdown. Preklopite v način Markdown in ga popravite, ne da bi izgubili izvorno besedilo.",
             "action": "Zahteve za pregled ni bilo mogoče posodobiti.",
+            "pendingLimit": "Na pregled lahko hkrati čakajo največ 3 vaši članki. Počakajte na odločitev ali prekličite eno od zahtev, preden pošljete novo.",
             "conflict": "Obstaja novejša različica tega članka. Preden nadaljujete, ga znova naložite, da ne bo prepisano delo nikogar.",
             "forbidden": "Nimate več dostopa za urejanje tega članka.",
             "reload": "Ponovno naloži najnovejšo različico"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Opomba za urednike (neobvezno)",
             "rationalePlaceholder": "Dodajte kontekst, ki pomaga pri pregledu ...",
+            "sharedSolutionNotice": "Ta pregled vključuje oddajo #{id}. Če bo ta različica odobrena, bodo njena izvorna koda, ovrednoteni rezultat in metrika, datum oddaje in ID postali javni.",
             "keepEditing": "Nadaljujte z urejanjem"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Novo",
         "title": "Na voljo so novi učni materiali!",
-        "description": "Dodali smo celovit učni načrt z viri, vodniki in navodili, ki vam bodo pomagali pri pripravi na tekmovanja iz strojnega učenja.",
-        "feature1Title": "Strukturirana učna pot",
-        "feature1Description": "Sledite jasnim, postopnim korakom za obvladovanje konceptov ML",
+        "description": "Pot ONIA: tedenski moduli z lekcijami Academia AI, nalogami na platformi in simulacijami pravih krogov. Platforma si zapomni, kje ste ostali.",
+        "feature1Title": "Tedenski moduli",
+        "feature1Description": "Vsak modul: lekcije, dve ali tri naloge in kontrolna simulacija.",
         "feature2Title": "Izbrani viri",
         "feature2Description": "Dostopajte do kakovostnih materialov za vse ravni izkušenj",
-        "ctaButton": "Raziščite učni načrt",
+        "ctaButton": "Odpri Pot ONIA",
         "secondaryButton": "Ogled nalog"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Raziskujte in rešujte izzive strojnega učenja. Preizkusite svoje modele in se povzpnite na lestvici.",
         "ctaExplore": "Raziščite naloge",
+        "oniaTitle": "Pripravite se na ONIA {season}",
+        "oniaSubtitle": "Prave naloge iz strojnega učenja, samodejno ocenjene in razložene v romunščini. Brezplačno, od vašega prvega modela do državne reprezentance.",
+        "ctaPractice": "Začni vaditi",
+        "entryPathsLabel": "Izberite svojo pot",
+        "oniaStages": {
+            "local": "lokalna stopnja",
+            "county": "občinska stopnja",
+            "national": "državna stopnja"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season}, {stage}: {days, plural, =1 {jutri} one {čez # dan} two {čez # dneva} few {čez # dni} other {čez # dni}}",
+            "month": "ONIA {season}, {stage}: v mesecu {month}",
+            "today": "Danes je {stage} ONIA {season}. Srečno!"
+        },
         "platformTitle": "Vaša platforma za strojno učenje",
         "platformSubtitle": "Pridružite se naši skupnosti in sodelujte na vznemirljivih tekmovanjih"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Ogled vseh razpoložljivih nalog",
         "difficulty": "Težavnost",
         "author": "Avtor",
+        "authors": "Avtorji",
         "topScore": "Najboljši",
         "lastScore": "Zadnji",
         "yourBest": "Vaš najboljši rezultat",
+        "stats": {
+            "label": "Statistika reševanja",
+            "attempted": "{count, plural, one {# je poskusil} two {# sta poskusila} few {# so poskusili} other {# jih je poskusilo}}",
+            "solved": "{count, plural, one {# je rešil} two {# sta rešila} few {# so rešili} other {# jih je rešilo}}",
+            "noAttempts": "Nihče je še ni poskusil rešiti",
+            "typical": "~{time}",
+            "typicalLabel": "Običajen čas do 100 točk: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} h",
+            "hoursMinutes": "{hours} h {minutes} min",
+            "attemptedTitle": "Poskusili",
+            "solvedTitle": "Rešili (100 točk)",
+            "typicalTitle": "Običajen čas",
+            "typicalUnknown": "Zaenkrat premalo merjenih rešitev",
+            "typicalHelp": "Mediana časa do 100 točk, merjeno od prenosa podatkov, odprtja v Colabu ali začetka kroga."
+        },
+        "progressStatus": {
+            "SOLVED": "Rešeno",
+            "IMPROVABLE": "Možno izboljšati",
+            "ATTEMPTED": "Poskušeno",
+            "UNATTEMPTED": "Ni poskušeno"
+        },
         "submissions": "Oddaje",
         "solved": "rešeno",
         "average": "povprečje",
@@ -426,10 +625,21 @@
         "submitted": "Oddano",
         "score": "Delni rezultat",
         "finalScore": "Končni rezultat",
-        "status": "Status",
+        "status": "Stanje",
         "actions": "Dejanja",
         "details": "Podrobnosti",
         "evaluating": "Vrednotenje...",
+        "queue": {
+            "position": "{position}. mesto v čakalni vrsti",
+            "positionWithWait": "{position}. mesto v čakalni vrsti · {wait}",
+            "newSubmission": "Čakalna vrsta za vrednotenje: {wait}",
+            "newSubmissionWaiting": "Čakalna vrsta za vrednotenje: {count, plural, one {# oddaja čaka} two {# oddaji čakata} few {# oddaje čakajo} other {# oddaj čaka}}",
+            "wait": {
+                "seconds": "približno {count, plural, one {# sekunda} two {# sekundi} few {# sekunde} other {# sekund}}",
+                "minutes": "približno {count, plural, one {# minuta} two {# minuti} few {# minute} other {# minut}}",
+                "overHour": "več kot ena ura"
+            }
+        },
         "files": "Datoteke",
         "downloadFiles": "Prenesi datoteke naloge",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Povezovanje te naloge…",
             "creatingNotebook": "Ustvarjanje vašega zasebnega zvezka…",
             "openingColab": "Odpiranje Google Colab…",
-            "googleAccountHint": "Google vas bo ob prvi uporabi morda pozval, da izberete račun.",
-            "configurationUnavailable": "Zagon z enim klikom trenutno ni na voljo; uporabite spodnjo ročno možnost.",
+            "googleAccountHint": "Google vas bo morda pozval, da izberete račun.",
+            "configurationUnavailable": "Odpiranje prek storitve Google Drive trenutno ni na voljo. Uporabite spodnjo začasno kodo.",
             "privacyNote": "MLCompete lahko dostopa samo do zvezka, ki ga ustvari v vašem Google Drive, ne pa do drugih datotek.",
             "manualTitle": "Se ne odpre? Uporabite začasno kodo",
             "manualDescription": "Tukaj ustvarite kodo, odprite javni zvezek in jo vnesite, ko jo zahteva prva celica.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Oddaj rešitev",
         "submitSolutionsRemaining": "Preostale oddaje {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Oddaje se zaprejo ob {time} po romunskem času.",
+            "closed": "Oddaje so se zaprle ob {time} po romunskem času. V zadnjih petih minutah kroga se rešitve ne sprejemajo."
+        },
         "submitSolutionDesc": "Ročno naložite datoteko z rezultati. Priložite lahko tudi izvorno kodo.",
         "submitSolutionAndSourceCodeDesc": "Ročno naložite datoteko z rezultati in izvorno kodo.",
         "submissionFile": "Datoteka oddaje",
@@ -496,9 +710,35 @@
         "loginToSubmit": "Prijavite se za nalaganje oddaje.",
         "loginForUpload": "Prijavite se za nalaganje",
         "uploadAndEvaluate": "Pošlji v ocenjevanje",
+        "precheck": {
+            "checking": "Preverjanje datoteke…",
+            "title": "V datoteki smo našli težave",
+            "hint": "Odpravite jih in znova izberite datoteko. Če ste prepričani, da je v redu, jo lahko vseeno oddate.",
+            "submitAnyway": "Vseeno oddaj",
+            "issues": {
+                "spreadsheet": "To je videti kot datoteka Excel. Tabelo shranite kot CSV, na primer z df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Datoteka ni shranjena v kodiranju UTF-8. Shranite jo kot „CSV UTF-8“ ali jo zapišite s knjižnico pandas.",
+                "notZip": "Datoteka ni arhiv ZIP.",
+                "notNpy": "Datoteka ni datoteka NumPy .npy. Shranite jo z np.save('submission.npy', predictions).",
+                "invalidJson": "Datoteka ni veljaven JSON.",
+                "noRows": "Datoteka nima nobene vrstice z napovedmi.",
+                "semicolonDelimiter": "Stolpci so ločeni s „;“ ali tabulatorji. Uporabite vejice, na primer z df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Prva vrstica vsebuje vrednosti, ne imen stolpcev. Dodajte vrstico z imeni stolpcev.",
+                "indexColumn": "Prvi stolpec ({column}) je videti kot indeks iz knjižnice pandas. Datoteko zapišite z index=False.",
+                "duplicateColumns": "Stolpec „{column}“ se pojavi dvakrat.",
+                "raggedRow": "Število vrednosti v vrstici {row} je {actual} namesto {expected}.",
+                "missingIdColumn": "Manjka stolpec z ID-ji „{column}“.",
+                "duplicateIds": "ID {id} se pojavi več kot enkrat.",
+                "rowCount": "Datoteka ima {actual, plural, one {# vrstico z napovedmi} two {# vrstici z napovedmi} few {# vrstice z napovedmi} other {# vrstic z napovedmi}}, naloga pa jih pričakuje {expected, number}.",
+                "missingIds": "{count, plural, one {Manjka # testni ID} two {Manjkata # testna ID-ja} few {Manjkajo # testni ID-ji} other {Manjka # testnih ID-jev}}, na primer {examples}.",
+                "unknownIds": "{count, plural, one {# ID ni} two {# ID-ja nista} few {# ID-ji niso} other {# ID-jev ni}} v testni množici, na primer {examples}. Ste napovedovali za train.csv?",
+                "emptyValues": "{count, plural, one {Manjka # vrednost} two {Manjkata # vrednosti} few {Manjkajo # vrednosti} other {Manjka # vrednosti}} (prva v vrstici {row}).",
+                "wrongExtension": "Naloga pričakuje datoteko .{expected}, izbrana datoteka pa je .{actual}."
+            }
+        },
         "uploading": "Nalaganje...",
         "uploadFailed": "Nalaganje ni uspelo",
-        "info": "Info",
+        "info": "Informacije",
         "top": "Najboljši",
         "saveSelection": "Shrani izbor",
         "savingSelection": "Shranjevanje...",
@@ -509,6 +749,7 @@
             "reload": "Osveži stran"
         },
         "selectionDetails": "Izberite do {selectionLimit} oddaj za končno lestvico tekmovanja — {selectedSubmissions}/{selectionLimit} izbranih",
+        "competitionSubmissionAlert": "Ne pozabite izbrati svojih najboljših oddaj za končno lestvico tekmovanja!",
         "backToCompetition": "Nazaj na {competitionName}",
         "competition": "Tekmovanje: {competitionName}",
         "competitionEnded": "Tekmovanje končano",
@@ -517,7 +758,34 @@
         "of": "od",
         "previousPage": "Prejšnja stran",
         "nextPage": "Naslednja stran",
-        "competitionSubmissionAlert": "Ne pozabite izbrati svojih najboljših oddaj za končno lestvico tekmovanja!"
+        "contribution": {
+            "headerAction": "Imate idejo? Predlagajte nalogo",
+            "eyebrow": "Prispevajte k zbirki nalog",
+            "title": "Ustvarite izziv, ki bi ga sami radi rešili",
+            "description": "V zasebnem osnutku združite besedilo naloge, podatke, ocenjevalnik in način točkovanja. Če bo predlog sprejet, bo objavljena naloga pripisana vam in se bo prikazala na vašem profilu.",
+            "reviewNote": "Vaš osnutek in ocenjevalnik ostaneta zasebna, medtem ko ekipa platforme preverja varnost, jasnost in točkovanje.",
+            "primaryAction": "Začni predlog naloge",
+            "guideAction": "Preberi vodnik za ocenjevalnik"
+        },
+        "proposeProblem": "Predlagaj nalogo",
+        "categoryNames": {
+            "imageClassification": "Klasifikacija slik",
+            "textClassification": "Klasifikacija besedil",
+            "structuredData": "ML na strukturiranih podatkih",
+            "imageProcessing": "Obdelava slik",
+            "unsupervisedLearning": "Nenadzorovano učenje"
+        },
+        "quickActions": {
+            "label": "Dejanja za nalogo",
+            "download": "Prenesi",
+            "submit": "Oddaj",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Začnite tukaj",
+            "description": "Lahke naloge, primerne za prvo oddajo.",
+            "viewAll": "Vse lahke naloge"
+        }
     },
     "difficulty": {
         "easy": "Lahko",
@@ -575,6 +843,22 @@
             "noDataDescription": "Še ni držav z udeleženci",
             "errorTitle": "Ni mogoče naložiti uvrstitve",
             "errorMessage": "Ni mogoče naložiti uvrstitve držav. Poskusite znova."
+        },
+        "rating": "Rating",
+        "sortByRating": "Razvrsti po ratingu",
+        "sortByScore": "Razvrsti po rezultatu",
+        "scope": {
+            "ariaLabel": "Obdobje lestvice",
+            "all": "Ves čas",
+            "season": "Sezona {season}",
+            "seasonHint": "Točke, zbrane od 1. septembra, po enakih pravilih kot na lestvici vseh časov."
+        },
+        "seasonSection": {
+            "title": "Lestvica sezone {season}",
+            "institutionDescription": "Učenci te šole, razvrščeni po točkah, zbranih od 1. septembra.",
+            "countyDescription": "Učenci iz te občine, razvrščeni po točkah, zbranih od 1. septembra.",
+            "empty": "Tukaj v tej sezoni še nihče nima točk.",
+            "error": "Lestvice sezone nismo mogli naložiti."
         }
     },
     "profile": {
@@ -595,7 +879,7 @@
         "date": "Datum",
         "score": "Delni rezultat",
         "finalScore": "Končni rezultat",
-        "status": "Status",
+        "status": "Stanje",
         "country": "Država",
         "customCountry": "Prilagojena država",
         "institutionCountry": "Država institucije",
@@ -608,7 +892,22 @@
         "privateTitle": "Zasebni profil",
         "privateDescription": "Ta uporabnik je nastavil svoj profil kot zaseben. Ogledate si lahko samo javne profile.",
         "viewLeaderboardCta": "Ogled lestvice",
-        "goHome": "Pojdi na domačo stran"
+        "goHome": "Pojdi na domačo stran",
+        "publishedProblems": {
+            "eyebrow": "Avtorstvo nalog",
+            "title": "Objavljene naloge",
+            "description": "Javne naloge na MLCompete, pri katerih je ta uporabnik naveden kot avtor.",
+            "count": "{count, plural, =0 {Ni objavljenih nalog} =1 {# objavljena naloga} one {# objavljena naloga} two {# objavljeni nalogi} few {# objavljene naloge} other {# objavljenih nalog}}",
+            "countUnavailable": "Število ni na voljo",
+            "listLabel": "Objavljene naloge tega avtorja",
+            "openProblem": "Odpri nalogo {title}",
+            "emptyTitle": "Še ni objavljenih nalog",
+            "emptyDescription": "Naloge, pripisane temu avtorju, bodo navedene tukaj, ko bodo javne.",
+            "errorTitle": "Objavljenih nalog ni bilo mogoče naložiti",
+            "errorDescription": "Ta profil je še vedno na voljo. Poskusite znova naložiti seznam njegovih nalog.",
+            "retry": "Poskusite znova"
+        },
+        "metadataFallbackDescription": "Uporabniški profil na platformi MLCompete."
     },
     "settings": {
         "title": "Nastavitve",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Naredite svojo e-pošto vidno drugim uporabnikom",
         "publicName": "Javno ime",
         "publicNameDesc": "Naredite svoje ime in priimek vidna drugim uporabnikom",
+        "practice": {
+            "title": "Vaš ritem vadbe",
+            "description": "Tedenski povzetek po e-pošti, povzetek po vsakem krogu in niz, ki ga spremljate na plošči Danes.",
+            "loading": "Nalaganje…",
+            "loadError": "Vaših nastavitev nismo mogli naložiti. Znova naložite stran.",
+            "digestLabel": "Tedenski povzetek po e-pošti",
+            "digestDescription": "V nedeljo popoldne: nove naloge, krogi v naslednjih dveh tednih in vaš napredek. Kadar koli ga lahko izklopite, tukaj ali prek povezave v e-poštnem sporočilu.",
+            "digestUnavailable": "Tedenski povzetek trenutno ni na voljo.",
+            "digestUnder16": "Če ste mlajši od 16 let, ga vklopite le s soglasjem staršev.",
+            "recapLabel": "Povzetek po e-pošti po vsakem krogu",
+            "recapDescription": "Ko so rezultati kroga, v katerem ste sodelovali, dokončni, prejmete e-poštno sporočilo s svojo uvrstitvijo in rezultatom, spremembo ratinga ter povezavami na stran kroga s končno lestvico in nalogami. Kadar koli ga lahko izklopite, tukaj ali prek povezave v e-poštnem sporočilu.",
+            "streakLabel": "Kako se šteje vaš niz",
+            "streakDescription": "Zaporedni dnevi z vsaj eno ovrednoteno oddajo ali zaporedni tedni, od ponedeljka do nedelje, z vsaj eno oddajo.",
+            "streak": {
+                "DAILY": {
+                    "label": "Dnevni",
+                    "hint": "Oddaja vsak dan"
+                },
+                "WEEKLY": {
+                    "label": "Tedenski",
+                    "hint": "Ena naloga na teden"
+                }
+            },
+            "saving": "Shranjevanje…",
+            "saved": "Shranjeno.",
+            "saveError": "Tega nismo mogli shraniti. Poskusite znova."
+        },
+        "emailVisibility": {
+            "title": "E-pošta na vašem profilu",
+            "description": "Vaš e-poštni naslov je privzeto skrit pred drugimi uporabniki. To možnost vklopite le, če želite, da osebe, ki odprejo vaš profil, vidijo kontaktni naslov.",
+            "switchLabel": "Prikaži e-poštni naslov na mojem profilu",
+            "switchDescription": "Privzeto izklopljeno. Kadar koli lahko izklopite.",
+            "chooseLabel": "Kateri naslov naj vidijo drugi?",
+            "accountOption": "E-poštni naslov mojega računa",
+            "accountOptionHint": "Naslov, s katerim se prijavljate: {email}",
+            "customOption": "Drug naslov",
+            "customLabel": "Kontaktni naslov",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "Na ta naslov pošljemo potrditveno povezavo. Prikaže se šele, ko ga potrdite iz tega e-poštnega predala.",
+            "invalidAddress": "Vnesite veljaven e-poštni naslov z največ 254 znaki.",
+            "save": "Shrani vidnost e-pošte",
+            "saving": "Shranjevanje...",
+            "saved": "Shranjeno",
+            "statusHidden": "Skrito. Drugi uporabniki na vašem profilu ne vidijo nobenega e-poštnega naslova.",
+            "statusShown": "Vidno na vašem profilu: {email}",
+            "statusPending": "Čaka na potrditev. Na {email} smo poslali povezavo; dokler ni potrjena, se ne prikaže nič.",
+            "enabledSince": "Vklopljeno od {date}",
+            "resend": "Znova pošlji povezavo",
+            "resent": "Poslali smo novo potrditveno povezavo.",
+            "tooSoon": "Počakajte minuto, preden pošljete novo e-poštno sporočilo.",
+            "saveError": "Vidnosti e-pošte ni bilo mogoče shraniti. Poskusite znova."
+        },
         "consentGeneralAnouncements": "Splošne objave",
         "consentGeneralAnouncementsDesc": "Prejemajte e-poštna obvestila o splošnih objavah platforme",
         "consentOlympiadAnouncements": "Objave o olimpijadi",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Posodobi nastavitve zasebnosti",
         "appearanceSettings": "Videz",
         "appearanceSettingsDesc": "Prilagodite videz in obnašanje platforme.",
+        "appearanceMenuLabel": "Nastavitve videza",
+        "interfaceStyleLabel": "Slog platforme",
+        "interfaceStyleDescription": "Izberite vizualni slog, ki se uporablja v celotnem MLCompete. Vaša izbira se shrani v vaš račun in vas spremlja na vseh napravah.",
+        "oniaV2Name": "ONIA v2 · Privzeto",
+        "oniaV2Description": "Trenutni slog, ki spominja na tekmovalni zvezek, z ostro geometrijo in izrazitimi vijoličnimi poudarki.",
+        "oniaV1Name": "ONIA v1 · Klasično",
+        "oniaV1Description": "Znani slog izpred prenove leta 2026, z zaobljenimi površinami in modro-vijoličnimi poudarki.",
+        "colorModeLabel": "Barvni način",
+        "colorModeDescription": "Izberite, kako se uporabljajo svetle in temne barve. Trenutni način: {mode}",
+        "appearanceSaving": "Shranjevanje te izbire v vaš račun…",
+        "appearanceSaved": "Shranjeno v vaš račun. Ta videz bo uporabljen tudi na vaših drugih napravah.",
+        "appearanceSaveError": "Te izbire nismo mogli shraniti. Obnovljen je bil vaš nazadnje shranjeni videz.",
         "themeLabel": "Tema",
         "themeDesc": "Izberite želeno temo. Trenutna tema: {theme}",
         "themeLight": "Svetla",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Predlog:",
         "usernameInvalid": "Uporabniško ime lahko vsebuje samo male črke, številke in vezaje. Predlog: {suggestion}",
         "clearCountry": "Počisti državo",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Želite odstraniti avatar?",
+        "removeAvatarDescription": "Vaš trenutni avatar bo odstranjen. Drugo sliko lahko naložite kadar koli.",
+        "removeAvatarConfirm": "Odstrani avatar",
+        "unsavedChangesTitle": "Želite zavreči neshranjene spremembe?",
+        "unsavedChangesDescription": "Spremembe v tem razdelku nastavitev niso bile shranjene.",
+        "keepEditing": "Nadaljujte z urejanjem",
+        "discardChanges": "Zavrzi spremembe",
+        "avatarZoom": "Povečava",
+        "avatarPreview": "Predogled avatarja",
+        "avatarPosition": "Položaj slike",
+        "avatarMoveUp": "Premakni sliko navzgor",
+        "avatarMoveDown": "Premakni sliko navzdol",
+        "avatarMoveLeft": "Premakni sliko levo",
+        "avatarMoveRight": "Premakni sliko desno",
+        "avatarResetPosition": "Ponastavi položaj",
+        "avatarInvalidType": "Izberite sliko v obliki PNG, JPG ali WebP.",
+        "avatarTooLarge": "Slika je lahko velika največ {size} MB.",
+        "avatarLoadError": "Slike ni bilo mogoče naložiti. Izberite drugo datoteko."
     },
     "auth": {
         "signingIn": "Prijava poteka",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Dostop onemogočen",
         "accessDisabledDesc": "Vaš dostop do tekmovanja {competition} je onemogočen.",
         "accessDisabledMessage": "{name}, vaš račun je označen kot onemogočen za to tekmovanje. Če menite, da gre za napako, se obrnite na organizatorje.",
+        "unsubscribe": {
+            "title": "Odjava od e-poštnih sporočil",
+            "description": "Potrdite, da teh e-poštnih sporočil ne želite več prejemati.",
+            "question": "Ne želite več prejemati {topic}?",
+            "questionUnknown": "Ne želite več prejemati teh e-poštnih sporočil?",
+            "topic": {
+                "DIGEST": "tedenskega povzetka",
+                "GENERAL": "splošnih obvestil MLCompete",
+                "OLYMPIAD": "obvestil o olimpijadi",
+                "RECAP": "povzetkov po krogih",
+                "ALL": "e-novic MLCompete"
+            },
+            "serviceNote": "Še vedno boste prejemali e-poštna sporočila o svojem računu in opomnike za kroge, ki ste se jim pridružili.",
+            "confirm": "Da, odjavi me",
+            "working": "Odjavljanje…",
+            "keep": "Ne, obdrži jih",
+            "invalid": "Ta povezava ne deluje več: morda je potekla ali pa je bila kopirana le delno. E-poštna sporočila lahko izklopite v nastavitvah, ko se prijavite.",
+            "error": "Odjave nismo mogli dokončati. Poskusite znova čez nekaj minut.",
+            "settings": "Pojdi na nastavitve"
+        },
         "unsubscribeSuccess": {
             "title": "Odjava uspela",
             "description": "Uspešno ste se odjavili z našega seznama prejemnikov.",
             "message": "Žal nam je, da odhajate. Če si premislite, se lahko kadar koli ponovno naročite v nastavitvah svojega profila.",
             "goHome": "Pojdi na začetno stran"
+        },
+        "signInPage": {
+            "eyebrow": "Varen dostop",
+            "title": "Prijava",
+            "description": "Varno se prijavite in nadaljujte natanko tam, kjer ste na platformi ostali.",
+            "secureTitle": "Ena prijava. Vse vaše učenje.",
+            "secureDescription": "Vaše naloge, tekmovanja in napredek ostanejo povezani z istim računom.",
+            "errorTitle": "Prijave ni bilo mogoče dokončati",
+            "errorDescription": "Povezava s ponudnikom identitete je bila prekinjena. Varno lahko poskusite znova.",
+            "deniedDescription": "Dostop je bil preklican ali zavrnjen. Poskusite znova, ko boste pripravljeni.",
+            "noProviderTitle": "Storitev za prijavo ni na voljo",
+            "noProviderDescription": "Trenutno ni nastavljen noben ponudnik avtentikacije. Poskusite znova čez nekaj trenutkov.",
+            "destination": "Po prijavi"
+        },
+        "signOutPage": {
+            "eyebrow": "Seja",
+            "description": "Zapiramo tako lokalno sejo kot sejo pri ponudniku identitete.",
+            "inProgress": "Odjava poteka",
+            "inProgressDescription": "Varno vas bomo vrnili na domačo stran platforme.",
+            "errorTitle": "Odjave ni bilo mogoče dokončati",
+            "errorDescription": "Seja ni bila v celoti zaprta. Poskusite znova, da se zagotovo odjavite."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Uvrstitev {rank}: {username} z {score} točkami",
         "currentLanguage": "Trenutni jezik: {language}",
         "languageOptions": "Možnosti jezika",
-        "highlightedCompetition": "Izpostavljeno tekmovanje"
+        "highlightedCompetition": "Izpostavljeno tekmovanje",
+        "bestScoreLabel": "Vaš najboljši rezultat: {score}",
+        "bestScoreNone": "Vaš najboljši rezultat: še ni poskušeno"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Prišlo je do težave z vašo oddajo",
         "uploadSuccess": "Oddaja uspešno naložena.",
         "uploadError": "Napaka pri nalaganju oddaje.",
+        "sebRequired": "To tekmovanje zahteva Safe Exam Browser. Prenesite konfiguracijsko datoteko SEB in oddajte iz brskalnika SEB.",
+        "sebVerificationFailed": "Preverjanje Safe Exam Browser ni uspelo. Prepričajte se, da uporabljate pravilno konfiguracijo SEB za to tekmovanje.",
         "close": "Zapri",
         "submissionId": "ID oddaje",
         "submittedAt": "Oddano"
@@ -786,7 +1194,7 @@
     "submissionDetails": {
         "title": "Podrobnosti oddaje",
         "submissionId": "ID oddaje",
-        "status": "Status",
+        "status": "Stanje",
         "score": "Delni rezultat",
         "finalScore": "Končni rezultat",
         "metric": "Delna metrika",
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Prenesi oddajo",
         "downloadSource": "Prenesi izvorno kodo",
         "evaluationMessage": "Sporočilo vrednotenja",
+        "hints": {
+            "title": "Kaj to pomeni in kako to popraviti",
+            "indexColumn": "Datoteka vsebuje indeks iz knjižnice pandas („Unnamed: 0“). Zapišite jo z index=False.",
+            "missingColumn": "Ocenjevalnik ne najde stolpca „{column}“. Preverite imena stolpcev v besedilu naloge ali v vzorčni datoteki.",
+            "emptyFile": "Ocenjevalnik v datoteki ni našel nobene napovedi. Preverite, ali ste napovedi shranili, preden ste datoteko naložili.",
+            "encoding": "Datoteka ni v kodiranju UTF-8. Shranite jo kot „CSV UTF-8“ ali jo zapišite s knjižnico pandas.",
+            "tooLarge": "Datoteka je prevelika. Oddajte samo stolpce, ki jih zahteva besedilo naloge.",
+            "zip": "Arhiv ZIP je prazen ali poškodovan. Ustvarite ga znova z datotekami, ki jih zahteva besedilo naloge.",
+            "csvFormat": "Datoteke ni mogoče prebrati kot CSV: nekatere vrstice imajo drugačno število stolpcev. Preverite ločilo (vejico) in narekovaje.",
+            "nonNumeric": "Stolpec, ki mora vsebovati števila, vsebuje besedilo. Preverite, ali so vrednosti v zahtevani obliki in ali katera manjka.",
+            "rowCount": "Število napovedi se ne ujema s testno množico. Oddajte po eno napoved za vsako vrstico testne datoteke.",
+            "nan": "Datoteka vsebuje manjkajoče vrednosti (NaN). Izpolnite jih pred oddajo.",
+            "duplicates": "Nekateri ID-ji se pojavijo več kot enkrat. Za vsak ID ohranite le eno vrstico.",
+            "timeout": "Vrednotenje je trajalo predolgo. Poskusite znova, in če se to ponovi, vprašajte v razdelku z vprašanji pri nalogi."
+        },
         "stdout": "Standardni izhod",
         "stderr": "Standardna napaka",
         "noOutput": "Ni izhoda",
@@ -843,7 +1266,8 @@
         "customize": "Prilagodi",
         "savePreferences": "Shrani nastavitve",
         "privacyPolicy": "Pravilnik o zasebnosti",
-        "learnMore": "Izvedite več o tem, kako uporabljamo piškotke"
+        "learnMore": "Izvedite več o tem, kako uporabljamo piškotke",
+        "eyebrow": "MLCompete / Zasebnost"
     },
     "admin": {
         "userCountry": "Država uporabnika",
@@ -1038,6 +1462,38 @@
             "starts": "Začne se",
             "ends": "Konča se"
         },
+        "hybrid": {
+            "entryCheck": "Preglejte pogoje za vstop na tekmovanje",
+            "format": "Teoretični test + projekt",
+            "theory": "Teoretični test",
+            "project": "Projekt",
+            "theoryReceived": "Vaši končni odgovori so bili prejeti.",
+            "theoryMissing": "Oddan ni bil noben odgovor.",
+            "theoryInstructions": "Za vsako vprašanje izberite en odgovor. Test lahko oddate samo enkrat. Ob oddaji so vaši odgovori dokončni.",
+            "points": "{value, plural, one {# točka} two {# točki} few {# točke} other {# točk}}",
+            "evaluationCriteria": "Merila za ocenjevanje projekta",
+            "maximum": "Največje število točk: {maximum}.",
+            "submitTheory": "Oddaj končne odgovore",
+            "submitting": "Oddajanje…",
+            "score": "Rezultat: {score} / {maximum}",
+            "projectReceived": "Oddana datoteka: {filename}",
+            "projectMissing": "Oddan ni bil noben projekt.",
+            "fileLabel": "Datoteka projekta",
+            "fileHelp": "Projekt naložite kot datoteko ZIP ali PDF (do 20 MiB). Zamenjate jo lahko do zaprtja tekmovanja.",
+            "replaceProject": "Zamenjaj oddano datoteko",
+            "uploadProject": "Oddaj projekt",
+            "uploading": "Nalaganje…",
+            "feedback": "Povratne informacije žirije",
+            "unavailable": "Organizatorji še niso objavili testa in navodil za projekt.",
+            "denied": "Trenutno nimate dostopa do teh gradiv.",
+            "failed": "Zahteve ni bilo mogoče dokončati. Osvežite stanje oddaje in poskusite znova.",
+            "fileError": "Izberite neprazno datoteko ZIP ali PDF velikosti do 20 MiB.",
+            "conflict": "Stanje vaše oddaje se je spremenilo. Osvežite ga, preden poskusite znova."
+        },
+        "scoring": {
+            "visible": "Končni rezultati so vidni",
+            "visibleDescription": "Končni rezultati in končne lestvice so vidni ves čas tega tekmovanja."
+        },
         "details": {
             "join": "Pridruži se tekmovanju",
             "joinedBadge": "Pridruženo",
@@ -1051,19 +1507,39 @@
             "leaveSuccess": "Uspešno ste zapustili tekmovanje",
             "leaveFailed": "Ni mogoče zapustiti tekmovanja. Poskusite znova.",
             "shareCompetition": "Deli tekmovanje",
+            "addToCalendar": "Dodaj v koledar",
             "linkCopied": "Povezava tekmovanja kopirana v odložišče",
             "copyFailed": "Ni mogoče kopirati povezave",
+            "dnsBlocking": {
+                "title": "Omejitve interneta so aktivne",
+                "description": "To tekmovanje uporablja blokiranje DNS, ki dostop do interneta omeji samo na dovoljena spletna mesta. Vaš dostop do interneta je trenutno omejen.",
+                "recoveryTitle": "⚠️ Pomembno: obnovitev dostopa do interneta",
+                "recoveryDescription": "Če imate po koncu tekmovanja težave z internetno povezavo, preprosto znova odprite aplikacijo MLCompete Companion. Ta bo samodejno obnovila vaš običajni dostop do interneta."
+            },
             "tabs": {
+                "hybrid": "Test in projekt",
                 "description": "Opis",
                 "rules": "Pravila",
                 "problems": "Naloge",
                 "partial": "Delna lestvica",
                 "final": "Končna lestvica",
                 "editorial": "Rešitve",
+                "recording": "Posnetek",
                 "finish": "Zaključi",
                 "diplomas": "Diplome"
             },
+            "recording": {
+                "title": "Povezava do posnetka",
+                "description": "To tekmovanje zahteva, da navedete povezavo do posnetka svoje delovne seje.",
+                "linkLabel": "Povezava do posnetka (npr. Google Drive, YouTube ipd.)",
+                "saveButton": "Shrani povezavo",
+                "saveSuccess": "Povezava do posnetka je uspešno shranjena",
+                "saveError": "Povezave do posnetka ni bilo mogoče shraniti"
+            },
+            "hybridCountdown": "Preostalo je manj kot 10 minut. Preverite, ali ste oddali test in projekt.",
             "finishEarly": {
+                "hybridDescription": "S predčasnim zaključkom se zaprejo vaš test, nalaganje projekta in oddaje praktičnih nalog. Preverite, ali ste oddali vse svoje delo.",
+                "hybridConfirm": "Želite zdaj zaključiti sodelovanje? Svoje delo si boste lahko znova ogledali po koncu tekmovanja.",
                 "title": "Zaključi tekmovanje predčasno",
                 "description": "Če ste rešili vse naloge in želite zaključiti sejo, lahko to storite tukaj. Ko zaključite, ne boste več mogli oddajati rešitev ali si ogledovati nalog do konca tekmovanja.",
                 "button": "Zaključi tekmovanje predčasno",
@@ -1077,34 +1553,38 @@
             "timerLabel": "Preostali čas: {days} dni, {hours} ur, {minutes} minut, {seconds} sekund",
             "timerDays": "d",
             "timerEndsIn": "Konča se čez",
+            "countdownAlert": "Preostalo je manj kot 10 minut! Ne pozabite izbrati svojih najboljših oddaj za končno lestvico tekmovanja!",
+            "finishTabAlert": "Ne pozabite izbrati svojih najboljših oddaj za končno lestvico tekmovanja!",
             "problemsRefreshed": "Težave so bile uspešno osvežene",
             "refreshFailed": "Osveževanje težav ni uspelo",
             "problemsHiddenTitle": "Skrite težave",
+            "participantFinishedTitle": "Tekmovanje končano",
             "missingRequiredFieldsMessage": "Za ogled težav morate izpolniti vsa obvezna polja.",
             "anticheatSessionNotOkMessage": "Prišlo je do težave z vašo sejo proti goljufanju. Prepričajte se, da deluje pravilno.",
-            "sessionNotOkMessage": "Trenutna seja ni pooblaščena za tekmovanje. Obrnite se na tehnično komisijo.",
             "competitionFinishedMessage": "Odločili ste se za predčasen zaključili tekmovanja. Naloge bodo ponovno na voljo po njegovem zaključku.",
-            "refreshProblems": "Osveži težave",
+            "sessionNotOkMessage": "Trenutna seja ni pooblaščena za tekmovanje. Obrnite se na tehnično komisijo.",
+            "refreshProblems": "Osveži naloge",
             "submissionSelection": {
-                "alert": "Opozorilo: Za vsako nalogo morate izbrati največ {count} oddaj, da bodo upoštevane v končni uvrstitvi. To izbiro lahko opravite tolikokrat, kot želite.",
+                "alert": "Opozorilo: Za vsako nalogo morate izbrati največ {count} oddaj, da bodo upoštevane v končni uvrstitvi. To izbiro lahko opravite tolikokrat, kot želite. Upoštevajte, da v zadnjih 5 minutah tekmovanja ni mogoče pošiljati novih oddaj, izbirate lahko le med že obstoječimi oddajami.",
                 "acknowledge": "Razumem",
                 "confirmTitle": "Potrditev seznanitve",
                 "confirmDescription": "Ali potrjujete, da razumete, da morate ročno izbrati oddaje za vsako nalogo?",
                 "confirmButton": "Potrdi",
                 "cancelButton": "Prekliči",
+                "participantId": "ID udeleženca",
+                "participantIdPlaceholder": "Vnesite svoj ID udeleženca",
+                "password": "Geslo za dostop do nalog",
+                "passwordPlaceholder": "Vnesite geslo za dostop do nalog",
                 "modalTitle": "Preverite izbiro svojih oddaj",
                 "modalDescription": "Tekmovanje se je končalo. Preverite, ali ste izbrali najboljše oddaje za vsako težavo. Te bodo uporabljene za končno lestvico.",
                 "noSubmissionsSelected": "Za to težavo ni izbrana nobena oddaja!",
                 "reminderToSelect": "Izberete lahko še {count} oddaj."
             },
-            "countdownAlert": "Preostalo je manj kot 10 minut! Ne pozabite izbrati svojih najboljših oddaj za končno lestvico tekmovanja!",
-            "finishTabAlert": "Ne pozabite izbrati svojih najboljših oddaj za končno lestvico tekmovanja!",
             "diplomas": {
                 "title": "Diplome",
                 "description": "Vaša diploma o udeležbi je pripravljena na prenos.",
                 "downloadButton": "Prenesi diplomo"
-            },
-            "participantFinishedTitle": "Tekmovanje končano"
+            }
         },
         "home": {
             "title": "Najnovejša tekmovanja",
@@ -1112,9 +1592,78 @@
             "viewAll": "Ogled vseh tekmovanj"
         }
     },
+    "competitionMode": {
+        "title": "Sodelujete v krogu v tekmovalnem načinu",
+        "badge": "V živo",
+        "description": "Do konca kroga je vadba za vas zaprta, ker sodelujete v krogu, ki poteka v tekmovalnem načinu. Ko se krog konča, je spet vse na voljo.",
+        "closedLabel": "Do takrat za vas zaprto",
+        "closed": {
+            "problems": "Naloge",
+            "path": "Pot ONIA",
+            "theory": "Teorija",
+            "editorials": "Rešitve nalog",
+            "articles": "Članki"
+        },
+        "open": "Vaš krog in stran s tekmovanji ostaneta odprta.",
+        "visitor": {
+            "title": "Platforma je v tekmovalnem načinu",
+            "description": "Krog poteka v tekmovalnem načinu, zato je vadba zaprta do njegovega konca. Ko se krog konča, je spet vse na voljo.",
+            "closedLabel": "Do takrat zaprto",
+            "open": "Stran s tekmovanji ostane odprta."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Serija tekmovanj",
+        "metadataDescription": "Spremljajte vse dogodke in rezultate v seriji {name}.",
+        "modes": {
+            "multiRound": "Več krogov",
+            "divisions": "Divizije"
+        },
+        "tabs": {
+            "overview": "Pregled",
+            "children": "Krogi in divizije",
+            "combined": "Skupna lestvica"
+        },
+        "period": "Celotno obdobje",
+        "periodHint": "Izračunano samodejno od najzgodnejšega začetka do najpoznejšega konca dogodkov.",
+        "starts": "Začne se",
+        "ends": "Konča se",
+        "events": "{count, plural, one {# dogodek} two {# dogodka} few {# dogodki} other {# dogodkov}}",
+        "problems": "{count, plural, one {# naloga} two {# nalogi} few {# naloge} other {# nalog}}",
+        "roundLabel": "{number}. krog",
+        "divisionLabel": "{number}. divizija",
+        "childrenTitle": "Razpored tekmovanja",
+        "childrenMultiRoundDescription": "Vsak krog ima svoj datum in uro. Odprite ga, da se pridružite, rešujete njegove naloge ali si ogledate njegovo lestvico.",
+        "childrenDivisionsDescription": "Izberite divizijo, ki velja za vas. Vsaka divizija ima svoje tekmovanje in lestvico.",
+        "viewCompetition": "Odpri tekmovanje",
+        "viewLeaderboard": "Ogled lestvice",
+        "openSeries": "Odpri serijo tekmovanj {name}",
+        "combinedTitle": "Skupna lestvica",
+        "combinedDescription": "Skupni seštevki na podlagi rezultatov, ki so trenutno vidni v posameznih krogih, z razčlenitvijo po krogih in nalogah.",
+        "childLeaderboardsTitle": "Lestvice dogodkov",
+        "childLeaderboardsDescription": "Hiter pregled vsakega dogodka. Za celotno razvrstitev odprite tekmovanje.",
+        "rank": "Uvrstitev",
+        "participant": "Udeleženec",
+        "total": "Skupaj",
+        "roundTotals": "Seštevki krogov",
+        "problemScores": "Rezultati nalog",
+        "noResults": "Rezultati še niso bili objavljeni.",
+        "unavailable": "Skupna lestvica še ni na voljo.",
+        "errorTitle": "Te serije tekmovanj ni bilo mogoče naložiti",
+        "errorDescription": "Serija je morda začasno nedosegljiva. Poskusite znova.",
+        "retry": "Poskusite znova",
+        "loading": "Nalaganje serije tekmovanj",
+        "childBanner": {
+            "round": "{number}. krog",
+            "division": "{number}. divizija",
+            "backToSeries": "Nazaj na {name}"
+        }
+    },
     "roadmap": {
-        "title": "Učni načrt",
-        "description": "Koraki, ki jih morate slediti za pripravo na tekmovanja iz strojnega učenja"
+        "title": "Vaša pot do ONIA",
+        "description": "Dokument iz knjižnice Poti ONIA: učni načrt, tečaji, vodiči, rešitve nalog in gradiva državne reprezentance.",
+        "lessonDescription": "Lekcija iz načrta učenja MLCompete za olimpijado iz umetne inteligence.",
+        "lessonKeywords": "strojno učenje, umetna inteligenca, olimpijada iz umetne inteligence, načrt učenja"
     },
     "myQuestions": {
         "title": "Moja vprašanja",
@@ -1175,6 +1724,15 @@
                 "lastName": "Priimek",
                 "bio": "Biografija / O meni",
                 "location": "Lokacija"
+            },
+            "validation": {
+                "required": "Izpolnite polje „{field}“.",
+                "usernameTooShort": "Uporabniško ime mora imeti vsaj {min, plural, one {# znak} two {# znaka} few {# znake} other {# znakov}}.",
+                "usernameTooLong": "Uporabniško ime ima lahko največ {max, plural, one {# znak} two {# znaka} few {# znake} other {# znakov}}.",
+                "firstNameTooLong": "Ime ima lahko največ {max, plural, one {# znak} two {# znaka} few {# znake} other {# znakov}}.",
+                "lastNameTooLong": "Priimek ima lahko največ {max, plural, one {# znak} two {# znaka} few {# znake} other {# znakov}}.",
+                "bioTooLong": "Biografija ima lahko največ {max, plural, one {# znak} two {# znaka} few {# znake} other {# znakov}}.",
+                "locationTooLong": "Lokacija ima lahko največ {max, plural, one {# znak} two {# znaka} few {# znake} other {# znakov}}."
             }
         },
         "institutionSelection": {
@@ -1211,7 +1769,37 @@
                 "liceu": "Srednja šola",
                 "facultate": "Univerza"
             }
-        }
+        },
+        "completeSubtitle": "Vse je pripravljeno. Rešite nalogo in pridobite svoj prvi rezultat.",
+        "solveFirstProblem": "Reši svojo prvo nalogo",
+        "continueWithProblem": "Nadaljuj s to nalogo",
+        "paths": {
+            "title": "Kako želite začeti?",
+            "subtitle": "Izberite pot, ki vam ustreza. Druge so na domači strani, oddaljene le en klik.",
+            "opensInNewTab": "(odpre se v novem zavihku)",
+            "BEGINNER": {
+                "title": "Začetnik",
+                "description": "Še niste naučili nobenega modela. Naloga 0 vas korak za korakom v Google Colabu vodi do vašega prvega rezultata."
+            },
+            "INTERMEDIATE": {
+                "title": "Srednje napredni",
+                "description": "Naloge iz strojnega učenja ste že reševali. Vadite na nalogah lokalne stopnje ONIA 2026."
+            },
+            "ADVANCED": {
+                "title": "Napredni",
+                "description": "Pripravljate se na državno reprezentanco ali IOAI. Vstopite v napredno areno in ponovite teorijo iz učnega načrta."
+            },
+            "links": {
+                "firstProblem": "Začni z nalogo 0",
+                "easyProblems": "Reši lahko nalogo",
+                "academyPython": "Prvič s Pythonom? Začnite z Academia AI",
+                "oniaLocalSet": "Naloge lokalne stopnje",
+                "learningPlan": "Načrt učenja",
+                "advancedArena": "Vstopi v napredno areno",
+                "syllabus": "Učni načrt ONIA"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Nastavitev"
     },
     "profileCompletion": {
         "incomplete": "Nedokončano",
@@ -1219,6 +1807,7 @@
         "dismissIndicator": "Opusti opomnik za dokončanje profila"
     },
     "join": {
+        "inviteLinkRequired": "Če se želite pridružiti temu tekmovanju, odprite povezavo s povabilom, ki ste jo prejeli od organizatorja.",
         "registerFailedInitialMessage": "Registracija ni uspela. Preverite svoje podatke in poskusite znova.",
         "registerFailedGenericMessage": "Nepričakovana napaka. Poskusite znova pozneje.",
         "participantId": "ID udeleženca",
@@ -1254,52 +1843,52 @@
         "hasSourceCode": "Vključuje izvorno kodo"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Pritožbe",
+        "description": "Izberite naloge, na katere se želite pritožiti, in za vsako podrobno pojasnite razlog.",
+        "loading": "Nalaganje pritožb",
+        "loadErrorTitle": "Vaših pritožb nismo mogli naložiti",
+        "loadErrorDescription": "Poskusite znova, da vidite trenutno stanje svojih pritožb.",
+        "retry": "Poskusite znova",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "V obravnavi",
+            "accepted": "Ugodena",
+            "rejected": "Zavrnjena"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Preostali čas: {time}",
+        "problemFallback": "Naloga #{id}",
+        "committeeResponse": "Odgovor komisije",
+        "removeAppealAria": "Odstrani pritožbo za nalogo {problem}",
+        "removeProblem": "Odstrani nalogo",
+        "reasonLabel": "Razlog za pritožbo",
+        "reasonPlaceholder": "Pojasnite, zakaj se pritožujete pri tej nalogi...",
+        "explanationAria": "Utemeljitev pritožbe za nalogo {problem}",
+        "minimumCharacters": "Najmanjše število znakov: {minimum} ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 znak} one {# znak} two {# znaka} few {# znaki} other {# znakov}}",
+        "completed": "Izpolnjeno",
+        "submitSuccess": "{count, plural, =1 {Pritožba je bila uspešno oddana} one {# pritožba je bila uspešno oddana} two {# pritožbi sta bili uspešno oddani} few {# pritožbe so bile uspešno oddane} other {# pritožb je bilo uspešno oddanih}}",
+        "submitError": "Pritožb nismo mogli oddati. Poskusite znova.",
+        "successTitle": "Pritožbe so bile oddane",
+        "successDescription": "Obvestili vas bomo, ko bo komisija odgovorila.",
+        "problemsTitle": "Naloge",
+        "selectAll": "Izberi vse ({count})",
+        "draftsTitle": "{count, plural, =1 {1 pritožba za oddajo} one {# pritožba za oddajo} two {# pritožbi za oddajo} few {# pritožbe za oddajo} other {# pritožb za oddajo}}",
+        "selectPrompt": "Za začetek izberite eno ali več nalog zgoraj.",
+        "allAppealed": "Pritožili ste se že pri vseh razpoložljivih nalogah.",
+        "completedCount": "Izpolnjeno: {completed}/{total}",
+        "completedProgress": "Izpolnjene pritožbe: {completed} od {total}",
+        "cancel": "Prekliči",
+        "submitting": "Oddajanje...",
+        "submitCount": "{count, plural, =1 {Oddaj pritožbo} one {Oddaj # pritožbo} two {Oddaj # pritožbi} few {Oddaj # pritožbe} other {Oddaj # pritožb}}",
+        "yourAppeals": "Vaše pritožbe",
+        "appealOther": "Vloži pritožbo za druge naloge",
+        "submitAppeal": "Vloži pritožbo",
+        "registeredTitle": "Pritožba je bila zabeležena",
+        "registeredDescription": "Vaša pritožba je bila zabeležena. Podrobnosti bodo prikazane tukaj, ko bo obdelana.",
+        "expiredDescription": "Rok za oddajo pritožb je potekel.",
+        "discardTitle": "Želite zavreči te pritožbe?",
+        "discardDescription": "Če zaprete ta obrazec, se bodo neshranjena pojasnila izgubila.",
+        "continueEditing": "Nadaljujte z urejanjem",
+        "discard": "Zavrzi"
     },
     "achievements": {
         "title": "Dosežki",
@@ -1395,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Prvi koraki",
+            "FIRST_UPSOLVE": "Drugi zagon",
+            "FIRST_EDITORIAL_READ": "Učim se od najboljših",
+            "FIRST_SIMULATION": "Generalna vaja",
             "SOLVE_10": "Začetek",
             "SOLVE_50": "Lovec na naloge",
             "SOLVE_100": "Klub stoletja",
@@ -1427,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Graditelj znanja",
             "ARTICLE_AUTHOR_25": "Učenjak skupnosti",
             "FIRST_EDITORIAL": "Osvetljevalec nalog",
-            "EDITORIAL_AUTHOR_10": "Mentor rešitev nalog"
+            "EDITORIAL_AUTHOR_10": "Mentor rešitev nalog",
+            "THEORY_STREAK_7": "Teden teorije"
         },
         "descriptions": {
             "FIRST_SOLVE": "Rešite svojo prvo nalogo",
+            "FIRST_UPSOLVE": "Rešite nalogo iz kroga, potem ko se je krog že končal",
+            "FIRST_EDITORIAL_READ": "Preberite svojo prvo rešitev naloge",
+            "FIRST_SIMULATION": "Dokončajte simulacijo preteklega kroga z vsaj eno oddajo",
             "SOLVE_10": "Rešite 10 nalog",
             "SOLVE_50": "Rešite 50 nalog",
             "SOLVE_100": "Rešite 100 nalog",
@@ -1463,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Bodite navedeni kot avtor 10 objavljenih člankov",
             "ARTICLE_AUTHOR_25": "Bodite navedeni kot avtor 25 objavljenih člankov",
             "FIRST_EDITORIAL": "Bodite navedeni kot avtor svoje prve objavljene rešitve naloge",
-            "EDITORIAL_AUTHOR_10": "Bodite navedeni kot avtor 10 objavljenih rešitev nalog"
+            "EDITORIAL_AUTHOR_10": "Bodite navedeni kot avtor 10 objavljenih rešitev nalog",
+            "THEORY_STREAK_7": "Dokončajte dnevni kviz iz teorije 7 dni zapored"
         },
         "categories": {
             "PROBLEM_SOLVING": "Reševanje nalog",
@@ -1524,7 +2121,13 @@
             "EXPERT": "Ravni 21-30: Obvladovanje osnov",
             "MASTER": "Ravni 31-40: Doseganje odličnosti",
             "LEGEND": "Ravni 41-50: Legendarni status"
-        }
+        },
+        "levelTier": "Raven {level} • {tier}",
+        "totalXpValue": "Skupno XP: {xp}",
+        "progressValue": "Napredek: {current} / {needed} XP",
+        "toNextLevel": "{percent} do ravni {level}",
+        "totalXpMaxLevel": "{xp} XP • Maksimalna raven",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filtri",
@@ -1555,7 +2158,33 @@
         "noResultsDescription": "Poskusite prilagoditi filtre ali iskalni poizvedbo",
         "resultsCount": "{count, plural, =0 {Ni nalog} =1 {1 naloga} =2 {2 nalogi} =3 {3 naloge} =4 {4 naloge} other {# nalog}}",
         "problemsCount": "{count, plural, =1 {naloga} =2 {nalogi} =3 {naloge} =4 {naloge} other {nalog}}",
-        "applyingFilters": "Uporaba filtrov..."
+        "applyingFilters": "Uporaba filtrov...",
+        "status": "Stanje",
+        "statusOptions": {
+            "all": "Vse naloge",
+            "solved": "Rešene",
+            "improvable": "Možno izboljšati",
+            "attempted": "Poskušene, brez točk",
+            "unattempted": "Neposkušene"
+        },
+        "statusHint": "Rešeno pomeni 100 točk. Možno izboljšati: vaš rezultat je pod 100.",
+        "sources": "Vir",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – lokalna stopnja",
+            "ONIA_COUNTY": "ONIA – občinska stopnja",
+            "ONIA_NATIONAL": "ONIA – državna stopnja",
+            "LOT": "Državna reprezentanca (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Razvrsti",
+        "sortOptions": {
+            "recommended": "Priporočeno",
+            "easiest": "Najlažje",
+            "mostSolved": "Največkrat rešene",
+            "newest": "Najnovejše",
+            "unattempted": "Najprej neposkušene"
+        },
+        "skillTags": "Veščine"
     },
     "requiredFields": {
         "title": "Manjkajoča obvezna polja",
@@ -1577,11 +2206,1853 @@
             "schoolTeacher": "Učitelj koordinator"
         },
         "selectInstitution": "Izberi institucijo",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Preverjanje obveznih podatkov...",
+        "loadErrorTitle": "Obveznih podatkov nismo mogli preveriti",
+        "loadErrorDescription": "Poskusite znova, preden nadaljujete s tem tekmovanjem.",
         "success": "Podatki so bili uspešno posodobljeni",
         "error": "Posodobitev podatkov ni uspela",
         "updateValues": "Posodobi obvezna polja"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Proti goljufanju",
+            "ariaLabel": "To tekmovanje ima vklopljen nadzor proti goljufanju",
+            "tooltipTitle": "Zaščiteno pred goljufanjem",
+            "tooltipDescription": "To tekmovanje zahteva aplikacijo MLCompete Companion, ki med sodelovanjem spremlja dejavnost brskalnika in zagnane procese."
+        },
+        "indicator": {
+            "title": "Nadzor proti goljufanju",
+            "description": "To tekmovanje uporablja nadzor proti goljufanju, ki zagotavlja pošteno tekmovanje. Udeleženci morajo namestiti in zagnati aplikacijo MLCompete Companion.",
+            "requirements": "Zahteve",
+            "requirementsList": {
+                "companionApp": "Namestite aplikacijo MLCompete Companion",
+                "keepRunning": "Med tekmovanjem naj bo aplikacija zagnana",
+                "consent": "Dajte soglasje za spremljanje dejavnosti"
+            },
+            "monitoringScope": "Obseg nadzora",
+            "monitoringScopeList": {
+                "browserUrls": "Aktivni URL-ji v brskalniku (preverjeni glede na seznam dovoljenih)",
+                "processes": "Zagnani procesi (preverjeni glede na seznam prepovedanih)",
+                "heartbeat": "Stanje povezave (redni signal delovanja)"
+            },
+            "privacyNote": "Opomba o zasebnosti: zbiramo samo URL-je in imena procesov. Vsebina strani, pritiski tipk in posnetki zaslona se ne beležijo."
+        },
+        "rules": {
+            "title": "Pravila proti goljufanju",
+            "description": "To tekmovanje ščiti sistem proti goljufanju MLCompete. S sodelovanjem se strinjate z naslednjim:",
+            "rule1": "Ves čas tekmovanja morate imeti nameščeno in zagnano aplikacijo MLCompete Companion",
+            "rule2": "Dejavnost vašega brskalnika bo preverjana glede na seznam dovoljenih spletnih mest",
+            "rule3": "Zagnani procesi bodo preverjani glede na seznam prepovedanih aplikacij",
+            "rule4": "Kršitve lahko povzročijo samodejno diskvalifikacijo",
+            "rule5": "Odjava in ponovna prijava med tekmovanjem lahko sproži diskvalifikacijo"
+        },
+        "installModal": {
+            "title": "Potrebna je aplikacija Companion za zaščito pred goljufanjem",
+            "description": "To tekmovanje zahteva aplikacijo MLCompete Companion, ki zagotavlja pošteno tekmovanje. Pred pridružitvijo namestite in zaženite aplikacijo.",
+            "downloadSection": {
+                "title": "Prenos aplikacije Companion",
+                "description": "Izberite svoj operacijski sistem, da prenesete namestitveni program:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64-bitni)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel in Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64-bitni)",
+                "downloadFor": "Prenesi za {platform}"
+            },
+            "installSteps": {
+                "title": "Koraki namestitve",
+                "step1": "Prenesite namestitveni program za svoj operacijski sistem",
+                "step2": "Zaženite namestitveni program in sledite navodilom na zaslonu",
+                "step3": "Zaženite aplikacijo MLCompete Companion",
+                "step4": "Prijavite se s svojimi podatki za prijavo v MLCompete",
+                "step5": "Na seznamu izberite to tekmovanje"
+            },
+            "dataCollection": {
+                "title": "Obvestilo o zbiranju podatkov",
+                "description": "Aplikacija Companion med tekmovanjem zbira naslednje podatke:",
+                "urls": "Aktivni URL-ji v brskalniku (za preverjanje dovoljenih spletnih mest)",
+                "processes": "Imena zagnanih procesov (za zaznavanje prepovedanih aplikacij)",
+                "timestamps": "Časovni žigi dejavnosti (za spremljanje kršitev)",
+                "privacyNote": "NE zbiramo: vsebine strani, pritiskov tipk, posnetkov zaslona ali osebnih datotek."
+            },
+            "consent": {
+                "label": "Razumem in se strinjam z zgoraj opisanim zbiranjem podatkov",
+                "privacyLink": "Ogled pravilnika o zasebnosti"
+            },
+            "buttons": {
+                "cancel": "Prekliči",
+                "confirm": "Aplikacija je nameščena in povezana",
+                "connecting": "Preverjanje povezave..."
+            },
+            "errors": {
+                "notConnected": "Aplikacije Companion ni bilo mogoče zaznati. Prepričajte se, da je aplikacija zagnana in povezana.",
+                "consentRequired": "Za nadaljevanje se morate strinjati s pogoji zbiranja podatkov."
+            },
+            "status": {
+                "connected": "Aplikacija Companion je povezana",
+                "disconnected": "Aplikacija Companion ni povezana",
+                "checking": "Preverjanje stanja povezave..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Diskvalificirani ste",
+            "description": "Vaše sodelovanje na tem tekmovanju je bilo prekinjeno zaradi kršitve pravil.",
+            "competitionLabel": "Tekmovanje",
+            "reasonLabel": "Razlog",
+            "timestampLabel": "Čas diskvalifikacije",
+            "warningMessage": "Do nalog tega tekmovanja ne morete več dostopati in zanj ne morete več oddajati rešitev.",
+            "acknowledgeButton": "Razumem",
+            "contactSupport": "Če menite, da gre za napako, se obrnite na organizatorje tekmovanja."
+        },
+        "disqualification": {
+            "bannerTitle": "Diskvalificirani ste",
+            "bannerDescription": "Na tem tekmovanju ste bili diskvalificirani. Dokler tekmovanje poteka, ne morete oddajati rešitev.",
+            "reason": "Razlog",
+            "disqualifiedAt": "Čas diskvalifikacije",
+            "submissionBlocked": "Oddaje so blokirane, ker ste bili na tem tekmovanju diskvalificirani."
+        },
+        "statusIndicator": {
+            "connected": "Povezano",
+            "monitoring": "Nadzor poteka",
+            "interrupted": "Prekinjeno",
+            "disconnected": "Ni povezano",
+            "connectedTooltip": "Aplikacija Companion je povezana in pripravljena na nadzor.",
+            "monitoringTooltip": "Aplikacija Companion med tekmovanjem aktivno spremlja vašo dejavnost.",
+            "interruptedTooltip": "Povezava z aplikacijo Companion je bila prekinjena. Prepričajte se, da je aplikacija zagnana.",
+            "disconnectedTooltip": "Aplikacija Companion ni povezana. Zaženite aplikacijo in se prijavite."
+        },
+        "companionStatus": {
+            "checking": "Preverjanje stanja povezave...",
+            "connected": "Aplikacija Companion je povezana",
+            "connectedWithMode": "Aplikacija Companion je povezana ({mode})",
+            "disconnected": "Aplikacija Companion ni povezana",
+            "modeLabel": "Način",
+            "modes": {
+                "PreJoin": "Pred pridružitvijo",
+                "Active": "Aktiven nadzor",
+                "Inactive": "Neaktivno"
+            },
+            "instructions": {
+                "title": "Za povezavo:",
+                "step1": "Prenesite aplikacijo MLCompete Companion",
+                "step2": "Zaženite aplikacijo in se prijavite",
+                "step3": "V aplikaciji izberite to tekmovanje",
+                "refresh": "Preveri povezavo",
+                "checking": "Preverjanje...",
+                "download": "Prenesi aplikacijo"
+            }
+        },
+        "connectionGate": {
+            "checking": "Preverjanje povezave z aplikacijo Companion...",
+            "retry": "Poskusi znova",
+            "connected": "Aplikacija Companion je povezana",
+            "notConnected": {
+                "title": "Potrebna je aplikacija Companion",
+                "description": "To tekmovanje zahteva, da je aplikacija MLCompete Companion zagnana. Zaženite aplikacijo in se prijavite, da dostopate do vsebine tekmovanja.",
+                "steps": {
+                    "title": "Za nadaljevanje:",
+                    "step1": "Prenesite in namestite aplikacijo MLCompete Companion",
+                    "step2": "Zaženite aplikacijo in se prijavite s svojim računom",
+                    "step3": "V aplikaciji izberite to tekmovanje"
+                },
+                "checkAgain": "Preveri povezavo",
+                "download": "Prenesi aplikacijo",
+                "startSetup": "Začni nastavitev"
+            },
+            "interrupted": {
+                "title": "Povezava prekinjena",
+                "description": "Povezava z vašo aplikacijo Companion je bila izgubljena. Prepričajte se, da je aplikacija zagnana, da se izognete diskvalifikaciji.",
+                "lastSeen": "Zadnji signal: pred {seconds} s",
+                "checkNow": "Preveri zdaj"
+            }
+        },
+        "onboardingGate": {
+            "title": "Potrebna je nastavitev varnega brskalnika",
+            "sebTitle": "Nastavitev brskalnika Safe Exam Browser",
+            "description": "Za pridružitev tekmovanju {competitionName} opravite naslednje korake.",
+            "sebDescription": "To tekmovanje zahteva Safe Exam Browser (SEB) — varen brskalnik, ki med izpitom prepreči dostop do drugih aplikacij. Za začetek sledite spodnjim korakom.",
+            "setupOnlyTitle": "Dokončajte nastavitev varnega brskalnika",
+            "setupOnlyDescription": "Dodani ste bili na tekmovanje {competitionName}. Opravite naslednje korake, da nastavite Safe Exam Browser in dostopate do nalog tekmovanja.",
+            "cancelButton": "Prekliči",
+            "loading": "Preverjanje stanja nastavitve...",
+            "errorLoading": "Stanja vaše nastavitve ni bilo mogoče preveriti. Poskusite znova.",
+            "retry": "Poskusi znova",
+            "stepIndicator": {
+                "ariaLabel": "Napredek nastavitve",
+                "stepComplete": "{step} - Dokončano",
+                "stepActive": "{step} - Trenutni korak",
+                "stepPending": "{step} - V čakanju"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Prenesite Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) je brezplačen, varen brskalnik za spletne izpite. Prenesite ga in namestite na svojo napravo.",
+                    "downloadFor": "Prenesi za {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64-bitni)",
+                        "macos": "macOS 11 Big Sur ali novejši",
+                        "ios": "iOS/iPadOS 12 ali novejši"
+                    },
+                    "noLinux": "Safe Exam Browser ni na voljo za Linux. Za sodelovanje uporabite napravo s sistemom Windows, macOS ali iOS.",
+                    "confirmButton": "SEB je nameščen",
+                    "learnMore": "Več o brskalniku Safe Exam Browser"
+                },
+                "install": {
+                    "title": "Namestitev in zagon",
+                    "description": "Namestite Safe Exam Browser na svojo napravo in preverite, ali se pravilno zažene.",
+                    "confirmButton": "SEB je nameščen in zagnan",
+                    "step1": "Odprite preneseno namestitveno datoteko",
+                    "step2": "Za dokončanje namestitve sledite navodilom na zaslonu",
+                    "step3": "Enkrat zaženite Safe Exam Browser, da preverite, ali deluje"
+                },
+                "sebConfig": {
+                    "title": "Prenos konfiguracije tekmovanja",
+                    "description": "Prenesite konfiguracijsko datoteko, ki Safe Exam Browser poveže s tem tekmovanjem.",
+                    "downloadButton": "Prenesi konfiguracijsko datoteko SEB",
+                    "instructions": "Po prenosu dvokliknite datoteko .seb. Ta bo samodejno odprla Safe Exam Browser s pravilnimi nastavitvami za to tekmovanje.",
+                    "confirmButton": "Konfiguracijska datoteka je odprta"
+                },
+                "consent": {
+                    "title": "Strinjanje in pridružitev",
+                    "description": "Preglejte pogoje izpita in potrdite pridružitev tekmovanju.",
+                    "sebWarningTitle": "Pomembno — preberite pozorno",
+                    "sebWarning1": "Ko začnete, bo Safe Exam Browser zaklenil vaš zaslon na stran tekmovanja. Na druge aplikacije ne boste mogli preklopiti.",
+                    "sebWarning2": "Če med tekmovanjem zaprete Safe Exam Browser ali ga zapustite, boste samodejno diskvalificirani.",
+                    "sebWarning3": "Pred začetkom se prepričajte, da imate stabilno internetno povezavo.",
+                    "sebCheckboxLabel": "Razumem, da me bo izhod iz brskalnika Safe Exam Browser med tekmovanjem diskvalificiral, in se strinjam, da pod temi pogoji sodelujem",
+                    "privacyLink": "Ogled pravilnika o zasebnosti",
+                    "joinButton": "Pridruži se tekmovanju",
+                    "joining": "Pridruževanje...",
+                    "completeSetupButton": "Dokončaj nastavitev",
+                    "completing": "Dokončevanje..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Za nadaljevanje se morate strinjati s pogoji izpita.",
+                "joinFailed": "Pridružitev tekmovanju ni uspela. Poskusite znova."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Preverjanje stanja zaščite pred goljufanjem...",
+            "onboardingRequired": {
+                "title": "Potrebna je nastavitev zaščite pred goljufanjem",
+                "description": "Preden dostopate do nalog tekmovanja {competitionName}, morate dokončati nastavitev zaščite pred goljufanjem.",
+                "startButton": "Začni nastavitev"
+            },
+            "connectionLost": {
+                "title": "Povezava izgubljena",
+                "description": "Povezava z vašo aplikacijo Companion je bila izgubljena. Prepričajte se, da je aplikacija zagnana, da se izognete diskvalifikaciji.",
+                "lastSeen": "Zadnji signal: pred {seconds} s",
+                "reconnect": "Preveri povezavo"
+            }
+        },
+        "setupRequired": {
+            "title": "Potrebna je nastavitev",
+            "description": "Dodani ste bili na to tekmovanje, vendar morate pred dostopom do nalog dokončati nastavitev zaščite pred goljufanjem.",
+            "completeSetup": "Dokončaj nastavitev"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "Potreben SEB",
+            "ariaLabel": "To tekmovanje zahteva Safe Exam Browser",
+            "tooltipTitle": "Potreben je Safe Exam Browser",
+            "tooltipDescription": "Za sodelovanje na tem tekmovanju morate uporabljati Safe Exam Browser."
+        },
+        "download": {
+            "title": "Potreben je Safe Exam Browser",
+            "description": "To tekmovanje za varno sodelovanje zahteva Safe Exam Browser (SEB).",
+            "whatIsSeb": "SEB je varen brskalnik, ki med tekmovanjem prepreči dostop do drugih aplikacij.",
+            "downloadConfig": "Prenesi konfiguracijo SEB",
+            "downloadConfigDescription": "Prenesite to datoteko in jo odprite s SEB, da začnete tekmovanje.",
+            "installers": {
+                "title": "Namestite Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Kako sodelovati",
+                "step1": "Namestite Safe Exam Browser za svojo platformo",
+                "step2": "Spodaj prenesite konfiguracijsko datoteko tekmovanja",
+                "step3": "Odprite datoteko .seb, da zaženete SEB v načinu kioska",
+                "step4": "Prijavite se in opravite tekmovanje"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Omejitve interneta",
+        "description": "Pridružitev tekmovanju {competitionName} bo na vaši napravi vklopila omejitve interneta:",
+        "restrictions": {
+            "title": "Omejen dostop do interneta",
+            "description": "Vaš dostop do interneta bo omejen samo na spletna mesta s seznama dovoljenih. To zagotavlja pošteno tekmovanje, saj preprečuje dostop do nedovoljenih virov."
+        },
+        "blockedCategories": {
+            "title": "Blokirane kategorije spletnih mest",
+            "item1": "Družbena omrežja in platforme za sporočanje",
+            "item2": "Pomočniki z umetno inteligenco in orodja za generiranje kode",
+            "item3": "Vsa druga spletna mesta, ki niso na seznamu dovoljenih"
+        },
+        "automaticRemoval": {
+            "title": "Samodejna odstranitev",
+            "description": "Te omejitve bodo samodejno odstranjene, ko se tekmovanje konča ali ko ga zapustite. Vaš običajni dostop do interneta bo obnovljen."
+        },
+        "cancel": "Prekliči",
+        "acceptAndJoin": "Sprejmi in se pridruži"
+    },
+    "problemProposals": {
+        "eyebrow": "Laboratorij nalog",
+        "title": "Dobro idejo spremenite v naslednji izziv",
+        "description": "Pripravite celovit predlog naloge, preizkusite ocenjevalnik v izoliranem preverjalnem zagonu in ekipi platforme pošljite en sam paket v pregled.",
+        "newProposal": "Nov predlog naloge",
+        "evaluatorGuide": "Vodnik za ocenjevalnik",
+        "untitled": "Naloga brez naslova",
+        "noSummary": "Dodajte kratek povzetek, ki pojasni izziv.",
+        "updated": "Posodobljeno {date}",
+        "stats": {
+            "total": "Skupaj",
+            "inReview": "V pregledu",
+            "needsWork": "Potrebne spremembe"
+        },
+        "safety": {
+            "title": "Zasebno, dokler ga ne odobri skrbnik",
+            "description": "Referenčne vrednosti, koda ocenjevalnika in preverjalne oddaje so dostopni samo pregledovalcem. Z odobritvijo se osnutek naloge uvozi v skrbniško ploščo, samodejno pa se nikoli ne objavi."
+        },
+        "library": {
+            "title": "Vaši predlogi",
+            "description": "Nadaljujte osnutek, zaženite preverjanje ali se odzovite na povratne informacije pregledovalcev."
+        },
+        "empty": {
+            "title": "Vaša prva naloga se lahko začne tukaj",
+            "description": "Združite idejo, besedilo naloge, datoteke, ocenjevalnik in način točkovanja. Zasebni osnutek lahko shranite, še preden je vse pripravljeno.",
+            "action": "Začni predlog"
+        },
+        "readiness": {
+            "label": "Pripravljenost predloga"
+        },
+        "difficulty": {
+            "EASY": "Lahko",
+            "MEDIUM": "Srednje",
+            "HARD": "Težko"
+        },
+        "status": {
+            "DRAFT": "Osnutek",
+            "PENDING": "V pregledu",
+            "CHANGES_REQUESTED": "Zahtevane spremembe",
+            "APPROVED": "Sprejeto · čaka na objavo",
+            "REJECTED": "Ni odobreno"
+        },
+        "pagination": {
+            "label": "Strani s predlogi nalog",
+            "previous": "Prejšnja stran",
+            "next": "Naslednja stran",
+            "page": "Stran {page} od {pages}"
+        },
+        "access": {
+            "title": "Predlogi nalog za ta račun niso na voljo",
+            "description": "Vaš račun še nima dostopa do delovnega prostora za predloge udeležencev."
+        },
+        "error": {
+            "title": "Vaših predlogov nalog ni bilo mogoče naložiti",
+            "description": "Delovni prostor za predloge trenutno ni na voljo. Poskusite znova.",
+            "retry": "Poskusite znova"
+        },
+        "steps": {
+            "label": "Koraki predloga naloge",
+            "idea": {
+                "short": "Ideja",
+                "title": "Opredelite izziv",
+                "description": "Pregledovalcem dajte najkrajši natančen opis tega, kaj se bodo udeleženci naučili in kaj bodo ustvarili."
+            },
+            "statement": {
+                "short": "Besedilo",
+                "title": "Napišite besedilo naloge za udeležence",
+                "description": "Pojasnite zadano nalogo, podatke, pričakovani izhod, omejitve in primere. Podprti so Markdown, tabele, formule in bloki kode."
+            },
+            "files": {
+                "short": "Datoteke",
+                "title": "Sestavite paket za pregled",
+                "description": "Vsaka datoteka ima določeno vlogo in vidnost. Zasebna gradiva za vrednotenje udeležencem niso nikoli razkrita."
+            },
+            "evaluator": {
+                "short": "Ocenjevalnik",
+                "title": "Preverite pogodbo ocenjevalnika",
+                "description": "Zaženite ocenjevalnik na svojem vzorcu in referenčnih vrednostih, preden skrbnika prosite za pregled."
+            },
+            "scoring": {
+                "short": "Točkovanje",
+                "title": "Naj bo točkovanje razumljivo",
+                "description": "Vsako podnalogo in metriko poimenujte natanko tako, kot naj ju udeleženci vidijo v rezultatih vrednotenja."
+            },
+            "review": {
+                "short": "Pregled",
+                "title": "Pošljite en celovit in varen paket",
+                "description": "Razrešite vsa preverjanja pripravljenosti, dodajte koristen kontekst za pregledovalce in nato oddajte trenutno različico."
+            }
+        },
+        "editor": {
+            "back": "Nazaj na moje predloge",
+            "newEyebrow": "Nov osnutek naloge",
+            "editEyebrow": "Urejanje predloga naloge",
+            "saving": "Shranjevanje...",
+            "autosavePending": "Samodejno shranjevanje v čakanju",
+            "savedLocally": "Obnovljeno lokalno",
+            "saved": "Vse spremembe so shranjene",
+            "save": "Shrani osnutek",
+            "previous": "Nazaj",
+            "next": "Shrani in nadaljuj",
+            "submit": "Oddaj v pregled",
+            "resubmit": "Znova pošlji spremembe",
+            "cancelReview": "Prekliči pregled",
+            "inReview": "Pregled poteka",
+            "approved": "Sprejeto · čaka na objavo",
+            "reviewLockedTitle": "Pregledovalci preverjajo to različico.",
+            "reviewLockedDescription": "Dokler je predlog v čakalni vrsti, je samo za branje. Če ga morate znova urediti, prekličite pregled."
+        },
+        "fields": {
+            "title": {
+                "label": "Naslov naloge",
+                "placeholder": "Zapomnljiv, natančen naslov izziva"
+            },
+            "summary": {
+                "label": "Kratek povzetek",
+                "placeholder": "Kaj morajo udeleženci zgraditi in zakaj je izziv koristen?",
+                "help": "To postane pregleden opis v zbirki nalog."
+            },
+            "difficulty": {
+                "label": "Pričakovana težavnost"
+            },
+            "evaluationType": {
+                "label": "Oblika oddaje",
+                "help": "Izberite obliko, v kateri ocenjevalnik prejme oddaje udeležencev."
+            },
+            "statement": {
+                "label": "Besedilo naloge",
+                "placeholder": "Začnite s ciljem, nato opišite podatke, izhod, omejitve in primere...",
+                "help": "Besedilo naloge naj bo samozadostno. Neobvezne priponke za prenos upravljate v razdelku Datoteke; sem nikoli ne lepite začasnih URL-jev za nalaganje ali prenos.",
+                "characters": "Znakov: {count}"
+            },
+            "author": {
+                "title": "Javna navedba avtorja",
+                "help": "Če bo predlog odobren, bosta ime in priimek prikazana natanko v tej obliki. Navedete lahko izvirnega avtorja naloge.",
+                "firstName": "Ime",
+                "lastName": "Priimek",
+                "noEmail": "Ime avtorja je javno. Uporabite ime, ne e-poštnega naslova."
+            },
+            "categories": {
+                "label": "Kategorije",
+                "help": "Izberite teme, ki udeležencem pomagajo najti nalogo. Izberete lahko največ 20."
+            },
+            "metricPreference": {
+                "label": "Način razvrščanja",
+                "help": "To določa, kako so enake ali konkurenčne vrednosti metrike razvrščene na lestvicah."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Višja metrika je boljša",
+            "SMALLER_IS_BETTER": "Nižja metrika je boljša",
+            "FASTER_SUBMISSION_IS_BETTER": "Pri izenačenju odloča zgodnejša oddaja"
+        },
+        "files": {
+            "privacyNotice": "Datoteke, označene samo za pregledovalce, so dostavljene prek zasebnega, časovno omejenega dostopa. V nobeno naloženo datoteko ne vključujte gesel, žetonov za dostop, osebnih podatkov ali skrivnosti tretjih oseb.",
+            "reviewersOnly": "Samo za pregledovalce",
+            "publicAfterApproval": "Javno po odobritvi",
+            "maxSize": "Največ {size}",
+            "choose": "Izberi datoteko",
+            "uploading": "Pripravljanje varnega nalaganja...",
+            "hashing": "Preverjanje datoteke {percent}%",
+            "missing": "Nobena datoteka še ni naložena.",
+            "tooLarge": "Ta datoteka presega omejitev {size}.",
+            "open": "Odpri {name}",
+            "delete": "Izbriši {name}",
+            "statementImages": "Podporne datoteke so samo priponke za prenos. Njihovih začasnih URL-jev za nalaganje ali prenos nikoli ne lepite v besedilo naloge.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Podatkovni niz za udeležence",
+                    "description": "Podatkovni niz ali začetni arhiv, ki ga udeleženci prejmejo ob objavi naloge."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Referenčne vrednosti",
+                    "description": "Zasebne pričakovane vrednosti, ki jih uporablja ocenjevalnik. Naložite CSV, TXT, JSON ali ZIP, ne glede na obliko oddaj udeležencev."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Ocenjevalnik po meri",
+                    "description": "Datoteka Python, ki izvaja trenutno pogodbo ocenjevalnika."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Vzorčna oddaja",
+                    "description": "Zasebni primer za preverjanje, ki se mora ujemati z izbrano obliko oddaje. Po pregledu se samodejno izbriše in se nikoli ne objavi."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Osnovna rešitev za Colab",
+                    "description": "Datoteka Python solution.py s funkcijo main(dataset_path, output_path), ki nauči preprost model in zapiše datoteko za oddajo (na primer submission.csv). Po odobritvi postane začetna koda v zvezku Colab vsakega udeleženca."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Referenčna oddaja (neobvezno)",
+                    "description": "Neobvezen zasebni izhod, za katerega je znano, da je pravilen, in ki pregledovalcem omogoča še en način preverjanja rezultatov in delovanja ocenjevalnika."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Podporna datoteka",
+                    "description": "Neobvezni diagrami, dokumentacija, licence ali druge priponke za prenos. V besedilo naloge se ne vstavijo samodejno."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Trenutna pogodba se izvaja v izoliranem delovnem prostoru z omejitvijo realnega časa {seconds} s.",
+            "openGuide": "Odpri celoten vodnik",
+            "validationTitle": "Preverjanje ocenjevalnika",
+            "validationDescription": "Platforma preveri uvoze, združljivost datotek, vrnjene vrednosti, podnaloge, časovne omejitve in referenčni zagon, ne da bi objavila katero koli datoteko.",
+            "run": "Zaženi preverjanje",
+            "retry": "Znova zaženi preverjanje",
+            "running": "Preverjanje poteka",
+            "staleGuidance": "Ta zahteva je presegla časovno omejitev preverjanja ali se ne ujema več s shranjenimi datotekami. Začnite nov zagon preverjanja.",
+            "requiredFiles": "Potrebno za zagon",
+            "addFiles": "Pojdi na datoteke"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Še ni preverjeno",
+            "QUEUED": "V čakalni vrsti",
+            "RUNNING": "Poteka",
+            "PASSED": "Preverjanje uspešno",
+            "FAILED": "Preverjanje ni uspelo",
+            "STALE": "Preverjanje je zastarelo"
+        },
+        "scoring": {
+            "subtasksTitle": "Podnaloge in metrike",
+            "subtasksDescription": "Imena funkcij ostanejo subtask1, subtask2 in tako naprej. Te oznake pojasnjujejo njihove rezultate.",
+            "addSubtask": "Dodaj podnalogo",
+            "defaultSubtask": "Podnaloga {number}",
+            "name": "Ime podnaloge",
+            "metric": "Oznaka metrike",
+            "metricPlaceholder": "Točnost, MAE, F1...",
+            "removeSubtask": "Odstrani podnalogo {number}"
+        },
+        "review": {
+            "feedbackTitle": "Povratne informacije pregledovalca",
+            "cancelChangesTitle": "Želite zapreti to zahtevo za pregled?",
+            "cancelChangesDescription": "Predlog in datoteke ostanejo shranjeni, predlog se vrne med običajne osnutke in se odstrani iz aktivne čakalne vrste za pregled.",
+            "cancelChangesAction": "Prekliči zahtevo za pregled",
+            "checklistTitle": "Kontrolni seznam pripravljenosti",
+            "complete": "Dokončano",
+            "incomplete": "Nedokončano",
+            "status": "Trenutna pripravljenost",
+            "ready": "To različico je mogoče oddati.",
+            "notReady": "Pred oddajo dokončajte preostale korake.",
+            "noteLabel": "Opomba za pregledovalce (neobvezno)",
+            "notePlaceholder": "Pojasnite nenavadne oblike datotek, odločitve pri ocenjevalniku ali karkoli, kar naj pregledovalci skrbno preizkusijo...",
+            "noteHelp": "Ne lepite podatkov za prijavo ali zasebnih povezav. Pregledovalci že dobijo nadzorovan dostop do zasebnih datotek.",
+            "deleteDraftTitle": "Izbrišite ta neuporabljeni osnutek",
+            "deleteDraftDescription": "Na voljo samo, dokler predlog še nikoli ni bil oddan. Osnutka in njegovih naloženih datotek ni mogoče obnoviti.",
+            "deleteDraftAction": "Izbriši osnutek",
+            "deleteConfirmTitle": "Želite trajno izbrisati ta osnutek naloge?",
+            "deleteConfirmDescription": "S tem se predlog odstrani, vse naložene datoteke pa se uvrstijo v varen izbris. Tega dejanja ni mogoče razveljaviti.",
+            "deleteConfirmCancel": "Obdrži osnutek",
+            "deleteConfirmAction": "Trajno izbriši",
+            "acceptedTitle": "Sprejeto v zbirko nalog",
+            "publicationPending": "Skrbnik ima zdaj v pripravi skrit osnutek naloge. Udeležencem bo na voljo šele po ločenem koraku objave; od vas ni potrebno nobeno dejanje.",
+            "checks": {
+                "idea": {
+                    "title": "Jasna ideja",
+                    "description": "Naslov in povzetek pojasnjujeta, kaj morajo udeleženci narediti."
+                },
+                "statement": {
+                    "title": "Popolno besedilo naloge",
+                    "description": "Specifikacija za udeležence je dovolj podrobna za reševanje naloge."
+                },
+                "files": {
+                    "title": "Obvezne datoteke",
+                    "description": "Podatkovni niz, referenčne vrednosti, ocenjevalnik in vzorčna oddaja so prisotni. Referenčna oddaja je neobvezna."
+                },
+                "evaluator": {
+                    "title": "Veljavno preverjanje",
+                    "description": "Zadnja shranjena različica je prestala izolirano preverjanje ocenjevalnika."
+                },
+                "scoring": {
+                    "title": "Oznake točkovanja",
+                    "description": "Vsaka podnaloga ima vidno ime in metriko."
+                }
+            }
+        },
+        "validation": {
+            "title": "Dodajte naslov z vsaj 3 znaki.",
+            "summary": "Dodajte kratek povzetek z vsaj 20 znaki.",
+            "statement": "V besedilo naloge napišite vsaj 80 znakov.",
+            "authorFirstName": "Dodajte ime avtorja.",
+            "authorLastName": "Dodajte priimek avtorja.",
+            "notReady": "Pred oddajo te različice dokončajte vsa preverjanja pripravljenosti."
+        },
+        "errors": {
+            "save": "Osnutka naloge ni bilo mogoče shraniti.",
+            "upload": "Datoteke ni bilo mogoče naložiti.",
+            "deleteAsset": "Datoteke ni bilo mogoče odstraniti.",
+            "deleteProposal": "Osnutka naloge ni bilo mogoče izbrisati.",
+            "validation": "Preverjanja ocenjevalnika ni bilo mogoče zagnati.",
+            "action": "Zahteve za pregled ni bilo mogoče posodobiti.",
+            "editorParse": "Vizualni urejevalnik ni mogel prebrati dela tega besedila Markdown. Preklopite v način Markdown in ga popravite, ne da bi izgubili izvorno besedilo.",
+            "conflict": "Obstaja novejša različica predloga. Pred nadaljevanjem jo znova naložite, da ne bo prepisano nobeno delo.",
+            "forbidden": "Nimate več dostopa za urejanje tega predloga.",
+            "pendingLimit": "Na pregled že čaka največje dovoljeno število vaših predlogov. Počakajte na odločitev ali prekličite eno zahtevo.",
+            "reload": "Ponovno naloži najnovejšo različico"
+        },
+        "toasts": {
+            "saved": "Osnutek naloge shranjen",
+            "fileUploaded": "Datoteka je varno naložena",
+            "validationStarted": "Preverjanje ocenjevalnika se je začelo",
+            "submitted": "Predlog poslan v pregled",
+            "cancelled": "Zahteva za pregled preklicana",
+            "deleted": "Osnutek naloge izbrisan"
+        },
+        "guide": {
+            "back": "Nazaj na predloge nalog",
+            "eyebrow": "Pogodba ocenjevalnika v{version}",
+            "title": "Napišite ocenjevalnik, ki mu pregledovalci lahko zaupajo",
+            "description": "Uporabite objavljeno pogodbo funkcij in minimalno deterministično izvedbo. Preverjalni zagon preveri združljivost v istem omejenem okolju, ki se uporablja pri pregledu.",
+            "contract": {
+                "title": "Obvezna pogodba Python",
+                "hash": "Prstni odtis pogodbe",
+                "entrypoint": "Glavna vstopna točka",
+                "returns": "Vrnjena vrednost",
+                "subtasks": "Neobvezne podnaloge",
+                "routing": "Zastavica za ročno usmerjanje",
+                "signatures": "Vse podprte kombinacije vhodov",
+                "signatureCase": "{number}. Oddaja: {submission}; referenčne vrednosti: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "podatkovni okvir iz CSV, TXT, JSON, NPY ali NPZ",
+                    "ZIP": "mapa z razširjenim arhivom ZIP"
+                }
+            },
+            "template": {
+                "title": "Začetna predloga",
+                "copy": "Kopiraj predlogo",
+                "copied": "Kopirano"
+            },
+            "files": {
+                "title": "Sestavite ponovljiv testni paket",
+                "optional": "Neobvezno",
+                "localTest": "Ukaz za lokalni preizkus",
+                "dataset": {
+                    "title": "Podatkovni niz za udeležence",
+                    "description": "Naložite natanko tisti javni podatkovni niz ali začetni arhiv, ki ga udeleženci potrebujejo za rešitev naloge."
+                },
+                "evaluator": {
+                    "title": "Skripta ocenjevalnika",
+                    "description": "Priložite evaluator.py z enim od štirih podprtih podpisov in obvezno obliko vrnjene vrednosti s štirimi vrednostmi."
+                },
+                "groundTruth": {
+                    "title": "Referenčne vrednosti",
+                    "description": "Uporabite reprezentativne zasebne vrstice z natanko tistimi stolpci in tipi, ki jih pričakuje ocenjevalnik."
+                },
+                "sample": {
+                    "title": "Vzorčna oddaja",
+                    "description": "Za preverjanje priložite zasebno testno oddajo, za katero je znano, da je pravilna. Po pregledu se samodejno izbriše in se nikoli ne objavi."
+                },
+                "reference": {
+                    "title": "Referenčna oddaja",
+                    "description": "Po želji vključite še en zasebni izhod, za katerega je znano, da je pravilen, in katerega rezultat znate pojasniti. Po pregledu se samodejno izbriše."
+                }
+            },
+            "security": {
+                "title": "Ocenjevalnik je koda, ne prostor za skrivnosti",
+                "description": "Preverjanje poteka brez odhodnega omrežnega dostopa in s strogimi omejitvami virov. Vrednotenje naj bo deterministično in omejeno na podane podatkovne okvire in delovni prostor."
+            },
+            "limits": {
+                "title": "Omejitve izvajanja",
+                "timeout": "Realni čas",
+                "seconds": "{count} s",
+                "script": "Datoteka ocenjevalnika"
+            },
+            "libraries": {
+                "title": "Razpoložljive knjižnice"
+            },
+            "formats": {
+                "title": "Podprte oblike podatkov"
+            },
+            "start": "Začni predlog naloge"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Delite dodatne podatke o računu in prijavi z organizatorjem {organizer}",
+        "thirdPartyExplanation": "{organizer} je neodvisni zunanji organizator tega tekmovanja. Če se strinjate, bo MLCompete naslednje podatke, kadar so na voljo v vašem računu ali prijavi na tekmovanje, posredoval izključno zato, da lahko organizator preveri in upravlja vaše sodelovanje na tem tekmovanju:",
+        "fields": {
+            "email": "E-poštni naslov",
+            "name": "Ime in priimek",
+            "grade": "Razred/Letnik",
+            "institution": "Institucija"
+        },
+        "publicIdentityNotice": "Vaše javno prikazno ime, uporabniško ime in stanje sodelovanja ostanejo organizatorju vidni v vsakem primeru. Ta izbira velja samo za zgoraj navedene dodatne podatke.",
+        "optionalAndReversible": "To je neobvezno in ne vpliva na pridružitev. Pozneje lahko izbiro spremenite. Ko deljenje izklopite, MLCompete organizatorju teh dodatnih podatkov v prihodnje ne bo več prikazoval, vendar ne more razveljaviti dostopa, do katerega je že prišlo. Če lokalna zakonodaja zahteva, da to izbiro odobri starš ali skrbnik, ga vprašajte, preden se odločite za deljenje.",
+        "explicitConsent": "Izrecno soglašam, da MLCompete te dodatne podatke o računu in prijavi posreduje organizatorju {organizer}.",
+        "settings": {
+            "title": "Deljenje podatkov z organizatorjem",
+            "controlLabel": "Deli podatke",
+            "shared": "Deljenje vklopljeno",
+            "notShared": "Ni deljeno",
+            "saving": "Shranjevanje…",
+            "error": "Vaše izbire ni bilo mogoče shraniti. Ostala je nespremenjena."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Gostovanje tekmovanj",
+            "title": "Izvedite tekmovanje s svojo skupnostjo",
+            "description": "Zaprosite za brezplačno gostovanje, pripravite pregledane naloge in upravljajte udeležence v enem delovnem prostoru.",
+            "newRequest": "Zaprosi za brezplačno gostovanje",
+            "participants": "udeležencev",
+            "noDescription": "Kratkega opisa še ni.",
+            "updated": "Posodobljeno {date}",
+            "managed": {
+                "title": "Tekmovanja, ki jih upravljate",
+                "description": "Odobrena tekmovanja, pri katerih upravljate podrobnosti, naloge, povabila in udeležence.",
+                "emptyTitle": "Še ne upravljate nobenega tekmovanja",
+                "emptyDescription": "Tukaj se bo prikazala odobrena zahteva za gostovanje."
+            },
+            "requests": {
+                "title": "Zahteve za gostovanje",
+                "description": "Osnutki in zahteve, ki jih ekipa MLCompete trenutno pregleduje.",
+                "emptyTitle": "Za tekmovanje še niste zaprosili",
+                "emptyDescription": "Opišite dogodek in njegov časovni razpored. Gostovanje na MLCompete je brezplačno."
+            }
+        },
+        "pagination": {
+            "label": "Strani razdelka {section}",
+            "page": "Stran {page} od {pages}",
+            "previous": "Prejšnja",
+            "next": "Naslednja"
+        },
+        "status": {
+            "DRAFT": "Osnutek",
+            "PENDING": "V pregledu",
+            "CHANGES_REQUESTED": "Zahtevane spremembe",
+            "APPROVED": "Odobreno",
+            "REJECTED": "Ni odobreno",
+            "CANCELLED": "Preklicano"
+        },
+        "lifecycle": {
+            "UPCOMING": "Prihajajoče",
+            "ONGOING": "V teku",
+            "ENDED": "Končano"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Najprej tekmovanje",
+                "short": "Naloge dodate po odobritvi",
+                "description": "Za tekmovanje zaprosite zdaj. Po odobritvi vsako nalogo oddajte v pregled iz organizatorskega delovnega prostora."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Tekmovanje z nalogami",
+                "short": "Tekmovanje in naloge skupaj",
+                "description": "Pred pošiljanjem zahteve pripravite tekmovanje in vsaj en celovit predlog naloge."
+            }
+        },
+        "requestEditor": {
+            "back": "Nazaj na moja tekmovanja",
+            "newEyebrow": "Nova zahteva za gostovanje",
+            "editEyebrow": "Zahteva za gostovanje",
+            "untitled": "Tekmovanje brez naslova",
+            "feedback": "Povratne informacije pregledovalca",
+            "format": {
+                "title": "Izberite, kako začeti",
+                "description": "Zaprosite lahko samo za tekmovanje ali pa že od začetka vključite predloge nalog za pregled."
+            },
+            "details": {
+                "title": "Podrobnosti tekmovanja"
+            },
+            "settings": {
+                "title": "Razpored in nastavitve"
+            },
+            "problems": {
+                "title": "Naloge",
+                "withProblems": "Preden lahko pošljete to zahtevo za gostovanje, morate v pregled oddati vsaj eno povezano nalogo.",
+                "later": "Ko bo ta zahteva odobrena, naloge dodajte in oddajte iz delovnega prostora tekmovanja.",
+                "add": "Dodaj nalogo",
+                "untitled": "Naloga brez naslova",
+                "empty": "Povezan ni še noben predlog naloge."
+            },
+            "readiness": {
+                "title": "Pripravljeno za pregled",
+                "identity": "Ime in povzetek",
+                "schedule": "Razpored v prihodnosti, največ 180 dni vnaprej",
+                "details": "Opis in pravila",
+                "problem": "Ena oddana naloga"
+            }
+        },
+        "fields": {
+            "name": "Ime tekmovanja",
+            "shortDescription": "Kratek opis",
+            "description": "Celoten opis",
+            "rules": "Pravila",
+            "startTime": "Začetek",
+            "endTime": "Konec",
+            "competitionType": "Način točkovanja",
+            "access": "Dostop",
+            "selectionLimit": "Izbrane oddaje na nalogo",
+            "commentsEnabled": "Omogoči razpravo",
+            "commentsEnabledHelp": "Udeleženci lahko uporabljajo funkcije za razpravo na tekmovanju.",
+            "allowPublicQuestions": "Dovoli javna vprašanja",
+            "allowPublicQuestionsHelp": "Odobrena vprašanja so lahko vidna vsem udeležencem."
+        },
+        "competitionType": {
+            "CLASSIC": "Klasično, končni rezultati so skriti do konca",
+            "CASUAL": "Sproščeno, končni rezultati so vidni takoj"
+        },
+        "access": {
+            "PRIVATE": "Samo s povabilom",
+            "PUBLIC": "Javno vidno"
+        },
+        "actions": {
+            "save": "Shrani osnutek",
+            "saveChanges": "Shrani spremembe",
+            "cancelReview": "Prekliči pregled",
+            "manageCompetition": "Upravljaj tekmovanje",
+            "resubmit": "Znova pošlji spremembe",
+            "submit": "Oddaj v pregled",
+            "createDraft": "Ustvari osnutek",
+            "delete": "Izbriši osnutek"
+        },
+        "deleteDialog": {
+            "title": "Želite izbrisati to zahtevo za gostovanje?",
+            "description": "Osnutek bo trajno odstranjen. Tega ni mogoče razveljaviti.",
+            "cancel": "Obdrži osnutek",
+            "confirm": "Izbriši"
+        },
+        "validation": {
+            "name": "Vnesite ime tekmovanja z vsaj 3 znaki.",
+            "schedule": "Izberite datum in uro začetka in konca tekmovanja.",
+            "problemRequired": "Najprej oddajte vsaj en povezan predlog naloge.",
+            "notReady": "Pred pregledom izpolnite obvezne podrobnosti tekmovanja."
+        },
+        "toasts": {
+            "saved": "Zahteva za gostovanje shranjena",
+            "cancelled": "Pregled preklican",
+            "submitted": "Zahteva za gostovanje oddana",
+            "deleted": "Osnutek izbrisan",
+            "competitionSaved": "Tekmovanje posodobljeno"
+        },
+        "errors": {
+            "conflict": "Ta stran ni več ažurna. Preden naredite novo spremembo, jo znova naložite.",
+            "save": "Zahteve za gostovanje ni bilo mogoče shraniti.",
+            "action": "Zahteve za pregled ni bilo mogoče posodobiti.",
+            "delete": "Osnutka ni bilo mogoče izbrisati.",
+            "hasLibraryImports": "Ta krog ima naloge, uvožene iz knjižnice, zato mora ostati zaseben. Dokler se krog ne začne, lahko uvožene naloge odstranite na strani Naloge in ga nato naredite javnega."
+        },
+        "clone": {
+            "action": "Kloniraj",
+            "dialogTitle": "Želite klonirati „{name}“?",
+            "dialogDescription": "Kopija prevzame besedila in nastavitve. Ne prevzame datumov začetka in konca, nalog ali udeležencev. Gre za novo zahtevo v obliki osnutka: pred gostovanjem gre znova skozi pregled.",
+            "confirm": "Kloniraj",
+            "cancel": "Prekliči",
+            "created": "Kopija je bila ustvarjena kot osnutek. Izberite datume kroga.",
+            "errors": {
+                "limit": "Dosegli ste omejitev števila zahtev za gostovanje. Izbrišite osnutek, ki ga ne potrebujete več, ali poskusite znova pozneje.",
+                "generic": "Kopije ni bilo mogoče ustvariti. Poskusite znova."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: pisanje in predogled",
+            "write": "Pišite",
+            "preview": "Predogled",
+            "hint": "Besedilo oblikujte z Markdownom: naslovi (#), seznami (-), **krepko besedilo**, povezave, tabele, bloki kode in formule LaTeX med $…$. Skripte in slogi se odstranijo.",
+            "loading": "Upodabljanje predogleda…",
+            "empty": "Napisali še niste ničesar, kar bi lahko predogledali.",
+            "blank": "Od tega besedila ne ostane nič za prikaz.",
+            "tooLong": "Predogled deluje za največ {max, number} znakov, besedilo pa jih ima {count, number}. Besedilo lahko vseeno shranite.",
+            "retry": "Poskusite znova",
+            "errors": {
+                "limit": "V kratkem času ste zahtevali preveč predogledov. Počakajte minuto in poskusite znova.",
+                "generic": "Predogleda ni bilo mogoče upodobiti. Poskusite znova."
+            }
+        },
+        "library": {
+            "title": "Naloge iz knjižnice",
+            "description": "V svoj krog dodajte javne naloge za vadbo. Vsak uvoz je kopija: udeleženci jo rešujejo v okviru kroga, naloga v knjižnici pa ostane nespremenjena.",
+            "privateNote": "Krog z uvoženimi nalogami mora ostati zaseben: dokler jih ima, ga ni mogoče narediti javnega.",
+            "retry": "Poskusite znova",
+            "unavailable": {
+                "title": "Uvoz za ta krog ni na voljo",
+                "general": "Uvoz iz knjižnice deluje samo za zasebne kroge, ki se še niso začeli.",
+                "public": "Ta krog je javen.",
+                "started": "Ta krog se je že začel.",
+                "notApproved": "Gostovanje tega kroga še ni odobreno."
+            },
+            "imported": {
+                "title": "Uvoženo v ta krog",
+                "count": "{count} od {limit}",
+                "empty": "Iz knjižnice še niste uvozili nobene naloge.",
+                "importedAt": "Uvoženo {date}",
+                "remove": "Odstrani",
+                "removeLabel": "Odstrani nalogo {title}",
+                "loadError": "Uvoženih nalog ni bilo mogoče naložiti."
+            },
+            "remove": {
+                "title": "Želite odstraniti „{title}“ iz kroga?",
+                "description": "Kopija v vašem krogu bo izbrisana. Naloga v knjižnici ostane nespremenjena in jo lahko znova uvozite, dokler se krog ne začne.",
+                "confirm": "Odstrani",
+                "cancel": "Obdrži nalogo"
+            },
+            "search": {
+                "title": "Iskanje po knjižnici",
+                "label": "Naslov naloge",
+                "placeholder": "na primer: klasifikacija",
+                "submit": "Išči",
+                "loading": "Iskanje po knjižnici…",
+                "results": "{count, plural, =0 {Ni najdenih nalog} one {Najdena # naloga} two {Najdeni # nalogi} few {Najdene # naloge} other {Najdenih # nalog}}",
+                "empty": "Iskanju ne ustreza nobena javna naloga.",
+                "error": "Knjižnice ni bilo mogoče naložiti.",
+                "import": "Uvozi",
+                "importLabel": "Uvozi nalogo {title}",
+                "alreadyImported": "Uvoženo",
+                "alreadyImportedLabel": "Uvoženo: {title}",
+                "opensInNewTab": "(odpre se v novem zavihku)"
+            },
+            "toasts": {
+                "imported": "Naloga je bila uvožena v krog",
+                "removed": "Naloga je bila odstranjena iz kroga"
+            },
+            "errors": {
+                "notAllowed": "Uvoz ni več mogoč: krog mora biti zaseben, odobren in se še ne sme začeti.",
+                "duplicate": "Ta naloga je že uvožena v ta krog.",
+                "limit": "Dosegli ste omejitev {limit, plural, one {# uvožene naloge} two {# uvoženih nalog} few {# uvoženih nalog} other {# uvoženih nalog}} na krog.",
+                "notFound": "Ta naloga v knjižnici ni več na voljo.",
+                "import": "Naloge ni bilo mogoče uvoziti. Poskusite znova.",
+                "removeNotAllowed": "Te naloge ni več mogoče odstraniti: uvožene naloge je mogoče odstraniti samo pred začetkom kroga.",
+                "remove": "Naloge ni bilo mogoče odstraniti. Poskusite znova."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Osnutek",
+            "PENDING": "V pregledu",
+            "CHANGES_REQUESTED": "Zahtevane spremembe",
+            "APPROVED": "Odobreno",
+            "REJECTED": "Ni odobreno"
+        },
+        "problemDifficulty": {
+            "EASY": "Lahko",
+            "MEDIUM": "Srednje",
+            "HARD": "Težko"
+        },
+        "problemEditor": {
+            "back": "Nazaj na {competition}",
+            "scopeLabel": "Tekmovalna naloga",
+            "scopeDescription": "Ta predlog pripada tekmovanju {competition}. Gre skozi enako tehnično preverjanje in pregled kot vsak javni predlog naloge.",
+            "submit": "Oddaj nalogo v pregled",
+            "approvedTitle": "Naloga odobrena",
+            "approvedDescription": "Pregledana naloga je povezana s tekmovanjem {competition} in bo na voljo po njegovem razporedu."
+        },
+        "publicCta": {
+            "title": "Bi radi organizirali svoje tekmovanje?",
+            "description": "Gostovanje je brezplačno. Predlagajte dogodek, oddajte naloge v pregled in povabite udeležence iz organizatorskega delovnega prostora.",
+            "action": "Brezplačno organiziraj tekmovanje"
+        },
+        "organizer": {
+            "back": "Nazaj na moja tekmovanja",
+            "publicPage": "Odpri stran za udeležence",
+            "eyebrow": "Organizatorski delovni prostor",
+            "stats": {
+                "status": "Stanje",
+                "problems": "Naloge",
+                "participants": "Udeleženci"
+            },
+            "tabs": {
+                "label": "Upravljanje tekmovanja",
+                "overview": "Pregled",
+                "details": "Podrobnosti",
+                "problems": "Naloge",
+                "participants": "Udeleženci"
+            },
+            "overview": {
+                "title": "Pregled tekmovanja",
+                "noDescription": "Dodajte kratek opis, da bodo udeleženci dogodek razumeli na prvi pogled.",
+                "starts": "Začetek",
+                "ends": "Konec",
+                "access": "Oblika",
+                "attention": "Na kratko",
+                "pendingInvites": "Povabila v čakanju",
+                "problemProposals": "Predlogi nalog",
+                "nextTitle": "Naslednji koraki",
+                "actions": {
+                    "inviteTitle": "Povabite udeležence",
+                    "inviteDescription": "Poiščite uporabnike platforme ali pošljite varno povabilo po e-pošti.",
+                    "problemTitle": "Oddajte nalogo",
+                    "problemDescription": "Pripravite podatkovni niz in ocenjevalnik, nato nalogo pošljite v pregled.",
+                    "detailsTitle": "Preglejte podrobnosti tekmovanja",
+                    "detailsDescription": "Skrbite, da bodo razpored, pravila in vidnost točni."
+                }
+            },
+            "details": {
+                "title": "Podrobnosti tekmovanja",
+                "description": "Upravljajte vsebino za udeležence in nastavitve, ki jih je trenutno varno spreminjati.",
+                "permissionTitle": "Organizatorske možnosti",
+                "permissionDescription": "Razpoložljiva polja ustrezajo trenutni fazi tekmovanja. Spremembe so zaščitene s preverjanjem različic.",
+                "locked": "V tej fazi tekmovanja teh nastavitev ni več mogoče spremeniti."
+            },
+            "problems": {
+                "title": "Naloge tekmovanja",
+                "description": "Vsaka naloga ostane povezana s tem tekmovanjem ter gre skozi tehnično preverjanje in uredniški pregled.",
+                "add": "Dodaj nalogo",
+                "emptyTitle": "Še ni nalog",
+                "emptyDescription": "Začnite predlog z javnim podatkovnim nizom, ocenjevalnikom, referenčnimi vrednostmi in vzorčno oddajo."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Povabite udeležence",
+                "description": "Povabite obstoječega uporabnika MLCompete, ne da bi razkrili zasebne podatke računa, ali pošljite varno povezavo na e-poštni naslov.",
+                "mode": {
+                    "PLATFORM_USER": "Uporabnik platforme",
+                    "EMAIL": "E-poštni naslov"
+                },
+                "modeLabel": "Prejemnik povabila",
+                "searchLabel": "Poiščite uporabnika",
+                "searchPlaceholder": "Iščite po uporabniškem imenu ali imenu",
+                "clearUser": "Počisti izbranega uporabnika",
+                "noUsers": "Ni najdenih razpoložljivih uporabnikov.",
+                "emailLabel": "E-poštni naslov udeleženca",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "Prejemnik se lahko pred sprejetjem povabila prijavi ali ustvari račun.",
+                "messageLabel": "Sporočilo (neobvezno)",
+                "messagePlaceholder": "Dodajte koristne informacije za udeleženca.",
+                "send": "Pošlji povabilo",
+                "locked": "Povabila so na voljo šele po odobritvi zahteve za gostovanje in dokler je tekmovanje odprto za upravljanje udeležencev."
+            },
+            "pending": {
+                "title": "Povabila",
+                "description": "Preglejte vsa povabila in upravljajte tista, ki še čakajo. Varne povezave potečejo po sedmih dneh.",
+                "empty": "Povabil še ni.",
+                "resend": "Pošlji znova",
+                "retryEmail": "Znova pošlji e-pošto",
+                "revoke": "Prekliči",
+                "deliveryLabel": "Dostava e-pošte",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "E-pošta v čakalni vrsti",
+                    "SENT": "E-pošta poslana",
+                    "FAILED": "Dostava e-pošte ni uspela"
+                },
+                "status": {
+                    "PENDING": "V čakanju",
+                    "ACCEPTED": "Sprejeto",
+                    "REVOKED": "Preklicano",
+                    "EXPIRED": "Poteklo"
+                }
+            },
+            "list": {
+                "title": "Udeleženci",
+                "count": "{count, plural, one {# aktiven udeleženec} two {# aktivna udeleženca} few {# aktivni udeleženci} other {# aktivnih udeležencev}}",
+                "empty": "Pridružil se ni še noben udeleženec.",
+                "external": "Račun udeleženca",
+                "active": "Aktiven",
+                "removed": "Odstranjen",
+                "removeLabel": "Odstrani {name}",
+                "profileShared": "Profil deljen",
+                "profileNotShared": "Profil ni deljen",
+                "personalFields": {
+                    "name": "Ime",
+                    "email": "E-pošta",
+                    "grade": "Razred/Letnik",
+                    "institution": "Institucija"
+                }
+            },
+            "remove": {
+                "title": "Želite odstraniti udeleženca {name}?",
+                "description": "Udeleženec bo izgubil dostop do tega tekmovanja.",
+                "withSubmissions": "Udeleženec bo izgubil dostop, njegove obstoječe oddaje in zgodovina revizij pa bodo ohranjene.",
+                "cancel": "Obdrži udeleženca",
+                "confirm": "Odstrani"
+            },
+            "errors": {
+                "conflict": "Ta udeleženec ali povabilo se je že spremenilo. Osvežite stran in poskusite znova.",
+                "chooseUser": "Najprej izberite uporabnika platforme.",
+                "invitesLocked": "Povabila v tej fazi tekmovanja niso na voljo.",
+                "email": "Vnesite veljaven e-poštni naslov.",
+                "emailDeliveryFailed": "Povabilo je bilo ustvarjeno, vendar e-poštnega sporočila ni bilo mogoče dostaviti. Pošiljanje ponovite pri spodnjem povabilu.",
+                "invite": "Povabila ni bilo mogoče poslati.",
+                "resend": "Povabila ni bilo mogoče znova poslati.",
+                "revoke": "Povabila ni bilo mogoče preklicati.",
+                "remove": "Udeleženca ni bilo mogoče odstraniti."
+            },
+            "toasts": {
+                "invited": "Povabilo poslano",
+                "resent": "Povabilo znova poslano",
+                "emailQueued": "E-poštno povabilo je v čakalni vrsti",
+                "emailSent": "E-poštno povabilo poslano",
+                "emailFailed": "Povabilo ustvarjeno, vendar dostava e-pošte ni uspela",
+                "revoked": "Povabilo preklicano",
+                "removed": "Udeleženec odstranjen"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Povabilo na tekmovanje",
+            "title": "Povabljeni ste na tekmovanje",
+            "description": "Sprejmite povabilo, da se s svojim računom MLCompete pridružite temu tekmovanju.",
+            "unavailableTitle": "To povabilo ni na voljo",
+            "unavailableDescription": "Povezava je morda potekla, bila preklicana ali že uporabljena.",
+            "checking": "Varno preverjanje povabila…",
+            "retry": "Poskusite znova",
+            "browseCompetitions": "Prebrskaj tekmovanja",
+            "competition": "Tekmovanje",
+            "organizer": "Organizator",
+            "recipient": "Prejemnik",
+            "expires": "Poteče",
+            "status": "Stanje: {status}",
+            "accept": "Sprejmi in se pridruži",
+            "accepting": "Pridruževanje…",
+            "signIn": "Če želite sprejeti, se prijavite",
+            "errors": {
+                "unavailable": "Tega povabila ni več mogoče sprejeti.",
+                "generic": "Tega povabila nismo mogli odpreti."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Zbirke nalog",
+        "eyebrow": "Vadite po temah",
+        "eyebrowSet": "Zbirka nalog",
+        "description": "Naloge, ki jih je izbrala ekipa ONIA, v vrstnem redu, v katerem jih je vredno reševati. Vrstica napredka kaže, koliko ste jih rešili s 100 točkami.",
+        "metaDescription": "Izbrane zbirke nalog iz strojnega učenja za pripravo na ONIA: prve naloge, stopnje ONIA 2026, računalniški vid in obdelava naravnega jezika.",
+        "allProblems": "Vse naloge",
+        "problemCount": "{count, plural, one {# naloga} two {# nalogi} few {# naloge} other {# nalog}}",
+        "progress": "Rešeno: {solved} od {total}",
+        "improvable": "Za izboljšanje: {count}",
+        "progressLabel": "Napredek v zbirki {title}: rešenih {solved} od {total} nalog",
+        "open": "Odpri zbirko",
+        "start": "Začni s prvo nalogo",
+        "continue": "Nadaljuj: {title}",
+        "completed": "Rešili ste vse naloge v tej zbirki. Odlično!",
+        "signInForProgress": "Prijavite se, da vidite, koliko nalog iz vsake zbirke ste rešili.",
+        "empty": "Objavljena ni še nobena zbirka nalog.",
+        "errorLoading": "Zbirk nalog nismo mogli naložiti.",
+        "errorLoadingSet": "Te zbirke nalog nismo mogli naložiti.",
+        "backToSets": "Vse zbirke",
+        "problemsInSet": "Naloge v tej zbirki",
+        "noProblemsYet": "Ta zbirka še nima javnih nalog.",
+        "rowTitle": "Zbirke nalog",
+        "rowDescription": "Naloge, razvrščene po temah in stopnjah ONIA, z vašim napredkom.",
+        "viewAll": "Vse zbirke"
+    },
+    "simulation": {
+        "title": "Simulirajte to tekmovanje",
+        "description": "Naloge rešujete toliko časa, kot je trajal krog: {duration}. Na koncu vidite, kje bi se uvrstili na končni lestvici med {count, plural, one {# udeležencem} two {# udeležencema} few {# udeleženci} other {# udeleženci}}.",
+        "rules": "Šteje vaš najboljši rezultat pri vsaki nalogi iz oddaj, ki jih opravite med simulacijo. Za razliko od kroga ne izbirate, katere oddaje štejejo. Simulacijo lahko kadar koli ustavite.",
+        "start": "Začni simulacijo",
+        "starting": "Zaganjanje...",
+        "signIn": "Prijavite se, da začnete simulacijo",
+        "runningElsewhere": "Simulacija vam že teče. Dokončajte jo, preden začnete novo.",
+        "goToRunning": "Pojdi na simulacijo v teku",
+        "notYet": "Simulacija bo na voljo, ko bodo objavljeni končni rezultati.",
+        "runningTitle": "Simulacija poteka",
+        "timeLeft": "Preostali čas",
+        "problemsTitle": "Naloge simulacije",
+        "problem": "Naloga",
+        "yourScore": "Vaš rezultat",
+        "bestOfficial": "Najboljši v krogu",
+        "submissions": "Oddaje",
+        "noScore": "–",
+        "finishNow": "Končaj simulacijo zdaj",
+        "finishConfirm": "Želite končati zdaj? Poznejše oddaje ne bodo štele.",
+        "keepGoing": "Nadaljuj",
+        "finishing": "Zaključevanje...",
+        "resultTitle": "Rezultat simulacije",
+        "rank": "Uvrstili bi se na {rank}. mesto od {total}",
+        "tied": "{count, plural, one {enak rezultat ima še # udeleženec} two {enak rezultat imata še # udeleženca} few {enak rezultat imajo še # udeleženci} other {enak rezultat ima še # udeležencev}}",
+        "betterThan": "Bolje od {percent}% udeležencev",
+        "totalScore": "Vaš rezultat",
+        "topScore": "Najboljši",
+        "medianScore": "Mediana",
+        "pending": "{count, plural, one {# oddaja se še vrednoti} two {# oddaji se še vrednotita} few {# oddaje se še vrednotijo} other {# oddaj se še vrednoti}}; rezultat se lahko spremeni.",
+        "tryAgain": "Simuliraj znova",
+        "previousAttempts": "Vaše prejšnje simulacije",
+        "attemptSummary": "Točke: {score}, {rank}. mesto od {total}",
+        "banner": "Simulacija poteka",
+        "bannerLink": "Ogled simulacije",
+        "timeUp": "Čas je potekel. Izračunavanje vašega rezultata...",
+        "error": "Simulacije nismo mogli posodobiti. Poskusite znova.",
+        "durationHours": "{hours, plural, one {# ura} two {# uri} few {# ure} other {# ur}}",
+        "durationHoursMinutes": "{hours, plural, one {# ura} two {# uri} few {# ure} other {# ur}} {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Veščine",
+        "groups": {
+            "TASK": "Vrsta naloge",
+            "DATA": "Podatki",
+            "TECHNIQUE": "Tehnika",
+            "METRIC": "Metrika"
+        },
+        "tags": {
+            "CLASSIFICATION": "Klasifikacija",
+            "REGRESSION": "Regresija",
+            "CLUSTERING": "Gručenje",
+            "TABULAR": "Tabelarični podatki",
+            "COMPUTER_VISION": "Računalniški vid",
+            "NLP": "Besedilo (NLP)",
+            "AUDIO": "Zvok",
+            "TIME_SERIES": "Časovne vrste",
+            "FEATURE_ENGINEERING": "Oblikovanje značilk",
+            "METRIC_ACCURACY": "Točnost",
+            "METRIC_F1": "F1, preciznost, priklic",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absolutna napaka)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (gručenje)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Korelacija (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Rezultat, specifičen za nalogo"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Namigi",
+            "progress": "Odprtih: {revealed} od {total}",
+            "hintNumber": "Namig {number}",
+            "open": "Odpri namig {number}",
+            "tryFirst": "Najprej poskusite sami. Namigi se odpirajo enega za drugim.",
+            "oneAtATime": "Naslednjega odprite le, če ste se zataknili.",
+            "allOpen": "Odprli ste vse namige.",
+            "signInPrompt": "Namigi se odpirajo enega za drugim, za vsak račun posebej.",
+            "signIn": "Prijavite se, da jih odprete",
+            "lockedRound": "Namigi se prikažejo po koncu kroga.",
+            "lockedSimulation": "Med simulacijo tega kroga so namigi skriti.",
+            "error": "Namiga nismo mogli odpreti. Poskusite znova."
+        },
+        "editorial": {
+            "title": "Rešitev naloge",
+            "lockedAttempt": "Rešitev naloge se odpre po vaši prvi oddaji pri tej nalogi. Najprej poskusite, nato preberite.",
+            "lockedSignIn": "Za ogled rešitve naloge se prijavite in oddajte svoj poskus.",
+            "lockedSimulation": "Med simulacijo tega kroga je rešitev naloge skrita.",
+            "lockedRound": "Rešitev naloge se prikaže po koncu kroga.",
+            "waitingOfficial": "Čaka vas uradna rešitev kroga z izpostavljenimi rešitvami udeležencev.",
+            "waitingCommunity": "{count, plural, one {Čaka vas # rešitev skupnosti.} two {Čakata vas # rešitvi skupnosti.} few {Čakajo vas # rešitve skupnosti.} other {Čaka vas # rešitev skupnosti.}}",
+            "signIn": "Prijava",
+            "officialTitle": "Uradna rešitev · {competition}"
+        },
+        "next": {
+            "eyebrow": "Rešili ste jo",
+            "title": "Naslednja: {title}",
+            "reasonSameTagHarder": "Ista tema, korak težje.",
+            "reasonPath": "Naslednja naloga iz vašega modula Poti ONIA: {module}.",
+            "reasonRecommended": "Priporočeno za vas med nalogami, ki jih še niste rešili.",
+            "open": "Odpri nalogo"
+        }
+    },
+    "path": {
+        "eyebrow": "Pot ONIA",
+        "title": "Vaša pot do ONIA",
+        "description": "Moduli, ki trajajo po nekaj tednov: lekcije Academia AI, naloge na platformi in simulacija pravega kroga. Tedni se štejejo od vašega začetka, napredek pa se shrani.",
+        "errorLoading": "Poti ONIA nismo mogli naložiti.",
+        "retry": "Poskusite znova",
+        "startOption": "{week}. teden · {position}. modul: {title}",
+        "start": {
+            "title": "Začnite pot",
+            "description": "Izberite, kje boste začeli. Če že znate Python, preskočite prve module; tedni se štejejo od danes.",
+            "choose": "Začni pri",
+            "submit": "Začni",
+            "move": "Premakni začetek",
+            "error": "Tega nismo mogli shraniti. Poskusite znova.",
+            "change": "Spremenite, kje ste začeli",
+            "changeHint": "Drug začetni teden začne štetje znova od danes. Opravljene lekcije in naloge ostanejo opravljene."
+        },
+        "signedOut": {
+            "title": "Shranite svoj napredek",
+            "description": "Prijavite se, da boste vedno vedeli, kje ste ostali: platforma si zapomni vaše lekcije Academia AI, naloge in simulacije.",
+            "signIn": "Prijava"
+        },
+        "week": "Teden {week} od {total}",
+        "continue": "Nadaljujte, kjer ste ostali",
+        "finished": "Prehodili ste celotno pot. Odlično!",
+        "scheduled": "Ta teden: {position}. modul, {title}",
+        "modulesTitle": "Moduli",
+        "modulesDescription": "{total, plural, one {# teden} two {# tedna} few {# tedni} other {# tednov}}, od vašega prvega programa v Pythonu do simulacije državne stopnje.",
+        "noModules": "Moduli se bodo kmalu prikazali tukaj.",
+        "moduleAriaLabel": "{position}. modul: {title}",
+        "weeks": "Tedni {from}–{to}",
+        "youAreHere": "Tukaj ste",
+        "yourWeek": "Vaš teden",
+        "status": {
+            "NOT_STARTED": "Ni začeto",
+            "IN_PROGRESS": "V teku",
+            "DONE": "Opravljeno"
+        },
+        "stepsDone": "Opravljeni koraki: {done} od {total}",
+        "progressLabel": "Napredek v modulu {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Lekcija Academia AI",
+                "PROBLEM": "Naloga",
+                "CHECKPOINT": "Kontrolna simulacija"
+            },
+            "untitled": "Naslednji korak",
+            "openLesson": "Odpri lekcijo",
+            "solveProblem": "Reši nalogo",
+            "simulate": "Izberi simulacijo",
+            "opensAcademy": "(odpre Academia AI v novem zavihku)"
+        },
+        "library": {
+            "title": "Knjižnica",
+            "description": "Dokumenti nekdanjega načrta učenja: učni načrt, zapiski predavanj, vodiči, rešitve nalog in gradiva državne reprezentance. Moduli se nanje sklicujejo, kjer pomagajo."
+        },
+        "module": {
+            "back": "Vsi moduli",
+            "eyebrow": "{position}. modul · tedni {from}–{to}",
+            "startPath": "Začnite pot, da vidite, kje ste",
+            "signInForProgress": "Prijavite se, da vidite, kaj ste v tem modulu že opravili.",
+            "lessons": "Lekcije Academia AI",
+            "lessonsHint": "Lekcija se odkljuka, ko rešite njeno vajo na Academia AI z istim računom. Lekcije so v romunščini.",
+            "done": "Opravljeno",
+            "openLesson": "Odpri lekcijo",
+            "problems": "Naloge",
+            "target": "cilj: {score, plural, one {# točka} two {# točki} few {# točke} other {# točk}}",
+            "anyScore": "kateri koli rezultat nad 0",
+            "best": "vaš najboljši rezultat: {score}",
+            "openProblem": "Odpri",
+            "checkpoint": "Kontrolna simulacija",
+            "checkpointHint": "Simulirajte krog z njegovo časovno omejitvijo, kot na tekmovanju, in poglejte, kje bi se uvrstili.",
+            "checkpointHintChoice": "Izberite krog za svoj razred in ga simulirajte z njegovo časovno omejitvijo, kot na tekmovanju. Šteje kateri koli od obeh.",
+            "duration": "{minutes, plural, =0 {{hours} h} one {{hours} h {minutes} min} two {{hours} h {minutes} min} few {{hours} h {minutes} min} other {{hours} h {minutes} min}}",
+            "simulate": "Simuliraj",
+            "readings": "Iz knjižnice",
+            "navigation": "Sosednji moduli",
+            "previous": "Prejšnji modul",
+            "next": "Naslednji modul"
+        }
+    },
+    "today": {
+        "title": "Danes",
+        "subtitle": "Kje ste ostali in kaj storiti naprej.",
+        "continue": {
+            "eyebrow": "Nadaljujte z nalogo",
+            "best": "Najboljši rezultat: {score}",
+            "noScore": "Še brez rezultata",
+            "last": "zadnja oddaja: {score}",
+            "lastEvaluating": "zadnja oddaja se vrednoti",
+            "lastError": "pri zadnji oddaji je prišlo do napake",
+            "firstEyebrow": "Vaša prva naloga",
+            "firstTitle": "Vaš prvi model",
+            "firstText": "Oddali še niste ničesar. Začnite z nalogo 0: rezultat v 15 minutah."
+        },
+        "next": {
+            "eyebrow": "Naslednja naloga",
+            "reasonSameTagHarder": "Ista tema, korak težje",
+            "reasonPath": "Iz vašega modula Poti ONIA",
+            "reasonRecommended": "Priporočeno za vas",
+            "allSolved": "Rešili ste vse javne naloge. Impresivno!"
+        },
+        "path": {
+            "eyebrow": "Pot ONIA",
+            "week": "Pot ONIA · teden {week} od {total}",
+            "module": "{position}. modul: {title}",
+            "title": "Vaša pot do ONIA",
+            "nextStep": "Naslednji korak: {title}",
+            "untitled": "nadaljujte modul",
+            "finished": "Prehodili ste celotno pot.",
+            "startTitle": "Začnite svojo pot do ONIA",
+            "startText": "Tedenski moduli z lekcijami, nalogami in simulacijami tekmovanj."
+        },
+        "streak": {
+            "eyebrow": "Vaš niz",
+            "none": "Trenutno brez niza",
+            "days": "{count, plural, one {# dan zapored} two {# dneva zapored} few {# dnevi zapored} other {# dni zapored}}",
+            "doneToday": "Današnji dan je opravljen.",
+            "atRisk": "Danes oddajte rešitev, da ohranite svoj niz.",
+            "start": "Danes oddajte rešitev, da začnete niz.",
+            "longest": "{count, plural, one {Vaš rekord: # dan.} two {Vaš rekord: # dneva.} few {Vaš rekord: # dnevi.} other {Vaš rekord: # dni.}}",
+            "weeks": "{count, plural, one {# teden zapored} two {# tedna zapored} few {# tedni zapored} other {# tednov zapored}}",
+            "doneThisWeek": "Ta teden je opravljen.",
+            "atRiskWeek": "Do nedelje zvečer oddajte rešitev, da ohranite svoj niz.",
+            "startWeek": "Ta teden oddajte rešitev, da začnete niz.",
+            "longestWeeks": "{count, plural, one {Vaš rekord: # teden.} two {Vaš rekord: # tedna.} few {Vaš rekord: # tedni.} other {Vaš rekord: # tednov.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptron",
+            "NETWORK": "Mreža",
+            "ENSEMBLE": "Ansambel",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "Singularnost"
+        },
+        "title": "Rating",
+        "description": "Posodobi se po vsakem krogu z ratingom: zviša se, ko se uvrstite nad pričakovanji, in zniža, ko se uvrstite pod njimi.",
+        "unrated": "Še brez ratinga",
+        "unratedHint": "Vaš rating se prikaže po prvem krogu z ratingom, v katerem sodelujete.",
+        "unratedHintOther": "Rating se prikaže po prvem krogu z ratingom.",
+        "current": "Trenutni rating",
+        "peak": "Najvišji",
+        "contests": "{count, plural, one {# krog} two {# kroga} few {# krogi} other {# krogov}}",
+        "nextTier": "Do stopnje {tier} manjka še {points}.",
+        "topTier": "Najvišja stopnja.",
+        "chartLabel": "Rating po vsakem krogu",
+        "history": "Zadnji krogi",
+        "place": "{rank}. mesto od {fieldSize}",
+        "loadError": "Ratinga nismo mogli naložiti.",
+        "start": "Pred prvim krogom z ratingom"
+    },
+    "siteSwitcher": {
+        "label": "Spletna mesta projekta Olimpiada AI",
+        "onia": "Spletno mesto ONIA",
+        "practice": "Vadba",
+        "learn": "Učenje",
+        "oniaTitle": "Spletno mesto ONIA",
+        "practiceTitle": "Vadite na MLCompete",
+        "learnTitle": "Učite se na Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Razredi",
+        "title": "Moji razredi",
+        "description": "Učitelji spremljajo svoje učence in jim dodeljujejo zbirke nalog. Učenci se razredu pridružijo s povezavo, ki jim jo pošlje učitelj.",
+        "errorLoading": "Vaših razredov nismo mogli naložiti.",
+        "errorLoadingClass": "Tega razreda nismo mogli naložiti.",
+        "backToClasses": "Moji razredi",
+        "teaching": {
+            "title": "Razredi, ki jih poučujete",
+            "description": "Odprite razred, da vidite napredek svojih učencev, dodelite zadolžitve in prenesete podatke kot datoteko CSV.",
+            "withdrawn": "Vaš račun ni več odobren kot učiteljski, zato teh razredov ni mogoče odpreti. Razredi in njihovi učenci so ohranjeni."
+        },
+        "create": {
+            "title": "Nov razred",
+            "hint": "Ko ga ustvarite, pripravite povezavo za pridružitev in jo pošljite svojim učencem.",
+            "name": "Ime razreda",
+            "namePlaceholder": "Na primer: 10 B ali krožek umetne inteligence",
+            "description": "Opis (neobvezno)",
+            "descriptionPlaceholder": "Kaj bodo učenci našli tukaj",
+            "submit": "Ustvari razred",
+            "nameRequired": "Razredu dajte ime.",
+            "tooMany": "Imate že 30 razredov, kar je največ. Izbrišite enega, da ustvarite novega.",
+            "notApproved": "Razrede lahko ustvarjajo samo učitelji, ki so jih odobrili organizatorji.",
+            "error": "Razreda ni bilo mogoče ustvariti. Poskusite znova."
+        },
+        "learning": {
+            "title": "Razredi, v katerih ste učenec",
+            "description": "Tukaj so vaše zadolžitve in lestvica razreda.",
+            "empty": "Še niste v nobenem razredu",
+            "emptyHint": "Učitelj vam pošlje povezavo. Odprete jo, preberete, kaj bo učitelj lahko videl, in se pridružite."
+        },
+        "becomeTeacher": {
+            "title": "Ste učitelj?",
+            "description": "Razrede ustvarjajo učitelji, ki so jih odobrili organizatorji ONIA. Pišite nam s svojega šolskega naslova in navedite svoje uporabniško ime na platformi:"
+        },
+        "card": {
+            "teaching": "Poučujete",
+            "teacher": "Učitelj: {name}",
+            "studentsLabel": "Učenci",
+            "students": "{count, plural, one {# učenec} two {# učenca} few {# učenci} other {# učencev}}",
+            "assignmentsLabel": "Odprte zadolžitve",
+            "openAssignments": "{count, plural, =0 {ni odprtih zadolžitev} one {# odprta zadolžitev} two {# odprti zadolžitvi} few {# odprte zadolžitve} other {# odprtih zadolžitev}}",
+            "open": "Odpri razred",
+            "openDashboard": "Odpri nadzorno ploščo razreda"
+        },
+        "detail": {
+            "teacherEyebrow": "Vaš razred"
+        },
+        "notApproved": {
+            "title": "Tega razreda ni mogoče odpreti",
+            "description": "Vaš račun ni več odobren kot učiteljski. Razred in njegovi učenci so ohranjeni. Če gre za napako, pišite na contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Učenci ({count})",
+            "description": "Ena vrstica na učenca: dejavnost, rešene naloge, Pot ONIA in zadolžitve.",
+            "scope": "Štejejo samo javne naloge. Krogi v teku in zasebna tekmovanja tukaj niso prikazani. E-poštnih naslovov učencev in kode njihovih rešitev ne vidite.",
+            "downloadCsv": "Prenesi CSV",
+            "downloadError": "Datoteke ni bilo mogoče prenesti.",
+            "caption": "Napredek učencev v tem razredu",
+            "empty": "Še ni učencev. Spodaj ustvarite povezavo za pridružitev in jo pošljite razredu.",
+            "student": "Učenec",
+            "lastActivity": "Zadnja dejavnost",
+            "never": "Brez dejavnosti",
+            "submissions": "Oddaje (7 / 30 dni)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Rešene / poskušene",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Točke v sezoni",
+            "path": "Pot ONIA",
+            "pathValue": "Teden {week} od {total} · {done}/{steps} korakov",
+            "pathNotStarted": "Ni začeto",
+            "pathNotStartedSteps": "Ni začeto · {done}/{steps} korakov",
+            "assignments": "Dokončane zadolžitve",
+            "assignmentsValue": "{finished} od {total}",
+            "actions": "Dejanja",
+            "removeLabel": "Odstrani iz razreda: {name}",
+            "removeTitle": "Želite učenca {name} odstraniti iz razreda?",
+            "removeDescription": "Njegovega napredka ne boste več videli, razred pa izgine z njegovega seznama. Njegov račun in rešitve ostanejo nespremenjeni. Vrne se lahko s povezavo za pridružitev.",
+            "removeConfirm": "Odstrani iz razreda",
+            "removeError": "Učenca ni bilo mogoče odstraniti. Poskusite znova."
+        },
+        "joinLink": {
+            "title": "Povezava za pridružitev",
+            "description": "Učenci se pridružijo tako, da po prijavi odprejo povezavo. Pridruži se lahko vsak, ki ima povezavo, zato jo pošljite samo svojemu razredu.",
+            "active": "Razred ima odprto povezavo za pridružitev. Povezava se na platformi ne hrani: če ste jo izgubili, ustvarite novo.",
+            "inactive": "Razred nima odprte povezave. Nihče se ne more pridružiti, dokler je ne ustvarite.",
+            "generate": "Ustvari povezavo",
+            "replace": "Ustvari novo povezavo",
+            "revoke": "Zapri povezavo",
+            "newLink": "Povezava za pridružitev",
+            "copy": "Kopiraj",
+            "copied": "Kopirano",
+            "shownOnce": "Povezava je prikazana samo enkrat. Kopirajte jo zdaj in jo pošljite svojim učencem.",
+            "error": "To ni uspelo. Poskusite znova.",
+            "replaceTitle": "Želite ustvariti novo povezavo?",
+            "replaceDescription": "Stara povezava ne bo več delovala. Učenci, ki so se že pridružili, ostanejo v razredu.",
+            "replaceConfirm": "Ustvari novo povezavo",
+            "revokeTitle": "Želite zapreti povezavo za pridružitev?",
+            "revokeDescription": "S trenutno povezavo se ne bo mogel pridružiti nihče. Učenci, ki so se že pridružili, ostanejo v razredu."
+        },
+        "assignments": {
+            "title": "Zadolžitve",
+            "teacherDescription": "Zadolžitev je zbirka nalog z rokom. Učenci prejmejo obvestilo, vi pa vidite, kdo je končal.",
+            "studentDescription": "Zbirke nalog, ki vam jih je dodelil učitelj, vsaka s svojim rokom in vašim napredkom.",
+            "emptyTeacher": "Še ni zadolžitev. Spodaj izberite zbirko nalog.",
+            "emptyStudent": "Učitelj vam še ni ničesar dodelil.",
+            "due": "Rok:",
+            "dueWas": "Rok je bil:",
+            "problems": "{count, plural, one {# naloga} two {# nalogi} few {# naloge} other {# nalog}}",
+            "completion": "Končali: {finished} od {total} · pravočasno: {onTime}",
+            "perStudent": "Ogled po učencih",
+            "studentProgress": "Rešeno: {solved} od {total} · pravočasno: {onTime}",
+            "remove": "Izbriši zadolžitev",
+            "removeTitle": "Želite izbrisati zadolžitev?",
+            "removeDescription": "Zadolžitev „{title}“ bo odstranjena iz razreda. Naloge in rešitve učencev ostanejo nespremenjene.",
+            "removeError": "Zadolžitve ni bilo mogoče izbrisati. Poskusite znova.",
+            "addTitle": "Nova zadolžitev",
+            "set": "Zbirka nalog",
+            "setPlaceholder": "Izberite zbirko",
+            "setOption": "{title} ({count, plural, one {# naloga} two {# nalogi} few {# naloge} other {# nalog}})",
+            "dueDay": "Rok (dan)",
+            "note": "Sporočilo učencem (neobvezno)",
+            "notePlaceholder": "Na primer: začnite s prvima dvema nalogama",
+            "addHint": "Zadolžitev se izteče ob 23:59 po romunskem času na izbrani dan. Naloga šteje kot rešena pri 100 točkah.",
+            "add": "Dodeli",
+            "chooseSet": "Izberite zbirko nalog.",
+            "dueInFuture": "Izberite rok v prihodnosti.",
+            "conflict": "Ta zbirka je razredu že dodeljena ali pa ima razred že 40 zadolžitev, kar je največ.",
+            "invalid": "Zadolžitve ni bilo mogoče shraniti. Preverite zbirko in rok, ki je lahko največ eno leto vnaprej.",
+            "error": "Zadolžitve ni bilo mogoče shraniti. Poskusite znova.",
+            "noSets": "Trenutno ni javnih zbirk nalog.",
+            "allAssigned": "Vse zbirke nalog so temu razredu že dodeljene.",
+            "ownProgress": "Rešenih {solved} od {total} nalog",
+            "openSet": "Odpri zbirko",
+            "status": {
+                "DONE_ON_TIME": "Končano pravočasno",
+                "DONE_LATE": "Končano z zamudo",
+                "IN_PROGRESS": "V teku",
+                "NOT_STARTED": "Ni začeto",
+                "OVERDUE": "Rok je potekel"
+            }
+        },
+        "leaderboard": {
+            "title": "Lestvica razreda",
+            "description": "Točke na javnih nalogah v sezoni {season}, samo med učenci tega razreda.",
+            "caption": "Lestvica razreda za sezono {season}",
+            "empty": "Lestvica se prikaže, ko se pridružijo prvi učenci.",
+            "rank": "Uvrstitev",
+            "student": "Učenec",
+            "solved": "Rešeno",
+            "points": "Točke",
+            "you": "vi"
+        },
+        "settings": {
+            "title": "Nastavitve razreda",
+            "name": "Ime razreda",
+            "description": "Opis (neobvezno)",
+            "nameRequired": "Razredu dajte ime.",
+            "saved": "Shranjeno.",
+            "error": "Sprememb ni bilo mogoče shraniti. Poskusite znova.",
+            "deleteTitle": "Izbriši razred",
+            "deleteDescription": "Razred bo izbrisan skupaj s seznamom učencev in zadolžitvami. Računi, rešitve in točke učencev ostanejo nespremenjeni.",
+            "delete": "Izbriši razred",
+            "deleteConfirmTitle": "Želite izbrisati razred „{name}“?",
+            "deleteConfirmDescription": "Tega ni mogoče razveljaviti. Učenci ne bodo več videli razreda ali njegovih zadolžitev.",
+            "deleteError": "Razreda ni bilo mogoče izbrisati. Poskusite znova."
+        },
+        "privacy": {
+            "title": "Kaj vidi vaš učitelj",
+            "student": "{teacher} vidi vaše ime in uporabniško ime, kdaj ste bili dejavni in koliko rešitev ste poslali, javne naloge, ki ste jih rešili, vaše točke v sezoni, vaš napredek na Poti ONIA in vaše zadolžitve. Ne vidi vašega e-poštnega naslova, kode vaših rešitev ali česar koli iz krogov v teku. Razred lahko kadar koli zapustite."
+        },
+        "leave": {
+            "button": "Zapusti razred",
+            "title": "Želite zapustiti razred „{name}“?",
+            "description": "Učitelj ne bo več videl vašega napredka, zadolžitve razreda pa bodo izginile z vašega seznama. Vaše rešitve in točke ostanejo nespremenjene. Vrnete se lahko s povezavo za pridružitev.",
+            "error": "Iz razreda vas nismo mogli odstraniti. Poskusite znova."
+        },
+        "join": {
+            "eyebrow": "Razredi",
+            "title": "Pridružite se razredu",
+            "description": "Učitelj vam je poslal povezavo. Spodaj sta razred in to, kar bo učitelj lahko spremljal; nato se odločite, ali se boste pridružili.",
+            "loading": "Preverjanje povezave…",
+            "invitedTo": "Povabljeni ste v razred",
+            "teacher": "Učitelj: {name}",
+            "students": "{count, plural, one {# učenec} two {# učenca} few {# učenci} other {# učencev}}",
+            "sees": {
+                "title": "Učitelj bo videl",
+                "name": "vaše ime in uporabniško ime",
+                "activity": "kdaj ste bili nazadnje dejavni in koliko rešitev ste poslali v zadnjih 7 in 30 dneh",
+                "solved": "koliko javnih nalog ste rešili in vaše točke v sezoni",
+                "path": "kje ste na Poti ONIA",
+                "assignments": "kaj ste rešili iz zadolžitev razreda in ali je bilo pravočasno"
+            },
+            "hidden": {
+                "title": "Učitelj ne vidi",
+                "email": "vašega e-poštnega naslova",
+                "code": "kode in datotek vaših rešitev",
+                "rounds": "ničesar iz krogov v teku ali zasebnih tekmovanj"
+            },
+            "join": "Pridruži se razredu",
+            "notNow": "Ne zdaj",
+            "leaveAnytime": "Razred lahko kadar koli zapustite na njegovi strani.",
+            "signInPrompt": "Prijavite se, da se pridružite razredu. Povezava v tem zavihku ostane veljavna.",
+            "signIn": "Prijava",
+            "alreadyMember": "V tem razredu že ste.",
+            "openClass": "Odpri razred",
+            "ownClass": "To je vaš razred: povezavo pošljite svojim učencem.",
+            "openDashboard": "Odpri nadzorno ploščo razreda",
+            "full": "Razred je poln: ima že 150 učencev. Obvestite učitelja.",
+            "profileNeeded": "Najprej izpolnite svoj profil na platformi, nato znova odprite povezavo.",
+            "error": "Nismo vas mogli dodati v razred. Poskusite znova.",
+            "toMyClasses": "Moji razredi",
+            "missing": {
+                "title": "Manjka povezava za pridružitev",
+                "description": "Odprite povezavo natanko tako, kot vam jo je poslal učitelj. Če ste jo prepisali ročno, preverite, ali je celotna."
+            },
+            "invalid": {
+                "title": "Ta povezava ni več veljavna",
+                "description": "Učitelj je to povezavo zaprl ali zamenjal. Prosite ga za novo."
+            },
+            "failed": {
+                "title": "Povezave nismo mogli preveriti",
+                "description": "Preverite, ali ste povezani z internetom, in znova odprite povezavo."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Teorija",
+        "title": "Vadnica teorije",
+        "description": "Kratka vprašanja iz tem, ki jih učni načrt IOAI zahteva pri teoriji, vsako z razlago. Pet na dan je dovolj, da znanje ostane sveže.",
+        "backToTrainer": "Vadnica teorije",
+        "backHome": "Domača stran",
+        "topicsTitle": "Učni načrt IOAI po temah",
+        "topicsDescription": "Kako vam gre pri posamezni temi, glede na vaš zadnji odgovor na vsako vprašanje.",
+        "syllabus": "Uradni učni načrt IOAI (PDF)",
+        "syllabusIntro": "Vprašanja sledijo temam, ki so v učnem načrtu Mednarodne olimpijade iz umetne inteligence označene kot „Teorija“ ali „Oboje“.",
+        "opensInNewTab": "(odpre se v novem zavihku)",
+        "answeredOf": "{answered} od {total} vprašanj",
+        "correctOf": "Pravilnih {correct} od {answered}",
+        "notAnswered": "Še nič",
+        "points": "{count, plural, one {# točka} two {# točki} few {# točke} other {# točk}}",
+        "signedOut": {
+            "title": "Prijavite se za vadbo",
+            "description": "Platforma si zapomni vaše odgovore, vam znova ponudi vprašanja, pri katerih ste se zmotili, in šteje vaše zaporedne dneve.",
+            "signIn": "Prijava"
+        },
+        "how": {
+            "title": "Kako deluje",
+            "daily": {
+                "title": "Dnevni kviz",
+                "description": "Vsak dan pet novih vprašanj iz različnih razdelkov učnega načrta. Po vsakem odgovoru vidite razlago."
+            },
+            "review": {
+                "title": "Vaše napake",
+                "description": "Vprašanja, na katera ste odgovorili napačno, se vračajo, dokler ne odgovorite pravilno, tako da ponavljate natanko tisto, česar še ne znate."
+            },
+            "simulation": {
+                "title": "Simulacija",
+                "description": "15 vprašanj v 45 minutah iz vseh petih razdelkov. Pravilni odgovori se prikažejo na koncu, kot pri pravem preizkusu."
+            }
+        },
+        "soon": {
+            "title": "Vadnica teorije se kmalu odpre",
+            "description": "Ekipa ONIA trenutno preverja vprašanja. Vrnite se čez nekaj dni."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klasično strojno učenje",
+            "NEURAL_NETWORKS": "Nevronske mreže in globoko učenje",
+            "COMPUTER_VISION": "Računalniški vid",
+            "NLP_AUDIO": "Obdelava jezika in zvoka",
+            "REINFORCEMENT_LEARNING": "Spodbujevalno učenje"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Linearna regresija",
+            "LOGISTIC_REGRESSION": "Logistična regresija",
+            "REGULARIZATION": "Regularizacija L1 in L2",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Odločitvena drevesa",
+            "SVM": "Metoda podpornih vektorjev (SVM)",
+            "KMEANS": "Metoda k-voditeljev (k-means)",
+            "PCA": "Analiza glavnih komponent (PCA)",
+            "EVALUATION_METRICS": "Metrike vrednotenja",
+            "UNDERFITTING_OVERFITTING": "Premajhno in prekomerno prileganje",
+            "CONFUSION_MATRIX_ROC": "Matrika zmot in krivulja ROC",
+            "PERCEPTRON": "Perceptron",
+            "GRADIENT_DESCENT": "Gradientni spust",
+            "BACKPROPAGATION": "Vzvratno razširjanje napake",
+            "ACTIVATION_FUNCTIONS": "Aktivacijske funkcije",
+            "LOSS_FUNCTIONS": "Funkcije izgube",
+            "MLP": "Večplastni perceptron (MLP)",
+            "EMBEDDINGS": "Vložitve",
+            "POOLING": "Združevanje (pooling)",
+            "ATTENTION": "Mehanizem pozornosti",
+            "TRANSFORMERS": "Transformerji",
+            "SGD_MINIBATCH": "SGD in mini paketi",
+            "CONVOLUTIONAL_LAYERS": "Konvolucijske plasti",
+            "PRETRAINED_TEXT_ENCODERS": "Vnaprej naučeni kodirniki besedila",
+            "LANGUAGE_MODELING": "Jezikovno modeliranje",
+            "AGENT_ENVIRONMENT_LOOP": "Zanka agent–okolje",
+            "POLICIES_RETURNS_DISCOUNT": "Strategije, donosi in diskontiranje",
+            "VALUE_FUNCTIONS": "Funkciji vrednosti V in Q"
+        },
+        "kinds": {
+            "DAILY": "Dnevni kviz",
+            "REVIEW": "Ponavljanje napak",
+            "SIMULATION": "Simulacija iz teorije"
+        },
+        "daily": {
+            "eyebrow": "Dnevni kviz",
+            "title": "Vprašanja za danes: {total}",
+            "resumeTitle": "Odgovorili ste na {answered} od {total}",
+            "doneTitle": "Za danes končano: pravilnih {correct} od {total}",
+            "description": "Traja približno pet minut. Po vsakem odgovoru vidite razlago.",
+            "doneDescription": "Jutri vas čaka še pet vprašanj. Do takrat lahko ponovite svoje napake.",
+            "start": "Začni kviz",
+            "resume": "Nadaljuj kviz",
+            "review": "Oglej si današnje odgovore"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Še brez zaporednih dni} one {# dan zapored} two {# dneva zapored} few {# dnevi zapored} other {# dni zapored}}",
+            "keep": "Rešite današnji kviz, da ohranite svoj niz.",
+            "longest": "Vaš najdaljši niz: {count, plural, one {# dan} two {# dneva} few {# dnevi} other {# dni}}.",
+            "best": "To je vaš najdaljši niz.",
+            "none": "Vaš niz se začne s prvim dokončanim kvizom."
+        },
+        "mistakes": {
+            "title": "Vaše napake",
+            "description": "{count, plural, one {# vprašanje, na katero ste nazadnje odgovorili napačno.} two {# vprašanji, na kateri ste nazadnje odgovorili napačno.} few {# vprašanja, na katera ste nazadnje odgovorili napačno.} other {# vprašanj, na katera ste nazadnje odgovorili napačno.}} Ponavljate jih po pet naenkrat.",
+            "none": "Ni napak za ponavljanje. Tukaj se prikažejo vprašanja, na katera odgovorite napačno.",
+            "start": "Ponovi napake"
+        },
+        "simulation": {
+            "title": "Simulacija iz teorije",
+            "description": "Vprašanj: {questions}, čas: {minutes} min. Vprašanja so iz vseh razdelkov učnega načrta, pravilni odgovori pa se prikažejo na koncu.",
+            "unavailable": "Simulacije se odprejo, ko je objavljenih vsaj {questions} vprašanj.",
+            "start": "Začni simulacijo",
+            "resume": "Nadaljuj simulacijo",
+            "recent": "Zadnje simulacije",
+            "score": "{score} od {max} točk",
+            "timeLeft": "Preostali čas",
+            "answered": "Odgovorjenih: {answered}/{total}",
+            "handIn": "Oddaj",
+            "handInTitle": "Želite oddati preizkus?",
+            "handInDescription": "Odgovorili ste na vsa vprašanja. Po oddaji odgovorov ne morete več spremeniti.",
+            "handInUnanswered": "{count, plural, one {# vprašanje je brez odgovora} two {# vprašanji sta brez odgovora} few {# vprašanja so brez odgovora} other {# vprašanj je brez odgovora}}. Po oddaji odgovorov ne morete več spremeniti.",
+            "navigator": "Vprašanja simulacije",
+            "questionAnswered": "Vprašanje {number}, odgovorjeno",
+            "questionOpen": "Vprašanje {number}, brez odgovora",
+            "previous": "Nazaj",
+            "next": "Naprej",
+            "saving": "Shranjevanje…",
+            "saved": "Odgovor shranjen. Spremenite ga lahko do oddaje.",
+            "minutesLeft": "{minutes, plural, one {Preostala je še # minuta} two {Preostali sta še # minuti} few {Preostale so še # minute} other {Preostalo je še # minut}}.",
+            "rules": "Odgovori se shranijo, ko jih izberete, in jih lahko spreminjate do oddaje. Čas teče naprej, tudi če zaprete stran, ob koncu pa se preizkus odda sam."
+        },
+        "player": {
+            "progress": "Vprašanja te seje",
+            "questionOf": "Vprašanje {number} od {total}",
+            "step": {
+                "current": "Vprašanje {number}, v teku",
+                "upcoming": "Vprašanje {number}, sledi",
+                "correct": "Vprašanje {number}, pravilen odgovor",
+                "wrong": "Vprašanje {number}, napačen odgovor"
+            },
+            "pick": "Izberite možnost.",
+            "final": "Ko odgovor preverite, ga ni več mogoče spremeniti.",
+            "check": "Preveri",
+            "correct": "Pravilno!",
+            "wrong": "Napačno. Pravilen odgovor je možnost {letter}.",
+            "next": "Naslednje vprašanje",
+            "seeResults": "Oglej si rezultat"
+        },
+        "question": {
+            "optionLetter": "Možnost {letter}:",
+            "explanation": "Razlaga",
+            "correctAnswer": "Pravilen odgovor",
+            "yourAnswerCorrect": "Vaš odgovor, pravilen",
+            "yourAnswerWrong": "Vaš odgovor, napačen"
+        },
+        "results": {
+            "title": "Pravilnih {correct} od {total}",
+            "points": "{score} od {max} točk",
+            "time": "{minutes, plural, one {oddano po # minuti} two {oddano po # minutah} few {oddano po # minutah} other {oddano po # minutah}}",
+            "perfect": "Brez napačnih odgovorov. Odlično!",
+            "mistakesHint": "Vprašanja, na katera ste odgovorili napačno, so zdaj v razdelku „Vaše napake“: ponovite jih lahko v vadnici.",
+            "reviewHint": "Vprašanja, na katera ste znova odgovorili napačno, ostanejo v razdelku „Vaše napake“.",
+            "skippedHint": "Vprašanja brez odgovora se ne uvrstijo v razdelek „Vaše napake“. Morda jih boste znova srečali v dnevnih kvizih in drugih simulacijah.",
+            "back": "Nazaj na vadnico",
+            "reviewTitle": "Vprašanja, eno za drugim",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Pravilen odgovor",
+                "wrong": "Napačen odgovor",
+                "skipped": "Brez odgovora"
+            }
+        },
+        "errors": {
+            "load": "Vadnice teorije nismo mogli naložiti.",
+            "session": "Te seje nismo mogli naložiti.",
+            "start": "Seje ni bilo mogoče začeti. Poskusite znova.",
+            "notEnough": "Za to trenutno ni dovolj objavljenih vprašanj.",
+            "answer": "Odgovora ni bilo mogoče shraniti. Preverite internetno povezavo in poskusite znova.",
+            "finish": "Preizkusa ni bilo mogoče oddati. Poskusite znova.",
+            "closed": "Vadnica teorije je zaprta do konca kroga, ki poteka v tekmovalnem načinu. Ko se krog konča, bo spet na voljo."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Lekcije, ki ste jih dokončali na Academia AI. Vidite jih samo vi. Ne prinašajo XP in se ne štejejo na lestvicah.",
+        "unavailable": "Vašega napredka na Academia AI trenutno ni mogoče prebrati. Poskusite znova pozneje.",
+        "empty": "Na Academia AI še niste dokončali nobene lekcije. Lekcije razlagajo ideje, na katerih temeljijo tukajšnje naloge.",
+        "lessons": "Dokončane lekcije",
+        "coursesFinished": "Dokončani tečaji",
+        "lastLesson": "Zadnja lekcija",
+        "courseProgress": "{done} od {total} lekcij",
+        "courseFinished": "{total, plural, one {# lekcija, tečaj dokončan} two {# lekciji, tečaj dokončan} few {# lekcije, tečaj dokončan} other {# lekcij, tečaj dokončan}}",
+        "titlesUnavailable": "Seznama tečajev trenutno ni mogoče prebrati z Academia AI. Zgornje število lekcij je ažurno.",
+        "continue": "Nadaljuj na Academia AI",
+        "start": "Začni na Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Zadnji korak",
+        "title": "Dokončajte svoj profil",
+        "description": "Izberite prepoznavno javno ime. Uporabljali ga boste na lestvicah, tekmovanjih in v pogovorih.",
+        "step": "Korak 01 / 01",
+        "panelTitle": "Vaša identiteta na platformi",
+        "panelDescription": "Jasno ime olajša spremljanje vašega napredka in deljenje vašega profila.",
+        "benefitOne": "Naslov profila, ki si ga je lahko zapomniti",
+        "benefitTwo": "Ena identiteta na vseh tekmovanjih",
+        "fieldTitle": "Izberite svoje javno ime",
+        "fieldDescription": "Pred nadaljevanjem ga lahko preverite.",
+        "username": "Uporabniško ime",
+        "placeholder": "janez-novak",
+        "hint": "3–20 znakov: male črke, številke in vezaji.",
+        "suggestion": "Priporočena različica",
+        "useSuggestion": "Uporabi {username}",
+        "validation": "Izberite uporabniško ime s 3–20 znaki, ki vsebuje samo male črke, številke in vezaje.",
+        "taken": "To uporabniško ime je že zasedeno. Poskusite drugo.",
+        "saveError": "Profila ni bilo mogoče potrditi. Preverite povezavo in poskusite znova.",
+        "submit": "Potrdi profil"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Pravilnik o zasebnosti",
+            "description": "Kako zbiramo, uporabljamo in varujemo vaše podatke na platformi državne olimpijade iz umetne inteligence.",
+            "eyebrow": "Vaši podatki"
+        },
+        "terms": {
+            "title": "Pogoji uporabe",
+            "description": "Jasna pravila, ki skrbijo, da je platforma poštena, varna in koristna za vso skupnost.",
+            "eyebrow": "Pravila platforme"
+        },
+        "englishNotice": "Ta pravni dokument je trenutno na voljo samo v angleščini. Za pojasnila ali dostopno kopijo pišite na <email>contact@olimpiada-ai.ro</email>."
     }
 }

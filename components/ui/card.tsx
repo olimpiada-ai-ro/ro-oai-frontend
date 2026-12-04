@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 import { cn } from '@/lib/utils';
 
@@ -30,7 +30,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
     ) => {
         let BaseComponentType: React.ElementType = href ? 'a' : 'div';
         if (animated) {
-            BaseComponentType = href ? motion.a : motion.div;
+            BaseComponentType = href ? m.a : m.div;
         }
 
         const cardClasses = cn(

@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Kinnita kontaktaadress",
+        "verifying": "Aadressi kinnitamine...",
+        "success": "Aadress on kinnitatud. See kuvatakse nüüd profiilil {username}.",
+        "successNoUser": "Aadress on kinnitatud. See kuvatakse nüüd profiilil.",
+        "expired": "See kinnituslink on aegunud. Konto omanik saab oma seadetest uue saata.",
+        "invalid": "See kinnituslink ei kehti või on juba kasutatud.",
+        "missingToken": "Lingist puudub kinnituskood.",
+        "error": "Midagi läks valesti. Proovi hiljem uuesti.",
+        "goToSettings": "Mine seadetesse",
+        "goHome": "Mine avalehele"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Masinõppe võistluste platvorm",
-            "description": "Hinda oma masinõppe mudeleid ja võistle teistega põnevates väljakutsetes. Liitu meie andmeteadlaste ja ML-entusiastide kogukonnaga.",
-            "keywords": "masinõpe, ML võistlus, andmeteadus, AI väljakutsed, mudeli hindamine"
+            "title": "ONIA 2027 harjutamine | MLCompete, AI-olümpiaadi platvorm",
+            "description": "Harjuta Rumeenia riiklikuks tehisintellekti olümpiaadiks (ONIA) päris masinõppeülesannetega, mida hinnatakse automaatselt. Tasuta.",
+            "keywords": "ONIA, AI-olümpiaad, Rumeenia olümpiaad, olümpiaadiks valmistumine, masinõpe, ML-ülesanded, AI õpilastele"
         },
         "problems": {
             "title": "Ülesanded - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Saavutused - MLCompete",
             "description": "Teeni saavutusi ülesannete lahendamise ja võistlemisega. Näita oma saavutusi ja jälgi oma edasiminekut."
+        },
+        "path": {
+            "title": "ONIA rada – AI-olümpiaadiks valmistumine nädal nädala haaval",
+            "description": "Valmistu ONIA-ks iganädalaste moodulitega: Academia AI tunnid, võistlusülesanded ja varasemate voorude simulatsioonid. Sinu edenemine salvestatakse."
+        },
+        "theory": {
+            "title": "AI teooria harjutamine – päeva viktoriin | MLCompete",
+            "description": "Teooriaküsimused IOAI ainekava järgi: igapäevane viie küsimusega viktoriin, oma vigade kordamine ja ajastatud simulatsioonid – iga küsimus koos selgitusega."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Sina",
         "selected": "valitud",
         "none": "puudub",
+        "latexCopied": "Valem kopeeritud",
+        "clickToCopyFormula": "Klõpsa valemi kopeerimiseks",
         "copyCode": "Kopeeri kood",
-        "codeCopied": "Kood kopeeritud"
+        "codeCopied": "Kood kopeeritud",
+        "skipToContent": "Liigu põhisisu juurde",
+        "loadingMoreItems": "Laaditakse veel..."
     },
     "navigation": {
         "problems": "Ülesanded",
@@ -54,16 +78,22 @@
         "institutions": "Asutused",
         "counties": "Maakonnad",
         "leaderboard": "Edetabel",
+        "articles": "Artiklid",
+        "myWriting": "Minu artiklid",
+        "myProblemProposals": "Minu ülesandeettepanekud",
+        "myCompetitions": "Minu korraldatud võistlused",
         "achievements": "Saavutused",
-        "roadmap": "Õppetee",
+        "roadmap": "ONIA rada",
         "profile": "Profiil",
         "settings": "Seaded",
         "myQuestions": "Minu küsimused",
         "myRecentSubmissions": "Minu hiljutised esitused",
         "logout": "Logi välja",
         "login": "Logi sisse",
-        "articles": "Artiklid",
-        "myWriting": "Minu artiklid"
+        "learn": "Õpi",
+        "createAccount": "Loo konto",
+        "theory": "Teooria",
+        "myClasses": "Minu klassid"
     },
     "articles": {
         "metaTitle": "Artiklid ja ülesannete lahenduskäigud - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Viimased kogukonnast",
             "title": "Õppige sellest, kuidas teised mõtlevad",
             "description": "Uus koht rangete selgituste, korduvkasutatavate tehnikate ja juhtkirjade jaoks, mis muudavad keerulised probleemid ligipääsetavaks.",
-            "viewAll": "Tutvuge kõigi artiklitega"
+            "viewAll": "Tutvuge kõigi artiklitega",
+            "emptyTitle": "Esimene kasulik selgitus võib alata sinust",
+            "emptyDescription": "Jaga võtet, mis töötas, lahka keerulist ülesannet või pane kirja õppetund, mida oleksid tahtnud varem leida.",
+            "contributeEyebrow": "Kogukonna loodud",
+            "contributeTitle": "Leidsid kasuliku lähenemise? Jaga seda.",
+            "contributeDescription": "Avalda artikkel või lahenduskäik või muuda hea masinõppeidee teistele osalejatele terviklikuks väljakutseks.",
+            "writeArticle": "Kirjuta artikkel või lahenduskäik",
+            "reviewNote": "Artiklid ja ülesandeettepanekud avaldatakse alles pärast ülevaatust."
         },
         "pagination": {
             "label": "Artiklite leheküljed",
@@ -104,12 +141,75 @@
             "description": "Artiklid pole ajutiselt saadaval. Proovige mõne aja pärast uuesti.",
             "retry": "Proovige uuesti"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Sinu loodud ülesannetele",
+            "title": "Muuda oma ülesanded püsivateks selgitusteks",
+            "description": "Vaata, millised sinu avaldatud ülesanded vajavad veel lahenduskäiku, ja vaata üle kogukonnaga juba jagatud selgitused.",
+            "total": "{count, plural, one {# avaldatud ülesanne} other {# avaldatud ülesannet}}",
+            "loading": "Sinu avaldatud ülesannete laadimine",
+            "without": {
+                "title": "Ootab lahenduskäiku",
+                "description": "Neil ülesannetel pole veel avaldatud lahenduskäiku.",
+                "count": "{count, plural, one {# ülesanne ilma lahenduskäiguta} other {# ülesannet ilma lahenduskäiguta}}",
+                "empty": "Igal sulle omistatud avaldatud ülesandel on juba lahenduskäik."
+            },
+            "with": {
+                "title": "Lahenduskäik avaldatud",
+                "description": "Sinu ülesanded, millel on juba vähemalt üks avaldatud lahenduskäik.",
+                "count": "{count, plural, one {# ülesanne lahenduskäiguga} other {# ülesannet lahenduskäiguga}}",
+                "empty": "Sinu esimene avaldatud lahenduskäik ilmub siia."
+            },
+            "writeEditorial": "Kirjuta lahenduskäik",
+            "writeFor": "Kirjuta lahenduskäik ülesandele {title}",
+            "openProblem": "Ava ülesanne {title}",
+            "showAll": "Näita kõiki ({count})",
+            "showLess": "Näita vähem",
+            "empty": {
+                "title": "Sulle pole veel ühtegi avaldatud ülesannet omistatud",
+                "description": "Kui avaldatud ülesanne märgib sinu platvormikonto autoriks, ilmub see siia automaatselt."
+            },
+            "error": {
+                "title": "Sinu ülesandeid ei saanud laadida",
+                "description": "See isikupärastatud jaotis pole ajutiselt saadaval. Artiklite kogu on allpool endiselt saadaval.",
+                "retry": "Proovi uuesti"
+            }
+        },
         "detail": {
             "errorTitle": "Seda artiklit ei saanud laadida",
             "errorDescription": "Artikkel pole ajutiselt saadaval. Palun proovi uuesti.",
             "backToArticles": "Kõik artiklid",
             "relatedProblem": "Kasutage seda praktikas",
-            "viewProblem": "Avage probleem"
+            "problemAuthor": "Ülesande autor",
+            "problemAuthors": "Ülesande on loonud {names}",
+            "viewProblem": "Ava ülesanne",
+            "solution": {
+                "eyebrow": "Autori hinnatud esitus",
+                "sharedWithConsent": "Jagatud autori nõusolekul",
+                "title": "Lahenduse lähtekood",
+                "submission": "Esitus #{id}",
+                "score": "Tulemus: {value}",
+                "metric": "Mõõdik: {value}",
+                "fileFallback": "Lähtefail",
+                "viewSource": "Vaata lähtekoodi",
+                "hideSource": "Peida lähtekood",
+                "download": "Laadi alla",
+                "downloadOnly": "Seda faili ei saa brauseris turvaliselt eelvaadata. Originaali saad siiski alla laadida.",
+                "previewTitle": "Lähtekoodi eelvaade",
+                "copy": "Kopeeri lähtekood",
+                "copied": "Kopeeritud",
+                "loading": "Lähtekoodi laadimine...",
+                "previewUnavailableTitle": "Eelvaade pole saadaval",
+                "errors": {
+                    "binary": "See fail ei ole lihtne UTF-8 tekst. Laadi originaal alla, et seda oma arvutis uurida.",
+                    "tooLarge": "See fail ületab eelvaate 512 KB piirangu. Laadi originaal alla, et seda oma arvutis uurida.",
+                    "unavailable": "Lähtekoodi ei saanud praegu laadida. Originaali allalaadimine võib siiski olla võimalik."
+                },
+                "notebook": {
+                    "codeCell": "Koodilahter {number}",
+                    "markdownCell": "Markdowni lahter {number}",
+                    "emptyCell": "Tühi lahter"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Avaleht"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Avaldatud teos",
             "title": "Selle kaastöötaja artiklid",
-            "viewAll": "Vaadake kõiki selle kaasautori artikleid",
             "count": "{count, plural, one {# artikkel} other {# artiklit}}",
+            "viewAll": "Vaadake kõiki selle kaasautori artikleid",
             "listLabel": "Avaldatud artiklid",
             "writeArticle": "Kirjuta artikkel",
             "startWriting": "Alusta kirjutamist",
@@ -194,6 +294,12 @@
             "description": "Kaasautori tööruum pole ajutiselt saadaval. Palun proovi uuesti.",
             "retry": "Proovige uuesti"
         },
+        "editorialPreselection": {
+            "title": "See ülesanne pole praegu lahenduskäigu jaoks saadaval",
+            "description": "See ei pruugi enam olla avalik või selle üksikasju ei õnnestunud laadida. Me ei avanud üldartikli vormi, et sa ei alustaks vale tüüpi mustandit.",
+            "retry": "Proovi uuesti laadida",
+            "back": "Tagasi artiklite juurde"
+        },
         "editor": {
             "back": "Tagasi minu kirjutise juurde",
             "editEyebrow": "Artikli redigeerimine",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Artikli tüüp"
             },
+            "language": {
+                "label": "Artikli keel",
+                "help": "Vali keel, mida kasutatakse pealkirjas ja artikli sisus. Pärast avaldamist saab sellest osa artikli identiteedist otsingumootorites."
+            },
             "problem": {
                 "label": "Probleem",
                 "placeholder": "Valige probleem",
@@ -241,8 +351,39 @@
                 "searchLabel": "Otsinguprobleemid",
                 "searching": "Probleemide otsimine...",
                 "searchError": "Probleeme ei saanud laadida. Proovi uuesti.",
+                "retry": "Proovi uuesti",
                 "noResults": "Vastavaid probleeme ei leitud.",
+                "yourProblems": "Sinu ülesanded",
+                "otherProblems": "Muud ülesanded",
+                "authoredByYou": "Sina oled autor",
+                "authorNames": "Autorid: {names}",
                 "help": "Pärast avaldamist seotakse lahenduskäik selle ülesandega. Seost ei saa hiljem muuta."
+            },
+            "solution": {
+                "title": "Jaga esitatud lahendust (valikuline)",
+                "description": "Vali üks oma hinnatud esitustest selle ülesande jaoks. Kui artikkel kinnitatakse, saavad lugejad selle lähtefaili vaadata ja alla laadida.",
+                "remove": "Eemalda lahendus",
+                "loading": "Sinu hinnatud esituste laadimine...",
+                "error": "Sinu esitusi ei saanud laadida. Sinu mustand on alles; proovi uuesti, kui oled valmis.",
+                "retry": "Proovi uuesti",
+                "emptyTitle": "Jagamiseks valmis hinnatud lähtefaili pole",
+                "emptyDescription": "Esita selle ülesande jaoks lähtefailiga lahendus ja lase see hinnata, seejärel tule tagasi ja lisa see. Lahenduskäigu võid avaldada ka ilma selleta.",
+                "listLabel": "Jagamiseks saadaolevad hinnatud esitused",
+                "submission": "Esitus #{id}",
+                "recommended": "Parim tulemus",
+                "evaluated": "Hinnatud",
+                "statuses": {
+                    "PROCESSING": "Töötlemisel",
+                    "EVALUATED": "Hinnatud",
+                    "ERROR": "Hindamise viga"
+                },
+                "score": "Tulemus: {value}",
+                "metric": "Mõõdik: {value}",
+                "sourceUnavailable": "Lähtefail puudub",
+                "notEvaluated": "Pole veel hinnatud",
+                "consent": "Nõustun esituse #{id} avaldamisega koos selle lähtekoodi, hinnatud tulemuse ja mõõdiku, esitamise kuupäeva ning ID-ga. Igaüks saab neid andmeid vaadata ja lähtekoodi koos selle artikliga alla laadida.",
+                "consentHelp": "Need andmed muutuvad avalikuks ainult siis, kui toimetus selle versiooni heaks kiidab. Esituse valimine ei tähenda automaatselt nõusolekut.",
+                "consentOwnerOnly": "Nõusolekut saab muuta ainult esituse omanik ja ainult seni, kuni lahendust on lubatud jagada. Teised artikli toimetajad võivad manuse alles jätta või eemaldada."
             },
             "slug": {
                 "label": "Veebiaadress",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Artikli sisu",
                 "placeholder": "Alustage kesksest ideest, seejärel koostage samm-sammult selgitus...",
-                "help": "Toetatud on Markdown, koodiplokid, lingid, loendid ja LaTeX-i valemid. Platvorm loob ja puhastab eelvaate."
+                "help": "Kirjutage visuaalselt või lülituge täpsema kontrolli jaoks Markdownile. Toetatud on koodiplokid, lingid, tabelid, pildid, loendid ja LaTeX-i valemid."
             }
+        },
+        "images": {
+            "help": "PNG või JPEG, igaüks kuni {size} MB ja muudetavas versioonis kuni {count} pilti. Ainult avaldatud versiooni jaoks säilitatud pildid pildikohta ei võta.",
+            "quota": "{used}/{total} pilti",
+            "uploading": "{count} pildi üleslaadimine...",
+            "listLabel": "Sellesse artiklisse üles laaditud pildid",
+            "item": "Pilt {number}",
+            "publishedOnly": "Avaldatud versioon",
+            "publishedOnlyHelp": "See pilt säilitatakse praegu avaldatud artikli jaoks ega võta muudetavas versioonis pildikohta.",
+            "delete": "Kustuta pilt {number}",
+            "saveFirst": "Lisa pealkiri, et mustandit saaks enne pildi üleslaadimist salvestada.",
+            "sizeError": "See pilt on suurem kui 1 MB.",
+            "typeError": "Vali PNG- või JPEG-pilt.",
+            "limitError": "Artiklis võib olla kuni {count} pilti.",
+            "uploadError": "Pilti ei saanud üles laadida.",
+            "deleteError": "Pilti ei saanud kustutada.",
+            "removeFromContentFirst": "Enne faili kustutamist eemalda see pilt artiklist ja salvesta mustand."
         },
         "validation": {
             "title": "Enne salvestamist lisage pealkiri.",
             "excerpt": "Enne ülevaatamiseks esitamist lisage lühike sissejuhatus.",
             "markdown": "Enne ülevaatamiseks esitamist lisage artikli sisu.",
-            "problem": "Sisestage selle toimetuse jaoks kehtiv probleemi ID."
+            "problem": "Sisestage selle lahenduskäigu jaoks kehtiv ülesande ID.",
+            "sourceConsent": "Enne ülevaatamiseks esitamist kinnita, et nõustud valitud esituse lähtekoodi avaldamisega."
         },
         "errors": {
             "save": "Mustandit ei saanud salvestada.",
             "preview": "Eelvaadet ei saanud renderdada.",
+            "editorParse": "Visuaalne redaktor ei suutnud osa sellest Markdownist lugeda. Lülitu Markdowni režiimile, et see parandada lähteteksti kaotamata.",
             "action": "Ülevaatustaotlust ei saanud värskendada.",
+            "pendingLimit": "Sul võib korraga olla kuni 3 ülevaatust ootavat artiklit. Oota otsust või tühista üks taotlus, enne kui esitad uue.",
             "conflict": "Sellest artiklist on olemas uuem versioon. Enne jätkamist laadige see uuesti, et kellegi tööd üle ei kirjutataks.",
             "forbidden": "Teil ei ole enam juurdepääsu selle artikli muutmiseks.",
             "reload": "Laadige uusim versioon uuesti"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Märkus toimetajate jaoks (valikuline)",
             "rationalePlaceholder": "Lisage ülevaadet hõlbustav kontekst...",
+            "sharedSolutionNotice": "See ülevaatus hõlmab esitust #{id}. Kui see versioon kinnitatakse, muutuvad avalikuks selle lähtekood, hinnatud tulemus ja mõõdik, esitamise kuupäev ning ID.",
             "keepEditing": "Jätkake muutmist"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Uus",
         "title": "Uued õppematerjalid saadaval!",
-        "description": "Oleme lisanud põhjaliku õppetee ressursside, õpetuste ja juhenditega, mis aitavad sul masinõppe võistlusteks valmistuda.",
-        "feature1Title": "Struktureeritud õppetee",
-        "feature1Description": "Järgi selgeid, järkjärgulisi samme ML-kontseptsioonide omandamiseks",
+        "description": "ONIA rada: iganädalased moodulid Academia AI tundide, platvormi ülesannete ja päris voorude simulatsioonidega. Platvorm mäletab, kus sul pooleli jäi.",
+        "feature1Title": "Iganädalased moodulid",
+        "feature1Description": "Iga moodul: tunnid, kaks või kolm ülesannet ja kontrollsimulatsioon.",
         "feature2Title": "Kureeritud ressursid",
         "feature2Description": "Ligipääs kvaliteetsetele materjalidele igale kogemustasemele",
-        "ctaButton": "Avasta õppetee",
+        "ctaButton": "Ava ONIA rada",
         "secondaryButton": "Vaata ülesandeid"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Avasta ja lahenda masinõppe väljakutseid. Testi oma mudeleid ja tõuse edetabelis.",
         "ctaExplore": "Avasta ülesandeid",
+        "oniaTitle": "Valmistu olümpiaadiks ONIA {season}",
+        "oniaSubtitle": "Päris masinõppeülesanded, mida hinnatakse automaatselt ja selgitatakse rumeenia keeles. Tasuta – sinu esimesest mudelist kuni rahvuskoondiseni.",
+        "ctaPractice": "Alusta harjutamist",
+        "entryPathsLabel": "Vali oma tee",
+        "oniaStages": {
+            "local": "kohalik etapp",
+            "county": "maakonnaetapp",
+            "national": "üleriigiline etapp"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season} {stage}: {days, plural, one {homme} other {# päeva pärast}}",
+            "month": "ONIA {season} {stage}: {month}",
+            "today": "ONIA {season} {stage} toimub täna. Edu!"
+        },
         "platformTitle": "Sinu masinõppe platvorm",
         "platformSubtitle": "Liitu meie kogukonnaga ja osale põnevatel võistlustel"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Vaata kõiki saadaolevaid ülesandeid",
         "difficulty": "Raskusaste",
         "author": "Autor",
+        "authors": "Autorid",
         "topScore": "Parim",
         "lastScore": "Viimane",
         "yourBest": "Sinu parim tulemus",
+        "stats": {
+            "label": "Lahendamise statistika",
+            "attempted": "{count, plural, one {# proovija} other {# proovijat}}",
+            "solved": "{count, plural, one {# lahendaja} other {# lahendajat}}",
+            "noAttempts": "Keegi pole seda veel proovinud",
+            "typical": "~{time}",
+            "typicalLabel": "Tüüpiline aeg 100 punktini: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} h",
+            "hoursMinutes": "{hours} h {minutes} min",
+            "attemptedTitle": "Proovinud",
+            "solvedTitle": "Lahendanud (100 punkti)",
+            "typicalTitle": "Tüüpiline aeg",
+            "typicalUnknown": "Ajastatud lahendusi on veel liiga vähe",
+            "typicalHelp": "Mediaanaeg 100 punktini alates andmete allalaadimisest, Colabi avamisest või vooru algusest."
+        },
+        "progressStatus": {
+            "SOLVED": "Lahendatud",
+            "IMPROVABLE": "Saab parandada",
+            "ATTEMPTED": "Proovitud",
+            "UNATTEMPTED": "Proovimata"
+        },
         "submissions": "Esitused",
         "solved": "lahendatud",
         "average": "keskmine",
@@ -430,6 +629,17 @@
         "actions": "Tegevused",
         "details": "Üksikasjad",
         "evaluating": "Hindamine...",
+        "queue": {
+            "position": "{position}. koht järjekorras",
+            "positionWithWait": "{position}. koht järjekorras · {wait}",
+            "newSubmission": "Hindamisjärjekord: {wait}",
+            "newSubmissionWaiting": "Hindamisjärjekord: {count, plural, one {# esitus ootel} other {# esitust ootel}}",
+            "wait": {
+                "seconds": "umbes {count, plural, one {# sekund} other {# sekundit}}",
+                "minutes": "umbes {count, plural, one {# minut} other {# minutit}}",
+                "overHour": "üle tunni"
+            }
+        },
         "files": "Failid",
         "downloadFiles": "Laadi ülesande failid alla",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Selle ülesande ühendamine…",
             "creatingNotebook": "Sinu privaatse märkmiku loomine…",
             "openingColab": "Google Colabi avamine…",
-            "googleAccountHint": "Google võib paluda sul esimesel korral konto valida.",
-            "configurationUnavailable": "Ühe klõpsuga avamine pole ajutiselt saadaval; kasuta allpool olevat käsitsi valikut.",
+            "googleAccountHint": "Google võib paluda sul konto valida.",
+            "configurationUnavailable": "Drive’i kaudu avamine pole ajutiselt saadaval. Kasuta allolevat ajutist koodi.",
             "privacyNote": "MLCompete pääseb juurde ainult teie Google Drive’i loodud märkmikule, mitte teistele failidele.",
             "manualTitle": "Ei avane? Kasutage ajutist koodi",
             "manualDescription": "Looge kood siin, avage avalik märkmik ja sisestage see, kui esimene lahter seda küsib.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Esita lahendus",
         "submitSolutionsRemaining": "Esitusi jäänud {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Esitamine suletakse kell {time} Rumeenia aja järgi.",
+            "closed": "Esitamine suleti kell {time} Rumeenia aja järgi. Vooru viimasel viiel minutil lahendusi vastu ei võeta."
+        },
         "submitSolutionDesc": "Laadige tulemusfail käsitsi üles. Soovi korral võite lisada lähtekoodi.",
         "submitSolutionAndSourceCodeDesc": "Laadige tulemusfail ja lähtekood käsitsi üles.",
         "submissionFile": "Esituse fail",
@@ -496,6 +710,32 @@
         "loginToSubmit": "Logi sisse esituse üleslaadimiseks.",
         "loginForUpload": "Logi sisse üleslaadimiseks",
         "uploadAndEvaluate": "Saada hindamisele",
+        "precheck": {
+            "checking": "Faili kontrollimine…",
+            "title": "Leidsime failist probleeme",
+            "hint": "Paranda need ja vali fail uuesti. Kui oled kindel, et see on korras, võid selle siiski esitada.",
+            "submitAnyway": "Esita siiski",
+            "issues": {
+                "spreadsheet": "See näib olevat Exceli fail. Salvesta tabel CSV-vormingus, näiteks käsuga df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Fail pole salvestatud UTF-8 kodeeringus. Salvesta see vormingus „CSV UTF-8“ või kirjuta see pandase abil.",
+                "notZip": "Fail ei ole ZIP-arhiiv.",
+                "notNpy": "Fail ei ole NumPy .npy-fail. Salvesta see käsuga np.save('submission.npy', predictions).",
+                "invalidJson": "Fail ei ole korrektne JSON.",
+                "noRows": "Failis pole ühtegi ennustustega rida.",
+                "semicolonDelimiter": "Veerud on eraldatud märgiga „;“ või tabulaatoriga. Kasuta komasid, näiteks käsuga df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Esimeses reas on väärtused, mitte veergude nimed. Lisa päiserida.",
+                "indexColumn": "Esimene veerg ({column}) näib olevat pandase indeks. Kirjuta fail parameetriga index=False.",
+                "duplicateColumns": "Veerg „{column}“ esineb kaks korda.",
+                "raggedRow": "Real {row} on {actual} väärtust, kuigi peaks olema {expected}.",
+                "missingIdColumn": "ID-veerg „{column}“ puudub.",
+                "duplicateIds": "ID {id} esineb rohkem kui üks kord.",
+                "rowCount": "Failis on {actual, plural, one {# ennustusrida} other {# ennustusrida}}, kuid ülesanne eeldab {expected, number} rida.",
+                "missingIds": "{count, plural, one {Puudub # testandmestiku ID} other {Puudub # testandmestiku ID-d}}, näiteks {examples}.",
+                "unknownIds": "{count, plural, one {# ID ei ole} other {# ID-d ei ole}} testandmestikus, näiteks {examples}. Kas ennustasid faili train.csv jaoks?",
+                "emptyValues": "{count, plural, one {Puudub # väärtus} other {Puudub # väärtust}} (esimene real {row}).",
+                "wrongExtension": "Ülesanne ootab .{expected}-faili, kuid valitud fail on .{actual}."
+            }
+        },
         "uploading": "Üleslaadimine...",
         "uploadFailed": "Üleslaadimine ebaõnnestus",
         "info": "Info",
@@ -509,6 +749,7 @@
             "reload": "Värskenda lehte"
         },
         "selectionDetails": "Vali kuni {selectionLimit} esitust lõplikku võistluse edetabelisse — {selectedSubmissions}/{selectionLimit} valitud",
+        "competitionSubmissionAlert": "Ärge unustage valida oma parimaid esitusi võistluse lõpliku edetabeli jaoks!",
         "backToCompetition": "Tagasi võistlusele {competitionName}",
         "competition": "Võistlus: {competitionName}",
         "competitionEnded": "Võistlus lõppenud",
@@ -517,7 +758,34 @@
         "of": "st",
         "previousPage": "Eelmine lehekülg",
         "nextPage": "Järgmine lehekülg",
-        "competitionSubmissionAlert": "Ärge unustage valida oma parimaid esitusi võistluse lõpliku edetabeli jaoks!"
+        "contribution": {
+            "headerAction": "Sul on idee? Paku välja ülesanne",
+            "eyebrow": "Täienda kataloogi",
+            "title": "Loo väljakutse, mida tahaksid ise lahendada",
+            "description": "Koonda ülesande tekst, andmed, hindamisskript ja punktiarvestus privaatsesse mustandisse. Kui ettepanek võetakse vastu, märgitakse avaldatud ülesanne sinu nimele ja see ilmub sinu profiilile.",
+            "reviewNote": "Sinu mustand ja hindamisskript jäävad privaatseks, kuni platvormi meeskond kontrollib turvalisust, selgust ja punktiarvestust.",
+            "primaryAction": "Alusta ülesandeettepanekut",
+            "guideAction": "Loe hindamisskripti juhendit"
+        },
+        "proposeProblem": "Paku välja ülesanne",
+        "categoryNames": {
+            "imageClassification": "Piltide klassifitseerimine",
+            "textClassification": "Tekstide klassifitseerimine",
+            "structuredData": "ML struktureeritud andmetega",
+            "imageProcessing": "Pilditöötlus",
+            "unsupervisedLearning": "Juhendamata õpe"
+        },
+        "quickActions": {
+            "label": "Ülesande toimingud",
+            "download": "Laadi alla",
+            "submit": "Esita",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Alusta siit",
+            "description": "Lihtsad ülesanded, mis sobivad hästi esimeseks esituseks.",
+            "viewAll": "Kõik lihtsad ülesanded"
+        }
     },
     "difficulty": {
         "easy": "Lihtne",
@@ -575,6 +843,22 @@
             "noDataDescription": "Osalejatega riike veel pole",
             "errorTitle": "Edetabeli laadimine ebaõnnestus",
             "errorMessage": "Riikide edetabelit ei õnnestunud laadida. Palun proovi uuesti."
+        },
+        "rating": "Reiting",
+        "sortByRating": "Sorteeri reitingu järgi",
+        "sortByScore": "Sorteeri tulemuse järgi",
+        "scope": {
+            "ariaLabel": "Edetabeli periood",
+            "all": "Kogu aeg",
+            "season": "Hooaeg {season}",
+            "seasonHint": "Alates 1. septembrist teenitud punktid, samade reeglitega nagu kogu aja edetabelis."
+        },
+        "seasonSection": {
+            "title": "Hooaja {season} edetabel",
+            "institutionDescription": "Selle kooli õpilased alates 1. septembrist teenitud punktide järgi.",
+            "countyDescription": "Selle maakonna õpilased alates 1. septembrist teenitud punktide järgi.",
+            "empty": "Kellelgi siin pole sel hooajal veel punkte.",
+            "error": "Hooaja edetabelit ei õnnestunud laadida."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Privaatne profiil",
         "privateDescription": "See kasutaja on oma profiili privaatseks seadnud. Saad vaadata ainult avalikke profiile.",
         "viewLeaderboardCta": "Vaata edetabelit",
-        "goHome": "Mine avalehele"
+        "goHome": "Mine avalehele",
+        "publishedProblems": {
+            "eyebrow": "Ülesannete autorlus",
+            "title": "Avaldatud ülesanded",
+            "description": "Avalikud ülesanded, mille autorina on see kasutaja MLCompete’is märgitud.",
+            "count": "{count, plural, =0 {Avaldatud ülesandeid pole} =1 {# avaldatud ülesanne} other {# avaldatud ülesannet}}",
+            "countUnavailable": "Arv pole saadaval",
+            "listLabel": "Selle autori avaldatud ülesanded",
+            "openProblem": "Ava {title}",
+            "emptyTitle": "Avaldatud ülesandeid veel pole",
+            "emptyDescription": "Sellele autorile omistatud ülesanded kuvatakse siin, kui need on avalikud.",
+            "errorTitle": "Avaldatud ülesandeid ei saanud laadida",
+            "errorDescription": "See profiil on endiselt saadaval. Proovi ülesannete loendit uuesti laadida.",
+            "retry": "Proovi uuesti"
+        },
+        "metadataFallbackDescription": "Kasutajaprofiil MLCompete’is."
     },
     "settings": {
         "title": "Seaded",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Tee oma e-post teistele kasutajatele nähtavaks",
         "publicName": "Avalik nimi",
         "publicNameDesc": "Muuda oma ees- ja perekonnanimi teistele kasutajatele nähtavaks",
+        "practice": {
+            "title": "Sinu harjutamise rütm",
+            "description": "Iganädalane kokkuvõte e-postiga, kokkuvõte pärast iga vooru ja seeria, mida jälgid paneelil „Täna“.",
+            "loading": "Laadimine…",
+            "loadError": "Sinu eelistusi ei õnnestunud laadida. Laadi leht uuesti.",
+            "digestLabel": "Iganädalane kokkuvõte e-postiga",
+            "digestDescription": "Pühapäeva pärastlõunal: uued ülesanded, järgmise kahe nädala voorud ja sinu edenemine. Saad selle igal ajal välja lülitada siin või e-kirjas oleva lingi kaudu.",
+            "digestUnavailable": "Iganädalane kokkuvõte pole praegu saadaval.",
+            "digestUnder16": "Kui oled alla 16-aastane, lülita see sisse ainult vanema nõusolekul.",
+            "recapLabel": "Kokkuvõte e-postiga pärast iga vooru",
+            "recapDescription": "Kui vooru, milles osalesid, tulemused on lõplikud, saad e-kirja oma koha ja tulemusega, reitingu muutusega ning linkidega vooru lehele, kus on lõplik edetabel ja ülesanded. Saad selle igal ajal välja lülitada siin või e-kirjas oleva lingi kaudu.",
+            "streakLabel": "Kuidas seeriat arvestatakse",
+            "streakDescription": "Järjestikused päevad, mil on vähemalt üks hinnatud esitus, või järjestikused nädalad (esmaspäevast pühapäevani), mil on vähemalt üks.",
+            "streak": {
+                "DAILY": {
+                    "label": "Igapäevane",
+                    "hint": "Esitus iga päev"
+                },
+                "WEEKLY": {
+                    "label": "Iganädalane",
+                    "hint": "Üks ülesanne nädalas"
+                }
+            },
+            "saving": "Salvestamine…",
+            "saved": "Salvestatud.",
+            "saveError": "Seda ei õnnestunud salvestada. Proovi uuesti."
+        },
+        "emailVisibility": {
+            "title": "E-post sinu profiilil",
+            "description": "Sinu e-posti aadress on vaikimisi teiste kasutajate eest peidetud. Lülita see sisse ainult siis, kui soovid, et sinu profiili avajad näeksid kontaktaadressi.",
+            "switchLabel": "Näita minu profiilil e-posti aadressi",
+            "switchDescription": "Vaikimisi välja lülitatud. Saad selle igal ajal välja lülitada.",
+            "chooseLabel": "Millist aadressi peaksid teised nägema?",
+            "accountOption": "Minu konto e-post",
+            "accountOptionHint": "Aadress, millega sisse logid: {email}",
+            "customOption": "Muu aadress",
+            "customLabel": "Kontaktaadress",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "Saadame sellele aadressile kinnituslingi. Aadress kuvatakse alles pärast seda, kui see on sellest postkastist kinnitatud.",
+            "invalidAddress": "Sisesta kehtiv e-posti aadress, mis on kuni 254 tähemärki pikk.",
+            "save": "Salvesta e-posti nähtavus",
+            "saving": "Salvestamine...",
+            "saved": "Salvestatud",
+            "statusHidden": "Peidetud. Teised kasutajad ei näe sinu profiilil ühtegi e-posti aadressi.",
+            "statusShown": "Nähtav sinu profiilil: {email}",
+            "statusPending": "Ootab kinnitamist. Saatsime lingi aadressile {email}; enne kinnitamist ei kuvata midagi.",
+            "enabledSince": "Sisse lülitatud alates {date}",
+            "resend": "Saada link uuesti",
+            "resent": "Saatsime uue kinnituslingi.",
+            "tooSoon": "Oota minut, enne kui saadad uue e-kirja.",
+            "saveError": "E-posti nähtavust ei õnnestunud salvestada. Proovi uuesti."
+        },
         "consentGeneralAnouncements": "Üldised teadaanded",
         "consentGeneralAnouncementsDesc": "E-posti teavitused platvormi üldiste teadaannete kohta",
         "consentOlympiadAnouncements": "Olümpiaadi teadaanded",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Uuenda privaatsusseadeid",
         "appearanceSettings": "Välimus",
         "appearanceSettingsDesc": "Kohanda platvormi välimust ja käitumist.",
+        "appearanceMenuLabel": "Välimuse seaded",
+        "interfaceStyleLabel": "Platvormi stiil",
+        "interfaceStyleDescription": "Vali kogu MLCompete’is kasutatav visuaalne stiil. Sinu valik salvestatakse kontole ja kehtib kõigis sinu seadmetes.",
+        "oniaV2Name": "ONIA v2 · Vaikimisi",
+        "oniaV2Description": "Praegune võistlusvihiku stiil selgete geomeetriliste vormide ja julgete violetsete aktsentidega.",
+        "oniaV1Name": "ONIA v1 · Klassikaline",
+        "oniaV1Description": "Tuttav stiil enne 2026. aasta ümberkujundust, ümarate pindade ja sinakasvioletsete aktsentidega.",
+        "colorModeLabel": "Värvirežiim",
+        "colorModeDescription": "Vali, kuidas heledaid ja tumedaid värve rakendatakse. Praegune režiim: {mode}",
+        "appearanceSaving": "Selle valiku salvestamine sinu kontole…",
+        "appearanceSaved": "Salvestatud sinu kontole. Seda välimust kasutatakse ka sinu teistes seadmetes.",
+        "appearanceSaveError": "Seda valikut ei õnnestunud salvestada. Taastati sinu viimati salvestatud välimus.",
         "themeLabel": "Teema",
         "themeDesc": "Vali eelistatud teema. Praegune teema: {theme}",
         "themeLight": "Hele",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Soovitus:",
         "usernameInvalid": "Kasutajanimi võib sisaldada ainult väiketähti, numbreid ja sidekriipse. Soovitus: {suggestion}",
         "clearCountry": "Tühjenda riik",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Kas eemaldada avatar?",
+        "removeAvatarDescription": "Sinu praegune avatar eemaldatakse. Saad igal ajal uue pildi üles laadida.",
+        "removeAvatarConfirm": "Eemalda avatar",
+        "unsavedChangesTitle": "Kas loobuda salvestamata muudatustest?",
+        "unsavedChangesDescription": "Selle seadete jaotise muudatused on salvestamata.",
+        "keepEditing": "Jätka muutmist",
+        "discardChanges": "Loobu muudatustest",
+        "avatarZoom": "Suurendus",
+        "avatarPreview": "Avatari eelvaade",
+        "avatarPosition": "Pildi asend",
+        "avatarMoveUp": "Liiguta pilti üles",
+        "avatarMoveDown": "Liiguta pilti alla",
+        "avatarMoveLeft": "Liiguta pilti vasakule",
+        "avatarMoveRight": "Liiguta pilti paremale",
+        "avatarResetPosition": "Lähtesta asend",
+        "avatarInvalidType": "Vali PNG-, JPG- või WebP-pilt.",
+        "avatarTooLarge": "Pildi suurus võib olla kuni {size} MB.",
+        "avatarLoadError": "Pilti ei õnnestunud laadida. Vali mõni teine fail."
     },
     "auth": {
         "signingIn": "Sisselogimine",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Ligipääs keelatud",
         "accessDisabledDesc": "Sinu ligipääs võistlusele {competition} on keelatud.",
         "accessDisabledMessage": "{name}, sinu konto on selle võistluse jaoks märgitud keelatuks. Kui arvad, et see on viga, võta palun ühendust korraldajatega.",
+        "unsubscribe": {
+            "title": "Tellimusest loobumine",
+            "description": "Kinnita, et sa ei soovi neid e-kirju enam saada.",
+            "question": "Kas lõpetada {topic} saamine?",
+            "questionUnknown": "Kas lõpetada nende e-kirjade saamine?",
+            "topic": {
+                "DIGEST": "iganädalase kokkuvõtte",
+                "GENERAL": "MLCompete’i üldiste teadaannete",
+                "OLYMPIAD": "olümpiaadi teadaannete",
+                "RECAP": "voorude järel saadetavate kokkuvõtete",
+                "ALL": "MLCompete’i uudiskirjade"
+            },
+            "serviceNote": "Saad endiselt e-kirju oma konto kohta ja meeldetuletusi voorude kohta, millega oled liitunud.",
+            "confirm": "Jah, loobun tellimusest",
+            "working": "Tellimusest loobumine…",
+            "keep": "Ei, soovin neid edasi saada",
+            "invalid": "See link ei tööta enam: see võib olla aegunud või ainult osaliselt kopeeritud. Pärast sisselogimist saad e-kirjad oma seadetes välja lülitada.",
+            "error": "Tellimusest loobumist ei õnnestunud lõpule viia. Proovi mõne minuti pärast uuesti.",
+            "settings": "Mine seadetesse"
+        },
         "unsubscribeSuccess": {
             "title": "Edukalt loobunud",
             "description": "Olete edukalt meie uudiskirjast loobunud.",
             "message": "Meil on kahju, et lahkute. Kui muudate meelt, saate oma profiili seadetes alati uuesti liituda.",
             "goHome": "Mine avalehele"
+        },
+        "signInPage": {
+            "eyebrow": "Turvaline juurdepääs",
+            "title": "Logi sisse",
+            "description": "Logi turvaliselt sisse ja jätka platvormil täpselt sealt, kus pooleli jäid.",
+            "secureTitle": "Üks sisselogimine. Kogu sinu õpiteekond.",
+            "secureDescription": "Sinu ülesanded, võistlused ja edenemine jäävad seotuks sama kontoga.",
+            "errorTitle": "Sisselogimist ei õnnestunud lõpule viia",
+            "errorDescription": "Ühendus identiteedipakkujaga katkes. Võid julgelt uuesti proovida.",
+            "deniedDescription": "Juurdepääs tühistati või keelati. Proovi uuesti, kui oled valmis.",
+            "noProviderTitle": "Sisselogimisteenus pole saadaval",
+            "noProviderDescription": "Praegu pole ühtegi autentimisteenuse pakkujat seadistatud. Proovi mõne hetke pärast uuesti.",
+            "destination": "Pärast sisselogimist"
+        },
+        "signOutPage": {
+            "eyebrow": "Seanss",
+            "description": "Sulgeme nii kohaliku seansi kui ka seansi identiteedipakkuja juures.",
+            "inProgress": "Väljalogimine",
+            "inProgressDescription": "Sind suunatakse turvaliselt tagasi platvormi avalehele.",
+            "errorTitle": "Väljalogimist ei õnnestunud lõpule viia",
+            "errorDescription": "Seanss ei sulgunud täielikult. Proovi uuesti, et olla kindel, et oled välja logitud."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Koht {rank}: {username} {score} punktiga",
         "currentLanguage": "Praegune keel: {language}",
         "languageOptions": "Keelevalikud",
-        "highlightedCompetition": "Esiletõstetud võistlus"
+        "highlightedCompetition": "Esiletõstetud võistlus",
+        "bestScoreLabel": "Sinu parim tulemus: {score}",
+        "bestScoreNone": "Sinu parim tulemus: pole veel proovitud"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Sinu esitusega tekkis probleem",
         "uploadSuccess": "Esitus edukalt üles laaditud.",
         "uploadError": "Viga esituse üleslaadimisel.",
+        "sebRequired": "See võistlus nõuab Safe Exam Browserit. Laadi alla SEB-i konfiguratsioonifail ja esita lahendus SEB-i kaudu.",
+        "sebVerificationFailed": "Safe Exam Browseri kontrollimine ebaõnnestus. Veendu, et kasutad selle võistluse jaoks õiget SEB-i konfiguratsiooni.",
         "close": "Sulge",
         "submissionId": "Esituse ID",
         "submittedAt": "Esitatud"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Laadi esitus alla",
         "downloadSource": "Laadi lähtekood alla",
         "evaluationMessage": "Hindamise teade",
+        "hints": {
+            "title": "Mida see tähendab ja kuidas seda parandada",
+            "indexColumn": "Failis on pandase indeks („Unnamed: 0“). Kirjuta fail parameetriga index=False.",
+            "missingColumn": "Hindamisskript ei leia veergu „{column}“. Kontrolli veergude nimesid ülesande tekstis või näidisfailis.",
+            "emptyFile": "Hindamisskript ei leidnud failist ühtegi ennustust. Kontrolli, et salvestasid ennustused enne üleslaadimist.",
+            "encoding": "Fail ei ole UTF-8 kodeeringus. Salvesta see vormingus „CSV UTF-8“ või kirjuta see pandase abil.",
+            "tooLarge": "Fail on liiga suur. Esita ainult need veerud, mida ülesande tekst nõuab.",
+            "zip": "ZIP-arhiiv on tühi või rikutud. Loo see uuesti failidega, mida ülesande tekst nõuab.",
+            "csvFormat": "Faili ei saa CSV-na lugeda: mõnel real on erinev arv veerge. Kontrolli eraldajat (koma) ja jutumärke.",
+            "nonNumeric": "Veerg, milles peavad olema arvud, sisaldab teksti. Kontrolli, et väärtused on nõutud vormingus ja et ükski neist ei puudu.",
+            "rowCount": "Ennustuste arv ei vasta testandmestikule. Esita testfaili iga rea kohta üks ennustus.",
+            "nan": "Failis on puuduvaid väärtusi (NaN). Täida need enne esitamist.",
+            "duplicates": "Mõni ID esineb rohkem kui üks kord. Jäta iga ID kohta üks rida.",
+            "timeout": "Hindamine kestis liiga kaua. Proovi uuesti ja kui see kordub, küsi ülesande küsimuste jaotises."
+        },
         "stdout": "Standardväljund",
         "stderr": "Standardviga",
         "noOutput": "Väljund puudub",
@@ -843,7 +1266,8 @@
         "customize": "Kohanda",
         "savePreferences": "Salvesta eelistused",
         "privacyPolicy": "Privaatsuspoliitika",
-        "learnMore": "Loe lähemalt, kuidas me küpsiseid kasutame"
+        "learnMore": "Loe lähemalt, kuidas me küpsiseid kasutame",
+        "eyebrow": "MLCompete / Privaatsus"
     },
     "admin": {
         "userCountry": "Kasutaja riik",
@@ -1038,6 +1462,38 @@
             "starts": "Algab",
             "ends": "Lõpeb"
         },
+        "hybrid": {
+            "entryCheck": "Vaata üle võistlusel osalemise nõuded",
+            "format": "Teooriatest + projekt",
+            "theory": "Teooriatest",
+            "project": "Projekt",
+            "theoryReceived": "Sinu lõplikud vastused on kätte saadud.",
+            "theoryMissing": "Vastuseid ei esitatud.",
+            "theoryInstructions": "Vali igale küsimusele üks vastus. Testi saad esitada ühe korra. Esitamisel muutuvad sinu vastused lõplikuks.",
+            "points": "{value, plural, one {# punkt} other {# punkti}}",
+            "evaluationCriteria": "Projekti hindamiskriteeriumid",
+            "maximum": "Maksimaalne punktisumma: {maximum}.",
+            "submitTheory": "Esita lõplikud vastused",
+            "submitting": "Esitamine…",
+            "score": "Punktid: {score} / {maximum}",
+            "projectReceived": "Esitatud fail: {filename}",
+            "projectMissing": "Projekti ei esitatud.",
+            "fileLabel": "Projekti fail",
+            "fileHelp": "Laadi oma projekt üles ZIP- või PDF-failina (kuni 20 MiB). Saad selle asendada kuni võistluse lõpuni.",
+            "replaceProject": "Asenda esitatud fail",
+            "uploadProject": "Esita projekt",
+            "uploading": "Üleslaadimine…",
+            "feedback": "Žürii tagasiside",
+            "unavailable": "Korraldajad pole testi ja projekti ülesannet veel avaldanud.",
+            "denied": "Sul pole praegu nendele materjalidele juurdepääsu.",
+            "failed": "Päringut ei õnnestunud lõpule viia. Värskenda oma esituse olekut ja proovi uuesti.",
+            "fileError": "Vali ZIP- või PDF-fail, mis ei ole tühi ja on kuni 20 MiB.",
+            "conflict": "Sinu esituse olek on muutunud. Värskenda seda, enne kui uuesti proovid."
+        },
+        "scoring": {
+            "visible": "Lõpptulemused on nähtavad",
+            "visibleDescription": "Lõpptulemused ja lõplikud edetabelid on nähtavad kogu selle võistluse vältel."
+        },
         "details": {
             "join": "Liitu võistlusega",
             "joinedBadge": "Liitunud",
@@ -1051,19 +1507,39 @@
             "leaveSuccess": "Oled edukalt võistluselt lahkunud",
             "leaveFailed": "Võistluselt lahkumine ebaõnnestus. Palun proovi uuesti.",
             "shareCompetition": "Jaga võistlust",
+            "addToCalendar": "Lisa kalendrisse",
             "linkCopied": "Võistluse link kopeeritud lõikelauale",
             "copyFailed": "Lingi kopeerimine ebaõnnestus",
+            "dnsBlocking": {
+                "title": "Internetipiirangud on aktiivsed",
+                "description": "See võistlus kasutab DNS-blokeerimist, et piirata internetikasutust ainult lubatud veebisaitidega. Sinu internetiühendus on praegu piiratud.",
+                "recoveryTitle": "⚠️ Oluline: internetiühenduse taastamine",
+                "recoveryDescription": "Kui sul on pärast võistluse lõppu internetiühendusega probleeme, ava lihtsalt uuesti rakendus MLCompete Companion. See taastab automaatselt sinu tavapärase internetiühenduse."
+            },
             "tabs": {
+                "hybrid": "Test ja projekt",
                 "description": "Kirjeldus",
                 "rules": "Reeglid",
                 "problems": "Ülesanded",
                 "partial": "Osaline edetabel",
                 "final": "Lõplik edetabel",
                 "editorial": "Lahenduskäik",
+                "recording": "Salvestis",
                 "finish": "Lõpeta",
                 "diplomas": "Diplomid"
             },
+            "recording": {
+                "title": "Salvestise link",
+                "description": "See võistlus nõuab, et esitaksid lingi oma tööseansi salvestisele.",
+                "linkLabel": "Salvestise link (nt Google Drive, YouTube jne)",
+                "saveButton": "Salvesta link",
+                "saveSuccess": "Salvestise link on salvestatud",
+                "saveError": "Salvestise linki ei õnnestunud salvestada"
+            },
+            "hybridCountdown": "Jäänud on vähem kui 10 minutit. Kontrolli, et oled oma testi ja projekti esitanud.",
             "finishEarly": {
+                "hybridDescription": "Ennetähtaegsel lõpetamisel suletakse sinu jaoks test, projekti üleslaadimine ja praktiliste ülesannete esitamine. Kontrolli, et oled kogu oma töö esitanud.",
+                "hybridConfirm": "Kas lõpetada osalemine kohe? Oma tööd saad uuesti vaadata pärast võistluse lõppu.",
                 "title": "Lõpeta võistlus ennetähtaegselt",
                 "description": "Kui oled lahendanud kõik ülesanded ja soovid lõpetada sessiooni, saad seda teha siin. Pärast lõpetamist ei saa sa enam lahendusi esitada ega ülesandeid vaadata kuni võistluse lõpuni.",
                 "button": "Lopeta võistlus ennetähtaegselt",
@@ -1077,34 +1553,38 @@
             "timerLabel": "Aega jäänud: {days} päeva, {hours} tundi, {minutes} minutit, {seconds} sekundit",
             "timerDays": "p",
             "timerEndsIn": "Lõpeb",
+            "countdownAlert": "Jäänud on vähem kui 10 minutit! Ärge unustage valida oma parimaid esitusi võistluse lõpliku edetabeli jaoks!",
+            "finishTabAlert": "Ärge unustage valida oma parimaid esitusi võistluse lõpliku edetabeli jaoks!",
             "problemsRefreshed": "Ülesanded edukalt värskendatud",
             "refreshFailed": "Ülesannete värskendamine ebaõnnestus",
             "problemsHiddenTitle": "Peidetud ülesanded",
+            "participantFinishedTitle": "Võistlus on lõppenud",
             "missingRequiredFieldsMessage": "Ülesannete nägemiseks peate täitma kõik kohustuslikud väljad.",
             "anticheatSessionNotOkMessage": "Teie anti-cheat sessiooniga on probleem. Veenduge, et see töötaks õigesti.",
-            "sessionNotOkMessage": "Praegusel seansil pole võistluseks luba. Võtke ühendust tehnilise komisjoniga.",
             "competitionFinishedMessage": "Oled otsustanud võistluse ennetähtaegselt lõpetada. Ülesanded on uuesti saadaval pärast võistluse lõppu.",
+            "sessionNotOkMessage": "Praegusel seansil pole võistluseks luba. Võtke ühendust tehnilise komisjoniga.",
             "refreshProblems": "Värskenda ülesandeid",
             "submissionSelection": {
-                "alert": "Tähelepanu: Peate valima maksimaalselt {count} esitust iga ülesande kohta, et neid arvestataks lõplikus pingereas. Seda valikut saab teha nii mitu korda kui soovite.",
+                "alert": "Tähelepanu: peate valima iga ülesande kohta kuni {count} esitust, mida lõplikus edetabelis arvestatakse. Seda valikut saate teha nii mitu korda, kui soovite. Pange tähele, et võistluse viimase 5 minuti jooksul ei saa enam uusi esitusi saata ja valida saab ainult juba olemasolevaid esitusi.",
                 "acknowledge": "Sain aru",
                 "confirmTitle": "Teadvustamise kinnitus",
                 "confirmDescription": "Kas kinnitate, et mõistate, et peate iga ülesande jaoks esitused käsitsi valima?",
                 "confirmButton": "Kinnita",
                 "cancelButton": "Tühista",
+                "participantId": "Osaleja ID",
+                "participantIdPlaceholder": "Sisesta oma osaleja ID",
+                "password": "Ülesannetele juurdepääsu parool",
+                "passwordPlaceholder": "Sisesta ülesannetele juurdepääsu parool",
                 "modalTitle": "Kinnitage oma esituste valik",
                 "modalDescription": "Võistlus on lõppenud. Palun kinnitage, kas olete valinud igale ülesandele parimad esitused. Neid kasutatakse lõpliku edetabeli jaoks.",
                 "noSubmissionsSelected": "Selle ülesande jaoks pole esitusi valitud!",
                 "reminderToSelect": "Saate veel valida {count} esitust."
             },
-            "countdownAlert": "Jäänud on vähem kui 10 minutit! Ärge unustage valida oma parimaid esitusi võistluse lõpliku edetabeli jaoks!",
-            "finishTabAlert": "Ärge unustage valida oma parimaid esitusi võistluse lõpliku edetabeli jaoks!",
             "diplomas": {
                 "title": "Diplomid",
                 "description": "Sinu osalemisdiplom on allalaadimiseks valmis.",
                 "downloadButton": "Laadi diplom alla"
-            },
-            "participantFinishedTitle": "Võistlus on lõppenud"
+            }
         },
         "home": {
             "title": "Viimased võistlused",
@@ -1112,9 +1592,78 @@
             "viewAll": "Vaata kõiki võistlusi"
         }
     },
+    "competitionMode": {
+        "title": "Sa osaled võistlusrežiimis toimuvas voorus",
+        "badge": "Käimas",
+        "description": "Kuni vooru lõpuni on harjutamine sinu jaoks suletud, sest osaled voorus, mis toimub võistlusrežiimis. Kui voor lõpeb, on kõik jälle saadaval.",
+        "closedLabel": "Sinu jaoks seni suletud",
+        "closed": {
+            "problems": "Ülesanded",
+            "path": "ONIA rada",
+            "theory": "Teooria",
+            "editorials": "Lahenduskäigud",
+            "articles": "Artiklid"
+        },
+        "open": "Sinu voor ja võistluste leht jäävad avatuks.",
+        "visitor": {
+            "title": "Platvorm on võistlusrežiimis",
+            "description": "Käimas on võistlusrežiimis voor ja harjutamine on kuni selle lõpuni suletud. Kui voor lõpeb, on kõik jälle saadaval.",
+            "closedLabel": "Seni suletud",
+            "open": "Võistluste leht jääb avatuks."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Võistlussari",
+        "metadataDescription": "Jälgi kõiki sarja {name} võistlusi ja tulemusi.",
+        "modes": {
+            "multiRound": "Mitmevooruline",
+            "divisions": "Divisjonid"
+        },
+        "tabs": {
+            "overview": "Ülevaade",
+            "children": "Voorud ja divisjonid",
+            "combined": "Koondedetabel"
+        },
+        "period": "Üldine ajavahemik",
+        "periodHint": "Arvutatakse automaatselt varaseima võistluse algusest kuni hiliseima võistluse lõpuni.",
+        "starts": "Algab",
+        "ends": "Lõpeb",
+        "events": "{count, plural, one {# võistlus} other {# võistlust}}",
+        "problems": "{count, plural, one {# ülesanne} other {# ülesannet}}",
+        "roundLabel": "{number}. voor",
+        "divisionLabel": "{number}. divisjon",
+        "childrenTitle": "Võistluste ajakava",
+        "childrenMultiRoundDescription": "Igal voorul on oma kuupäev ja kellaaeg. Ava voor, et liituda, lahendada selle ülesandeid või vaadata selle edetabelit.",
+        "childrenDivisionsDescription": "Vali divisjon, mis sinu kohta käib. Igal divisjonil on oma võistlus ja edetabel.",
+        "viewCompetition": "Ava võistlus",
+        "viewLeaderboard": "Vaata edetabelit",
+        "openSeries": "Ava võistlussari {name}",
+        "combinedTitle": "Koondedetabel",
+        "combinedDescription": "Kumulatiivsed kogusummad iga vooru praegu nähtavate tulemuste põhjal, jaotatuna voorude ja ülesannete kaupa.",
+        "childLeaderboardsTitle": "Võistluste edetabelid",
+        "childLeaderboardsDescription": "Kiire ülevaade igast võistlusest. Täieliku edetabeli nägemiseks ava võistlus.",
+        "rank": "Koht",
+        "participant": "Osaleja",
+        "total": "Kokku",
+        "roundTotals": "Voorude kogusummad",
+        "problemScores": "Ülesannete tulemused",
+        "noResults": "Tulemusi pole veel avaldatud.",
+        "unavailable": "Koondedetabel pole veel saadaval.",
+        "errorTitle": "Seda võistlussarja ei saanud laadida",
+        "errorDescription": "Sari võib olla ajutiselt kättesaamatu. Palun proovi uuesti.",
+        "retry": "Proovi uuesti",
+        "loading": "Võistlussarja laadimine",
+        "childBanner": {
+            "round": "{number}. voor",
+            "division": "{number}. divisjon",
+            "backToSeries": "Tagasi sarja {name} juurde"
+        }
+    },
     "roadmap": {
-        "title": "Õppetee",
-        "description": "Sammud, mida peaksid järgima masinõppe võistlusteks valmistumisel"
+        "title": "Sinu rada ONIA-ni",
+        "description": "Dokument ONIA raja raamatukogust: ainekava, kursused, õpetused, lahenduskäigud ja rahvuskoondise materjalid.",
+        "lessonDescription": "Õppetund MLCompete’i õppeplaanist tehisintellekti olümpiaadiks valmistumiseks.",
+        "lessonKeywords": "masinõpe, tehisintellekt, tehisintellekti olümpiaad, õppeplaan"
     },
     "myQuestions": {
         "title": "Minu küsimused",
@@ -1175,6 +1724,15 @@
                 "lastName": "Perekonnanimi",
                 "bio": "Elulugu / Endast",
                 "location": "Asukoht"
+            },
+            "validation": {
+                "required": "Täida väli „{field}“.",
+                "usernameTooShort": "Kasutajanimi peab olema vähemalt {min, plural, one {# tähemärk} other {# tähemärki}} pikk.",
+                "usernameTooLong": "Kasutajanimi võib olla kuni {max, plural, one {# tähemärk} other {# tähemärki}} pikk.",
+                "firstNameTooLong": "Eesnimi võib olla kuni {max, plural, one {# tähemärk} other {# tähemärki}} pikk.",
+                "lastNameTooLong": "Perekonnanimi võib olla kuni {max, plural, one {# tähemärk} other {# tähemärki}} pikk.",
+                "bioTooLong": "Elulugu võib olla kuni {max, plural, one {# tähemärk} other {# tähemärki}} pikk.",
+                "locationTooLong": "Asukoht võib olla kuni {max, plural, one {# tähemärk} other {# tähemärki}} pikk."
             }
         },
         "institutionSelection": {
@@ -1211,7 +1769,37 @@
                 "liceu": "Keskkool",
                 "facultate": "Ülikool"
             }
-        }
+        },
+        "completeSubtitle": "Kõik on valmis. Lahenda ülesanne, et saada oma esimene tulemus.",
+        "solveFirstProblem": "Lahenda oma esimene ülesanne",
+        "continueWithProblem": "Jätka selle ülesandega",
+        "paths": {
+            "title": "Kuidas soovid alustada?",
+            "subtitle": "Vali endale sobiv tee. Teised jäävad avalehel ühe klõpsu kaugusele.",
+            "opensInNewTab": "(avaneb uuel vahekaardil)",
+            "BEGINNER": {
+                "title": "Algaja",
+                "description": "Sa pole veel ühtegi mudelit treeninud. Ülesanne 0 juhatab sind Google Colabis samm-sammult sinu esimese tulemuseni."
+            },
+            "INTERMEDIATE": {
+                "title": "Kesktase",
+                "description": "Oled varem masinõppeülesandeid lahendanud. Harjuta ONIA 2026 kohaliku etapi ülesannetega."
+            },
+            "ADVANCED": {
+                "title": "Edasijõudnu",
+                "description": "Valmistud rahvuskoondisse pääsemiseks või IOAI-ks. Astu edasijõudnute areenile ja korda ainekava teooriat."
+            },
+            "links": {
+                "firstProblem": "Alusta ülesandega 0",
+                "easyProblems": "Lahenda lihtne ülesanne",
+                "academyPython": "Python on sulle uus? Alusta Academia AI-ga",
+                "oniaLocalSet": "Kohaliku etapi ülesanded",
+                "learningPlan": "Õppeplaan",
+                "advancedArena": "Astu edasijõudnute areenile",
+                "syllabus": "ONIA ainekava"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Seadistamine"
     },
     "profileCompletion": {
         "incomplete": "Täitmata",
@@ -1219,6 +1807,7 @@
         "dismissIndicator": "Peida profiili täitmise meeldetuletus"
     },
     "join": {
+        "inviteLinkRequired": "Sellel võistlusel osalemiseks ava korraldajalt saadud kutselink.",
         "registerFailedInitialMessage": "Registreerimine ebaõnnestus. Palun kontrolli oma andmeid ja proovi uuesti.",
         "registerFailedGenericMessage": "Ootamatu viga. Palun proovi hiljem uuesti.",
         "participantId": "Osaleja ID",
@@ -1254,52 +1843,52 @@
         "hasSourceCode": "Sisaldab lähtekoodi"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Apellatsioonid",
+        "description": "Vali ülesanded, mille kohta soovid apellatsiooni esitada, ja lisa igaühele üksikasjalik selgitus.",
+        "loading": "Apellatsioonide laadimine",
+        "loadErrorTitle": "Sinu apellatsioone ei õnnestunud laadida",
+        "loadErrorDescription": "Proovi uuesti, et näha oma apellatsioonide praegust olekut.",
+        "retry": "Proovi uuesti",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "Ootel",
+            "accepted": "Rahuldatud",
+            "rejected": "Tagasi lükatud"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Aega jäänud: {time}",
+        "problemFallback": "Ülesanne #{id}",
+        "committeeResponse": "Komisjoni vastus",
+        "removeAppealAria": "Eemalda ülesande {problem} apellatsioon",
+        "removeProblem": "Eemalda ülesanne",
+        "reasonLabel": "Apellatsiooni põhjus",
+        "reasonPlaceholder": "Selgita, miks esitad selle ülesande kohta apellatsiooni...",
+        "explanationAria": "Ülesande {problem} apellatsiooni selgitus",
+        "minimumCharacters": "Vähemalt {minimum} tähemärki ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 tähemärk} other {# tähemärki}}",
+        "completed": "Täidetud",
+        "submitSuccess": "{count, plural, =1 {Apellatsioon esitati edukalt} other {# apellatsiooni esitati edukalt}}",
+        "submitError": "Apellatsioone ei õnnestunud esitada. Palun proovi uuesti.",
+        "successTitle": "Apellatsioonid esitatud",
+        "successDescription": "Anname sulle teada, kui komisjon vastab.",
+        "problemsTitle": "Ülesanded",
+        "selectAll": "Vali kõik ({count})",
+        "draftsTitle": "{count, plural, =1 {1 apellatsioon esitamiseks} other {# apellatsiooni esitamiseks}}",
+        "selectPrompt": "Alustamiseks vali ülalt üks või mitu ülesannet.",
+        "allAppealed": "Oled juba esitanud apellatsiooni kõigi saadaolevate ülesannete kohta.",
+        "completedCount": "{completed}/{total} täidetud",
+        "completedProgress": "{completed}/{total} apellatsiooni täidetud",
+        "cancel": "Tühista",
+        "submitting": "Esitamine...",
+        "submitCount": "{count, plural, =1 {Esita apellatsioon} other {Esita # apellatsiooni}}",
+        "yourAppeals": "Sinu apellatsioonid",
+        "appealOther": "Esita apellatsioon teiste ülesannete kohta",
+        "submitAppeal": "Esita apellatsioon",
+        "registeredTitle": "Apellatsioon registreeritud",
+        "registeredDescription": "Sinu apellatsioon on registreeritud. Selle üksikasjad ilmuvad siia pärast menetlemist.",
+        "expiredDescription": "Apellatsioonide esitamise aeg on läbi.",
+        "discardTitle": "Kas loobuda nendest apellatsioonidest?",
+        "discardDescription": "Kui selle vormi sulged, lähevad salvestamata selgitused kaotsi.",
+        "continueEditing": "Jätka muutmist",
+        "discard": "Loobu"
     },
     "achievements": {
         "title": "Saavutused",
@@ -1395,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Esimesed sammud",
+            "FIRST_UPSOLVE": "Teine hingamine",
+            "FIRST_EDITORIAL_READ": "Õpin parimatelt",
+            "FIRST_SIMULATION": "Peaproov",
             "SOLVE_10": "Alustamine",
             "SOLVE_50": "Ülesannete kütt",
             "SOLVE_100": "Sajandi klubi",
@@ -1427,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Teadmiste looja",
             "ARTICLE_AUTHOR_25": "Kogukonna õpetlane",
             "FIRST_EDITORIAL": "Ülesande valgustaja",
-            "EDITORIAL_AUTHOR_10": "Lahenduskäikude mentor"
+            "EDITORIAL_AUTHOR_10": "Lahenduskäikude mentor",
+            "THEORY_STREAK_7": "Teoorianädal"
         },
         "descriptions": {
             "FIRST_SOLVE": "Lahenda oma esimene ülesanne",
+            "FIRST_UPSOLVE": "Lahenda vooru ülesanne pärast vooru lõppu",
+            "FIRST_EDITORIAL_READ": "Loe läbi oma esimene lahenduskäik",
+            "FIRST_SIMULATION": "Lõpeta varasema vooru simulatsioon vähemalt ühe esitusega",
             "SOLVE_10": "Lahenda 10 ülesannet",
             "SOLVE_50": "Lahenda 50 ülesannet",
             "SOLVE_100": "Lahenda 100 ülesannet",
@@ -1463,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Ole märgitud 10 avaldatud artikli autorina",
             "ARTICLE_AUTHOR_25": "Ole märgitud 25 avaldatud artikli autorina",
             "FIRST_EDITORIAL": "Ole märgitud oma esimese avaldatud ülesande lahenduskäigu autorina",
-            "EDITORIAL_AUTHOR_10": "Ole märgitud 10 avaldatud ülesande lahenduskäigu autorina"
+            "EDITORIAL_AUTHOR_10": "Ole märgitud 10 avaldatud ülesande lahenduskäigu autorina",
+            "THEORY_STREAK_7": "Täida igapäevane teooriaviktoriin 7 päeva järjest"
         },
         "categories": {
             "PROBLEM_SOLVING": "Ülesannete lahendamine",
@@ -1524,7 +2121,13 @@
             "EXPERT": "Tasemed 21-30: Põhitõdede valdamine",
             "MASTER": "Tasemed 31-40: Tipptaseme saavutamine",
             "LEGEND": "Tasemed 41-50: Legendaarne staatus"
-        }
+        },
+        "levelTier": "Tase {level} • {tier}",
+        "totalXpValue": "XP kokku: {xp}",
+        "progressValue": "Edenemine: {current} / {needed} XP",
+        "toNextLevel": "{percent} tasemeni {level}",
+        "totalXpMaxLevel": "{xp} XP • Maksimaalne tase",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filtrid",
@@ -1555,7 +2158,33 @@
         "noResultsDescription": "Proovi kohandada filtreid või otsingupäringut",
         "resultsCount": "{count, plural, =0 {Ülesandeid pole} =1 {1 ülesanne} other {# ülesannet}}",
         "problemsCount": "{count, plural, =1 {ülesanne} other {ülesannet}}",
-        "applyingFilters": "Filtrite rakendamine..."
+        "applyingFilters": "Filtrite rakendamine...",
+        "status": "Olek",
+        "statusOptions": {
+            "all": "Kõik ülesanded",
+            "solved": "Lahendatud",
+            "improvable": "Saab parandada",
+            "attempted": "Proovitud, punktideta",
+            "unattempted": "Proovimata"
+        },
+        "statusHint": "Lahendatud tähendab 100 punkti. Saab parandada: sinu tulemus on alla 100.",
+        "sources": "Allikas",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – kohalik etapp",
+            "ONIA_COUNTY": "ONIA – maakonnaetapp",
+            "ONIA_NATIONAL": "ONIA – üleriigiline etapp",
+            "LOT": "Rahvuskoondis (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Sorteeri",
+        "sortOptions": {
+            "recommended": "Soovitatud",
+            "easiest": "Kõige lihtsamad",
+            "mostSolved": "Enim lahendatud",
+            "newest": "Uusimad",
+            "unattempted": "Kõigepealt proovimata"
+        },
+        "skillTags": "Oskused"
     },
     "requiredFields": {
         "title": "Puuduvad kohustuslikud väljad",
@@ -1577,11 +2206,1853 @@
             "schoolTeacher": "Koordineeriv õpetaja"
         },
         "selectInstitution": "Vali asutus",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Kohustusliku teabe kontrollimine...",
+        "loadErrorTitle": "Kohustuslikku teavet ei õnnestunud kontrollida",
+        "loadErrorDescription": "Proovige uuesti, enne kui selle võistlusega jätkate.",
         "success": "Andmed on edukalt uuendatud",
         "error": "Andmete uuendamine ebaõnnestus",
         "updateValues": "Värskenda kohustuslikke välju"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Pettusetõrje",
+            "ariaLabel": "Sellel võistlusel on pettusetõrje jälgimine sisse lülitatud",
+            "tooltipTitle": "Pettusetõrjega kaitstud",
+            "tooltipDescription": "See võistlus nõuab rakendust MLCompete Companion, mis jälgib osalemise ajal brauseri tegevust ja töötavaid protsesse."
+        },
+        "indicator": {
+            "title": "Pettusetõrje jälgimine",
+            "description": "See võistlus kasutab ausa mängu tagamiseks pettusetõrje jälgimist. Osalejad peavad rakenduse MLCompete Companion installima ja käivitama.",
+            "requirements": "Nõuded",
+            "requirementsList": {
+                "companionApp": "Installi rakendus MLCompete Companion",
+                "keepRunning": "Hoia rakendus võistluse ajal töös",
+                "consent": "Anna nõusolek tegevuse jälgimiseks"
+            },
+            "monitoringScope": "Jälgimise ulatus",
+            "monitoringScopeList": {
+                "browserUrls": "Brauseri aktiivsed URL-id (kontrollitakse lubatud loendi alusel)",
+                "processes": "Töötavad protsessid (kontrollitakse keelatud loendi alusel)",
+                "heartbeat": "Ühenduse olek (perioodiline elusolekusignaal)"
+            },
+            "privacyNote": "Privaatsusteave: kogutakse ainult URL-e ja protsesside nimesid. Lehtede sisu, klahvivajutusi ega ekraanipilte ei salvestata."
+        },
+        "rules": {
+            "title": "Pettusetõrje reeglid",
+            "description": "Seda võistlust kaitseb MLCompete’i pettusetõrjesüsteem. Osaledes nõustud järgmisega:",
+            "rule1": "Pead installima rakenduse MLCompete Companion ja hoidma seda töös kogu võistluse vältel",
+            "rule2": "Sinu brauseri tegevust jälgitakse lubatud veebisaitide loendi alusel",
+            "rule3": "Töötavaid protsesse kontrollitakse keelatud rakenduste loendi alusel",
+            "rule4": "Rikkumised võivad kaasa tuua automaatse diskvalifitseerimise",
+            "rule5": "Võistluse ajal välja- ja uuesti sisselogimine võib kaasa tuua diskvalifitseerimise"
+        },
+        "installModal": {
+            "title": "Vajalik on pettusetõrje rakendus MLCompete Companion",
+            "description": "See võistlus nõuab ausa mängu tagamiseks rakendust MLCompete Companion. Palun installi ja käivita rakendus enne liitumist.",
+            "downloadSection": {
+                "title": "Laadi alla rakendus Companion",
+                "description": "Vali oma operatsioonisüsteem, et installiprogramm alla laadida:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64-bitine)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel ja Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64-bitine)",
+                "downloadFor": "Laadi alla ({platform})"
+            },
+            "installSteps": {
+                "title": "Installimise sammud",
+                "step1": "Laadi alla oma operatsioonisüsteemi installiprogramm",
+                "step2": "Käivita installiprogramm ja järgi ekraanil kuvatavaid juhiseid",
+                "step3": "Käivita rakendus MLCompete Companion",
+                "step4": "Logi sisse oma MLCompete’i kasutajaandmetega",
+                "step5": "Vali loendist see võistlus"
+            },
+            "dataCollection": {
+                "title": "Teave andmete kogumise kohta",
+                "description": "Rakendus Companion kogub võistluse ajal järgmisi andmeid:",
+                "urls": "Brauseri aktiivsed URL-id (lubatud veebisaitide kontrollimiseks)",
+                "processes": "Töötavate protsesside nimed (keelatud rakenduste tuvastamiseks)",
+                "timestamps": "Tegevuse ajatemplid (rikkumiste jälgimiseks)",
+                "privacyNote": "Me EI kogu lehtede sisu, klahvivajutusi, ekraanipilte ega isiklikke faile."
+            },
+            "consent": {
+                "label": "Mõistan ülalkirjeldatud andmete kogumist ja nõustun sellega",
+                "privacyLink": "Vaata privaatsuspoliitikat"
+            },
+            "buttons": {
+                "cancel": "Tühista",
+                "confirm": "Installisin ja ühendasin",
+                "connecting": "Ühenduse kontrollimine..."
+            },
+            "errors": {
+                "notConnected": "Rakendust Companion ei tuvastatud. Veendu, et rakendus töötab ja on ühendatud.",
+                "consentRequired": "Jätkamiseks pead nõustuma andmete kogumise tingimustega."
+            },
+            "status": {
+                "connected": "Rakendus Companion on ühendatud",
+                "disconnected": "Rakendus Companion pole ühendatud",
+                "checking": "Ühenduse oleku kontrollimine..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Sind on diskvalifitseeritud",
+            "description": "Sinu osalemine sellel võistlusel lõpetati reeglite rikkumise tõttu.",
+            "competitionLabel": "Võistlus",
+            "reasonLabel": "Põhjus",
+            "timestampLabel": "Diskvalifitseerimise aeg",
+            "warningMessage": "Sa ei pääse enam selle võistluse ülesannetele ligi ega saa sellel võistlusel lahendusi esitada.",
+            "acknowledgeButton": "Sain aru",
+            "contactSupport": "Kui arvad, et tegemist on veaga, võta ühendust võistluse korraldajatega."
+        },
+        "disqualification": {
+            "bannerTitle": "Oled diskvalifitseeritud",
+            "bannerDescription": "Sind on sellelt võistluselt diskvalifitseeritud. Võistluse ajal ei saa sa lahendusi esitada.",
+            "reason": "Põhjus",
+            "disqualifiedAt": "Diskvalifitseerimise aeg",
+            "submissionBlocked": "Esitamine on blokeeritud, sest oled sellelt võistluselt diskvalifitseeritud."
+        },
+        "statusIndicator": {
+            "connected": "Ühendatud",
+            "monitoring": "Jälgimine",
+            "interrupted": "Katkenud",
+            "disconnected": "Ühendamata",
+            "connectedTooltip": "Rakendus Companion on ühendatud ja jälgimiseks valmis.",
+            "monitoringTooltip": "Rakendus Companion jälgib võistluse ajal aktiivselt sinu tegevust.",
+            "interruptedTooltip": "Ühendus rakendusega Companion katkes. Veendu, et rakendus töötab.",
+            "disconnectedTooltip": "Rakendus Companion pole ühendatud. Käivita rakendus ja logi sisse."
+        },
+        "companionStatus": {
+            "checking": "Ühenduse oleku kontrollimine...",
+            "connected": "Rakendus Companion on ühendatud",
+            "connectedWithMode": "Rakendus Companion on ühendatud ({mode})",
+            "disconnected": "Rakendus Companion pole ühendatud",
+            "modeLabel": "Režiim",
+            "modes": {
+                "PreJoin": "Enne liitumist",
+                "Active": "Aktiivne jälgimine",
+                "Inactive": "Mitteaktiivne"
+            },
+            "instructions": {
+                "title": "Ühendamiseks:",
+                "step1": "Laadi alla rakendus MLCompete Companion",
+                "step2": "Käivita rakendus ja logi sisse",
+                "step3": "Vali rakenduses see võistlus",
+                "refresh": "Kontrolli ühendust",
+                "checking": "Kontrollimine...",
+                "download": "Laadi rakendus alla"
+            }
+        },
+        "connectionGate": {
+            "checking": "Rakenduse Companion ühenduse kontrollimine...",
+            "retry": "Proovi uuesti",
+            "connected": "Rakendus Companion on ühendatud",
+            "notConnected": {
+                "title": "Vajalik on rakendus Companion",
+                "description": "See võistlus nõuab, et rakendus MLCompete Companion töötaks. Käivita rakendus ja logi sisse, et võistluse sisule ligi pääseda.",
+                "steps": {
+                    "title": "Jätkamiseks:",
+                    "step1": "Laadi alla ja installi rakendus MLCompete Companion",
+                    "step2": "Käivita rakendus ja logi oma kontoga sisse",
+                    "step3": "Vali rakenduses see võistlus"
+                },
+                "checkAgain": "Kontrolli ühendust",
+                "download": "Laadi rakendus alla",
+                "startSetup": "Alusta seadistamist"
+            },
+            "interrupted": {
+                "title": "Ühendus katkes",
+                "description": "Ühendus sinu rakendusega Companion katkes. Diskvalifitseerimise vältimiseks veendu, et rakendus töötab.",
+                "lastSeen": "Viimane elusolekusignaal: {seconds} s tagasi",
+                "checkNow": "Kontrolli kohe"
+            }
+        },
+        "onboardingGate": {
+            "title": "Vajalik on turvalise brauseri seadistamine",
+            "sebTitle": "Safe Exam Browseri seadistamine",
+            "description": "Võistlusega {competitionName} liitumiseks täida järgmised sammud.",
+            "sebDescription": "See võistlus nõuab Safe Exam Browserit (SEB) – turvalist brauserit, mis takistab eksami ajal juurdepääsu teistele rakendustele. Alustamiseks järgi allolevaid samme.",
+            "setupOnlyTitle": "Lõpeta turvalise brauseri seadistamine",
+            "setupOnlyDescription": "Sind on lisatud võistlusele {competitionName}. Safe Exam Browseri seadistamiseks ja võistluse ülesannetele ligipääsuks täida järgmised sammud.",
+            "cancelButton": "Tühista",
+            "loading": "Seadistuse oleku kontrollimine...",
+            "errorLoading": "Sinu seadistuse olekut ei õnnestunud kontrollida. Palun proovi uuesti.",
+            "retry": "Proovi uuesti",
+            "stepIndicator": {
+                "ariaLabel": "Seadistamise edenemine",
+                "stepComplete": "{step} - Täidetud",
+                "stepActive": "{step} - Praegune samm",
+                "stepPending": "{step} - Ootel"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Laadi alla Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) on tasuta turvaline brauser, mida kasutatakse veebieksamitel. Laadi see alla ja installi oma seadmesse.",
+                    "downloadFor": "Laadi alla ({platform})",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64-bitine)",
+                        "macos": "macOS 11 Big Sur või uuem",
+                        "ios": "iOS/iPadOS 12 või uuem"
+                    },
+                    "noLinux": "Safe Exam Browser ei ole Linuxile saadaval. Osalemiseks kasuta Windowsi, macOS-i või iOS-i seadet.",
+                    "confirmButton": "Olen SEB-i installinud",
+                    "learnMore": "Loe Safe Exam Browseri kohta lähemalt"
+                },
+                "install": {
+                    "title": "Installi ja käivita",
+                    "description": "Installi Safe Exam Browser oma seadmesse ja veendu, et see käivitub korrektselt.",
+                    "confirmButton": "Olen SEB-i installinud ja käivitanud",
+                    "step1": "Ava allalaaditud installifail",
+                    "step2": "Installimise lõpetamiseks järgi ekraanil kuvatavaid juhiseid",
+                    "step3": "Käivita Safe Exam Browser üks kord, et kontrollida selle toimimist"
+                },
+                "sebConfig": {
+                    "title": "Laadi alla võistluse konfiguratsioon",
+                    "description": "Laadi alla konfiguratsioonifail, mis ühendab Safe Exam Browseri selle võistlusega.",
+                    "downloadButton": "Laadi alla SEB-i konfiguratsioonifail",
+                    "instructions": "Pärast allalaadimist tee .seb-failil topeltklõps. See avab automaatselt Safe Exam Browseri selle võistluse jaoks õigete seadetega.",
+                    "confirmButton": "Olen konfiguratsioonifaili avanud"
+                },
+                "consent": {
+                    "title": "Nõustu ja liitu",
+                    "description": "Vaata eksamitingimused üle ja kinnita võistlusega liitumine.",
+                    "sebWarningTitle": "Oluline – palun loe hoolikalt",
+                    "sebWarning1": "Kui alustad, lukustab Safe Exam Browser sinu ekraani võistluse lehele. Sa ei saa teistele rakendustele lülituda.",
+                    "sebWarning2": "Safe Exam Browseri sulgemine või sellest väljumine võistluse ajal toob kaasa automaatse diskvalifitseerimise.",
+                    "sebWarning3": "Enne alustamist veendu, et sul on stabiilne internetiühendus.",
+                    "sebCheckboxLabel": "Mõistan, et Safe Exam Browserist väljumine võistluse ajal toob kaasa minu diskvalifitseerimise, ja nõustun nendel tingimustel osalema",
+                    "privacyLink": "Vaata privaatsuspoliitikat",
+                    "joinButton": "Liitu võistlusega",
+                    "joining": "Liitumine...",
+                    "completeSetupButton": "Lõpeta seadistamine",
+                    "completing": "Lõpetamine..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Jätkamiseks pead nõustuma eksamitingimustega.",
+                "joinFailed": "Võistlusega liitumine ebaõnnestus. Palun proovi uuesti."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Pettusetõrje oleku kontrollimine...",
+            "onboardingRequired": {
+                "title": "Vajalik on pettusetõrje seadistamine",
+                "description": "Enne võistluse {competitionName} ülesannetele ligipääsu pead lõpetama pettusetõrje seadistamise.",
+                "startButton": "Alusta seadistamist"
+            },
+            "connectionLost": {
+                "title": "Ühendus katkes",
+                "description": "Ühendus sinu rakendusega Companion katkes. Diskvalifitseerimise vältimiseks veendu, et rakendus töötab.",
+                "lastSeen": "Viimane elusolekusignaal: {seconds} s tagasi",
+                "reconnect": "Kontrolli ühendust"
+            }
+        },
+        "setupRequired": {
+            "title": "Vajalik on seadistamine",
+            "description": "Sind on sellele võistlusele lisatud, kuid enne ülesannetele ligipääsu pead lõpetama pettusetõrje seadistamise.",
+            "completeSetup": "Lõpeta seadistamine"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "SEB on nõutav",
+            "ariaLabel": "See võistlus nõuab Safe Exam Browserit",
+            "tooltipTitle": "Safe Exam Browser on nõutav",
+            "tooltipDescription": "Sellel võistlusel osalemiseks pead kasutama Safe Exam Browserit."
+        },
+        "download": {
+            "title": "Safe Exam Browser on nõutav",
+            "description": "See võistlus nõuab turvaliseks osalemiseks Safe Exam Browserit (SEB).",
+            "whatIsSeb": "SEB on turvaline brauser, mis takistab võistluse ajal juurdepääsu teistele rakendustele.",
+            "downloadConfig": "Laadi alla SEB-i konfiguratsioon",
+            "downloadConfigDescription": "Laadi see fail alla ja ava see SEB-iga, et võistlust alustada.",
+            "installers": {
+                "title": "Installi Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Kuidas osaleda",
+                "step1": "Installi oma platvormile sobiv Safe Exam Browser",
+                "step2": "Laadi alla allpool olev võistluse konfiguratsioonifail",
+                "step3": "Ava .seb-fail, et käivitada SEB kioskirežiimis",
+                "step4": "Logi sisse ja vii võistlus lõpuni"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Internetipiirangud",
+        "description": "Võistlusega {competitionName} liitumine lülitab sinu seadmes sisse internetipiirangud:",
+        "restrictions": {
+            "title": "Piiratud internetiühendus",
+            "description": "Sinu internetikasutus piiratakse ainult lubatud loendis olevate veebisaitidega. See tagab ausa võistluse, takistades juurdepääsu lubamatutele ressurssidele."
+        },
+        "blockedCategories": {
+            "title": "Blokeeritud veebisaitide kategooriad",
+            "item1": "Sotsiaalmeedia ja sõnumsideplatvormid",
+            "item2": "AI-assistendid ja koodi genereerimise tööriistad",
+            "item3": "Kõik muud veebisaidid, mis pole lubatud loendis"
+        },
+        "automaticRemoval": {
+            "title": "Automaatne eemaldamine",
+            "description": "Need piirangud eemaldatakse automaatselt, kui võistlus lõpeb või kui sa võistluselt lahkud. Sinu tavapärane internetiühendus taastatakse."
+        },
+        "cancel": "Tühista",
+        "acceptAndJoin": "Nõustu ja liitu"
+    },
+    "problemProposals": {
+        "eyebrow": "Ülesannete labor",
+        "title": "Muuda hea idee järgmiseks väljakutseks",
+        "description": "Koosta terviklik ülesandeettepanek, testi selle hindamisskripti isoleeritud valideerimiskäivitusel ja saada platvormi meeskonnale üks ülevaatamiseks valmis pakett.",
+        "newProposal": "Uus ülesandeettepanek",
+        "evaluatorGuide": "Hindamisskripti juhend",
+        "untitled": "Pealkirjata ülesanne",
+        "noSummary": "Lisa väljakutse selgitamiseks lühike kokkuvõte.",
+        "updated": "Värskendatud {date}",
+        "stats": {
+            "total": "Kokku",
+            "inReview": "Ülevaatamisel",
+            "needsWork": "Vajab muudatusi"
+        },
+        "safety": {
+            "title": "Privaatne, kuni administraator selle heaks kiidab",
+            "description": "Õiged vastused, hindamisskripti kood ja valideerimisesitused on nähtavad ainult ülevaatajatele. Heakskiitmisel imporditakse ülesande mustand halduspaneeli ja seda ei avaldata kunagi automaatselt."
+        },
+        "library": {
+            "title": "Sinu ettepanekud",
+            "description": "Jätka mustandiga, käivita valideerimine või vasta ülevaatajate tagasisidele."
+        },
+        "empty": {
+            "title": "Sinu esimene ülesanne võib alata siit",
+            "description": "Koonda kokku idee, ülesande tekst, failid, hindamisskript ja punktiarvestus. Privaatse mustandi saad salvestada enne, kui kõik on valmis.",
+            "action": "Alusta ettepanekut"
+        },
+        "readiness": {
+            "label": "Ettepaneku valmisolek"
+        },
+        "difficulty": {
+            "EASY": "Lihtne",
+            "MEDIUM": "Keskmine",
+            "HARD": "Raske"
+        },
+        "status": {
+            "DRAFT": "Mustand",
+            "PENDING": "Ülevaatamisel",
+            "CHANGES_REQUESTED": "Taotletud muudatusi",
+            "APPROVED": "Vastu võetud · ootab avaldamist",
+            "REJECTED": "Pole heaks kiidetud"
+        },
+        "pagination": {
+            "label": "Ülesandeettepanekute leheküljed",
+            "previous": "Eelmine leht",
+            "next": "Järgmine leht",
+            "page": "Lehekülg {page}/{pages}"
+        },
+        "access": {
+            "title": "Ülesandeettepanekud pole selle konto jaoks saadaval",
+            "description": "Sinu kontol pole veel juurdepääsu osalejate ettepanekute tööruumile."
+        },
+        "error": {
+            "title": "Sinu ülesandeettepanekuid ei saanud laadida",
+            "description": "Ettepanekute tööruum pole ajutiselt saadaval. Palun proovi uuesti.",
+            "retry": "Proovi uuesti"
+        },
+        "steps": {
+            "label": "Ülesandeettepaneku sammud",
+            "idea": {
+                "short": "Idee",
+                "title": "Määratle väljakutse",
+                "description": "Anna ülevaatajatele lühim täpne ülevaade sellest, mida osalejad õpivad ja loovad."
+            },
+            "statement": {
+                "short": "Tekst",
+                "title": "Kirjuta osalejatele mõeldud ülesande tekst",
+                "description": "Selgita ülesannet, andmeid, oodatavat väljundit, piiranguid ja näiteid. Toetatud on Markdown, tabelid, valemid ja koodiplokid."
+            },
+            "files": {
+                "short": "Failid",
+                "title": "Pane kokku ülevaatuspakett",
+                "description": "Igal failil on kindel roll ja nähtavus. Privaatseid hindamisfaile ei näidata osalejatele kunagi."
+            },
+            "evaluator": {
+                "short": "Hindamisskript",
+                "title": "Valideeri hindamisskripti liides",
+                "description": "Käivita hindamisskript oma näidisesituse ja õigete vastuste peal, enne kui palud administraatoril seda üle vaadata."
+            },
+            "scoring": {
+                "short": "Punktiarvestus",
+                "title": "Tee punktiarvestus arusaadavaks",
+                "description": "Nimeta iga alamülesanne ja mõõdik täpselt nii, nagu osalejad peaksid neid hindamistulemustes nägema."
+            },
+            "review": {
+                "short": "Ülevaatus",
+                "title": "Saada üks terviklik ja turvaline pakett",
+                "description": "Lahenda kõik valmisoleku kontrollid, lisa ülevaatajatele kasulikku konteksti ja esita seejärel praegune versioon."
+            }
+        },
+        "editor": {
+            "back": "Tagasi minu ettepanekute juurde",
+            "newEyebrow": "Uus ülesande mustand",
+            "editEyebrow": "Ülesandeettepaneku muutmine",
+            "saving": "Salvestamine...",
+            "autosavePending": "Automaatne salvestamine ootel",
+            "savedLocally": "Taastatud kohalikust koopiast",
+            "saved": "Kõik muudatused on salvestatud",
+            "save": "Salvesta mustand",
+            "previous": "Eelmine",
+            "next": "Salvesta ja jätka",
+            "submit": "Esita ülevaatamiseks",
+            "resubmit": "Esita muudatused uuesti",
+            "cancelReview": "Tühista ülevaatus",
+            "inReview": "Ülevaatus käib",
+            "approved": "Vastu võetud · ootab avaldamist",
+            "reviewLockedTitle": "Ülevaatajad kontrollivad seda versiooni.",
+            "reviewLockedDescription": "Kuni ettepanek on järjekorras, on see kirjutuskaitstud. Kui pead seda uuesti muutma, tühista ülevaatus."
+        },
+        "fields": {
+            "title": {
+                "label": "Ülesande pealkiri",
+                "placeholder": "Meeldejääv ja täpne väljakutse pealkiri"
+            },
+            "summary": {
+                "label": "Lühikokkuvõte",
+                "placeholder": "Mida peavad osalejad looma ja mis teeb väljakutse kasulikuks?",
+                "help": "Sellest saab ülesannete kataloogis lühikirjeldus, mida on lihtne silmata."
+            },
+            "difficulty": {
+                "label": "Eeldatav raskusaste"
+            },
+            "evaluationType": {
+                "label": "Esituse vorming",
+                "help": "Vali vorming, mille hindamisskript osalejatelt saab."
+            },
+            "statement": {
+                "label": "Ülesande tekst",
+                "placeholder": "Alusta eesmärgist, seejärel kirjelda andmeid, väljundit, piiranguid ja näiteid...",
+                "help": "Hoia ülesande tekst iseseisev. Valikulisi allalaaditavaid manuseid hallatakse jaotises Failid; ära kunagi kleebi siia ajutisi üles- ega allalaadimise URL-e.",
+                "characters": "Tähemärke: {count}"
+            },
+            "author": {
+                "title": "Autori avalik nimetamine",
+                "help": "Kui ettepanek kiidetakse heaks, kuvatakse ees- ja perekonnanimi täpselt sellisel kujul. Võid autorina märkida ülesande algse autori.",
+                "firstName": "Eesnimi",
+                "lastName": "Perekonnanimi",
+                "noEmail": "Autori nimi on avalik. Kasuta nime, mitte e-posti aadressi."
+            },
+            "categories": {
+                "label": "Kategooriad",
+                "help": "Vali teemad, mis aitavad osalejatel ülesande üles leida. Saad valida kuni 20."
+            },
+            "metricPreference": {
+                "label": "Järjestamise eelistus",
+                "help": "See määrab, kuidas võrdsed või konkureerivad mõõdikuväärtused edetabelites järjestatakse."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Suurem mõõdik on parem",
+            "SMALLER_IS_BETTER": "Väiksem mõõdik on parem",
+            "FASTER_SUBMISSION_IS_BETTER": "Viigi korral võidab varasem esitus"
+        },
+        "files": {
+            "privacyNotice": "Ainult ülevaatajatele märgitud failid edastatakse privaatse ja aeguva juurdepääsu kaudu. Ära lisa ühtegi üleslaaditavasse faili paroole, juurdepääsutõendeid, isikuandmeid ega kolmandate osapoolte saladusi.",
+            "reviewersOnly": "Ainult ülevaatajatele",
+            "publicAfterApproval": "Avalik pärast heakskiitu",
+            "maxSize": "Kuni {size}",
+            "choose": "Vali fail",
+            "uploading": "Turvalise üleslaadimise ettevalmistamine...",
+            "hashing": "Faili kontrollimine {percent}%",
+            "missing": "Ühtegi faili pole veel üles laaditud.",
+            "tooLarge": "See fail ületab piirangu {size}.",
+            "open": "Ava {name}",
+            "delete": "Kustuta {name}",
+            "statementImages": "Lisafailid on ainult allalaaditavad manused. Ära kunagi kleebi nende ajutisi üles- või allalaadimise URL-e ülesande teksti.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Osalejate andmestik",
+                    "description": "Andmestik või algusarhiiv, mille osalejad saavad pärast ülesande avaldamist."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Õiged vastused (ground truth)",
+                    "description": "Privaatsed oodatavad väärtused, mida hindamisskript kasutab. Laadi üles CSV, TXT, JSON või ZIP sõltumata osalejate esituse vormingust."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Kohandatud hindamisskript",
+                    "description": "Python-fail, mis järgib hindamisskripti praegust liidest."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Näidisesitus",
+                    "description": "Privaatne valideerimisnäide, mis peab vastama valitud esituse vormingule. See kustutatakse pärast ülevaatust automaatselt ja seda ei avaldata kunagi."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Colabi baaslahendus",
+                    "description": "Python-fail solution.py funktsiooniga main(dataset_path, output_path), mis treenib lihtsa mudeli ja kirjutab esitusfaili (näiteks submission.csv). Pärast heakskiitu saab sellest iga osaleja Colabi märkmiku alguskood."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Võrdlusesitus (valikuline)",
+                    "description": "Valikuline privaatne väljund, mis on teadaolevalt korrektne ja annab ülevaatajatele veel ühe võimaluse tulemusi ja hindamisskripti käitumist kontrollida."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Lisafail",
+                    "description": "Valikulised allalaaditavad diagrammid, dokumentatsioon, litsentsid või muud manused. Neid ei lisata ülesande teksti automaatselt."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Praeguse liidese järgi käivitatakse hindamisskript isoleeritud tööruumis {seconds}-sekundilise ajapiiranguga.",
+            "openGuide": "Ava täielik juhend",
+            "validationTitle": "Hindamisskripti valideerimine",
+            "validationDescription": "Platvorm kontrollib importe, failide ühilduvust, tagastusväärtusi, alamülesandeid, ajapiiranguid ja võrdluskäivitust ilma ühtegi faili avaldamata.",
+            "run": "Käivita valideerimine",
+            "retry": "Käivita valideerimine uuesti",
+            "running": "Valideerimine käib",
+            "staleGuidance": "See päring ületas valideerimise ajapiirangu või ei vasta enam salvestatud failidele. Alusta uut valideerimist.",
+            "requiredFiles": "Käivitamiseks vajalikud",
+            "addFiles": "Mine failide juurde"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Pole veel valideeritud",
+            "QUEUED": "Järjekorras",
+            "RUNNING": "Käib",
+            "PASSED": "Valideerimine õnnestus",
+            "FAILED": "Valideerimine ebaõnnestus",
+            "STALE": "Valideerimine on aegunud"
+        },
+        "scoring": {
+            "subtasksTitle": "Alamülesanded ja mõõdikud",
+            "subtasksDescription": "Funktsioonide nimed jäävad subtask1, subtask2 jne. Need sildid selgitavad nende tulemusi.",
+            "addSubtask": "Lisa alamülesanne",
+            "defaultSubtask": "Alamülesanne {number}",
+            "name": "Alamülesande nimi",
+            "metric": "Mõõdiku silt",
+            "metricPlaceholder": "Täpsus, MAE, F1...",
+            "removeSubtask": "Eemalda alamülesanne {number}"
+        },
+        "review": {
+            "feedbackTitle": "Ülevaataja tagasiside",
+            "cancelChangesTitle": "Kas sulgeda see ülevaatustaotlus?",
+            "cancelChangesDescription": "Sinu ettepanek ja failid jäävad alles, ettepanek muutub tagasi tavaliseks mustandiks ja eemaldatakse aktiivsest ülevaatusjärjekorrast.",
+            "cancelChangesAction": "Tühista ülevaatustaotlus",
+            "checklistTitle": "Valmisoleku kontrollnimekiri",
+            "complete": "Täidetud",
+            "incomplete": "Täitmata",
+            "status": "Praegune valmisolek",
+            "ready": "Selle versiooni saab esitada.",
+            "notReady": "Enne esitamist täida ülejäänud sammud.",
+            "noteLabel": "Märkus ülevaatajatele (valikuline)",
+            "notePlaceholder": "Selgita ebatavalisi failivorminguid, hindamisskripti otsuseid või muud, mida ülevaatajad peaksid hoolikalt testima...",
+            "noteHelp": "Ära kleebi siia kasutajaandmeid ega privaatseid linke. Ülevaatajad saavad privaatsetele failidele juba kontrollitud juurdepääsu.",
+            "deleteDraftTitle": "Kustuta see kasutamata mustand",
+            "deleteDraftDescription": "Saadaval ainult enne, kui ettepanekut on kunagi esitatud. Mustandit ja selle üleslaaditud faile ei saa taastada.",
+            "deleteDraftAction": "Kustuta mustand",
+            "deleteConfirmTitle": "Kas kustutada see ülesande mustand jäädavalt?",
+            "deleteConfirmDescription": "See eemaldab ettepaneku ja määrab kõik üleslaaditud failid turvaliseks kustutamiseks. Seda toimingut ei saa tagasi võtta.",
+            "deleteConfirmCancel": "Jäta mustand alles",
+            "deleteConfirmAction": "Kustuta jäädavalt",
+            "acceptedTitle": "Vastu võetud ülesannete kataloogi",
+            "publicationPending": "Administraatoril on nüüd ettevalmistamiseks peidetud ülesande mustand. See muutub osalejatele kättesaadavaks alles pärast eraldi avaldamissammu; sinult pole midagi vaja.",
+            "checks": {
+                "idea": {
+                    "title": "Selge idee",
+                    "description": "Pealkiri ja kokkuvõte selgitavad, mida osaleja peab tegema."
+                },
+                "statement": {
+                    "title": "Terviklik ülesande tekst",
+                    "description": "Osalejatele mõeldud kirjeldus on ülesande lahendamiseks piisavalt üksikasjalik."
+                },
+                "files": {
+                    "title": "Nõutavad failid",
+                    "description": "Andmestik, õiged vastused, hindamisskript ja näidisesitus on olemas. Võrdlusesitus on valikuline."
+                },
+                "evaluator": {
+                    "title": "Ajakohane valideerimine",
+                    "description": "Viimane salvestatud versioon läbis hindamisskripti isoleeritud valideerimise."
+                },
+                "scoring": {
+                    "title": "Punktiarvestuse sildid",
+                    "description": "Igal alamülesandel on nähtav nimi ja mõõdik."
+                }
+            }
+        },
+        "validation": {
+            "title": "Lisa vähemalt 3 tähemärgi pikkune pealkiri.",
+            "summary": "Lisa vähemalt 20 tähemärgi pikkune lühikokkuvõte.",
+            "statement": "Kirjuta ülesande tekstiks vähemalt 80 tähemärki.",
+            "authorFirstName": "Lisa autori eesnimi.",
+            "authorLastName": "Lisa autori perekonnanimi.",
+            "notReady": "Enne selle versiooni esitamist täida kõik valmisoleku kontrollid."
+        },
+        "errors": {
+            "save": "Ülesande mustandit ei saanud salvestada.",
+            "upload": "Faili ei saanud üles laadida.",
+            "deleteAsset": "Faili ei saanud eemaldada.",
+            "deleteProposal": "Ülesande mustandit ei saanud kustutada.",
+            "validation": "Hindamisskripti valideerimist ei saanud käivitada.",
+            "action": "Ülevaatustaotlust ei saanud värskendada.",
+            "editorParse": "Visuaalne redaktor ei suutnud osa sellest Markdownist lugeda. Lülitu Markdowni režiimile, et see parandada lähteteksti kaotamata.",
+            "conflict": "Ettepanekust on olemas uuem versioon. Laadi see enne jätkamist uuesti, et kellegi tööd üle ei kirjutataks.",
+            "forbidden": "Sul pole enam õigust seda ettepanekut muuta.",
+            "pendingLimit": "Sul on juba maksimaalne arv ülevaatust ootavaid ettepanekuid. Oota otsust või tühista üks taotlus.",
+            "reload": "Laadi uusim versioon"
+        },
+        "toasts": {
+            "saved": "Ülesande mustand on salvestatud",
+            "fileUploaded": "Fail on turvaliselt üles laaditud",
+            "validationStarted": "Hindamisskripti valideerimine käivitati",
+            "submitted": "Ettepanek saadeti ülevaatamiseks",
+            "cancelled": "Ülevaatustaotlus tühistati",
+            "deleted": "Ülesande mustand on kustutatud"
+        },
+        "guide": {
+            "back": "Tagasi ülesandeettepanekute juurde",
+            "eyebrow": "Hindamisskripti liides v{version}",
+            "title": "Kirjuta hindamisskript, mida ülevaatajad saavad usaldada",
+            "description": "Kasuta avaldatud funktsiooniliidest ja minimaalset deterministlikku teostust. Valideerimiskäivitus kontrollib ühilduvust samas piiratud keskkonnas, mida kasutatakse ülevaatusel.",
+            "contract": {
+                "title": "Nõutav Pythoni liides",
+                "hash": "Liidese sõrmejälg",
+                "entrypoint": "Peamine sisenemispunkt",
+                "returns": "Tagastusväärtus",
+                "subtasks": "Valikulised alamülesanded",
+                "routing": "Käsitsi suunamise lipp",
+                "signatures": "Kõik toetatud sisendikombinatsioonid",
+                "signatureCase": "{number}. Esitus: {submission}; õiged vastused: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "CSV-, TXT-, JSON-, NPY- või NPZ-andmeraam",
+                    "ZIP": "lahtipakitud ZIP-kaust"
+                }
+            },
+            "template": {
+                "title": "Algmall",
+                "copy": "Kopeeri mall",
+                "copied": "Kopeeritud"
+            },
+            "files": {
+                "title": "Koosta korratav testipakett",
+                "optional": "Valikuline",
+                "localTest": "Kohaliku testimise käsk",
+                "dataset": {
+                    "title": "Osalejate andmestik",
+                    "description": "Laadi üles täpselt see avalik andmestik või algusarhiiv, mida osalejad ülesande lahendamiseks vajavad."
+                },
+                "evaluator": {
+                    "title": "Hindamisskript",
+                    "description": "Lisa evaluator.py, millel on üks neljast toetatud signatuurist ja nõutav neljast väärtusest koosnev tagastus."
+                },
+                "groundTruth": {
+                    "title": "Õiged vastused",
+                    "description": "Kasuta esinduslikke privaatseid ridu täpselt nende veergude ja tüüpidega, mida hindamisskript ootab."
+                },
+                "sample": {
+                    "title": "Näidisesitus",
+                    "description": "Lisa valideerimiseks privaatne testesitus, mis on teadaolevalt korrektne. See kustutatakse pärast ülevaatust automaatselt ja seda ei avaldata kunagi."
+                },
+                "reference": {
+                    "title": "Võrdlusesitus",
+                    "description": "Soovi korral lisa veel üks privaatne korrektne väljund, mille tulemust oskad selgitada. See kustutatakse pärast ülevaatust automaatselt."
+                }
+            },
+            "security": {
+                "title": "Hindamisskript on kood, mitte koht saladuste jaoks",
+                "description": "Valideerimine käib ilma väljuva võrguühenduseta ja rangete ressursipiirangutega. Hoia hindamine deterministlik ja piiratud antud andmeraamide ning tööruumiga."
+            },
+            "limits": {
+                "title": "Käitusaja piirangud",
+                "timeout": "Tegelik kestus",
+                "seconds": "{count} sekundit",
+                "script": "Hindamisskripti fail"
+            },
+            "libraries": {
+                "title": "Saadaolevad teegid"
+            },
+            "formats": {
+                "title": "Toetatud andmevormingud"
+            },
+            "start": "Alusta ülesandeettepanekut"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Jaga korraldajaga {organizer} täiendavaid konto- ja registreerimisandmeid",
+        "thirdPartyExplanation": "{organizer} on selle võistluse sõltumatu kolmandast osapoolest korraldaja. Kui nõustud, edastab MLCompete järgmised andmed – kui need on sinu kontol või võistluse registreeringus olemas – ainult selleks, et korraldaja saaks sinu osalemist sellel võistlusel kontrollida ja hallata:",
+        "fields": {
+            "email": "E-posti aadress",
+            "name": "Ees- ja perekonnanimi",
+            "grade": "Klass",
+            "institution": "Asutus"
+        },
+        "publicIdentityNotice": "Sinu avalik kuvatav nimi, kasutajanimi ja osalemise olek jäävad korraldajale igal juhul nähtavaks. See valik puudutab ainult ülal loetletud täiendavaid andmeid.",
+        "optionalAndReversible": "See on vabatahtlik ega mõjuta liitumist. Saad seda hiljem muuta. Kui lülitad jagamise välja, ei näita MLCompete neid täiendavaid andmeid korraldajale edaspidi, kuid juba toimunud juurdepääsu see tagasi ei võta. Kui kohalik seadus nõuab, et selle valiku kinnitaks lapsevanem või eestkostja, küsi temalt enne nõustumist.",
+        "explicitConsent": "Annan selgesõnalise nõusoleku, et MLCompete edastab need täiendavad konto- ja registreerimisandmed korraldajale {organizer}.",
+        "settings": {
+            "title": "Andmete jagamine korraldajaga",
+            "controlLabel": "Jaga andmeid",
+            "shared": "Jagamine sees",
+            "notShared": "Pole jagatud",
+            "saving": "Salvestamine…",
+            "error": "Sinu valikut ei õnnestunud salvestada. Seda ei muudetud."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Võistluste korraldamine",
+            "title": "Korralda oma kogukonnaga võistlus",
+            "description": "Taotle tasuta korraldamist, valmista ette üle vaadatud ülesanded ja halda osalejaid ühest tööruumist.",
+            "newRequest": "Taotle tasuta korraldamist",
+            "participants": "osalejat",
+            "noDescription": "Lühikirjeldust veel pole.",
+            "updated": "Värskendatud {date}",
+            "managed": {
+                "title": "Sinu hallatavad võistlused",
+                "description": "Heakskiidetud võistlused, mille üksikasju, ülesandeid, kutseid ja osalejaid sa haldad.",
+                "emptyTitle": "Hallatavaid võistlusi veel pole",
+                "emptyDescription": "Heakskiidetud korraldamistaotlus ilmub siia."
+            },
+            "requests": {
+                "title": "Korraldamistaotlused",
+                "description": "Mustandid ja taotlused, mida MLCompete’i meeskond praegu üle vaatab.",
+                "emptyTitle": "Sa pole veel võistlust taotlenud",
+                "emptyDescription": "Kirjelda üritust ja selle ajakava. Võistluse korraldamine MLCompete’is on tasuta."
+            }
+        },
+        "pagination": {
+            "label": "Jaotise {section} leheküljed",
+            "page": "Lehekülg {page}/{pages}",
+            "previous": "Eelmine",
+            "next": "Järgmine"
+        },
+        "status": {
+            "DRAFT": "Mustand",
+            "PENDING": "Ülevaatamisel",
+            "CHANGES_REQUESTED": "Taotletud muudatusi",
+            "APPROVED": "Kinnitatud",
+            "REJECTED": "Pole heaks kiidetud",
+            "CANCELLED": "Tühistatud"
+        },
+        "lifecycle": {
+            "UPCOMING": "Tulemas",
+            "ONGOING": "Käimas",
+            "ENDED": "Lõppenud"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Kõigepealt võistlus",
+                "short": "Ülesanded lisatakse pärast heakskiitu",
+                "description": "Taotle võistlust kohe. Pärast heakskiitu esita iga ülesanne ülevaatamiseks selle korraldaja tööruumist."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Võistlus koos ülesannetega",
+                "short": "Võistlus ja ülesanded koos",
+                "description": "Valmista enne taotluse saatmist ette võistlus ja vähemalt üks terviklik ülesandeettepanek."
+            }
+        },
+        "requestEditor": {
+            "back": "Tagasi minu võistluste juurde",
+            "newEyebrow": "Uus korraldamistaotlus",
+            "editEyebrow": "Korraldamistaotlus",
+            "untitled": "Pealkirjata võistlus",
+            "feedback": "Ülevaataja tagasiside",
+            "format": {
+                "title": "Vali, kuidas alustada",
+                "description": "Võid taotleda ainult võistlust või lisada kohe alguses ülevaatamiseks ülesandeettepanekud."
+            },
+            "details": {
+                "title": "Võistluse üksikasjad"
+            },
+            "settings": {
+                "title": "Ajakava ja seaded"
+            },
+            "problems": {
+                "title": "Ülesanded",
+                "withProblems": "Enne selle korraldamistaotluse saatmist tuleb vähemalt üks seotud ülesanne ülevaatamiseks esitada.",
+                "later": "Kui see taotlus on heaks kiidetud, lisa ja esita ülesanded võistluse tööruumist.",
+                "add": "Lisa ülesanne",
+                "untitled": "Pealkirjata ülesanne",
+                "empty": "Seotud ülesandeettepanekuid veel pole."
+            },
+            "readiness": {
+                "title": "Valmis ülevaatuseks",
+                "identity": "Nimi ja kokkuvõte",
+                "schedule": "Tulevane ajakava, kuni 180 päeva",
+                "details": "Kirjeldus ja reeglid",
+                "problem": "Üks esitatud ülesanne"
+            }
+        },
+        "fields": {
+            "name": "Võistluse nimi",
+            "shortDescription": "Lühikirjeldus",
+            "description": "Täielik kirjeldus",
+            "rules": "Reeglid",
+            "startTime": "Algab",
+            "endTime": "Lõpeb",
+            "competitionType": "Punktiarvestuse režiim",
+            "access": "Juurdepääs",
+            "selectionLimit": "Valitud esitusi ülesande kohta",
+            "commentsEnabled": "Luba arutelu",
+            "commentsEnabledHelp": "Osalejad saavad kasutada võistluse arutelufunktsioone.",
+            "allowPublicQuestions": "Luba avalikud küsimused",
+            "allowPublicQuestionsHelp": "Heakskiidetud küsimused võivad olla nähtavad kõigile osalejatele."
+        },
+        "competitionType": {
+            "CLASSIC": "Klassikaline, lõpptulemused peidetud kuni lõpuni",
+            "CASUAL": "Vabam, lõpptulemused kohe nähtavad"
+        },
+        "access": {
+            "PRIVATE": "Ainult kutsega",
+            "PUBLIC": "Avalikult leitav"
+        },
+        "actions": {
+            "save": "Salvesta mustand",
+            "saveChanges": "Salvesta muudatused",
+            "cancelReview": "Tühista ülevaatus",
+            "manageCompetition": "Halda võistlust",
+            "resubmit": "Esita muudatused uuesti",
+            "submit": "Esita ülevaatamiseks",
+            "createDraft": "Loo mustand",
+            "delete": "Kustuta mustand"
+        },
+        "deleteDialog": {
+            "title": "Kas kustutada see korraldamistaotlus?",
+            "description": "Mustand eemaldatakse jäädavalt. Seda ei saa tagasi võtta.",
+            "cancel": "Jäta mustand alles",
+            "confirm": "Kustuta"
+        },
+        "validation": {
+            "name": "Sisesta vähemalt 3 tähemärgi pikkune võistluse nimi.",
+            "schedule": "Vali võistluse alguse ja lõpu kuupäev ning kellaaeg.",
+            "problemRequired": "Esita kõigepealt vähemalt üks seotud ülesandeettepanek.",
+            "notReady": "Enne ülevaatust täida võistluse nõutavad üksikasjad."
+        },
+        "toasts": {
+            "saved": "Korraldamistaotlus on salvestatud",
+            "cancelled": "Ülevaatus tühistati",
+            "submitted": "Korraldamistaotlus on esitatud",
+            "deleted": "Mustand on kustutatud",
+            "competitionSaved": "Võistlus on värskendatud"
+        },
+        "errors": {
+            "conflict": "See leht on aegunud. Laadi see enne järgmist muudatust uuesti.",
+            "save": "Korraldamistaotlust ei saanud salvestada.",
+            "action": "Ülevaatustaotlust ei saanud värskendada.",
+            "delete": "Mustandit ei saanud kustutada.",
+            "hasLibraryImports": "Selles voorus on ülesannete kogust imporditud ülesandeid ja selline voor peab jääma privaatseks. Kuni voor pole alanud, saad imporditud ülesanded lehel „Ülesanded“ eemaldada ja seejärel vooru avalikuks muuta."
+        },
+        "clone": {
+            "action": "Klooni",
+            "dialogTitle": "Kas kloonida „{name}“?",
+            "dialogDescription": "Koopia võtab üle tekstid ja seaded. Alguse ja lõpu kuupäevi, ülesandeid ega osalejaid see üle ei võta. See on uus taotlus mustandina: enne korraldamist läbib see uuesti ülevaatuse.",
+            "confirm": "Klooni",
+            "cancel": "Tühista",
+            "created": "Koopia loodi mustandina. Vali vooru kuupäevad.",
+            "errors": {
+                "limit": "Oled jõudnud korraldamistaotluste piirini. Kustuta mustand, mida sa enam ei vaja, või proovi hiljem uuesti.",
+                "generic": "Koopiat ei saanud luua. Proovi uuesti."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: kirjutamine ja eelvaade",
+            "write": "Kirjuta",
+            "preview": "Eelvaade",
+            "hint": "Vorminda teksti Markdowniga: pealkirjad (#), loendid (-), **paks tekst**, lingid, tabelid, koodiplokid ja LaTeX-valemid märkide $…$ vahel. Skriptid ja stiilid eemaldatakse.",
+            "loading": "Eelvaate loomine…",
+            "empty": "Sa pole veel midagi kirjutanud, mida eelvaadata.",
+            "blank": "Sellest tekstist ei jää kuvamiseks midagi alles.",
+            "tooLong": "Eelvaade toimib kuni {max, number} tähemärgi puhul, tekstis on aga {count, number}. Teksti saab siiski salvestada.",
+            "retry": "Proovi uuesti",
+            "errors": {
+                "limit": "Küsisid lühikese aja jooksul liiga palju eelvaateid. Oota minut ja proovi siis uuesti.",
+                "generic": "Eelvaadet ei saanud luua. Proovi uuesti."
+            }
+        },
+        "library": {
+            "title": "Ülesanded kogust",
+            "description": "Lisa oma vooru avalikke harjutusülesandeid. Iga import on koopia: osalejad lahendavad seda vooru raames ja kogus olev ülesanne jääb muutmata.",
+            "privateNote": "Imporditud ülesannetega voor peab jääma privaatseks: kuni neid on, ei saa vooru avalikuks muuta.",
+            "retry": "Proovi uuesti",
+            "unavailable": {
+                "title": "Importimine pole selle vooru jaoks saadaval",
+                "general": "Kogust importimine toimib ainult privaatsete voorude puhul, mis pole veel alanud.",
+                "public": "See voor on avalik.",
+                "started": "See voor on juba alanud.",
+                "notApproved": "Selle vooru korraldamist pole veel heaks kiidetud."
+            },
+            "imported": {
+                "title": "Sellesse vooru imporditud",
+                "count": "{count}/{limit}",
+                "empty": "Sa pole veel ühtegi ülesannet kogust importinud.",
+                "importedAt": "Imporditud {date}",
+                "remove": "Eemalda",
+                "removeLabel": "Eemalda ülesanne {title}",
+                "loadError": "Imporditud ülesandeid ei saanud laadida."
+            },
+            "remove": {
+                "title": "Kas eemaldada „{title}“ voorust?",
+                "description": "Sinu voorus olev koopia kustutatakse. Kogus olev ülesanne jääb muutmata ja saad selle uuesti importida, kuni voor pole alanud.",
+                "confirm": "Eemalda",
+                "cancel": "Jäta ülesanne alles"
+            },
+            "search": {
+                "title": "Otsi kogust",
+                "label": "Ülesande pealkiri",
+                "placeholder": "näiteks: klassifitseerimine",
+                "submit": "Otsi",
+                "loading": "Kogust otsimine…",
+                "results": "{count, plural, =0 {Ülesandeid ei leitud} one {Leiti # ülesanne} other {Leiti # ülesannet}}",
+                "empty": "Ükski avalik ülesanne ei vasta otsingule.",
+                "error": "Ülesannete kogu ei saanud laadida.",
+                "import": "Impordi",
+                "importLabel": "Impordi ülesanne {title}",
+                "alreadyImported": "Imporditud",
+                "alreadyImportedLabel": "Imporditud: {title}",
+                "opensInNewTab": "(avaneb uuel vahekaardil)"
+            },
+            "toasts": {
+                "imported": "Ülesanne imporditi vooru",
+                "removed": "Ülesanne eemaldati voorust"
+            },
+            "errors": {
+                "notAllowed": "Importimine pole enam võimalik: voor peab olema privaatne, heaks kiidetud ja alustamata.",
+                "duplicate": "See ülesanne on sellesse vooru juba imporditud.",
+                "limit": "Oled jõudnud ühe vooru imporditud ülesannete piirini ({limit, plural, one {# ülesanne} other {# ülesannet}}).",
+                "notFound": "See ülesanne pole kogus enam saadaval.",
+                "import": "Ülesannet ei saanud importida. Proovi uuesti.",
+                "removeNotAllowed": "Seda ülesannet ei saa enam eemaldada: imporditud ülesandeid saab eemaldada ainult enne vooru algust.",
+                "remove": "Ülesannet ei saanud eemaldada. Proovi uuesti."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Mustand",
+            "PENDING": "Ülevaatamisel",
+            "CHANGES_REQUESTED": "Taotletud muudatusi",
+            "APPROVED": "Kinnitatud",
+            "REJECTED": "Pole heaks kiidetud"
+        },
+        "problemDifficulty": {
+            "EASY": "Lihtne",
+            "MEDIUM": "Keskmine",
+            "HARD": "Raske"
+        },
+        "problemEditor": {
+            "back": "Tagasi võistluse {competition} juurde",
+            "scopeLabel": "Võistluse ülesanne",
+            "scopeDescription": "See ettepanek kuulub võistlusele {competition}. See läbib sama tehnilise valideerimise ja ülevaatuse nagu iga avalik ülesandeettepanek.",
+            "submit": "Esita ülesanne ülevaatamiseks",
+            "approvedTitle": "Ülesanne on heaks kiidetud",
+            "approvedDescription": "Ülevaadatud ülesanne on seotud võistlusega {competition} ja on saadaval vastavalt võistluse ajakavale."
+        },
+        "publicCta": {
+            "title": "Soovid korraldada oma võistlust?",
+            "description": "Korraldamine on tasuta. Paku välja üritus, esita ülesanded ülevaatamiseks ja kutsu osalejaid oma korraldaja tööruumist.",
+            "action": "Korralda võistlus tasuta"
+        },
+        "organizer": {
+            "back": "Tagasi minu võistluste juurde",
+            "publicPage": "Ava osalejate leht",
+            "eyebrow": "Korraldaja tööruum",
+            "stats": {
+                "status": "Olek",
+                "problems": "Ülesanded",
+                "participants": "Osalejad"
+            },
+            "tabs": {
+                "label": "Võistluse haldamine",
+                "overview": "Ülevaade",
+                "details": "Üksikasjad",
+                "problems": "Ülesanded",
+                "participants": "Osalejad"
+            },
+            "overview": {
+                "title": "Võistluse ülevaade",
+                "noDescription": "Lisa lühikirjeldus, et osalejad mõistaksid üritust esmapilgul.",
+                "starts": "Algab",
+                "ends": "Lõpeb",
+                "access": "Vorming",
+                "attention": "Lühidalt",
+                "pendingInvites": "Ootel kutsed",
+                "problemProposals": "Ülesandeettepanekud",
+                "nextTitle": "Järgmised sammud",
+                "actions": {
+                    "inviteTitle": "Kutsu osalejaid",
+                    "inviteDescription": "Leia platvormi kasutajaid või saada turvaline kutse e-postiga.",
+                    "problemTitle": "Esita ülesanne",
+                    "problemDescription": "Koosta andmestik ja hindamisskript ning saada siis ülesanne ülevaatusele.",
+                    "detailsTitle": "Vaata võistluse üksikasjad üle",
+                    "detailsDescription": "Hoia ajakava, reeglid ja nähtavus täpsed."
+                }
+            },
+            "details": {
+                "title": "Võistluse üksikasjad",
+                "description": "Halda osalejatele nähtavat sisu ja seadeid, mida on praegu ohutu muuta.",
+                "permissionTitle": "Korraldaja juhtimisvõimalused",
+                "permissionDescription": "Saadaolevad väljad sõltuvad võistluse praegusest etapist. Muudatusi kaitseb versioonikontroll.",
+                "locked": "Neid seadeid ei saa võistluse selles etapis enam muuta."
+            },
+            "problems": {
+                "title": "Võistluse ülesanded",
+                "description": "Iga ülesanne jääb selle võistlusega seotuks ning läbib tehnilise valideerimise ja toimetusliku ülevaatuse.",
+                "add": "Lisa ülesanne",
+                "emptyTitle": "Ülesandeid veel pole",
+                "emptyDescription": "Alusta ettepanekut koos selle avaliku andmestiku, hindamisskripti, õigete vastuste ja näidisesitusega."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Kutsu osalejaid",
+                "description": "Kutsu olemasolev MLCompete’i kasutaja ilma tema privaatseid kontoandmeid paljastamata või saada turvaline link e-posti aadressile.",
+                "mode": {
+                    "PLATFORM_USER": "Platvormi kasutaja",
+                    "EMAIL": "E-posti aadress"
+                },
+                "modeLabel": "Kutse saaja",
+                "searchLabel": "Leia kasutaja",
+                "searchPlaceholder": "Otsi kasutajanime või nime järgi",
+                "clearUser": "Tühista kasutaja valik",
+                "noUsers": "Saadaolevaid kasutajaid ei leitud.",
+                "emailLabel": "Osaleja e-post",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "Saaja saab enne kutse vastuvõtmist sisse logida või konto luua.",
+                "messageLabel": "Sõnum (valikuline)",
+                "messagePlaceholder": "Lisa osalejale kasulikku konteksti.",
+                "send": "Saada kutse",
+                "locked": "Kutsed on saadaval alles pärast korraldamistaotluse heakskiitmist ja seni, kuni võistlusel saab osalejaid hallata."
+            },
+            "pending": {
+                "title": "Kutsed",
+                "description": "Vaata üle kõik kutsed ja halda neid, mis on veel ootel. Turvalised lingid aeguvad seitsme päeva pärast.",
+                "empty": "Kutseid veel pole.",
+                "resend": "Saada uuesti",
+                "retryEmail": "Proovi e-kirja uuesti saata",
+                "revoke": "Võta tagasi",
+                "deliveryLabel": "E-kirja kohaletoimetamine",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "E-kiri on järjekorras",
+                    "SENT": "E-kiri on saadetud",
+                    "FAILED": "E-kirja kohaletoimetamine ebaõnnestus"
+                },
+                "status": {
+                    "PENDING": "Ootel",
+                    "ACCEPTED": "Vastu võetud",
+                    "REVOKED": "Tagasi võetud",
+                    "EXPIRED": "Aegunud"
+                }
+            },
+            "list": {
+                "title": "Osalejad",
+                "count": "{count, plural, one {# aktiivne osaleja} other {# aktiivset osalejat}}",
+                "empty": "Ükski osaleja pole veel liitunud.",
+                "external": "Osaleja konto",
+                "active": "Aktiivne",
+                "removed": "Eemaldatud",
+                "removeLabel": "Eemalda {name}",
+                "profileShared": "Profiil jagatud",
+                "profileNotShared": "Profiil jagamata",
+                "personalFields": {
+                    "name": "Nimi",
+                    "email": "E-post",
+                    "grade": "Klass",
+                    "institution": "Asutus"
+                }
+            },
+            "remove": {
+                "title": "Kas eemaldada {name}?",
+                "description": "Ta kaotab juurdepääsu sellele võistlusele.",
+                "withSubmissions": "Ta kaotab juurdepääsu, kuid tema olemasolevad esitused ja auditiajalugu säilitatakse.",
+                "cancel": "Jäta osaleja alles",
+                "confirm": "Eemalda"
+            },
+            "errors": {
+                "conflict": "See osaleja või kutse on juba muutunud. Värskenda lehte ja proovi uuesti.",
+                "chooseUser": "Vali kõigepealt platvormi kasutaja.",
+                "invitesLocked": "Kutsed pole võistluse selles etapis saadaval.",
+                "email": "Sisesta kehtiv e-posti aadress.",
+                "emailDeliveryFailed": "Kutse loodi, kuid selle e-kirja ei õnnestunud kohale toimetada. Proovi uuesti allpool oleva kutse juures.",
+                "invite": "Kutset ei saanud saata.",
+                "resend": "Kutset ei saanud uuesti saata.",
+                "revoke": "Kutset ei saanud tagasi võtta.",
+                "remove": "Osalejat ei saanud eemaldada."
+            },
+            "toasts": {
+                "invited": "Kutse saadetud",
+                "resent": "Kutse uuesti saadetud",
+                "emailQueued": "Kutse e-kiri on järjekorras",
+                "emailSent": "Kutse e-kiri on saadetud",
+                "emailFailed": "Kutse loodi, kuid e-kirja kohaletoimetamine ebaõnnestus",
+                "revoked": "Kutse tagasi võetud",
+                "removed": "Osaleja eemaldatud"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Võistluse kutse",
+            "title": "Sind on kutsutud võistlema",
+            "description": "Võta kutse vastu, et liituda selle võistlusega oma MLCompete’i kontoga.",
+            "unavailableTitle": "See kutse pole saadaval",
+            "unavailableDescription": "Link võib olla aegunud, tagasi võetud või juba kasutatud.",
+            "checking": "Kutse turvaline kontrollimine…",
+            "retry": "Proovi uuesti",
+            "browseCompetitions": "Sirvi võistlusi",
+            "competition": "Võistlus",
+            "organizer": "Korraldaja",
+            "recipient": "Saaja",
+            "expires": "Aegub",
+            "status": "Olek: {status}",
+            "accept": "Nõustu ja liitu",
+            "accepting": "Liitumine…",
+            "signIn": "Vastuvõtmiseks logi sisse",
+            "errors": {
+                "unavailable": "Seda kutset ei saa enam vastu võtta.",
+                "generic": "Seda kutset ei õnnestunud avada."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Ülesannete komplektid",
+        "eyebrow": "Harjuta teemade kaupa",
+        "eyebrowSet": "Ülesannete komplekt",
+        "description": "ONIA meeskonna valitud ülesanded selles järjekorras, milles neid tasub lahendada. Riba näitab, mitu neist oled lahendanud 100 punktiga.",
+        "metaDescription": "Hoolikalt valitud masinõppe ülesannete komplektid ONIA-ks valmistumiseks: esimesed ülesanded, ONIA 2026 etapid, arvutinägemine ja NLP.",
+        "allProblems": "Kõik ülesanded",
+        "problemCount": "{count, plural, one {# ülesanne} other {# ülesannet}}",
+        "progress": "{solved}/{total} lahendatud",
+        "improvable": "{count} vajab parandamist",
+        "progressLabel": "Edenemine komplektis {title}: {solved}/{total} ülesannet lahendatud",
+        "open": "Ava komplekt",
+        "start": "Alusta esimesest ülesandest",
+        "continue": "Jätka: {title}",
+        "completed": "Lahendasid kõik selle komplekti ülesanded. Tubli töö!",
+        "signInForProgress": "Logi sisse, et näha, mitu ülesannet oled igast komplektist lahendanud.",
+        "empty": "Ühtegi ülesannete komplekti pole veel avaldatud.",
+        "errorLoading": "Ülesannete komplekte ei õnnestunud laadida.",
+        "errorLoadingSet": "Seda ülesannete komplekti ei õnnestunud laadida.",
+        "backToSets": "Kõik komplektid",
+        "problemsInSet": "Selle komplekti ülesanded",
+        "noProblemsYet": "Selles komplektis pole veel avalikke ülesandeid.",
+        "rowTitle": "Ülesannete komplektid",
+        "rowDescription": "Ülesanded teemade ja ONIA etappide kaupa koos sinu edenemisega.",
+        "viewAll": "Kõik komplektid"
+    },
+    "simulation": {
+        "title": "Simuleeri seda võistlust",
+        "description": "Lahenda ülesanded sama aja jooksul, mis kestis voor: {duration}. Lõpus näed, mitmendaks oleksid tulnud lõplikus edetabelis {count, plural, one {# osaleja seas} other {# osaleja seas}}.",
+        "rules": "Arvesse läheb sinu parim tulemus igas ülesandes simulatsiooni ajal tehtud esituste põhjal. Erinevalt voorust ei vali sa ise, millised esitused arvesse lähevad. Simulatsiooni saad igal ajal lõpetada.",
+        "start": "Alusta simulatsiooni",
+        "starting": "Alustamine...",
+        "signIn": "Simulatsiooni alustamiseks logi sisse",
+        "runningElsewhere": "Sul on juba üks simulatsioon käimas. Lõpeta see enne uue alustamist.",
+        "goToRunning": "Mine käimasoleva simulatsiooni juurde",
+        "notYet": "Simulatsioon on saadaval pärast lõpptulemuste avaldamist.",
+        "runningTitle": "Simulatsioon käib",
+        "timeLeft": "Aega jäänud",
+        "problemsTitle": "Simulatsiooni ülesanded",
+        "problem": "Ülesanne",
+        "yourScore": "Sinu tulemus",
+        "bestOfficial": "Vooru parim",
+        "submissions": "Esitused",
+        "noScore": "–",
+        "finishNow": "Lõpeta simulatsioon kohe",
+        "finishConfirm": "Kas lõpetada kohe? Pärast seda tehtud esitusi arvesse ei võeta.",
+        "keepGoing": "Jätka",
+        "finishing": "Lõpetamine...",
+        "resultTitle": "Simulatsiooni tulemus",
+        "rank": "Sinu koht oleks olnud {rank}/{total}",
+        "tied": "{count, plural, one {viigis ühe osalejaga} other {viigis # osalejaga}}",
+        "betterThan": "Parem kui {percent}% osalejatest",
+        "totalScore": "Sinu tulemus",
+        "topScore": "Parim",
+        "medianScore": "Mediaan",
+        "pending": "{count, plural, one {Üht esitust alles hinnatakse} other {# esitust alles hinnatakse}}; tulemus võib muutuda.",
+        "tryAgain": "Simuleeri uuesti",
+        "previousAttempts": "Sinu varasemad simulatsioonid",
+        "attemptSummary": "{score} punkti, koht {rank}/{total}",
+        "banner": "Simulatsioon käib",
+        "bannerLink": "Vaata simulatsiooni",
+        "timeUp": "Aeg on läbi. Sinu tulemuse arvutamine...",
+        "error": "Simulatsiooni ei õnnestunud värskendada. Palun proovi uuesti.",
+        "durationHours": "{hours, plural, one {1 tund} other {# tundi}}",
+        "durationHoursMinutes": "{hours, plural, one {1 tund} other {# tundi}} {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Oskused",
+        "groups": {
+            "TASK": "Ülesande tüüp",
+            "DATA": "Andmed",
+            "TECHNIQUE": "Meetod",
+            "METRIC": "Mõõdik"
+        },
+        "tags": {
+            "CLASSIFICATION": "Klassifitseerimine",
+            "REGRESSION": "Regressioon",
+            "CLUSTERING": "Klasterdamine",
+            "TABULAR": "Tabelandmed",
+            "COMPUTER_VISION": "Arvutinägemine",
+            "NLP": "Tekst (NLP)",
+            "AUDIO": "Heli",
+            "TIME_SERIES": "Aegread",
+            "FEATURE_ENGINEERING": "Tunnuste loomine",
+            "METRIC_ACCURACY": "Täpsus (accuracy)",
+            "METRIC_F1": "F1, täpsus (precision), saagis (recall)",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absoluutviga)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (klasterdamine)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Korrelatsioon (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Ülesandele omane tulemus"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Vihjed",
+            "progress": "{revealed}/{total} avatud",
+            "hintNumber": "Vihje {number}",
+            "open": "Ava vihje {number}",
+            "tryFirst": "Proovi kõigepealt ise. Vihjed avanevad ükshaaval.",
+            "oneAtATime": "Ava järgmine ainult siis, kui oled kinni jäänud.",
+            "allOpen": "Avasid kõik vihjed.",
+            "signInPrompt": "Vihjed avanevad iga konto jaoks ükshaaval.",
+            "signIn": "Logi sisse, et neid avada",
+            "lockedRound": "Vihjed ilmuvad pärast vooru lõppu.",
+            "lockedSimulation": "Vihjed on peidetud, kuni sa seda vooru simuleerid.",
+            "error": "Vihjet ei õnnestunud avada. Proovi uuesti."
+        },
+        "editorial": {
+            "title": "Lahenduskäik",
+            "lockedAttempt": "Lahenduskäik avaneb pärast sinu esimest esitust sellele ülesandele. Proovi kõigepealt ise, siis loe.",
+            "lockedSignIn": "Lahenduskäigu avamiseks logi sisse ja esita lahendus.",
+            "lockedSimulation": "Lahenduskäik on peidetud, kuni sa seda vooru simuleerid.",
+            "lockedRound": "Lahenduskäik ilmub pärast vooru lõppu.",
+            "waitingOfficial": "Sind ootab vooru ametlik lahenduskäik koos esiletõstetud lahendustega.",
+            "waitingCommunity": "{count, plural, one {Sind ootab üks kogukonna lahenduskäik.} other {Sind ootab # kogukonna lahenduskäiku.}}",
+            "signIn": "Logi sisse",
+            "officialTitle": "Ametlik lahenduskäik · {competition}"
+        },
+        "next": {
+            "eyebrow": "Lahendasid selle",
+            "title": "Järgmisena: {title}",
+            "reasonSameTagHarder": "Sama teema, üks samm raskem.",
+            "reasonPath": "Järgmine ülesanne sinu ONIA raja moodulist: {module}.",
+            "reasonRecommended": "Soovitatud sulle nende ülesannete seast, mida sa pole veel lahendanud.",
+            "open": "Ava ülesanne"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA rada",
+        "title": "Sinu rada ONIA-ni",
+        "description": "Mõnenädalased moodulid: Academia AI tunnid, platvormi ülesanded ja päris vooru simulatsioon. Nädalaid loetakse sinu alustamisest ja sinu edenemine salvestatakse.",
+        "errorLoading": "ONIA rada ei õnnestunud laadida.",
+        "retry": "Proovi uuesti",
+        "startOption": "{week}. nädal · {position}. moodul: {title}",
+        "start": {
+            "title": "Asu rajale",
+            "description": "Vali, kust alustada. Kui oskad juba Pythonit, jäta esimesed moodulid vahele; nädalaid loetakse tänasest.",
+            "choose": "Alguspunkt",
+            "submit": "Alusta",
+            "move": "Muuda alguspunkti",
+            "error": "Seda ei õnnestunud salvestada. Proovi uuesti.",
+            "change": "Muuda, kust alustasid",
+            "changeHint": "Teise alguse nädala valimisel algab lugemine tänasest uuesti. Tehtud tunnid ja ülesanded jäävad tehtuks."
+        },
+        "signedOut": {
+            "title": "Salvesta oma edenemine",
+            "description": "Logi sisse, et alati teada, kus pooleli jäid: platvorm jätab meelde sinu Academia AI tunnid, ülesanded ja simulatsioonid.",
+            "signIn": "Logi sisse"
+        },
+        "week": "Nädal {week}/{total}",
+        "continue": "Jätka sealt, kus pooleli jäid",
+        "finished": "Läbisid kogu raja. Tubli töö!",
+        "scheduled": "Sel nädalal: {position}. moodul, {title}",
+        "modulesTitle": "Moodulid",
+        "modulesDescription": "{total, plural, one {# nädal} other {# nädalat}}, sinu esimesest Pythoni programmist kuni üleriigilise etapi simulatsioonini.",
+        "noModules": "Moodulid ilmuvad siia peagi.",
+        "moduleAriaLabel": "{position}. moodul: {title}",
+        "weeks": "Nädalad {from}–{to}",
+        "youAreHere": "Sa oled siin",
+        "yourWeek": "Sinu nädal",
+        "status": {
+            "NOT_STARTED": "Alustamata",
+            "IN_PROGRESS": "Pooleli",
+            "DONE": "Tehtud"
+        },
+        "stepsDone": "{done}/{total} sammu",
+        "progressLabel": "Edenemine: {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Academia AI tund",
+                "PROBLEM": "Ülesanne",
+                "CHECKPOINT": "Kontrollsimulatsioon"
+            },
+            "untitled": "Järgmine samm",
+            "openLesson": "Ava tund",
+            "solveProblem": "Lahenda ülesanne",
+            "simulate": "Vali simulatsioon",
+            "opensAcademy": "(avab Academia AI uuel vahekaardil)"
+        },
+        "library": {
+            "title": "Raamatukogu",
+            "description": "Endise õppeplaani dokumendid: ainekava, kursusematerjalid, õpetused, lahenduskäigud ja rahvuskoondise materjalid. Moodulid viitavad neile seal, kus need aitavad."
+        },
+        "module": {
+            "back": "Kõik moodulid",
+            "eyebrow": "{position}. moodul · nädalad {from}–{to}",
+            "startPath": "Asu rajale, et näha, kus sa oled",
+            "signInForProgress": "Logi sisse, et näha, mida oled selles moodulis lõpetanud.",
+            "lessons": "Academia AI tunnid",
+            "lessonsHint": "Tund märgitakse tehtuks, kui lahendad selle harjutuse Academia AI-s sama kontoga. Tunnid on rumeenia keeles.",
+            "done": "Tehtud",
+            "openLesson": "Ava tund",
+            "problems": "Ülesanded",
+            "target": "eesmärk: {score, plural, one {# punkt} other {# punkti}}",
+            "anyScore": "mis tahes tulemus üle 0",
+            "best": "sinu parim tulemus: {score}",
+            "openProblem": "Ava",
+            "checkpoint": "Kontrollsimulatsioon",
+            "checkpointHint": "Simuleeri vooru selle enda ajapiiranguga nagu võistlusel ja vaata, mitmendaks oleksid tulnud.",
+            "checkpointHintChoice": "Vali oma klassile sobiv voor ja simuleeri seda selle enda ajapiiranguga nagu võistlusel. Arvesse läheb ükskõik kumb.",
+            "duration": "{minutes, plural, =0 {{hours} h} other {{hours} h {minutes} min}}",
+            "simulate": "Simuleeri",
+            "readings": "Raamatukogust",
+            "navigation": "Naabermoodulid",
+            "previous": "Eelmine moodul",
+            "next": "Järgmine moodul"
+        }
+    },
+    "today": {
+        "title": "Täna",
+        "subtitle": "Kus pooleli jäid ja mida edasi teha.",
+        "continue": {
+            "eyebrow": "Jätka oma ülesandega",
+            "best": "Parim tulemus: {score}",
+            "noScore": "Tulemust veel pole",
+            "last": "viimane esitus: {score}",
+            "lastEvaluating": "viimast esitust hinnatakse",
+            "lastError": "viimases esituses tekkis viga",
+            "firstEyebrow": "Sinu esimene ülesanne",
+            "firstTitle": "Sinu esimene mudel",
+            "firstText": "Sa pole veel midagi esitanud. Alusta ülesandega 0: tulemus 15 minutiga."
+        },
+        "next": {
+            "eyebrow": "Järgmine ülesanne",
+            "reasonSameTagHarder": "Sama teema, üks samm raskem",
+            "reasonPath": "Sinu ONIA raja moodulist",
+            "reasonRecommended": "Soovitatud sulle",
+            "allSolved": "Lahendasid kõik avalikud ülesanded. Muljetavaldav!"
+        },
+        "path": {
+            "eyebrow": "ONIA rada",
+            "week": "ONIA rada · nädal {week}/{total}",
+            "module": "{position}. moodul: {title}",
+            "title": "Sinu rada ONIA-ni",
+            "nextStep": "Järgmine samm: {title}",
+            "untitled": "jätka moodulit",
+            "finished": "Läbisid kogu raja.",
+            "startTitle": "Asu ONIA rajale",
+            "startText": "Iganädalased moodulid tundide, ülesannete ja võistluste simulatsioonidega."
+        },
+        "streak": {
+            "eyebrow": "Sinu seeria",
+            "none": "Seeria puudub",
+            "days": "{count, plural, one {# päev järjest} other {# päeva järjest}}",
+            "doneToday": "Tänane päev on tehtud.",
+            "atRisk": "Esita täna lahendus, et oma seeriat hoida.",
+            "start": "Esita täna lahendus, et alustada seeriat.",
+            "longest": "{count, plural, one {Sinu rekord: # päev.} other {Sinu rekord: # päeva.}}",
+            "weeks": "{count, plural, one {# nädal järjest} other {# nädalat järjest}}",
+            "doneThisWeek": "See nädal on tehtud.",
+            "atRiskWeek": "Esita lahendus pühapäeva õhtuks, et oma seeriat hoida.",
+            "startWeek": "Esita sel nädalal lahendus, et alustada seeriat.",
+            "longestWeeks": "{count, plural, one {Sinu rekord: # nädal.} other {Sinu rekord: # nädalat.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Pertseptron",
+            "NETWORK": "Võrk",
+            "ENSEMBLE": "Ansambel",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "Singulaarsus"
+        },
+        "title": "Reiting",
+        "description": "Uueneb pärast iga reitinguga vooru: tõuseb, kui lõpetad ootustest paremini, ja langeb, kui lõpetad ootustest kehvemini.",
+        "unrated": "Reitingut veel pole",
+        "unratedHint": "Sinu reiting ilmub pärast esimest reitinguga vooru, milles osaled.",
+        "unratedHintOther": "Reiting ilmub pärast esimest reitinguga vooru.",
+        "current": "Praegune reiting",
+        "peak": "Kõrgeim",
+        "contests": "{count, plural, one {# voor} other {# vooru}}",
+        "nextTier": "Astmeni {tier} on veel {points} punkti.",
+        "topTier": "Kõrgeim aste.",
+        "chartLabel": "Reiting pärast iga vooru",
+        "history": "Viimased voorud",
+        "place": "koht {rank}/{fieldSize}",
+        "loadError": "Reitingut ei õnnestunud laadida.",
+        "start": "Enne esimest reitinguga vooru"
+    },
+    "siteSwitcher": {
+        "label": "Olimpiada AI veebisaidid",
+        "onia": "ONIA veebisait",
+        "practice": "Harjuta",
+        "learn": "Õpi",
+        "oniaTitle": "ONIA veebisait",
+        "practiceTitle": "Harjuta MLCompete’is",
+        "learnTitle": "Õpi Academia AI-s"
+    },
+    "classes": {
+        "eyebrow": "Klassid",
+        "title": "Minu klassid",
+        "description": "Õpetajad jälgivad oma õpilaste edenemist ja annavad kodutööks ülesannete komplekte. Õpilased liituvad klassiga õpetaja saadetud lingi kaudu.",
+        "errorLoading": "Sinu klasse ei õnnestunud laadida.",
+        "errorLoadingClass": "Seda klassi ei õnnestunud laadida.",
+        "backToClasses": "Minu klassid",
+        "teaching": {
+            "title": "Klassid, mida õpetad",
+            "description": "Ava klass, et näha oma õpilaste edenemist, anda kodutöid ja laadida andmed alla CSV-failina.",
+            "withdrawn": "Sinu konto pole enam õpetajana kinnitatud, seega ei saa neid klasse avada. Klassid ja nende õpilased on säilinud."
+        },
+        "create": {
+            "title": "Uus klass",
+            "hint": "Pärast klassi loomist loo liitumislink ja saada see oma õpilastele.",
+            "name": "Klassi nimi",
+            "namePlaceholder": "Näiteks: 10.B või AI-ring",
+            "description": "Kirjeldus (valikuline)",
+            "descriptionPlaceholder": "Mida õpilased siit leiavad",
+            "submit": "Loo klass",
+            "nameRequired": "Anna klassile nimi.",
+            "tooMany": "Sul on juba 30 klassi, mis on maksimum. Uue loomiseks kustuta üks.",
+            "notApproved": "Klasse saavad luua ainult korraldajate kinnitatud õpetajad.",
+            "error": "Klassi ei saanud luua. Proovi uuesti."
+        },
+        "learning": {
+            "title": "Klassid, kus oled õpilane",
+            "description": "Siin on sinu kodutööd ja klassi edetabel.",
+            "empty": "Sa pole veel üheski klassis",
+            "emptyHint": "Õpetaja saadab sulle lingi. Avad selle, loed, mida õpetaja näha saab, ja liitud."
+        },
+        "becomeTeacher": {
+            "title": "Oled õpetaja?",
+            "description": "Klasse loovad õpetajad, keda ONIA korraldajad on kinnitanud. Kirjuta meile oma kooli e-posti aadressilt ja lisa oma platvormi kasutajanimi:"
+        },
+        "card": {
+            "teaching": "Õpetad",
+            "teacher": "Õpetaja: {name}",
+            "studentsLabel": "Õpilased",
+            "students": "{count, plural, one {# õpilane} other {# õpilast}}",
+            "assignmentsLabel": "Avatud kodutööd",
+            "openAssignments": "{count, plural, =0 {avatud kodutöid pole} one {# avatud kodutöö} other {# avatud kodutööd}}",
+            "open": "Ava klass",
+            "openDashboard": "Ava klassi töölaud"
+        },
+        "detail": {
+            "teacherEyebrow": "Sinu klass"
+        },
+        "notApproved": {
+            "title": "Seda klassi ei saa avada",
+            "description": "Sinu konto pole enam õpetajana kinnitatud. Klass ja selle õpilased on säilinud. Kui see on viga, kirjuta aadressile contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Õpilased ({count})",
+            "description": "Iga õpilase kohta üks rida: aktiivsus, lahendatud ülesanded, ONIA rada ja kodutööd.",
+            "scope": "Arvesse lähevad ainult avalikud ülesanded. Käimasolevad voorud ja privaatsed võistlused siin ei kajastu. Sa ei näe õpilaste e-posti aadresse ega nende lahenduste koodi.",
+            "downloadCsv": "Laadi alla CSV",
+            "downloadError": "Faili ei saanud alla laadida.",
+            "caption": "Selle klassi õpilaste edenemine",
+            "empty": "Õpilasi veel pole. Loo allpool liitumislink ja saada see oma klassile.",
+            "student": "Õpilane",
+            "lastActivity": "Viimane tegevus",
+            "never": "Tegevust pole",
+            "submissions": "Esitused (7 / 30 päeva)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Lahendatud / proovitud",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Hooaja punktid",
+            "path": "ONIA rada",
+            "pathValue": "Nädal {week}/{total} · {done}/{steps} sammu",
+            "pathNotStarted": "Alustamata",
+            "pathNotStartedSteps": "Alustamata · {done}/{steps} sammu",
+            "assignments": "Lõpetatud kodutööd",
+            "assignmentsValue": "{finished}/{total}",
+            "actions": "Toimingud",
+            "removeLabel": "Eemalda klassist: {name}",
+            "removeTitle": "Kas eemaldada {name} klassist?",
+            "removeDescription": "Sa ei näe enam tema edenemist ja klass kaob tema loendist. Tema konto ja lahendused jäävad alles. Ta saab liitumislingiga tagasi tulla.",
+            "removeConfirm": "Eemalda klassist",
+            "removeError": "Õpilast ei saanud eemaldada. Proovi uuesti."
+        },
+        "joinLink": {
+            "title": "Liitumislink",
+            "description": "Õpilased liituvad, avades lingi pärast sisselogimist. Lingiga saab liituda igaüks, seega saada see ainult oma klassile.",
+            "active": "Klassil on avatud liitumislink. Linki platvormil ei säilitata: kui kaotasid selle, loo uus.",
+            "inactive": "Klassil pole avatud linki. Keegi ei saa liituda, kuni sa selle lood.",
+            "generate": "Loo link",
+            "replace": "Loo uus link",
+            "revoke": "Sulge link",
+            "newLink": "Liitumislink",
+            "copy": "Kopeeri",
+            "copied": "Kopeeritud",
+            "shownOnce": "Linki näidatakse ainult üks kord. Kopeeri see kohe ja saada oma õpilastele.",
+            "error": "See ei õnnestunud. Proovi uuesti.",
+            "replaceTitle": "Kas luua uus link?",
+            "replaceDescription": "Vana link lakkab töötamast. Juba liitunud õpilased jäävad klassi.",
+            "replaceConfirm": "Loo uus link",
+            "revokeTitle": "Kas sulgeda liitumislink?",
+            "revokeDescription": "Praeguse lingiga ei saa enam keegi liituda. Juba liitunud õpilased jäävad klassi."
+        },
+        "assignments": {
+            "title": "Kodutööd",
+            "teacherDescription": "Kodutöö on tähtajaga ülesannete komplekt. Õpilased saavad teavituse ja sina näed, kes on lõpetanud.",
+            "studentDescription": "Õpetaja antud ülesannete komplektid, igaühel oma tähtaeg ja sinu edenemine.",
+            "emptyTeacher": "Kodutöid veel pole. Vali allpool ülesannete komplekt.",
+            "emptyStudent": "Õpetaja pole veel ühtegi kodutööd andnud.",
+            "due": "Tähtaeg:",
+            "dueWas": "Tähtaeg oli:",
+            "problems": "{count, plural, one {# ülesanne} other {# ülesannet}}",
+            "completion": "Lõpetanud: {finished}/{total} · õigeaegselt: {onTime}",
+            "perStudent": "Vaata iga õpilast",
+            "studentProgress": "{solved}/{total} lahendatud · õigeaegselt: {onTime}",
+            "remove": "Kustuta kodutöö",
+            "removeTitle": "Kas kustutada kodutöö?",
+            "removeDescription": "Kodutöö „{title}“ eemaldatakse klassist. Ülesanded ja õpilaste lahendused jäävad alles.",
+            "removeError": "Kodutööd ei saanud kustutada. Proovi uuesti.",
+            "addTitle": "Uus kodutöö",
+            "set": "Ülesannete komplekt",
+            "setPlaceholder": "Vali komplekt",
+            "setOption": "{title} ({count, plural, one {# ülesanne} other {# ülesannet}})",
+            "dueDay": "Tähtpäev",
+            "note": "Sõnum õpilastele (valikuline)",
+            "notePlaceholder": "Näiteks: alustage kahest esimesest ülesandest",
+            "addHint": "Kodutöö lõpeb valitud päeval kell 23:59 Rumeenia aja järgi. Ülesanne loetakse lahendatuks 100 punktiga.",
+            "add": "Anna kodutöö",
+            "chooseSet": "Vali ülesannete komplekt.",
+            "dueInFuture": "Vali tulevikus olev tähtpäev.",
+            "conflict": "See komplekt on klassile juba antud või klassil on juba 40 kodutööd, mis on maksimum.",
+            "invalid": "Kodutööd ei saanud salvestada. Kontrolli komplekti ja tähtpäeva, mis võib olla kõige rohkem aasta pärast.",
+            "error": "Kodutööd ei saanud salvestada. Proovi uuesti.",
+            "noSets": "Praegu pole avalikke ülesannete komplekte.",
+            "allAssigned": "Kõik ülesannete komplektid on sellele klassile juba antud.",
+            "ownProgress": "{solved}/{total} ülesannet lahendatud",
+            "openSet": "Ava komplekt",
+            "status": {
+                "DONE_ON_TIME": "Lõpetatud õigeaegselt",
+                "DONE_LATE": "Lõpetatud hilinemisega",
+                "IN_PROGRESS": "Pooleli",
+                "NOT_STARTED": "Alustamata",
+                "OVERDUE": "Tähtaeg ületatud"
+            }
+        },
+        "leaderboard": {
+            "title": "Klassi edetabel",
+            "description": "Hooaja {season} punktid avalikes ülesannetes, ainult selle klassi õpilaste seas.",
+            "caption": "Klassi edetabel hooajal {season}",
+            "empty": "Edetabel ilmub, kui esimesed õpilased on liitunud.",
+            "rank": "Koht",
+            "student": "Õpilane",
+            "solved": "Lahendatud",
+            "points": "Punktid",
+            "you": "sina"
+        },
+        "settings": {
+            "title": "Klassi seaded",
+            "name": "Klassi nimi",
+            "description": "Kirjeldus (valikuline)",
+            "nameRequired": "Anna klassile nimi.",
+            "saved": "Salvestatud.",
+            "error": "Muudatusi ei saanud salvestada. Proovi uuesti.",
+            "deleteTitle": "Kustuta klass",
+            "deleteDescription": "Klass kaob koos õpilaste nimekirja ja kodutöödega. Õpilaste kontod, lahendused ja punktid jäävad alles.",
+            "delete": "Kustuta klass",
+            "deleteConfirmTitle": "Kas kustutada klass „{name}“?",
+            "deleteConfirmDescription": "Seda ei saa tagasi võtta. Õpilased ei näe enam klassi ega selle kodutöid.",
+            "deleteError": "Klassi ei saanud kustutada. Proovi uuesti."
+        },
+        "privacy": {
+            "title": "Mida õpetaja näeb",
+            "student": "{teacher} näeb sinu nime ja kasutajanime, millal olid aktiivne ja mitu lahendust saatsid, lahendatud avalikke ülesandeid, hooaja punkte, edenemist ONIA rajal ja kodutöid. Ta ei näe sinu e-posti aadressi, lahenduste koodi ega midagi käimasolevatest voorudest. Klassist saad lahkuda igal ajal."
+        },
+        "leave": {
+            "button": "Lahku klassist",
+            "title": "Kas lahkuda klassist „{name}“?",
+            "description": "Õpetaja ei näe enam sinu edenemist ja klassi kodutööd kaovad sinu loendist. Sinu lahendused ja punktid jäävad alles. Liitumislingiga saad tagasi tulla.",
+            "error": "Sind ei õnnestunud klassist eemaldada. Proovi uuesti."
+        },
+        "join": {
+            "eyebrow": "Klassid",
+            "title": "Liitu klassiga",
+            "description": "Õpetaja saatis sulle lingi. Allpool on klass ja see, mida õpetaja saab jälgida; seejärel otsustad, kas liitud.",
+            "loading": "Lingi kontrollimine…",
+            "invitedTo": "Sind on kutsutud klassi",
+            "teacher": "Õpetaja: {name}",
+            "students": "{count, plural, one {# õpilane} other {# õpilast}}",
+            "sees": {
+                "title": "Õpetaja näeb",
+                "name": "sinu nime ja kasutajanime",
+                "activity": "millal olid viimati aktiivne ja mitu lahendust saatsid viimase 7 ja 30 päeva jooksul",
+                "solved": "mitu avalikku ülesannet oled lahendanud ja sinu hooaja punkte",
+                "path": "kus oled ONIA rajal",
+                "assignments": "mida oled klassi kodutöödest lahendanud ja kas see oli õigeaegne"
+            },
+            "hidden": {
+                "title": "Õpetaja ei näe",
+                "email": "sinu e-posti aadressi",
+                "code": "sinu lahenduste koodi ja faile",
+                "rounds": "midagi käimasolevatest voorudest ega privaatsetest võistlustest"
+            },
+            "join": "Liitu klassiga",
+            "notNow": "Mitte praegu",
+            "leaveAnytime": "Klassist saad igal ajal lahkuda klassi lehelt.",
+            "signInPrompt": "Klassiga liitumiseks logi sisse. Link jääb sellel vahekaardil kehtima.",
+            "signIn": "Logi sisse",
+            "alreadyMember": "Sa oled juba selles klassis.",
+            "openClass": "Ava klass",
+            "ownClass": "See on sinu enda klass: saada link oma õpilastele.",
+            "openDashboard": "Ava klassi töölaud",
+            "full": "Klass on täis: selles on juba 150 õpilast. Anna õpetajale teada.",
+            "profileNeeded": "Täida kõigepealt oma platvormi profiil ja ava siis link uuesti.",
+            "error": "Sind ei õnnestunud klassi lisada. Proovi uuesti.",
+            "toMyClasses": "Minu klassid",
+            "missing": {
+                "title": "Liitumislink puudub",
+                "description": "Ava link täpselt nii, nagu õpetaja selle saatis. Kui kopeerisid selle käsitsi, kontrolli, et see on terviklik."
+            },
+            "invalid": {
+                "title": "See link ei kehti enam",
+                "description": "Õpetaja sulges või asendas selle lingi. Küsi temalt uut."
+            },
+            "failed": {
+                "title": "Linki ei õnnestunud kontrollida",
+                "description": "Kontrolli oma internetiühendust ja ava link uuesti."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Teooria",
+        "title": "Teooria harjutamine",
+        "description": "Lühikesed küsimused teemadel, mida IOAI ainekava teoorias nõuab, igaüks koos selgitusega. Viiest küsimusest päevas piisab, et teadmised värsked püsiksid.",
+        "backToTrainer": "Teooria harjutamine",
+        "backHome": "Avaleht",
+        "topicsTitle": "IOAI ainekava teemade kaupa",
+        "topicsDescription": "Kuidas sul igas teemas läheb, iga küsimuse viimase vastuse põhjal.",
+        "syllabus": "Ametlik IOAI ainekava (PDF)",
+        "syllabusIntro": "Küsimused järgivad rahvusvahelise tehisintellekti olümpiaadi ainekava teemasid, mis on märgitud „Theory“ (teooria) või „Both“ (mõlemad).",
+        "opensInNewTab": "(avaneb uuel vahekaardil)",
+        "answeredOf": "{answered}/{total} küsimust",
+        "correctOf": "{correct}/{answered} õigesti",
+        "notAnswered": "Veel vastamata",
+        "points": "{count, plural, one {# punkt} other {# punkti}}",
+        "signedOut": {
+            "title": "Harjutamiseks logi sisse",
+            "description": "Platvorm jätab meelde sinu vastused, toob vead kordamiseks tagasi ja loeb järjestikuseid päevi.",
+            "signIn": "Logi sisse"
+        },
+        "how": {
+            "title": "Kuidas see toimib",
+            "daily": {
+                "title": "Päeva viktoriin",
+                "description": "Iga päev viis uut küsimust ainekava eri osadest. Pärast igat vastust näed selgitust."
+            },
+            "review": {
+                "title": "Sinu vead",
+                "description": "Valesti vastatud küsimused tulevad tagasi seni, kuni vastad õigesti, nii et kordad täpselt seda, mida veel ei tea."
+            },
+            "simulation": {
+                "title": "Simulatsioon",
+                "description": "15 küsimust 45 minutiga kõigist viiest osast. Õiged vastused näed lõpus nagu päris eksamil."
+            }
+        },
+        "soon": {
+            "title": "Teooria harjutamine avaneb peagi",
+            "description": "ONIA meeskond kontrollib praegu küsimusi. Tule mõne päeva pärast tagasi."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klassikaline masinõpe",
+            "NEURAL_NETWORKS": "Närvivõrgud ja süvaõpe",
+            "COMPUTER_VISION": "Arvutinägemine",
+            "NLP_AUDIO": "Keeletöötlus ja heli",
+            "REINFORCEMENT_LEARNING": "Stiimulõpe"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Lineaarne regressioon",
+            "LOGISTIC_REGRESSION": "Logistiline regressioon",
+            "REGULARIZATION": "L1- ja L2-regulariseerimine",
+            "KNN": "K-lähima naabri meetod (K-NN)",
+            "DECISION_TREES": "Otsustuspuud",
+            "SVM": "Tugivektormasinad (SVM)",
+            "KMEANS": "K-keskmiste meetod (K-Means)",
+            "PCA": "Peakomponentanalüüs (PCA)",
+            "EVALUATION_METRICS": "Hindamismõõdikud",
+            "UNDERFITTING_OVERFITTING": "Alasobitamine ja ülesobitamine",
+            "CONFUSION_MATRIX_ROC": "Segadusmaatriks ja ROC-kõver",
+            "PERCEPTRON": "Pertseptron",
+            "GRADIENT_DESCENT": "Gradientlaskumine",
+            "BACKPROPAGATION": "Vea tagasilevi",
+            "ACTIVATION_FUNCTIONS": "Aktivatsioonifunktsioonid",
+            "LOSS_FUNCTIONS": "Kaofunktsioonid",
+            "MLP": "Mitmekihiline pertseptron (MLP)",
+            "EMBEDDINGS": "Manused (embeddings)",
+            "POOLING": "Koondamine (pooling)",
+            "ATTENTION": "Tähelepanumehhanism",
+            "TRANSFORMERS": "Transformerid",
+            "SGD_MINIBATCH": "SGD ja minipartiid",
+            "CONVOLUTIONAL_LAYERS": "Konvolutsioonikihid",
+            "PRETRAINED_TEXT_ENCODERS": "Eeltreenitud tekstikodeerijad",
+            "LANGUAGE_MODELING": "Keele modelleerimine",
+            "AGENT_ENVIRONMENT_LOOP": "Agendi–keskkonna tsükkel",
+            "POLICIES_RETURNS_DISCOUNT": "Strateegiad, tulu ja diskonteerimine",
+            "VALUE_FUNCTIONS": "Väärtusfunktsioonid V ja Q"
+        },
+        "kinds": {
+            "DAILY": "Päeva viktoriin",
+            "REVIEW": "Vigade kordamine",
+            "SIMULATION": "Teooria simulatsioon"
+        },
+        "daily": {
+            "eyebrow": "Päeva viktoriin",
+            "title": "{total} küsimust tänaseks",
+            "resumeTitle": "Vastatud: {answered}/{total}",
+            "doneTitle": "Tänaseks valmis: {correct}/{total} õigesti",
+            "description": "Selleks kulub umbes viis minutit. Pärast igat vastust näed selgitust.",
+            "doneDescription": "Homme ootab sind viis uut küsimust. Seni saad oma vigu korrata.",
+            "start": "Alusta viktoriini",
+            "resume": "Jätka viktoriini",
+            "review": "Vaata tänaseid vastuseid"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Järjestikuseid päevi veel pole} one {Üks päev järjest} other {# päeva järjest}}",
+            "keep": "Tee tänane viktoriin, et oma seeriat hoida.",
+            "longest": "Sinu pikim seeria: {count, plural, one {üks päev} other {# päeva}}.",
+            "best": "See on sinu pikim seeria.",
+            "none": "Sinu seeria algab esimesest lõpetatud viktoriinist."
+        },
+        "mistakes": {
+            "title": "Sinu vead",
+            "description": "{count, plural, one {Üks küsimus, mille viimane vastus oli vale.} other {# küsimust, mille viimane vastus oli vale.}} Kordad neid viie kaupa.",
+            "none": "Korratavaid vigu pole. Valesti vastatud küsimused ilmuvad siia.",
+            "start": "Korda oma vigu"
+        },
+        "simulation": {
+            "title": "Teooria simulatsioon",
+            "description": "{questions} küsimust {minutes} minutiga ainekava kõigist osadest. Õiged vastused näed lõpus.",
+            "unavailable": "Simulatsioonid avanevad, kui on avaldatud vähemalt {questions} küsimust.",
+            "start": "Alusta simulatsiooni",
+            "resume": "Jätka simulatsiooni",
+            "recent": "Viimased simulatsioonid",
+            "score": "{score}/{max} punkti",
+            "timeLeft": "Aega jäänud",
+            "answered": "{answered}/{total} vastatud",
+            "handIn": "Esita töö",
+            "handInTitle": "Kas esitada töö?",
+            "handInDescription": "Vastasid kõigile küsimustele. Pärast esitamist ei saa sa vastuseid enam muuta.",
+            "handInUnanswered": "{count, plural, one {Ühele küsimusele pole vastatud} other {# küsimusele pole vastatud}}. Pärast esitamist ei saa sa vastuseid enam muuta.",
+            "navigator": "Simulatsiooni küsimused",
+            "questionAnswered": "Küsimus {number}, vastatud",
+            "questionOpen": "Küsimus {number}, vastamata",
+            "previous": "Tagasi",
+            "next": "Edasi",
+            "saving": "Salvestamine…",
+            "saved": "Vastus salvestatud. Saad seda muuta kuni töö esitamiseni.",
+            "minutesLeft": "{minutes, plural, one {Jäänud on üks minut} other {Jäänud on # minutit}}.",
+            "rules": "Vastused salvestatakse valimise hetkel ja neid saab muuta kuni töö esitamiseni. Aeg jookseb edasi ka siis, kui sulged lehe, ja lõpus esitatakse töö automaatselt."
+        },
+        "player": {
+            "progress": "Selle seansi küsimused",
+            "questionOf": "Küsimus {number}/{total}",
+            "step": {
+                "current": "Küsimus {number}, pooleli",
+                "upcoming": "Küsimus {number}, tulekul",
+                "correct": "Küsimus {number}, õige vastus",
+                "wrong": "Küsimus {number}, vale vastus"
+            },
+            "pick": "Vali üks variant.",
+            "final": "Pärast kontrollimist ei saa vastust enam muuta.",
+            "check": "Kontrolli",
+            "correct": "Õige!",
+            "wrong": "Vale. Õige vastus on variant {letter}.",
+            "next": "Järgmine küsimus",
+            "seeResults": "Vaata tulemust"
+        },
+        "question": {
+            "optionLetter": "Variant {letter}:",
+            "explanation": "Selgitus",
+            "correctAnswer": "Õige vastus",
+            "yourAnswerCorrect": "Sinu vastus, õige",
+            "yourAnswerWrong": "Sinu vastus, vale"
+        },
+        "results": {
+            "title": "{correct}/{total} õigesti",
+            "points": "{score}/{max} punkti",
+            "time": "{minutes, plural, one {esitatud ühe minuti järel} other {esitatud # minuti järel}}",
+            "perfect": "Valesid vastuseid pole. Tubli töö!",
+            "mistakesHint": "Valesti vastatud küsimused on nüüd jaotises „Sinu vead“: saad neid teooria harjutamise lehelt korrata.",
+            "reviewHint": "Küsimused, millele vastasid uuesti valesti, jäävad jaotisse „Sinu vead“.",
+            "skippedHint": "Vastamata küsimused ei lähe jaotisse „Sinu vead“. Võid neid uuesti kohata päeva viktoriinides ja teistes simulatsioonides.",
+            "back": "Tagasi teooria harjutamise juurde",
+            "reviewTitle": "Küsimused ükshaaval",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Õige vastus",
+                "wrong": "Vale vastus",
+                "skipped": "Vastamata"
+            }
+        },
+        "errors": {
+            "load": "Teooria harjutamist ei õnnestunud laadida.",
+            "session": "Seda seanssi ei õnnestunud laadida.",
+            "start": "Seanssi ei saanud alustada. Proovi uuesti.",
+            "notEnough": "Selleks pole praegu piisavalt avaldatud küsimusi.",
+            "answer": "Vastust ei saanud salvestada. Kontrolli internetiühendust ja proovi uuesti.",
+            "finish": "Tööd ei saanud esitada. Proovi uuesti.",
+            "closed": "Teooria harjutamine on suletud, kuni võistlusrežiimis toimuv voor lõpeb. See avaneb uuesti pärast vooru lõppu."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Academia AI-s lõpetatud tunnid. Neid näed ainult sina. Need ei anna XP-d ega lähe edetabelites arvesse.",
+        "unavailable": "Sinu Academia AI edenemist ei saa praegu lugeda. Proovi hiljem uuesti.",
+        "empty": "Sa pole veel Academia AI-s ühtegi tundi lõpetanud. Tunnid selgitavad siinsete ülesannete taga olevaid ideid.",
+        "lessons": "Lõpetatud tunnid",
+        "coursesFinished": "Lõpetatud kursused",
+        "lastLesson": "Viimane tund",
+        "courseProgress": "{done}/{total} tundi",
+        "courseFinished": "{total, plural, one {üks tund, kursus lõpetatud} other {# tundi, kursus lõpetatud}}",
+        "titlesUnavailable": "Kursuste loendit ei saa praegu Academia AI-st lugeda. Ülal toodud tundide arv on ajakohane.",
+        "continue": "Jätka Academia AI-s",
+        "start": "Alusta Academia AI-s"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Viimane samm",
+        "title": "Täida oma profiil",
+        "description": "Vali hästi äratuntav avalik nimi. Kasutad seda edetabelites, võistlustel ja vestlustes.",
+        "step": "Samm 01 / 01",
+        "panelTitle": "Sinu identiteet platvormil",
+        "panelDescription": "Selge nime järgi on sinu edenemist lihtne jälgida ja profiili lihtne jagada.",
+        "benefitOne": "Kergesti meeldejääv profiiliaadress",
+        "benefitTwo": "Üks identiteet kõigil võistlustel",
+        "fieldTitle": "Vali oma avalik nimi",
+        "fieldDescription": "Saad selle enne jätkamist üle vaadata.",
+        "username": "Kasutajanimi",
+        "placeholder": "mari-maasikas",
+        "hint": "3–20 tähemärki: väiketähed, numbrid ja sidekriipsud.",
+        "suggestion": "Soovitatav variant",
+        "useSuggestion": "Kasuta nime {username}",
+        "validation": "Vali 3–20 tähemärgi pikkune kasutajanimi, milles on ainult väiketähed, numbrid ja sidekriipsud.",
+        "taken": "See kasutajanimi on juba kasutusel. Proovi mõnda teist.",
+        "saveError": "Profiili ei õnnestunud kinnitada. Kontrolli ühendust ja proovi uuesti.",
+        "submit": "Kinnita profiil"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Privaatsuspoliitika",
+            "description": "Kuidas me riikliku tehisintellekti olümpiaadi platvormil sinu andmeid kogume, kasutame ja kaitseme.",
+            "eyebrow": "Sinu andmed"
+        },
+        "terms": {
+            "title": "Kasutustingimused",
+            "description": "Selged reeglid, mis hoiavad platvormi kogu kogukonna jaoks ausa, turvalise ja kasulikuna.",
+            "eyebrow": "Platvormi reeglid"
+        },
+        "englishNotice": "See juriidiline dokument on praegu saadaval ainult inglise keeles. Selgituste või ligipääsetava koopia saamiseks kirjuta aadressile <email>contact@olimpiada-ai.ro</email>."
     }
 }

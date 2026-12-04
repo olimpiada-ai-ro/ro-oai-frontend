@@ -5,6 +5,7 @@ import { CountryDetailView } from '@/components/country-detail-view';
 import { PlatformPageShell } from '@/components/platform-page-shell';
 import { getCountryOverview } from '@/lib/api';
 import { generateCountryDetailMetadata } from '@/lib/seo/page-metadata';
+import { withMessages } from '@/lib/page-messages';
 
 type CountryDetailPageProps = {
     params: Promise<{ code: string; locale: string }>;
@@ -38,7 +39,7 @@ function toNextMetadata(
     };
 }
 
-export default async function CountryDetailPage({ params }: CountryDetailPageProps) {
+async function CountryDetailPage({ params }: CountryDetailPageProps) {
     const { code, locale } = await params;
     const normalizedCountryCode = code.trim().toUpperCase();
 
@@ -56,3 +57,8 @@ export default async function CountryDetailPage({ params }: CountryDetailPagePro
         </PlatformPageShell>
     );
 }
+
+export default withMessages(
+    ['accessibility', 'counties', 'filters', 'rankings'],
+    CountryDetailPage,
+);

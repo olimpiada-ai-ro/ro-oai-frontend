@@ -10,6 +10,7 @@ import { Link } from '@/i18n/routing';
 import { getSession } from '@/lib/auth';
 import { fetchTheorySession, TheoryError, type TheorySession } from '@/lib/theory';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata({
     params,
@@ -45,11 +46,7 @@ async function loadSession(id: number): Promise<Loaded> {
 }
 
 /** A daily quiz, a review of mistakes or a simulation, running or finished (task T-17). */
-export default async function TheorySessionPage({
-    params,
-}: {
-    params: Promise<{ locale: string; id: string }>;
-}) {
+async function TheorySessionPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
     const { locale: localeParam, id: idParam } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -114,3 +111,5 @@ export default async function TheorySessionPage({
         </PlatformPageShell>
     );
 }
+
+export default withMessages(['theory'], TheorySessionPage);

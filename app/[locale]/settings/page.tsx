@@ -4,6 +4,7 @@ import { SettingsViewNoSsr } from '@/components/settings-view-no-ssr';
 import { Locale } from '@/lib/types';
 import { isValidLocale } from '@/lib/i18n-config';
 import { DEFAULT_LOCALE } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 /**
  * Generate metadata for settings page
@@ -28,6 +29,8 @@ export async function generateMetadata({
     };
 }
 
-export default async function SettingsPage() {
+async function SettingsPage() {
     return <SettingsViewNoSsr />;
 }
+
+export default withMessages(['auth'], SettingsPage);

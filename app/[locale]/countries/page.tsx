@@ -5,13 +5,14 @@ import { CountryListView } from '@/components/country-list-view';
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
 import { getServerLocale } from '@/lib/i18n-server';
 import { generateCountriesMetadata } from '@/lib/seo/page-metadata';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata() {
     const locale = await getServerLocale();
     return generateCountriesMetadata(locale);
 }
 
-export default async function CountriesPage({ params }: { params: Promise<{ locale: string }> }) {
+async function CountriesPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations();
@@ -28,3 +29,5 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
         </PlatformPageShell>
     );
 }
+
+export default withMessages(['counties', 'rankings'], CountriesPage);

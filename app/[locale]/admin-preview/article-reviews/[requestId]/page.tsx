@@ -10,6 +10,7 @@ import {
 } from '@/lib/articles';
 import { getSession } from '@/lib/auth';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string; requestId: string }>;
@@ -33,7 +34,7 @@ function parseRevision(value: string | string[] | undefined): AdminArticleReview
     return revision === 'current' ? 'current' : 'proposed';
 }
 
-export default async function AdminArticleReviewPreviewPage({ params, searchParams }: Props) {
+async function AdminArticleReviewPreviewPage({ params, searchParams }: Props) {
     const [{ locale: localeParam, requestId }, query] = await Promise.all([params, searchParams]);
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -63,3 +64,5 @@ export default async function AdminArticleReviewPreviewPage({ params, searchPara
         throw error;
     }
 }
+
+export default withMessages(['articles'], AdminArticleReviewPreviewPage);

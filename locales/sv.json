@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Bekräfta kontaktadressen",
+        "verifying": "Bekräftar adressen...",
+        "success": "Adressen har bekräftats. Den visas nu på profilen {username}.",
+        "successNoUser": "Adressen har bekräftats. Den visas nu på profilen.",
+        "expired": "Bekräftelselänken har gått ut. Kontoinnehavaren kan skicka en ny från sina inställningar.",
+        "invalid": "Bekräftelselänken är ogiltig eller har redan använts.",
+        "missingToken": "Länken saknar bekräftelsekod.",
+        "error": "Något gick fel. Försök igen senare.",
+        "goToSettings": "Gå till inställningar",
+        "goHome": "Gå till startsidan"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Plattform för maskininlärningskonkurranser",
-            "description": "Utvärdera dina maskininlärningsmodeller och tävla med andra i spännande utmaningar. Gå med i vår gemenskap av dataforskare och ML-entusiaster.",
-            "keywords": "maskininlärning, ML-konkurrens, datavetenskap, AI-utmaningar, modellutvärdering"
+            "title": "Träna inför ONIA 2027 | MLCompete, AI-olympiadens plattform",
+            "description": "Träna inför Rumäniens nationella olympiad i artificiell intelligens (ONIA) på riktiga maskininlärningsproblem som bedöms automatiskt. Gratis att använda.",
+            "keywords": "ONIA, AI-olympiad, rumänsk olympiad, olympiadträning, maskininlärning, ML-problem, AI för elever"
         },
         "problems": {
             "title": "Uppgifter - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Prestationer - MLCompete",
             "description": "Tjäna prestationer genom att lösa uppgifter och tävla. Visa upp dina prestationer och följ din framgång."
+        },
+        "path": {
+            "title": "ONIA-vägen – förberedelse för AI-olympiaden vecka för vecka",
+            "description": "Förbered dig för ONIA i veckomoduler: lektioner i Academia AI, tävlingsproblem och simuleringar av tidigare omgångar. Dina framsteg sparas."
+        },
+        "theory": {
+            "title": "AI-teoritränare – dagligt quiz | MLCompete",
+            "description": "Teorifrågor enligt IOAI:s kursplan: ett dagligt quiz med fem frågor, repetition av dina misstag och tidsbegränsade simuleringar, alla med förklaringar."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Du",
         "selected": "valda",
         "none": "ingen",
+        "latexCopied": "Formel kopierad",
+        "clickToCopyFormula": "Klicka för att kopiera formeln",
         "copyCode": "Kopiera kod",
-        "codeCopied": "Kod kopierad"
+        "codeCopied": "Kod kopierad",
+        "skipToContent": "Hoppa till huvudinnehållet",
+        "loadingMoreItems": "Laddar fler..."
     },
     "navigation": {
         "problems": "Problem",
@@ -54,16 +78,22 @@
         "institutions": "Institutioner",
         "counties": "Län",
         "leaderboard": "Topplista",
+        "articles": "Artiklar",
+        "myWriting": "Mina artiklar",
+        "myProblemProposals": "Mina problemförslag",
+        "myCompetitions": "Mina anordnade tävlingar",
         "achievements": "Prestationer",
-        "roadmap": "Lärandeväg",
+        "roadmap": "ONIA-vägen",
         "profile": "Profil",
         "settings": "Inställningar",
         "myQuestions": "Mina frågor",
         "myRecentSubmissions": "Mina senaste inlämningar",
         "logout": "Logga ut",
         "login": "Logga in",
-        "articles": "Artiklar",
-        "myWriting": "Mina artiklar"
+        "learn": "Lär dig",
+        "createAccount": "Skapa konto",
+        "theory": "Teori",
+        "myClasses": "Mina klasser"
     },
     "articles": {
         "metaTitle": "Artiklar och problemlösningar - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Det senaste från communityn",
             "title": "Lär dig av hur andra tänker",
             "description": "En ny plats för rigorösa förklaringar, återanvändbara tekniker och redaktioner som gör att svåra problem känns lättillgängliga.",
-            "viewAll": "Utforska alla artiklar"
+            "viewAll": "Utforska alla artiklar",
+            "emptyTitle": "Den första användbara förklaringen kan komma från dig",
+            "emptyDescription": "Dela en teknik som fungerade, bryt ner ett svårt problem eller dokumentera den lärdom du önskar att du hade hittat tidigare.",
+            "contributeEyebrow": "Skapat av gemenskapen",
+            "contributeTitle": "Har du hittat ett användbart angreppssätt? Dela det.",
+            "contributeDescription": "Publicera en artikel eller problemlösning, eller gör en stark idé inom maskininlärning till en komplett utmaning för andra deltagare.",
+            "writeArticle": "Skriv en artikel eller problemlösning",
+            "reviewNote": "Artiklar och problemförslag publiceras först efter granskning."
         },
         "pagination": {
             "label": "Artikelsidor",
@@ -104,12 +141,75 @@
             "description": "Artiklarna är tillfälligt otillgängliga. Försök igen om ett ögonblick.",
             "retry": "Försök igen"
         },
+        "editorialOpportunities": {
+            "eyebrow": "För problem du har skapat",
+            "title": "Gör dina problem till bestående förklaringar",
+            "description": "Se vilka av dina publicerade problem som fortfarande behöver en problemlösning och gå tillbaka till förklaringarna du redan har delat med gemenskapen.",
+            "total": "{count, plural, one {# publicerat problem} other {# publicerade problem}}",
+            "loading": "Laddar dina publicerade problem",
+            "without": {
+                "title": "Väntar på en problemlösning",
+                "description": "Dessa problem har ännu ingen publicerad problemlösning.",
+                "count": "{count, plural, one {# problem utan problemlösning} other {# problem utan problemlösning}}",
+                "empty": "Alla publicerade problem som tillskrivs dig har redan en problemlösning."
+            },
+            "with": {
+                "title": "Problemlösning publicerad",
+                "description": "Dina problem som redan har minst en publicerad problemlösning.",
+                "count": "{count, plural, one {# problem med problemlösning} other {# problem med problemlösning}}",
+                "empty": "Din första publicerade problemlösning visas här."
+            },
+            "writeEditorial": "Skriv problemlösning",
+            "writeFor": "Skriv en problemlösning för {title}",
+            "openProblem": "Öppna problemet {title}",
+            "showAll": "Visa alla {count}",
+            "showLess": "Visa färre",
+            "empty": {
+                "title": "Inga publicerade problem tillskrivs dig ännu",
+                "description": "När ett publicerat problem anger ditt plattformskonto som författare visas det här automatiskt."
+            },
+            "error": {
+                "title": "Dina problem kunde inte laddas",
+                "description": "Den här personliga sektionen är tillfälligt otillgänglig. Artikelbiblioteket finns fortfarande tillgängligt nedan.",
+                "retry": "Försök igen"
+            }
+        },
         "detail": {
             "errorTitle": "Den här artikeln kunde inte laddas",
             "errorDescription": "Artikeln är tillfälligt otillgänglig. Försök igen.",
             "backToArticles": "Alla artiklar",
             "relatedProblem": "Omsätt det i praktiken",
-            "viewProblem": "Öppet problem"
+            "problemAuthor": "Problemförfattare",
+            "problemAuthors": "Problemet skapades av {names}",
+            "viewProblem": "Öppna problemet",
+            "solution": {
+                "eyebrow": "Författarens utvärderade inlämning",
+                "sharedWithConsent": "Delad av författaren",
+                "title": "Lösningens källkod",
+                "submission": "Inlämning #{id}",
+                "score": "Poäng: {value}",
+                "metric": "Mätvärde: {value}",
+                "fileFallback": "Källfil",
+                "viewSource": "Visa källkod",
+                "hideSource": "Dölj källkod",
+                "download": "Ladda ner",
+                "downloadOnly": "Den här filen kan inte förhandsgranskas säkert i webbläsaren. Du kan fortfarande ladda ner originalet.",
+                "previewTitle": "Förhandsgranskning av källkod",
+                "copy": "Kopiera källkod",
+                "copied": "Kopierad",
+                "loading": "Laddar källkoden...",
+                "previewUnavailableTitle": "Förhandsgranskningen är inte tillgänglig",
+                "errors": {
+                    "binary": "Filen är inte ren UTF-8-text. Ladda ner originalet för att granska den lokalt.",
+                    "tooLarge": "Filen är större än gränsen på 512 KB för förhandsgranskning. Ladda ner originalet för att granska den lokalt.",
+                    "unavailable": "Källkoden kunde inte laddas just nu. Originalfilen kan fortfarande gå att ladda ner."
+                },
+                "notebook": {
+                    "codeCell": "Kodcell {number}",
+                    "markdownCell": "Markdown-cell {number}",
+                    "emptyCell": "Tom cell"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Hem"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Publicerat arbete",
             "title": "Artiklar av denna bidragsgivare",
-            "viewAll": "Visa alla artiklar av denna bidragsgivare",
             "count": "{count, plural, one {# artikel} other {# artiklar}}",
+            "viewAll": "Visa alla artiklar av denna bidragsgivare",
             "listLabel": "Publicerade artiklar",
             "writeArticle": "Skriv en artikel",
             "startWriting": "Börja skriva",
@@ -194,6 +294,12 @@
             "description": "Medarbetararbetsytan är tillfälligt otillgänglig. Försök igen.",
             "retry": "Försök igen"
         },
+        "editorialPreselection": {
+            "title": "Det här problemet är inte tillgängligt för en problemlösning just nu",
+            "description": "Det kanske inte längre är offentligt, eller så kunde informationen om det inte laddas. Vi öppnade inte formuläret för allmänna artiklar, så att du inte påbörjar fel typ av utkast.",
+            "retry": "Försök ladda det igen",
+            "back": "Tillbaka till artiklar"
+        },
         "editor": {
             "back": "Tillbaka till mitt skrivande",
             "editEyebrow": "Redigera artikel",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Artikeltyp"
             },
+            "language": {
+                "label": "Artikelns språk",
+                "help": "Välj språket som används i titeln och artikeltexten. Efter publicering blir det en del av artikelns identitet i sökmotorer."
+            },
             "problem": {
                 "label": "Problem",
                 "placeholder": "Välj ett problem",
@@ -241,8 +351,39 @@
                 "searchLabel": "Sökproblem",
                 "searching": "Söker problem...",
                 "searchError": "Problem kunde inte laddas. Försök igen.",
+                "retry": "Försök igen",
                 "noResults": "Inga matchande problem hittades.",
+                "yourProblems": "Dina problem",
+                "otherProblems": "Andra problem",
+                "authoredByYou": "Du är författare",
+                "authorNames": "Författare: {names}",
                 "help": "Efter publicering kopplas lösningen till det här problemet. Kopplingen kan inte ändras senare."
+            },
+            "solution": {
+                "title": "Dela en inlämnad lösning (valfritt)",
+                "description": "Välj en av dina utvärderade inlämningar för det här problemet. Om artikeln godkänns kan läsarna visa och ladda ner dess källfil.",
+                "remove": "Ta bort lösningen",
+                "loading": "Laddar dina utvärderade inlämningar...",
+                "error": "Dina inlämningar kunde inte laddas. Ditt utkast är i säkerhet; försök igen när du är redo.",
+                "retry": "Försök igen",
+                "emptyTitle": "Ingen utvärderad källfil är redo att delas",
+                "emptyDescription": "Skicka in och utvärdera en lösning med källfil för det här problemet och kom sedan tillbaka för att bifoga den. Du kan också publicera problemlösningen utan en sådan.",
+                "listLabel": "Utvärderade inlämningar som kan delas",
+                "submission": "Inlämning #{id}",
+                "recommended": "Bästa resultat",
+                "evaluated": "Utvärderad",
+                "statuses": {
+                    "PROCESSING": "Bearbetas",
+                    "EVALUATED": "Utvärderad",
+                    "ERROR": "Utvärderingsfel"
+                },
+                "score": "Poäng: {value}",
+                "metric": "Mätvärde: {value}",
+                "sourceUnavailable": "Ingen källfil",
+                "notEvaluated": "Inte utvärderad än",
+                "consent": "Jag godkänner att inlämning #{id} publiceras, inklusive källkod, utvärderad poäng och mätvärde, inlämningsdatum och ID. Vem som helst kan se dessa uppgifter och ladda ner källkoden tillsammans med den här artikeln.",
+                "consentHelp": "Uppgifterna blir offentliga endast om redaktionen godkänner den här versionen. Att välja en inlämning innebär inte automatiskt ett samtycke.",
+                "consentOwnerOnly": "Samtycket kan endast ändras av inlämningens ägare så länge lösningen får delas. Andra redaktörer för artikeln kan behålla eller ta bort bilagan."
             },
             "slug": {
                 "label": "Webbadress",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Artikeltext",
                 "placeholder": "Börja med den centrala idén, bygg sedan upp förklaringen steg för steg...",
-                "help": "Markdown, kodblock, länkar, listor och LaTeX-formler stöds. Plattformen skapar och säkerhetsrensar förhandsgranskningen."
+                "help": "Skriv visuellt eller växla till Markdown för exakt kontroll. Kodblock, länkar, tabeller, bilder, listor och LaTeX-formler stöds."
             }
+        },
+        "images": {
+            "help": "PNG eller JPEG, högst {size} MB per bild och {count} bilder i den redigerbara versionen. Bilder som bara behålls för den publicerade versionen tar ingen plats.",
+            "quota": "{used}/{total} bilder",
+            "uploading": "Laddar upp {count}...",
+            "listLabel": "Bilder uppladdade till den här artikeln",
+            "item": "Bild {number}",
+            "publishedOnly": "Publicerad version",
+            "publishedOnlyHelp": "Bilden behålls för den nu publicerade artikeln och tar ingen bildplats i den redigerbara versionen.",
+            "delete": "Ta bort bild {number}",
+            "saveFirst": "Lägg till en titel så att utkastet kan sparas innan du laddar upp en bild.",
+            "sizeError": "Bilden är större än 1 MB.",
+            "typeError": "Välj en PNG- eller JPEG-bild.",
+            "limitError": "En artikel kan innehålla högst {count} bilder.",
+            "uploadError": "Bilden kunde inte laddas upp.",
+            "deleteError": "Bilden kunde inte tas bort.",
+            "removeFromContentFirst": "Ta bort bilden från artikeln och spara utkastet innan du raderar filen."
         },
         "validation": {
             "title": "Lägg till en titel innan du sparar.",
             "excerpt": "Lägg till en kort introduktion innan du skickar in för granskning.",
             "markdown": "Lägg till artikeltexten innan du skickar in för granskning.",
-            "problem": "Ange ett giltigt problem-ID för denna redaktion."
+            "problem": "Ange ett giltigt problem-ID för den här problemlösningen.",
+            "sourceConsent": "Bekräfta att du godkänner att den valda inlämningens källkod publiceras innan du skickar in för granskning."
         },
         "errors": {
             "save": "Utkastet kunde inte sparas.",
             "preview": "Förhandsgranskningen kunde inte renderas.",
+            "editorParse": "Den visuella redigeraren kunde inte läsa en del av denna Markdown. Byt till Markdown-läge för att rätta den utan att förlora källtexten.",
             "action": "Granskningsbegäran kunde inte uppdateras.",
+            "pendingLimit": "Du kan ha högst 3 artiklar som väntar på granskning samtidigt. Vänta på ett beslut eller avbryt en begäran innan du skickar in en till.",
             "conflict": "Det finns en nyare version av denna artikel. Ladda om det innan du fortsätter så att ingens arbete skrivs över.",
             "forbidden": "Du har inte längre tillgång till att redigera den här artikeln.",
             "reload": "Ladda om senaste versionen"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Anmärkning till redaktörerna (valfritt)",
             "rationalePlaceholder": "Lägg till sammanhang som hjälper granskningen...",
+            "sharedSolutionNotice": "Den här granskningen omfattar inlämning #{id}. Dess källkod, utvärderade poäng och mätvärde, inlämningsdatum och ID blir offentliga om den här versionen godkänns.",
             "keepEditing": "Fortsätt redigera"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Nytt",
         "title": "Nya lärandematerial tillgängliga!",
-        "description": "Vi har lagt till en omfattande lärandeväg med resurser, handledningar och guider för att hjälpa dig förbereda dig för maskininlärningstävlingar.",
-        "feature1Title": "Strukturerad lärandeväg",
-        "feature1Description": "Följ tydliga, progressiva steg för att bemästra ML-koncept",
+        "description": "ONIA-vägen: veckomoduler med lektioner i Academia AI, problem på plattformen och simuleringar av riktiga omgångar. Plattformen kommer ihåg var du slutade.",
+        "feature1Title": "Veckomoduler",
+        "feature1Description": "Varje modul: lektioner, två eller tre problem och en kontrollsimulering.",
         "feature2Title": "Kurerat innehåll",
         "feature2Description": "Tillgång till kvalitetsmaterial för alla erfarenhetsnivåer",
-        "ctaButton": "Utforska lärandevägen",
+        "ctaButton": "Öppna ONIA-vägen",
         "secondaryButton": "Visa problem"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Utforska och lös maskininlärningsutmaningar. Testa dina modeller och klättra på topplistan.",
         "ctaExplore": "Utforska problem",
+        "oniaTitle": "Förbered dig för ONIA {season}",
+        "oniaSubtitle": "Riktiga problem inom maskininlärning, automatiskt bedömda och förklarade på rumänska. Gratis, från din första modell till landslaget.",
+        "ctaPractice": "Börja öva",
+        "entryPathsLabel": "Välj din väg",
+        "oniaStages": {
+            "local": "lokala etappen",
+            "county": "länsetappen",
+            "national": "nationella etappen"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season}, {stage}: {days, plural, one {i morgon} other {om # dagar}}",
+            "month": "ONIA {season}, {stage}: i {month}",
+            "today": "I dag är det ONIA {season}, {stage}. Lycka till!"
+        },
         "platformTitle": "Din maskininlärningsplattform",
         "platformSubtitle": "Gå med i vår gemenskap och delta i spännande tävlingar"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Visa alla tillgängliga problem",
         "difficulty": "Svårighetsgrad",
         "author": "Författare",
+        "authors": "Författare",
         "topScore": "Topp",
         "lastScore": "Senaste",
         "yourBest": "Din bästa poäng",
+        "stats": {
+            "label": "Lösningsstatistik",
+            "attempted": "{count, plural, one {# har försökt} other {# har försökt}}",
+            "solved": "{count, plural, one {# har löst} other {# har löst}}",
+            "noAttempts": "Ingen har försökt än",
+            "typical": "~{time}",
+            "typicalLabel": "Typisk tid till 100 poäng: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} h",
+            "hoursMinutes": "{hours} h {minutes} min",
+            "attemptedTitle": "Har försökt",
+            "solvedTitle": "Har löst (100 poäng)",
+            "typicalTitle": "Typisk tid",
+            "typicalUnknown": "För få tidsmätta lösningar hittills",
+            "typicalHelp": "Mediantid till 100 poäng, räknat från nedladdning av data, öppning i Colab eller omgångens start."
+        },
+        "progressStatus": {
+            "SOLVED": "Löst",
+            "IMPROVABLE": "Kan förbättras",
+            "ATTEMPTED": "Försökt",
+            "UNATTEMPTED": "Ej försökt"
+        },
         "submissions": "Inlämningar",
         "solved": "löst",
         "average": "genomsnitt",
@@ -430,6 +629,17 @@
         "actions": "Åtgärder",
         "details": "Detaljer",
         "evaluating": "Utvärderar...",
+        "queue": {
+            "position": "Plats {position} i kön",
+            "positionWithWait": "Plats {position} i kön · {wait}",
+            "newSubmission": "Utvärderingskö: {wait}",
+            "newSubmissionWaiting": "Utvärderingskö: {count, plural, one {# inlämning väntar} other {# inlämningar väntar}}",
+            "wait": {
+                "seconds": "ungefär {count, plural, one {# sekund} other {# sekunder}}",
+                "minutes": "ungefär {count, plural, one {# minut} other {# minuter}}",
+                "overHour": "över en timme"
+            }
+        },
         "files": "Filer",
         "downloadFiles": "Ladda ner problemfiler",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Ansluter den här uppgiften…",
             "creatingNotebook": "Skapar din privata notebook…",
             "openingColab": "Öppnar Google Colab…",
-            "googleAccountHint": "Google kan be dig välja ett konto första gången.",
-            "configurationUnavailable": "Öppning med ett klick är tillfälligt otillgänglig. Använd det manuella alternativet nedan.",
+            "googleAccountHint": "Google kan be dig välja ett konto.",
+            "configurationUnavailable": "Det går tillfälligt inte att öppna via Drive. Använd den tillfälliga koden nedan.",
             "privacyNote": "MLCompete har bara åtkomst till den notebook som tjänsten skapar i ditt Google Drive, inte till dina andra filer.",
             "manualTitle": "Öppnas den inte? Använd en tillfällig kod",
             "manualDescription": "Skapa koden här, öppna den offentliga notebooken och ange koden när den första cellen ber om den.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Lämna in lösning",
         "submitSolutionsRemaining": "Inlämningar kvar {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Inlämningen stänger kl. {time}, rumänsk tid.",
+            "closed": "Inlämningen stängde kl. {time}, rumänsk tid. Inga lösningar tas emot under omgångens sista fem minuter."
+        },
         "submitSolutionDesc": "Ladda upp resultatfilen manuellt. Du kan också bifoga källkoden.",
         "submitSolutionAndSourceCodeDesc": "Ladda upp resultatfilen och källkoden manuellt.",
         "submissionFile": "Inlämningsfil",
@@ -490,12 +704,38 @@
         "fileSelected": "Fil vald!",
         "clickToUpload": "Klicka för att ladda upp",
         "dragAndDrop": "eller dra och släpp",
-        "fileTypes": "CSV, ZIP, etc. (MAX. 100MB)",
+        "fileTypes": "CSV, ZIP m.fl. (MAX. 100 MB)",
         "sourceFileTypes": "Arkiv, notebook eller kodfil",
         "uploadSizeLimit": "Max 100 MB totalt",
         "loginToSubmit": "Logga in för att ladda upp en inlämning.",
         "loginForUpload": "Logga in för att ladda upp",
         "uploadAndEvaluate": "Skicka för utvärdering",
+        "precheck": {
+            "checking": "Kontrollerar filen…",
+            "title": "Vi hittade problem i filen",
+            "hint": "Åtgärda dem och välj filen igen. Om du är säker på att den är korrekt kan du ändå skicka in den.",
+            "submitAnyway": "Skicka in ändå",
+            "issues": {
+                "spreadsheet": "Det här ser ut som en Excel-fil. Spara tabellen som CSV, till exempel med df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Filen är inte sparad som UTF-8. Spara den som ”CSV UTF-8” eller skriv den med pandas.",
+                "notZip": "Filen är inte ett ZIP-arkiv.",
+                "notNpy": "Filen är inte en NumPy .npy-fil. Spara den med np.save('submission.npy', predictions).",
+                "invalidJson": "Filen är inte giltig JSON.",
+                "noRows": "Filen har inga rader med prediktioner.",
+                "semicolonDelimiter": "Kolumnerna är separerade med ”;” eller tabbar. Använd kommatecken, till exempel med df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Första raden innehåller värden, inte kolumnnamn. Lägg till rubrikraden.",
+                "indexColumn": "Första kolumnen ({column}) ser ut som pandas-indexet. Skriv filen med index=False.",
+                "duplicateColumns": "Kolumnen ”{column}” förekommer två gånger.",
+                "raggedRow": "Rad {row} har {actual} värden i stället för {expected}.",
+                "missingIdColumn": "ID-kolumnen ”{column}” saknas.",
+                "duplicateIds": "ID:t {id} förekommer mer än en gång.",
+                "rowCount": "Filen har {actual, plural, one {# prediktionsrad} other {# prediktionsrader}}, men problemet förväntar sig {expected, number}.",
+                "missingIds": "{count, plural, one {# ID från testmängden saknas} other {# ID:n från testmängden saknas}}, till exempel {examples}.",
+                "unknownIds": "{count, plural, one {# ID finns} other {# ID:n finns}} inte i testmängden, till exempel {examples}. Gjorde du prediktioner för train.csv?",
+                "emptyValues": "{count, plural, one {# värde saknas} other {# värden saknas}} (det första på rad {row}).",
+                "wrongExtension": "Problemet förväntar sig en .{expected}-fil, men den valda filen är .{actual}."
+            }
+        },
         "uploading": "Laddar upp...",
         "uploadFailed": "Uppladdning misslyckades",
         "info": "Info",
@@ -509,6 +749,7 @@
             "reload": "Ladda om sidan"
         },
         "selectionDetails": "Välj upp till {selectionLimit} inlämningar för den slutliga tävlingstopplistan — {selectedSubmissions}/{selectionLimit} valda",
+        "competitionSubmissionAlert": "Glöm inte att välja dina bästa bidrag till tävlingens slutliga topplista!",
         "backToCompetition": "Tillbaka till {competitionName}",
         "competition": "Tävling: {competitionName}",
         "competitionEnded": "Tävlingen avslutad",
@@ -517,7 +758,34 @@
         "of": "av",
         "previousPage": "Föregående sida",
         "nextPage": "Nästa sida",
-        "competitionSubmissionAlert": "Glöm inte att välja dina bästa bidrag till tävlingens slutliga topplista!"
+        "contribution": {
+            "headerAction": "Har du en idé? Föreslå ett problem",
+            "eyebrow": "Bidra till katalogen",
+            "title": "Skapa den utmaning du själv skulle vilja lösa",
+            "description": "Samla problemtext, data, utvärderare och poängmodell i ett privat utkast. Om förslaget godtas krediteras det publicerade problemet dig och visas på din profil.",
+            "reviewNote": "Ditt utkast och din utvärderare förblir privata medan plattformsteamet kontrollerar säkerhet, tydlighet och poängsättning.",
+            "primaryAction": "Påbörja ett problemförslag",
+            "guideAction": "Läs guiden för utvärderare"
+        },
+        "proposeProblem": "Föreslå ett problem",
+        "categoryNames": {
+            "imageClassification": "Bildklassificering",
+            "textClassification": "Textklassificering",
+            "structuredData": "ML med strukturerade data",
+            "imageProcessing": "Bildbehandling",
+            "unsupervisedLearning": "Oövervakad inlärning"
+        },
+        "quickActions": {
+            "label": "Åtgärder för problemet",
+            "download": "Ladda ner",
+            "submit": "Skicka in",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Börja här",
+            "description": "Lätta problem som passar bra för din första inlämning.",
+            "viewAll": "Alla lätta problem"
+        }
     },
     "difficulty": {
         "easy": "Lätt",
@@ -575,6 +843,22 @@
             "noDataDescription": "Det finns inga länder med deltagare ännu",
             "errorTitle": "Kunde inte ladda rankningar",
             "errorMessage": "Kunde inte ladda landsrankningar. Försök igen."
+        },
+        "rating": "Rating",
+        "sortByRating": "Sortera efter rating",
+        "sortByScore": "Sortera efter poäng",
+        "scope": {
+            "ariaLabel": "Topplistans period",
+            "all": "Genom tiderna",
+            "season": "Säsong {season}",
+            "seasonHint": "Poäng som tjänats in sedan 1 september, enligt samma regler som topplistan genom tiderna."
+        },
+        "seasonSection": {
+            "title": "Topplista för säsong {season}",
+            "institutionDescription": "Skolans elever, efter poäng som tjänats in sedan 1 september.",
+            "countyDescription": "Elever från det här länet, efter poäng som tjänats in sedan 1 september.",
+            "empty": "Ingen här har några poäng den här säsongen än.",
+            "error": "Vi kunde inte ladda säsongens topplista."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Privat profil",
         "privateDescription": "Denna användare har ställt in sin profil som privat. Du kan endast se offentliga profiler.",
         "viewLeaderboardCta": "Visa topplista",
-        "goHome": "Gå till startsidan"
+        "goHome": "Gå till startsidan",
+        "publishedProblems": {
+            "eyebrow": "Problemförfattare",
+            "title": "Publicerade problem",
+            "description": "Offentliga problem som krediteras den här författaren på MLCompete.",
+            "count": "{count, plural, =0 {Inga publicerade problem} =1 {# publicerat problem} other {# publicerade problem}}",
+            "countUnavailable": "Antal ej tillgängligt",
+            "listLabel": "Problem publicerade av den här författaren",
+            "openProblem": "Öppna {title}",
+            "emptyTitle": "Inga publicerade problem än",
+            "emptyDescription": "Problem som tillskrivs den här författaren listas här när de har blivit offentliga.",
+            "errorTitle": "Publicerade problem kunde inte laddas",
+            "errorDescription": "Profilen är fortfarande tillgänglig. Försök ladda problemlistan igen.",
+            "retry": "Försök igen"
+        },
+        "metadataFallbackDescription": "Användarprofil på MLCompete."
     },
     "settings": {
         "title": "Inställningar",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Gör din e-post synlig för andra användare",
         "publicName": "Offentligt namn",
         "publicNameDesc": "Gör ditt för- och efternamn synligt för andra användare",
+        "practice": {
+            "title": "Din övningsrytm",
+            "description": "En veckosammanfattning via e-post, sammanfattningen efter varje omgång och sviten som du följer i panelen ”I dag”.",
+            "loading": "Laddar…",
+            "loadError": "Vi kunde inte ladda dina inställningar. Ladda om sidan.",
+            "digestLabel": "Veckosammanfattning via e-post",
+            "digestDescription": "På söndagseftermiddagar: nya problem, omgångarna under de kommande två veckorna och dina framsteg. Stäng av den när som helst, här eller via länken i e-postmeddelandet.",
+            "digestUnavailable": "Veckosammanfattningen är inte tillgänglig just nu.",
+            "digestUnder16": "Om du är under 16 år ska du bara aktivera den med en förälders samtycke.",
+            "recapLabel": "Sammanfattning via e-post efter varje omgång",
+            "recapDescription": "När resultaten från en omgång du deltog i är slutgiltiga får du ett e-postmeddelande med din placering och poäng, din ratingförändring och länkar till omgångens sida, med den slutliga topplistan och problemen. Stäng av det när som helst, här eller via länken i e-postmeddelandet.",
+            "streakLabel": "Hur din svit räknas",
+            "streakDescription": "Dagar i rad med minst en utvärderad inlämning, eller veckor i rad, måndag till söndag, med minst en.",
+            "streak": {
+                "DAILY": {
+                    "label": "Daglig",
+                    "hint": "En inlämning varje dag"
+                },
+                "WEEKLY": {
+                    "label": "Veckovis",
+                    "hint": "Ett problem i veckan"
+                }
+            },
+            "saving": "Sparar…",
+            "saved": "Sparat.",
+            "saveError": "Det gick inte att spara. Försök igen."
+        },
+        "emailVisibility": {
+            "title": "E-post på din profil",
+            "description": "Din e-postadress är som standard dold för andra användare. Aktivera detta endast om du vill att personer som öppnar din profil ska se en kontaktadress.",
+            "switchLabel": "Visa en e-postadress på min profil",
+            "switchDescription": "Avstängt som standard. Du kan stänga av det när som helst.",
+            "chooseLabel": "Vilken adress ska andra se?",
+            "accountOption": "Mitt kontos e-postadress",
+            "accountOptionHint": "Adressen du loggar in med: {email}",
+            "customOption": "En annan adress",
+            "customLabel": "Kontaktadress",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "Vi skickar en bekräftelselänk till den här adressen. Den visas först när den har bekräftats från den inkorgen.",
+            "invalidAddress": "Ange en giltig e-postadress på högst 254 tecken.",
+            "save": "Spara synlighet för e-post",
+            "saving": "Sparar...",
+            "saved": "Sparat",
+            "statusHidden": "Dold. Andra användare ser ingen e-postadress på din profil.",
+            "statusShown": "Synlig på din profil: {email}",
+            "statusPending": "Väntar på bekräftelse. Vi skickade en länk till {email}; inget visas förrän adressen har bekräftats.",
+            "enabledSince": "Aktiverad sedan {date}",
+            "resend": "Skicka länken igen",
+            "resent": "Vi har skickat en ny bekräftelselänk.",
+            "tooSoon": "Vänta en minut innan du skickar ett nytt e-postmeddelande.",
+            "saveError": "Det gick inte att spara synligheten för din e-post. Försök igen."
+        },
         "consentGeneralAnouncements": "Allmänna meddelanden",
         "consentGeneralAnouncementsDesc": "Få e-postaviseringar för allmänna plattformsmeddelanden",
         "consentOlympiadAnouncements": "Olympiad-meddelanden",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Uppdatera integritetsinställningar",
         "appearanceSettings": "Utseende",
         "appearanceSettingsDesc": "Anpassa plattformens utseende och beteende.",
+        "appearanceMenuLabel": "Utseendeinställningar",
+        "interfaceStyleLabel": "Plattformens stil",
+        "interfaceStyleDescription": "Välj den visuella stil som används i hela MLCompete. Ditt val sparas i ditt konto och följer med dig till alla enheter.",
+        "oniaV2Name": "ONIA v2 · Standard",
+        "oniaV2Description": "Den nuvarande stilen, inspirerad av ett tävlingshäfte, med skarp geometri och kraftfulla violetta accenter.",
+        "oniaV1Name": "ONIA v1 · Klassisk",
+        "oniaV1Description": "Den välbekanta stilen från före omdesignen 2026, med rundade ytor och blåvioletta accenter.",
+        "colorModeLabel": "Färgläge",
+        "colorModeDescription": "Välj hur ljusa och mörka färger tillämpas. Nuvarande läge: {mode}",
+        "appearanceSaving": "Sparar valet i ditt konto…",
+        "appearanceSaved": "Sparat i ditt konto. Det här utseendet används även på dina andra enheter.",
+        "appearanceSaveError": "Vi kunde inte spara valet. Ditt senast sparade utseende har återställts.",
         "themeLabel": "Tema",
         "themeDesc": "Välj ditt föredragna tema. Nuvarande tema: {theme}",
         "themeLight": "Ljust",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Förslag:",
         "usernameInvalid": "Användarnamnet får bara innehålla små bokstäver, siffror och bindestreck. Förslag: {suggestion}",
         "clearCountry": "Rensa land",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Ta bort avataren?",
+        "removeAvatarDescription": "Din nuvarande avatar tas bort. Du kan ladda upp en annan bild när som helst.",
+        "removeAvatarConfirm": "Ta bort avatar",
+        "unsavedChangesTitle": "Vill du slänga osparade ändringar?",
+        "unsavedChangesDescription": "Ändringarna i den här delen av inställningarna har inte sparats.",
+        "keepEditing": "Fortsätt redigera",
+        "discardChanges": "Släng ändringar",
+        "avatarZoom": "Förstoring",
+        "avatarPreview": "Förhandsvisning av avatar",
+        "avatarPosition": "Placera bilden",
+        "avatarMoveUp": "Flytta bilden uppåt",
+        "avatarMoveDown": "Flytta bilden nedåt",
+        "avatarMoveLeft": "Flytta bilden åt vänster",
+        "avatarMoveRight": "Flytta bilden åt höger",
+        "avatarResetPosition": "Återställ position",
+        "avatarInvalidType": "Välj en bild i PNG-, JPG- eller WebP-format.",
+        "avatarTooLarge": "Bilden får vara högst {size} MB.",
+        "avatarLoadError": "Bilden kunde inte läsas in. Välj en annan fil."
     },
     "auth": {
         "signingIn": "Loggar in dig",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Åtkomst inaktiverad",
         "accessDisabledDesc": "Din åtkomst till {competition} har inaktiverats.",
         "accessDisabledMessage": "{name}, ditt konto är markerat som inaktiverat för denna tävling. Om du tror att detta är ett fel, kontakta arrangörerna.",
+        "unsubscribe": {
+            "title": "Avsluta prenumeration",
+            "description": "Bekräfta att du inte längre vill få dessa e-postmeddelanden.",
+            "question": "Vill du sluta få {topic}?",
+            "questionUnknown": "Vill du sluta få dessa e-postmeddelanden?",
+            "topic": {
+                "DIGEST": "veckosammanfattningen",
+                "GENERAL": "allmänna meddelanden från MLCompete",
+                "OLYMPIAD": "meddelanden om olympiaden",
+                "RECAP": "sammanfattningarna via e-post efter omgångar",
+                "ALL": "nyhetsbrev från MLCompete"
+            },
+            "serviceNote": "Du får fortfarande e-post om ditt konto och påminnelser om omgångar du har anmält dig till.",
+            "confirm": "Ja, avregistrera mig",
+            "working": "Avregistrerar…",
+            "keep": "Nej, behåll dem",
+            "invalid": "Länken fungerar inte längre: den kan ha gått ut eller bara kopierats delvis. Du kan stänga av e-postutskicken i dina inställningar när du har loggat in.",
+            "error": "Vi kunde inte slutföra avregistreringen. Försök igen om några minuter.",
+            "settings": "Gå till inställningar"
+        },
         "unsubscribeSuccess": {
             "title": "Avregistrerad",
             "description": "Du har nu avregistrerats från vår e-postlista.",
             "message": "Vi beklagar att du lämnar oss. Du kan när som helst börja prenumerera igen via dina profilinställningar.",
             "goHome": "Till startsidan"
+        },
+        "signInPage": {
+            "eyebrow": "Säker åtkomst",
+            "title": "Logga in",
+            "description": "Logga in säkert och fortsätt precis där du slutade på plattformen.",
+            "secureTitle": "En inloggning. Hela din läranderesa.",
+            "secureDescription": "Dina problem, tävlingar och framsteg är kopplade till samma konto.",
+            "errorTitle": "Inloggningen kunde inte slutföras",
+            "errorDescription": "Anslutningen till identitetsleverantören avbröts. Det är säkert att försöka igen.",
+            "deniedDescription": "Åtkomsten avbröts eller nekades. Försök igen när du är redo.",
+            "noProviderTitle": "Inloggningstjänsten är inte tillgänglig",
+            "noProviderDescription": "Ingen autentiseringsleverantör är konfigurerad just nu. Försök igen om en liten stund.",
+            "destination": "Efter inloggning"
+        },
+        "signOutPage": {
+            "eyebrow": "Session",
+            "description": "Vi avslutar både den lokala sessionen och sessionen hos identitetsleverantören.",
+            "inProgress": "Loggar ut dig",
+            "inProgressDescription": "Du skickas tryggt tillbaka till plattformens startsida.",
+            "errorTitle": "Utloggningen kunde inte slutföras",
+            "errorDescription": "Sessionen avslutades inte helt. Försök igen för att vara säker på att du är utloggad."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Rang {rank}: {username} med {score} poäng",
         "currentLanguage": "Nuvarande språk: {language}",
         "languageOptions": "Språkalternativ",
-        "highlightedCompetition": "Framhävd tävling"
+        "highlightedCompetition": "Framhävd tävling",
+        "bestScoreLabel": "Din bästa poäng: {score}",
+        "bestScoreNone": "Din bästa poäng: inte försökt än"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Det uppstod ett problem med din inlämning",
         "uploadSuccess": "Inlämning uppladdad framgångsrikt.",
         "uploadError": "Fel vid uppladdning av inlämning.",
+        "sebRequired": "Den här tävlingen kräver Safe Exam Browser. Ladda ner SEB-konfigurationsfilen och skicka in från SEB.",
+        "sebVerificationFailed": "Verifieringen av Safe Exam Browser misslyckades. Kontrollera att du använder rätt SEB-konfiguration för den här tävlingen.",
         "close": "Stäng",
         "submissionId": "Inlämnings-ID",
         "submittedAt": "Inlämnad"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Ladda ner inlämning",
         "downloadSource": "Ladda ner källkod",
         "evaluationMessage": "Utvärderingsmeddelande",
+        "hints": {
+            "title": "Vad det betyder och hur du åtgärdar det",
+            "indexColumn": "Filen innehåller pandas-indexet (”Unnamed: 0”). Skriv den med index=False.",
+            "missingColumn": "Utvärderaren hittar inte kolumnen ”{column}”. Kontrollera kolumnnamnen i problemtexten eller i exempelfilen.",
+            "emptyFile": "Utvärderaren hittade inga prediktioner i filen. Kontrollera att du sparade prediktionerna innan du laddade upp.",
+            "encoding": "Filen är inte i UTF-8. Spara den som ”CSV UTF-8” eller skriv den med pandas.",
+            "tooLarge": "Filen är för stor. Skicka bara in de kolumner som problemtexten efterfrågar.",
+            "zip": "ZIP-arkivet är tomt eller skadat. Skapa det igen med de filer som problemtexten efterfrågar.",
+            "csvFormat": "Filen kan inte läsas som CSV: vissa rader har ett annat antal kolumner. Kontrollera avgränsaren (kommatecken) och citattecknen.",
+            "nonNumeric": "En kolumn som ska innehålla tal innehåller text. Kontrollera att värdena har rätt format och att inga saknas.",
+            "rowCount": "Antalet prediktioner stämmer inte med testmängden. Skicka in en prediktion per rad i testfilen.",
+            "nan": "Filen innehåller saknade värden (NaN). Fyll i dem innan du skickar in.",
+            "duplicates": "Vissa ID:n förekommer mer än en gång. Behåll en rad per ID.",
+            "timeout": "Utvärderingen tog för lång tid. Försök igen, och om det händer igen kan du fråga i problemets frågesektion."
+        },
         "stdout": "Standardutdata",
         "stderr": "Standardfel",
         "noOutput": "Ingen utdata",
@@ -843,7 +1266,8 @@
         "customize": "Anpassa",
         "savePreferences": "Spara preferenser",
         "privacyPolicy": "Integritetspolicy",
-        "learnMore": "Läs mer om hur vi använder cookies"
+        "learnMore": "Läs mer om hur vi använder cookies",
+        "eyebrow": "MLCompete / Integritet"
     },
     "admin": {
         "userCountry": "Användarland",
@@ -1038,6 +1462,38 @@
             "starts": "Startar",
             "ends": "Slutar"
         },
+        "hybrid": {
+            "entryCheck": "Granska tävlingens deltagarkrav",
+            "format": "Teoriprov + projekt",
+            "theory": "Teoriprov",
+            "project": "Projekt",
+            "theoryReceived": "Dina slutgiltiga svar har tagits emot.",
+            "theoryMissing": "Inga svar skickades in.",
+            "theoryInstructions": "Välj ett svar på varje fråga. Du kan skicka in provet en gång. Dina svar är slutgiltiga när du skickar in dem.",
+            "points": "{value, plural, one {# poäng} other {# poäng}}",
+            "evaluationCriteria": "Bedömningskriterier för projektet",
+            "maximum": "Maxpoäng: {maximum}.",
+            "submitTheory": "Skicka in slutgiltiga svar",
+            "submitting": "Skickar in…",
+            "score": "Poäng: {score} / {maximum}",
+            "projectReceived": "Inskickad fil: {filename}",
+            "projectMissing": "Inget projekt skickades in.",
+            "fileLabel": "Projektfil",
+            "fileHelp": "Ladda upp ditt projekt som en ZIP- eller PDF-fil (högst 20 MiB). Du kan ersätta den tills tävlingen stänger.",
+            "replaceProject": "Ersätt inskickad fil",
+            "uploadProject": "Skicka in projekt",
+            "uploading": "Laddar upp…",
+            "feedback": "Juryns återkoppling",
+            "unavailable": "Arrangörerna har inte publicerat provet och projektbeskrivningen än.",
+            "denied": "Du har för närvarande inte åtkomst till detta material.",
+            "failed": "Begäran kunde inte slutföras. Uppdatera statusen för dina inlämningar och försök igen.",
+            "fileError": "Välj en ZIP- eller PDF-fil som inte är tom, högst 20 MiB.",
+            "conflict": "Statusen för din inlämning har ändrats. Uppdatera den innan du försöker igen."
+        },
+        "scoring": {
+            "visible": "Slutpoäng synliga",
+            "visibleDescription": "Slutpoäng och slutliga topplistor är synliga under hela tävlingen."
+        },
         "details": {
             "join": "Gå med i tävling",
             "joinedBadge": "Ansluten",
@@ -1051,9 +1507,17 @@
             "leaveSuccess": "Du har framgångsrikt lämnat tävlingen",
             "leaveFailed": "Kunde inte lämna tävlingen. Försök igen.",
             "shareCompetition": "Dela tävling",
+            "addToCalendar": "Lägg till i kalendern",
             "linkCopied": "Tävlingslänk kopierad till urklipp",
             "copyFailed": "Kunde inte kopiera länk",
+            "dnsBlocking": {
+                "title": "Internetbegränsningar aktiva",
+                "description": "Den här tävlingen använder DNS-blockering för att begränsa internetåtkomsten till enbart tillåtna webbplatser. Din internetåtkomst är för närvarande begränsad.",
+                "recoveryTitle": "⚠️ Viktigt: återställning av internet",
+                "recoveryDescription": "Om du får problem med internetanslutningen efter att tävlingen har avslutats öppnar du helt enkelt MLCompete Companion-appen igen. Då återställs din vanliga internetåtkomst automatiskt."
+            },
             "tabs": {
+                "hybrid": "Prov och projekt",
                 "description": "Beskrivning",
                 "rules": "Regler",
                 "problems": "Problem",
@@ -1072,9 +1536,12 @@
                 "saveSuccess": "Inspelningslänk sparad",
                 "saveError": "Misslyckades med att spara inspelningslänken"
             },
+            "hybridCountdown": "Mindre än 10 minuter kvar. Kontrollera att du har skickat in ditt prov och ditt projekt.",
             "finishEarly": {
+                "hybridDescription": "Om du avslutar i förtid stängs ditt prov, projektuppladdningen och de praktiska inlämningarna. Kontrollera att du har skickat in allt ditt arbete.",
+                "hybridConfirm": "Avsluta ditt deltagande nu? Du kan se ditt arbete igen när tävlingen är slut.",
                 "title": "Avsluta tävlingen i förtid",
-                "description": "Om du har slutfört alla uppgifter och vill avsluta din -session kan du göra det här. När du väl har avslutat kommer du inte längre att kunna skicka in lösningar eller se uppgifterna förrän tävlingen är slut.",
+                "description": "Om du har slutfört alla uppgifter och vill avsluta din session kan du göra det här. När du väl har avslutat kommer du inte längre att kunna skicka in lösningar eller se uppgifterna förrän tävlingen är slut.",
                 "button": "Avsluta tävlingen i förtid",
                 "confirmTitle": "Avsluta tävlingen i förtid?",
                 "confirmDescription": "Är du säker på att du vill avsluta tävlingen i förtid? Du kommer inte att kunna skicka in fler lösningar eller se uppgifterna förrän tävlingen är över.",
@@ -1086,34 +1553,38 @@
             "timerLabel": "Tid kvar: {days} dagar, {hours} timmar, {minutes} minuter, {seconds} sekunder",
             "timerDays": "d",
             "timerEndsIn": "Slutar om",
+            "countdownAlert": "Mindre än 10 minuter kvar! Glöm inte att välja dina bästa bidrag till tävlingens slutliga topplista!",
+            "finishTabAlert": "Glöm inte att välja dina bästa bidrag till tävlingens slutliga topplista!",
             "problemsRefreshed": "Uppgifterna har uppdaterats",
             "refreshFailed": "Misslyckades med att uppdatera uppgifterna",
             "problemsHiddenTitle": "Dolda uppgifter",
+            "participantFinishedTitle": "Tävlingen avslutad",
             "missingRequiredFieldsMessage": "Du måste fylla i alla obligatoriska fält för att se uppgifterna.",
             "anticheatSessionNotOkMessage": "Det är ett problem med din anti-cheat-session. Se till att den körs korrekt.",
-            "sessionNotOkMessage": "Den aktuella sessionen är inte godkänd för tävlingen. Kontakta den tekniska kommissionen.",
             "competitionFinishedMessage": "Du har valt att avsluta tävlingen i förtid. Problemen kommer att vara tillgängliga igen efter dess avslutande.",
+            "sessionNotOkMessage": "Den aktuella sessionen är inte godkänd för tävlingen. Kontakta den tekniska kommissionen.",
             "refreshProblems": "Uppdatera uppgifter",
             "submissionSelection": {
-                "alert": "Obs! Du måste välja maximalt {count} inlämningar för varje uppgift för att tas med i den slutliga topplistan. Detta val kan göras så många gånger du önskar.",
+                "alert": "Obs! Du måste välja maximalt {count} inlämningar för varje uppgift för att tas med i den slutliga topplistan. Detta val kan göras så många gånger du önskar. Observera att under tävlingens sista 5 minuter kan inga nya inlämningar skickas, och endast redan befintliga inlämningar kan väljas.",
                 "acknowledge": "Jag förstår",
                 "confirmTitle": "Bekräftelse på kännedom",
                 "confirmDescription": "Bekräftar du att du förstår att du måste välja inlämningar manuellt för varje uppgift?",
                 "confirmButton": "Bekräfta",
                 "cancelButton": "Avbryt",
+                "participantId": "Deltagar-ID",
+                "participantIdPlaceholder": "Ange ditt deltagar-ID",
+                "password": "Lösenord för åtkomst till problemen",
+                "passwordPlaceholder": "Ange lösenordet för åtkomst till problemen",
                 "modalTitle": "Verifiera ditt val av bidrag",
                 "modalDescription": "Tävlingen har avslutats. Verifiera att du har valt de bästa bidragen för varje uppgift. Dessa kommer att användas för den slutliga topplistan.",
                 "noSubmissionsSelected": "Inga bidrag valda för den här uppgiften!",
                 "reminderToSelect": "Du kan fortfarande välja {count} bidrag till."
             },
-            "countdownAlert": "Mindre än 10 minuter kvar! Glöm inte att välja dina bästa bidrag till tävlingens slutliga topplista!",
-            "finishTabAlert": "Glöm inte att välja dina bästa bidrag till tävlingens slutliga topplista!",
             "diplomas": {
                 "title": "Diplom",
                 "description": "Ditt deltagarintyg är klart för nedladdning.",
                 "downloadButton": "Ladda ner diplom"
-            },
-            "participantFinishedTitle": "Tävlingen avslutad"
+            }
         },
         "home": {
             "title": "Senaste tävlingar",
@@ -1121,9 +1592,78 @@
             "viewAll": "Visa alla tävlingar"
         }
     },
+    "competitionMode": {
+        "title": "Du deltar i en omgång i tävlingsläge",
+        "badge": "Pågår",
+        "description": "Fram till att omgången är slut är övningsdelen stängd för dig, eftersom du deltar i en omgång som körs i tävlingsläge. När omgången är slut blir allt tillgängligt igen.",
+        "closedLabel": "Stängt för dig fram till dess",
+        "closed": {
+            "problems": "Problem",
+            "path": "ONIA-vägen",
+            "theory": "Teori",
+            "editorials": "Problemlösningar",
+            "articles": "Artiklar"
+        },
+        "open": "Din omgång och tävlingssidan förblir öppna.",
+        "visitor": {
+            "title": "Plattformen är i tävlingsläge",
+            "description": "En omgång pågår i tävlingsläge, och övningsdelen är stängd tills den är slut. När omgången är slut blir allt tillgängligt igen.",
+            "closedLabel": "Stängt fram till dess",
+            "open": "Tävlingssidan förblir öppen."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Tävlingsserie",
+        "metadataDescription": "Följ alla deltävlingar och resultat i {name}.",
+        "modes": {
+            "multiRound": "Flera omgångar",
+            "divisions": "Divisioner"
+        },
+        "tabs": {
+            "overview": "Översikt",
+            "children": "Omgångar och divisioner",
+            "combined": "Sammanlagd topplista"
+        },
+        "period": "Total tidsperiod",
+        "periodHint": "Beräknas automatiskt från den tidigaste starten till det senaste slutet bland deltävlingarna.",
+        "starts": "Startar",
+        "ends": "Slutar",
+        "events": "{count, plural, one {# deltävling} other {# deltävlingar}}",
+        "problems": "{count, plural, one {# problem} other {# problem}}",
+        "roundLabel": "Omgång {number}",
+        "divisionLabel": "Division {number}",
+        "childrenTitle": "Tävlingsschema",
+        "childrenMultiRoundDescription": "Varje omgång har sitt eget datum och sin egen tid. Öppna den för att anmäla dig, lösa dess problem eller se dess egen topplista.",
+        "childrenDivisionsDescription": "Välj den division som gäller för dig. Varje division har sin egen tävling och topplista.",
+        "viewCompetition": "Öppna tävlingen",
+        "viewLeaderboard": "Visa topplistan",
+        "openSeries": "Öppna tävlingsserien {name}",
+        "combinedTitle": "Sammanlagd topplista",
+        "combinedDescription": "Sammanlagda totaler baserade på de poäng som för närvarande är synliga i varje omgång, uppdelade per omgång och problem.",
+        "childLeaderboardsTitle": "Deltävlingarnas topplistor",
+        "childLeaderboardsDescription": "En snabb översikt över varje deltävling. Öppna tävlingen för att se den fullständiga ställningen.",
+        "rank": "Rang",
+        "participant": "Deltagare",
+        "total": "Totalt",
+        "roundTotals": "Summa per omgång",
+        "problemScores": "Poäng per problem",
+        "noResults": "Inga resultat har publicerats än.",
+        "unavailable": "Den sammanlagda topplistan är inte tillgänglig än.",
+        "errorTitle": "Tävlingsserien kunde inte laddas",
+        "errorDescription": "Serien kan vara tillfälligt otillgänglig. Försök igen.",
+        "retry": "Försök igen",
+        "loading": "Laddar tävlingsserien",
+        "childBanner": {
+            "round": "Omgång {number}",
+            "division": "Division {number}",
+            "backToSeries": "Tillbaka till {name}"
+        }
+    },
     "roadmap": {
-        "title": "Lärandeväg",
-        "description": "Stegen du bör följa för att förbereda dig för maskininlärningstävlingar"
+        "title": "Din väg till ONIA",
+        "description": "Ett dokument från ONIA-vägens bibliotek: kursplanen, kurser, handledningar, problemlösningar och material från landslaget.",
+        "lessonDescription": "En lektion från MLCompetes studieplan för olympiaden i artificiell intelligens.",
+        "lessonKeywords": "maskininlärning, artificiell intelligens, AI-olympiad, studieplan"
     },
     "myQuestions": {
         "title": "Mina frågor",
@@ -1184,6 +1724,15 @@
                 "lastName": "Efternamn",
                 "bio": "Bio / Om mig",
                 "location": "Plats"
+            },
+            "validation": {
+                "required": "Fyll i fältet ”{field}”.",
+                "usernameTooShort": "Användarnamnet måste innehålla minst {min, plural, one {# tecken} other {# tecken}}.",
+                "usernameTooLong": "Användarnamnet får innehålla högst {max, plural, one {# tecken} other {# tecken}}.",
+                "firstNameTooLong": "Förnamnet får innehålla högst {max, plural, one {# tecken} other {# tecken}}.",
+                "lastNameTooLong": "Efternamnet får innehålla högst {max, plural, one {# tecken} other {# tecken}}.",
+                "bioTooLong": "Om mig-texten får innehålla högst {max, plural, one {# tecken} other {# tecken}}.",
+                "locationTooLong": "Platsen får innehålla högst {max, plural, one {# tecken} other {# tecken}}."
             }
         },
         "institutionSelection": {
@@ -1220,7 +1769,37 @@
                 "liceu": "Gymnasium",
                 "facultate": "Universitet"
             }
-        }
+        },
+        "completeSubtitle": "Allt är klart. Lös ett problem för att få dina första poäng.",
+        "solveFirstProblem": "Lös ditt första problem",
+        "continueWithProblem": "Fortsätt med det här problemet",
+        "paths": {
+            "title": "Hur vill du börja?",
+            "subtitle": "Välj den väg som passar dig. De andra finns kvar ett klick bort, på startsidan.",
+            "opensInNewTab": "(öppnas i en ny flik)",
+            "BEGINNER": {
+                "title": "Nybörjare",
+                "description": "Du har inte tränat någon modell än. Problem 0 guidar dig steg för steg, i Google Colab, till dina första poäng."
+            },
+            "INTERMEDIATE": {
+                "title": "Medelnivå",
+                "description": "Du har löst problem inom maskininlärning tidigare. Öva på problemen från den lokala etappen av ONIA 2026."
+            },
+            "ADVANCED": {
+                "title": "Avancerad",
+                "description": "Du förbereder dig för landslaget eller IOAI. Gå in på den avancerade arenan och repetera teorin i kursplanen."
+            },
+            "links": {
+                "firstProblem": "Börja med Problem 0",
+                "easyProblems": "Lös ett lätt problem",
+                "academyPython": "Ny på Python? Börja med Academia AI",
+                "oniaLocalSet": "Problem från den lokala etappen",
+                "learningPlan": "Studieplanen",
+                "advancedArena": "Gå in på den avancerade arenan",
+                "syllabus": "ONIA:s kursplan"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Konfiguration"
     },
     "profileCompletion": {
         "incomplete": "Ofullständig",
@@ -1228,6 +1807,7 @@
         "dismissIndicator": "Avvisa påminnelse om profilslutförande"
     },
     "join": {
+        "inviteLinkRequired": "Öppna inbjudningslänken från arrangören för att gå med i tävlingen.",
         "registerFailedInitialMessage": "Registrering misslyckades. Kontrollera dina uppgifter och försök igen.",
         "registerFailedGenericMessage": "Oväntat fel. Försök igen senare.",
         "participantId": "Deltagar-ID",
@@ -1263,52 +1843,52 @@
         "hasSourceCode": "Inkluderar källkod"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Överklaganden",
+        "description": "Välj de problem du vill överklaga och ge en utförlig motivering för vart och ett.",
+        "loading": "Laddar överklaganden",
+        "loadErrorTitle": "Vi kunde inte ladda dina överklaganden",
+        "loadErrorDescription": "Försök igen för att se aktuell status för dina överklaganden.",
+        "retry": "Försök igen",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "Under behandling",
+            "accepted": "Godkänt",
+            "rejected": "Avslaget"
         },
-        "countdownLabel": "Time remaining: {time}",
+        "countdownLabel": "Tid kvar: {time}",
         "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "committeeResponse": "Kommitténs svar",
+        "removeAppealAria": "Ta bort överklagandet för {problem}",
+        "removeProblem": "Ta bort problemet",
+        "reasonLabel": "Skäl för överklagandet",
+        "reasonPlaceholder": "Förklara varför du överklagar det här problemet...",
+        "explanationAria": "Motivering till överklagandet för {problem}",
+        "minimumCharacters": "Minst {minimum} tecken ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 tecken} other {# tecken}}",
+        "completed": "Klar",
+        "submitSuccess": "{count, plural, =1 {Överklagandet har skickats in} other {# överklaganden har skickats in}}",
+        "submitError": "Vi kunde inte skicka in dina överklaganden. Försök igen.",
+        "successTitle": "Överklaganden inskickade",
+        "successDescription": "Vi meddelar dig när kommittén har svarat.",
+        "problemsTitle": "Problem",
+        "selectAll": "Välj alla ({count})",
+        "draftsTitle": "{count, plural, =1 {1 överklagande att skicka in} other {# överklaganden att skicka in}}",
+        "selectPrompt": "Välj ett eller flera problem ovan för att börja.",
+        "allAppealed": "Du har redan överklagat alla tillgängliga problem.",
+        "completedCount": "{completed}/{total} klara",
+        "completedProgress": "{completed} av {total} överklaganden klara",
+        "cancel": "Avbryt",
+        "submitting": "Skickar in...",
+        "submitCount": "{count, plural, =1 {Skicka in överklagandet} other {Skicka in # överklaganden}}",
+        "yourAppeals": "Dina överklaganden",
+        "appealOther": "Överklaga andra problem",
+        "submitAppeal": "Skicka in ett överklagande",
+        "registeredTitle": "Överklagandet har registrerats",
+        "registeredDescription": "Ditt överklagande har registrerats. Detaljerna visas här när det har behandlats.",
+        "expiredDescription": "Tiden för att skicka in överklaganden har gått ut.",
+        "discardTitle": "Vill du slänga de här överklagandena?",
+        "discardDescription": "Dina osparade motiveringar går förlorade om du stänger formuläret.",
+        "continueEditing": "Fortsätt redigera",
+        "discard": "Släng"
     },
     "achievements": {
         "title": "Prestationer",
@@ -1321,7 +1901,7 @@
         "earned": "Intjänade",
         "of": "av",
         "complete": "Komplett",
-        "totalXp": "Total XP",
+        "totalXp": "Totalt XP",
         "dayStreak": "Dagssvit",
         "bestStreak": "Bästa",
         "rarityDistribution": "Sällsynthetsfördelning",
@@ -1339,8 +1919,8 @@
         "problemSolving": "Problemlösning",
         "competition": "Tävling",
         "engagement": "Engagemang",
-        "social": "Social",
-        "special": "Special",
+        "social": "Socialt",
+        "special": "Speciellt",
         "noAchievements": "Inga prestationer i denna kategori ännu.",
         "almostThere": "Nästan där!",
         "unlocked": "Upplåst",
@@ -1404,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Första stegen",
+            "FIRST_UPSOLVE": "Andra andningen",
+            "FIRST_EDITORIAL_READ": "Lär av de bästa",
+            "FIRST_SIMULATION": "Generalrepetition",
             "SOLVE_10": "Komma igång",
             "SOLVE_50": "Problemjägare",
             "SOLVE_100": "Hundraklubben",
@@ -1436,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Kunskapsbyggare",
             "ARTICLE_AUTHOR_25": "Gemenskapens kunskapsbärare",
             "FIRST_EDITORIAL": "Problemförklarare",
-            "EDITORIAL_AUTHOR_10": "Mentor för problemlösningar"
+            "EDITORIAL_AUTHOR_10": "Mentor för problemlösningar",
+            "THEORY_STREAK_7": "Teorivecka"
         },
         "descriptions": {
             "FIRST_SOLVE": "Lös ditt första problem",
+            "FIRST_UPSOLVE": "Lös ett problem från en omgång efter att omgången har avslutats",
+            "FIRST_EDITORIAL_READ": "Läs din första problemlösning",
+            "FIRST_SIMULATION": "Slutför en simulering av en tidigare omgång med minst en inlämning",
             "SOLVE_10": "Lös 10 problem",
             "SOLVE_50": "Lös 50 problem",
             "SOLVE_100": "Lös 100 problem",
@@ -1472,14 +2059,15 @@
             "ARTICLE_AUTHOR_10": "Bli krediterad i 10 publicerade artiklar",
             "ARTICLE_AUTHOR_25": "Bli krediterad i 25 publicerade artiklar",
             "FIRST_EDITORIAL": "Bli krediterad i din första publicerade problemlösning",
-            "EDITORIAL_AUTHOR_10": "Bli krediterad i 10 publicerade problemlösningar"
+            "EDITORIAL_AUTHOR_10": "Bli krediterad i 10 publicerade problemlösningar",
+            "THEORY_STREAK_7": "Slutför det dagliga teoriquizet 7 dagar i rad"
         },
         "categories": {
             "PROBLEM_SOLVING": "Problemlösning",
             "COMPETITION": "Tävling",
             "ENGAGEMENT": "Engagemang",
-            "SOCIAL": "Social",
-            "SPECIAL": "Special"
+            "SOCIAL": "Socialt",
+            "SPECIAL": "Speciellt"
         },
         "rarities": {
             "COMMON": "Vanlig",
@@ -1492,7 +2080,7 @@
     "level": {
         "level": "Nivå",
         "levelProgress": "Nivåframsteg",
-        "totalXp": "Total XP",
+        "totalXp": "Totalt XP",
         "xpProgress": "{current} / {needed} XP",
         "xpProgressShort": "{current}/{needed}",
         "progressPercent": "{percent}% till nästa nivå",
@@ -1533,7 +2121,13 @@
             "EXPERT": "Nivå 21-30: Bemästrar grunderna",
             "MASTER": "Nivå 31-40: Uppnår excellens",
             "LEGEND": "Nivå 41-50: Legendarisk status"
-        }
+        },
+        "levelTier": "Nivå {level} • {tier}",
+        "totalXpValue": "Totalt XP: {xp}",
+        "progressValue": "Framsteg: {current} / {needed} XP",
+        "toNextLevel": "{percent} till nivå {level}",
+        "totalXpMaxLevel": "{xp} XP • Maxnivå",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filter",
@@ -1564,7 +2158,33 @@
         "noResultsDescription": "Försök justera dina filter eller sökfråga",
         "resultsCount": "{count, plural, =0 {Inga problem} =1 {1 problem} other {# problem}}",
         "problemsCount": "{count, plural, =1 {problem} other {problem}}",
-        "applyingFilters": "Tillämpar filter..."
+        "applyingFilters": "Tillämpar filter...",
+        "status": "Status",
+        "statusOptions": {
+            "all": "Alla problem",
+            "solved": "Lösta",
+            "improvable": "Kan förbättras",
+            "attempted": "Försökta, inga poäng",
+            "unattempted": "Ej försökta"
+        },
+        "statusHint": "Löst betyder 100 poäng. Kan förbättras: du har under 100 poäng.",
+        "sources": "Källa",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – lokal etapp",
+            "ONIA_COUNTY": "ONIA – länsetapp",
+            "ONIA_NATIONAL": "ONIA – nationell etapp",
+            "LOT": "Landslaget (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Sortera",
+        "sortOptions": {
+            "recommended": "Rekommenderade",
+            "easiest": "Lättaste",
+            "mostSolved": "Mest lösta",
+            "newest": "Nyaste",
+            "unattempted": "Ej försökta först"
+        },
+        "skillTags": "Färdigheter"
     },
     "requiredFields": {
         "title": "Obligatoriska fält saknas",
@@ -1586,11 +2206,1853 @@
             "schoolTeacher": "Koordinerande lärare"
         },
         "selectInstitution": "Välj institution",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Kontrollerar obligatorisk information...",
+        "loadErrorTitle": "Vi kunde inte kontrollera den obligatoriska informationen",
+        "loadErrorDescription": "Försök igen innan du fortsätter med den här tävlingen.",
         "success": "Informationen har uppdaterats",
         "error": "Misslyckades med att uppdatera informationen",
         "updateValues": "Uppdatera obligatoriska fält"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Antifusk",
+            "ariaLabel": "Den här tävlingen har antifuskövervakning aktiverad",
+            "tooltipTitle": "Skyddad med antifusk",
+            "tooltipDescription": "Den här tävlingen kräver MLCompete Companion-appen för att övervaka webbläsaraktivitet och processer som körs under deltagandet."
+        },
+        "indicator": {
+            "title": "Antifuskövervakning",
+            "description": "Den här tävlingen använder antifuskövervakning för att säkerställa rent spel. Deltagarna måste installera och köra MLCompete Companion-appen.",
+            "requirements": "Krav",
+            "requirementsList": {
+                "companionApp": "Installera MLCompete Companion-appen",
+                "keepRunning": "Låt appen vara igång under tävlingen",
+                "consent": "Ge ditt samtycke till aktivitetsövervakning"
+            },
+            "monitoringScope": "Övervakningens omfattning",
+            "monitoringScopeList": {
+                "browserUrls": "Aktiva URL:er i webbläsaren (kontrolleras mot en vitlista)",
+                "processes": "Processer som körs (kontrolleras mot en svartlista)",
+                "heartbeat": "Anslutningsstatus (regelbundna livstecken)"
+            },
+            "privacyNote": "Integritetsinformation: Endast URL:er och processnamn samlas in. Inget sidinnehåll, inga tangenttryckningar och inga skärmbilder registreras."
+        },
+        "rules": {
+            "title": "Antifuskregler",
+            "description": "Den här tävlingen skyddas av MLCompetes antifusksystem. Genom att delta godkänner du följande:",
+            "rule1": "Du måste installera och köra MLCompete Companion-appen under hela tävlingen",
+            "rule2": "Din webbläsaraktivitet övervakas mot en vitlista över tillåtna webbplatser",
+            "rule3": "Processer som körs kontrolleras mot en svartlista över förbjudna program",
+            "rule4": "Överträdelser kan leda till automatisk diskvalificering",
+            "rule5": "Att logga ut och in igen under tävlingen kan leda till diskvalificering"
+        },
+        "installModal": {
+            "title": "Companion-appen för antifusk krävs",
+            "description": "Den här tävlingen kräver MLCompete Companion-appen för att säkerställa rent spel. Installera och kör appen innan du går med.",
+            "downloadSection": {
+                "title": "Ladda ner Companion-appen",
+                "description": "Välj ditt operativsystem för att ladda ner installationsprogrammet:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64-bitars)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel och Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64-bitars)",
+                "downloadFor": "Ladda ner för {platform}"
+            },
+            "installSteps": {
+                "title": "Installationssteg",
+                "step1": "Ladda ner installationsprogrammet för ditt operativsystem",
+                "step2": "Kör installationsprogrammet och följ instruktionerna på skärmen",
+                "step3": "Starta MLCompete Companion-appen",
+                "step4": "Logga in med dina MLCompete-inloggningsuppgifter",
+                "step5": "Välj den här tävlingen i listan"
+            },
+            "dataCollection": {
+                "title": "Information om datainsamling",
+                "description": "Companion-appen samlar in följande data under tävlingen:",
+                "urls": "Aktiva URL:er i webbläsaren (för att kontrollera tillåtna webbplatser)",
+                "processes": "Namn på processer som körs (för att upptäcka förbjudna program)",
+                "timestamps": "Tidsstämplar för aktivitet (för att spåra överträdelser)",
+                "privacyNote": "Vi samlar INTE in: sidinnehåll, tangenttryckningar, skärmbilder eller personliga filer."
+            },
+            "consent": {
+                "label": "Jag förstår och godkänner den datainsamling som beskrivs ovan",
+                "privacyLink": "Visa integritetspolicyn"
+            },
+            "buttons": {
+                "cancel": "Avbryt",
+                "confirm": "Jag har installerat och anslutit",
+                "connecting": "Kontrollerar anslutningen..."
+            },
+            "errors": {
+                "notConnected": "Companion-appen hittades inte. Kontrollera att appen körs och är ansluten.",
+                "consentRequired": "Du måste godkänna villkoren för datainsamling för att fortsätta."
+            },
+            "status": {
+                "connected": "Companion-appen är ansluten",
+                "disconnected": "Companion-appen är inte ansluten",
+                "checking": "Kontrollerar anslutningsstatus..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Du har diskvalificerats",
+            "description": "Ditt deltagande i den här tävlingen har avbrutits på grund av en regelöverträdelse.",
+            "competitionLabel": "Tävling",
+            "reasonLabel": "Orsak",
+            "timestampLabel": "Tidpunkt för diskvalificering",
+            "warningMessage": "Du har inte längre åtkomst till tävlingens problem och kan inte skicka in lösningar i den här tävlingen.",
+            "acknowledgeButton": "Jag förstår",
+            "contactSupport": "Om du tror att detta är ett misstag, kontakta tävlingens arrangörer."
+        },
+        "disqualification": {
+            "bannerTitle": "Du är diskvalificerad",
+            "bannerDescription": "Du har diskvalificerats från den här tävlingen. Du kan inte skicka in lösningar medan tävlingen pågår.",
+            "reason": "Orsak",
+            "disqualifiedAt": "Tidpunkt för diskvalificering",
+            "submissionBlocked": "Inlämningar är blockerade eftersom du är diskvalificerad från den här tävlingen."
+        },
+        "statusIndicator": {
+            "connected": "Ansluten",
+            "monitoring": "Övervakar",
+            "interrupted": "Avbruten",
+            "disconnected": "Frånkopplad",
+            "connectedTooltip": "Companion-appen är ansluten och redo att övervaka.",
+            "monitoringTooltip": "Companion-appen övervakar aktivt din aktivitet under tävlingen.",
+            "interruptedTooltip": "Anslutningen till Companion-appen avbröts. Kontrollera att appen körs.",
+            "disconnectedTooltip": "Companion-appen är inte ansluten. Starta appen och logga in."
+        },
+        "companionStatus": {
+            "checking": "Kontrollerar anslutningsstatus...",
+            "connected": "Companion-appen är ansluten",
+            "connectedWithMode": "Companion-appen är ansluten ({mode})",
+            "disconnected": "Companion-appen är inte ansluten",
+            "modeLabel": "Läge",
+            "modes": {
+                "PreJoin": "Före anmälan",
+                "Active": "Aktiv övervakning",
+                "Inactive": "Inaktiv"
+            },
+            "instructions": {
+                "title": "Så här ansluter du:",
+                "step1": "Ladda ner MLCompete Companion-appen",
+                "step2": "Starta appen och logga in",
+                "step3": "Välj den här tävlingen i appen",
+                "refresh": "Kontrollera anslutningen",
+                "checking": "Kontrollerar...",
+                "download": "Ladda ner appen"
+            }
+        },
+        "connectionGate": {
+            "checking": "Kontrollerar anslutningen till Companion-appen...",
+            "retry": "Försök igen",
+            "connected": "Companion-appen är ansluten",
+            "notConnected": {
+                "title": "Companion-appen krävs",
+                "description": "Den här tävlingen kräver att MLCompete Companion-appen körs. Starta appen och logga in för att komma åt tävlingens innehåll.",
+                "steps": {
+                    "title": "För att fortsätta:",
+                    "step1": "Ladda ner och installera MLCompete Companion-appen",
+                    "step2": "Starta appen och logga in med ditt konto",
+                    "step3": "Välj den här tävlingen i appen"
+                },
+                "checkAgain": "Kontrollera anslutningen",
+                "download": "Ladda ner appen",
+                "startSetup": "Starta konfigurationen"
+            },
+            "interrupted": {
+                "title": "Anslutningen avbröts",
+                "description": "Anslutningen till din Companion-app förlorades. Kontrollera att appen körs för att undvika diskvalificering.",
+                "lastSeen": "Senaste livstecken: för {seconds} sekunder sedan",
+                "checkNow": "Kontrollera nu"
+            }
+        },
+        "onboardingGate": {
+            "title": "Konfiguration av säker webbläsare krävs",
+            "sebTitle": "Konfiguration av Safe Exam Browser",
+            "description": "Slutför följande steg för att gå med i {competitionName}.",
+            "sebDescription": "Den här tävlingen kräver Safe Exam Browser (SEB) — en säker webbläsare som förhindrar åtkomst till andra program under provet. Följ stegen nedan för att komma igång.",
+            "setupOnlyTitle": "Slutför konfigurationen av den säkra webbläsaren",
+            "setupOnlyDescription": "Du har lagts till i {competitionName}. Slutför följande steg för att konfigurera Safe Exam Browser och få åtkomst till tävlingens problem.",
+            "cancelButton": "Avbryt",
+            "loading": "Kontrollerar konfigurationsstatus...",
+            "errorLoading": "Det gick inte att kontrollera din konfigurationsstatus. Försök igen.",
+            "retry": "Försök igen",
+            "stepIndicator": {
+                "ariaLabel": "Konfigurationsförlopp",
+                "stepComplete": "{step} - Slutförd",
+                "stepActive": "{step} - Nuvarande steg",
+                "stepPending": "{step} - Väntar"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Ladda ner Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) är en kostnadsfri, säker webbläsare som används för onlineprov. Ladda ner och installera den på din enhet.",
+                    "downloadFor": "Ladda ner för {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64-bitars)",
+                        "macos": "macOS 11 Big Sur eller senare",
+                        "ios": "iOS/iPadOS 12 eller senare"
+                    },
+                    "noLinux": "Safe Exam Browser finns inte för Linux. Använd en enhet med Windows, macOS eller iOS för att delta.",
+                    "confirmButton": "Jag har installerat SEB",
+                    "learnMore": "Läs mer om Safe Exam Browser"
+                },
+                "install": {
+                    "title": "Installera och starta",
+                    "description": "Installera Safe Exam Browser på din enhet och kontrollera att den startar korrekt.",
+                    "confirmButton": "Jag har installerat och startat SEB",
+                    "step1": "Öppna den nedladdade installationsfilen",
+                    "step2": "Följ instruktionerna på skärmen för att slutföra installationen",
+                    "step3": "Starta Safe Exam Browser en gång för att kontrollera att den fungerar"
+                },
+                "sebConfig": {
+                    "title": "Ladda ner tävlingens konfiguration",
+                    "description": "Ladda ner konfigurationsfilen som kopplar Safe Exam Browser till den här tävlingen.",
+                    "downloadButton": "Ladda ner SEB-konfigurationsfilen",
+                    "instructions": "Dubbelklicka på .seb-filen när den har laddats ner. Då öppnas Safe Exam Browser automatiskt med rätt inställningar för den här tävlingen.",
+                    "confirmButton": "Jag har öppnat konfigurationsfilen"
+                },
+                "consent": {
+                    "title": "Godkänn och gå med",
+                    "description": "Läs igenom villkoren för provet och bekräfta för att gå med i tävlingen.",
+                    "sebWarningTitle": "Viktigt — läs noggrant",
+                    "sebWarning1": "När du startar låser Safe Exam Browser skärmen till tävlingssidan. Du kommer inte att kunna växla till andra program.",
+                    "sebWarning2": "Om du stänger eller avslutar Safe Exam Browser under tävlingen diskvalificeras du automatiskt.",
+                    "sebWarning3": "Se till att du har en stabil internetanslutning innan du börjar.",
+                    "sebCheckboxLabel": "Jag förstår att jag diskvalificeras om jag avslutar Safe Exam Browser under tävlingen, och jag godkänner att delta under dessa villkor",
+                    "privacyLink": "Visa integritetspolicyn",
+                    "joinButton": "Gå med i tävlingen",
+                    "joining": "Går med...",
+                    "completeSetupButton": "Slutför konfigurationen",
+                    "completing": "Slutför..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Du måste godkänna villkoren för provet för att fortsätta.",
+                "joinFailed": "Det gick inte att gå med i tävlingen. Försök igen."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Kontrollerar antifuskstatus...",
+            "onboardingRequired": {
+                "title": "Konfiguration av antifusk krävs",
+                "description": "Du måste slutföra konfigurationen av antifusk innan du får åtkomst till problemen i {competitionName}.",
+                "startButton": "Starta konfigurationen"
+            },
+            "connectionLost": {
+                "title": "Anslutningen förlorades",
+                "description": "Anslutningen till din Companion-app förlorades. Kontrollera att appen körs för att undvika diskvalificering.",
+                "lastSeen": "Senaste livstecken: för {seconds} sekunder sedan",
+                "reconnect": "Kontrollera anslutningen"
+            }
+        },
+        "setupRequired": {
+            "title": "Konfiguration krävs",
+            "description": "Du har lagts till i den här tävlingen men måste slutföra konfigurationen av antifusk innan du får åtkomst till problemen.",
+            "completeSetup": "Slutför konfigurationen"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "SEB krävs",
+            "ariaLabel": "Den här tävlingen kräver Safe Exam Browser",
+            "tooltipTitle": "Safe Exam Browser krävs",
+            "tooltipDescription": "Du måste använda Safe Exam Browser för att delta i den här tävlingen."
+        },
+        "download": {
+            "title": "Safe Exam Browser krävs",
+            "description": "Den här tävlingen kräver Safe Exam Browser (SEB) för ett säkert deltagande.",
+            "whatIsSeb": "SEB är en säker webbläsare som förhindrar åtkomst till andra program under tävlingen.",
+            "downloadConfig": "Ladda ner SEB-konfiguration",
+            "downloadConfigDescription": "Ladda ner den här filen och öppna den med SEB för att starta tävlingen.",
+            "installers": {
+                "title": "Installera Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Så deltar du",
+                "step1": "Installera Safe Exam Browser för din plattform",
+                "step2": "Ladda ner tävlingens konfigurationsfil nedan",
+                "step3": "Öppna .seb-filen för att starta SEB i kioskläge",
+                "step4": "Logga in och genomför tävlingen"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Internetbegränsningar",
+        "description": "När du går med i {competitionName} aktiveras internetbegränsningar på din enhet:",
+        "restrictions": {
+            "title": "Begränsad internetåtkomst",
+            "description": "Din internetåtkomst begränsas till webbplatser på vitlistan. Det säkerställer en rättvis tävling genom att förhindra åtkomst till otillåtna resurser."
+        },
+        "blockedCategories": {
+            "title": "Blockerade webbplatskategorier",
+            "item1": "Sociala medier och meddelandeplattformar",
+            "item2": "AI-assistenter och verktyg för kodgenerering",
+            "item3": "Alla andra webbplatser som inte finns på vitlistan"
+        },
+        "automaticRemoval": {
+            "title": "Automatisk borttagning",
+            "description": "Begränsningarna tas bort automatiskt när tävlingen avslutas eller när du lämnar tävlingen. Din vanliga internetåtkomst återställs då."
+        },
+        "cancel": "Avbryt",
+        "acceptAndJoin": "Godkänn och gå med"
+    },
+    "problemProposals": {
+        "eyebrow": "Problemlabb",
+        "title": "Gör en stark idé till nästa utmaning",
+        "description": "Bygg ett komplett problemförslag, testa dess utvärderare i en isolerad valideringskörning och skicka ett granskat paket till plattformsteamet.",
+        "newProposal": "Nytt problemförslag",
+        "evaluatorGuide": "Guide för utvärderare",
+        "untitled": "Namnlöst problem",
+        "noSummary": "Lägg till en kort sammanfattning som förklarar utmaningen.",
+        "updated": "Uppdaterad {date}",
+        "stats": {
+            "total": "Totalt",
+            "inReview": "Under granskning",
+            "needsWork": "Behöver ändras"
+        },
+        "safety": {
+            "title": "Privat tills en administratör godkänner det",
+            "description": "Facit, utvärderarkod och valideringsinlämningar är bara tillgängliga för granskare. Ett godkännande importerar ett problemutkast till administrationspanelen och publicerar det aldrig automatiskt."
+        },
+        "library": {
+            "title": "Dina förslag",
+            "description": "Fortsätt med ett utkast, kör validering eller svara på granskarnas återkoppling."
+        },
+        "empty": {
+            "title": "Ditt första problem kan börja här",
+            "description": "Samla idén, problemtexten, filerna, utvärderaren och poängmodellen. Du kan spara ett privat utkast innan allt är klart.",
+            "action": "Påbörja ett förslag"
+        },
+        "readiness": {
+            "label": "Hur färdigt förslaget är"
+        },
+        "difficulty": {
+            "EASY": "Lätt",
+            "MEDIUM": "Medel",
+            "HARD": "Svår"
+        },
+        "status": {
+            "DRAFT": "Utkast",
+            "PENDING": "Under granskning",
+            "CHANGES_REQUESTED": "Ändringar begärda",
+            "APPROVED": "Godkänt · väntar på publicering",
+            "REJECTED": "Ej godkänt"
+        },
+        "pagination": {
+            "label": "Sidor med problemförslag",
+            "previous": "Föregående sida",
+            "next": "Nästa sida",
+            "page": "Sida {page} av {pages}"
+        },
+        "access": {
+            "title": "Problemförslag är inte tillgängliga för det här kontot",
+            "description": "Ditt konto har ännu inte åtkomst till deltagarnas arbetsyta för förslag."
+        },
+        "error": {
+            "title": "Dina problemförslag kunde inte laddas",
+            "description": "Arbetsytan för förslag är tillfälligt otillgänglig. Försök igen.",
+            "retry": "Försök igen"
+        },
+        "steps": {
+            "label": "Steg för problemförslag",
+            "idea": {
+                "short": "Idé",
+                "title": "Definiera utmaningen",
+                "description": "Ge granskarna den kortaste korrekta bilden av vad deltagarna kommer att lära sig och ta fram."
+            },
+            "statement": {
+                "short": "Problemtext",
+                "title": "Skriv problemtexten för deltagarna",
+                "description": "Förklara uppgiften, data, förväntad utdata, begränsningar och exempel. Markdown, tabeller, formler och kodblock stöds."
+            },
+            "files": {
+                "short": "Filer",
+                "title": "Sätt ihop granskningspaketet",
+                "description": "Varje fil har en fast roll och synlighet. Privata utvärderingsfiler visas aldrig för deltagarna."
+            },
+            "evaluator": {
+                "short": "Utvärderare",
+                "title": "Validera utvärderarens kontrakt",
+                "description": "Kör utvärderaren mot ditt exempel och ditt facit innan du ber en administratör att granska den."
+            },
+            "scoring": {
+                "short": "Poängsättning",
+                "title": "Gör poängsättningen begriplig",
+                "description": "Namnge varje deluppgift och mätvärde exakt som deltagarna ska se dem i utvärderingsresultaten."
+            },
+            "review": {
+                "short": "Granskning",
+                "title": "Skicka ett komplett och säkert paket",
+                "description": "Åtgärda alla kontroller, lägg till användbart sammanhang för granskarna och skicka sedan in den aktuella versionen."
+            }
+        },
+        "editor": {
+            "back": "Tillbaka till mina förslag",
+            "newEyebrow": "Nytt problemutkast",
+            "editEyebrow": "Redigerar problemförslag",
+            "saving": "Sparar...",
+            "autosavePending": "Automatisk sparning väntar",
+            "savedLocally": "Återställt lokalt",
+            "saved": "Alla ändringar sparade",
+            "save": "Spara utkast",
+            "previous": "Föregående",
+            "next": "Spara och fortsätt",
+            "submit": "Skicka för granskning",
+            "resubmit": "Skicka ändringar på nytt",
+            "cancelReview": "Avbryt granskningen",
+            "inReview": "Granskning pågår",
+            "approved": "Godkänt · väntar på publicering",
+            "reviewLockedTitle": "Granskarna kontrollerar den här versionen.",
+            "reviewLockedDescription": "Förslaget är skrivskyddat medan det står i kön. Avbryt granskningen om du behöver redigera det igen."
+        },
+        "fields": {
+            "title": {
+                "label": "Problemets titel",
+                "placeholder": "En minnesvärd och exakt titel på utmaningen"
+            },
+            "summary": {
+                "label": "Kort sammanfattning",
+                "placeholder": "Vad ska deltagarna bygga, och vad gör utmaningen användbar?",
+                "help": "Detta blir den lättöverskådliga beskrivningen i problemkatalogen."
+            },
+            "difficulty": {
+                "label": "Förväntad svårighetsgrad"
+            },
+            "evaluationType": {
+                "label": "Inlämningsformat",
+                "help": "Välj det format som utvärderaren tar emot från deltagarna."
+            },
+            "statement": {
+                "label": "Problemtext",
+                "placeholder": "Börja med målet och beskriv sedan data, utdata, begränsningar och exempel...",
+                "help": "Håll problemtexten fristående. Valfria nedladdningsbara bilagor hanteras under Filer; klistra aldrig in tillfälliga URL:er för uppladdning eller nedladdning här.",
+                "characters": "{count} tecken"
+            },
+            "author": {
+                "title": "Offentlig författarangivelse",
+                "help": "Exakt det här formatet för förnamn och efternamn visas om förslaget godkänns. Du kan ange problemets ursprungliga författare.",
+                "firstName": "Förnamn",
+                "lastName": "Efternamn",
+                "noEmail": "Författarnamnet är offentligt. Använd ett namn, inte en e-postadress."
+            },
+            "categories": {
+                "label": "Kategorier",
+                "help": "Välj de ämnen som hjälper deltagarna att hitta problemet. Du kan välja upp till 20."
+            },
+            "metricPreference": {
+                "label": "Rangordningsprincip",
+                "help": "Detta styr hur lika eller konkurrerande mätvärden ordnas på topplistor."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Högre mätvärde är bättre",
+            "SMALLER_IS_BETTER": "Lägre mätvärde är bättre",
+            "FASTER_SUBMISSION_IS_BETTER": "Tidigare inlämning avgör vid lika resultat"
+        },
+        "files": {
+            "privacyNotice": "Filer markerade som endast för granskare levereras via privat, tidsbegränsad åtkomst. Ta inte med lösenord, åtkomsttokens, personuppgifter eller tredje parts hemligheter i någon uppladdning.",
+            "reviewersOnly": "Endast granskare",
+            "publicAfterApproval": "Offentlig efter godkännande",
+            "maxSize": "Högst {size}",
+            "choose": "Välj fil",
+            "uploading": "Förbereder säker uppladdning...",
+            "hashing": "Kontrollerar filen {percent}%",
+            "missing": "Ingen fil har laddats upp än.",
+            "tooLarge": "Filen överskrider gränsen på {size}.",
+            "open": "Öppna {name}",
+            "delete": "Ta bort {name}",
+            "statementImages": "Stödfiler är endast nedladdningsbara bilagor. Klistra aldrig in deras tillfälliga URL:er för uppladdning eller nedladdning i problemtexten.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Dataset för deltagare",
+                    "description": "Det dataset eller startarkiv som deltagarna får när problemet publiceras."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Facit",
+                    "description": "De privata förväntade värdena som utvärderaren använder. Ladda upp CSV, TXT, JSON eller ZIP oberoende av deltagarnas inlämningsformat."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Anpassad utvärderare",
+                    "description": "En Python-fil som implementerar det aktuella utvärderarkontraktet."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Exempelinlämning",
+                    "description": "Ett privat valideringsexempel som måste följa det valda inlämningsformatet. Det raderas automatiskt efter granskningen och publiceras aldrig."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Baslinje för Colab",
+                    "description": "En Python-fil solution.py med en funktion main(dataset_path, output_path) som tränar en enkel modell och skriver inlämningsfilen (till exempel submission.csv). När den har godkänts blir den startkoden i varje deltagares Colab-notebook."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Referensinlämning (valfritt)",
+                    "description": "En valfri privat utdata som är känd för att vara korrekt och ger granskarna ytterligare ett sätt att kontrollera poäng och utvärderarens beteende."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Stödfil",
+                    "description": "Valfria nedladdningsbara diagram, dokumentation, licenser eller andra bilagor. De bäddas inte in i problemtexten automatiskt."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Det aktuella kontraktet körs i en isolerad arbetsyta med en tidsgräns på {seconds} sekunder i verklig tid.",
+            "openGuide": "Öppna hela guiden",
+            "validationTitle": "Validering av utvärderaren",
+            "validationDescription": "Plattformen kontrollerar importer, filkompatibilitet, returvärden, deluppgifter, tidsgränser och en referenskörning utan att publicera några filer.",
+            "run": "Kör validering",
+            "retry": "Kör valideringen igen",
+            "running": "Validering pågår",
+            "staleGuidance": "Begäran överskred tidsgränsen för validering eller stämmer inte längre med de sparade filerna. Starta en ny valideringskörning.",
+            "requiredFiles": "Krävs för en körning",
+            "addFiles": "Gå till filer"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Inte validerat än",
+            "QUEUED": "I kö",
+            "RUNNING": "Körs",
+            "PASSED": "Valideringen godkänd",
+            "FAILED": "Valideringen misslyckades",
+            "STALE": "Valideringen är inaktuell"
+        },
+        "scoring": {
+            "subtasksTitle": "Deluppgifter och mätvärden",
+            "subtasksDescription": "Funktionsnamnen förblir subtask1, subtask2 och så vidare. De här etiketterna förklarar deras resultat.",
+            "addSubtask": "Lägg till deluppgift",
+            "defaultSubtask": "Deluppgift {number}",
+            "name": "Deluppgiftens namn",
+            "metric": "Etikett för mätvärde",
+            "metricPlaceholder": "Träffsäkerhet, MAE, F1...",
+            "removeSubtask": "Ta bort deluppgift {number}"
+        },
+        "review": {
+            "feedbackTitle": "Granskarens återkoppling",
+            "cancelChangesTitle": "Stänga den här granskningsbegäran?",
+            "cancelChangesDescription": "Ditt förslag och dina filer behålls, förslaget blir ett vanligt utkast igen och tas bort från den aktiva granskningskön.",
+            "cancelChangesAction": "Avbryt granskningsbegäran",
+            "checklistTitle": "Checklista inför inlämning",
+            "complete": "Klar",
+            "incomplete": "Ofullständig",
+            "status": "Nuvarande status",
+            "ready": "Den här versionen kan skickas in.",
+            "notReady": "Slutför de återstående stegen innan du skickar in.",
+            "noteLabel": "Anteckning till granskarna (valfritt)",
+            "notePlaceholder": "Förklara ovanliga filformat, beslut i utvärderaren eller annat som granskarna bör testa noggrant...",
+            "noteHelp": "Klistra inte in inloggningsuppgifter eller privata länkar. Granskarna får redan kontrollerad åtkomst till privata filer.",
+            "deleteDraftTitle": "Ta bort det här oanvända utkastet",
+            "deleteDraftDescription": "Endast tillgängligt innan förslaget någon gång har skickats in. Utkastet och dess uppladdade filer kan inte återställas.",
+            "deleteDraftAction": "Ta bort utkast",
+            "deleteConfirmTitle": "Ta bort det här problemutkastet permanent?",
+            "deleteConfirmDescription": "Förslaget tas bort och alla uppladdade filer schemaläggs för säker radering. Åtgärden kan inte ångras.",
+            "deleteConfirmCancel": "Behåll utkastet",
+            "deleteConfirmAction": "Ta bort permanent",
+            "acceptedTitle": "Godkänt för problemkatalogen",
+            "publicationPending": "En administratör har nu ett dolt problemutkast att förbereda. Det blir tillgängligt för deltagarna först efter ett separat publiceringssteg; du behöver inte göra något.",
+            "checks": {
+                "idea": {
+                    "title": "Tydlig idé",
+                    "description": "Titeln och sammanfattningen förklarar deltagarnas uppgift."
+                },
+                "statement": {
+                    "title": "Fullständig problemtext",
+                    "description": "Specifikationen för deltagarna är tillräckligt detaljerad för att uppgiften ska kunna lösas."
+                },
+                "files": {
+                    "title": "Obligatoriska filer",
+                    "description": "Dataset, facit, utvärderare och exempelinlämning finns. En referensinlämning är valfri."
+                },
+                "evaluator": {
+                    "title": "Aktuell validering",
+                    "description": "Den senast sparade versionen klarade den isolerade valideringen av utvärderaren."
+                },
+                "scoring": {
+                    "title": "Poängetiketter",
+                    "description": "Varje deluppgift har ett synligt namn och mätvärde."
+                }
+            }
+        },
+        "validation": {
+            "title": "Lägg till en titel med minst 3 tecken.",
+            "summary": "Lägg till en kort sammanfattning med minst 20 tecken.",
+            "statement": "Skriv minst 80 tecken i problemtexten.",
+            "authorFirstName": "Lägg till författarens förnamn.",
+            "authorLastName": "Lägg till författarens efternamn.",
+            "notReady": "Slutför alla kontroller innan du skickar in den här versionen."
+        },
+        "errors": {
+            "save": "Problemutkastet kunde inte sparas.",
+            "upload": "Filen kunde inte laddas upp.",
+            "deleteAsset": "Filen kunde inte tas bort.",
+            "deleteProposal": "Problemutkastet kunde inte tas bort.",
+            "validation": "Valideringen av utvärderaren kunde inte startas.",
+            "action": "Granskningsbegäran kunde inte uppdateras.",
+            "editorParse": "Den visuella redigeraren kunde inte läsa en del av denna Markdown. Byt till Markdown-läge för att rätta den utan att förlora källtexten.",
+            "conflict": "Det finns en nyare version av förslaget. Ladda om den innan du fortsätter så att inget arbete skrivs över.",
+            "forbidden": "Du har inte längre behörighet att redigera det här förslaget.",
+            "pendingLimit": "Du har redan det maximala antalet förslag som väntar på granskning. Vänta på ett beslut eller avbryt en begäran.",
+            "reload": "Ladda om senaste versionen"
+        },
+        "toasts": {
+            "saved": "Problemutkastet har sparats",
+            "fileUploaded": "Filen har laddats upp säkert",
+            "validationStarted": "Valideringen av utvärderaren har startat",
+            "submitted": "Förslaget har skickats för granskning",
+            "cancelled": "Granskningsbegäran avbröts",
+            "deleted": "Problemutkastet har tagits bort"
+        },
+        "guide": {
+            "back": "Tillbaka till problemförslag",
+            "eyebrow": "Utvärderarkontrakt v{version}",
+            "title": "Skriv en utvärderare som granskarna kan lita på",
+            "description": "Använd det publicerade funktionskontraktet och en minimal deterministisk implementation. Valideringskörningen kontrollerar kompatibiliteten i samma begränsade miljö som används vid granskningen.",
+            "contract": {
+                "title": "Obligatoriskt Python-kontrakt",
+                "hash": "Kontraktets fingeravtryck",
+                "entrypoint": "Huvudingångspunkt",
+                "returns": "Returvärde",
+                "subtasks": "Valfria deluppgifter",
+                "routing": "Flagga för manuell routning",
+                "signatures": "Alla indatakombinationer som stöds",
+                "signatureCase": "{number}. Inlämning: {submission}; facit: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "dataframe från CSV, TXT, JSON, NPY eller NPZ",
+                    "ZIP": "uppackad ZIP-katalog"
+                }
+            },
+            "template": {
+                "title": "Startmall",
+                "copy": "Kopiera mallen",
+                "copied": "Kopierad"
+            },
+            "files": {
+                "title": "Bygg ett reproducerbart testpaket",
+                "optional": "Valfritt",
+                "localTest": "Kommando för lokalt test",
+                "dataset": {
+                    "title": "Dataset för deltagare",
+                    "description": "Ladda upp exakt det offentliga dataset eller startarkiv som deltagarna behöver för att lösa uppgiften."
+                },
+                "evaluator": {
+                    "title": "Utvärderarskript",
+                    "description": "Tillhandahåll evaluator.py med en av de fyra signaturer som stöds och det obligatoriska returformatet med fyra värden."
+                },
+                "groundTruth": {
+                    "title": "Facit",
+                    "description": "Använd representativa privata rader med exakt de kolumner och typer som utvärderaren förväntar sig."
+                },
+                "sample": {
+                    "title": "Exempelinlämning",
+                    "description": "Tillhandahåll en privat testinlämning som är känd för att vara korrekt, för validering. Den raderas automatiskt efter granskningen och publiceras aldrig."
+                },
+                "reference": {
+                    "title": "Referensinlämning",
+                    "description": "Du kan också bifoga ytterligare en privat utdata som är känd för att vara korrekt och vars poäng du kan förklara. Den raderas automatiskt efter granskningen."
+                }
+            },
+            "security": {
+                "title": "Utvärderaren är kod, inte en plats för hemligheter",
+                "description": "Valideringen körs utan utgående nätverksåtkomst och med strikta resursgränser. Håll utvärderingen deterministisk och begränsad till de tillhandahållna dataframes och arbetsytan."
+            },
+            "limits": {
+                "title": "Körtidsgränser",
+                "timeout": "Verklig körtid",
+                "seconds": "{count} sekunder",
+                "script": "Utvärderarfil"
+            },
+            "libraries": {
+                "title": "Tillgängliga bibliotek"
+            },
+            "formats": {
+                "title": "Dataformat som stöds"
+            },
+            "start": "Påbörja ett problemförslag"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Dela ytterligare konto- och registreringsuppgifter med {organizer}",
+        "thirdPartyExplanation": "{organizer} är en oberoende tredje part som arrangerar den här tävlingen. Om du samtycker lämnar MLCompete ut följande uppgifter, enbart för att arrangören ska kunna verifiera och hantera ditt deltagande i tävlingen, i den mån de finns i ditt konto eller i din tävlingsanmälan:",
+        "fields": {
+            "email": "E-postadress",
+            "name": "För- och efternamn",
+            "grade": "Årskurs",
+            "institution": "Institution"
+        },
+        "publicIdentityNotice": "Ditt offentliga visningsnamn, användarnamn och din deltagarstatus är synliga för arrangören oavsett ditt val. Det här valet styr endast de ytterligare uppgifterna ovan.",
+        "optionalAndReversible": "Detta är frivilligt och påverkar inte din anmälan. Du kan ändra det senare. Om du stänger av delningen slutar MLCompete att visa dessa ytterligare uppgifter för arrangören framöver, men åtkomst som redan har skett kan inte göras ogjord. Om lokal lag kräver att en förälder eller vårdnadshavare godkänner valet, fråga dem innan du samtycker.",
+        "explicitConsent": "Jag samtycker uttryckligen till att MLCompete lämnar ut dessa ytterligare konto- och registreringsuppgifter till {organizer}.",
+        "settings": {
+            "title": "Delning av uppgifter med arrangören",
+            "controlLabel": "Dela uppgifter",
+            "shared": "Delning på",
+            "notShared": "Delas inte",
+            "saving": "Sparar…",
+            "error": "Ditt val kunde inte sparas. Det har inte ändrats."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Anordna tävlingar",
+            "title": "Anordna en tävling med din gemenskap",
+            "description": "Ansök om kostnadsfritt värdskap, förbered granskade problem och hantera deltagare från en och samma arbetsyta.",
+            "newRequest": "Ansök om kostnadsfritt värdskap",
+            "participants": "deltagare",
+            "noDescription": "Ingen kort beskrivning än.",
+            "updated": "Uppdaterad {date}",
+            "managed": {
+                "title": "Tävlingar du hanterar",
+                "description": "Godkända tävlingar där du styr tävlingsinformation, problem, inbjudningar och deltagare.",
+                "emptyTitle": "Inga hanterade tävlingar än",
+                "emptyDescription": "En godkänd ansökan om värdskap visas här."
+            },
+            "requests": {
+                "title": "Ansökningar om värdskap",
+                "description": "Utkast och ansökningar som just nu granskas av MLCompete-teamet.",
+                "emptyTitle": "Du har inte ansökt om någon tävling",
+                "emptyDescription": "Beskriv evenemanget och dess schema. Det är kostnadsfritt att anordna tävlingar på MLCompete."
+            }
+        },
+        "pagination": {
+            "label": "Sidor i {section}",
+            "page": "Sida {page} av {pages}",
+            "previous": "Föregående",
+            "next": "Nästa"
+        },
+        "status": {
+            "DRAFT": "Utkast",
+            "PENDING": "Under granskning",
+            "CHANGES_REQUESTED": "Ändringar begärda",
+            "APPROVED": "Godkänd",
+            "REJECTED": "Ej godkänd",
+            "CANCELLED": "Avbruten"
+        },
+        "lifecycle": {
+            "UPCOMING": "Kommande",
+            "ONGOING": "Pågående",
+            "ENDED": "Avslutad"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Tävlingen först",
+                "short": "Problem läggs till efter godkännande",
+                "description": "Ansök om tävlingen nu. Efter godkännandet skickar du in varje problem för granskning från arrangörens arbetsyta."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Tävling med problem",
+                "short": "Tävling och problem tillsammans",
+                "description": "Förbered tävlingen och minst ett komplett problemförslag innan du skickar ansökan."
+            }
+        },
+        "requestEditor": {
+            "back": "Tillbaka till mina tävlingar",
+            "newEyebrow": "Ny ansökan om värdskap",
+            "editEyebrow": "Ansökan om värdskap",
+            "untitled": "Namnlös tävling",
+            "feedback": "Granskarens återkoppling",
+            "format": {
+                "title": "Välj hur du vill börja",
+                "description": "Du kan ansöka om enbart tävlingen eller ta med problemförslag för granskning redan från början."
+            },
+            "details": {
+                "title": "Tävlingsinformation"
+            },
+            "settings": {
+                "title": "Schema och inställningar"
+            },
+            "problems": {
+                "title": "Problem",
+                "withProblems": "Minst ett kopplat problem måste skickas in för granskning innan den här ansökan om värdskap kan skickas.",
+                "later": "När ansökan har godkänts lägger du till och skickar in problem från tävlingens arbetsyta.",
+                "add": "Lägg till ett problem",
+                "untitled": "Namnlöst problem",
+                "empty": "Inga problemförslag är kopplade än."
+            },
+            "readiness": {
+                "title": "Redo för granskning",
+                "identity": "Namn och sammanfattning",
+                "schedule": "Framtida schema, högst 180 dagar",
+                "details": "Beskrivning och regler",
+                "problem": "Ett inskickat problem"
+            }
+        },
+        "fields": {
+            "name": "Tävlingens namn",
+            "shortDescription": "Kort beskrivning",
+            "description": "Fullständig beskrivning",
+            "rules": "Regler",
+            "startTime": "Startar",
+            "endTime": "Slutar",
+            "competitionType": "Poängläge",
+            "access": "Åtkomst",
+            "selectionLimit": "Valda inlämningar per problem",
+            "commentsEnabled": "Aktivera diskussion",
+            "commentsEnabledHelp": "Deltagarna kan använda tävlingens diskussionsfunktioner.",
+            "allowPublicQuestions": "Tillåt offentliga frågor",
+            "allowPublicQuestionsHelp": "Godkända frågor kan bli synliga för alla deltagare."
+        },
+        "competitionType": {
+            "CLASSIC": "Klassiskt, slutpoängen döljs till slutet",
+            "CASUAL": "Avslappnat, slutpoängen syns direkt"
+        },
+        "access": {
+            "PRIVATE": "Endast via inbjudan",
+            "PUBLIC": "Offentligt synlig"
+        },
+        "actions": {
+            "save": "Spara utkast",
+            "saveChanges": "Spara ändringar",
+            "cancelReview": "Avbryt granskningen",
+            "manageCompetition": "Hantera tävlingen",
+            "resubmit": "Skicka ändringar på nytt",
+            "submit": "Skicka för granskning",
+            "createDraft": "Skapa utkast",
+            "delete": "Ta bort utkast"
+        },
+        "deleteDialog": {
+            "title": "Ta bort den här ansökan om värdskap?",
+            "description": "Utkastet tas bort permanent. Detta kan inte ångras.",
+            "cancel": "Behåll utkastet",
+            "confirm": "Ta bort"
+        },
+        "validation": {
+            "name": "Ange ett tävlingsnamn med minst 3 tecken.",
+            "schedule": "Välj datum och tid då tävlingen startar och slutar.",
+            "problemRequired": "Skicka först in minst ett kopplat problemförslag.",
+            "notReady": "Fyll i den obligatoriska informationen om tävlingen före granskningen."
+        },
+        "toasts": {
+            "saved": "Ansökan om värdskap har sparats",
+            "cancelled": "Granskningen avbröts",
+            "submitted": "Ansökan om värdskap har skickats in",
+            "deleted": "Utkastet har tagits bort",
+            "competitionSaved": "Tävlingen har uppdaterats"
+        },
+        "errors": {
+            "conflict": "Sidan är inaktuell. Ladda om den innan du gör fler ändringar.",
+            "save": "Ansökan om värdskap kunde inte sparas.",
+            "action": "Granskningsbegäran kunde inte uppdateras.",
+            "delete": "Utkastet kunde inte tas bort.",
+            "hasLibraryImports": "Den här omgången har problem som importerats från biblioteket, och en sådan omgång måste förbli privat. Så länge omgången inte har startat kan du ta bort de importerade problemen på sidan Problem och sedan göra den offentlig."
+        },
+        "clone": {
+            "action": "Klona",
+            "dialogTitle": "Klona ”{name}”?",
+            "dialogDescription": "Kopian får texterna och inställningarna. Den får inte start- och slutdatum, problemen eller deltagarna. Det är en ny ansökan i form av ett utkast: den granskas på nytt innan den kan anordnas.",
+            "confirm": "Klona",
+            "cancel": "Avbryt",
+            "created": "Kopian skapades som ett utkast. Välj datum för omgången.",
+            "errors": {
+                "limit": "Du har nått gränsen för ansökningar om värdskap. Ta bort ett utkast som du inte längre behöver, eller försök igen senare.",
+                "generic": "Kopian kunde inte skapas. Försök igen."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: skriv och förhandsgranska",
+            "write": "Skriv",
+            "preview": "Förhandsgranska",
+            "hint": "Formatera texten med Markdown: rubriker (#), listor (-), **fet text**, länkar, tabeller, kodblock och LaTeX-formler mellan $…$. Skript och stilar tas bort.",
+            "loading": "Genererar förhandsgranskningen…",
+            "empty": "Du har inte skrivit något att förhandsgranska än.",
+            "blank": "Inget av den här texten finns kvar att visa.",
+            "tooLong": "Förhandsgranskningen fungerar för högst {max, number} tecken, och texten har {count, number}. Texten kan ändå sparas.",
+            "retry": "Försök igen",
+            "errors": {
+                "limit": "Du har begärt för många förhandsgranskningar på kort tid. Vänta en minut och försök sedan igen.",
+                "generic": "Förhandsgranskningen kunde inte genereras. Försök igen."
+            }
+        },
+        "library": {
+            "title": "Problem från biblioteket",
+            "description": "Lägg till offentliga övningsproblem i din omgång. Varje import är en kopia: deltagarna löser den inom omgången, och problemet i biblioteket förblir oförändrat.",
+            "privateNote": "En omgång med importerade problem måste förbli privat: så länge den har sådana kan den inte göras offentlig.",
+            "retry": "Försök igen",
+            "unavailable": {
+                "title": "Import är inte tillgänglig för den här omgången",
+                "general": "Import från biblioteket fungerar bara för privata omgångar som inte har startat än.",
+                "public": "Den här omgången är offentlig.",
+                "started": "Den här omgången har redan startat.",
+                "notApproved": "Värdskapet för den här omgången har inte godkänts än."
+            },
+            "imported": {
+                "title": "Importerade till den här omgången",
+                "count": "{count} av {limit}",
+                "empty": "Du har inte importerat något problem från biblioteket än.",
+                "importedAt": "Importerat {date}",
+                "remove": "Ta bort",
+                "removeLabel": "Ta bort problemet {title}",
+                "loadError": "De importerade problemen kunde inte laddas."
+            },
+            "remove": {
+                "title": "Ta bort ”{title}” från omgången?",
+                "description": "Kopian i din omgång raderas. Problemet i biblioteket förblir oförändrat, och du kan importera det igen så länge omgången inte har startat.",
+                "confirm": "Ta bort",
+                "cancel": "Behåll problemet"
+            },
+            "search": {
+                "title": "Sök i biblioteket",
+                "label": "Problemets titel",
+                "placeholder": "till exempel: klassificering",
+                "submit": "Sök",
+                "loading": "Söker i biblioteket…",
+                "results": "{count, plural, =0 {Inga problem hittades} one {# problem hittades} other {# problem hittades}}",
+                "empty": "Inget offentligt problem matchar sökningen.",
+                "error": "Biblioteket kunde inte laddas.",
+                "import": "Importera",
+                "importLabel": "Importera problemet {title}",
+                "alreadyImported": "Importerat",
+                "alreadyImportedLabel": "Importerat: {title}",
+                "opensInNewTab": "(öppnas i en ny flik)"
+            },
+            "toasts": {
+                "imported": "Problemet importerades till omgången",
+                "removed": "Problemet togs bort från omgången"
+            },
+            "errors": {
+                "notAllowed": "Import är inte längre möjlig: omgången måste vara privat, godkänd och inte ha startat.",
+                "duplicate": "Problemet är redan importerat till den här omgången.",
+                "limit": "Du har nått gränsen på {limit, plural, one {# importerat problem} other {# importerade problem}} per omgång.",
+                "notFound": "Problemet är inte längre tillgängligt i biblioteket.",
+                "import": "Problemet kunde inte importeras. Försök igen.",
+                "removeNotAllowed": "Problemet kan inte längre tas bort: importerade problem kan bara tas bort innan omgången startar.",
+                "remove": "Problemet kunde inte tas bort. Försök igen."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Utkast",
+            "PENDING": "Under granskning",
+            "CHANGES_REQUESTED": "Ändringar begärda",
+            "APPROVED": "Godkänt",
+            "REJECTED": "Ej godkänt"
+        },
+        "problemDifficulty": {
+            "EASY": "Lätt",
+            "MEDIUM": "Medel",
+            "HARD": "Svår"
+        },
+        "problemEditor": {
+            "back": "Tillbaka till {competition}",
+            "scopeLabel": "Tävlingsproblem",
+            "scopeDescription": "Det här förslaget hör till {competition}. Det genomgår samma tekniska validering och granskning som alla offentliga problemförslag.",
+            "submit": "Skicka problemet för granskning",
+            "approvedTitle": "Problemet har godkänts",
+            "approvedDescription": "Det granskade problemet är kopplat till {competition} och blir tillgängligt enligt tävlingens schema."
+        },
+        "publicCta": {
+            "title": "Vill du anordna en egen tävling?",
+            "description": "Det är kostnadsfritt. Föreslå evenemanget, skicka in problem för granskning och bjud in deltagare från din arrangörsarbetsyta.",
+            "action": "Anordna en tävling kostnadsfritt"
+        },
+        "organizer": {
+            "back": "Tillbaka till mina tävlingar",
+            "publicPage": "Öppna deltagarsidan",
+            "eyebrow": "Arrangörens arbetsyta",
+            "stats": {
+                "status": "Status",
+                "problems": "Problem",
+                "participants": "Deltagare"
+            },
+            "tabs": {
+                "label": "Tävlingshantering",
+                "overview": "Översikt",
+                "details": "Detaljer",
+                "problems": "Problem",
+                "participants": "Deltagare"
+            },
+            "overview": {
+                "title": "Tävlingsöversikt",
+                "noDescription": "Lägg till en kort beskrivning så att deltagarna snabbt förstår vad evenemanget handlar om.",
+                "starts": "Startar",
+                "ends": "Slutar",
+                "access": "Upplägg",
+                "attention": "I korthet",
+                "pendingInvites": "Väntande inbjudningar",
+                "problemProposals": "Problemförslag",
+                "nextTitle": "Nästa steg",
+                "actions": {
+                    "inviteTitle": "Bjud in deltagare",
+                    "inviteDescription": "Hitta användare på plattformen eller skicka en säker inbjudan via e-post.",
+                    "problemTitle": "Skicka in ett problem",
+                    "problemDescription": "Ta fram dataset och utvärderare och skicka sedan problemet på granskning.",
+                    "detailsTitle": "Granska tävlingsinformationen",
+                    "detailsDescription": "Håll schema, regler och synlighet uppdaterade."
+                }
+            },
+            "details": {
+                "title": "Tävlingsinformation",
+                "description": "Hantera innehållet som deltagarna ser och de inställningar som för närvarande kan ändras utan risk.",
+                "permissionTitle": "Arrangörsbehörigheter",
+                "permissionDescription": "Vilka fält som är tillgängliga beror på tävlingens nuvarande fas. Ändringar skyddas av versionskontroller.",
+                "locked": "De här inställningarna kan inte längre ändras i tävlingens nuvarande fas."
+            },
+            "problems": {
+                "title": "Tävlingens problem",
+                "description": "Varje problem förblir kopplat till den här tävlingen och genomgår teknisk validering och redaktionell granskning.",
+                "add": "Lägg till ett problem",
+                "emptyTitle": "Inga problem än",
+                "emptyDescription": "Påbörja ett förslag med dess offentliga dataset, utvärderare, facit och exempelinlämning."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Bjud in deltagare",
+                "description": "Bjud in en befintlig MLCompete-användare utan att exponera privata kontouppgifter, eller skicka en säker länk till en e-postadress.",
+                "mode": {
+                    "PLATFORM_USER": "Användare på plattformen",
+                    "EMAIL": "E-postadress"
+                },
+                "modeLabel": "Inbjudans mottagare",
+                "searchLabel": "Hitta en användare",
+                "searchPlaceholder": "Sök efter användarnamn eller namn",
+                "clearUser": "Rensa vald användare",
+                "noUsers": "Inga tillgängliga användare hittades.",
+                "emailLabel": "Deltagarens e-postadress",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "Mottagaren kan logga in eller skapa ett konto innan inbjudan accepteras.",
+                "messageLabel": "Meddelande (valfritt)",
+                "messagePlaceholder": "Lägg till användbar information för deltagaren.",
+                "send": "Skicka inbjudan",
+                "locked": "Inbjudningar är tillgängliga först när ansökan om värdskap har godkänts och så länge tävlingen är öppen för deltagarhantering."
+            },
+            "pending": {
+                "title": "Inbjudningar",
+                "description": "Granska alla inbjudningar och hantera dem som fortfarande väntar. Säkra länkar upphör att gälla efter sju dagar.",
+                "empty": "Det finns inga inbjudningar än.",
+                "resend": "Skicka igen",
+                "retryEmail": "Försök skicka e-post igen",
+                "revoke": "Återkalla",
+                "deliveryLabel": "E-postleverans",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "E-post i kö",
+                    "SENT": "E-post skickad",
+                    "FAILED": "E-postleveransen misslyckades"
+                },
+                "status": {
+                    "PENDING": "Väntar",
+                    "ACCEPTED": "Accepterad",
+                    "REVOKED": "Återkallad",
+                    "EXPIRED": "Utgången"
+                }
+            },
+            "list": {
+                "title": "Deltagare",
+                "count": "{count, plural, one {# aktiv deltagare} other {# aktiva deltagare}}",
+                "empty": "Ingen deltagare har gått med än.",
+                "external": "Deltagarkonto",
+                "active": "Aktiv",
+                "removed": "Borttagen",
+                "removeLabel": "Ta bort {name}",
+                "profileShared": "Profilen delas",
+                "profileNotShared": "Profilen delas inte",
+                "personalFields": {
+                    "name": "Namn",
+                    "email": "E-post",
+                    "grade": "Årskurs",
+                    "institution": "Institution"
+                }
+            },
+            "remove": {
+                "title": "Ta bort {name}?",
+                "description": "Deltagaren förlorar åtkomsten till den här tävlingen.",
+                "withSubmissions": "Deltagaren förlorar åtkomsten, men befintliga inlämningar och granskningsloggen bevaras.",
+                "cancel": "Behåll deltagaren",
+                "confirm": "Ta bort"
+            },
+            "errors": {
+                "conflict": "Deltagaren eller inbjudan har redan ändrats. Uppdatera sidan och försök igen.",
+                "chooseUser": "Välj först en användare på plattformen.",
+                "invitesLocked": "Inbjudningar är inte tillgängliga i den här fasen av tävlingen.",
+                "email": "Ange en giltig e-postadress.",
+                "emailDeliveryFailed": "Inbjudan skapades, men e-postmeddelandet kunde inte levereras. Försök igen från inbjudan nedan.",
+                "invite": "Inbjudan kunde inte skickas.",
+                "resend": "Inbjudan kunde inte skickas igen.",
+                "revoke": "Inbjudan kunde inte återkallas.",
+                "remove": "Deltagaren kunde inte tas bort."
+            },
+            "toasts": {
+                "invited": "Inbjudan har skickats",
+                "resent": "Inbjudan har skickats igen",
+                "emailQueued": "E-postmeddelandet med inbjudan har lagts i kö",
+                "emailSent": "E-postmeddelandet med inbjudan har skickats",
+                "emailFailed": "Inbjudan skapades, men e-postleveransen misslyckades",
+                "revoked": "Inbjudan har återkallats",
+                "removed": "Deltagaren har tagits bort"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Inbjudan till tävling",
+            "title": "Du har bjudits in att tävla",
+            "description": "Acceptera inbjudan för att gå med i tävlingen med ditt MLCompete-konto.",
+            "unavailableTitle": "Den här inbjudan är inte tillgänglig",
+            "unavailableDescription": "Länken kan ha gått ut, återkallats eller redan använts.",
+            "checking": "Kontrollerar inbjudan på ett säkert sätt…",
+            "retry": "Försök igen",
+            "browseCompetitions": "Bläddra bland tävlingar",
+            "competition": "Tävling",
+            "organizer": "Arrangör",
+            "recipient": "Mottagare",
+            "expires": "Upphör att gälla",
+            "status": "Inbjudningsstatus: {status}",
+            "accept": "Acceptera och gå med",
+            "accepting": "Går med…",
+            "signIn": "Logga in för att acceptera",
+            "errors": {
+                "unavailable": "Den här inbjudan kan inte längre accepteras.",
+                "generic": "Vi kunde inte öppna den här inbjudan."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Problemsamlingar",
+        "eyebrow": "Öva per ämne",
+        "eyebrowSet": "Problemsamling",
+        "description": "Problem utvalda av ONIA-teamet, i den ordning det lönar sig att lösa dem. Stapeln visar hur många du har löst med 100 poäng.",
+        "metaDescription": "Utvalda problemsamlingar inom maskininlärning för förberedelser inför ONIA: de första problemen, etapperna i ONIA 2026, datorseende och NLP.",
+        "allProblems": "Alla problem",
+        "problemCount": "{count, plural, one {# problem} other {# problem}}",
+        "progress": "{solved} av {total} lösta",
+        "improvable": "{count} att förbättra",
+        "progressLabel": "Framsteg i {title}: {solved} av {total} problem lösta",
+        "open": "Öppna samlingen",
+        "start": "Börja med det första problemet",
+        "continue": "Fortsätt: {title}",
+        "completed": "Du har löst alla problem i den här samlingen. Bra jobbat!",
+        "signInForProgress": "Logga in för att se hur många problem du har löst i varje samling.",
+        "empty": "Inga problemsamlingar har publicerats än.",
+        "errorLoading": "Vi kunde inte ladda problemsamlingarna.",
+        "errorLoadingSet": "Vi kunde inte ladda den här problemsamlingen.",
+        "backToSets": "Alla samlingar",
+        "problemsInSet": "Problem i den här samlingen",
+        "noProblemsYet": "Den här samlingen har inga offentliga problem än.",
+        "rowTitle": "Problemsamlingar",
+        "rowDescription": "Problem grupperade efter ämne och ONIA-etapp, med dina framsteg.",
+        "viewAll": "Alla samlingar"
+    },
+    "simulation": {
+        "title": "Simulera den här tävlingen",
+        "description": "Lös problemen på {duration}, lika lång tid som omgången varade. I slutet ser du var du skulle ha placerat dig på den slutliga topplistan, bland {count, plural, one {# deltagare} other {# deltagare}}.",
+        "rules": "Din bästa poäng på varje problem räknas, bland de inlämningar du gör under simuleringen. Till skillnad från i omgången väljer du inte själv vilka inlämningar som räknas. Du kan avbryta simuleringen när som helst.",
+        "start": "Starta simuleringen",
+        "starting": "Startar...",
+        "signIn": "Logga in för att starta en simulering",
+        "runningElsewhere": "Du har redan en simulering som pågår. Avsluta den innan du startar en ny.",
+        "goToRunning": "Gå till den pågående simuleringen",
+        "notYet": "Simuleringen blir tillgänglig när slutresultaten har publicerats.",
+        "runningTitle": "Simulering pågår",
+        "timeLeft": "Tid kvar",
+        "problemsTitle": "Simuleringens problem",
+        "problem": "Problem",
+        "yourScore": "Din poäng",
+        "bestOfficial": "Bäst i omgången",
+        "submissions": "Inlämningar",
+        "noScore": "–",
+        "finishNow": "Avsluta simuleringen nu",
+        "finishConfirm": "Avsluta nu? Inlämningar efter detta räknas inte.",
+        "keepGoing": "Fortsätt",
+        "finishing": "Avslutar...",
+        "resultTitle": "Simuleringens resultat",
+        "rank": "Du skulle ha hamnat på plats {rank} av {total}",
+        "tied": "{count, plural, one {på delad plats med en deltagare} other {på delad plats med # deltagare}}",
+        "betterThan": "Bättre än {percent}% av deltagarna",
+        "totalScore": "Din poäng",
+        "topScore": "Bästa",
+        "medianScore": "Median",
+        "pending": "{count, plural, one {En inlämning utvärderas fortfarande} other {# inlämningar utvärderas fortfarande}}; resultatet kan ändras.",
+        "tryAgain": "Simulera igen",
+        "previousAttempts": "Dina tidigare simuleringar",
+        "attemptSummary": "{score} poäng, plats {rank} av {total}",
+        "banner": "Simulering pågår",
+        "bannerLink": "Visa simuleringen",
+        "timeUp": "Tiden är ute. Beräknar ditt resultat...",
+        "error": "Vi kunde inte uppdatera simuleringen. Försök igen.",
+        "durationHours": "{hours, plural, one {1 timme} other {# timmar}}",
+        "durationHoursMinutes": "{hours, plural, one {1 timme} other {# timmar}} {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Färdigheter",
+        "groups": {
+            "TASK": "Uppgiftstyp",
+            "DATA": "Datatyp",
+            "TECHNIQUE": "Teknik",
+            "METRIC": "Mätvärde"
+        },
+        "tags": {
+            "CLASSIFICATION": "Klassificering",
+            "REGRESSION": "Regression",
+            "CLUSTERING": "Klustring",
+            "TABULAR": "Tabelldata",
+            "COMPUTER_VISION": "Datorseende",
+            "NLP": "Textdata (NLP)",
+            "AUDIO": "Ljud",
+            "TIME_SERIES": "Tidsserier",
+            "FEATURE_ENGINEERING": "Särdragskonstruktion",
+            "METRIC_ACCURACY": "Träffsäkerhet",
+            "METRIC_F1": "F1, precision, täckning",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absolutfel)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (klustring)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Korrelation (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Problemspecifik poäng"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Ledtrådar",
+            "progress": "{revealed} av {total} öppnade",
+            "hintNumber": "Ledtråd {number}",
+            "open": "Öppna ledtråd {number}",
+            "tryFirst": "Försök själv först. Ledtrådarna öppnas en i taget.",
+            "oneAtATime": "Öppna nästa bara om du har kört fast.",
+            "allOpen": "Du har öppnat alla ledtrådar.",
+            "signInPrompt": "Ledtrådarna öppnas en i taget, för varje konto.",
+            "signIn": "Logga in för att öppna dem",
+            "lockedRound": "Ledtrådarna visas när omgången är slut.",
+            "lockedSimulation": "Ledtrådarna är dolda medan du simulerar den här omgången.",
+            "error": "Vi kunde inte öppna ledtråden. Försök igen."
+        },
+        "editorial": {
+            "title": "Problemlösning",
+            "lockedAttempt": "Problemlösningen öppnas efter din första inlämning till det här problemet. Försök först, läs sedan.",
+            "lockedSignIn": "Logga in och skicka in en lösning för att öppna problemlösningen.",
+            "lockedSimulation": "Problemlösningen är dold medan du simulerar den här omgången.",
+            "lockedRound": "Problemlösningen visas när omgången är slut.",
+            "waitingOfficial": "Omgångens officiella problemlösning, med utvalda lösningar, väntar på dig.",
+            "waitingCommunity": "{count, plural, one {En problemlösning från gemenskapen väntar på dig.} other {# problemlösningar från gemenskapen väntar på dig.}}",
+            "signIn": "Logga in",
+            "officialTitle": "Officiell problemlösning · {competition}"
+        },
+        "next": {
+            "eyebrow": "Du löste det",
+            "title": "Nästa: {title}",
+            "reasonSameTagHarder": "Samma ämne, ett steg svårare.",
+            "reasonPath": "Nästa problem i din modul på ONIA-vägen: {module}.",
+            "reasonRecommended": "Rekommenderat för dig, bland problemen du inte har löst.",
+            "open": "Öppna problemet"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA-vägen",
+        "title": "Din väg till ONIA",
+        "description": "Moduler på några veckor vardera: lektioner i Academia AI, problem på plattformen och en simulering av en riktig omgång. Veckorna räknas från när du börjar, och dina framsteg sparas.",
+        "errorLoading": "Vi kunde inte ladda ONIA-vägen.",
+        "retry": "Försök igen",
+        "startOption": "Vecka {week} · Modul {position}: {title}",
+        "start": {
+            "title": "Påbörja vägen",
+            "description": "Välj var du vill börja. Om du redan kan Python kan du hoppa över de första modulerna; veckorna räknas från i dag.",
+            "choose": "Börja vid",
+            "submit": "Börja",
+            "move": "Flytta starten",
+            "error": "Det gick inte att spara. Försök igen.",
+            "change": "Ändra var du började",
+            "changeHint": "Med en annan startvecka börjar räkningen om från i dag. Lektioner och problem som du redan har gjort förblir avklarade."
+        },
+        "signedOut": {
+            "title": "Spara dina framsteg",
+            "description": "Logga in för att alltid veta var du slutade: plattformen kommer ihåg dina lektioner i Academia AI, problem och simuleringar.",
+            "signIn": "Logga in"
+        },
+        "week": "Vecka {week} av {total}",
+        "continue": "Fortsätt där du slutade",
+        "finished": "Du har slutfört hela vägen. Bra jobbat!",
+        "scheduled": "Den här veckan: modul {position}, {title}",
+        "modulesTitle": "Moduler",
+        "modulesDescription": "{total, plural, one {# vecka} other {# veckor}}, från ditt första Python-program till en simulering av den nationella etappen.",
+        "noModules": "Modulerna visas här snart.",
+        "moduleAriaLabel": "Modul {position}: {title}",
+        "weeks": "Vecka {from}–{to}",
+        "youAreHere": "Du är här",
+        "yourWeek": "Din vecka",
+        "status": {
+            "NOT_STARTED": "Inte påbörjad",
+            "IN_PROGRESS": "Pågår",
+            "DONE": "Klar"
+        },
+        "stepsDone": "{done} av {total} steg",
+        "progressLabel": "Framsteg i {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Lektion i Academia AI",
+                "PROBLEM": "Problem",
+                "CHECKPOINT": "Kontrollsimulering"
+            },
+            "untitled": "Nästa steg",
+            "openLesson": "Öppna lektionen",
+            "solveProblem": "Lös problemet",
+            "simulate": "Välj simuleringen",
+            "opensAcademy": "(öppnar Academia AI i en ny flik)"
+        },
+        "library": {
+            "title": "Bibliotek",
+            "description": "Dokumenten från den tidigare studieplanen: kursplanen, kursanteckningar, handledningar, problemlösningar och material från landslaget. Modulerna länkar till dem där de är till hjälp."
+        },
+        "module": {
+            "back": "Alla moduler",
+            "eyebrow": "Modul {position} · vecka {from}–{to}",
+            "startPath": "Påbörja vägen för att se var du befinner dig",
+            "signInForProgress": "Logga in för att se vad du har slutfört i den här modulen.",
+            "lessons": "Lektioner i Academia AI",
+            "lessonsHint": "En lektion bockas av när du löser dess övning i Academia AI med samma konto. Lektionerna är på rumänska.",
+            "done": "Klar",
+            "openLesson": "Öppna lektionen",
+            "problems": "Problem",
+            "target": "mål: {score, plural, one {# poäng} other {# poäng}}",
+            "anyScore": "vilken poäng som helst över 0",
+            "best": "din bästa poäng: {score}",
+            "openProblem": "Öppna",
+            "checkpoint": "Kontrollsimulering",
+            "checkpointHint": "Simulera omgången med dess egen tidsgräns, som i tävlingen, och se var du skulle ha placerat dig.",
+            "checkpointHintChoice": "Välj omgången för din årskurs och simulera den med dess egen tidsgräns, som i tävlingen. Vilken som helst av dem räknas.",
+            "duration": "{minutes, plural, =0 {{hours} h} other {{hours} h {minutes} min}}",
+            "simulate": "Simulera",
+            "readings": "Från biblioteket",
+            "navigation": "Närliggande moduler",
+            "previous": "Föregående modul",
+            "next": "Nästa modul"
+        }
+    },
+    "today": {
+        "title": "I dag",
+        "subtitle": "Var du slutade och vad du ska göra härnäst.",
+        "continue": {
+            "eyebrow": "Fortsätt med ditt problem",
+            "best": "Bästa poäng: {score}",
+            "noScore": "Inga poäng än",
+            "last": "senaste inlämningen: {score}",
+            "lastEvaluating": "senaste inlämningen utvärderas",
+            "lastError": "senaste inlämningen fick ett fel",
+            "firstEyebrow": "Ditt första problem",
+            "firstTitle": "Din första modell",
+            "firstText": "Du har inte skickat in något än. Börja med Problem 0: poäng på 15 minuter."
+        },
+        "next": {
+            "eyebrow": "Nästa problem",
+            "reasonSameTagHarder": "Samma ämne, ett steg svårare",
+            "reasonPath": "Från din modul på ONIA-vägen",
+            "reasonRecommended": "Rekommenderat för dig",
+            "allSolved": "Du har löst alla offentliga problem. Imponerande!"
+        },
+        "path": {
+            "eyebrow": "ONIA-vägen",
+            "week": "ONIA-vägen · vecka {week} av {total}",
+            "module": "Modul {position}: {title}",
+            "title": "Din väg till ONIA",
+            "nextStep": "Nästa steg: {title}",
+            "untitled": "fortsätt med modulen",
+            "finished": "Du har slutfört hela vägen.",
+            "startTitle": "Börja din väg till ONIA",
+            "startText": "Veckomoduler med lektioner, problem och tävlingssimuleringar."
+        },
+        "streak": {
+            "eyebrow": "Din svit",
+            "none": "Ingen pågående svit",
+            "days": "{count, plural, one {# dag i rad} other {# dagar i rad}}",
+            "doneToday": "Klart för i dag.",
+            "atRisk": "Skicka in en lösning i dag för att behålla din svit.",
+            "start": "Skicka in en lösning i dag för att starta en svit.",
+            "longest": "{count, plural, one {Ditt rekord: # dag.} other {Ditt rekord: # dagar.}}",
+            "weeks": "{count, plural, one {# vecka i rad} other {# veckor i rad}}",
+            "doneThisWeek": "Klart för den här veckan.",
+            "atRiskWeek": "Skicka in en lösning senast söndag kväll för att behålla din svit.",
+            "startWeek": "Skicka in en lösning den här veckan för att starta en svit.",
+            "longestWeeks": "{count, plural, one {Ditt rekord: # vecka.} other {Ditt rekord: # veckor.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptron",
+            "NETWORK": "Nätverk",
+            "ENSEMBLE": "Ensemble",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "Singularitet"
+        },
+        "title": "Rating",
+        "description": "Uppdateras efter varje ratingomgång: den går upp när du presterar över förväntan och ner när du presterar under.",
+        "unrated": "Ingen rating än",
+        "unratedHint": "Din rating visas efter den första ratingomgången du deltar i.",
+        "unratedHintOther": "Ratingen visas efter den första ratingomgången.",
+        "current": "Nuvarande rating",
+        "peak": "Högsta",
+        "contests": "{count, plural, one {# omgång} other {# omgångar}}",
+        "nextTier": "{points} poäng kvar till {tier}.",
+        "topTier": "Den högsta nivån.",
+        "chartLabel": "Rating efter varje omgång",
+        "history": "Senaste omgångar",
+        "place": "{rank} av {fieldSize}",
+        "loadError": "Vi kunde inte ladda ratingen.",
+        "start": "Före den första ratingomgången"
+    },
+    "siteSwitcher": {
+        "label": "Olimpiada AI:s webbplatser",
+        "onia": "ONIA-webbplatsen",
+        "practice": "Öva",
+        "learn": "Lär dig",
+        "oniaTitle": "ONIA-webbplatsen",
+        "practiceTitle": "Öva på MLCompete",
+        "learnTitle": "Lär dig i Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Klasser",
+        "title": "Mina klasser",
+        "description": "Lärare följer sina elever och delar ut problemsamlingar. Elever går med i en klass via länken som läraren skickar.",
+        "errorLoading": "Vi kunde inte ladda dina klasser.",
+        "errorLoadingClass": "Vi kunde inte ladda den här klassen.",
+        "backToClasses": "Mina klasser",
+        "teaching": {
+            "title": "Klasser du undervisar",
+            "description": "Öppna en klass för att se elevernas framsteg, dela ut uppgifter och ladda ner siffrorna som en CSV-fil.",
+            "withdrawn": "Ditt konto är inte längre godkänt som lärarkonto, så de här klasserna kan inte öppnas. Klasserna och deras elever finns kvar."
+        },
+        "create": {
+            "title": "Ny klass",
+            "hint": "När du har skapat den genererar du en inbjudningslänk och skickar den till dina elever.",
+            "name": "Klassens namn",
+            "namePlaceholder": "Till exempel: 1B eller AI-klubben",
+            "description": "Beskrivning (valfritt)",
+            "descriptionPlaceholder": "Vad eleverna hittar här",
+            "submit": "Skapa klassen",
+            "nameRequired": "Ge klassen ett namn.",
+            "tooMany": "Du har redan 30 klasser, vilket är max. Ta bort en för att skapa en ny.",
+            "notApproved": "Endast lärare som har godkänts av arrangörerna kan skapa klasser.",
+            "error": "Klassen kunde inte skapas. Försök igen."
+        },
+        "learning": {
+            "title": "Klasser där du är elev",
+            "description": "Här finns dina uppgifter och klassens topplista.",
+            "empty": "Du är inte med i någon klass än",
+            "emptyHint": "Din lärare skickar en länk till dig. Du öppnar den, läser vad läraren kommer att kunna se och går med."
+        },
+        "becomeTeacher": {
+            "title": "Är du lärare?",
+            "description": "Klasser skapas av lärare som ONIA:s arrangörer har godkänt. Skriv till oss från din skoladress och ange ditt användarnamn på plattformen:"
+        },
+        "card": {
+            "teaching": "Du undervisar",
+            "teacher": "Lärare: {name}",
+            "studentsLabel": "Elever",
+            "students": "{count, plural, one {# elev} other {# elever}}",
+            "assignmentsLabel": "Pågående uppgifter",
+            "openAssignments": "{count, plural, =0 {inga pågående uppgifter} one {# pågående uppgift} other {# pågående uppgifter}}",
+            "open": "Öppna klassen",
+            "openDashboard": "Öppna klassens översikt"
+        },
+        "detail": {
+            "teacherEyebrow": "Din klass"
+        },
+        "notApproved": {
+            "title": "Den här klassen kan inte öppnas",
+            "description": "Ditt konto är inte längre godkänt som lärarkonto. Klassen och dess elever finns kvar. Om detta är ett misstag, skriv till contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Elever ({count})",
+            "description": "En rad per elev: aktivitet, lösta problem, ONIA-vägen och uppgifter.",
+            "scope": "Endast offentliga problem räknas. Pågående omgångar och privata tävlingar visas inte här. Du ser inte elevernas e-postadresser eller koden i deras lösningar.",
+            "downloadCsv": "Ladda ner CSV",
+            "downloadError": "Filen kunde inte laddas ner.",
+            "caption": "Framsteg för eleverna i den här klassen",
+            "empty": "Inga elever än. Generera en inbjudningslänk nedan och skicka den till din klass.",
+            "student": "Elev",
+            "lastActivity": "Senaste aktivitet",
+            "never": "Ingen aktivitet",
+            "submissions": "Inlämningar (7 / 30 dagar)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Lösta / försökta",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Säsongspoäng",
+            "path": "ONIA-vägen",
+            "pathValue": "Vecka {week} av {total} · {done}/{steps} steg",
+            "pathNotStarted": "Inte påbörjad",
+            "pathNotStartedSteps": "Inte påbörjad · {done}/{steps} steg",
+            "assignments": "Slutförda uppgifter",
+            "assignmentsValue": "{finished} av {total}",
+            "actions": "Åtgärder",
+            "removeLabel": "Ta bort från klassen: {name}",
+            "removeTitle": "Ta bort {name} från klassen?",
+            "removeDescription": "Du kommer inte längre att se elevens framsteg, och klassen försvinner från elevens lista. Elevens konto och lösningar förblir oförändrade. Eleven kan komma tillbaka via inbjudningslänken.",
+            "removeConfirm": "Ta bort från klassen",
+            "removeError": "Eleven kunde inte tas bort. Försök igen."
+        },
+        "joinLink": {
+            "title": "Inbjudningslänk",
+            "description": "Eleverna går med genom att öppna länken när de har loggat in. Alla som har länken kan gå med, så skicka den bara till din klass.",
+            "active": "Klassen har en öppen inbjudningslänk. Länken sparas inte på plattformen: om du har tappat bort den, generera en ny.",
+            "inactive": "Klassen har ingen öppen länk. Ingen kan gå med förrän du genererar en.",
+            "generate": "Generera en länk",
+            "replace": "Generera en ny länk",
+            "revoke": "Stäng länken",
+            "newLink": "Inbjudningslänk",
+            "copy": "Kopiera",
+            "copied": "Kopierad",
+            "shownOnce": "Länken visas bara en gång. Kopiera den nu och skicka den till dina elever.",
+            "error": "Det fungerade inte. Försök igen.",
+            "replaceTitle": "Generera en ny länk?",
+            "replaceDescription": "Den gamla länken slutar fungera. Elever som redan har gått med stannar kvar i klassen.",
+            "replaceConfirm": "Generera en ny länk",
+            "revokeTitle": "Stäng inbjudningslänken?",
+            "revokeDescription": "Ingen kommer att kunna gå med via den nuvarande länken. Elever som redan har gått med stannar kvar i klassen."
+        },
+        "assignments": {
+            "title": "Uppgifter",
+            "teacherDescription": "En uppgift är en problemsamling med en sista dag. Eleverna får en avisering, och du ser vem som är klar.",
+            "studentDescription": "Problemsamlingarna som din lärare har delat ut, var och en med sin sista dag och dina framsteg.",
+            "emptyTeacher": "Inga uppgifter än. Välj en problemsamling nedan.",
+            "emptyStudent": "Din lärare har inte delat ut något än.",
+            "due": "Sista dag:",
+            "dueWas": "Sista dag var:",
+            "problems": "{count, plural, one {# problem} other {# problem}}",
+            "completion": "Klara: {finished} av {total} · i tid: {onTime}",
+            "perStudent": "Se varje elev",
+            "studentProgress": "{solved} av {total} lösta · i tid: {onTime}",
+            "remove": "Ta bort uppgiften",
+            "removeTitle": "Ta bort uppgiften?",
+            "removeDescription": "Uppgiften ”{title}” tas bort från klassen. Problemen och elevernas lösningar förblir oförändrade.",
+            "removeError": "Uppgiften kunde inte tas bort. Försök igen.",
+            "addTitle": "Ny uppgift",
+            "set": "Problemsamling",
+            "setPlaceholder": "Välj en samling",
+            "setOption": "{title} ({count, plural, one {# problem} other {# problem}})",
+            "dueDay": "Sista dag",
+            "note": "Meddelande till eleverna (valfritt)",
+            "notePlaceholder": "Till exempel: börja med de två första problemen",
+            "addHint": "Uppgiften avslutas kl. 23:59, rumänsk tid, den valda dagen. Ett problem räknas som löst vid 100 poäng.",
+            "add": "Dela ut",
+            "chooseSet": "Välj en problemsamling.",
+            "dueInFuture": "Välj en sista dag i framtiden.",
+            "conflict": "Den här samlingen är redan utdelad till klassen, eller så har klassen redan 40 uppgifter, vilket är max.",
+            "invalid": "Uppgiften kunde inte sparas. Kontrollera samlingen och sista dagen, som får ligga högst ett år fram i tiden.",
+            "error": "Uppgiften kunde inte sparas. Försök igen.",
+            "noSets": "Det finns inga offentliga problemsamlingar just nu.",
+            "allAssigned": "Alla problemsamlingar är redan utdelade till den här klassen.",
+            "ownProgress": "{solved} av {total} problem lösta",
+            "openSet": "Öppna samlingen",
+            "status": {
+                "DONE_ON_TIME": "Klar i tid",
+                "DONE_LATE": "Klar för sent",
+                "IN_PROGRESS": "Pågår",
+                "NOT_STARTED": "Inte påbörjad",
+                "OVERDUE": "Försenad"
+            }
+        },
+        "leaderboard": {
+            "title": "Klassens topplista",
+            "description": "Poäng under säsongen {season} på offentliga problem, endast bland klassens elever.",
+            "caption": "Klassens topplista för säsongen {season}",
+            "empty": "Topplistan visas när de första eleverna har gått med.",
+            "rank": "Rang",
+            "student": "Elev",
+            "solved": "Lösta",
+            "points": "Poäng",
+            "you": "du"
+        },
+        "settings": {
+            "title": "Klassinställningar",
+            "name": "Klassens namn",
+            "description": "Beskrivning (valfritt)",
+            "nameRequired": "Ge klassen ett namn.",
+            "saved": "Sparat.",
+            "error": "Ändringarna kunde inte sparas. Försök igen.",
+            "deleteTitle": "Ta bort klassen",
+            "deleteDescription": "Klassen tas bort tillsammans med elevlistan och uppgifterna. Elevernas konton, lösningar och poäng förblir oförändrade.",
+            "delete": "Ta bort klassen",
+            "deleteConfirmTitle": "Ta bort klassen ”{name}”?",
+            "deleteConfirmDescription": "Detta kan inte ångras. Eleverna kommer inte längre att se klassen eller dess uppgifter.",
+            "deleteError": "Klassen kunde inte tas bort. Försök igen."
+        },
+        "privacy": {
+            "title": "Vad din lärare ser",
+            "student": "{teacher} ser ditt namn och användarnamn, när du var aktiv och hur många lösningar du har skickat in, de offentliga problem du har löst, dina säsongspoäng, dina framsteg på ONIA-vägen och dina uppgifter. Läraren ser inte din e-postadress, koden i dina lösningar eller något från pågående omgångar. Du kan lämna klassen när som helst."
+        },
+        "leave": {
+            "button": "Lämna klassen",
+            "title": "Lämna klassen ”{name}”?",
+            "description": "Din lärare kommer inte längre att se dina framsteg, och klassens uppgifter försvinner från din lista. Dina lösningar och poäng förblir oförändrade. Du kan komma tillbaka via inbjudningslänken.",
+            "error": "Vi kunde inte ta bort dig från klassen. Försök igen."
+        },
+        "join": {
+            "eyebrow": "Klasser",
+            "title": "Gå med i en klass",
+            "description": "Din lärare har skickat en länk till dig. Nedan ser du klassen och vad läraren kommer att kunna följa; sedan bestämmer du om du vill gå med.",
+            "loading": "Kontrollerar länken…",
+            "invitedTo": "Du är inbjuden till klassen",
+            "teacher": "Lärare: {name}",
+            "students": "{count, plural, one {# elev} other {# elever}}",
+            "sees": {
+                "title": "Din lärare kommer att se",
+                "name": "ditt namn och användarnamn",
+                "activity": "när du senast var aktiv och hur många lösningar du har skickat in de senaste 7 och 30 dagarna",
+                "solved": "hur många offentliga problem du har löst och dina säsongspoäng",
+                "path": "var du befinner dig på ONIA-vägen",
+                "assignments": "vad du har löst av klassens uppgifter och om det var i tid"
+            },
+            "hidden": {
+                "title": "Din lärare ser inte",
+                "email": "din e-postadress",
+                "code": "koden och filerna i dina lösningar",
+                "rounds": "något från pågående omgångar eller privata tävlingar"
+            },
+            "join": "Gå med i klassen",
+            "notNow": "Inte nu",
+            "leaveAnytime": "Du kan lämna klassen när som helst, från klassens sida.",
+            "signInPrompt": "Logga in för att gå med i klassen. Länken förblir giltig i den här fliken.",
+            "signIn": "Logga in",
+            "alreadyMember": "Du är redan med i den här klassen.",
+            "openClass": "Öppna klassen",
+            "ownClass": "Det här är din egen klass: skicka länken till dina elever.",
+            "openDashboard": "Öppna klassens översikt",
+            "full": "Klassen är full: den har redan 150 elever. Säg till din lärare.",
+            "profileNeeded": "Fyll i din profil på plattformen först och öppna sedan länken igen.",
+            "error": "Vi kunde inte lägga till dig i klassen. Försök igen.",
+            "toMyClasses": "Mina klasser",
+            "missing": {
+                "title": "Inbjudningslänken saknas",
+                "description": "Öppna länken exakt som din lärare skickade den. Om du kopierade den för hand, kontrollera att den är fullständig."
+            },
+            "invalid": {
+                "title": "Den här länken är inte längre giltig",
+                "description": "Din lärare har stängt eller ersatt den här länken. Be läraren om den nya."
+            },
+            "failed": {
+                "title": "Vi kunde inte kontrollera länken",
+                "description": "Kontrollera din internetanslutning och öppna länken igen."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Teori",
+        "title": "Teoritränare",
+        "description": "Korta frågor om de ämnen som IOAI:s kursplan kräver i teori, alla med förklaring. Fem om dagen räcker för att hålla kunskaperna färska.",
+        "backToTrainer": "Teoritränaren",
+        "backHome": "Startsida",
+        "topicsTitle": "IOAI:s kursplan, per ämne",
+        "topicsDescription": "Hur du ligger till i varje ämne, utifrån ditt senaste svar på varje fråga.",
+        "syllabus": "Officiell kursplan för IOAI (PDF)",
+        "syllabusIntro": "Frågorna följer de ämnen som är markerade ”Theory” (teori) eller ”Both” (båda) i kursplanen för den internationella olympiaden i artificiell intelligens.",
+        "opensInNewTab": "(öppnas i en ny flik)",
+        "answeredOf": "{answered} av {total} frågor",
+        "correctOf": "{correct} av {answered} rätt",
+        "notAnswered": "Inget än",
+        "points": "{count, plural, one {# poäng} other {# poäng}}",
+        "signedOut": {
+            "title": "Logga in för att öva",
+            "description": "Plattformen kommer ihåg dina svar, tar upp dina misstag igen och räknar dina dagar i rad.",
+            "signIn": "Logga in"
+        },
+        "how": {
+            "title": "Så fungerar det",
+            "daily": {
+                "title": "Dagligt quiz",
+                "description": "Fem nya frågor varje dag, från olika delar av kursplanen. Du ser förklaringen efter varje svar."
+            },
+            "review": {
+                "title": "Dina misstag",
+                "description": "Frågor du svarade fel på kommer tillbaka tills du svarar rätt, så att du repeterar precis det du inte kan än."
+            },
+            "simulation": {
+                "title": "Simulering",
+                "description": "15 frågor på 45 minuter, från alla fem delar. De rätta svaren visas i slutet, som på ett riktigt prov."
+            }
+        },
+        "soon": {
+            "title": "Teoritränaren öppnar snart",
+            "description": "ONIA-teamet går just nu igenom frågorna. Kom tillbaka om några dagar."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klassisk maskininlärning",
+            "NEURAL_NETWORKS": "Neurala nätverk och djupinlärning",
+            "COMPUTER_VISION": "Datorseende",
+            "NLP_AUDIO": "Språkbehandling och ljud",
+            "REINFORCEMENT_LEARNING": "Förstärkningsinlärning"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Linjär regression",
+            "LOGISTIC_REGRESSION": "Logistisk regression",
+            "REGULARIZATION": "L1- och L2-regularisering",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Beslutsträd",
+            "SVM": "SVM",
+            "KMEANS": "K-means",
+            "PCA": "PCA",
+            "EVALUATION_METRICS": "Utvärderingsmått",
+            "UNDERFITTING_OVERFITTING": "Underanpassning och överanpassning",
+            "CONFUSION_MATRIX_ROC": "Förväxlingsmatris och ROC-kurva",
+            "PERCEPTRON": "Perceptronen",
+            "GRADIENT_DESCENT": "Gradientnedstigning",
+            "BACKPROPAGATION": "Bakåtpropagering",
+            "ACTIVATION_FUNCTIONS": "Aktiveringsfunktioner",
+            "LOSS_FUNCTIONS": "Förlustfunktioner",
+            "MLP": "MLP",
+            "EMBEDDINGS": "Inbäddningar",
+            "POOLING": "Poolning",
+            "ATTENTION": "Uppmärksamhetsmekanismen",
+            "TRANSFORMERS": "Transformermodeller",
+            "SGD_MINIBATCH": "SGD och minibatcher",
+            "CONVOLUTIONAL_LAYERS": "Faltningslager",
+            "PRETRAINED_TEXT_ENCODERS": "Förtränade textkodare",
+            "LANGUAGE_MODELING": "Språkmodellering",
+            "AGENT_ENVIRONMENT_LOOP": "Slingan agent–miljö",
+            "POLICIES_RETURNS_DISCOUNT": "Policyer, avkastning och diskontering",
+            "VALUE_FUNCTIONS": "Värdefunktionerna V och Q"
+        },
+        "kinds": {
+            "DAILY": "Dagligt quiz",
+            "REVIEW": "Repetition av misstag",
+            "SIMULATION": "Teorisimulering"
+        },
+        "daily": {
+            "eyebrow": "Dagligt quiz",
+            "title": "{total} frågor för i dag",
+            "resumeTitle": "Du har svarat på {answered} av {total}",
+            "doneTitle": "Klart för i dag: {correct} av {total} rätt",
+            "description": "Det tar ungefär fem minuter. Du ser förklaringen efter varje svar.",
+            "doneDescription": "I morgon väntar fem nya frågor. Till dess kan du gå igenom dina misstag.",
+            "start": "Starta quizet",
+            "resume": "Fortsätt quizet",
+            "review": "Se dagens svar"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Inga dagar i rad än} one {En dag i rad} other {# dagar i rad}}",
+            "keep": "Gör dagens quiz för att behålla din svit.",
+            "longest": "Din längsta svit: {count, plural, one {en dag} other {# dagar}}.",
+            "best": "Det här är din längsta svit.",
+            "none": "Din svit börjar med det första quizet du slutför."
+        },
+        "mistakes": {
+            "title": "Dina misstag",
+            "description": "{count, plural, one {En fråga där ditt senaste svar var fel.} other {# frågor där ditt senaste svar var fel.}} Du går igenom dem fem åt gången.",
+            "none": "Inga misstag att gå igenom. Frågor du svarar fel på visas här.",
+            "start": "Gå igenom dina misstag"
+        },
+        "simulation": {
+            "title": "Teorisimulering",
+            "description": "{questions} frågor på {minutes} minuter, från alla delar av kursplanen. De rätta svaren visas i slutet.",
+            "unavailable": "Simuleringar öppnas när minst {questions} frågor har publicerats.",
+            "start": "Starta en simulering",
+            "resume": "Fortsätt simuleringen",
+            "recent": "Senaste simuleringar",
+            "score": "{score} av {max} poäng",
+            "timeLeft": "Tid kvar",
+            "answered": "{answered}/{total} besvarade",
+            "handIn": "Lämna in",
+            "handInTitle": "Lämna in ditt prov?",
+            "handInDescription": "Du har svarat på alla frågor. När du har lämnat in kan du inte ändra dina svar.",
+            "handInUnanswered": "{count, plural, one {En fråga saknar svar} other {# frågor saknar svar}}. När du har lämnat in kan du inte ändra dina svar.",
+            "navigator": "Simuleringens frågor",
+            "questionAnswered": "Fråga {number}, besvarad",
+            "questionOpen": "Fråga {number}, obesvarad",
+            "previous": "Tillbaka",
+            "next": "Nästa",
+            "saving": "Sparar…",
+            "saved": "Svaret har sparats. Du kan ändra det tills du lämnar in.",
+            "minutesLeft": "{minutes, plural, one {En minut kvar} other {# minuter kvar}}.",
+            "rules": "Svaren sparas när du väljer dem och kan ändras tills du lämnar in. Tiden fortsätter att gå om du stänger sidan, och provet lämnas in automatiskt när tiden är slut."
+        },
+        "player": {
+            "progress": "Frågorna i den här sessionen",
+            "questionOf": "Fråga {number} av {total}",
+            "step": {
+                "current": "Fråga {number}, pågår",
+                "upcoming": "Fråga {number}, kommande",
+                "correct": "Fråga {number}, rätt svar",
+                "wrong": "Fråga {number}, fel svar"
+            },
+            "pick": "Välj ett alternativ.",
+            "final": "Svaret kan inte ändras när du har kontrollerat det.",
+            "check": "Kontrollera",
+            "correct": "Rätt!",
+            "wrong": "Fel. Det rätta svaret är alternativ {letter}.",
+            "next": "Nästa fråga",
+            "seeResults": "Se resultatet"
+        },
+        "question": {
+            "optionLetter": "Alternativ {letter}:",
+            "explanation": "Förklaring",
+            "correctAnswer": "Det rätta svaret",
+            "yourAnswerCorrect": "Ditt svar, rätt",
+            "yourAnswerWrong": "Ditt svar, fel"
+        },
+        "results": {
+            "title": "{correct} av {total} rätt",
+            "points": "{score} av {max} poäng",
+            "time": "{minutes, plural, one {inlämnat efter en minut} other {inlämnat efter # minuter}}",
+            "perfect": "Inga fel svar. Bra jobbat!",
+            "mistakesHint": "Frågorna du svarade fel på finns nu under ”Dina misstag”: du kan gå igenom dem från tränaren.",
+            "reviewHint": "Frågor du svarade fel på igen ligger kvar under ”Dina misstag”.",
+            "skippedHint": "Frågor utan svar hamnar inte under ”Dina misstag”. Du kan stöta på dem igen i dagliga quiz och andra simuleringar.",
+            "back": "Tillbaka till tränaren",
+            "reviewTitle": "Frågorna, en i taget",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Rätt svar",
+                "wrong": "Fel svar",
+                "skipped": "Inget svar"
+            }
+        },
+        "errors": {
+            "load": "Vi kunde inte ladda teoritränaren.",
+            "session": "Vi kunde inte ladda den här sessionen.",
+            "start": "Sessionen kunde inte startas. Försök igen.",
+            "notEnough": "Det finns inte tillräckligt många publicerade frågor för detta just nu.",
+            "answer": "Svaret kunde inte sparas. Kontrollera din internetanslutning och försök igen.",
+            "finish": "Provet kunde inte lämnas in. Försök igen.",
+            "closed": "Teoritränaren är stängd tills omgången som körs i tävlingsläge är slut. Den öppnar igen när omgången är över."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Lektionerna du har slutfört i Academia AI. Bara du ser dem. De ger ingen XP och räknas inte i rankningar.",
+        "unavailable": "Dina framsteg i Academia AI kan inte läsas just nu. Försök igen senare.",
+        "empty": "Du har inte slutfört någon lektion i Academia AI än. Lektionerna förklarar idéerna bakom problemen här.",
+        "lessons": "Slutförda lektioner",
+        "coursesFinished": "Slutförda kurser",
+        "lastLesson": "Senaste lektion",
+        "courseProgress": "{done} av {total} lektioner",
+        "courseFinished": "{total, plural, one {en lektion, kursen slutförd} other {# lektioner, kursen slutförd}}",
+        "titlesUnavailable": "Kurslistan kan inte hämtas från Academia AI just nu. Antalet lektioner ovan är aktuellt.",
+        "continue": "Fortsätt i Academia AI",
+        "start": "Börja i Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Sista steget",
+        "title": "Slutför din profil",
+        "description": "Välj ett offentligt namn som är lätt att känna igen. Du använder det på topplistor, i tävlingar och i konversationer.",
+        "step": "Steg 01 / 01",
+        "panelTitle": "Din identitet på plattformen",
+        "panelDescription": "Med ett tydligt namn är dina framsteg lätta att följa och din profil lätt att dela.",
+        "benefitOne": "En profiladress som är lätt att komma ihåg",
+        "benefitTwo": "Samma identitet i alla tävlingar",
+        "fieldTitle": "Välj ditt offentliga namn",
+        "fieldDescription": "Du kan granska det innan du fortsätter.",
+        "username": "Användarnamn",
+        "placeholder": "exempel-namn",
+        "hint": "3–20 tecken: små bokstäver a–z, siffror och bindestreck.",
+        "suggestion": "Rekommenderad variant",
+        "useSuggestion": "Använd {username}",
+        "validation": "Välj ett användarnamn på 3–20 tecken med endast små bokstäver a–z, siffror och bindestreck.",
+        "taken": "Användarnamnet är redan upptaget. Prova ett annat.",
+        "saveError": "Din profil kunde inte bekräftas. Kontrollera din anslutning och försök igen.",
+        "submit": "Bekräfta profil"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Integritetspolicy",
+            "description": "Hur vi samlar in, använder och skyddar dina uppgifter på plattformen för den nationella AI-olympiaden.",
+            "eyebrow": "Dina uppgifter"
+        },
+        "terms": {
+            "title": "Villkor",
+            "description": "De tydliga reglerna som håller plattformen rättvis, säker och användbar för hela gemenskapen.",
+            "eyebrow": "Plattformens regler"
+        },
+        "englishNotice": "Det här juridiska dokumentet finns för närvarande på engelska. För förtydliganden eller en tillgänglig version, kontakta <email>contact@olimpiada-ai.ro</email>."
     }
 }

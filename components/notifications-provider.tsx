@@ -12,12 +12,12 @@ import React, {
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useCompetitionData } from '@/components/competition-data-provider';
-import { toast } from 'sonner';
+import { withSonnerToast } from '@/lib/lazy-toast';
 import type { Notification } from '@/lib/types';
 import { getNotifications, markAllNotificationsAsRead, markNotificationAsRead } from '@/lib/api';
 import type { IMessage } from '@stomp/stompjs';
-import { setNotificationsCallback } from '@/lib/realtime/stomp-client';
-import { useAchievementNotifications } from '@/components/achievements';
+import { subscribeRealtime } from '@/lib/realtime/subscribe';
+import { useAchievementNotifications } from '@/components/achievements/achievement-notification-provider';
 import { useCommentNotificationContext } from '@/components/comment-notification-provider';
 
 interface NotificationsContextValue {
@@ -116,7 +116,7 @@ export function NotificationsProvider({ children }: NotificationsProviderProps) 
             } catch (err) {
                 if (activeUserRef.current !== actionUser) return;
                 console.error('Error marking notification as read:', err);
-                toast.error(t('error'));
+                withSonnerToast((toast) => toast.error(t('error')));
             }
         },
         [t, userKey],
@@ -130,11 +130,11 @@ export function NotificationsProvider({ children }: NotificationsProviderProps) 
             const now = new Date().toISOString();
             setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true, readAt: now })));
             setUnreadCount(0);
-            toast.success(t('markAllRead'));
+            withSonnerToast((toast) => toast.success(t('markAllRead')));
         } catch (err) {
             if (activeUserRef.current !== actionUser) return;
             console.error('Error marking all notifications as read:', err);
-            toast.error(t('error'));
+            withSonnerToast((toast) => toast.error(t('error')));
         }
     }, [t, userKey]);
 
@@ -149,34 +149,42 @@ export function NotificationsProvider({ children }: NotificationsProviderProps) 
         const token = (session as any)?.accessToken as string | undefined;
         if (!token) return;
 
-        return setNotificationsCallback((message: IMessage) => {
-            try {
-                const body = JSON.parse(message.body);
-                const incoming: Notification = body.payload;
-                if (incoming && body.type === 'NOTIFICATION_NEW') {
-                    if (notificationIdsRef.current.has(incoming.id)) return;
-                    notificationIdsRef.current.add(incoming.id);
-                    setNotifications((prev) => [incoming, ...prev]);
-                    setUnreadCount((c) => c + 1);
-                    if (incoming.type === 'NEW_ACHIEVEMENT') {
-                        pollForAchievements();
-                    } else if (incoming.type === 'NEW_MODERATION') {
-                        fetchUnread();
-                        toast.info(incoming.title, {
-                            description: incoming.message,
-                            duration: 5000,
-                        });
-                    } else {
-                        toast.info(incoming.title, {
-                            description: incoming.message,
-                            duration: 5000,
-                        });
+        return subscribeRealtime(
+            'notifications',
+            (message: IMessage) => {
+                try {
+                    const body = JSON.parse(message.body);
+                    const incoming: Notification = body.payload;
+                    if (incoming && body.type === 'NOTIFICATION_NEW') {
+                        if (notificationIdsRef.current.has(incoming.id)) return;
+                        notificationIdsRef.current.add(incoming.id);
+                        setNotifications((prev) => [incoming, ...prev]);
+                        setUnreadCount((c) => c + 1);
+                        if (incoming.type === 'NEW_ACHIEVEMENT') {
+                            pollForAchievements();
+                        } else if (incoming.type === 'NEW_MODERATION') {
+                            fetchUnread();
+                            withSonnerToast((toast) =>
+                                toast.info(incoming.title, {
+                                    description: incoming.message,
+                                    duration: 5000,
+                                }),
+                            );
+                        } else {
+                            withSonnerToast((toast) =>
+                                toast.info(incoming.title, {
+                                    description: incoming.message,
+                                    duration: 5000,
+                                }),
+                            );
+                        }
                     }
+                } catch (e) {
+                    console.error('Error handling WS notification message', e);
                 }
-            } catch (e) {
-                console.error('Error handling WS notification message', e);
-            }
-        }, token);
+            },
+            token,
+        );
     }, [status, isUsernameMissing, session, pollForAchievements, fetchUnread]);
 
     const value = useMemo<NotificationsContextValue>(

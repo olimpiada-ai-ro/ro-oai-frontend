@@ -33,8 +33,7 @@ describe('locale SEO strings', () => {
         expect(tooLong(locale, 'title', SEO_LIMITS.title.max)).toEqual([]);
     });
 
-    // Several translated home descriptions predate this check and are still cut with "...".
-    it.each(['ro', 'en'])('keeps the %s descriptions within the limit', (locale) => {
+    it.each([...SUPPORTED_LOCALES])('keeps the %s descriptions within the limit', (locale) => {
         expect(tooLong(locale, 'description', SEO_LIMITS.description.max)).toEqual([]);
     });
 });

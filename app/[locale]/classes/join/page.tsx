@@ -5,6 +5,7 @@ import { School } from 'lucide-react';
 import { ClassJoin } from '@/components/classes/class-join';
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata({
     params,
@@ -24,7 +25,7 @@ export async function generateMetadata({
  * Where a teacher's join link leads (task T-16). The page itself knows nothing about the
  * class: the token is in the address's fragment and only the browser reads it.
  */
-export default async function ClassJoinPage({ params }: { params: Promise<{ locale: string }> }) {
+async function ClassJoinPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale as Locale);
     const t = await getTranslations('classes.join');
@@ -41,3 +42,5 @@ export default async function ClassJoinPage({ params }: { params: Promise<{ loca
         </PlatformPageShell>
     );
 }
+
+export default withMessages(['classes'], ClassJoinPage);

@@ -3,8 +3,8 @@
 import { useMemo } from 'react';
 import { ListIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { renderLatex } from '@/lib/render-latex';
 import { createLatexClickHandler } from '@/components/latex-content';
+import { RichHtml } from '@/components/rich-html';
 
 /**
  * Represents a heading extracted from HTML content for table of contents.
@@ -188,10 +188,6 @@ export function EditorialContent({ content, showTableOfContents = true }: Editor
     const preparedContent = useMemo(() => prepareEditorialContent(content), [content]);
     const headings = preparedContent.headings;
     const t = useTranslations('common');
-    const renderedContent = useMemo(
-        () => renderLatex(preparedContent.html, t('clickToCopyFormula')),
-        [preparedContent.html, t],
-    );
     const onLatexClick = useMemo(() => createLatexClickHandler(t('latexCopied')), [t]);
     const hasHeadings = headings.length > 0;
 
@@ -209,9 +205,11 @@ export function EditorialContent({ content, showTableOfContents = true }: Editor
                 </aside>
             )}
 
-            <article
+            <RichHtml
+                as="article"
                 className="themed-html prose prose-sm min-w-0 max-w-none dark:prose-invert sm:prose-base lg:col-start-1 lg:row-start-1"
-                dangerouslySetInnerHTML={{ __html: renderedContent }}
+                html={preparedContent.html}
+                formulaTooltip={t('clickToCopyFormula')}
                 data-testid="editorial-content"
                 onClick={onLatexClick}
             />

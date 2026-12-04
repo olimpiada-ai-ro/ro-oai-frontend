@@ -38,7 +38,6 @@ import {
     type HeaderNavigationHref,
 } from '@/components/header-navigation';
 import { LanguageSelector } from '@/components/language-selector';
-import { NotificationBadge } from '@/components/notification-badge';
 import { ThemeToggle } from '@/components/theme-toggle';
 import {
     DropdownMenu,
@@ -63,6 +62,12 @@ import { cn } from '@/lib/utils';
 
 const UserDropdown = dynamic(
     () => import('@/components/user-dropdown').then((mod) => mod.UserDropdown),
+    { ssr: false },
+);
+// Signed-in users only: it renders nothing for a visitor, so its popover and list load with
+// the session instead of with every page (Q-11).
+const NotificationBadge = dynamic(
+    () => import('@/components/notification-badge').then((mod) => mod.NotificationBadge),
     { ssr: false },
 );
 

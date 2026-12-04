@@ -26,6 +26,7 @@ import { ClassesError, fetchClass, type ClassDetail } from '@/lib/classes';
 import { fetchProblemSets, localizeProblemSet } from '@/lib/problem-sets';
 import { formatSeason } from '@/lib/season-leaderboard';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata({
     params,
@@ -65,11 +66,7 @@ async function loadClass(id: number): Promise<Loaded> {
  * row per student and a CSV export. A student gets their assignments with their own
  * progress. Both see the class leaderboard.
  */
-export default async function ClassPage({
-    params,
-}: {
-    params: Promise<{ locale: string; id: string }>;
-}) {
+async function ClassPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
     const { locale: localeParam, id: idParam } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -263,3 +260,5 @@ export default async function ClassPage({
         </PlatformPageShell>
     );
 }
+
+export default withMessages(['classes'], ClassPage);

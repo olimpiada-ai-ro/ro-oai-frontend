@@ -7,8 +7,8 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/routing';
 import { hintHtml, revealHints, type ProblemHints } from '@/lib/problem-guidance';
-import { renderLatex } from '@/lib/render-latex';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
+import { RichHtml } from '@/components/rich-html';
 
 /**
  * Progressive hints on a problem page (task T-18). The student opens them one at a time;
@@ -30,15 +30,13 @@ export function ProblemHintsSection({
     const [opening, setOpening] = useState(false);
     const [failed, setFailed] = useState(false);
 
-    const rendered = useMemo(
+    const revealed = useMemo(
         () =>
             (hints?.hints ?? []).map((hint) => ({
                 position: hint.position,
-                html: normalizeAuthoredHtmlAnchorTargets(
-                    renderLatex(hintHtml(hint, locale), tCommon('clickToCopyFormula')),
-                ),
+                html: normalizeAuthoredHtmlAnchorTargets(hintHtml(hint, locale)),
             })),
-        [hints, locale, tCommon],
+        [hints, locale],
     );
 
     if (!hints || hints.total === 0) return null;
@@ -86,9 +84,9 @@ export function ProblemHintsSection({
             </div>
 
             <div className="space-y-5 px-5 py-5 sm:px-7">
-                {rendered.length > 0 && (
+                {revealed.length > 0 && (
                     <ol className="space-y-4">
-                        {rendered.map((hint) => (
+                        {revealed.map((hint) => (
                             <li
                                 key={hint.position}
                                 className="border-s-4 border-[var(--platform-citron)] ps-4"
@@ -96,9 +94,10 @@ export function ProblemHintsSection({
                                 <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
                                     {t('hintNumber', { number: hint.position })}
                                 </p>
-                                <div
+                                <RichHtml
                                     className="themed-html mt-1 text-sm leading-relaxed text-[var(--platform-ink)] sm:text-base [&_p]:max-w-[72ch]"
-                                    dangerouslySetInnerHTML={{ __html: hint.html }}
+                                    html={hint.html}
+                                    formulaTooltip={tCommon('clickToCopyFormula')}
                                 />
                             </li>
                         ))}

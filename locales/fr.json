@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Confirmer l’adresse de contact",
+        "verifying": "Confirmation de l’adresse...",
+        "success": "Adresse confirmée. Elle apparaît désormais sur le profil {username}.",
+        "successNoUser": "Adresse confirmée. Elle apparaît désormais sur le profil.",
+        "expired": "Ce lien de confirmation a expiré. Le titulaire du compte peut en envoyer un nouveau depuis ses paramètres.",
+        "invalid": "Ce lien de confirmation n’est pas valide ou a déjà été utilisé.",
+        "missingToken": "Le code de confirmation est absent du lien.",
+        "error": "Une erreur s’est produite. Réessayez plus tard.",
+        "goToSettings": "Aller aux paramètres",
+        "goHome": "Aller à la page d’accueil"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Plateforme de Compétitions de Machine Learning",
-            "description": "Évaluez vos modèles de machine learning et affrontez d'autres participants dans des défis passionnants. Rejoignez notre communauté de data scientists et passionnés de ML.",
-            "keywords": "machine learning, compétition ML, science des données, défis IA, évaluation de modèles"
+            "title": "Prépa ONIA 2027 | MLCompete, plateforme de l’olympiade d’IA",
+            "description": "Entraînez-vous pour l’Olympiade nationale roumaine d’intelligence artificielle (ONIA) sur de vrais problèmes de machine learning notés automatiquement. Gratuit.",
+            "keywords": "ONIA, olympiade d’IA, olympiade roumaine, entraînement aux olympiades, machine learning, problèmes de ML, IA pour les élèves"
         },
         "problems": {
             "title": "Problèmes - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Succès - MLCompete",
             "description": "Gagnez des succès en résolvant des problèmes et en participant aux compétitions. Affichez vos accomplissements et suivez votre progression."
+        },
+        "path": {
+            "title": "Parcours ONIA – préparation hebdomadaire à l’olympiade d’IA",
+            "description": "Préparez l’ONIA en modules hebdomadaires : leçons Academia AI, problèmes de concours et simulations d’épreuves passées. Votre progression est enregistrée."
+        },
+        "theory": {
+            "title": "Entraînement théorique en IA – quiz quotidien | MLCompete",
+            "description": "Questions de théorie sur le programme de l’IOAI : quiz quotidien de cinq questions, révision de vos erreurs et simulations chronométrées, avec explications."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Vous",
         "selected": "sélectionné",
         "none": "aucun",
+        "latexCopied": "Formule copiée",
+        "clickToCopyFormula": "Cliquez pour copier la formule",
         "copyCode": "Copier le code",
-        "codeCopied": "Code copié"
+        "codeCopied": "Code copié",
+        "skipToContent": "Aller au contenu principal",
+        "loadingMoreItems": "Chargement de la suite..."
     },
     "navigation": {
         "problems": "Problèmes",
@@ -54,16 +78,22 @@
         "institutions": "Institutions",
         "counties": "Départements",
         "leaderboard": "Classement",
+        "articles": "Articles",
+        "myWriting": "Mes articles",
+        "myProblemProposals": "Mes propositions de problèmes",
+        "myCompetitions": "Mes compétitions organisées",
         "achievements": "Succès",
-        "roadmap": "Parcours d'apprentissage",
+        "roadmap": "Parcours ONIA",
         "profile": "Profil",
         "settings": "Paramètres",
         "myQuestions": "Mes questions",
         "myRecentSubmissions": "Mes soumissions récentes",
         "logout": "Se déconnecter",
         "login": "Se connecter",
-        "articles": "Articles",
-        "myWriting": "Mes articles"
+        "learn": "Apprendre",
+        "createAccount": "Créer un compte",
+        "theory": "Théorie",
+        "myClasses": "Mes classes"
     },
     "articles": {
         "metaTitle": "Articles et solutions - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Dernières nouveautés de la communauté",
             "title": "Apprenez de la façon dont les autres pensent",
             "description": "Un nouvel espace pour des explications rigoureuses, des techniques réutilisables et des éditoriaux qui rendent les problèmes difficiles accessibles.",
-            "viewAll": "Explorer tous les articles"
+            "viewAll": "Explorer tous les articles",
+            "emptyTitle": "La première explication utile peut venir de vous",
+            "emptyDescription": "Partagez une technique qui a fonctionné, décortiquez un problème difficile ou consignez la leçon que vous auriez aimé trouver plus tôt.",
+            "contributeEyebrow": "Construit par la communauté",
+            "contributeTitle": "Vous avez trouvé une approche utile ? Partagez-la.",
+            "contributeDescription": "Publiez un article ou un éditorial, ou transformez une bonne idée de machine learning en un défi complet pour les autres participants.",
+            "writeArticle": "Rédiger un article ou un éditorial",
+            "reviewNote": "Les articles et les propositions de problèmes ne sont publiés qu’après examen."
         },
         "pagination": {
             "label": "Pages d'articles",
@@ -104,12 +141,75 @@
             "description": "Les articles sont temporairement indisponibles. Veuillez réessayer dans un instant.",
             "retry": "Réessayez"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Pour les problèmes dont vous êtes l’auteur",
+            "title": "Transformez vos problèmes en explications durables",
+            "description": "Découvrez lesquels de vos problèmes publiés attendent encore un éditorial et revenez sur les explications déjà partagées avec la communauté.",
+            "total": "{count, plural, one {# problème publié} other {# problèmes publiés}}",
+            "loading": "Chargement de vos problèmes publiés",
+            "without": {
+                "title": "En attente d’un éditorial",
+                "description": "Ces problèmes n’ont pas encore d’éditorial publié.",
+                "count": "{count, plural, one {# problème sans éditorial} other {# problèmes sans éditorial}}",
+                "empty": "Chacun des problèmes publiés qui vous sont attribués a déjà un éditorial."
+            },
+            "with": {
+                "title": "Éditorial publié",
+                "description": "Vos problèmes qui ont déjà au moins un éditorial publié.",
+                "count": "{count, plural, one {# problème avec un éditorial} other {# problèmes avec un éditorial}}",
+                "empty": "Votre premier éditorial publié apparaîtra ici."
+            },
+            "writeEditorial": "Rédiger l’éditorial",
+            "writeFor": "Rédiger un éditorial pour {title}",
+            "openProblem": "Ouvrir le problème {title}",
+            "showAll": "Afficher les {count}",
+            "showLess": "Afficher moins",
+            "empty": {
+                "title": "Aucun problème publié ne vous est encore attribué",
+                "description": "Lorsqu’un problème publié mentionne votre compte de la plateforme comme auteur, il apparaît automatiquement ici."
+            },
+            "error": {
+                "title": "Vos problèmes n’ont pas pu être chargés",
+                "description": "Cette section personnalisée est temporairement indisponible. La bibliothèque d’articles reste disponible ci-dessous.",
+                "retry": "Réessayer"
+            }
+        },
         "detail": {
             "errorTitle": "Cet article n'a pas pu être chargé",
             "errorDescription": "L'article est temporairement indisponible. Veuillez réessayer.",
             "backToArticles": "Tous les articles",
             "relatedProblem": "Mettez-le en pratique",
-            "viewProblem": "Problème ouvert"
+            "problemAuthor": "Auteur du problème",
+            "problemAuthors": "Problème créé par {names}",
+            "viewProblem": "Ouvrir le problème",
+            "solution": {
+                "eyebrow": "Soumission évaluée de l’auteur",
+                "sharedWithConsent": "Partagée par l’auteur",
+                "title": "Code source de la solution",
+                "submission": "Soumission #{id}",
+                "score": "Score : {value}",
+                "metric": "Métrique : {value}",
+                "fileFallback": "Fichier source",
+                "viewSource": "Voir le code source",
+                "hideSource": "Masquer le code source",
+                "download": "Télécharger",
+                "downloadOnly": "Ce fichier ne peut pas être prévisualisé en toute sécurité dans le navigateur. Vous pouvez quand même télécharger l’original.",
+                "previewTitle": "Aperçu du code source",
+                "copy": "Copier le code source",
+                "copied": "Copié",
+                "loading": "Chargement du code source...",
+                "previewUnavailableTitle": "L’aperçu n’est pas disponible",
+                "errors": {
+                    "binary": "Ce fichier n’est pas du texte brut UTF-8. Téléchargez l’original pour l’examiner localement.",
+                    "tooLarge": "Ce fichier dépasse la limite d’aperçu de 512 Ko. Téléchargez l’original pour l’examiner localement.",
+                    "unavailable": "Le code source n’a pas pu être chargé pour le moment. Le téléchargement de l’original est peut-être toujours disponible."
+                },
+                "notebook": {
+                    "codeCell": "Cellule de code {number}",
+                    "markdownCell": "Cellule Markdown {number}",
+                    "emptyCell": "Cellule vide"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Accueil"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Ouvrage publié",
             "title": "Articles de ce contributeur",
-            "viewAll": "Voir tous les articles de ce contributeur",
             "count": "{count, plural, one {# article} other {# articles}}",
+            "viewAll": "Voir tous les articles de ce contributeur",
             "listLabel": "Articles publiés",
             "writeArticle": "Écrire un article",
             "startWriting": "Commencer à écrire",
@@ -194,6 +294,12 @@
             "description": "L'espace de travail du contributeur est temporairement indisponible. Veuillez réessayer.",
             "retry": "Réessayez"
         },
+        "editorialPreselection": {
+            "title": "Ce problème n’est pas disponible pour un éditorial pour le moment",
+            "description": "Il n’est peut-être plus public, ou ses détails n’ont pas pu être chargés. Nous ne vous avons pas envoyé vers le formulaire d’article général, pour que vous ne commenciez pas le mauvais type de brouillon.",
+            "retry": "Réessayer de le charger",
+            "back": "Retour aux articles"
+        },
         "editor": {
             "back": "Retour à mes écrits",
             "editEyebrow": "Édition de l'article",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Type d'article"
             },
+            "language": {
+                "label": "Langue de l’article",
+                "help": "Choisissez la langue utilisée dans le titre et le corps de l’article. Après publication, elle fait partie de l’identité de l’article pour les moteurs de recherche."
+            },
             "problem": {
                 "label": "Problème",
                 "placeholder": "Choisissez un problème",
@@ -241,8 +351,39 @@
                 "searchLabel": "Problèmes de recherche",
                 "searching": "Problèmes de recherche...",
                 "searchError": "Les problèmes n'ont pas pu être chargés. Essayer à nouveau.",
+                "retry": "Réessayer",
                 "noResults": "Aucun problème de correspondance trouvé.",
+                "yourProblems": "Vos problèmes",
+                "otherProblems": "Autres problèmes",
+                "authoredByYou": "Vous en êtes l’auteur",
+                "authorNames": "Auteurs : {names}",
                 "help": "Après publication, la solution sera associée à ce problème. Cette association ne pourra plus être modifiée."
+            },
+            "solution": {
+                "title": "Partager une solution soumise (facultatif)",
+                "description": "Choisissez l’une de vos soumissions évaluées pour ce problème. Si l’article est approuvé, les lecteurs pourront consulter et télécharger son fichier source.",
+                "remove": "Retirer la solution",
+                "loading": "Chargement de vos soumissions évaluées...",
+                "error": "Vos soumissions n’ont pas pu être chargées. Votre brouillon est en sécurité ; réessayez quand vous serez prêt.",
+                "retry": "Réessayer",
+                "emptyTitle": "Aucun fichier source évalué n’est prêt à être partagé",
+                "emptyDescription": "Soumettez pour ce problème une solution avec un fichier source et faites-la évaluer, puis revenez pour la joindre. Vous pouvez aussi publier l’éditorial sans solution.",
+                "listLabel": "Soumissions évaluées pouvant être partagées",
+                "submission": "Soumission #{id}",
+                "recommended": "Meilleur résultat",
+                "evaluated": "Évaluée",
+                "statuses": {
+                    "PROCESSING": "En cours de traitement",
+                    "EVALUATED": "Évaluée",
+                    "ERROR": "Erreur d’évaluation"
+                },
+                "score": "Score : {value}",
+                "metric": "Métrique : {value}",
+                "sourceUnavailable": "Aucun fichier source",
+                "notEvaluated": "Pas encore évaluée",
+                "consent": "J’accepte la publication de la soumission #{id}, y compris son code source, son score et sa métrique évalués, sa date de soumission et son ID. Tout le monde pourra consulter ces informations et télécharger le code source avec cet article.",
+                "consentHelp": "Ces informations ne deviennent publiques que si l’équipe éditoriale approuve cette version. Choisir une soumission ne vaut pas consentement automatique.",
+                "consentOwnerOnly": "Seul le propriétaire de la soumission peut modifier le consentement, tant que la solution peut être partagée. Les autres éditeurs de l’article peuvent conserver ou retirer la pièce jointe."
             },
             "slug": {
                 "label": "Adresse Internet",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Corps de l'article",
                 "placeholder": "Commencez par l'idée centrale, puis construisez l'explication étape par étape...",
-                "help": "Markdown, blocs de code, liens, listes et formules LaTeX sont pris en charge. La plateforme génère et sécurise l’aperçu."
+                "help": "Rédigez en mode visuel ou passez en Markdown pour un contrôle précis. Les blocs de code, les liens, les tableaux, les images, les listes et les formules LaTeX sont pris en charge."
             }
+        },
+        "images": {
+            "help": "PNG ou JPEG, {size} Mo maximum chacune et {count} images dans la version modifiable. Les images conservées uniquement pour la version publiée n’occupent pas d’emplacement.",
+            "quota": "Images : {used}/{total}",
+            "uploading": "Importation en cours ({count})...",
+            "listLabel": "Images importées dans cet article",
+            "item": "Image n° {number}",
+            "publishedOnly": "Version publiée",
+            "publishedOnlyHelp": "Cette image est conservée pour l’article actuellement publié et n’occupe pas d’emplacement d’image modifiable.",
+            "delete": "Supprimer l’image {number}",
+            "saveFirst": "Ajoutez un titre pour que le brouillon puisse être enregistré avant d’importer une image.",
+            "sizeError": "Cette image dépasse 1 Mo.",
+            "typeError": "Choisissez une image PNG ou JPEG.",
+            "limitError": "Un article peut contenir au maximum {count} images.",
+            "uploadError": "L’image n’a pas pu être importée.",
+            "deleteError": "L’image n’a pas pu être supprimée.",
+            "removeFromContentFirst": "Retirez cette image de l’article et enregistrez le brouillon avant de supprimer le fichier."
         },
         "validation": {
             "title": "Ajoutez un titre avant de sauvegarder.",
             "excerpt": "Ajoutez une courte introduction avant de soumettre pour examen.",
             "markdown": "Ajoutez le corps de l'article avant de le soumettre pour révision.",
-            "problem": "Entrez un ID de problème valide pour cet éditorial."
+            "problem": "Entrez un ID de problème valide pour cet éditorial.",
+            "sourceConsent": "Confirmez que vous acceptez la publication du code source de la soumission sélectionnée avant de soumettre l’article pour examen."
         },
         "errors": {
             "save": "Le brouillon n'a pas pu être enregistré.",
             "preview": "L'aperçu n'a pas pu être rendu.",
+            "editorParse": "L’éditeur visuel n’a pas pu lire une partie de ce Markdown. Passez en mode Markdown pour la corriger sans perdre la source.",
             "action": "La demande de révision n'a pas pu être mise à jour.",
+            "pendingLimit": "Vous pouvez avoir au maximum 3 articles en attente d’examen. Attendez une décision ou annulez une demande avant d’en soumettre une autre.",
             "conflict": "Il existe une version plus récente de cet article. Rechargez-le avant de continuer afin que le travail de personne ne soit écrasé.",
             "forbidden": "Vous n'avez plus accès pour modifier cet article.",
             "reload": "Recharger la dernière version"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Note aux éditeurs (facultatif)",
             "rationalePlaceholder": "Ajouter un contexte qui facilite la révision...",
+            "sharedSolutionNotice": "Cette demande d’examen inclut la soumission #{id}. Son code source, son score et sa métrique évalués, sa date de soumission et son ID deviendront publics si cette version est approuvée.",
             "keepEditing": "Continuer à modifier"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Nouveau",
         "title": "Nouveaux supports d'apprentissage disponibles !",
-        "description": "Nous avons ajouté un parcours d'apprentissage complet avec des ressources, des tutoriels et des guides pour vous aider à vous préparer aux compétitions d'apprentissage automatique.",
-        "feature1Title": "Parcours d'apprentissage structuré",
-        "feature1Description": "Suivez des étapes claires et progressives pour maîtriser les concepts du ML",
+        "description": "Le Parcours ONIA : des modules hebdomadaires avec des leçons Academia AI, des problèmes de la plateforme et des simulations de véritables épreuves. La plateforme retient où vous vous êtes arrêté.",
+        "feature1Title": "Modules hebdomadaires",
+        "feature1Description": "Chaque module : des leçons, deux ou trois problèmes et une simulation de contrôle.",
         "feature2Title": "Ressources sélectionnées",
         "feature2Description": "Accédez à des supports de qualité pour tous les niveaux d'expérience",
-        "ctaButton": "Explorer le parcours d'apprentissage",
+        "ctaButton": "Ouvrir le Parcours ONIA",
         "secondaryButton": "Voir les problèmes"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Explorez et résolvez des défis d'apprentissage automatique. Testez vos modèles et grimpez dans le classement.",
         "ctaExplore": "Explorer les problèmes",
+        "oniaTitle": "Préparez-vous pour l’ONIA {season}",
+        "oniaSubtitle": "De vrais problèmes de machine learning, notés automatiquement et expliqués en roumain. Gratuit, de votre premier modèle jusqu’à l’équipe nationale.",
+        "ctaPractice": "Commencer à s’entraîner",
+        "entryPathsLabel": "Choisissez votre parcours",
+        "oniaStages": {
+            "local": "étape locale",
+            "county": "étape départementale",
+            "national": "étape nationale"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season}, {stage} : {days, plural, =1 {demain} other {dans # jours}}",
+            "month": "ONIA {season}, {stage} : en {month}",
+            "today": "ONIA {season}, {stage} : c’est aujourd’hui. Bonne chance !"
+        },
         "platformTitle": "Votre plateforme d'apprentissage automatique",
         "platformSubtitle": "Rejoignez notre communauté et participez à des compétitions passionnantes"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Voir tous les problèmes disponibles",
         "difficulty": "Difficulté",
         "author": "Auteur",
+        "authors": "Auteurs",
         "topScore": "Meilleur",
         "lastScore": "Dernier",
         "yourBest": "Votre meilleur score",
+        "stats": {
+            "label": "Statistiques de résolution",
+            "attempted": "{count, plural, one {# l’a essayé} other {# l’ont essayé}}",
+            "solved": "{count, plural, one {# l’a résolu} other {# l’ont résolu}}",
+            "noAttempts": "Personne ne l’a encore essayé",
+            "typical": "~{time}",
+            "typicalLabel": "Temps typique pour atteindre 100 points : {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} h",
+            "hoursMinutes": "{hours} h {minutes} min",
+            "attemptedTitle": "L’ont essayé",
+            "solvedTitle": "L’ont résolu (100 points)",
+            "typicalTitle": "Temps typique",
+            "typicalUnknown": "Trop peu de résolutions chronométrées pour l’instant",
+            "typicalHelp": "Temps médian pour atteindre 100 points, à partir du téléchargement des données, de l’ouverture de Colab ou du début de l’épreuve."
+        },
+        "progressStatus": {
+            "SOLVED": "Résolu",
+            "IMPROVABLE": "À améliorer",
+            "ATTEMPTED": "Tenté",
+            "UNATTEMPTED": "Non tenté"
+        },
         "submissions": "Soumissions",
         "solved": "résolus",
         "average": "moyenne",
@@ -430,6 +629,17 @@
         "actions": "Actions",
         "details": "Détails",
         "evaluating": "Évaluation en cours...",
+        "queue": {
+            "position": "Position {position} dans la file d’attente",
+            "positionWithWait": "Position {position} dans la file d’attente · {wait}",
+            "newSubmission": "File d’évaluation : {wait}",
+            "newSubmissionWaiting": "File d’évaluation : {count, plural, one {# soumission en attente} other {# soumissions en attente}}",
+            "wait": {
+                "seconds": "environ {count, plural, one {# seconde} other {# secondes}}",
+                "minutes": "environ {count, plural, one {# minute} other {# minutes}}",
+                "overHour": "plus d’une heure"
+            }
+        },
         "files": "Fichiers",
         "downloadFiles": "Télécharger les fichiers du problème",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Connexion de ce problème…",
             "creatingNotebook": "Création de ton notebook privé…",
             "openingColab": "Ouverture de Google Colab…",
-            "googleAccountHint": "Google peut te demander de choisir un compte lors de la première utilisation.",
-            "configurationUnavailable": "L’ouverture en un clic est temporairement indisponible ; utilise l’option manuelle ci-dessous.",
+            "googleAccountHint": "Google peut te demander de choisir un compte.",
+            "configurationUnavailable": "L’ouverture via Drive est temporairement indisponible. Utilise le code temporaire ci-dessous.",
             "privacyNote": "MLCompete peut uniquement accéder au notebook qu’il crée dans ton Google Drive, pas à tes autres fichiers.",
             "manualTitle": "Le notebook ne s’ouvre pas ? Utilise un code temporaire",
             "manualDescription": "Génère le code ici, ouvre le notebook public et saisis-le lorsque la première cellule le demande.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Soumettre une solution",
         "submitSolutionsRemaining": "Soumissions restantes {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Les soumissions ferment à {time}, heure de Roumanie.",
+            "closed": "Les soumissions ont fermé à {time}, heure de Roumanie. Aucune solution n’est acceptée pendant les cinq dernières minutes de l’épreuve."
+        },
         "submitSolutionDesc": "Importe manuellement le fichier de résultats. Tu peux aussi joindre le code source.",
         "submitSolutionAndSourceCodeDesc": "Importe manuellement le fichier de résultats et le code source.",
         "submissionFile": "Fichier de soumission",
@@ -496,9 +710,35 @@
         "loginToSubmit": "Connectez-vous pour télécharger une soumission.",
         "loginForUpload": "Connectez-vous pour télécharger",
         "uploadAndEvaluate": "Envoyer pour évaluation",
+        "precheck": {
+            "checking": "Vérification du fichier…",
+            "title": "Nous avons détecté des erreurs dans le fichier",
+            "hint": "Corrigez-les et choisissez à nouveau le fichier. Si vous êtes sûr qu’il est correct, vous pouvez quand même le soumettre.",
+            "submitAnyway": "Soumettre quand même",
+            "issues": {
+                "spreadsheet": "Cela ressemble à un fichier Excel. Enregistrez le tableau au format CSV, par exemple avec df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Le fichier n’est pas enregistré en UTF-8. Enregistrez-le au format « CSV UTF-8 » ou écrivez-le avec pandas.",
+                "notZip": "Le fichier n’est pas une archive ZIP.",
+                "notNpy": "Le fichier n’est pas un fichier NumPy .npy. Enregistrez-le avec np.save('submission.npy', predictions).",
+                "invalidJson": "Le fichier n’est pas un JSON valide.",
+                "noRows": "Le fichier ne contient aucune ligne de prédiction.",
+                "semicolonDelimiter": "Les colonnes sont séparées par « ; » ou par des tabulations. Utilisez des virgules, par exemple avec df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "La première ligne contient des valeurs, pas des noms de colonnes. Ajoutez la ligne d’en-tête.",
+                "indexColumn": "La première colonne ({column}) ressemble à l’index pandas. Écrivez le fichier avec index=False.",
+                "duplicateColumns": "La colonne « {column} » apparaît deux fois.",
+                "raggedRow": "La ligne {row} contient {actual} valeurs au lieu de {expected}.",
+                "missingIdColumn": "La colonne d’ID « {column} » est absente.",
+                "duplicateIds": "L’ID {id} apparaît plusieurs fois.",
+                "rowCount": "Le fichier contient {actual, plural, one {# ligne de prédiction} other {# lignes de prédiction}}, mais le problème en attend {expected, number}.",
+                "missingIds": "{count, plural, one {# ID de test est manquant} other {# ID de test sont manquants}}, par exemple {examples}.",
+                "unknownIds": "{count, plural, one {# ID ne figure pas} other {# ID ne figurent pas}} dans le jeu de test, par exemple {examples}. Avez-vous fait vos prédictions sur train.csv ?",
+                "emptyValues": "{count, plural, one {# valeur est manquante} other {# valeurs sont manquantes}} (la première à la ligne {row}).",
+                "wrongExtension": "Le problème attend un fichier .{expected}, mais le fichier choisi est un .{actual}."
+            }
+        },
         "uploading": "Téléchargement...",
         "uploadFailed": "Échec du téléchargement",
-        "info": "Info",
+        "info": "Infos",
         "top": "Meilleur",
         "saveSelection": "Enregistrer la sélection",
         "savingSelection": "Enregistrement...",
@@ -509,6 +749,7 @@
             "reload": "Recharger la page"
         },
         "selectionDetails": "Sélectionnez jusqu'à {selectionLimit} soumissions pour le classement final de la compétition — {selectedSubmissions}/{selectionLimit} sélectionnées",
+        "competitionSubmissionAlert": "N'oubliez pas de sélectionner vos meilleures soumissions pour le classement final du concours !",
         "backToCompetition": "Retour à {competitionName}",
         "competition": "Compétition : {competitionName}",
         "competitionEnded": "Compétition terminée",
@@ -517,7 +758,34 @@
         "of": "sur",
         "previousPage": "Page précédente",
         "nextPage": "Page suivante",
-        "competitionSubmissionAlert": "N'oubliez pas de sélectionner vos meilleures soumissions pour le classement final du concours !"
+        "contribution": {
+            "headerAction": "Une idée ? Proposez un problème",
+            "eyebrow": "Contribuez au catalogue",
+            "title": "Créez le défi que vous aimeriez résoudre",
+            "description": "Rassemblez l’énoncé, les données, l’évaluateur et le modèle de notation dans un brouillon privé. Si la proposition est acceptée, le problème publié vous est attribué et apparaît sur votre profil.",
+            "reviewNote": "Votre brouillon et votre évaluateur restent privés pendant que l’équipe de la plateforme vérifie la sécurité, la clarté et la notation.",
+            "primaryAction": "Commencer une proposition de problème",
+            "guideAction": "Lire le guide de l’évaluateur"
+        },
+        "proposeProblem": "Proposer un problème",
+        "categoryNames": {
+            "imageClassification": "Classification d’images",
+            "textClassification": "Classification de textes",
+            "structuredData": "ML sur données structurées",
+            "imageProcessing": "Traitement d’images",
+            "unsupervisedLearning": "Apprentissage non supervisé"
+        },
+        "quickActions": {
+            "label": "Actions du problème",
+            "download": "Télécharger",
+            "submit": "Soumettre",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Commencez ici",
+            "description": "Des problèmes faciles, parfaits pour une première soumission.",
+            "viewAll": "Tous les problèmes faciles"
+        }
     },
     "difficulty": {
         "easy": "Facile",
@@ -575,6 +843,22 @@
             "noDataDescription": "Il n'y a pas encore de pays avec des participants",
             "errorTitle": "Échec du chargement du classement",
             "errorMessage": "Impossible de charger le classement des pays. Veuillez réessayer."
+        },
+        "rating": "Cote",
+        "sortByRating": "Trier par cote",
+        "sortByScore": "Trier par score",
+        "scope": {
+            "ariaLabel": "Période du classement",
+            "all": "Depuis le début",
+            "season": "Saison {season}",
+            "seasonHint": "Points obtenus depuis le 1er septembre, selon les mêmes règles que le classement général."
+        },
+        "seasonSection": {
+            "title": "Classement de la saison {season}",
+            "institutionDescription": "Les élèves de cet établissement, selon les points obtenus depuis le 1er septembre.",
+            "countyDescription": "Les élèves de ce département, selon les points obtenus depuis le 1er septembre.",
+            "empty": "Personne ici n’a encore de points cette saison.",
+            "error": "Nous n’avons pas pu charger le classement de la saison."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Profil privé",
         "privateDescription": "Cet utilisateur a défini son profil comme privé. Vous ne pouvez voir que les profils publics.",
         "viewLeaderboardCta": "Voir le classement",
-        "goHome": "Aller à l'accueil"
+        "goHome": "Aller à l'accueil",
+        "publishedProblems": {
+            "eyebrow": "Auteur de problèmes",
+            "title": "Problèmes publiés",
+            "description": "Problèmes publics attribués à cet auteur sur MLCompete.",
+            "count": "{count, plural, =0 {Aucun problème publié} =1 {# problème publié} other {# problèmes publiés}}",
+            "countUnavailable": "Nombre indisponible",
+            "listLabel": "Problèmes publiés par cet auteur",
+            "openProblem": "Ouvrir {title}",
+            "emptyTitle": "Aucun problème publié pour l’instant",
+            "emptyDescription": "Les problèmes attribués à cet auteur apparaîtront ici une fois publics.",
+            "errorTitle": "Les problèmes publiés n’ont pas pu être chargés",
+            "errorDescription": "Ce profil reste disponible. Essayez de recharger sa liste de problèmes.",
+            "retry": "Réessayer"
+        },
+        "metadataFallbackDescription": "Profil utilisateur sur MLCompete."
     },
     "settings": {
         "title": "Paramètres",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Rendre votre e-mail visible aux autres utilisateurs",
         "publicName": "Nom public",
         "publicNameDesc": "Rendre votre prénom et votre nom visibles pour les autres utilisateurs",
+        "practice": {
+            "title": "Votre rythme d’entraînement",
+            "description": "Un résumé hebdomadaire par e-mail, le bilan après chaque épreuve et la série que vous suivez dans le panneau Aujourd’hui.",
+            "loading": "Chargement…",
+            "loadError": "Nous n’avons pas pu charger vos préférences. Rechargez la page.",
+            "digestLabel": "Résumé hebdomadaire par e-mail",
+            "digestDescription": "Le dimanche après-midi : les nouveaux problèmes, les épreuves des deux prochaines semaines et votre progression. Désactivez-le à tout moment, ici ou via le lien dans l’e-mail.",
+            "digestUnavailable": "Le résumé hebdomadaire n’est pas disponible pour le moment.",
+            "digestUnder16": "Si vous avez moins de 16 ans, activez-le uniquement avec l’accord d’un parent.",
+            "recapLabel": "E-mail de bilan après chaque épreuve",
+            "recapDescription": "Une fois que les résultats d’une épreuve à laquelle vous avez participé sont définitifs, vous recevez un e-mail avec votre rang et votre score, l’évolution de votre cote et des liens vers la page de l’épreuve, avec le classement final et les problèmes. Désactivez-le à tout moment, ici ou via le lien dans l’e-mail.",
+            "streakLabel": "Comment votre série est comptée",
+            "streakDescription": "Jours consécutifs avec au moins une soumission évaluée, ou semaines consécutives, du lundi au dimanche, avec au moins une.",
+            "streak": {
+                "DAILY": {
+                    "label": "Quotidienne",
+                    "hint": "Une soumission chaque jour"
+                },
+                "WEEKLY": {
+                    "label": "Hebdomadaire",
+                    "hint": "Un problème par semaine"
+                }
+            },
+            "saving": "Enregistrement…",
+            "saved": "Enregistré.",
+            "saveError": "Nous n’avons pas pu enregistrer. Réessayez."
+        },
+        "emailVisibility": {
+            "title": "E-mail sur votre profil",
+            "description": "Par défaut, votre e-mail est masqué pour les autres utilisateurs. Activez cette option uniquement si vous voulez que les personnes qui ouvrent votre profil voient une adresse de contact.",
+            "switchLabel": "Afficher une adresse e-mail sur mon profil",
+            "switchDescription": "Désactivé par défaut. Vous pouvez le désactiver à tout moment.",
+            "chooseLabel": "Quelle adresse les autres doivent-ils voir ?",
+            "accountOption": "L’e-mail de mon compte",
+            "accountOptionHint": "L’adresse avec laquelle vous vous connectez : {email}",
+            "customOption": "Une autre adresse",
+            "customLabel": "Adresse de contact",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "Nous envoyons un lien de confirmation à cette adresse. Elle n’est affichée qu’après avoir été confirmée depuis cette boîte de réception.",
+            "invalidAddress": "Saisissez une adresse e-mail valide de 254 caractères au maximum.",
+            "save": "Enregistrer la visibilité de l’e-mail",
+            "saving": "Enregistrement...",
+            "saved": "Enregistré",
+            "statusHidden": "Masqué. Les autres utilisateurs ne voient aucun e-mail sur votre profil.",
+            "statusShown": "Visible sur votre profil : {email}",
+            "statusPending": "En attente de confirmation. Nous avons envoyé un lien à {email} ; rien n’est affiché avant la confirmation.",
+            "enabledSince": "Activé depuis le {date}",
+            "resend": "Renvoyer le lien",
+            "resent": "Nous avons envoyé un nouveau lien de confirmation.",
+            "tooSoon": "Attendez une minute avant d’envoyer un autre e-mail.",
+            "saveError": "Impossible d’enregistrer la visibilité de votre e-mail. Réessayez."
+        },
         "consentGeneralAnouncements": "Annonces générales",
         "consentGeneralAnouncementsDesc": "Recevoir des notifications par e-mail pour les annonces générales de la plateforme",
         "consentOlympiadAnouncements": "Annonces de l'Olympiade",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Mettre à jour les paramètres de confidentialité",
         "appearanceSettings": "Apparence",
         "appearanceSettingsDesc": "Personnalisez l'apparence et le comportement de la plateforme.",
+        "appearanceMenuLabel": "Paramètres d’apparence",
+        "interfaceStyleLabel": "Style de la plateforme",
+        "interfaceStyleDescription": "Choisissez le style visuel utilisé dans MLCompete. Votre choix est enregistré dans votre compte et vous suit sur tous vos appareils.",
+        "oniaV2Name": "ONIA v2 · Par défaut",
+        "oniaV2Description": "Le style actuel, inspiré du cahier de concours, avec une géométrie nette et des accents violets prononcés.",
+        "oniaV1Name": "ONIA v1 · Classique",
+        "oniaV1Description": "Le style familier d’avant la refonte de 2026, avec des surfaces arrondies et des accents bleu-violet.",
+        "colorModeLabel": "Mode de couleur",
+        "colorModeDescription": "Choisissez comment les couleurs claires et sombres sont appliquées. Mode actuel : {mode}",
+        "appearanceSaving": "Enregistrement de ce choix dans votre compte…",
+        "appearanceSaved": "Enregistré dans votre compte. Cette apparence sera aussi utilisée sur vos autres appareils.",
+        "appearanceSaveError": "Nous n’avons pas pu enregistrer ce choix. Votre dernière apparence enregistrée a été rétablie.",
         "themeLabel": "Thème",
         "themeDesc": "Choisissez votre thème préféré. Thème actuel : {theme}",
         "themeLight": "Clair",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Suggestion :",
         "usernameInvalid": "Le nom d’utilisateur ne peut contenir que des minuscules, des chiffres et des tirets. Suggestion : {suggestion}",
         "clearCountry": "Effacer le pays",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
+        "removeAvatarTitle": "Supprimer l’avatar ?",
+        "removeAvatarDescription": "Votre avatar actuel sera supprimé. Vous pouvez importer une autre image à tout moment.",
+        "removeAvatarConfirm": "Supprimer l’avatar",
+        "unsavedChangesTitle": "Abandonner les modifications non enregistrées ?",
+        "unsavedChangesDescription": "Les modifications de cette section des paramètres n’ont pas été enregistrées.",
+        "keepEditing": "Continuer à modifier",
+        "discardChanges": "Abandonner les modifications",
         "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "avatarPreview": "Aperçu de l’avatar",
+        "avatarPosition": "Positionner l’image",
+        "avatarMoveUp": "Déplacer l’image vers le haut",
+        "avatarMoveDown": "Déplacer l’image vers le bas",
+        "avatarMoveLeft": "Déplacer l’image vers la gauche",
+        "avatarMoveRight": "Déplacer l’image vers la droite",
+        "avatarResetPosition": "Réinitialiser la position",
+        "avatarInvalidType": "Choisissez une image PNG, JPG ou WebP.",
+        "avatarTooLarge": "L’image ne doit pas dépasser {size} Mo.",
+        "avatarLoadError": "L’image n’a pas pu être chargée. Choisissez un autre fichier."
     },
     "auth": {
         "signingIn": "Connexion en cours",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Accès désactivé",
         "accessDisabledDesc": "Votre accès à {competition} a été désactivé.",
         "accessDisabledMessage": "{name}, votre compte est marqué comme désactivé pour cette compétition. Si vous pensez qu'il s'agit d'une erreur, veuillez contacter les organisateurs.",
+        "unsubscribe": {
+            "title": "Désabonnement",
+            "description": "Confirmez que vous ne souhaitez plus recevoir ces e-mails.",
+            "question": "Ne plus recevoir {topic} ?",
+            "questionUnknown": "Ne plus recevoir ces e-mails ?",
+            "topic": {
+                "DIGEST": "le résumé hebdomadaire",
+                "GENERAL": "les annonces générales de MLCompete",
+                "OLYMPIAD": "les annonces de l’olympiade",
+                "RECAP": "les e-mails de bilan après les épreuves",
+                "ALL": "les lettres d’information de MLCompete"
+            },
+            "serviceNote": "Vous recevrez toujours les e-mails concernant votre compte et les rappels des épreuves auxquelles vous êtes inscrit.",
+            "confirm": "Oui, me désabonner",
+            "working": "Désabonnement…",
+            "keep": "Non, les conserver",
+            "invalid": "Ce lien ne fonctionne plus : il a peut-être expiré ou n’a été copié qu’en partie. Vous pouvez désactiver les e-mails dans vos paramètres après vous être connecté.",
+            "error": "Nous n’avons pas pu finaliser le désabonnement. Réessayez dans quelques minutes.",
+            "settings": "Aller aux paramètres"
+        },
         "unsubscribeSuccess": {
             "title": "Désabonnement réussi",
             "description": "Vous avez été désabonné avec succès de notre liste de diffusion.",
             "message": "Nous sommes désolés de vous voir partir. Vous pouvez toujours vous réabonner dans les paramètres de votre profil si vous changez d'avis.",
             "goHome": "Aller à l'accueil"
+        },
+        "signInPage": {
+            "eyebrow": "Accès sécurisé",
+            "title": "Connexion",
+            "description": "Connectez-vous en toute sécurité et reprenez exactement là où vous vous êtes arrêté sur la plateforme.",
+            "secureTitle": "Une seule connexion. Tout votre apprentissage.",
+            "secureDescription": "Vos problèmes, vos compétitions et votre progression restent liés au même compte.",
+            "errorTitle": "La connexion n’a pas pu aboutir",
+            "errorDescription": "La connexion avec le fournisseur d’identité a été interrompue. Vous pouvez réessayer sans risque.",
+            "deniedDescription": "L’accès a été annulé ou refusé. Réessayez dès que vous êtes prêt.",
+            "noProviderTitle": "Le service de connexion est indisponible",
+            "noProviderDescription": "Aucun fournisseur d’authentification n’est configuré pour le moment. Veuillez réessayer dans un instant.",
+            "destination": "Après la connexion"
+        },
+        "signOutPage": {
+            "eyebrow": "Session",
+            "description": "Nous fermons à la fois la session locale et la session du fournisseur d’identité.",
+            "inProgress": "Déconnexion en cours",
+            "inProgressDescription": "Vous allez être redirigé en toute sécurité vers la page d’accueil de la plateforme.",
+            "errorTitle": "La déconnexion n’a pas pu aboutir",
+            "errorDescription": "La session n’a pas été entièrement fermée. Réessayez pour vous assurer d’être bien déconnecté."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Rang {rank} : {username} avec {score} points",
         "currentLanguage": "Langue actuelle : {language}",
         "languageOptions": "Options de langue",
-        "highlightedCompetition": "Compétition mise en avant"
+        "highlightedCompetition": "Compétition mise en avant",
+        "bestScoreLabel": "Votre meilleur score : {score}",
+        "bestScoreNone": "Votre meilleur score : pas encore tenté"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Un problème est survenu avec votre soumission",
         "uploadSuccess": "Soumission téléchargée avec succès.",
         "uploadError": "Erreur lors du téléchargement de la soumission.",
+        "sebRequired": "Cette compétition nécessite Safe Exam Browser. Veuillez télécharger le fichier de configuration SEB et soumettre depuis SEB.",
+        "sebVerificationFailed": "La vérification de Safe Exam Browser a échoué. Veuillez vous assurer que vous utilisez la bonne configuration SEB pour cette compétition.",
         "close": "Fermer",
         "submissionId": "ID de soumission",
         "submittedAt": "Soumis le"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Télécharger la soumission",
         "downloadSource": "Télécharger le code source",
         "evaluationMessage": "Message d'évaluation",
+        "hints": {
+            "title": "Ce que cela signifie et comment le corriger",
+            "indexColumn": "Le fichier contient l’index pandas (« Unnamed: 0 »). Écrivez-le avec index=False.",
+            "missingColumn": "L’évaluateur ne trouve pas la colonne « {column} ». Vérifiez les noms des colonnes dans l’énoncé ou dans le fichier d’exemple.",
+            "emptyFile": "L’évaluateur n’a trouvé aucune prédiction dans le fichier. Vérifiez que vous avez enregistré les prédictions avant d’importer le fichier.",
+            "encoding": "Le fichier n’est pas en UTF-8. Enregistrez-le au format « CSV UTF-8 » ou écrivez-le avec pandas.",
+            "tooLarge": "Le fichier est trop volumineux. Soumettez uniquement les colonnes demandées dans l’énoncé.",
+            "zip": "L’archive ZIP est vide ou endommagée. Recréez-la avec les fichiers demandés dans l’énoncé.",
+            "csvFormat": "Le fichier ne peut pas être lu comme un CSV : certaines lignes ont un nombre de colonnes différent. Vérifiez le séparateur (virgule) et les guillemets.",
+            "nonNumeric": "Une colonne qui doit contenir des nombres contient du texte. Vérifiez que les valeurs respectent le format demandé et qu’aucune ne manque.",
+            "rowCount": "Le nombre de prédictions ne correspond pas au jeu de test. Soumettez une prédiction par ligne du fichier de test.",
+            "nan": "Le fichier contient des valeurs manquantes (NaN). Complétez-les avant de soumettre.",
+            "duplicates": "Certains ID apparaissent plusieurs fois. Gardez une seule ligne par ID.",
+            "timeout": "L’évaluation a pris trop de temps. Réessayez et, si cela se reproduit, posez la question dans la section des questions du problème."
+        },
         "stdout": "Sortie standard",
         "stderr": "Erreur standard",
         "noOutput": "Aucune sortie",
@@ -843,7 +1266,8 @@
         "customize": "Personnaliser",
         "savePreferences": "Enregistrer les préférences",
         "privacyPolicy": "Politique de confidentialité",
-        "learnMore": "En savoir plus sur notre utilisation des cookies"
+        "learnMore": "En savoir plus sur notre utilisation des cookies",
+        "eyebrow": "MLCompete / Confidentialité"
     },
     "admin": {
         "userCountry": "Pays de l'utilisateur",
@@ -1038,6 +1462,38 @@
             "starts": "Commence",
             "ends": "Se termine"
         },
+        "hybrid": {
+            "entryCheck": "Vérifier les conditions d’accès à la compétition",
+            "format": "Test théorique + projet",
+            "theory": "Test théorique",
+            "project": "Projet",
+            "theoryReceived": "Vos réponses finales ont été reçues.",
+            "theoryMissing": "Aucune réponse n’a été soumise.",
+            "theoryInstructions": "Choisissez une réponse pour chaque question. Vous ne pouvez soumettre le test qu’une seule fois. Vos réponses sont définitives dès la soumission.",
+            "points": "{value, plural, one {# point} other {# points}}",
+            "evaluationCriteria": "Critères d’évaluation du projet",
+            "maximum": "Score maximum : {maximum}.",
+            "submitTheory": "Soumettre les réponses finales",
+            "submitting": "Envoi en cours…",
+            "score": "Score : {score} / {maximum}",
+            "projectReceived": "Fichier soumis : {filename}",
+            "projectMissing": "Aucun projet n’a été soumis.",
+            "fileLabel": "Fichier du projet",
+            "fileHelp": "Importez votre projet sous forme de fichier ZIP ou PDF (20 Mio maximum). Vous pouvez le remplacer jusqu’à la clôture de la compétition.",
+            "replaceProject": "Remplacer le fichier soumis",
+            "uploadProject": "Soumettre le projet",
+            "uploading": "Importation…",
+            "feedback": "Commentaires du jury",
+            "unavailable": "Les organisateurs n’ont pas encore publié le test et le sujet du projet.",
+            "denied": "Vous n’avez actuellement pas accès à ces documents.",
+            "failed": "La demande n’a pas pu aboutir. Actualisez l’état de vos soumissions et réessayez.",
+            "fileError": "Choisissez un fichier ZIP ou PDF non vide de 20 Mio maximum.",
+            "conflict": "L’état de votre soumission a changé. Actualisez-le avant de réessayer."
+        },
+        "scoring": {
+            "visible": "Scores finaux visibles",
+            "visibleDescription": "Les scores finaux et les classements finaux sont visibles pendant toute la durée de cette compétition."
+        },
         "details": {
             "join": "Rejoindre la compétition",
             "joinedBadge": "Inscrit",
@@ -1051,9 +1507,17 @@
             "leaveSuccess": "Vous avez quitté la compétition avec succès",
             "leaveFailed": "Échec du départ de la compétition. Veuillez réessayer.",
             "shareCompetition": "Partager la compétition",
+            "addToCalendar": "Ajouter au calendrier",
             "linkCopied": "Lien de la compétition copié dans le presse-papiers",
             "copyFailed": "Échec de la copie du lien",
+            "dnsBlocking": {
+                "title": "Restrictions Internet actives",
+                "description": "Cette compétition utilise un blocage DNS pour limiter l’accès à Internet aux seuls sites autorisés. Votre accès à Internet est actuellement restreint.",
+                "recoveryTitle": "⚠️ Important : rétablissement d’Internet",
+                "recoveryDescription": "Si vous rencontrez des problèmes de connexion à Internet après la fin de la compétition, rouvrez simplement l’application MLCompete Companion. Elle rétablira automatiquement votre accès normal à Internet."
+            },
             "tabs": {
+                "hybrid": "Test et projet",
                 "description": "Description",
                 "rules": "Règles",
                 "problems": "Problèmes",
@@ -1072,9 +1536,12 @@
                 "saveSuccess": "Lien d’enregistrement enregistré avec succès",
                 "saveError": "Échec de l’enregistrement du lien d’enregistrement"
             },
+            "hybridCountdown": "Il reste moins de 10 minutes. Vérifiez que vous avez soumis votre test et votre projet.",
             "finishEarly": {
+                "hybridDescription": "Terminer plus tôt ferme votre test, l’import du projet et les soumissions pratiques. Vérifiez que vous avez soumis tout votre travail.",
+                "hybridConfirm": "Terminer votre participation maintenant ? Vous pourrez revoir votre travail après la fin de la compétition.",
                 "title": "Terminer la compétition plus tôt",
-                "description": "Si vous avez terminé tous les problèmes et que vous souhaitez mettre fin à votre session , vous pouvez le faire ici. Une fois que vous avez terminé, vous ne pourrez plus soumettre de solutions ni voir les problèmes jusqu'à la fin de la compétition.",
+                "description": "Si vous avez terminé tous les problèmes et que vous souhaitez mettre fin à votre session, vous pouvez le faire ici. Une fois que vous avez terminé, vous ne pourrez plus soumettre de solutions ni voir les problèmes jusqu'à la fin de la compétition.",
                 "button": "Terminer la compétition plus tôt",
                 "confirmTitle": "Terminer la compétition plus tôt ?",
                 "confirmDescription": "Êtes-vous sûr de vouloir terminer la compétition plus tôt ? Vous ne pourrez plus soumettre de solutions ni voir les problèmes avant la fin de la compétition.",
@@ -1086,34 +1553,38 @@
             "timerLabel": "Temps restant : {days} jours, {hours} heures, {minutes} minutes, {seconds} secondes",
             "timerDays": "j",
             "timerEndsIn": "Se termine dans",
+            "countdownAlert": "Moins de 10 minutes restantes ! N'oubliez pas de sélectionner vos meilleures soumissions pour le classement final du concours !",
+            "finishTabAlert": "N'oubliez pas de sélectionner vos meilleures soumissions pour le classement final du concours !",
             "problemsRefreshed": "Problèmes actualisés avec succès",
             "refreshFailed": "Échec de l'actualisation des problèmes",
             "problemsHiddenTitle": "Problèmes masqués",
+            "participantFinishedTitle": "Compétition terminée",
             "missingRequiredFieldsMessage": "Vous devez remplir tous les champs obligatoires pour voir les problèmes.",
             "anticheatSessionNotOkMessage": "Il y a un problème avec votre session anti-triche. Veuillez vous assurer qu'elle fonctionne correctement.",
-            "sessionNotOkMessage": "La session actuelle n'est pas autorisée pour la compétition. Veuillez contacter la commission technique.",
             "competitionFinishedMessage": "Vous avez choisi de terminer la compétition prématurément. Les problèmes seront à nouveau disponibles après sa conclusion.",
+            "sessionNotOkMessage": "La session actuelle n'est pas autorisée pour la compétition. Veuillez contacter la commission technique.",
             "refreshProblems": "Actualiser les problèmes",
             "submissionSelection": {
-                "alert": "Attention : Vous devez sélectionner un maximum de {count} soumissions pour chaque problème afin qu'elles soient prises en compte dans le classement final. Cette sélection peut être effectuée autant de fois que vous le souhaitez.",
+                "alert": "Attention : vous devez sélectionner au maximum {count} soumissions pour chaque problème afin qu’elles soient prises en compte dans le classement final. Cette sélection peut être effectuée autant de fois que vous le souhaitez. Veuillez noter qu’au cours des 5 dernières minutes de la compétition, aucune nouvelle soumission ne peut être envoyée et seules les soumissions déjà existantes peuvent être sélectionnées.",
                 "acknowledge": "J'ai compris",
                 "confirmTitle": "Confirmation de prise de connaissance",
                 "confirmDescription": "Confirmez-vous avoir compris que vous devez sélectionner manuellement les soumissions pour chaque problème ?",
                 "confirmButton": "Confirmer",
                 "cancelButton": "Annuler",
+                "participantId": "ID du participant",
+                "participantIdPlaceholder": "Entrez votre ID de participant",
+                "password": "Mot de passe d’accès aux sujets",
+                "passwordPlaceholder": "Entrez le mot de passe d’accès aux sujets",
                 "modalTitle": "Vérifiez votre sélection de soumissions",
                 "modalDescription": "La compétition est terminée. Veuillez vérifier si vous avez sélectionné les meilleures soumissions pour chaque problème. Celles-ci seront utilisées pour le classement final.",
                 "noSubmissionsSelected": "Aucune soumission sélectionnée pour ce problème !",
                 "reminderToSelect": "Vous pouvez encore sélectionner {count} soumissions supplémentaires."
             },
-            "countdownAlert": "Moins de 10 minutes restantes ! N'oubliez pas de sélectionner vos meilleures soumissions pour le classement final du concours !",
-            "finishTabAlert": "N'oubliez pas de sélectionner vos meilleures soumissions pour le classement final du concours !",
             "diplomas": {
                 "title": "Diplômes",
                 "description": "Votre diplôme de participation est prêt à être téléchargé.",
                 "downloadButton": "Télécharger le diplôme"
-            },
-            "participantFinishedTitle": "Compétition terminée"
+            }
         },
         "home": {
             "title": "Dernières compétitions",
@@ -1121,9 +1592,78 @@
             "viewAll": "Voir toutes les compétitions"
         }
     },
+    "competitionMode": {
+        "title": "Vous participez à une épreuve en mode compétition",
+        "badge": "En direct",
+        "description": "Jusqu’à la fin de l’épreuve, l’entraînement vous est fermé, car vous participez à une épreuve qui se déroule en mode compétition. Une fois l’épreuve terminée, tout redevient disponible.",
+        "closedLabel": "Indisponibles pour vous jusque-là",
+        "closed": {
+            "problems": "Problèmes",
+            "path": "Parcours ONIA",
+            "theory": "Théorie",
+            "editorials": "Éditoriaux",
+            "articles": "Articles"
+        },
+        "open": "Votre épreuve et la page des compétitions restent accessibles.",
+        "visitor": {
+            "title": "La plateforme est en mode compétition",
+            "description": "Une épreuve se déroule en mode compétition et l’entraînement est fermé jusqu’à sa fin. Une fois l’épreuve terminée, tout redevient disponible.",
+            "closedLabel": "Indisponibles jusque-là",
+            "open": "La page des compétitions reste accessible."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Série de compétitions",
+        "metadataDescription": "Suivez chaque épreuve et chaque résultat de {name}.",
+        "modes": {
+            "multiRound": "Plusieurs manches",
+            "divisions": "Plusieurs divisions"
+        },
+        "tabs": {
+            "overview": "Présentation",
+            "children": "Manches et divisions",
+            "combined": "Classement cumulé"
+        },
+        "period": "Période globale",
+        "periodHint": "Calculée automatiquement à partir du début de la première épreuve et de la fin de la dernière.",
+        "starts": "Commence",
+        "ends": "Se termine",
+        "events": "{count, plural, one {# épreuve} other {# épreuves}}",
+        "problems": "{count, plural, one {# problème} other {# problèmes}}",
+        "roundLabel": "Manche {number}",
+        "divisionLabel": "Division {number}",
+        "childrenTitle": "Calendrier de la compétition",
+        "childrenMultiRoundDescription": "Chaque manche a sa propre date et son propre horaire. Ouvrez-la pour vous inscrire, résoudre ses problèmes ou consulter son classement.",
+        "childrenDivisionsDescription": "Choisissez la division qui vous correspond. Chaque division a sa propre compétition et son propre classement.",
+        "viewCompetition": "Ouvrir la compétition",
+        "viewLeaderboard": "Voir le classement",
+        "openSeries": "Ouvrir la série de compétitions {name}",
+        "combinedTitle": "Classement cumulé",
+        "combinedDescription": "Totaux cumulés à partir des scores actuellement visibles dans chaque manche, avec le détail par manche et par problème.",
+        "childLeaderboardsTitle": "Classements des épreuves",
+        "childLeaderboardsDescription": "Un aperçu rapide de chaque épreuve. Ouvrez la compétition pour voir le classement complet.",
+        "rank": "Rang",
+        "participant": "Participant",
+        "total": "Total",
+        "roundTotals": "Totaux par manche",
+        "problemScores": "Scores par problème",
+        "noResults": "Aucun résultat n’a encore été publié.",
+        "unavailable": "Le classement cumulé n’est pas encore disponible.",
+        "errorTitle": "Cette série de compétitions n’a pas pu être chargée",
+        "errorDescription": "La série est peut-être temporairement indisponible. Veuillez réessayer.",
+        "retry": "Réessayer",
+        "loading": "Chargement de la série de compétitions",
+        "childBanner": {
+            "round": "Manche {number}",
+            "division": "Division {number}",
+            "backToSeries": "Retour à {name}"
+        }
+    },
     "roadmap": {
-        "title": "Parcours",
-        "description": "Les étapes à suivre pour vous préparer aux compétitions d'apprentissage automatique"
+        "title": "Votre parcours vers l’ONIA",
+        "description": "Un document de la bibliothèque du Parcours ONIA : le programme, des cours, des tutoriels, des éditoriaux et les documents de l’équipe nationale.",
+        "lessonDescription": "Une leçon du plan d’apprentissage MLCompete pour l’Olympiade d’intelligence artificielle.",
+        "lessonKeywords": "machine learning, intelligence artificielle, olympiade d’IA, plan d’apprentissage"
     },
     "myQuestions": {
         "title": "Mes questions",
@@ -1184,6 +1724,15 @@
                 "lastName": "Nom",
                 "bio": "Bio / À propos de moi",
                 "location": "Localisation"
+            },
+            "validation": {
+                "required": "Remplissez le champ « {field} ».",
+                "usernameTooShort": "Le nom d’utilisateur doit comporter au moins {min, plural, one {# caractère} other {# caractères}}.",
+                "usernameTooLong": "Le nom d’utilisateur doit comporter {max, plural, one {# caractère} other {# caractères}} au maximum.",
+                "firstNameTooLong": "Le prénom doit comporter {max, plural, one {# caractère} other {# caractères}} au maximum.",
+                "lastNameTooLong": "Le nom doit comporter {max, plural, one {# caractère} other {# caractères}} au maximum.",
+                "bioTooLong": "La bio doit comporter {max, plural, one {# caractère} other {# caractères}} au maximum.",
+                "locationTooLong": "La localisation doit comporter {max, plural, one {# caractère} other {# caractères}} au maximum."
             }
         },
         "institutionSelection": {
@@ -1220,7 +1769,37 @@
                 "liceu": "Lycée",
                 "facultate": "Université"
             }
-        }
+        },
+        "completeSubtitle": "Tout est prêt. Résolvez un problème pour obtenir votre premier score.",
+        "solveFirstProblem": "Résolvez votre premier problème",
+        "continueWithProblem": "Continuer avec ce problème",
+        "paths": {
+            "title": "Comment voulez-vous commencer ?",
+            "subtitle": "Choisissez le parcours qui vous convient. Les autres restent à un clic, sur la page d’accueil.",
+            "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
+            "BEGINNER": {
+                "title": "Débutant",
+                "description": "Vous n’avez encore jamais entraîné de modèle. Le problème 0 vous guide pas à pas, dans Google Colab, jusqu’à votre premier score."
+            },
+            "INTERMEDIATE": {
+                "title": "Intermédiaire",
+                "description": "Vous avez déjà résolu des problèmes de machine learning. Entraînez-vous sur les problèmes de l’étape locale de l’ONIA 2026."
+            },
+            "ADVANCED": {
+                "title": "Avancé",
+                "description": "Vous vous préparez pour l’équipe nationale ou l’IOAI. Entrez dans l’arène avancée et révisez la théorie du programme."
+            },
+            "links": {
+                "firstProblem": "Commencer par le problème 0",
+                "easyProblems": "Résoudre un problème facile",
+                "academyPython": "Vous débutez en Python ? Commencez par Academia AI",
+                "oniaLocalSet": "Problèmes de l’étape locale",
+                "learningPlan": "Le plan d’apprentissage",
+                "advancedArena": "Entrer dans l’arène avancée",
+                "syllabus": "Le programme de l’ONIA"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Configuration"
     },
     "profileCompletion": {
         "incomplete": "Incomplet",
@@ -1228,6 +1807,7 @@
         "dismissIndicator": "Ignorer le rappel de complétion du profil"
     },
     "join": {
+        "inviteLinkRequired": "Pour rejoindre cette compétition, ouvrez le lien d’invitation envoyé par l’organisateur.",
         "registerFailedInitialMessage": "Échec de l'inscription. Veuillez vérifier vos informations et réessayer.",
         "registerFailedGenericMessage": "Erreur inattendue. Veuillez réessayer plus tard.",
         "participantId": "ID du participant",
@@ -1263,52 +1843,52 @@
         "hasSourceCode": "Inclut le code source"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Contestations",
+        "description": "Sélectionnez les problèmes que vous souhaitez contester et fournissez une explication détaillée pour chacun d’eux.",
+        "loading": "Chargement des contestations",
+        "loadErrorTitle": "Nous n’avons pas pu charger vos contestations",
+        "loadErrorDescription": "Réessayez pour voir l’état actuel de vos contestations.",
+        "retry": "Réessayer",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "En attente",
+            "accepted": "Acceptée",
+            "rejected": "Rejetée"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Temps restant : {time}",
+        "problemFallback": "Problème #{id}",
+        "committeeResponse": "Réponse de la commission",
+        "removeAppealAria": "Supprimer la contestation pour {problem}",
+        "removeProblem": "Retirer le problème",
+        "reasonLabel": "Motif de la contestation",
+        "reasonPlaceholder": "Expliquez pourquoi vous contestez ce problème...",
+        "explanationAria": "Explication de la contestation pour {problem}",
+        "minimumCharacters": "Au moins {minimum} caractères ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 caractère} one {# caractère} other {# caractères}}",
+        "completed": "Complétée",
+        "submitSuccess": "{count, plural, =1 {Contestation envoyée avec succès} one {# contestation envoyée avec succès} other {# contestations envoyées avec succès}}",
+        "submitError": "Nous n’avons pas pu envoyer vos contestations. Veuillez réessayer.",
+        "successTitle": "Contestations envoyées",
+        "successDescription": "Nous vous préviendrons lorsque la commission aura répondu.",
+        "problemsTitle": "Problèmes",
+        "selectAll": "Tout sélectionner ({count})",
+        "draftsTitle": "{count, plural, =1 {1 contestation à envoyer} one {# contestation à envoyer} other {# contestations à envoyer}}",
+        "selectPrompt": "Sélectionnez un ou plusieurs problèmes ci-dessus pour commencer.",
+        "allAppealed": "Vous avez déjà contesté tous les problèmes disponibles.",
+        "completedCount": "{completed}/{total} complétées",
+        "completedProgress": "{completed} sur {total} contestations complétées",
+        "cancel": "Annuler",
+        "submitting": "Envoi en cours...",
+        "submitCount": "{count, plural, =1 {Envoyer la contestation} one {Envoyer # contestation} other {Envoyer # contestations}}",
+        "yourAppeals": "Vos contestations",
+        "appealOther": "Contester d’autres problèmes",
+        "submitAppeal": "Envoyer une contestation",
+        "registeredTitle": "Contestation enregistrée",
+        "registeredDescription": "Votre contestation a été enregistrée. Ses détails apparaîtront ici après son traitement.",
+        "expiredDescription": "La période de dépôt des contestations est terminée.",
+        "discardTitle": "Abandonner ces contestations ?",
+        "discardDescription": "Vos explications non enregistrées seront perdues si vous fermez ce formulaire.",
+        "continueEditing": "Continuer à modifier",
+        "discard": "Abandonner"
     },
     "achievements": {
         "title": "Succès",
@@ -1404,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Premiers pas",
+            "FIRST_UPSOLVE": "Second souffle",
+            "FIRST_EDITORIAL_READ": "Apprendre des meilleurs",
+            "FIRST_SIMULATION": "Répétition générale",
             "SOLVE_10": "Bien commencé",
             "SOLVE_50": "Chasseur de problèmes",
             "SOLVE_100": "Club des cent",
@@ -1436,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Bâtisseur de connaissances",
             "ARTICLE_AUTHOR_25": "Érudit de la communauté",
             "FIRST_EDITORIAL": "Éclaireur de problèmes",
-            "EDITORIAL_AUTHOR_10": "Mentor éditorial"
+            "EDITORIAL_AUTHOR_10": "Mentor éditorial",
+            "THEORY_STREAK_7": "Semaine de théorie"
         },
         "descriptions": {
             "FIRST_SOLVE": "Résolvez votre premier problème",
+            "FIRST_UPSOLVE": "Résolvez un problème d’une épreuve après la fin de celle-ci",
+            "FIRST_EDITORIAL_READ": "Lisez votre premier éditorial",
+            "FIRST_SIMULATION": "Terminez la simulation d’une épreuve passée avec au moins une soumission",
             "SOLVE_10": "Résolvez 10 problèmes",
             "SOLVE_50": "Résolvez 50 problèmes",
             "SOLVE_100": "Résolvez 100 problèmes",
@@ -1472,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Soyez mentionné comme auteur de 10 articles publiés",
             "ARTICLE_AUTHOR_25": "Soyez mentionné comme auteur de 25 articles publiés",
             "FIRST_EDITORIAL": "Soyez mentionné comme auteur de votre première solution de problème publiée",
-            "EDITORIAL_AUTHOR_10": "Soyez mentionné comme auteur de 10 solutions de problèmes publiées"
+            "EDITORIAL_AUTHOR_10": "Soyez mentionné comme auteur de 10 solutions de problèmes publiées",
+            "THEORY_STREAK_7": "Terminez le quiz quotidien de théorie 7 jours de suite"
         },
         "categories": {
             "PROBLEM_SOLVING": "Résolution de problèmes",
@@ -1533,7 +2121,13 @@
             "EXPERT": "Niveaux 21-30 : Maîtrise des fondamentaux",
             "MASTER": "Niveaux 31-40 : Atteinte de l'excellence",
             "LEGEND": "Niveaux 41-50 : Statut légendaire"
-        }
+        },
+        "levelTier": "Niveau {level} • {tier}",
+        "totalXpValue": "XP total : {xp}",
+        "progressValue": "Progression : {current} / {needed} XP",
+        "toNextLevel": "{percent} vers le niveau {level}",
+        "totalXpMaxLevel": "{xp} XP • Niveau maximum",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filtres",
@@ -1564,7 +2158,33 @@
         "noResultsDescription": "Essayez d'ajuster vos filtres ou votre recherche",
         "resultsCount": "{count, plural, =0 {Aucun problème} =1 {1 problème} other {# problèmes}}",
         "problemsCount": "{count, plural, =1 {problème} other {problèmes}}",
-        "applyingFilters": "Application des filtres..."
+        "applyingFilters": "Application des filtres...",
+        "status": "Statut",
+        "statusOptions": {
+            "all": "Tous les problèmes",
+            "solved": "Résolus",
+            "improvable": "À améliorer",
+            "attempted": "Tentés, sans score",
+            "unattempted": "Non tentés"
+        },
+        "statusHint": "Résolu signifie 100 points. À améliorer : vous avez un score inférieur à 100.",
+        "sources": "Provenance",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – étape locale",
+            "ONIA_COUNTY": "ONIA – étape départementale",
+            "ONIA_NATIONAL": "ONIA – étape nationale",
+            "LOT": "Équipe nationale (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Tri",
+        "sortOptions": {
+            "recommended": "Recommandés",
+            "easiest": "Les plus faciles",
+            "mostSolved": "Les plus résolus",
+            "newest": "Les plus récents",
+            "unattempted": "Non tentés d’abord"
+        },
+        "skillTags": "Compétences"
     },
     "requiredFields": {
         "title": "Champs obligatoires manquants",
@@ -1586,11 +2206,1853 @@
             "schoolTeacher": "Enseignant coordinateur"
         },
         "selectInstitution": "Sélectionner une institution",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Vérification des informations obligatoires...",
+        "loadErrorTitle": "Nous n’avons pas pu vérifier les informations obligatoires",
+        "loadErrorDescription": "Réessayez avant de poursuivre cette compétition.",
         "success": "Informations mises à jour avec succès",
         "error": "Échec de la mise à jour des informations",
         "updateValues": "Mettre à jour les champs obligatoires"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Anti-triche",
+            "ariaLabel": "La surveillance anti-triche est activée pour cette compétition",
+            "tooltipTitle": "Protection anti-triche",
+            "tooltipDescription": "Cette compétition nécessite l’application MLCompete Companion pour surveiller l’activité du navigateur et les processus en cours d’exécution pendant la participation."
+        },
+        "indicator": {
+            "title": "Surveillance anti-triche",
+            "description": "Cette compétition utilise une surveillance anti-triche pour garantir l’équité. Les participants doivent installer et exécuter l’application MLCompete Companion.",
+            "requirements": "Prérequis",
+            "requirementsList": {
+                "companionApp": "Installer l’application MLCompete Companion",
+                "keepRunning": "Garder l’application ouverte pendant la compétition",
+                "consent": "Donner son consentement à la surveillance de l’activité"
+            },
+            "monitoringScope": "Périmètre de la surveillance",
+            "monitoringScopeList": {
+                "browserUrls": "URL actives du navigateur (vérifiées par rapport à la liste blanche)",
+                "processes": "Processus en cours d’exécution (vérifiés par rapport à la liste noire)",
+                "heartbeat": "État de la connexion (signal périodique)"
+            },
+            "privacyNote": "Note de confidentialité : seuls les URL et les noms de processus sont collectés. Aucun contenu de page, aucune frappe au clavier ni aucune capture d’écran n’est enregistré."
+        },
+        "rules": {
+            "title": "Règles anti-triche",
+            "description": "Cette compétition est protégée par le système anti-triche de MLCompete. En participant, vous acceptez ce qui suit :",
+            "rule1": "Vous devez installer et exécuter l’application MLCompete Companion pendant toute la compétition",
+            "rule2": "L’activité de votre navigateur sera contrôlée par rapport à une liste blanche de sites autorisés",
+            "rule3": "Les processus en cours d’exécution seront vérifiés par rapport à une liste noire d’applications interdites",
+            "rule4": "Les infractions peuvent entraîner une disqualification automatique",
+            "rule5": "Se déconnecter puis se reconnecter pendant la compétition peut entraîner une disqualification"
+        },
+        "installModal": {
+            "title": "Application compagnon anti-triche requise",
+            "description": "Cette compétition nécessite l’application MLCompete Companion pour garantir l’équité. Veuillez installer et lancer l’application avant de vous inscrire.",
+            "downloadSection": {
+                "title": "Télécharger l’application compagnon",
+                "description": "Choisissez votre système d’exploitation pour télécharger le programme d’installation :",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64 bits)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel et Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64 bits)",
+                "downloadFor": "Télécharger pour {platform}"
+            },
+            "installSteps": {
+                "title": "Étapes d’installation",
+                "step1": "Téléchargez le programme d’installation pour votre système d’exploitation",
+                "step2": "Exécutez le programme d’installation et suivez les instructions à l’écran",
+                "step3": "Lancez l’application MLCompete Companion",
+                "step4": "Connectez-vous avec vos identifiants MLCompete",
+                "step5": "Sélectionnez cette compétition dans la liste"
+            },
+            "dataCollection": {
+                "title": "Avis de collecte de données",
+                "description": "L’application compagnon collecte les données suivantes pendant la compétition :",
+                "urls": "URL actives du navigateur (pour vérifier les sites autorisés)",
+                "processes": "Noms des processus en cours d’exécution (pour détecter les applications interdites)",
+                "timestamps": "Horodatages de l’activité (pour le suivi des infractions)",
+                "privacyNote": "Nous ne collectons PAS : le contenu des pages, les frappes au clavier, les captures d’écran ni les fichiers personnels."
+            },
+            "consent": {
+                "label": "Je comprends et j’accepte la collecte de données décrite ci-dessus",
+                "privacyLink": "Voir la politique de confidentialité"
+            },
+            "buttons": {
+                "cancel": "Annuler",
+                "confirm": "J’ai installé l’application et je suis connecté",
+                "connecting": "Vérification de la connexion..."
+            },
+            "errors": {
+                "notConnected": "Application compagnon non détectée. Veuillez vous assurer que l’application est lancée et connectée.",
+                "consentRequired": "Vous devez accepter les conditions de collecte de données pour continuer."
+            },
+            "status": {
+                "connected": "Application compagnon connectée",
+                "disconnected": "Application compagnon non connectée",
+                "checking": "Vérification de l’état de la connexion..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Vous avez été disqualifié",
+            "description": "Votre participation à cette compétition a pris fin en raison d’une infraction au règlement.",
+            "competitionLabel": "Compétition",
+            "reasonLabel": "Motif",
+            "timestampLabel": "Disqualifié le",
+            "warningMessage": "Vous ne pouvez plus accéder aux problèmes de la compétition ni soumettre de solutions pour cette compétition.",
+            "acknowledgeButton": "J’ai compris",
+            "contactSupport": "Si vous pensez qu’il s’agit d’une erreur, veuillez contacter les organisateurs de la compétition."
+        },
+        "disqualification": {
+            "bannerTitle": "Vous êtes disqualifié",
+            "bannerDescription": "Vous avez été disqualifié de cette compétition. Vous ne pouvez pas soumettre de solutions tant que la compétition est en cours.",
+            "reason": "Motif",
+            "disqualifiedAt": "Disqualifié le",
+            "submissionBlocked": "Les soumissions sont bloquées, car vous êtes disqualifié de cette compétition."
+        },
+        "statusIndicator": {
+            "connected": "Connecté",
+            "monitoring": "Surveillance",
+            "interrupted": "Interrompu",
+            "disconnected": "Déconnecté",
+            "connectedTooltip": "L’application compagnon est connectée et prête pour la surveillance.",
+            "monitoringTooltip": "L’application compagnon surveille activement votre activité pendant la compétition.",
+            "interruptedTooltip": "La connexion avec l’application compagnon a été interrompue. Veuillez vous assurer que l’application est lancée.",
+            "disconnectedTooltip": "L’application compagnon n’est pas connectée. Veuillez lancer l’application et vous connecter."
+        },
+        "companionStatus": {
+            "checking": "Vérification de l’état de la connexion...",
+            "connected": "Application compagnon connectée",
+            "connectedWithMode": "Application compagnon connectée ({mode})",
+            "disconnected": "Application compagnon non connectée",
+            "modeLabel": "Mode",
+            "modes": {
+                "PreJoin": "Avant l’inscription",
+                "Active": "Surveillance active",
+                "Inactive": "Inactif"
+            },
+            "instructions": {
+                "title": "Pour vous connecter :",
+                "step1": "Téléchargez l’application MLCompete Companion",
+                "step2": "Lancez l’application et connectez-vous",
+                "step3": "Sélectionnez cette compétition dans l’application",
+                "refresh": "Vérifier la connexion",
+                "checking": "Vérification...",
+                "download": "Télécharger l’application"
+            }
+        },
+        "connectionGate": {
+            "checking": "Vérification de la connexion à l’application compagnon...",
+            "retry": "Réessayer",
+            "connected": "Application compagnon connectée",
+            "notConnected": {
+                "title": "Application compagnon requise",
+                "description": "Cette compétition nécessite que l’application MLCompete Companion soit lancée. Veuillez lancer l’application et vous connecter pour accéder au contenu de la compétition.",
+                "steps": {
+                    "title": "Pour continuer :",
+                    "step1": "Téléchargez et installez l’application MLCompete Companion",
+                    "step2": "Lancez l’application et connectez-vous avec votre compte",
+                    "step3": "Sélectionnez cette compétition dans l’application"
+                },
+                "checkAgain": "Vérifier la connexion",
+                "download": "Télécharger l’application",
+                "startSetup": "Commencer la configuration"
+            },
+            "interrupted": {
+                "title": "Connexion interrompue",
+                "description": "La connexion avec votre application compagnon a été perdue. Veuillez vous assurer que l’application est lancée pour éviter une disqualification.",
+                "lastSeen": "Dernier signal : il y a {seconds} secondes",
+                "checkNow": "Vérifier maintenant"
+            }
+        },
+        "onboardingGate": {
+            "title": "Configuration du navigateur sécurisé requise",
+            "sebTitle": "Configuration de Safe Exam Browser",
+            "description": "Effectuez les étapes suivantes pour rejoindre {competitionName}.",
+            "sebDescription": "Cette compétition nécessite Safe Exam Browser (SEB) — un navigateur sécurisé qui empêche l’accès à d’autres applications pendant l’examen. Suivez les étapes ci-dessous pour commencer.",
+            "setupOnlyTitle": "Terminer la configuration du navigateur sécurisé",
+            "setupOnlyDescription": "Vous avez été ajouté à {competitionName}. Effectuez les étapes suivantes pour configurer Safe Exam Browser et accéder aux problèmes de la compétition.",
+            "cancelButton": "Annuler",
+            "loading": "Vérification de l’état de la configuration...",
+            "errorLoading": "Impossible de vérifier l’état de votre configuration. Veuillez réessayer.",
+            "retry": "Réessayer",
+            "stepIndicator": {
+                "ariaLabel": "Progression de la configuration",
+                "stepComplete": "{step} - Complété",
+                "stepActive": "{step} - Étape actuelle",
+                "stepPending": "{step} - En attente"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Télécharger Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) est un navigateur sécurisé et gratuit utilisé pour les examens en ligne. Téléchargez-le et installez-le sur votre appareil.",
+                    "downloadFor": "Télécharger pour {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64 bits)",
+                        "macos": "macOS 11 Big Sur ou version ultérieure",
+                        "ios": "iOS/iPadOS 12 ou version ultérieure"
+                    },
+                    "noLinux": "Safe Exam Browser n’est pas disponible pour Linux. Veuillez utiliser un appareil Windows, macOS ou iOS pour participer.",
+                    "confirmButton": "J’ai installé SEB",
+                    "learnMore": "En savoir plus sur Safe Exam Browser"
+                },
+                "install": {
+                    "title": "Installer et lancer",
+                    "description": "Installez Safe Exam Browser sur votre appareil et assurez-vous qu’il se lance correctement.",
+                    "confirmButton": "J’ai installé et lancé SEB",
+                    "step1": "Ouvrez le fichier d’installation téléchargé",
+                    "step2": "Suivez les instructions à l’écran pour terminer l’installation",
+                    "step3": "Lancez Safe Exam Browser une fois pour vérifier qu’il fonctionne"
+                },
+                "sebConfig": {
+                    "title": "Télécharger la configuration de la compétition",
+                    "description": "Téléchargez le fichier de configuration qui relie Safe Exam Browser à cette compétition.",
+                    "downloadButton": "Télécharger le fichier de configuration SEB",
+                    "instructions": "Après le téléchargement, double-cliquez sur le fichier .seb. Safe Exam Browser s’ouvrira automatiquement avec les bons paramètres pour cette compétition.",
+                    "confirmButton": "J’ai ouvert le fichier de configuration"
+                },
+                "consent": {
+                    "title": "Accepter et rejoindre",
+                    "description": "Lisez les conditions de l’examen et confirmez pour rejoindre la compétition.",
+                    "sebWarningTitle": "Important — Veuillez lire attentivement",
+                    "sebWarning1": "Une fois que vous aurez commencé, Safe Exam Browser verrouillera votre écran sur la page de la compétition. Vous ne pourrez pas passer à d’autres applications.",
+                    "sebWarning2": "Fermer ou quitter Safe Exam Browser pendant la compétition entraînera une disqualification automatique.",
+                    "sebWarning3": "Assurez-vous d’avoir une connexion Internet stable avant de commencer.",
+                    "sebCheckboxLabel": "Je comprends que quitter Safe Exam Browser pendant la compétition entraînera ma disqualification, et j’accepte de participer dans ces conditions",
+                    "privacyLink": "Voir la politique de confidentialité",
+                    "joinButton": "Rejoindre la compétition",
+                    "joining": "Inscription...",
+                    "completeSetupButton": "Terminer la configuration",
+                    "completing": "Finalisation..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Vous devez accepter les conditions de l’examen pour continuer.",
+                "joinFailed": "Impossible de rejoindre la compétition. Veuillez réessayer."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Vérification de l’état de l’anti-triche...",
+            "onboardingRequired": {
+                "title": "Configuration anti-triche requise",
+                "description": "Vous devez terminer la configuration anti-triche avant d’accéder aux problèmes de {competitionName}.",
+                "startButton": "Commencer la configuration"
+            },
+            "connectionLost": {
+                "title": "Connexion perdue",
+                "description": "La connexion avec votre application compagnon a été perdue. Veuillez vous assurer que l’application est lancée pour éviter une disqualification.",
+                "lastSeen": "Dernier signal : il y a {seconds} secondes",
+                "reconnect": "Vérifier la connexion"
+            }
+        },
+        "setupRequired": {
+            "title": "Configuration requise",
+            "description": "Vous avez été ajouté à cette compétition, mais vous devez terminer la configuration anti-triche avant d’accéder aux problèmes.",
+            "completeSetup": "Terminer la configuration"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "SEB requis",
+            "ariaLabel": "Cette compétition nécessite Safe Exam Browser",
+            "tooltipTitle": "Safe Exam Browser requis",
+            "tooltipDescription": "Vous devez utiliser Safe Exam Browser pour participer à cette compétition."
+        },
+        "download": {
+            "title": "Safe Exam Browser requis",
+            "description": "Cette compétition nécessite Safe Exam Browser (SEB) pour une participation sécurisée.",
+            "whatIsSeb": "SEB est un navigateur sécurisé qui empêche l’accès à d’autres applications pendant la compétition.",
+            "downloadConfig": "Télécharger la configuration SEB",
+            "downloadConfigDescription": "Téléchargez ce fichier et ouvrez-le avec SEB pour commencer la compétition.",
+            "installers": {
+                "title": "Installer Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Comment participer",
+                "step1": "Installez Safe Exam Browser pour votre plateforme",
+                "step2": "Téléchargez ci-dessous le fichier de configuration de la compétition",
+                "step3": "Ouvrez le fichier .seb pour lancer SEB en mode kiosque",
+                "step4": "Connectez-vous et terminez la compétition"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Restrictions Internet",
+        "description": "Rejoindre {competitionName} activera des restrictions Internet sur votre appareil :",
+        "restrictions": {
+            "title": "Accès à Internet limité",
+            "description": "Votre accès à Internet sera limité aux sites de la liste blanche. Cela garantit une compétition équitable en empêchant l’accès à des ressources non autorisées."
+        },
+        "blockedCategories": {
+            "title": "Catégories de sites bloquées",
+            "item1": "Réseaux sociaux et plateformes de messagerie",
+            "item2": "Assistants d’IA et outils de génération de code",
+            "item3": "Tous les autres sites absents de la liste blanche"
+        },
+        "automaticRemoval": {
+            "title": "Suppression automatique",
+            "description": "Ces restrictions seront automatiquement levées à la fin de la compétition ou lorsque vous la quitterez. Votre accès normal à Internet sera rétabli."
+        },
+        "cancel": "Annuler",
+        "acceptAndJoin": "Accepter et rejoindre"
+    },
+    "problemProposals": {
+        "eyebrow": "Laboratoire de problèmes",
+        "title": "Transformez une bonne idée en prochain défi",
+        "description": "Construisez une proposition de problème complète, testez son évaluateur lors d’une exécution de validation isolée et envoyez à l’équipe de la plateforme un dossier unique à examiner.",
+        "newProposal": "Nouvelle proposition de problème",
+        "evaluatorGuide": "Guide de l’évaluateur",
+        "untitled": "Problème sans titre",
+        "noSummary": "Ajoutez un court résumé pour expliquer le défi.",
+        "updated": "Mise à jour {date}",
+        "stats": {
+            "total": "Total",
+            "inReview": "En cours d’examen",
+            "needsWork": "Modifications requises"
+        },
+        "safety": {
+            "title": "Privée jusqu’à l’approbation d’un administrateur",
+            "description": "La vérité terrain, le code de l’évaluateur et les soumissions de validation sont réservés aux relecteurs. L’approbation importe un brouillon de problème dans le panneau d’administration et ne le publie jamais automatiquement."
+        },
+        "library": {
+            "title": "Vos propositions",
+            "description": "Reprenez un brouillon, lancez la validation ou répondez aux commentaires des relecteurs."
+        },
+        "empty": {
+            "title": "Votre premier problème peut commencer ici",
+            "description": "Rassemblez l’idée, l’énoncé, les fichiers, l’évaluateur et le modèle de notation. Vous pouvez enregistrer un brouillon privé avant que tout soit prêt.",
+            "action": "Commencer une proposition"
+        },
+        "readiness": {
+            "label": "État de préparation de la proposition"
+        },
+        "difficulty": {
+            "EASY": "Facile",
+            "MEDIUM": "Moyen",
+            "HARD": "Difficile"
+        },
+        "status": {
+            "DRAFT": "Brouillon",
+            "PENDING": "En cours d’examen",
+            "CHANGES_REQUESTED": "Modifications demandées",
+            "APPROVED": "Acceptée · publication en attente",
+            "REJECTED": "Non approuvée"
+        },
+        "pagination": {
+            "label": "Pages des propositions de problèmes",
+            "previous": "Page précédente",
+            "next": "Page suivante",
+            "page": "Page {page} sur {pages}"
+        },
+        "access": {
+            "title": "Les propositions de problèmes ne sont pas disponibles pour ce compte",
+            "description": "Votre compte n’a pas encore accès à l’espace de propositions des participants."
+        },
+        "error": {
+            "title": "Vos propositions de problèmes n’ont pas pu être chargées",
+            "description": "L’espace de propositions est temporairement indisponible. Veuillez réessayer.",
+            "retry": "Réessayer"
+        },
+        "steps": {
+            "label": "Étapes de la proposition de problème",
+            "idea": {
+                "short": "Idée",
+                "title": "Définir le défi",
+                "description": "Donnez aux relecteurs l’aperçu le plus court et le plus exact de ce que les participants vont apprendre et produire."
+            },
+            "statement": {
+                "short": "Énoncé",
+                "title": "Rédiger l’énoncé destiné aux participants",
+                "description": "Expliquez la tâche, les données, la sortie attendue, les contraintes et les exemples. Markdown, tableaux, formules et blocs de code sont pris en charge."
+            },
+            "files": {
+                "short": "Fichiers",
+                "title": "Assembler le dossier d’examen",
+                "description": "Chaque fichier a un rôle et une visibilité fixes. Les ressources d’évaluation privées ne sont jamais exposées aux participants."
+            },
+            "evaluator": {
+                "short": "Évaluateur",
+                "title": "Valider le contrat de l’évaluateur",
+                "description": "Exécutez l’évaluateur sur votre exemple et votre vérité terrain avant de demander à un administrateur de l’examiner."
+            },
+            "scoring": {
+                "short": "Notation",
+                "title": "Rendre la notation compréhensible",
+                "description": "Nommez chaque sous-tâche et chaque métrique exactement comme les participants doivent les voir dans les résultats d’évaluation."
+            },
+            "review": {
+                "short": "Examen",
+                "title": "Envoyer un dossier unique, complet et sûr",
+                "description": "Résolvez chaque vérification de préparation, ajoutez un contexte utile pour les relecteurs, puis soumettez la version actuelle."
+            }
+        },
+        "editor": {
+            "back": "Retour à mes propositions",
+            "newEyebrow": "Nouveau brouillon de problème",
+            "editEyebrow": "Modification de la proposition de problème",
+            "saving": "Enregistrement...",
+            "autosavePending": "Enregistrement automatique en attente",
+            "savedLocally": "Récupéré localement",
+            "saved": "Toutes les modifications enregistrées",
+            "save": "Enregistrer le brouillon",
+            "previous": "Précédent",
+            "next": "Enregistrer et continuer",
+            "submit": "Soumettre pour examen",
+            "resubmit": "Soumettre à nouveau les modifications",
+            "cancelReview": "Annuler l’examen",
+            "inReview": "Examen en cours",
+            "approved": "Acceptée · publication en attente",
+            "reviewLockedTitle": "Les relecteurs examinent cette version.",
+            "reviewLockedDescription": "La proposition est en lecture seule tant qu’elle est dans la file d’attente. Annulez l’examen si vous devez la modifier à nouveau."
+        },
+        "fields": {
+            "title": {
+                "label": "Titre du problème",
+                "placeholder": "Un titre de défi mémorable et précis"
+            },
+            "summary": {
+                "label": "Résumé court",
+                "placeholder": "Que doivent construire les participants, et qu’est-ce qui rend le défi utile ?",
+                "help": "Ce résumé devient la description facile à parcourir du catalogue de problèmes."
+            },
+            "difficulty": {
+                "label": "Difficulté estimée"
+            },
+            "evaluationType": {
+                "label": "Format de soumission",
+                "help": "Choisissez le format que l’évaluateur reçoit des participants."
+            },
+            "statement": {
+                "label": "Énoncé du problème",
+                "placeholder": "Commencez par l’objectif, puis documentez les données, la sortie, les contraintes et les exemples...",
+                "help": "L’énoncé doit se suffire à lui-même. Les pièces jointes téléchargeables facultatives se gèrent dans Fichiers ; ne collez jamais ici d’URL temporaires d’import ou de téléchargement.",
+                "characters": "{count} caractères"
+            },
+            "author": {
+                "title": "Mention publique de l’auteur",
+                "help": "Ces prénom et nom sont affichés tels quels si la proposition est approuvée. Vous pouvez mentionner l’auteur original du problème.",
+                "firstName": "Prénom",
+                "lastName": "Nom",
+                "noEmail": "Le nom de l’auteur est public. Utilisez un nom, pas une adresse e-mail."
+            },
+            "categories": {
+                "label": "Catégories",
+                "help": "Choisissez les thèmes qui aident les participants à découvrir le problème. Vous pouvez en sélectionner jusqu’à 20."
+            },
+            "metricPreference": {
+                "label": "Préférence de classement",
+                "help": "Ce paramètre détermine comment les valeurs de métrique égales ou concurrentes sont ordonnées dans les classements."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Une métrique plus élevée est meilleure",
+            "SMALLER_IS_BETTER": "Une métrique plus faible est meilleure",
+            "FASTER_SUBMISSION_IS_BETTER": "La soumission la plus ancienne départage les égalités"
+        },
+        "files": {
+            "privacyNotice": "Les fichiers réservés aux relecteurs sont transmis via un accès privé et temporaire. N’incluez jamais de mots de passe, de jetons d’accès, de données personnelles ni de secrets de tiers dans vos fichiers importés.",
+            "reviewersOnly": "Réservé aux relecteurs",
+            "publicAfterApproval": "Public après approbation",
+            "maxSize": "{size} maximum",
+            "choose": "Choisir un fichier",
+            "uploading": "Préparation de l’import sécurisé...",
+            "hashing": "Vérification du fichier : {percent}%",
+            "missing": "Aucun fichier importé pour l’instant.",
+            "tooLarge": "Ce fichier dépasse la limite de {size}.",
+            "open": "Ouvrir {name}",
+            "delete": "Supprimer {name}",
+            "statementImages": "Les fichiers complémentaires sont uniquement des pièces jointes téléchargeables. Ne collez jamais leurs URL temporaires d’import ou de téléchargement dans l’énoncé.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Jeu de données des participants",
+                    "description": "Le jeu de données ou l’archive de départ que les participants reçoivent lorsque le problème est publié."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Vérité terrain",
+                    "description": "Les valeurs attendues privées utilisées par l’évaluateur. Importez un fichier CSV, TXT, JSON ou ZIP, indépendamment du format de soumission des participants."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Évaluateur personnalisé",
+                    "description": "Un fichier Python qui implémente le contrat actuel de l’évaluateur."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Exemple de soumission",
+                    "description": "Un exemple privé de validation, qui doit respecter le format de soumission choisi. Il est supprimé automatiquement après l’examen et n’est jamais publié."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Solution de base pour Colab",
+                    "description": "Un fichier Python solution.py avec une fonction main(dataset_path, output_path) qui entraîne un modèle simple et écrit le fichier de soumission (par exemple submission.csv). Une fois approuvé, il devient le code de départ du notebook Colab de chaque participant."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Soumission de référence (facultative)",
+                    "description": "Une sortie privée facultative, connue pour être correcte, qui donne aux relecteurs un autre moyen de vérifier les scores et le comportement de l’évaluateur."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Fichier complémentaire",
+                    "description": "Diagrammes, documentation, licences ou autres pièces jointes téléchargeables facultatifs. Ils ne sont pas intégrés automatiquement dans l’énoncé."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Le contrat actuel s’exécute dans un espace de travail isolé, avec une limite de temps réel de {seconds} secondes.",
+            "openGuide": "Ouvrir le guide complet",
+            "validationTitle": "Validation de l’évaluateur",
+            "validationDescription": "La plateforme vérifie les imports, la compatibilité des fichiers, les valeurs renvoyées, les sous-tâches, les limites de temps et une exécution de référence, sans rien publier.",
+            "run": "Lancer la validation",
+            "retry": "Relancer la validation",
+            "running": "Validation en cours",
+            "staleGuidance": "Cette demande a dépassé la limite de temps de validation ou ne correspond plus aux fichiers enregistrés. Lancez une nouvelle validation.",
+            "requiredFiles": "Requis pour une exécution",
+            "addFiles": "Aller aux fichiers"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Pas encore validé",
+            "QUEUED": "En file d’attente",
+            "RUNNING": "En cours",
+            "PASSED": "Validation réussie",
+            "FAILED": "Échec de la validation",
+            "STALE": "La validation n’est plus à jour"
+        },
+        "scoring": {
+            "subtasksTitle": "Sous-tâches et métriques",
+            "subtasksDescription": "Les noms des fonctions restent subtask1, subtask2, etc. Ces libellés expliquent leurs résultats.",
+            "addSubtask": "Ajouter une sous-tâche",
+            "defaultSubtask": "Sous-tâche {number}",
+            "name": "Nom de la sous-tâche",
+            "metric": "Libellé de la métrique",
+            "metricPlaceholder": "Exactitude, MAE, F1...",
+            "removeSubtask": "Supprimer la sous-tâche {number}"
+        },
+        "review": {
+            "feedbackTitle": "Commentaires du relecteur",
+            "cancelChangesTitle": "Fermer cette demande d’examen ?",
+            "cancelChangesDescription": "Votre proposition et vos fichiers sont conservés : la proposition redevient un brouillon normal et sort de la file d’examen active.",
+            "cancelChangesAction": "Annuler la demande d’examen",
+            "checklistTitle": "Liste de vérification",
+            "complete": "Complet",
+            "incomplete": "Incomplet",
+            "status": "État de préparation actuel",
+            "ready": "Cette version peut être soumise.",
+            "notReady": "Terminez les étapes restantes avant la soumission.",
+            "noteLabel": "Note aux relecteurs (facultatif)",
+            "notePlaceholder": "Expliquez les formats de fichier inhabituels, les choix de l’évaluateur ou tout ce que les relecteurs doivent tester avec soin...",
+            "noteHelp": "Ne collez ni identifiants ni liens privés. Les relecteurs disposent déjà d’un accès contrôlé aux ressources privées.",
+            "deleteDraftTitle": "Supprimer ce brouillon inutilisé",
+            "deleteDraftDescription": "Disponible uniquement si la proposition n’a jamais été soumise. Le brouillon et ses fichiers importés ne pourront pas être récupérés.",
+            "deleteDraftAction": "Supprimer le brouillon",
+            "deleteConfirmTitle": "Supprimer définitivement ce brouillon de problème ?",
+            "deleteConfirmDescription": "La proposition est supprimée et chaque fichier importé est programmé pour une suppression sécurisée. Cette action est irréversible.",
+            "deleteConfirmCancel": "Conserver le brouillon",
+            "deleteConfirmAction": "Supprimer définitivement",
+            "acceptedTitle": "Acceptée pour le catalogue de problèmes",
+            "publicationPending": "Un administrateur dispose maintenant d’un brouillon de problème masqué à préparer. Il ne sera accessible aux participants qu’après une étape de publication distincte ; vous n’avez rien à faire.",
+            "checks": {
+                "idea": {
+                    "title": "Idée claire",
+                    "description": "Le titre et le résumé expliquent la tâche du participant."
+                },
+                "statement": {
+                    "title": "Énoncé complet",
+                    "description": "La spécification destinée aux participants est suffisamment détaillée pour résoudre la tâche."
+                },
+                "files": {
+                    "title": "Fichiers requis",
+                    "description": "Le jeu de données, la vérité terrain, l’évaluateur et l’exemple de soumission sont présents. La soumission de référence est facultative."
+                },
+                "evaluator": {
+                    "title": "Validation à jour",
+                    "description": "La dernière version enregistrée a réussi la validation isolée de l’évaluateur."
+                },
+                "scoring": {
+                    "title": "Libellés de notation",
+                    "description": "Chaque sous-tâche a un nom et une métrique visibles."
+                }
+            }
+        },
+        "validation": {
+            "title": "Ajoutez un titre d’au moins 3 caractères.",
+            "summary": "Ajoutez un court résumé d’au moins 20 caractères.",
+            "statement": "Écrivez au moins 80 caractères dans l’énoncé du problème.",
+            "authorFirstName": "Ajoutez le prénom de l’auteur.",
+            "authorLastName": "Ajoutez le nom de l’auteur.",
+            "notReady": "Terminez toutes les vérifications de préparation avant de soumettre cette version."
+        },
+        "errors": {
+            "save": "Le brouillon du problème n’a pas pu être enregistré.",
+            "upload": "Le fichier n’a pas pu être importé.",
+            "deleteAsset": "Le fichier n’a pas pu être supprimé.",
+            "deleteProposal": "Le brouillon du problème n’a pas pu être supprimé.",
+            "validation": "La validation de l’évaluateur n’a pas pu être lancée.",
+            "action": "La demande d’examen n’a pas pu être mise à jour.",
+            "editorParse": "L’éditeur visuel n’a pas pu lire une partie de ce Markdown. Passez en mode Markdown pour la corriger sans perdre la source.",
+            "conflict": "Il existe une version plus récente de la proposition. Rechargez-la avant de continuer afin qu’aucun travail ne soit écrasé.",
+            "forbidden": "Vous n’avez plus l’autorisation de modifier cette proposition.",
+            "pendingLimit": "Vous avez déjà le nombre maximal de propositions en attente d’examen. Attendez une décision ou annulez une demande.",
+            "reload": "Recharger la dernière version"
+        },
+        "toasts": {
+            "saved": "Brouillon du problème enregistré",
+            "fileUploaded": "Fichier importé de façon sécurisée",
+            "validationStarted": "Validation de l’évaluateur lancée",
+            "submitted": "Proposition envoyée pour examen",
+            "cancelled": "Demande d’examen annulée",
+            "deleted": "Brouillon du problème supprimé"
+        },
+        "guide": {
+            "back": "Retour aux propositions de problèmes",
+            "eyebrow": "Contrat de l’évaluateur v{version}",
+            "title": "Écrivez un évaluateur digne de la confiance des relecteurs",
+            "description": "Utilisez le contrat de fonctions publié et une implémentation minimale et déterministe. L’exécution de validation vérifie la compatibilité dans le même environnement restreint que celui utilisé lors de l’examen.",
+            "contract": {
+                "title": "Contrat Python obligatoire",
+                "hash": "Empreinte du contrat",
+                "entrypoint": "Point d’entrée principal",
+                "returns": "Valeur de retour",
+                "subtasks": "Sous-tâches facultatives",
+                "routing": "Indicateur de routage manuel",
+                "signatures": "Toutes les combinaisons d’entrées prises en charge",
+                "signatureCase": "{number}. Soumission : {submission} ; vérité terrain : {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "dataframe issu d’un fichier CSV, TXT, JSON, NPY ou NPZ",
+                    "ZIP": "répertoire ZIP extrait"
+                }
+            },
+            "template": {
+                "title": "Modèle de départ",
+                "copy": "Copier le modèle",
+                "copied": "Copié"
+            },
+            "files": {
+                "title": "Constituez un lot de test reproductible",
+                "optional": "Facultatif",
+                "localTest": "Commande de test en local",
+                "dataset": {
+                    "title": "Jeu de données des participants",
+                    "description": "Importez exactement le jeu de données public ou l’archive de départ dont les participants ont besoin pour résoudre la tâche."
+                },
+                "evaluator": {
+                    "title": "Script de l’évaluateur",
+                    "description": "Fournissez un fichier evaluator.py avec l’une des quatre signatures prises en charge et la valeur de retour obligatoire à quatre éléments."
+                },
+                "groundTruth": {
+                    "title": "Vérité terrain",
+                    "description": "Utilisez des lignes privées représentatives, avec exactement les colonnes et les types attendus par l’évaluateur."
+                },
+                "sample": {
+                    "title": "Exemple de soumission",
+                    "description": "Fournissez une soumission de test privée, connue pour être correcte, pour la validation. Elle est supprimée automatiquement après l’examen et n’est jamais publiée."
+                },
+                "reference": {
+                    "title": "Soumission de référence",
+                    "description": "Vous pouvez ajouter une autre sortie privée connue pour être correcte, dont vous savez expliquer le score. Elle est supprimée automatiquement après l’examen."
+                }
+            },
+            "security": {
+                "title": "L’évaluateur est du code, pas un endroit pour des secrets",
+                "description": "La validation s’exécute sans accès réseau sortant et avec des limites de ressources strictes. Gardez une évaluation déterministe, limitée aux dataframes et à l’espace de travail fournis."
+            },
+            "limits": {
+                "title": "Limites d’exécution",
+                "timeout": "Temps réel écoulé",
+                "seconds": "{count} secondes",
+                "script": "Fichier de l’évaluateur"
+            },
+            "libraries": {
+                "title": "Bibliothèques disponibles"
+            },
+            "formats": {
+                "title": "Formats de données pris en charge"
+            },
+            "start": "Commencer une proposition de problème"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Partager des informations supplémentaires de votre compte et de votre inscription avec {organizer}",
+        "thirdPartyExplanation": "{organizer} est l’organisateur tiers indépendant de cette compétition. Si vous y consentez, MLCompete lui transmettra les informations suivantes, lorsqu’elles figurent dans votre compte ou dans votre inscription à la compétition, uniquement pour que l’organisateur puisse vérifier et gérer votre participation à cette compétition :",
+        "fields": {
+            "email": "Adresse e-mail",
+            "name": "Prénom et nom",
+            "grade": "Classe",
+            "institution": "Institution"
+        },
+        "publicIdentityNotice": "Votre nom public, votre nom d’utilisateur et votre statut de participation restent visibles par l’organisateur dans tous les cas. Ce choix ne concerne que les informations supplémentaires listées ci-dessus.",
+        "optionalAndReversible": "Ce choix est facultatif et n’a aucune incidence sur votre inscription. Vous pourrez le modifier plus tard. Désactiver le partage empêche MLCompete de montrer à l’avenir ces informations supplémentaires à l’organisateur, mais ne peut pas annuler un accès qui a déjà eu lieu. Si la loi locale exige qu’un parent ou un tuteur autorise ce choix, demandez-lui son accord avant d’accepter.",
+        "explicitConsent": "Je consens explicitement à ce que MLCompete transmette ces informations supplémentaires de mon compte et de mon inscription à {organizer}.",
+        "settings": {
+            "title": "Partage de données avec l’organisateur",
+            "controlLabel": "Partager les informations",
+            "shared": "Partage activé",
+            "notShared": "Non partagées",
+            "saving": "Enregistrement…",
+            "error": "Votre choix n’a pas pu être enregistré. Il n’a pas été modifié."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Organisation de compétitions",
+            "title": "Organisez une compétition avec votre communauté",
+            "description": "Demandez un hébergement gratuit, préparez des problèmes examinés et gérez les participants depuis un seul espace de travail.",
+            "newRequest": "Demander un hébergement gratuit",
+            "participants": "participants",
+            "noDescription": "Pas encore de description courte.",
+            "updated": "Mise à jour {date}",
+            "managed": {
+                "title": "Compétitions que vous gérez",
+                "description": "Les compétitions approuvées dont vous gérez les détails, les problèmes, les invitations et les participants.",
+                "emptyTitle": "Aucune compétition gérée pour l’instant",
+                "emptyDescription": "Une demande d’hébergement approuvée apparaîtra ici."
+            },
+            "requests": {
+                "title": "Demandes d’hébergement",
+                "description": "Les brouillons et les demandes en cours d’examen par l’équipe MLCompete.",
+                "emptyTitle": "Vous n’avez demandé aucune compétition",
+                "emptyDescription": "Décrivez l’événement et son calendrier. L’hébergement sur MLCompete est gratuit."
+            }
+        },
+        "pagination": {
+            "label": "Pages de la section {section}",
+            "page": "Page {page} sur {pages}",
+            "previous": "Précédent",
+            "next": "Suivant"
+        },
+        "status": {
+            "DRAFT": "Brouillon",
+            "PENDING": "En cours d’examen",
+            "CHANGES_REQUESTED": "Modifications demandées",
+            "APPROVED": "Approuvée",
+            "REJECTED": "Non approuvée",
+            "CANCELLED": "Annulée"
+        },
+        "lifecycle": {
+            "UPCOMING": "À venir",
+            "ONGOING": "En cours",
+            "ENDED": "Terminée"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "D’abord la compétition",
+                "short": "Problèmes ajoutés après approbation",
+                "description": "Demandez la compétition dès maintenant. Après l’approbation, soumettez chaque problème pour examen depuis son espace organisateur."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Compétition avec problèmes",
+                "short": "Compétition et problèmes ensemble",
+                "description": "Préparez la compétition et au moins une proposition de problème complète avant d’envoyer la demande."
+            }
+        },
+        "requestEditor": {
+            "back": "Retour à mes compétitions",
+            "newEyebrow": "Nouvelle demande d’hébergement",
+            "editEyebrow": "Demande d’hébergement",
+            "untitled": "Compétition sans titre",
+            "feedback": "Commentaires du relecteur",
+            "format": {
+                "title": "Choisissez comment commencer",
+                "description": "Vous pouvez demander uniquement la compétition ou inclure dès le départ des propositions de problèmes à examiner."
+            },
+            "details": {
+                "title": "Détails de la compétition"
+            },
+            "settings": {
+                "title": "Calendrier et paramètres"
+            },
+            "problems": {
+                "title": "Problèmes",
+                "withProblems": "Au moins un problème associé doit être soumis pour examen avant que cette demande d’hébergement puisse être envoyée.",
+                "later": "Une fois cette demande approuvée, ajoutez et soumettez des problèmes depuis l’espace de la compétition.",
+                "add": "Ajouter un problème",
+                "untitled": "Problème sans titre",
+                "empty": "Aucune proposition de problème n’est encore associée."
+            },
+            "readiness": {
+                "title": "Prête pour l’examen",
+                "identity": "Nom et résumé",
+                "schedule": "Calendrier futur, jusqu’à 180 jours",
+                "details": "Description et règlement",
+                "problem": "Un problème soumis"
+            }
+        },
+        "fields": {
+            "name": "Nom de la compétition",
+            "shortDescription": "Description courte",
+            "description": "Description complète",
+            "rules": "Règlement",
+            "startTime": "Début",
+            "endTime": "Fin",
+            "competitionType": "Mode de notation",
+            "access": "Accès",
+            "selectionLimit": "Soumissions sélectionnées par problème",
+            "commentsEnabled": "Activer la discussion",
+            "commentsEnabledHelp": "Les participants peuvent utiliser les fonctions de discussion de la compétition.",
+            "allowPublicQuestions": "Autoriser les questions publiques",
+            "allowPublicQuestionsHelp": "Les questions approuvées peuvent être visibles par tous les participants."
+        },
+        "competitionType": {
+            "CLASSIC": "Classique, scores finaux masqués jusqu’à la fin",
+            "CASUAL": "Décontracté, scores finaux visibles immédiatement"
+        },
+        "access": {
+            "PRIVATE": "Sur invitation uniquement",
+            "PUBLIC": "Visible publiquement"
+        },
+        "actions": {
+            "save": "Enregistrer le brouillon",
+            "saveChanges": "Enregistrer les modifications",
+            "cancelReview": "Annuler l’examen",
+            "manageCompetition": "Gérer la compétition",
+            "resubmit": "Soumettre à nouveau les modifications",
+            "submit": "Soumettre pour examen",
+            "createDraft": "Créer un brouillon",
+            "delete": "Supprimer le brouillon"
+        },
+        "deleteDialog": {
+            "title": "Supprimer cette demande d’hébergement ?",
+            "description": "Le brouillon sera définitivement supprimé. Cette action est irréversible.",
+            "cancel": "Conserver le brouillon",
+            "confirm": "Supprimer"
+        },
+        "validation": {
+            "name": "Saisissez un nom de compétition d’au moins 3 caractères.",
+            "schedule": "Choisissez la date et l’heure de début et de fin de la compétition.",
+            "problemRequired": "Soumettez d’abord au moins une proposition de problème associée.",
+            "notReady": "Complétez les détails obligatoires de la compétition avant l’examen."
+        },
+        "toasts": {
+            "saved": "Demande d’hébergement enregistrée",
+            "cancelled": "Examen annulé",
+            "submitted": "Demande d’hébergement soumise",
+            "deleted": "Brouillon supprimé",
+            "competitionSaved": "Compétition mise à jour"
+        },
+        "errors": {
+            "conflict": "Cette page n’est plus à jour. Rechargez-la avant d’effectuer une autre modification.",
+            "save": "La demande d’hébergement n’a pas pu être enregistrée.",
+            "action": "La demande d’examen n’a pas pu être mise à jour.",
+            "delete": "Le brouillon n’a pas pu être supprimé.",
+            "hasLibraryImports": "Cette épreuve contient des problèmes importés de la bibliothèque, et une telle épreuve doit rester privée. Tant que l’épreuve n’a pas commencé, vous pouvez retirer les problèmes importés sur la page Problèmes, puis la rendre publique."
+        },
+        "clone": {
+            "action": "Dupliquer",
+            "dialogTitle": "Dupliquer « {name} » ?",
+            "dialogDescription": "La copie reprend les textes et les paramètres. Elle ne reprend pas les dates de début et de fin, les problèmes ni les participants. Il s’agit d’une nouvelle demande, à l’état de brouillon : elle repasse par l’examen avant d’être hébergée.",
+            "confirm": "Dupliquer",
+            "cancel": "Annuler",
+            "created": "La copie a été créée comme brouillon. Choisissez les dates de l’épreuve.",
+            "errors": {
+                "limit": "Vous avez atteint la limite de demandes d’hébergement. Supprimez un brouillon dont vous n’avez plus besoin ou réessayez plus tard.",
+                "generic": "La copie n’a pas pu être créée. Réessayez."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field} : rédaction et aperçu",
+            "write": "Écrire",
+            "preview": "Aperçu",
+            "hint": "Mettez en forme le texte avec Markdown : titres (#), listes (-), **texte en gras**, liens, tableaux, blocs de code et formules LaTeX entre $…$. Les scripts et les styles sont supprimés.",
+            "loading": "Génération de l’aperçu…",
+            "empty": "Vous n’avez encore rien écrit à prévisualiser.",
+            "blank": "Il ne reste rien de ce texte à afficher.",
+            "tooLong": "L’aperçu fonctionne pour {max, number} caractères au maximum, et le texte en compte {count, number}. Le texte peut tout de même être enregistré.",
+            "retry": "Réessayer",
+            "errors": {
+                "limit": "Vous avez demandé trop d’aperçus en peu de temps. Attendez une minute, puis réessayez.",
+                "generic": "L’aperçu n’a pas pu être généré. Réessayez."
+            }
+        },
+        "library": {
+            "title": "Problèmes de la bibliothèque",
+            "description": "Ajoutez des problèmes d’entraînement publics à votre épreuve. Chaque import est une copie : les participants la résolvent dans le cadre de l’épreuve, et le problème de la bibliothèque reste inchangé.",
+            "privateNote": "Une épreuve contenant des problèmes importés doit rester privée : tant qu’elle en contient, elle ne peut pas être rendue publique.",
+            "retry": "Réessayer",
+            "unavailable": {
+                "title": "L’import n’est pas disponible pour cette épreuve",
+                "general": "L’import depuis la bibliothèque ne fonctionne que pour les épreuves privées qui n’ont pas encore commencé.",
+                "public": "Cette épreuve est publique.",
+                "started": "Cette épreuve a déjà commencé.",
+                "notApproved": "L’hébergement de cette épreuve n’a pas encore été approuvé."
+            },
+            "imported": {
+                "title": "Importés dans cette épreuve",
+                "count": "{count} sur {limit}",
+                "empty": "Vous n’avez encore importé aucun problème de la bibliothèque.",
+                "importedAt": "Importé le {date}",
+                "remove": "Retirer",
+                "removeLabel": "Retirer le problème {title}",
+                "loadError": "Les problèmes importés n’ont pas pu être chargés."
+            },
+            "remove": {
+                "title": "Retirer « {title} » de l’épreuve ?",
+                "description": "La copie dans votre épreuve sera supprimée. Le problème de la bibliothèque reste inchangé, et vous pouvez l’importer à nouveau tant que l’épreuve n’a pas commencé.",
+                "confirm": "Retirer",
+                "cancel": "Garder le problème"
+            },
+            "search": {
+                "title": "Rechercher dans la bibliothèque",
+                "label": "Titre du problème",
+                "placeholder": "par exemple : classification",
+                "submit": "Rechercher",
+                "loading": "Recherche dans la bibliothèque…",
+                "results": "{count, plural, =0 {Aucun problème trouvé} one {# problème trouvé} other {# problèmes trouvés}}",
+                "empty": "Aucun problème public ne correspond à la recherche.",
+                "error": "La bibliothèque n’a pas pu être chargée.",
+                "import": "Importer",
+                "importLabel": "Importer le problème {title}",
+                "alreadyImported": "Importé",
+                "alreadyImportedLabel": "Importé : {title}",
+                "opensInNewTab": "(s’ouvre dans un nouvel onglet)"
+            },
+            "toasts": {
+                "imported": "Le problème a été importé dans l’épreuve",
+                "removed": "Le problème a été retiré de l’épreuve"
+            },
+            "errors": {
+                "notAllowed": "L’import n’est plus possible : l’épreuve doit être privée, approuvée et ne pas avoir commencé.",
+                "duplicate": "Ce problème est déjà importé dans cette épreuve.",
+                "limit": "Vous avez atteint la limite de {limit, plural, one {# problème importé} other {# problèmes importés}} par épreuve.",
+                "notFound": "Ce problème n’est plus disponible dans la bibliothèque.",
+                "import": "Le problème n’a pas pu être importé. Réessayez.",
+                "removeNotAllowed": "Ce problème ne peut plus être retiré : les problèmes importés ne peuvent être retirés qu’avant le début de l’épreuve.",
+                "remove": "Le problème n’a pas pu être retiré. Réessayez."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Brouillon",
+            "PENDING": "En cours d’examen",
+            "CHANGES_REQUESTED": "Modifications demandées",
+            "APPROVED": "Approuvé",
+            "REJECTED": "Non approuvé"
+        },
+        "problemDifficulty": {
+            "EASY": "Facile",
+            "MEDIUM": "Moyen",
+            "HARD": "Difficile"
+        },
+        "problemEditor": {
+            "back": "Retour à {competition}",
+            "scopeLabel": "Problème de compétition",
+            "scopeDescription": "Cette proposition appartient à {competition}. Elle suit la même validation technique et le même examen que toute proposition de problème publique.",
+            "submit": "Soumettre le problème pour examen",
+            "approvedTitle": "Problème approuvé",
+            "approvedDescription": "Le problème examiné est associé à {competition} et sera disponible selon le calendrier de cette compétition."
+        },
+        "publicCta": {
+            "title": "Vous voulez organiser votre propre compétition ?",
+            "description": "L’hébergement est gratuit. Proposez l’événement, soumettez des problèmes pour examen et invitez des participants depuis votre espace organisateur.",
+            "action": "Organiser gratuitement une compétition"
+        },
+        "organizer": {
+            "back": "Retour à mes compétitions",
+            "publicPage": "Ouvrir la page des participants",
+            "eyebrow": "Espace organisateur",
+            "stats": {
+                "status": "Statut",
+                "problems": "Problèmes",
+                "participants": "Participants"
+            },
+            "tabs": {
+                "label": "Gestion de la compétition",
+                "overview": "Présentation",
+                "details": "Détails",
+                "problems": "Problèmes",
+                "participants": "Participants"
+            },
+            "overview": {
+                "title": "Présentation de la compétition",
+                "noDescription": "Ajoutez une courte description pour que les participants comprennent l’événement en un coup d’œil.",
+                "starts": "Commence",
+                "ends": "Se termine",
+                "access": "Format",
+                "attention": "En bref",
+                "pendingInvites": "Invitations en attente",
+                "problemProposals": "Propositions de problèmes",
+                "nextTitle": "Prochaines actions",
+                "actions": {
+                    "inviteTitle": "Inviter des participants",
+                    "inviteDescription": "Trouvez des utilisateurs de la plateforme ou envoyez une invitation sécurisée par e-mail.",
+                    "problemTitle": "Soumettre un problème",
+                    "problemDescription": "Préparez le jeu de données et l’évaluateur, puis soumettez le problème à l’examen.",
+                    "detailsTitle": "Vérifier les détails de la compétition",
+                    "detailsDescription": "Gardez le calendrier, le règlement et la visibilité à jour."
+                }
+            },
+            "details": {
+                "title": "Détails de la compétition",
+                "description": "Gérez le contenu visible par les participants et les paramètres qui peuvent être modifiés sans risque pour le moment.",
+                "permissionTitle": "Contrôles de l’organisateur",
+                "permissionDescription": "Les champs disponibles dépendent de l’étape actuelle de la compétition. Les modifications sont protégées par des vérifications de version.",
+                "locked": "Ces paramètres ne peuvent plus être modifiés à ce stade de la compétition."
+            },
+            "problems": {
+                "title": "Problèmes de la compétition",
+                "description": "Chaque problème reste associé à cette compétition et passe par une validation technique et un examen éditorial.",
+                "add": "Ajouter un problème",
+                "emptyTitle": "Aucun problème pour l’instant",
+                "emptyDescription": "Commencez une proposition avec son jeu de données public, son évaluateur, sa vérité terrain et son exemple de soumission."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Inviter des participants",
+                "description": "Invitez un utilisateur MLCompete existant sans exposer les données privées de son compte, ou envoyez un lien sécurisé à une adresse e-mail.",
+                "mode": {
+                    "PLATFORM_USER": "Utilisateur de la plateforme",
+                    "EMAIL": "Adresse e-mail"
+                },
+                "modeLabel": "Destinataire de l’invitation",
+                "searchLabel": "Trouver un utilisateur",
+                "searchPlaceholder": "Rechercher par nom d’utilisateur ou par nom",
+                "clearUser": "Effacer l’utilisateur sélectionné",
+                "noUsers": "Aucun utilisateur disponible trouvé.",
+                "emailLabel": "E-mail du participant",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "Le destinataire peut se connecter ou créer un compte avant d’accepter l’invitation.",
+                "messageLabel": "Message (facultatif)",
+                "messagePlaceholder": "Ajoutez un contexte utile pour le participant.",
+                "send": "Envoyer l’invitation",
+                "locked": "Les invitations ne sont disponibles qu’après l’approbation de la demande d’hébergement et tant que la compétition est ouverte à la gestion des participants."
+            },
+            "pending": {
+                "title": "Invitations",
+                "description": "Consultez toutes les invitations et gérez celles qui sont encore en attente. Les liens sécurisés expirent au bout de sept jours.",
+                "empty": "Il n’y a pas encore d’invitations.",
+                "resend": "Renvoyer",
+                "retryEmail": "Renvoyer l’e-mail",
+                "revoke": "Révoquer",
+                "deliveryLabel": "Envoi de l’e-mail",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "E-mail en file d’attente",
+                    "SENT": "E-mail envoyé",
+                    "FAILED": "Échec de l’envoi de l’e-mail"
+                },
+                "status": {
+                    "PENDING": "En attente",
+                    "ACCEPTED": "Acceptée",
+                    "REVOKED": "Révoquée",
+                    "EXPIRED": "Expirée"
+                }
+            },
+            "list": {
+                "title": "Participants",
+                "count": "{count, plural, one {# participant actif} other {# participants actifs}}",
+                "empty": "Aucun participant ne s’est encore inscrit.",
+                "external": "Compte de participant",
+                "active": "Actif",
+                "removed": "Retiré",
+                "removeLabel": "Retirer {name}",
+                "profileShared": "Profil partagé",
+                "profileNotShared": "Profil non partagé",
+                "personalFields": {
+                    "name": "Nom",
+                    "email": "E-mail",
+                    "grade": "Classe",
+                    "institution": "Institution"
+                }
+            },
+            "remove": {
+                "title": "Retirer {name} ?",
+                "description": "Cette personne perdra l’accès à cette compétition.",
+                "withSubmissions": "Cette personne perdra l’accès, mais ses soumissions existantes et son historique d’audit seront conservés.",
+                "cancel": "Garder le participant",
+                "confirm": "Retirer"
+            },
+            "errors": {
+                "conflict": "Ce participant ou cette invitation a déjà changé. Actualisez la page et réessayez.",
+                "chooseUser": "Choisissez d’abord un utilisateur de la plateforme.",
+                "invitesLocked": "Les invitations ne sont pas disponibles à ce stade de la compétition.",
+                "email": "Saisissez une adresse e-mail valide.",
+                "emailDeliveryFailed": "L’invitation a été créée, mais son e-mail n’a pas pu être envoyé. Réessayez depuis l’invitation ci-dessous.",
+                "invite": "L’invitation n’a pas pu être envoyée.",
+                "resend": "L’invitation n’a pas pu être renvoyée.",
+                "revoke": "L’invitation n’a pas pu être révoquée.",
+                "remove": "Le participant n’a pas pu être retiré."
+            },
+            "toasts": {
+                "invited": "Invitation envoyée",
+                "resent": "Invitation renvoyée",
+                "emailQueued": "E-mail d’invitation mis en file d’attente",
+                "emailSent": "E-mail d’invitation envoyé",
+                "emailFailed": "Invitation créée, mais l’envoi de l’e-mail a échoué",
+                "revoked": "Invitation révoquée",
+                "removed": "Participant retiré"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Invitation à une compétition",
+            "title": "Vous avez été invité à participer",
+            "description": "Acceptez l’invitation pour rejoindre cette compétition avec votre compte MLCompete.",
+            "unavailableTitle": "Cette invitation n’est pas disponible",
+            "unavailableDescription": "Le lien a peut-être expiré, été révoqué ou déjà été utilisé.",
+            "checking": "Vérification sécurisée de l’invitation…",
+            "retry": "Réessayer",
+            "browseCompetitions": "Parcourir les compétitions",
+            "competition": "Compétition",
+            "organizer": "Organisateur",
+            "recipient": "Destinataire",
+            "expires": "Expire",
+            "status": "Statut : {status}",
+            "accept": "Accepter et rejoindre",
+            "accepting": "Inscription…",
+            "signIn": "Connectez-vous pour accepter",
+            "errors": {
+                "unavailable": "Cette invitation ne peut plus être acceptée.",
+                "generic": "Nous n’avons pas pu ouvrir cette invitation."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Sélections de problèmes",
+        "eyebrow": "Entraînez-vous par thème",
+        "eyebrowSet": "Sélection de problèmes",
+        "description": "Des problèmes choisis par l’équipe de l’ONIA, dans l’ordre où il vaut la peine de les résoudre. La barre indique combien vous en avez résolu avec 100 points.",
+        "metaDescription": "Sélections de problèmes de machine learning pour préparer l’ONIA : premiers problèmes, étapes de l’ONIA 2026, vision par ordinateur et NLP.",
+        "allProblems": "Tous les problèmes",
+        "problemCount": "{count, plural, one {# problème} other {# problèmes}}",
+        "progress": "{solved} sur {total} résolus",
+        "improvable": "{count} à améliorer",
+        "progressLabel": "Progression dans {title} : {solved} sur {total} problèmes résolus",
+        "open": "Ouvrir la sélection",
+        "start": "Commencer par le premier problème",
+        "continue": "Continuer : {title}",
+        "completed": "Vous avez résolu tous les problèmes de cette sélection. Bravo !",
+        "signInForProgress": "Connectez-vous pour voir combien de problèmes de chaque sélection vous avez résolus.",
+        "empty": "Aucune sélection de problèmes n’a encore été publiée.",
+        "errorLoading": "Nous n’avons pas pu charger les sélections de problèmes.",
+        "errorLoadingSet": "Nous n’avons pas pu charger cette sélection de problèmes.",
+        "backToSets": "Toutes les sélections",
+        "problemsInSet": "Problèmes de cette sélection",
+        "noProblemsYet": "Cette sélection ne contient pas encore de problèmes publics.",
+        "rowTitle": "Sélections de problèmes",
+        "rowDescription": "Des problèmes regroupés par thème et par étape de l’ONIA, avec votre progression.",
+        "viewAll": "Toutes les sélections"
+    },
+    "simulation": {
+        "title": "Simuler cette compétition",
+        "description": "Résolvez les problèmes en {duration}, soit la durée de l’épreuve. À la fin, vous voyez quelle place vous auriez obtenue au classement final, parmi {count, plural, one {# participant} other {# participants}}.",
+        "rules": "Votre meilleur score sur chaque problème compte, parmi les soumissions faites pendant la simulation. Contrairement à l’épreuve, vous ne choisissez pas les soumissions qui comptent. Vous pouvez arrêter la simulation à tout moment.",
+        "start": "Lancer la simulation",
+        "starting": "Démarrage...",
+        "signIn": "Connectez-vous pour lancer une simulation",
+        "runningElsewhere": "Vous avez déjà une simulation en cours. Terminez-la avant d’en commencer une autre.",
+        "goToRunning": "Aller à la simulation en cours",
+        "notYet": "La simulation sera disponible une fois les résultats finaux publiés.",
+        "runningTitle": "Simulation en cours",
+        "timeLeft": "Temps restant",
+        "problemsTitle": "Problèmes de la simulation",
+        "problem": "Problème",
+        "yourScore": "Votre score",
+        "bestOfficial": "Meilleur score de l’épreuve",
+        "submissions": "Soumissions",
+        "noScore": "–",
+        "finishNow": "Terminer la simulation maintenant",
+        "finishConfirm": "Terminer maintenant ? Les soumissions suivantes ne compteront pas.",
+        "keepGoing": "Continuer",
+        "finishing": "Finalisation...",
+        "resultTitle": "Résultat de la simulation",
+        "rank": "Vous auriez obtenu la place {rank} sur {total}",
+        "tied": "{count, plural, one {ex æquo avec # participant} other {ex æquo avec # participants}}",
+        "betterThan": "Mieux que {percent}% des participants",
+        "totalScore": "Votre score",
+        "topScore": "Meilleur",
+        "medianScore": "Médiane",
+        "pending": "{count, plural, =1 {Une soumission est encore en cours d’évaluation} one {# soumission est encore en cours d’évaluation} other {# soumissions sont encore en cours d’évaluation}} ; le résultat peut changer.",
+        "tryAgain": "Simuler à nouveau",
+        "previousAttempts": "Vos simulations précédentes",
+        "attemptSummary": "{score} points, place {rank} sur {total}",
+        "banner": "Simulation en cours",
+        "bannerLink": "Voir la simulation",
+        "timeUp": "Le temps est écoulé. Calcul de votre résultat...",
+        "error": "Nous n’avons pas pu mettre à jour la simulation. Veuillez réessayer.",
+        "durationHours": "{hours, plural, one {# heure} other {# heures}}",
+        "durationHoursMinutes": "{hours, plural, one {# heure} other {# heures}} {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Compétences",
+        "groups": {
+            "TASK": "Tâche",
+            "DATA": "Données",
+            "TECHNIQUE": "Méthode",
+            "METRIC": "Métrique"
+        },
+        "tags": {
+            "CLASSIFICATION": "Classification",
+            "REGRESSION": "Régression",
+            "CLUSTERING": "Partitionnement (clustering)",
+            "TABULAR": "Données tabulaires",
+            "COMPUTER_VISION": "Vision par ordinateur",
+            "NLP": "Texte (NLP)",
+            "AUDIO": "Audio",
+            "TIME_SERIES": "Séries temporelles",
+            "FEATURE_ENGINEERING": "Ingénierie des caractéristiques",
+            "METRIC_ACCURACY": "Exactitude (accuracy)",
+            "METRIC_F1": "F1, précision, rappel",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (erreur absolue)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (partitionnement)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Corrélation (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Score propre au problème"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Indices",
+            "progress": "{revealed} sur {total} ouverts",
+            "hintNumber": "Indice {number}",
+            "open": "Ouvrir l’indice {number}",
+            "tryFirst": "Essayez d’abord par vous-même. Les indices s’ouvrent un par un.",
+            "oneAtATime": "N’ouvrez le suivant que si vous êtes bloqué.",
+            "allOpen": "Vous avez ouvert tous les indices.",
+            "signInPrompt": "Les indices s’ouvrent un par un, pour chaque compte.",
+            "signIn": "Connectez-vous pour les ouvrir",
+            "lockedRound": "Les indices apparaissent une fois l’épreuve terminée.",
+            "lockedSimulation": "Les indices sont masqués pendant que vous simulez cette épreuve.",
+            "error": "Nous n’avons pas pu ouvrir l’indice. Réessayez."
+        },
+        "editorial": {
+            "title": "Éditorial",
+            "lockedAttempt": "L’éditorial s’ouvre après votre première soumission à ce problème. Essayez d’abord, lisez ensuite.",
+            "lockedSignIn": "Connectez-vous et soumettez une solution pour ouvrir l’éditorial.",
+            "lockedSimulation": "L’éditorial est masqué pendant que vous simulez cette épreuve.",
+            "lockedRound": "L’éditorial apparaît une fois l’épreuve terminée.",
+            "waitingOfficial": "L’éditorial officiel de l’épreuve, avec ses solutions mises en avant, vous attend.",
+            "waitingCommunity": "{count, plural, =1 {Un éditorial de la communauté vous attend.} one {# éditorial de la communauté vous attend.} other {# éditoriaux de la communauté vous attendent.}}",
+            "signIn": "Se connecter",
+            "officialTitle": "Éditorial officiel · {competition}"
+        },
+        "next": {
+            "eyebrow": "Vous l’avez résolu",
+            "title": "À suivre : {title}",
+            "reasonSameTagHarder": "Même thème, un cran plus difficile.",
+            "reasonPath": "Le problème suivant de votre module du Parcours ONIA : {module}.",
+            "reasonRecommended": "Recommandé pour vous, parmi les problèmes que vous n’avez pas résolus.",
+            "open": "Ouvrir le problème"
+        }
+    },
+    "path": {
+        "eyebrow": "Parcours ONIA",
+        "title": "Votre parcours vers l’ONIA",
+        "description": "Des modules de quelques semaines chacun : leçons Academia AI, problèmes de la plateforme et simulation d’une véritable épreuve. Les semaines sont comptées à partir de votre début, et votre progression est enregistrée.",
+        "errorLoading": "Nous n’avons pas pu charger le Parcours ONIA.",
+        "retry": "Réessayer",
+        "startOption": "Semaine {week} · Module {position} : {title}",
+        "start": {
+            "title": "Commencer le Parcours",
+            "description": "Choisissez votre point de départ. Si vous connaissez déjà Python, passez les premiers modules ; les semaines sont comptées à partir d’aujourd’hui.",
+            "choose": "Commencer à",
+            "submit": "Commencer",
+            "move": "Déplacer le début",
+            "error": "Nous n’avons pas pu enregistrer. Réessayez.",
+            "change": "Modifier votre point de départ",
+            "changeHint": "Choisir une autre semaine de départ relance le décompte à partir d’aujourd’hui. Les leçons et problèmes déjà faits restent validés."
+        },
+        "signedOut": {
+            "title": "Enregistrez votre progression",
+            "description": "Connectez-vous pour toujours savoir où vous en êtes : la plateforme garde en mémoire vos leçons Academia AI, vos problèmes et vos simulations.",
+            "signIn": "Se connecter"
+        },
+        "week": "Semaine {week} sur {total}",
+        "continue": "Reprendre là où vous vous êtes arrêté",
+        "finished": "Vous avez terminé tout le Parcours. Bravo !",
+        "scheduled": "Cette semaine : module {position}, {title}",
+        "modulesTitle": "Les modules",
+        "modulesDescription": "{total, plural, one {# semaine} other {# semaines}}, de votre premier programme Python à la simulation de l’étape nationale.",
+        "noModules": "Les modules apparaîtront bientôt ici.",
+        "moduleAriaLabel": "Module {position} : {title}",
+        "weeks": "Semaines {from}–{to}",
+        "youAreHere": "Vous êtes ici",
+        "yourWeek": "Votre semaine",
+        "status": {
+            "NOT_STARTED": "Pas commencé",
+            "IN_PROGRESS": "En cours",
+            "DONE": "Terminé"
+        },
+        "stepsDone": "{done} sur {total} étapes",
+        "progressLabel": "Progression dans {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Leçon Academia AI",
+                "PROBLEM": "Problème",
+                "CHECKPOINT": "Simulation de contrôle"
+            },
+            "untitled": "Étape suivante",
+            "openLesson": "Ouvrir la leçon",
+            "solveProblem": "Résoudre le problème",
+            "simulate": "Choisir la simulation",
+            "opensAcademy": "(ouvre Academia AI dans un nouvel onglet)"
+        },
+        "library": {
+            "title": "Bibliothèque",
+            "description": "Les documents de l’ancien plan d’apprentissage : le programme, les supports de cours, les tutoriels, les éditoriaux et les documents de l’équipe nationale. Les modules y renvoient lorsque c’est utile."
+        },
+        "module": {
+            "back": "Tous les modules",
+            "eyebrow": "Module {position} · semaines {from}–{to}",
+            "startPath": "Commencez le Parcours pour voir où vous en êtes",
+            "signInForProgress": "Connectez-vous pour voir ce que vous avez terminé dans ce module.",
+            "lessons": "Leçons Academia AI",
+            "lessonsHint": "Une leçon est cochée dès que vous résolvez son exercice sur Academia AI avec le même compte. Les leçons sont en roumain.",
+            "done": "Terminé",
+            "openLesson": "Ouvrir la leçon",
+            "problems": "Problèmes",
+            "target": "objectif : {score, plural, one {# point} other {# points}}",
+            "anyScore": "n’importe quel score supérieur à 0",
+            "best": "votre meilleur score : {score}",
+            "openProblem": "Ouvrir",
+            "checkpoint": "Simulation de contrôle",
+            "checkpointHint": "Simulez l’épreuve avec sa propre limite de temps, comme au concours, et voyez quelle place vous auriez obtenue.",
+            "checkpointHintChoice": "Choisissez l’épreuve correspondant à votre classe et simulez-la avec sa propre limite de temps, comme au concours. L’une ou l’autre compte.",
+            "duration": "{minutes, plural, =0 {{hours} h} other {{hours} h {minutes} min}}",
+            "simulate": "Simuler",
+            "readings": "Dans la bibliothèque",
+            "navigation": "Modules voisins",
+            "previous": "Module précédent",
+            "next": "Module suivant"
+        }
+    },
+    "today": {
+        "title": "Aujourd’hui",
+        "subtitle": "Là où vous vous êtes arrêté et ce qu’il faut faire ensuite.",
+        "continue": {
+            "eyebrow": "Continuez votre problème",
+            "best": "Meilleur score : {score}",
+            "noScore": "Pas encore de score",
+            "last": "dernière soumission : {score}",
+            "lastEvaluating": "dernière soumission en cours d’évaluation",
+            "lastError": "la dernière soumission a rencontré une erreur",
+            "firstEyebrow": "Votre premier problème",
+            "firstTitle": "Votre premier modèle",
+            "firstText": "Vous n’avez encore rien soumis. Commencez par le problème 0 : un score en 15 minutes."
+        },
+        "next": {
+            "eyebrow": "Problème suivant",
+            "reasonSameTagHarder": "Même thème, un cran plus difficile",
+            "reasonPath": "Tiré de votre module du Parcours ONIA",
+            "reasonRecommended": "Recommandé pour vous",
+            "allSolved": "Vous avez résolu tous les problèmes publics. Impressionnant !"
+        },
+        "path": {
+            "eyebrow": "Parcours ONIA",
+            "week": "Parcours ONIA · semaine {week} sur {total}",
+            "module": "Module {position} : {title}",
+            "title": "Votre parcours vers l’ONIA",
+            "nextStep": "Étape suivante : {title}",
+            "untitled": "continuer le module",
+            "finished": "Vous avez terminé tout le Parcours.",
+            "startTitle": "Commencez votre parcours vers l’ONIA",
+            "startText": "Des modules hebdomadaires avec des leçons, des problèmes et des simulations de concours."
+        },
+        "streak": {
+            "eyebrow": "Votre série",
+            "none": "Aucune série en cours",
+            "days": "{count, plural, one {# jour d’affilée} other {# jours d’affilée}}",
+            "doneToday": "C’est bon pour aujourd’hui.",
+            "atRisk": "Soumettez une solution aujourd’hui pour conserver votre série.",
+            "start": "Soumettez une solution aujourd’hui pour commencer une série.",
+            "longest": "{count, plural, one {Votre record : # jour.} other {Votre record : # jours.}}",
+            "weeks": "{count, plural, one {# semaine d’affilée} other {# semaines d’affilée}}",
+            "doneThisWeek": "C’est bon pour cette semaine.",
+            "atRiskWeek": "Soumettez une solution d’ici dimanche soir pour conserver votre série.",
+            "startWeek": "Soumettez une solution cette semaine pour commencer une série.",
+            "longestWeeks": "{count, plural, one {Votre record : # semaine.} other {Votre record : # semaines.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptron",
+            "NETWORK": "Réseau",
+            "ENSEMBLE": "Ensemble",
+            "TRANSFORMER": "Transformeur",
+            "SINGULARITY": "Singularité"
+        },
+        "title": "Cote",
+        "description": "Mise à jour après chaque épreuve comptant pour la cote : elle monte quand vous terminez au-dessus des attentes et baisse quand vous terminez en dessous.",
+        "unrated": "Pas encore de cote",
+        "unratedHint": "Votre cote apparaît après la première épreuve comptant pour la cote à laquelle vous participez.",
+        "unratedHintOther": "La cote apparaît après la première épreuve comptant pour la cote.",
+        "current": "Cote actuelle",
+        "peak": "Record",
+        "contests": "{count, plural, one {# épreuve} other {# épreuves}}",
+        "nextTier": "Encore {points} points avant {tier}.",
+        "topTier": "Le palier le plus élevé.",
+        "chartLabel": "Cote après chaque épreuve",
+        "history": "Dernières épreuves",
+        "place": "{rank} sur {fieldSize}",
+        "loadError": "Nous n’avons pas pu charger la cote.",
+        "start": "Avant la première épreuve comptant pour la cote"
+    },
+    "siteSwitcher": {
+        "label": "Sites de l’Olympiade d’intelligence artificielle",
+        "onia": "Site de l’ONIA",
+        "practice": "S’entraîner",
+        "learn": "Apprendre",
+        "oniaTitle": "Le site de l’ONIA",
+        "practiceTitle": "S’entraîner sur MLCompete",
+        "learnTitle": "Apprendre sur Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Classes",
+        "title": "Mes classes",
+        "description": "Les enseignants suivent leurs élèves et leur donnent des sélections de problèmes à faire. Les élèves rejoignent une classe grâce au lien envoyé par leur enseignant.",
+        "errorLoading": "Nous n’avons pas pu charger vos classes.",
+        "errorLoadingClass": "Nous n’avons pas pu charger cette classe.",
+        "backToClasses": "Mes classes",
+        "teaching": {
+            "title": "Classes où vous enseignez",
+            "description": "Ouvrez une classe pour voir la progression de vos élèves, donner des devoirs et télécharger les chiffres au format CSV.",
+            "withdrawn": "Votre compte n’est plus approuvé comme enseignant, ces classes ne peuvent donc pas être ouvertes. Les classes et leurs élèves sont conservés."
+        },
+        "create": {
+            "title": "Nouvelle classe",
+            "hint": "Après l’avoir créée, générez un lien d’inscription et envoyez-le à vos élèves.",
+            "name": "Nom de la classe",
+            "namePlaceholder": "Par exemple : 10 B ou club d’IA",
+            "description": "Description (facultatif)",
+            "descriptionPlaceholder": "Ce que les élèves trouveront ici",
+            "submit": "Créer la classe",
+            "nameRequired": "Donnez un nom à la classe.",
+            "tooMany": "Vous avez déjà 30 classes, le maximum. Supprimez-en une pour en créer une autre.",
+            "notApproved": "Seuls les enseignants approuvés par les organisateurs peuvent créer des classes.",
+            "error": "La classe n’a pas pu être créée. Réessayez."
+        },
+        "learning": {
+            "title": "Classes dont vous êtes élève",
+            "description": "Vos devoirs et le classement de la classe se trouvent ici.",
+            "empty": "Vous n’êtes encore dans aucune classe",
+            "emptyHint": "Votre enseignant vous envoie un lien. Vous l’ouvrez, vous lisez ce que l’enseignant pourra voir, puis vous rejoignez la classe."
+        },
+        "becomeTeacher": {
+            "title": "Vous êtes enseignant ?",
+            "description": "Les classes sont créées par des enseignants approuvés par les organisateurs de l’ONIA. Écrivez-nous depuis votre adresse scolaire, en indiquant votre nom d’utilisateur sur la plateforme :"
+        },
+        "card": {
+            "teaching": "Vous enseignez",
+            "teacher": "Enseignant : {name}",
+            "studentsLabel": "Élèves",
+            "students": "{count, plural, one {# élève} other {# élèves}}",
+            "assignmentsLabel": "Devoirs en cours",
+            "openAssignments": "{count, plural, =0 {aucun devoir en cours} one {# devoir en cours} other {# devoirs en cours}}",
+            "open": "Ouvrir la classe",
+            "openDashboard": "Ouvrir le tableau de bord de la classe"
+        },
+        "detail": {
+            "teacherEyebrow": "Votre classe"
+        },
+        "notApproved": {
+            "title": "Cette classe ne peut pas être ouverte",
+            "description": "Votre compte n’est plus approuvé comme enseignant. La classe et ses élèves sont conservés. S’il s’agit d’une erreur, écrivez à contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Élèves ({count})",
+            "description": "Une ligne par élève : activité, problèmes résolus, Parcours ONIA et devoirs.",
+            "scope": "Seuls les problèmes publics comptent. Les épreuves en cours et les compétitions privées n’apparaissent pas ici. Vous ne voyez ni les adresses e-mail des élèves ni le code de leurs solutions.",
+            "downloadCsv": "Télécharger le CSV",
+            "downloadError": "Le fichier n’a pas pu être téléchargé.",
+            "caption": "Progression des élèves de cette classe",
+            "empty": "Aucun élève pour l’instant. Générez un lien d’inscription ci-dessous et envoyez-le à votre classe.",
+            "student": "Élève",
+            "lastActivity": "Dernière activité",
+            "never": "Aucune activité",
+            "submissions": "Soumissions (7 / 30 jours)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Résolus / tentés",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Points de la saison",
+            "path": "Parcours ONIA",
+            "pathValue": "Semaine {week} sur {total} · {done}/{steps} étapes",
+            "pathNotStarted": "Pas commencé",
+            "pathNotStartedSteps": "Pas commencé · {done}/{steps} étapes",
+            "assignments": "Devoirs terminés",
+            "assignmentsValue": "{finished} sur {total}",
+            "actions": "Actions",
+            "removeLabel": "Retirer de la classe : {name}",
+            "removeTitle": "Retirer {name} de la classe ?",
+            "removeDescription": "Vous ne verrez plus sa progression, et la classe disparaîtra de sa liste. Son compte et ses solutions restent inchangés. L’élève pourra revenir grâce au lien d’inscription.",
+            "removeConfirm": "Retirer de la classe",
+            "removeError": "L’élève n’a pas pu être retiré. Réessayez."
+        },
+        "joinLink": {
+            "title": "Lien d’inscription",
+            "description": "Les élèves rejoignent la classe en ouvrant le lien après s’être connectés. Toute personne disposant du lien peut rejoindre la classe : envoyez-le donc uniquement à votre classe.",
+            "active": "La classe a un lien d’inscription ouvert. Le lien n’est pas conservé sur la plateforme : si vous l’avez perdu, générez-en un autre.",
+            "inactive": "La classe n’a pas de lien ouvert. Personne ne peut la rejoindre tant que vous n’en avez pas généré un.",
+            "generate": "Générer un lien",
+            "replace": "Générer un autre lien",
+            "revoke": "Fermer le lien",
+            "newLink": "Lien d’inscription",
+            "copy": "Copier",
+            "copied": "Copié",
+            "shownOnce": "Le lien n’est affiché qu’une seule fois. Copiez-le maintenant et envoyez-le à vos élèves.",
+            "error": "Cela n’a pas fonctionné. Réessayez.",
+            "replaceTitle": "Générer un autre lien ?",
+            "replaceDescription": "L’ancien lien cessera de fonctionner. Les élèves qui ont déjà rejoint la classe y restent.",
+            "replaceConfirm": "Générer un autre lien",
+            "revokeTitle": "Fermer le lien d’inscription ?",
+            "revokeDescription": "Personne ne pourra plus rejoindre la classe avec le lien actuel. Les élèves qui l’ont déjà rejointe y restent."
+        },
+        "assignments": {
+            "title": "Devoirs",
+            "teacherDescription": "Un devoir est une sélection de problèmes avec une date limite. Les élèves reçoivent une notification, et vous voyez qui a terminé.",
+            "studentDescription": "Les sélections de problèmes données par votre enseignant, chacune avec sa date limite et votre progression.",
+            "emptyTeacher": "Aucun devoir pour l’instant. Choisissez une sélection de problèmes ci-dessous.",
+            "emptyStudent": "Votre enseignant n’a encore rien donné.",
+            "due": "À rendre le :",
+            "dueWas": "Était à rendre le :",
+            "problems": "{count, plural, one {# problème} other {# problèmes}}",
+            "completion": "Terminé : {finished} sur {total} · dans les délais : {onTime}",
+            "perStudent": "Voir chaque élève",
+            "studentProgress": "{solved} sur {total} résolus · dans les délais : {onTime}",
+            "remove": "Supprimer le devoir",
+            "removeTitle": "Supprimer le devoir ?",
+            "removeDescription": "Le devoir « {title} » disparaît de la classe. Les problèmes et les solutions des élèves restent inchangés.",
+            "removeError": "Le devoir n’a pas pu être supprimé. Réessayez.",
+            "addTitle": "Nouveau devoir",
+            "set": "Sélection de problèmes",
+            "setPlaceholder": "Choisissez une sélection",
+            "setOption": "{title} ({count, plural, one {# problème} other {# problèmes}})",
+            "dueDay": "Date limite",
+            "note": "Message aux élèves (facultatif)",
+            "notePlaceholder": "Par exemple : commencez par les deux premiers problèmes",
+            "addHint": "Le devoir se termine à 23:59, heure de Roumanie, le jour choisi. Un problème compte comme résolu à 100 points.",
+            "add": "Donner le devoir",
+            "chooseSet": "Choisissez une sélection de problèmes.",
+            "dueInFuture": "Choisissez une date limite dans le futur.",
+            "conflict": "Cette sélection est déjà donnée en devoir à la classe, ou la classe a déjà 40 devoirs, le maximum.",
+            "invalid": "Le devoir n’a pas pu être enregistré. Vérifiez la sélection et la date limite, qui ne peut pas être fixée à plus d’un an.",
+            "error": "Le devoir n’a pas pu être enregistré. Réessayez.",
+            "noSets": "Il n’y a aucune sélection de problèmes publique pour le moment.",
+            "allAssigned": "Toutes les sélections de problèmes sont déjà données en devoir à cette classe.",
+            "ownProgress": "{solved} sur {total} problèmes résolus",
+            "openSet": "Ouvrir la sélection",
+            "status": {
+                "DONE_ON_TIME": "Terminé dans les délais",
+                "DONE_LATE": "Terminé en retard",
+                "IN_PROGRESS": "En cours",
+                "NOT_STARTED": "Pas commencé",
+                "OVERDUE": "En retard"
+            }
+        },
+        "leaderboard": {
+            "title": "Classement de la classe",
+            "description": "Points de la saison {season} sur les problèmes publics, entre les élèves de cette classe uniquement.",
+            "caption": "Classement de la classe pour la saison {season}",
+            "empty": "Le classement apparaît dès que les premiers élèves rejoignent la classe.",
+            "rank": "Rang",
+            "student": "Élève",
+            "solved": "Résolus",
+            "points": "Points",
+            "you": "vous"
+        },
+        "settings": {
+            "title": "Paramètres de la classe",
+            "name": "Nom de la classe",
+            "description": "Description (facultatif)",
+            "nameRequired": "Donnez un nom à la classe.",
+            "saved": "Enregistré.",
+            "error": "Les modifications n’ont pas pu être enregistrées. Réessayez.",
+            "deleteTitle": "Supprimer la classe",
+            "deleteDescription": "La classe disparaît avec sa liste d’élèves et ses devoirs. Les comptes, les solutions et les points des élèves restent inchangés.",
+            "delete": "Supprimer la classe",
+            "deleteConfirmTitle": "Supprimer la classe « {name} » ?",
+            "deleteConfirmDescription": "Cette action est irréversible. Les élèves ne verront plus la classe ni ses devoirs.",
+            "deleteError": "La classe n’a pas pu être supprimée. Réessayez."
+        },
+        "privacy": {
+            "title": "Ce que voit votre enseignant",
+            "student": "{teacher} voit votre nom et votre nom d’utilisateur, quand vous avez été actif et combien de solutions vous avez envoyées, les problèmes publics que vous avez résolus, vos points de la saison, votre progression sur le Parcours ONIA et vos devoirs. Votre enseignant ne voit pas votre adresse e-mail, le code de vos solutions ni rien des épreuves en cours. Vous pouvez quitter la classe à tout moment."
+        },
+        "leave": {
+            "button": "Quitter la classe",
+            "title": "Quitter la classe « {name} » ?",
+            "description": "Votre enseignant ne verra plus votre progression, et les devoirs de la classe disparaîtront de votre liste. Vos solutions et vos points restent inchangés. Vous pourrez revenir grâce au lien d’inscription.",
+            "error": "Nous n’avons pas pu vous retirer de la classe. Réessayez."
+        },
+        "join": {
+            "eyebrow": "Classes",
+            "title": "Rejoindre une classe",
+            "description": "Votre enseignant vous a envoyé un lien. Vous trouverez ci-dessous la classe et ce que l’enseignant pourra suivre ; vous décidez ensuite si vous la rejoignez.",
+            "loading": "Vérification du lien…",
+            "invitedTo": "Vous êtes invité dans la classe",
+            "teacher": "Enseignant : {name}",
+            "students": "{count, plural, one {# élève} other {# élèves}}",
+            "sees": {
+                "title": "Votre enseignant verra",
+                "name": "votre nom et votre nom d’utilisateur",
+                "activity": "quand vous avez été actif pour la dernière fois et combien de solutions vous avez envoyées au cours des 7 et 30 derniers jours",
+                "solved": "combien de problèmes publics vous avez résolus et vos points de la saison",
+                "path": "où vous en êtes dans le Parcours ONIA",
+                "assignments": "ce que vous avez résolu dans les devoirs de la classe, et si c’était dans les délais"
+            },
+            "hidden": {
+                "title": "Votre enseignant ne voit pas",
+                "email": "votre adresse e-mail",
+                "code": "le code et les fichiers de vos solutions",
+                "rounds": "rien des épreuves en cours ni des compétitions privées"
+            },
+            "join": "Rejoindre la classe",
+            "notNow": "Pas maintenant",
+            "leaveAnytime": "Vous pouvez quitter la classe à tout moment, depuis sa page.",
+            "signInPrompt": "Connectez-vous pour rejoindre la classe. Le lien reste valable dans cet onglet.",
+            "signIn": "Se connecter",
+            "alreadyMember": "Vous êtes déjà dans cette classe.",
+            "openClass": "Ouvrir la classe",
+            "ownClass": "C’est votre propre classe : envoyez le lien à vos élèves.",
+            "openDashboard": "Ouvrir le tableau de bord de la classe",
+            "full": "La classe est complète : elle compte déjà 150 élèves. Prévenez votre enseignant.",
+            "profileNeeded": "Complétez d’abord votre profil sur la plateforme, puis ouvrez à nouveau le lien.",
+            "error": "Nous n’avons pas pu vous ajouter à la classe. Réessayez.",
+            "toMyClasses": "Mes classes",
+            "missing": {
+                "title": "Le lien d’inscription est manquant",
+                "description": "Ouvrez le lien exactement tel que votre enseignant l’a envoyé. Si vous l’avez copié à la main, vérifiez qu’il est complet."
+            },
+            "invalid": {
+                "title": "Ce lien n’est plus valable",
+                "description": "Votre enseignant a fermé ou remplacé ce lien. Demandez-lui le nouveau."
+            },
+            "failed": {
+                "title": "Nous n’avons pas pu vérifier le lien",
+                "description": "Vérifiez votre connexion Internet et ouvrez à nouveau le lien."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Théorie",
+        "title": "Entraînement théorique",
+        "description": "Des questions courtes sur les thèmes que le programme de l’IOAI demande en théorie, chacune avec une explication. Cinq par jour suffisent pour garder ces notions fraîches.",
+        "backToTrainer": "Entraînement théorique",
+        "backHome": "Page d’accueil",
+        "topicsTitle": "Le programme de l’IOAI, par thème",
+        "topicsDescription": "Où vous en êtes sur chaque thème, d’après votre dernière réponse à chaque question.",
+        "syllabus": "Programme officiel de l’IOAI (PDF)",
+        "syllabusIntro": "Les questions suivent les thèmes marqués « Théorie » ou « Les deux » dans le programme de l’Olympiade internationale d’intelligence artificielle.",
+        "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
+        "answeredOf": "{answered} sur {total} questions",
+        "correctOf": "Bonnes réponses : {correct} sur {answered}",
+        "notAnswered": "Rien pour l’instant",
+        "points": "{count, plural, one {# point} other {# points}}",
+        "signedOut": {
+            "title": "Connectez-vous pour vous entraîner",
+            "description": "La plateforme garde en mémoire vos réponses, vous repropose vos erreurs et compte vos jours consécutifs.",
+            "signIn": "Se connecter"
+        },
+        "how": {
+            "title": "Comment ça marche",
+            "daily": {
+                "title": "Quiz quotidien",
+                "description": "Cinq nouvelles questions chaque jour, issues de différentes sections du programme. Vous voyez l’explication après chaque réponse."
+            },
+            "review": {
+                "title": "Vos erreurs",
+                "description": "Les questions auxquelles vous avez mal répondu reviennent jusqu’à ce que vous trouviez la bonne réponse : vous révisez ainsi exactement ce que vous ne savez pas encore."
+            },
+            "simulation": {
+                "title": "Simulation",
+                "description": "15 questions en 45 minutes, issues des cinq sections. Les bonnes réponses s’affichent à la fin, comme lors d’une vraie épreuve."
+            }
+        },
+        "soon": {
+            "title": "L’entraînement théorique ouvre bientôt",
+            "description": "L’équipe de l’ONIA vérifie actuellement les questions. Revenez dans quelques jours."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Apprentissage automatique classique",
+            "NEURAL_NETWORKS": "Réseaux de neurones et apprentissage profond",
+            "COMPUTER_VISION": "Vision par ordinateur",
+            "NLP_AUDIO": "Traitement du langage et audio",
+            "REINFORCEMENT_LEARNING": "Apprentissage par renforcement"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Régression linéaire",
+            "LOGISTIC_REGRESSION": "Régression logistique",
+            "REGULARIZATION": "Régularisation L1 et L2",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Arbres de décision",
+            "SVM": "SVM",
+            "KMEANS": "K-Means",
+            "PCA": "ACP (PCA)",
+            "EVALUATION_METRICS": "Métriques d’évaluation",
+            "UNDERFITTING_OVERFITTING": "Sous-apprentissage et surapprentissage",
+            "CONFUSION_MATRIX_ROC": "Matrice de confusion et courbe ROC",
+            "PERCEPTRON": "Perceptron",
+            "GRADIENT_DESCENT": "Descente de gradient",
+            "BACKPROPAGATION": "Rétropropagation",
+            "ACTIVATION_FUNCTIONS": "Fonctions d’activation",
+            "LOSS_FUNCTIONS": "Fonctions de perte",
+            "MLP": "Perceptron multicouche (MLP)",
+            "EMBEDDINGS": "Plongements (embeddings)",
+            "POOLING": "Sous-échantillonnage (pooling)",
+            "ATTENTION": "Le mécanisme d’attention",
+            "TRANSFORMERS": "Transformeurs",
+            "SGD_MINIBATCH": "SGD et mini-lots",
+            "CONVOLUTIONAL_LAYERS": "Couches convolutives",
+            "PRETRAINED_TEXT_ENCODERS": "Encodeurs de texte pré-entraînés",
+            "LANGUAGE_MODELING": "Modélisation du langage",
+            "AGENT_ENVIRONMENT_LOOP": "La boucle agent–environnement",
+            "POLICIES_RETURNS_DISCOUNT": "Politiques, retours et actualisation",
+            "VALUE_FUNCTIONS": "Les fonctions de valeur V et Q"
+        },
+        "kinds": {
+            "DAILY": "Quiz quotidien",
+            "REVIEW": "Révision des erreurs",
+            "SIMULATION": "Simulation de théorie"
+        },
+        "daily": {
+            "eyebrow": "Quiz quotidien",
+            "title": "{total} questions pour aujourd’hui",
+            "resumeTitle": "Réponses données : {answered} sur {total}",
+            "doneTitle": "Terminé pour aujourd’hui. Bonnes réponses : {correct} sur {total}",
+            "description": "Cela prend environ cinq minutes. Vous voyez l’explication après chaque réponse.",
+            "doneDescription": "Cinq nouvelles questions vous attendent demain. D’ici là, vous pouvez revoir vos erreurs.",
+            "start": "Commencer le quiz",
+            "resume": "Continuer le quiz",
+            "review": "Voir les réponses du jour"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Aucun jour d’affilée pour l’instant} one {Un jour d’affilée} other {# jours d’affilée}}",
+            "keep": "Faites le quiz du jour pour conserver votre série.",
+            "longest": "Votre plus longue série : {count, plural, =1 {un jour} one {# jour} other {# jours}}.",
+            "best": "C’est votre plus longue série.",
+            "none": "Votre série commence avec le premier quiz que vous terminez."
+        },
+        "mistakes": {
+            "title": "Vos erreurs",
+            "description": "{count, plural, =1 {Une question dont votre dernière réponse était fausse.} one {# question dont votre dernière réponse était fausse.} other {# questions dont votre dernière réponse était fausse.}} Vous les revoyez cinq par cinq.",
+            "none": "Aucune erreur à revoir. Les questions auxquelles vous répondez mal apparaissent ici.",
+            "start": "Revoir vos erreurs"
+        },
+        "simulation": {
+            "title": "Simulation de théorie",
+            "description": "{questions} questions en {minutes} minutes, issues de chaque section du programme. Les bonnes réponses s’affichent à la fin.",
+            "unavailable": "Les simulations s’ouvrent dès qu’au moins {questions} questions sont publiées.",
+            "start": "Commencer une simulation",
+            "resume": "Continuer la simulation",
+            "recent": "Dernières simulations",
+            "score": "{score} sur {max} points",
+            "timeLeft": "Temps restant",
+            "answered": "{answered}/{total} répondues",
+            "handIn": "Rendre la copie",
+            "handInTitle": "Rendre votre copie ?",
+            "handInDescription": "Vous avez répondu à toutes les questions. Une fois la copie rendue, vous ne pourrez plus modifier vos réponses.",
+            "handInUnanswered": "{count, plural, =1 {Une question est sans réponse} one {# question est sans réponse} other {# questions sont sans réponse}}. Une fois la copie rendue, vous ne pourrez plus modifier vos réponses.",
+            "navigator": "Les questions de la simulation",
+            "questionAnswered": "Question {number}, avec réponse",
+            "questionOpen": "Question {number}, sans réponse",
+            "previous": "Retour",
+            "next": "Suivant",
+            "saving": "Enregistrement…",
+            "saved": "Réponse enregistrée. Vous pouvez la modifier jusqu’à ce que vous rendiez la copie.",
+            "minutesLeft": "{minutes, plural, =1 {Il reste une minute} one {Il reste # minute} other {Il reste # minutes}}.",
+            "rules": "Les réponses sont enregistrées dès que vous les choisissez et peuvent être modifiées jusqu’à ce que vous rendiez la copie. Le temps continue de s’écouler si vous fermez la page, et la copie est rendue automatiquement à la fin."
+        },
+        "player": {
+            "progress": "Les questions de cette session",
+            "questionOf": "Question {number} sur {total}",
+            "step": {
+                "current": "Question {number}, en cours",
+                "upcoming": "Question {number}, à venir",
+                "correct": "Question {number}, bonne réponse",
+                "wrong": "Question {number}, mauvaise réponse"
+            },
+            "pick": "Choisissez une option.",
+            "final": "La réponse ne peut plus être modifiée une fois vérifiée.",
+            "check": "Vérifier",
+            "correct": "Correct !",
+            "wrong": "Faux. La bonne réponse est l’option {letter}.",
+            "next": "Question suivante",
+            "seeResults": "Voir le résultat"
+        },
+        "question": {
+            "optionLetter": "Option {letter} :",
+            "explanation": "Explication",
+            "correctAnswer": "La bonne réponse",
+            "yourAnswerCorrect": "Votre réponse, correcte",
+            "yourAnswerWrong": "Votre réponse, fausse"
+        },
+        "results": {
+            "title": "Bonnes réponses : {correct} sur {total}",
+            "points": "{score} sur {max} points",
+            "time": "{minutes, plural, =1 {rendue après une minute} one {rendue après # minute} other {rendue après # minutes}}",
+            "perfect": "Aucune mauvaise réponse. Bravo !",
+            "mistakesHint": "Les questions auxquelles vous avez mal répondu se trouvent maintenant dans « Vos erreurs » : vous pouvez les revoir depuis l’entraînement théorique.",
+            "reviewHint": "Les questions auxquelles vous avez de nouveau mal répondu restent dans « Vos erreurs ».",
+            "skippedHint": "Les questions sans réponse ne vont pas dans « Vos erreurs ». Vous pourrez les retrouver dans les quiz quotidiens et dans d’autres simulations.",
+            "back": "Retour à l’entraînement théorique",
+            "reviewTitle": "Les questions, une par une",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Bonne réponse",
+                "wrong": "Mauvaise réponse",
+                "skipped": "Sans réponse"
+            }
+        },
+        "errors": {
+            "load": "Nous n’avons pas pu charger l’entraînement théorique.",
+            "session": "Nous n’avons pas pu charger cette session.",
+            "start": "La session n’a pas pu être lancée. Réessayez.",
+            "notEnough": "Il n’y a pas assez de questions publiées pour cela pour le moment.",
+            "answer": "La réponse n’a pas pu être enregistrée. Vérifiez votre connexion Internet et réessayez.",
+            "finish": "La copie n’a pas pu être rendue. Réessayez.",
+            "closed": "L’entraînement théorique est fermé jusqu’à la fin de l’épreuve qui se déroule en mode compétition. Il reviendra une fois l’épreuve terminée."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Les leçons que vous avez terminées sur Academia AI. Vous seul les voyez. Elles ne rapportent pas d’XP et ne comptent pas dans les classements.",
+        "unavailable": "Votre progression sur Academia AI ne peut pas être lue pour le moment. Réessayez plus tard.",
+        "empty": "Vous n’avez encore terminé aucune leçon sur Academia AI. Les leçons expliquent les idées derrière les problèmes proposés ici.",
+        "lessons": "Leçons terminées",
+        "coursesFinished": "Cours terminés",
+        "lastLesson": "Dernière leçon",
+        "courseProgress": "{done} sur {total} leçons",
+        "courseFinished": "{total, plural, =1 {une leçon, cours terminé} one {# leçon, cours terminé} other {# leçons, cours terminé}}",
+        "titlesUnavailable": "La liste des cours ne peut pas être lue depuis Academia AI pour le moment. Le nombre de leçons ci-dessus est à jour.",
+        "continue": "Continuer sur Academia AI",
+        "start": "Commencer sur Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Dernière étape",
+        "title": "Complétez votre profil",
+        "description": "Choisissez un nom public facile à reconnaître. Vous l’utiliserez dans les classements, les compétitions et les conversations.",
+        "step": "Étape 01 / 01",
+        "panelTitle": "Votre identité sur la plateforme",
+        "panelDescription": "Un nom clair rend votre progression facile à suivre et votre profil facile à partager.",
+        "benefitOne": "Une adresse de profil facile à retenir",
+        "benefitTwo": "Une seule identité dans toutes les compétitions",
+        "fieldTitle": "Choisissez votre nom public",
+        "fieldDescription": "Vous pourrez le vérifier avant de continuer.",
+        "username": "Nom d’utilisateur",
+        "placeholder": "exemple-utilisateur",
+        "hint": "3 à 20 caractères : lettres minuscules, chiffres et tirets.",
+        "suggestion": "Version recommandée",
+        "useSuggestion": "Utiliser {username}",
+        "validation": "Choisissez un nom d’utilisateur de 3 à 20 caractères, composé uniquement de lettres minuscules, de chiffres et de tirets.",
+        "taken": "Ce nom d’utilisateur est déjà pris. Essayez-en un autre.",
+        "saveError": "Votre profil n’a pas pu être confirmé. Vérifiez votre connexion et réessayez.",
+        "submit": "Confirmer le profil"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Politique de confidentialité",
+            "description": "Comment nous collectons, utilisons et protégeons vos données sur la plateforme de l’Olympiade nationale d’intelligence artificielle.",
+            "eyebrow": "Vos données"
+        },
+        "terms": {
+            "title": "Conditions générales",
+            "description": "Des règles claires pour que la plateforme reste équitable, sûre et utile à toute la communauté.",
+            "eyebrow": "Règles de la plateforme"
+        },
+        "englishNotice": "Ce document juridique n’est disponible pour l’instant qu’en anglais. Pour toute précision ou pour en obtenir une copie accessible, écrivez à <email>contact@olimpiada-ai.ro</email>."
     }
 }

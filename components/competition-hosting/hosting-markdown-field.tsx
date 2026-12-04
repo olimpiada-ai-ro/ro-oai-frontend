@@ -10,8 +10,8 @@ import {
     HOSTING_PREVIEW_MAX_LENGTH,
     previewCompetitionHostingMarkdown,
 } from '@/lib/competition-hosting';
+import { RichHtml } from '@/components/rich-html';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
-import { renderLatex } from '@/lib/render-latex';
 import { cn } from '@/lib/utils';
 
 type Tab = 'write' | 'preview';
@@ -95,7 +95,7 @@ export function HostingMarkdownField({
         () =>
             current
                 ? normalizeAuthoredHtmlAnchorTargets(
-                      renderLatex(current.html.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>')),
+                      current.html.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>'),
                   )
                 : '',
         [current],
@@ -219,9 +219,9 @@ export function HostingMarkdownField({
                     // The sanitizer may leave nothing, for example of a text that is only a script.
                     <p className="text-sm text-[var(--platform-ink-muted)]">{t('blank')}</p>
                 ) : current ? (
-                    <div
+                    <RichHtml
                         className="themed-html min-w-0 max-w-[75ch] overflow-x-auto break-words text-[var(--platform-ink)]"
-                        dangerouslySetInnerHTML={{ __html: html }}
+                        html={html}
                     />
                 ) : (
                     <p

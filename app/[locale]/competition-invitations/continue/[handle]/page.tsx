@@ -13,6 +13,7 @@ import {
 } from '@/lib/competition-hosting';
 import { getSession } from '@/lib/auth';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = { params: Promise<{ locale: string; handle: string }> };
 
@@ -35,7 +36,7 @@ function unavailableInvitation(status = 'UNAVAILABLE'): CompetitionInvitationPre
     };
 }
 
-export default async function CompetitionInvitationContinuationPage({ params }: Props) {
+async function CompetitionInvitationContinuationPage({ params }: Props) {
     const { locale: localeParam, handle } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -71,3 +72,8 @@ export default async function CompetitionInvitationContinuationPage({ params }: 
         />
     );
 }
+
+export default withMessages(
+    ['competitionHosting', 'organizerDataConsent', 'requiredFields'],
+    CompetitionInvitationContinuationPage,
+);
