@@ -64,6 +64,7 @@ const competition: HostedCompetition = {
         canSubmitProblems: false,
         canManageParticipants: true,
         canInviteParticipants: true,
+        canImportLibraryProblems: false,
     },
     version: 1,
     createdAt: null,

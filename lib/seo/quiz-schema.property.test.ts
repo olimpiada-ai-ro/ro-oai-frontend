@@ -65,7 +65,10 @@ const arbitraryProblem = (): fc.Arbitrary<Problem> => {
             .filter((s) => s.trim().length > 0),
         longDescription: fc.option(fc.string({ maxLength: 2000 }), { nil: undefined }),
         difficulty: arbitraryDifficulty(),
-        author: fc.string({ minLength: 1, maxLength: 100 }).filter((s) => s.trim().length > 0),
+        // Author names never contain an email (`@`); see the dedicated test below.
+        author: fc
+            .string({ minLength: 1, maxLength: 100 })
+            .filter((s) => s.trim().length > 0 && !s.includes('@')),
         lastAttemptedScore: fc.option(fc.integer({ min: 0, max: 100 }), { nil: null }),
         topScore: fc.option(fc.integer({ min: 0, max: 100 }), { nil: undefined }),
         partialTopScore: fc.integer({ min: 0, max: 100 }),
@@ -181,6 +184,27 @@ describe('Quiz Schema Property Tests', () => {
             );
         });
 
+        it('never puts an email in the author Person', () => {
+            fc.assert(
+                fc.property(
+                    arbitraryProblem(),
+                    fc.emailAddress(),
+                    arbitraryLocale(),
+                    (problem, email, locale) => {
+                        const schema = generateQuizSchema(
+                            { ...problem, author: `${email} MLCompete` },
+                            locale,
+                        );
+                        const names = (schema.author as Array<{ name: string }>).map(
+                            (person) => person.name,
+                        );
+                        expect(names.join(' ')).not.toContain('@');
+                    },
+                ),
+                { numRuns: 50 },
+            );
+        });
+
         it('should pass validation check', async () => {
             await fc.assert(
                 fc.asyncProperty(arbitraryProblem(), arbitraryLocale(), async (problem, locale) => {
@@ -236,7 +260,10 @@ const arbitraryProblemWithSubtasks = (): fc.Arbitrary<Problem> => {
             .filter((s) => s.trim().length > 0),
         longDescription: fc.option(fc.string({ maxLength: 2000 }), { nil: undefined }),
         difficulty: arbitraryDifficulty(),
-        author: fc.string({ minLength: 1, maxLength: 100 }).filter((s) => s.trim().length > 0),
+        // Author names never contain an email (`@`); see the dedicated test below.
+        author: fc
+            .string({ minLength: 1, maxLength: 100 })
+            .filter((s) => s.trim().length > 0 && !s.includes('@')),
         lastAttemptedScore: fc.option(fc.integer({ min: 0, max: 100 }), { nil: null }),
         topScore: fc.option(fc.integer({ min: 0, max: 100 }), { nil: undefined }),
         partialTopScore: fc.integer({ min: 0, max: 100 }),
@@ -292,7 +319,10 @@ const arbitraryProblemWithoutSubtasks = (): fc.Arbitrary<Problem> => {
             .filter((s) => s.trim().length > 0),
         longDescription: fc.option(fc.string({ maxLength: 2000 }), { nil: undefined }),
         difficulty: arbitraryDifficulty(),
-        author: fc.string({ minLength: 1, maxLength: 100 }).filter((s) => s.trim().length > 0),
+        // Author names never contain an email (`@`); see the dedicated test below.
+        author: fc
+            .string({ minLength: 1, maxLength: 100 })
+            .filter((s) => s.trim().length > 0 && !s.includes('@')),
         lastAttemptedScore: fc.option(fc.integer({ min: 0, max: 100 }), { nil: null }),
         topScore: fc.option(fc.integer({ min: 0, max: 100 }), { nil: undefined }),
         partialTopScore: fc.integer({ min: 0, max: 100 }),

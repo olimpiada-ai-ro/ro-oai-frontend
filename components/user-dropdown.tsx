@@ -24,6 +24,7 @@ import {
     SettingsIcon,
     UserIcon,
     UserPlus,
+    UsersRound,
 } from 'lucide-react';
 import { handleLogout } from '@/lib/auth';
 import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
@@ -234,6 +235,12 @@ export function UserDropdown({ className }: UserDropdownProps) {
                     >
                         <HistoryIcon className="me-2 h-4 w-4" />
                         {t('navigation.myRecentSubmissions')}
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className={headerMenuItemClassName}>
+                    <Link href="/classes" className="flex items-center">
+                        <UsersRound className="me-2 h-4 w-4" aria-hidden="true" />
+                        {t('navigation.myClasses')}
                     </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className={headerMenuItemClassName}>

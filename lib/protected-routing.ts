@@ -43,9 +43,20 @@ export function isProfileConfirmationRoute(routePath: string): boolean {
     return routePath === '/profile/confirm';
 }
 
+/**
+ * The pages competition mode closes for a caller it restricts, who is sent to the
+ * competitions page instead. Articles are tutorials and editorials, which the backend
+ * closes for them as well (task Q-07).
+ */
 export function isCompetitionRestrictedRoute(routePath: string): boolean {
     return (
-        routePath === '/problems' || routePath === '/roadmap' || routePath.startsWith('/roadmap/')
+        routePath === '/problems' ||
+        routePath === '/roadmap' ||
+        routePath.startsWith('/roadmap/') ||
+        routePath === '/problem-sets' ||
+        routePath.startsWith('/problem-sets/') ||
+        routePath === '/articles' ||
+        routePath.startsWith('/articles/')
     );
 }
 

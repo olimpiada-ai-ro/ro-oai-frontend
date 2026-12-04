@@ -18,7 +18,14 @@ import { render, screen, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import * as React from 'react';
 import type { ProblemFilters, Difficulty } from '@/hooks/use-problem-filters';
-import type { Category, CompetitionFilterOption } from '@/lib/types';
+import {
+    PROBLEM_SOURCES,
+    type Category,
+    type CompetitionFilterOption,
+    type ProblemSource,
+    type ProblemStatusFilter,
+} from '@/lib/types';
+import type { SkillTag } from '@/lib/skill-tags';
 
 // Mock next-intl
 vi.mock('next-intl', () => ({
@@ -70,12 +77,19 @@ const competitionIdArbitrary = fc.integer({ min: 1, max: 100 });
 // Arbitrary for generating arrays of unique competition IDs
 const competitionIdsArrayArbitrary = fc.uniqueArray(competitionIdArbitrary, { maxLength: 5 });
 
-// Arbitrary for generating attempted status
-const attemptedStatusArbitrary = fc.constantFrom<'attempted' | 'unattempted' | null>(
+// Arbitrary for generating the status filter
+const statusArbitrary = fc.constantFrom<ProblemStatusFilter>(
+    'solved',
+    'improvable',
     'attempted',
     'unattempted',
     null,
 );
+
+// Arbitrary for generating source filters
+const sourcesArbitrary = fc.uniqueArray(fc.constantFrom<ProblemSource>(...PROBLEM_SOURCES), {
+    maxLength: 3,
+});
 
 // Arbitrary for generating complete filter state
 const problemFiltersArbitrary: fc.Arbitrary<ProblemFilters> = fc.record({
@@ -83,7 +97,9 @@ const problemFiltersArbitrary: fc.Arbitrary<ProblemFilters> = fc.record({
     difficulty: difficultyArrayArbitrary,
     categoryIds: categoryIdsArrayArbitrary,
     competitionIds: competitionIdsArrayArbitrary,
-    attemptedStatus: attemptedStatusArbitrary,
+    sources: sourcesArbitrary,
+    tags: fc.constant([] as SkillTag[]),
+    status: statusArbitrary,
 });
 
 // Arbitrary for generating categories that match the filter categoryIds
@@ -128,13 +144,14 @@ describe('Active Filters Property-Based Tests', () => {
 
                 // Count expected chips
                 const hasSearch = filters.search.trim() !== '';
-                const hasAttemptedStatus = filters.attemptedStatus !== null;
+                const hasStatus = filters.status !== null;
                 const expectedChipCount =
                     (hasSearch ? 1 : 0) +
                     filters.difficulty.length +
                     filters.categoryIds.length +
                     filters.competitionIds.length +
-                    (hasAttemptedStatus ? 1 : 0);
+                    filters.sources.length +
+                    (hasStatus ? 1 : 0);
 
                 // If no active filters, component should not render anything
                 if (expectedChipCount === 0) {
@@ -192,13 +209,14 @@ describe('Active Filters Property-Based Tests', () => {
                 );
 
                 const hasSearch = filters.search.trim() !== '';
-                const hasAttemptedStatus = filters.attemptedStatus !== null;
+                const hasStatus = filters.status !== null;
                 const activeFilterCount =
                     (hasSearch ? 1 : 0) +
                     filters.difficulty.length +
                     filters.categoryIds.length +
                     filters.competitionIds.length +
-                    (hasAttemptedStatus ? 1 : 0);
+                    filters.sources.length +
+                    (hasStatus ? 1 : 0);
 
                 const clearAllButtons = screen.queryAllByRole('button', {
                     name: /clear all/i,
@@ -232,13 +250,14 @@ describe('Active Filters Property-Based Tests', () => {
                 );
 
                 const hasSearch = filters.search.trim() !== '';
-                const hasAttemptedStatus = filters.attemptedStatus !== null;
+                const hasStatus = filters.status !== null;
                 const expectedChipCount =
                     (hasSearch ? 1 : 0) +
                     filters.difficulty.length +
                     filters.categoryIds.length +
                     filters.competitionIds.length +
-                    (hasAttemptedStatus ? 1 : 0);
+                    filters.sources.length +
+                    (hasStatus ? 1 : 0);
 
                 if (expectedChipCount === 0) {
                     expect(container.firstChild).toBeNull();
@@ -264,7 +283,9 @@ describe('Active Filters Property-Based Tests', () => {
                     difficulty: fc.constant([] as Difficulty[]),
                     categoryIds: fc.constant([] as number[]),
                     competitionIds: fc.constant([] as number[]),
-                    attemptedStatus: fc.constant(null as 'attempted' | 'unattempted' | null),
+                    sources: fc.constant([] as ProblemSource[]),
+                    tags: fc.constant([] as SkillTag[]),
+                    status: fc.constant(null as ProblemStatusFilter),
                 }),
             ],
             { numRuns: 10 },

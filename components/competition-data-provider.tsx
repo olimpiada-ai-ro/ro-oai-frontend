@@ -27,6 +27,7 @@ export function useCompetitionData(): CompetitionData {
     return (
         ctx ?? {
             isAnyCompetitionOngoing: false,
+            competitionModeScope: null,
             isProfileConfirmed: false,
             participantName: null,
             avatar: null,

@@ -17,11 +17,17 @@ import {
     generateCountryOgImageUrl,
     generateCompetitionOgImageUrl,
     getFallbackOgImageUrl,
+    SEO_LIMITS,
 } from './config';
 import { getMessages } from '@/lib/i18n-server';
 import { getCanonicalUrl } from './canonical';
 import { toProfileSlug } from '@/lib/profile-utils';
 import { getProblemAuthorNames } from '@/lib/problem-authors';
+import { getProblemContent, type TranslatableProblem } from '@/lib/problem-translations';
+import {
+    getCompetitionContent,
+    type TranslatableCompetition,
+} from '@/lib/competition-translations';
 import { getCountryDisplayName } from '@/lib/country-display';
 import { getUsableAvatarUrl } from '@/lib/user-identity';
 import type { CountryOverview, Locale, ProblemAuthor } from '@/lib/types';
@@ -32,16 +38,14 @@ type Problem = {
     title: string;
     shortDescription: string;
     longDescription?: string;
-    difficulty: 'Easy' | 'Medium' | 'Hard';
+    /** The API sends EASY, MEDIUM or HARD. */
+    difficulty: string;
     author: string;
     authors?: ProblemAuthor[];
-    // Locale-specific fields for dynamic content localization
+    // Translations; `title` and the descriptions above are the Romanian originals.
     titleEn?: string;
-    titleRo?: string;
     shortDescriptionEn?: string;
-    shortDescriptionRo?: string;
     longDescriptionEn?: string;
-    longDescriptionRo?: string;
     [key: string]: unknown; // Allow dynamic locale fields like title{Locale}
 };
 
@@ -74,11 +78,9 @@ type Competition = {
     endTime: string;
     participantCount?: number;
     problemCount?: number;
-    // Locale-specific fields for dynamic content localization
+    // Translations; `name` and `description` are the Romanian originals.
     nameEn?: string | null;
-    nameRo?: string | null;
     descriptionEn?: string | null;
-    descriptionRo?: string | null;
     [key: string]: unknown; // Allow dynamic locale fields like name{Locale}
 };
 
@@ -184,51 +186,6 @@ async function getLocalizedSeoText(
     return defaultValue;
 }
 
-/**
- * Get localized field from a dynamic content object (problem/competition)
- * Checks for locale-specific fields like name{Locale}, description{Locale}
- *
- * @param obj - The object containing the field
- * @param fieldName - Base field name (e.g., 'name', 'description')
- * @param locale - Current locale
- * @param defaultLocale - Fallback locale (defaults to 'ro' for problems/competitions)
- */
-function getLocalizedField(
-    obj: Record<string, unknown>,
-    fieldName: string,
-    locale: string,
-    defaultLocale: string = 'ro',
-): string {
-    // Capitalize first letter for field name pattern (e.g., 'En', 'Ro')
-    const localeCapitalized = locale.charAt(0).toUpperCase() + locale.slice(1);
-    const defaultLocaleCapitalized = defaultLocale.charAt(0).toUpperCase() + defaultLocale.slice(1);
-
-    // 1. Try locale-specific field (e.g., nameEn, descriptionFr)
-    const localeField = `${fieldName}${localeCapitalized}`;
-    if (obj[localeField] && typeof obj[localeField] === 'string') {
-        return obj[localeField] as string;
-    }
-
-    // 2. Try English field
-    const enField = `${fieldName}En`;
-    if (locale !== 'en' && obj[enField] && typeof obj[enField] === 'string') {
-        return obj[enField] as string;
-    }
-
-    // 3. Try default locale field (usually Romanian for problems/competitions)
-    const defaultField = `${fieldName}${defaultLocaleCapitalized}`;
-    if (obj[defaultField] && typeof obj[defaultField] === 'string') {
-        return obj[defaultField] as string;
-    }
-
-    // 4. Fall back to base field
-    if (obj[fieldName] && typeof obj[fieldName] === 'string') {
-        return obj[fieldName] as string;
-    }
-
-    return '';
-}
-
 // ============================================================================
 // Homepage Metadata
 // ============================================================================
@@ -297,8 +254,38 @@ export async function generateHomeMetadata(locale: string): Promise<PageMetadata
 // ============================================================================
 
 /**
+ * A trailing grade such as "(9-10)" or a year such as "2026": often all that tells twin
+ * problems, or the same competition in two years, apart.
+ */
+const TRAILING_TAG = /(?:\s*(\([^()]{1,12}\))|\s+(\d{4}))$/;
+
+/**
+ * Page title within `SEO_LIMITS.title.max`: `name` followed by `suffix` when both fit,
+ * otherwise `name` alone. A name too long by itself is shortened at a word boundary and
+ * keeps its trailing grade or year, so such names keep distinct titles.
+ */
+export function fitPageTitle(name: string, suffix: string): string {
+    const max = SEO_LIMITS.title.max;
+    if (name.length + suffix.length <= max) return `${name}${suffix}`;
+    if (name.length <= max) return name;
+
+    const tag = TRAILING_TAG.exec(name);
+    const kept = tag ? ` ${tag[1] ?? tag[2]}` : '';
+    const head = tag ? name.slice(0, tag.index) : name;
+    const room = max - kept.length - 1; // one character for the ellipsis
+    let cut = head.slice(0, room);
+    const lastSpace = cut.lastIndexOf(' ');
+    if (head.charAt(room) !== ' ' && lastSpace > room / 2) cut = cut.slice(0, lastSpace);
+    // Do not leave a parenthesis open.
+    const open = cut.lastIndexOf('(');
+    if (open > cut.lastIndexOf(')') && open > room / 2) cut = cut.slice(0, open);
+
+    return `${cut.replace(/[\s,.:;·\-–—]+$/u, '')}…${kept}`;
+}
+
+/**
  * Generate metadata for problem page with problem details
- * Uses locale-specific problem fields when available
+ * Uses the same locale resolution as the page body (`getProblemContent`)
  */
 export async function generateProblemMetadata(
     problem: Problem,
@@ -307,27 +294,20 @@ export async function generateProblemMetadata(
     try {
         const messages = await getMessages(locale as Locale);
 
-        // Get localized problem title and description
-        const problemTitle =
-            getLocalizedField(problem as Record<string, unknown>, 'title', locale, 'ro') ||
-            problem.title;
+        // `title` is the Romanian original; other locales fall back to English, then Romanian.
+        const content = getProblemContent(
+            problem as unknown as TranslatableProblem,
+            locale as Locale,
+        );
+        const problemTitle = content.title || problem.title;
         const problemDescription =
-            getLocalizedField(
-                problem as Record<string, unknown>,
-                'shortDescription',
-                locale,
-                'ro',
-            ) ||
-            getLocalizedField(
-                problem as Record<string, unknown>,
-                'longDescription',
-                locale,
-                'ro',
-            ) ||
+            content.shortDescription ||
+            content.longDescription ||
             problem.shortDescription ||
             problem.longDescription;
 
-        // Get localized difficulty label
+        // The API sends EASY, MEDIUM or HARD; the locale files hold difficulty.easy etc.
+        const difficultyKey = problem.difficulty.toLowerCase();
         const difficultyLabel = await getLocalizedSeoText(
             messages,
             'problems.difficulty',
@@ -335,13 +315,20 @@ export async function generateProblemMetadata(
             'Difficulty',
             locale,
         );
+        const difficultyName = await getLocalizedSeoText(
+            messages,
+            `difficulty.${difficultyKey}`,
+            `difficulty.${difficultyKey}`,
+            difficultyKey.charAt(0).toUpperCase() + difficultyKey.slice(1),
+            locale,
+        );
         const authorNames = getProblemAuthorNames(problem);
         const authorText = authorNames.join(', ') || problem.author;
 
-        const title = `${problemTitle} - ${difficultyLabel}: ${problem.difficulty}`;
+        const title = fitPageTitle(problemTitle, ` - ${difficultyLabel}: ${difficultyName}`);
         const description =
             problemDescription ||
-            `Solve this ${problem.difficulty.toLowerCase()} machine learning challenge by ${authorText}.`;
+            `Solve this ${difficultyKey} machine learning challenge by ${authorText}.`;
 
         // Generate dynamic OG image with fallback
         let ogImage: string;
@@ -361,7 +348,7 @@ export async function generateProblemMetadata(
             keywords: [
                 'machine learning',
                 'ML problem',
-                problem.difficulty.toLowerCase(),
+                difficultyKey,
                 'data science challenge',
                 ...authorNames,
             ],
@@ -643,6 +630,265 @@ export async function generateProblemsListMetadata(locale: string): Promise<Page
             }),
         );
     }
+}
+
+// ============================================================================
+// Problem Sets Metadata (task T-06)
+// ============================================================================
+
+/**
+ * Generate metadata for the problem sets page
+ */
+export async function generateProblemSetsMetadata(locale: string): Promise<PageMetadata> {
+    try {
+        const messages = await getMessages(locale as Locale);
+        const title = `${messages.problemSets?.title || 'Problem sets'} - MLCompete`;
+        const description =
+            messages.problemSets?.metaDescription ||
+            'Curated machine learning problem sets for ONIA preparation.';
+
+        let ogImage: string;
+        try {
+            ogImage = generateGenericOgImageUrl(getOgDisplayTitle(title), description, {
+                kind: 'problems',
+            });
+        } catch (error) {
+            console.error('[SEO] Failed to generate OG image URL:', error);
+            ogImage = getFallbackOgImageUrl();
+        }
+
+        return generateMetadata({
+            title,
+            description,
+            keywords: [
+                'problem sets',
+                'ONIA',
+                'machine learning practice',
+                'computer vision',
+                'NLP',
+            ],
+            image: ogImage,
+            type: 'website',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((l) => l !== locale),
+            canonicalUrl: getCanonicalUrl('/problem-sets', locale),
+        });
+    } catch (error) {
+        console.error('[SEO] Failed to generate problem sets metadata:', error);
+        return generateMetadata(
+            validateMetadataConfig({
+                title: 'Problem sets - MLCompete',
+                description: 'Curated machine learning problem sets for ONIA preparation.',
+                locale,
+            }),
+        );
+    }
+}
+
+/**
+ * Generate metadata for one problem set. Unlisted and private sets, and sets that could not
+ * be loaded, are not indexed.
+ */
+export async function generateProblemSetMetadata(
+    set: {
+        title: string;
+        titleEn: string | null;
+        description: string | null;
+        descriptionEn: string | null;
+        visibility: 'PUBLIC' | 'UNLISTED' | 'PRIVATE';
+    } | null,
+    slug: string,
+    locale: string,
+): Promise<PageMetadata> {
+    const canonicalUrl = getCanonicalUrl(`/problem-sets/${slug}`, locale);
+    if (!set) {
+        return generateMetadata(
+            validateMetadataConfig({
+                title: 'Problem set - MLCompete',
+                description: 'A curated machine learning problem set.',
+                locale,
+                canonicalUrl,
+                noindex: true,
+            }),
+        );
+    }
+    const english = locale !== 'ro';
+    const setTitle = (english && set.titleEn?.trim()) || set.title;
+    const description =
+        (english && set.descriptionEn?.trim()) || set.description || 'A curated problem set.';
+    const title = `${setTitle} - MLCompete`;
+
+    let ogImage: string;
+    try {
+        ogImage = generateGenericOgImageUrl(getOgDisplayTitle(title), description, {
+            kind: 'problems',
+        });
+    } catch {
+        ogImage = getFallbackOgImageUrl();
+    }
+
+    return generateMetadata(
+        validateMetadataConfig({
+            title,
+            description,
+            keywords: ['problem set', 'ONIA', 'machine learning practice'],
+            image: ogImage,
+            type: 'website',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((l) => l !== locale),
+            canonicalUrl,
+            noindex: set.visibility !== 'PUBLIC',
+        }),
+    );
+}
+
+// ============================================================================
+// ONIA Path Metadata (task T-10)
+// ============================================================================
+
+/** The ONIA Path page, which replaced the static learning plan at /roadmap. */
+export async function generatePathMetadata(locale: string): Promise<PageMetadata> {
+    const canonicalUrl = getCanonicalUrl('/roadmap', locale);
+    let title = 'ONIA Path - MLCompete';
+    let description =
+        'A week-by-week path to ONIA: Academia AI lessons, platform problems and simulations of past rounds, with your progress saved.';
+    try {
+        const messages = await getMessages(locale as any);
+        title = messages.seo?.path?.title || title;
+        description = messages.seo?.path?.description || description;
+    } catch (error) {
+        console.error('[SEO] Failed to load the ONIA Path metadata messages:', error);
+    }
+
+    let ogImage: string;
+    try {
+        ogImage = generateGenericOgImageUrl(getOgDisplayTitle(title), description, {
+            kind: 'roadmap',
+        });
+    } catch {
+        ogImage = getFallbackOgImageUrl();
+    }
+
+    return generateMetadata(
+        validateMetadataConfig({
+            title,
+            description,
+            keywords: [
+                'ONIA',
+                'pregătire ONIA',
+                'olimpiada de inteligență artificială',
+                'plan de învățare',
+                'machine learning',
+            ],
+            image: ogImage,
+            type: 'website',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((l) => l !== locale),
+            canonicalUrl,
+        }),
+    );
+}
+
+// ============================================================================
+// Theory Trainer Metadata (task T-17)
+// ============================================================================
+
+/** The theory trainer's landing page at /theory. */
+export async function generateTheoryMetadata(locale: string): Promise<PageMetadata> {
+    const canonicalUrl = getCanonicalUrl('/theory', locale);
+    let title = 'AI theory trainer - MLCompete';
+    let description =
+        'Daily five-question quizzes, a review of your mistakes and timed simulations on the theory topics of the IOAI syllabus, each with an explanation.';
+    try {
+        const messages = await getMessages(locale as any);
+        title = messages.seo?.theory?.title || title;
+        description = messages.seo?.theory?.description || description;
+    } catch (error) {
+        console.error('[SEO] Failed to load the theory trainer metadata messages:', error);
+    }
+
+    let ogImage: string;
+    try {
+        ogImage = generateGenericOgImageUrl(getOgDisplayTitle(title), description, {
+            kind: 'roadmap',
+        });
+    } catch {
+        ogImage = getFallbackOgImageUrl();
+    }
+
+    return generateMetadata(
+        validateMetadataConfig({
+            title,
+            description,
+            keywords: [
+                'IOAI',
+                'ONIA',
+                'teorie inteligență artificială',
+                'machine learning theory',
+                'quiz',
+            ],
+            image: ogImage,
+            type: 'website',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((l) => l !== locale),
+            canonicalUrl,
+        }),
+    );
+}
+
+/** One module of the ONIA Path; unknown modules are not indexed. */
+export async function generatePathModuleMetadata(
+    module: {
+        position: number;
+        title: string;
+        titleEn: string | null;
+        summary: string | null;
+        summaryEn: string | null;
+    } | null,
+    slug: string,
+    locale: string,
+): Promise<PageMetadata> {
+    const canonicalUrl = getCanonicalUrl(`/roadmap/modules/${slug}`, locale);
+    if (!module) {
+        return generateMetadata(
+            validateMetadataConfig({
+                title: 'ONIA Path - MLCompete',
+                description: 'A module of the ONIA Path.',
+                locale,
+                canonicalUrl,
+                noindex: true,
+            }),
+        );
+    }
+    const english = locale !== 'ro';
+    const moduleTitle = (english && module.titleEn?.trim()) || module.title;
+    const description =
+        (english && module.summaryEn?.trim()) ||
+        module.summary ||
+        'A module of the ONIA Path: lessons, problems and a checkpoint simulation.';
+    const title = `${moduleTitle} - MLCompete`;
+
+    let ogImage: string;
+    try {
+        ogImage = generateGenericOgImageUrl(getOgDisplayTitle(title), description, {
+            kind: 'roadmap',
+        });
+    } catch {
+        ogImage = getFallbackOgImageUrl();
+    }
+
+    return generateMetadata(
+        validateMetadataConfig({
+            title,
+            description,
+            keywords: ['ONIA', moduleTitle, 'machine learning', 'Academia AI'],
+            image: ogImage,
+            type: 'article',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((l) => l !== locale),
+            canonicalUrl,
+        }),
+    );
 }
 
 // ============================================================================
@@ -1411,7 +1657,7 @@ function formatDateForMetadata(dateString: string, locale: string): string {
 
 /**
  * Generate metadata for competition page with competition details
- * Uses locale-specific competition fields when available
+ * Uses the same locale resolution as the page body (`getCompetitionContent`)
  */
 export async function generateCompetitionMetadata(
     competition: Competition,
@@ -1422,20 +1668,15 @@ export async function generateCompetitionMetadata(
         const startDate = formatDateForMetadata(competition.startTime, locale);
         const endDate = formatDateForMetadata(competition.endTime, locale);
 
-        // Get localized competition name and description
-        const competitionName =
-            getLocalizedField(competition as Record<string, unknown>, 'name', locale, 'ro') ||
-            competition.name;
-        const competitionDescription =
-            getLocalizedField(
-                competition as Record<string, unknown>,
-                'description',
-                locale,
-                'ro',
-            ) || competition.description;
+        // `name` is the Romanian original; other locales fall back to English, then Romanian.
+        const content = getCompetitionContent(
+            competition as unknown as TranslatableCompetition,
+            locale as Locale,
+        );
+        const competitionName = content.name || competition.name;
+        const competitionDescription = content.description || competition.description;
 
-        // Build title with localized name
-        const title = `${competitionName} - MLCompete Competition`;
+        const title = fitPageTitle(competitionName, ' - MLCompete');
 
         // Build description with dates and participant count (120-160 chars)
         let description = competitionDescription || '';
@@ -1493,7 +1734,7 @@ export async function generateCompetitionMetadata(
         console.error('[SEO] Failed to generate competition metadata:', error);
         return generateMetadata(
             validateMetadataConfig({
-                title: `${competition.name} - MLCompete Competition`,
+                title: `${competition.name} - MLCompete`,
                 description: competition.description || 'Machine learning competition on MLCompete',
                 locale,
             }),

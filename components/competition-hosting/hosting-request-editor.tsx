@@ -29,6 +29,8 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { CloneCompetitionButton } from '@/components/competition-hosting/clone-competition-button';
+import { HostingMarkdownField } from '@/components/competition-hosting/hosting-markdown-field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Link, useRouter } from '@/i18n/routing';
@@ -162,6 +164,11 @@ export function HostingRequestEditor({
         }
         if (fields.name.trim().length < 3) {
             setError(t('validation.name'));
+            return null;
+        }
+        // A cloned draft has no dates, and the server takes no request without them.
+        if (!fields.startTime || !fields.endTime) {
+            setError(t('validation.schedule'));
             return null;
         }
         setBusy(mode);
@@ -385,32 +392,24 @@ export function HostingRequestEditor({
                                     className="mt-2 min-h-28 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)]"
                                 />
                             </div>
-                            <div>
-                                <label htmlFor="hosting-description" className="text-sm font-bold">
-                                    {t('fields.description')}
-                                </label>
-                                <Textarea
-                                    id="hosting-description"
-                                    value={fields.description}
-                                    maxLength={100000}
-                                    disabled={locked}
-                                    onChange={(event) => update('description', event.target.value)}
-                                    className="mt-2 min-h-52 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)]"
-                                />
-                            </div>
-                            <div>
-                                <label htmlFor="hosting-rules" className="text-sm font-bold">
-                                    {t('fields.rules')}
-                                </label>
-                                <Textarea
-                                    id="hosting-rules"
-                                    value={fields.rules}
-                                    maxLength={100000}
-                                    disabled={locked}
-                                    onChange={(event) => update('rules', event.target.value)}
-                                    className="mt-2 min-h-40 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)]"
-                                />
-                            </div>
+                            <HostingMarkdownField
+                                id="hosting-description"
+                                label={t('fields.description')}
+                                value={fields.description}
+                                maxLength={100000}
+                                disabled={locked}
+                                onChange={(value) => update('description', value)}
+                                textareaClassName="min-h-52"
+                            />
+                            <HostingMarkdownField
+                                id="hosting-rules"
+                                label={t('fields.rules')}
+                                value={fields.rules}
+                                maxLength={100000}
+                                disabled={locked}
+                                onChange={(value) => update('rules', value)}
+                                textareaClassName="min-h-40"
+                            />
                         </section>
 
                         <section className="space-y-5" aria-labelledby="hosting-settings-title">
@@ -809,6 +808,13 @@ export function HostingRequestEditor({
                                 <Save className="h-4 w-4" aria-hidden="true" />
                                 {t('actions.createDraft')}
                             </button>
+                        ) : null}
+                        {request ? (
+                            <CloneCompetitionButton
+                                source={{ kind: 'request', id: request.id }}
+                                name={request.name || t('requestEditor.untitled')}
+                                className="w-full"
+                            />
                         ) : null}
                         {request?.permissions.canDeleteDraft ? (
                             <AlertDialog>

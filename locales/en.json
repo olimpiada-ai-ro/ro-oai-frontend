@@ -1,4 +1,16 @@
 {
+    "publicEmailVerify": {
+        "title": "Confirm contact address",
+        "verifying": "Confirming the address...",
+        "success": "Address confirmed. It is now shown on the profile {username}.",
+        "successNoUser": "Address confirmed. It is now shown on the profile.",
+        "expired": "This confirmation link has expired. The account owner can send a new one from their settings.",
+        "invalid": "This confirmation link is not valid or was already used.",
+        "missingToken": "The link is missing its confirmation code.",
+        "error": "Something went wrong. Try again later.",
+        "goToSettings": "Go to settings",
+        "goHome": "Go to the home page"
+    },
     "seo": {
         "home": {
             "title": "ONIA 2027 practice | MLCompete, the AI Olympiad platform",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Achievements - MLCompete",
             "description": "Earn achievements by solving problems and competing. Showcase your accomplishments and track your progress."
+        },
+        "path": {
+            "title": "ONIA Path – week-by-week AI olympiad preparation",
+            "description": "Prepare for ONIA in weekly modules: Academia AI lessons, contest problems and simulations of past rounds. Your progress is saved."
+        },
+        "theory": {
+            "title": "AI theory trainer – daily quiz | MLCompete",
+            "description": "Theory questions on the IOAI syllabus: a daily five-question quiz, a review of your mistakes and timed simulations, each with an explanation."
         }
     },
     "common": {
@@ -61,7 +81,7 @@
         "myProblemProposals": "My problem proposals",
         "myCompetitions": "My hosted competitions",
         "achievements": "Achievements",
-        "roadmap": "Learning Roadmap",
+        "roadmap": "ONIA Path",
         "profile": "Profile",
         "settings": "Settings",
         "myQuestions": "My Questions",
@@ -69,7 +89,9 @@
         "logout": "Sign out",
         "login": "Sign in",
         "learn": "Learn",
-        "createAccount": "Create account"
+        "createAccount": "Create account",
+        "theory": "Theory",
+        "myClasses": "My classes"
     },
     "articles": {
         "metaTitle": "Articles and editorials - MLCompete",
@@ -490,12 +512,12 @@
     "learningMaterials": {
         "badge": "New",
         "title": "New Learning Materials Available!",
-        "description": "We've added a comprehensive learning roadmap with resources, tutorials, and guides to help you prepare for machine learning competitions.",
-        "feature1Title": "Structured Learning Path",
-        "feature1Description": "Follow clear, progressive steps to master ML concepts",
+        "description": "The ONIA Path: weekly modules with Academia AI lessons, platform problems and simulations of real rounds. The platform remembers where you left off.",
+        "feature1Title": "Weekly modules",
+        "feature1Description": "Each module: lessons, two or three problems and a checkpoint simulation.",
         "feature2Title": "Curated Resources",
         "feature2Description": "Access quality materials for every experience level",
-        "ctaButton": "Explore Learning Roadmap",
+        "ctaButton": "Open the ONIA Path",
         "secondaryButton": "View Problems"
     },
     "notifications": {
@@ -552,6 +574,28 @@
         "topScore": "Top",
         "lastScore": "Last",
         "yourBest": "Your best score",
+        "stats": {
+            "label": "Solve statistics",
+            "attempted": "{count, plural, one {# tried} other {# tried}}",
+            "solved": "{count, plural, one {# solved} other {# solved}}",
+            "noAttempts": "Nobody has tried it yet",
+            "typical": "~{time}",
+            "typicalLabel": "Typical time to 100 points: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} h",
+            "hoursMinutes": "{hours} h {minutes} min",
+            "attemptedTitle": "Tried",
+            "solvedTitle": "Solved (100 points)",
+            "typicalTitle": "Typical time",
+            "typicalUnknown": "Too few timed solves so far",
+            "typicalHelp": "Median time to 100 points, from downloading the data, opening Colab or the start of the round."
+        },
+        "progressStatus": {
+            "SOLVED": "Solved",
+            "IMPROVABLE": "Can improve",
+            "ATTEMPTED": "Attempted",
+            "UNATTEMPTED": "Not attempted"
+        },
         "submissions": "Submissions",
         "solved": "solved",
         "average": "average",
@@ -583,6 +627,17 @@
         "actions": "Actions",
         "details": "Details",
         "evaluating": "Evaluating...",
+        "queue": {
+            "position": "Place {position} in the queue",
+            "positionWithWait": "Place {position} in the queue · {wait}",
+            "newSubmission": "Evaluation queue: {wait}",
+            "newSubmissionWaiting": "Evaluation queue: {count, plural, one {# submission waiting} other {# submissions waiting}}",
+            "wait": {
+                "seconds": "about {count, plural, one {# second} other {# seconds}}",
+                "minutes": "about {count, plural, one {# minute} other {# minutes}}",
+                "overHour": "over an hour"
+            }
+        },
         "files": "Files",
         "downloadFiles": "Download problem files",
         "colab": {
@@ -635,6 +690,10 @@
         },
         "submitSolution": "Submit Solution",
         "submitSolutionsRemaining": "Submissions remaining {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Submissions close at {time}, Romanian time.",
+            "closed": "Submissions closed at {time}, Romanian time. No solutions are accepted in the last five minutes of the round."
+        },
         "submitSolutionDesc": "Upload the result file manually. You can also attach source code.",
         "submitSolutionAndSourceCodeDesc": "Upload the result file and source code manually.",
         "submissionFile": "Submission File",
@@ -668,7 +727,7 @@
                 "raggedRow": "Row {row} has {actual} values instead of {expected}.",
                 "missingIdColumn": "The \"{column}\" ID column is missing.",
                 "duplicateIds": "The ID {id} appears more than once.",
-                "rowCount": "The file has {actual, plural, one {# prediction row} other {# prediction rows}}, but the problem expects {expected}.",
+                "rowCount": "The file has {actual, plural, one {# prediction row} other {# prediction rows}}, but the problem expects {expected, number}.",
                 "missingIds": "{count, plural, one {# test ID is} other {# test IDs are}} missing, for example {examples}.",
                 "unknownIds": "{count, plural, one {# ID is} other {# IDs are}} not in the test set, for example {examples}. Did you predict for train.csv?",
                 "emptyValues": "{count, plural, one {# value is} other {# values are}} missing (the first on row {row}).",
@@ -782,6 +841,22 @@
             "noDataDescription": "There are no countries with participants yet",
             "errorTitle": "Failed to load rankings",
             "errorMessage": "Unable to load country rankings. Please try again."
+        },
+        "rating": "Rating",
+        "sortByRating": "Sort by rating",
+        "sortByScore": "Sort by score",
+        "scope": {
+            "ariaLabel": "Leaderboard period",
+            "all": "All time",
+            "season": "Season {season}",
+            "seasonHint": "Points earned since 1 September, under the same rules as the all-time leaderboard."
+        },
+        "seasonSection": {
+            "title": "Season {season} leaderboard",
+            "institutionDescription": "This school's students, by the points they earned since 1 September.",
+            "countyDescription": "Students from this county, by the points they earned since 1 September.",
+            "empty": "Nobody here has points this season yet.",
+            "error": "We couldn't load the season leaderboard."
         }
     },
     "profile": {
@@ -868,6 +943,58 @@
         "publicEmailDesc": "Make your email visible to other users",
         "publicName": "Public Name",
         "publicNameDesc": "Make your first and last name visible to other users",
+        "practice": {
+            "title": "Your practice rhythm",
+            "description": "A weekly email summary, the recap after each round, and the streak you follow in the Today panel.",
+            "loading": "Loading…",
+            "loadError": "We couldn't load your preferences. Reload the page.",
+            "digestLabel": "Weekly digest email",
+            "digestDescription": "On Sunday afternoons: new problems, the rounds of the next two weeks and your progress. Turn it off anytime, here or from the link in the email.",
+            "digestUnavailable": "The weekly digest isn't available right now.",
+            "digestUnder16": "If you are under 16, turn it on only with a parent's consent.",
+            "recapLabel": "Recap email after each round",
+            "recapDescription": "Once the results of a round you took part in are final, you get an email with your rank and score, your rating change and links to the round's page, with the final leaderboard and the problems. Turn it off anytime, here or from the link in the email.",
+            "streakLabel": "How your streak counts",
+            "streakDescription": "Days in a row with at least one evaluated submission, or weeks in a row, Monday to Sunday, with at least one.",
+            "streak": {
+                "DAILY": {
+                    "label": "Daily",
+                    "hint": "A submission every day"
+                },
+                "WEEKLY": {
+                    "label": "Weekly",
+                    "hint": "One problem a week"
+                }
+            },
+            "saving": "Saving…",
+            "saved": "Saved.",
+            "saveError": "We couldn't save that. Try again."
+        },
+        "emailVisibility": {
+            "title": "Email on your profile",
+            "description": "Your email is hidden from other users by default. Turn this on only if you want people who open your profile to see a contact address.",
+            "switchLabel": "Show an email address on my profile",
+            "switchDescription": "Off by default. You can turn it off at any time.",
+            "chooseLabel": "Which address should people see?",
+            "accountOption": "My account email",
+            "accountOptionHint": "The address you sign in with: {email}",
+            "customOption": "Another address",
+            "customLabel": "Contact address",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "We send a confirmation link to this address. It is shown only after it is confirmed from that inbox.",
+            "invalidAddress": "Enter a valid email address of at most 254 characters.",
+            "save": "Save email visibility",
+            "saving": "Saving...",
+            "saved": "Saved",
+            "statusHidden": "Hidden. Other users do not see any email on your profile.",
+            "statusShown": "Visible on your profile: {email}",
+            "statusPending": "Waiting for confirmation. We sent a link to {email}; nothing is shown until it is confirmed.",
+            "enabledSince": "On since {date}",
+            "resend": "Send the link again",
+            "resent": "We sent a new confirmation link.",
+            "tooSoon": "Wait a minute before sending another email.",
+            "saveError": "Could not save your email visibility. Try again."
+        },
         "consentGeneralAnouncements": "General Announcements",
         "consentGeneralAnouncementsDesc": "Receive email notifications for general platform announcements",
         "consentOlympiadAnouncements": "Olympiad Announcements",
@@ -941,6 +1068,26 @@
         "accessDisabled": "Access Disabled",
         "accessDisabledDesc": "Your access to {competition} has been disabled.",
         "accessDisabledMessage": "{name}, your account is marked as disabled for this competition. If you believe this is an error, please contact the organizers.",
+        "unsubscribe": {
+            "title": "Unsubscribe",
+            "description": "Confirm that you no longer want these emails.",
+            "question": "Stop receiving {topic}?",
+            "questionUnknown": "Stop receiving these emails?",
+            "topic": {
+                "DIGEST": "the weekly digest",
+                "GENERAL": "general MLCompete announcements",
+                "OLYMPIAD": "olympiad announcements",
+                "RECAP": "the recap emails after rounds",
+                "ALL": "MLCompete newsletters"
+            },
+            "serviceNote": "You will still get emails about your account and reminders of the rounds you joined.",
+            "confirm": "Yes, unsubscribe me",
+            "working": "Unsubscribing…",
+            "keep": "No, keep them",
+            "invalid": "This link no longer works: it may have expired or been copied only in part. You can turn emails off in your settings after signing in.",
+            "error": "We couldn't finish unsubscribing. Try again in a few minutes.",
+            "settings": "Go to settings"
+        },
         "unsubscribeSuccess": {
             "title": "Unsubscribed Successfully",
             "description": "You have been successfully unsubscribed from our mailing list.",
@@ -1335,6 +1482,7 @@
             "leaveSuccess": "You have successfully left the competition",
             "leaveFailed": "Failed to leave competition. Please try again.",
             "shareCompetition": "Share competition",
+            "addToCalendar": "Add to calendar",
             "linkCopied": "Competition link copied to clipboard",
             "copyFailed": "Failed to copy link",
             "dnsBlocking": {
@@ -1419,6 +1567,26 @@
             "viewAll": "View all competitions"
         }
     },
+    "competitionMode": {
+        "title": "You are in a round in competition mode",
+        "badge": "Live",
+        "description": "Until the round ends, practice is closed for you, because you are taking part in a round that runs in competition mode. Once the round ends, everything is available again.",
+        "closedLabel": "Closed for you until then",
+        "closed": {
+            "problems": "Problems",
+            "path": "ONIA Path",
+            "theory": "Theory",
+            "editorials": "Editorials",
+            "articles": "Articles"
+        },
+        "open": "Your round and the competitions page stay open.",
+        "visitor": {
+            "title": "The platform is in competition mode",
+            "description": "A round is running in competition mode, and practice is closed until it ends. Once the round ends, everything is available again.",
+            "closedLabel": "Closed until then",
+            "open": "The competitions page stays open."
+        }
+    },
     "competitionSeries": {
         "eyebrow": "Competition series",
         "metadataDescription": "Follow every event and result in {name}.",
@@ -1467,8 +1635,8 @@
         }
     },
     "roadmap": {
-        "title": "Roadmap",
-        "description": "The steps you should follow to prepare for machine learning competitions",
+        "title": "Your path to ONIA",
+        "description": "A document from the ONIA Path library: the syllabus, courses, tutorials, editorials and national team materials.",
         "lessonDescription": "A lesson from the MLCompete learning plan for the Artificial Intelligence Olympiad.",
         "lessonKeywords": "machine learning, artificial intelligence, AI olympiad, learning plan"
     },
@@ -1781,6 +1949,9 @@
         },
         "names": {
             "FIRST_SOLVE": "First Steps",
+            "FIRST_UPSOLVE": "Second Wind",
+            "FIRST_EDITORIAL_READ": "Learning from the Best",
+            "FIRST_SIMULATION": "Dress Rehearsal",
             "SOLVE_10": "Getting Started",
             "SOLVE_50": "Problem Hunter",
             "SOLVE_100": "Century Club",
@@ -1813,10 +1984,14 @@
             "ARTICLE_AUTHOR_10": "Knowledge Builder",
             "ARTICLE_AUTHOR_25": "Community Scholar",
             "FIRST_EDITORIAL": "Problem Illuminator",
-            "EDITORIAL_AUTHOR_10": "Editorial Mentor"
+            "EDITORIAL_AUTHOR_10": "Editorial Mentor",
+            "THEORY_STREAK_7": "Theory Week"
         },
         "descriptions": {
             "FIRST_SOLVE": "Solve your first problem",
+            "FIRST_UPSOLVE": "Solve a problem of a round after the round has ended",
+            "FIRST_EDITORIAL_READ": "Read your first editorial",
+            "FIRST_SIMULATION": "Finish a simulation of a past round with at least one submission",
             "SOLVE_10": "Solve 10 problems",
             "SOLVE_50": "Solve 50 problems",
             "SOLVE_100": "Solve 100 problems",
@@ -1849,7 +2024,8 @@
             "ARTICLE_AUTHOR_10": "Be credited on 10 published articles",
             "ARTICLE_AUTHOR_25": "Be credited on 25 published articles",
             "FIRST_EDITORIAL": "Be credited on your first published problem editorial",
-            "EDITORIAL_AUTHOR_10": "Be credited on 10 published problem editorials"
+            "EDITORIAL_AUTHOR_10": "Be credited on 10 published problem editorials",
+            "THEORY_STREAK_7": "Finish the daily theory quiz 7 days in a row"
         },
         "categories": {
             "PROBLEM_SOLVING": "Problem Solving",
@@ -1941,7 +2117,33 @@
         "noResultsDescription": "Try adjusting your filters or search query",
         "resultsCount": "{count, plural, =0 {No problems} =1 {1 problem} other {# problems}}",
         "problemsCount": "{count, plural, =1 {problem} other {problems}}",
-        "applyingFilters": "Applying filters..."
+        "applyingFilters": "Applying filters...",
+        "status": "Status",
+        "statusOptions": {
+            "all": "All problems",
+            "solved": "Solved",
+            "improvable": "Can improve",
+            "attempted": "Attempted, no score",
+            "unattempted": "Not attempted"
+        },
+        "statusHint": "Solved means 100 points. Can improve: you have a score below 100.",
+        "sources": "Source",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – local stage",
+            "ONIA_COUNTY": "ONIA – county stage",
+            "ONIA_NATIONAL": "ONIA – national stage",
+            "LOT": "National team (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Sort",
+        "sortOptions": {
+            "recommended": "Recommended",
+            "easiest": "Easiest",
+            "mostSolved": "Most solved",
+            "newest": "Newest",
+            "unattempted": "Not attempted first"
+        },
+        "skillTags": "Skills"
     },
     "requiredFields": {
         "title": "Missing Required Fields",
@@ -2398,7 +2600,8 @@
                 "title": "Public author credit",
                 "help": "This exact first-name and last-name format is shown if the proposal is approved. You may credit the original problem author.",
                 "firstName": "First name",
-                "lastName": "Last name"
+                "lastName": "Last name",
+                "noEmail": "The author name is public. Use a name, not an email address."
             },
             "categories": {
                 "label": "Categories",
@@ -2774,6 +2977,7 @@
         },
         "validation": {
             "name": "Enter a competition name with at least 3 characters.",
+            "schedule": "Choose the date and time the competition starts and ends.",
             "problemRequired": "Submit at least one linked problem proposal first.",
             "notReady": "Complete the required competition details before review."
         },
@@ -2788,7 +2992,91 @@
             "conflict": "This page is out of date. Reload it before making another change.",
             "save": "The hosting request could not be saved.",
             "action": "The review request could not be updated.",
-            "delete": "The draft could not be deleted."
+            "delete": "The draft could not be deleted.",
+            "hasLibraryImports": "This round has problems imported from the library, and such a round has to stay private. While the round has not started, you can remove the imported problems on the Problems page and then make it public."
+        },
+        "clone": {
+            "action": "Clone",
+            "dialogTitle": "Clone “{name}”?",
+            "dialogDescription": "The copy takes the texts and the settings. It does not take the start and end dates, the problems or the participants. It is a new request, as a draft: it goes through review again before it is hosted.",
+            "confirm": "Clone",
+            "cancel": "Cancel",
+            "created": "The copy was created as a draft. Choose the round's dates.",
+            "errors": {
+                "limit": "You have reached the limit on hosting requests. Delete a draft you no longer need, or try again later.",
+                "generic": "The copy could not be created. Try again."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: write and preview",
+            "write": "Write",
+            "preview": "Preview",
+            "hint": "Format the text with Markdown: headings (#), lists (-), **bold text**, links, tables, code blocks and LaTeX formulas between $…$. Scripts and styles are removed.",
+            "loading": "Rendering the preview…",
+            "empty": "You have not written anything to preview yet.",
+            "blank": "Nothing of this text is left to show.",
+            "tooLong": "The preview works for at most {max, number} characters, and the text has {count, number}. The text can still be saved.",
+            "retry": "Try again",
+            "errors": {
+                "limit": "You asked for too many previews in a short time. Wait a minute, then try again.",
+                "generic": "The preview could not be rendered. Try again."
+            }
+        },
+        "library": {
+            "title": "Problems from the library",
+            "description": "Add public practice problems to your round. Each import is a copy: participants solve it within the round, and the library problem stays as it is.",
+            "privateNote": "A round with imported problems has to stay private: while it has them, it cannot be made public.",
+            "retry": "Try again",
+            "unavailable": {
+                "title": "Importing is not available for this round",
+                "general": "Importing from the library works only for private rounds that have not started yet.",
+                "public": "This round is public.",
+                "started": "This round has already started.",
+                "notApproved": "The hosting of this round has not been approved yet."
+            },
+            "imported": {
+                "title": "Imported into this round",
+                "count": "{count} of {limit}",
+                "empty": "You have not imported a problem from the library yet.",
+                "importedAt": "Imported on {date}",
+                "remove": "Remove",
+                "removeLabel": "Remove the problem {title}",
+                "loadError": "The imported problems could not be loaded."
+            },
+            "remove": {
+                "title": "Remove “{title}” from the round?",
+                "description": "The copy in your round will be deleted. The library problem stays as it is, and you can import it again while the round has not started.",
+                "confirm": "Remove",
+                "cancel": "Keep the problem"
+            },
+            "search": {
+                "title": "Search the library",
+                "label": "Problem title",
+                "placeholder": "for example: classification",
+                "submit": "Search",
+                "loading": "Searching the library…",
+                "results": "{count, plural, =0 {No problems found} one {# problem found} other {# problems found}}",
+                "empty": "No public problem matches the search.",
+                "error": "The library could not be loaded.",
+                "import": "Import",
+                "importLabel": "Import the problem {title}",
+                "alreadyImported": "Imported",
+                "alreadyImportedLabel": "Imported: {title}",
+                "opensInNewTab": "(opens in a new tab)"
+            },
+            "toasts": {
+                "imported": "The problem was imported into the round",
+                "removed": "The problem was removed from the round"
+            },
+            "errors": {
+                "notAllowed": "Importing is no longer possible: the round has to be private, approved and not started.",
+                "duplicate": "This problem is already imported into this round.",
+                "limit": "You have reached the limit of {limit, plural, one {# imported problem} other {# imported problems}} for a round.",
+                "notFound": "This problem is no longer available in the library.",
+                "import": "The problem could not be imported. Try again.",
+                "removeNotAllowed": "This problem can no longer be removed: imported problems can be removed only before the round starts.",
+                "remove": "The problem could not be removed. Try again."
+            }
         },
         "problemStatus": {
             "DRAFT": "Draft",
@@ -2974,5 +3262,717 @@
                 "generic": "We could not open this invitation."
             }
         }
+    },
+    "problemSets": {
+        "title": "Problem sets",
+        "eyebrow": "Practise by topic",
+        "eyebrowSet": "Problem set",
+        "description": "Problems picked by the ONIA team, in the order worth solving them. The bar shows how many you solved with 100 points.",
+        "metaDescription": "Curated machine learning problem sets for ONIA preparation: first problems, the ONIA 2026 stages, Computer Vision and NLP.",
+        "allProblems": "All problems",
+        "problemCount": "{count, plural, one {# problem} other {# problems}}",
+        "progress": "{solved} of {total} solved",
+        "improvable": "{count} to improve",
+        "progressLabel": "Progress in {title}: {solved} of {total} problems solved",
+        "open": "Open the set",
+        "start": "Start with the first problem",
+        "continue": "Continue: {title}",
+        "completed": "You solved every problem in this set. Well done!",
+        "signInForProgress": "Sign in to see how many problems of each set you solved.",
+        "empty": "No problem sets have been published yet.",
+        "errorLoading": "We could not load the problem sets.",
+        "errorLoadingSet": "We could not load this problem set.",
+        "backToSets": "All sets",
+        "problemsInSet": "Problems in this set",
+        "noProblemsYet": "This set has no public problems yet.",
+        "rowTitle": "Problem sets",
+        "rowDescription": "Problems grouped by topic and by ONIA stage, with your progress.",
+        "viewAll": "All sets"
+    },
+    "simulation": {
+        "title": "Simulate this competition",
+        "description": "Solve the problems in {duration}, as long as the round lasted. At the end you see where you would have placed on the final leaderboard, among {count, plural, one {# participant} other {# participants}}.",
+        "rules": "Your best score on each problem counts, from the submissions you make during the simulation. Unlike in the round, you do not pick which submissions count. You can stop the simulation at any time.",
+        "start": "Start the simulation",
+        "starting": "Starting...",
+        "signIn": "Sign in to start a simulation",
+        "runningElsewhere": "You already have a simulation running. Finish it before starting another.",
+        "goToRunning": "Go to the running simulation",
+        "notYet": "The simulation will be available once the final results are published.",
+        "runningTitle": "Simulation in progress",
+        "timeLeft": "Time left",
+        "problemsTitle": "Problems of the simulation",
+        "problem": "Problem",
+        "yourScore": "Your score",
+        "bestOfficial": "Best in the round",
+        "submissions": "Submissions",
+        "noScore": "–",
+        "finishNow": "Finish the simulation now",
+        "finishConfirm": "Finish now? Submissions after this will not count.",
+        "keepGoing": "Keep going",
+        "finishing": "Finishing...",
+        "resultTitle": "Simulation result",
+        "rank": "You would have placed {rank} of {total}",
+        "tied": "{count, plural, one {tied with one participant} other {tied with # participants}}",
+        "betterThan": "Better than {percent}% of participants",
+        "totalScore": "Your score",
+        "topScore": "Best",
+        "medianScore": "Median",
+        "pending": "{count, plural, one {One submission is still being evaluated} other {# submissions are still being evaluated}}; the result may change.",
+        "tryAgain": "Simulate again",
+        "previousAttempts": "Your earlier simulations",
+        "attemptSummary": "{score} points, place {rank} of {total}",
+        "banner": "Simulation in progress",
+        "bannerLink": "View the simulation",
+        "timeUp": "Time is up. Computing your result...",
+        "error": "We could not update the simulation. Please try again.",
+        "durationHours": "{hours, plural, one {1 hour} other {# hours}}",
+        "durationHoursMinutes": "{hours, plural, one {1 hour} other {# hours}} {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Skills",
+        "groups": {
+            "TASK": "Task",
+            "DATA": "Data",
+            "TECHNIQUE": "Technique",
+            "METRIC": "Metric"
+        },
+        "tags": {
+            "CLASSIFICATION": "Classification",
+            "REGRESSION": "Regression",
+            "CLUSTERING": "Clustering",
+            "TABULAR": "Tabular data",
+            "COMPUTER_VISION": "Computer vision",
+            "NLP": "Text (NLP)",
+            "AUDIO": "Audio",
+            "TIME_SERIES": "Time series",
+            "FEATURE_ENGINEERING": "Feature engineering",
+            "METRIC_ACCURACY": "Accuracy",
+            "METRIC_F1": "F1, precision, recall",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absolute error)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (clustering)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Correlation (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Problem-specific score"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Hints",
+            "progress": "{revealed} of {total} open",
+            "hintNumber": "Hint {number}",
+            "open": "Open hint {number}",
+            "tryFirst": "Try on your own first. Hints open one at a time.",
+            "oneAtATime": "Open the next one only if you are stuck.",
+            "allOpen": "You opened all the hints.",
+            "signInPrompt": "Hints open one at a time, for each account.",
+            "signIn": "Sign in to open them",
+            "lockedRound": "Hints appear once the round is over.",
+            "lockedSimulation": "Hints are hidden while you simulate this round.",
+            "error": "We could not open the hint. Try again."
+        },
+        "editorial": {
+            "title": "Editorial",
+            "lockedAttempt": "The editorial opens after your first submission to this problem. Try first, then read.",
+            "lockedSignIn": "Sign in and submit a solution to open the editorial.",
+            "lockedSimulation": "The editorial is hidden while you simulate this round.",
+            "lockedRound": "The editorial appears once the round is over.",
+            "waitingOfficial": "The round's official editorial, with its featured solutions, is waiting.",
+            "waitingCommunity": "{count, plural, one {One community editorial is waiting.} other {# community editorials are waiting.}}",
+            "signIn": "Sign in",
+            "officialTitle": "Official editorial · {competition}"
+        },
+        "next": {
+            "eyebrow": "You solved it",
+            "title": "Next up: {title}",
+            "reasonSameTagHarder": "Same topic, one step harder.",
+            "reasonPath": "The next problem of your ONIA Path module: {module}.",
+            "reasonRecommended": "Recommended for you, among the problems you have not solved.",
+            "open": "Open the problem"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA Path",
+        "title": "Your path to ONIA",
+        "description": "Modules of a few weeks each: Academia AI lessons, platform problems and a simulation of a real round. Weeks count from when you start, and your progress is saved.",
+        "errorLoading": "We could not load the ONIA Path.",
+        "retry": "Try again",
+        "startOption": "Week {week} · Module {position}: {title}",
+        "start": {
+            "title": "Start the Path",
+            "description": "Choose where to start. If you already know Python, skip the first modules; weeks count from today.",
+            "choose": "Start at",
+            "submit": "Start",
+            "move": "Move the start",
+            "error": "We could not save that. Try again.",
+            "change": "Change where you started",
+            "changeHint": "Another starting week restarts the count from today. Lessons and problems you did stay done."
+        },
+        "signedOut": {
+            "title": "Save your progress",
+            "description": "Sign in to always know where you left off: the platform remembers your Academia AI lessons, problems and simulations.",
+            "signIn": "Sign in"
+        },
+        "week": "Week {week} of {total}",
+        "continue": "Continue where you left off",
+        "finished": "You completed the whole Path. Well done!",
+        "scheduled": "This week: module {position}, {title}",
+        "modulesTitle": "Modules",
+        "modulesDescription": "{total, plural, one {# week} other {# weeks}}, from your first Python program to a simulation of the national stage.",
+        "noModules": "Modules will appear here soon.",
+        "moduleAriaLabel": "Module {position}: {title}",
+        "weeks": "Weeks {from}–{to}",
+        "youAreHere": "You are here",
+        "yourWeek": "Your week",
+        "status": {
+            "NOT_STARTED": "Not started",
+            "IN_PROGRESS": "In progress",
+            "DONE": "Done"
+        },
+        "stepsDone": "{done} of {total} steps",
+        "progressLabel": "Progress in {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Academia AI lesson",
+                "PROBLEM": "Problem",
+                "CHECKPOINT": "Checkpoint simulation"
+            },
+            "untitled": "Next step",
+            "openLesson": "Open the lesson",
+            "solveProblem": "Solve the problem",
+            "simulate": "Choose the simulation",
+            "opensAcademy": "(opens Academia AI in a new tab)"
+        },
+        "library": {
+            "title": "Library",
+            "description": "The documents of the former learning plan: the syllabus, course notes, tutorials, editorials and national team materials. Modules link to them where they help."
+        },
+        "module": {
+            "back": "All modules",
+            "eyebrow": "Module {position} · weeks {from}–{to}",
+            "startPath": "Start the Path to see where you are",
+            "signInForProgress": "Sign in to see what you finished in this module.",
+            "lessons": "Academia AI lessons",
+            "lessonsHint": "A lesson is ticked once you solve its exercise on Academia AI with the same account. Lessons are in Romanian.",
+            "done": "Done",
+            "openLesson": "Open the lesson",
+            "problems": "Problems",
+            "target": "target: {score, plural, one {# point} other {# points}}",
+            "anyScore": "any score above 0",
+            "best": "your best score: {score}",
+            "openProblem": "Open",
+            "checkpoint": "Checkpoint simulation",
+            "checkpointHint": "Simulate the round with its own time limit, as in the contest, and see where you would have placed.",
+            "checkpointHintChoice": "Choose the round for your grade and simulate it with its own time limit, as in the contest. Either one counts.",
+            "duration": "{minutes, plural, =0 {{hours} h} other {{hours} h {minutes} min}}",
+            "simulate": "Simulate",
+            "readings": "From the library",
+            "navigation": "Neighbouring modules",
+            "previous": "Previous module",
+            "next": "Next module"
+        }
+    },
+    "today": {
+        "title": "Today",
+        "subtitle": "Where you left off and what to do next.",
+        "continue": {
+            "eyebrow": "Continue your problem",
+            "best": "Best score: {score}",
+            "noScore": "No score yet",
+            "last": "last submission: {score}",
+            "lastEvaluating": "last submission is being evaluated",
+            "lastError": "last submission had an error",
+            "firstEyebrow": "Your first problem",
+            "firstTitle": "Your first model",
+            "firstText": "You have not submitted anything yet. Start with Problem 0: a score in 15 minutes."
+        },
+        "next": {
+            "eyebrow": "Next problem",
+            "reasonSameTagHarder": "Same topic, one step harder",
+            "reasonPath": "From your ONIA Path module",
+            "reasonRecommended": "Recommended for you",
+            "allSolved": "You solved every public problem. Impressive!"
+        },
+        "path": {
+            "eyebrow": "ONIA Path",
+            "week": "ONIA Path · week {week} of {total}",
+            "module": "Module {position}: {title}",
+            "title": "Your path to ONIA",
+            "nextStep": "Next step: {title}",
+            "untitled": "continue the module",
+            "finished": "You completed the whole Path.",
+            "startTitle": "Start your path to ONIA",
+            "startText": "Weekly modules with lessons, problems and contest simulations."
+        },
+        "streak": {
+            "eyebrow": "Your streak",
+            "none": "No streak running",
+            "days": "{count, plural, one {# day in a row} other {# days in a row}}",
+            "doneToday": "Today is done.",
+            "atRisk": "Submit a solution today to keep your streak.",
+            "start": "Submit a solution today to start a streak.",
+            "longest": "{count, plural, one {Your record: # day.} other {Your record: # days.}}",
+            "weeks": "{count, plural, one {# week in a row} other {# weeks in a row}}",
+            "doneThisWeek": "This week is done.",
+            "atRiskWeek": "Submit a solution by Sunday night to keep your streak.",
+            "startWeek": "Submit a solution this week to start a streak.",
+            "longestWeeks": "{count, plural, one {Your record: # week.} other {Your record: # weeks.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptron",
+            "NETWORK": "Network",
+            "ENSEMBLE": "Ensemble",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "Singularity"
+        },
+        "title": "Rating",
+        "description": "Updated after every rated round: it goes up when you finish above expectations and down when you finish below them.",
+        "unrated": "No rating yet",
+        "unratedHint": "Your rating appears after the first rated round you take part in.",
+        "unratedHintOther": "The rating appears after the first rated round.",
+        "current": "Current rating",
+        "peak": "Peak",
+        "contests": "{count, plural, one {# round} other {# rounds}}",
+        "nextTier": "{points} more points to {tier}.",
+        "topTier": "The highest tier.",
+        "chartLabel": "Rating after each round",
+        "history": "Latest rounds",
+        "place": "{rank} of {fieldSize}",
+        "loadError": "We couldn't load the rating.",
+        "start": "Before the first rated round"
+    },
+    "siteSwitcher": {
+        "label": "Olimpiada AI sites",
+        "onia": "ONIA site",
+        "practice": "Practice",
+        "learn": "Learn",
+        "oniaTitle": "The ONIA site",
+        "practiceTitle": "Practice on MLCompete",
+        "learnTitle": "Learn at Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Classes",
+        "title": "My classes",
+        "description": "Teachers follow their students and assign problem sets. Students join a class with the link their teacher sends.",
+        "errorLoading": "We could not load your classes.",
+        "errorLoadingClass": "We could not load this class.",
+        "backToClasses": "My classes",
+        "teaching": {
+            "title": "Classes you teach",
+            "description": "Open a class to see your students' progress, assign work and download the figures as a CSV file.",
+            "withdrawn": "Your account is no longer approved as a teacher, so these classes cannot be opened. The classes and their students are kept."
+        },
+        "create": {
+            "title": "New class",
+            "hint": "After you create it, generate a join link and send it to your students.",
+            "name": "Class name",
+            "namePlaceholder": "For example: 10 B or AI club",
+            "description": "Description (optional)",
+            "descriptionPlaceholder": "What students will find here",
+            "submit": "Create the class",
+            "nameRequired": "Give the class a name.",
+            "tooMany": "You already have 30 classes, the maximum. Delete one to create another.",
+            "notApproved": "Only teachers approved by the organizers can create classes.",
+            "error": "The class could not be created. Try again."
+        },
+        "learning": {
+            "title": "Classes you are a student in",
+            "description": "Your assignments and the class leaderboard are here.",
+            "empty": "You are not in a class yet",
+            "emptyHint": "Your teacher sends you a link. You open it, read what the teacher will be able to see, and join."
+        },
+        "becomeTeacher": {
+            "title": "Are you a teacher?",
+            "description": "Classes are created by teachers the ONIA organizers have approved. Write to us from your school address, with your platform username:"
+        },
+        "card": {
+            "teaching": "You teach",
+            "teacher": "Teacher: {name}",
+            "studentsLabel": "Students",
+            "students": "{count, plural, one {# student} other {# students}}",
+            "assignmentsLabel": "Open assignments",
+            "openAssignments": "{count, plural, =0 {no open assignments} one {# open assignment} other {# open assignments}}",
+            "open": "Open the class",
+            "openDashboard": "Open the class dashboard"
+        },
+        "detail": {
+            "teacherEyebrow": "Your class"
+        },
+        "notApproved": {
+            "title": "This class cannot be opened",
+            "description": "Your account is no longer approved as a teacher. The class and its students are kept. If this is a mistake, write to contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Students ({count})",
+            "description": "One row per student: activity, solved problems, the ONIA Path and assignments.",
+            "scope": "Only public problems count. Running rounds and private competitions do not appear here. You do not see students' email addresses or the code of their solutions.",
+            "downloadCsv": "Download CSV",
+            "downloadError": "The file could not be downloaded.",
+            "caption": "Progress of the students in this class",
+            "empty": "No students yet. Generate a join link below and send it to your class.",
+            "student": "Student",
+            "lastActivity": "Last activity",
+            "never": "No activity",
+            "submissions": "Submissions (7 / 30 days)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Solved / tried",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Season points",
+            "path": "ONIA Path",
+            "pathValue": "Week {week} of {total} · {done}/{steps} steps",
+            "pathNotStarted": "Not started",
+            "pathNotStartedSteps": "Not started · {done}/{steps} steps",
+            "assignments": "Assignments finished",
+            "assignmentsValue": "{finished} of {total}",
+            "actions": "Actions",
+            "removeLabel": "Remove from the class: {name}",
+            "removeTitle": "Remove {name} from the class?",
+            "removeDescription": "You will no longer see their progress, and the class leaves their list. Their account and solutions stay as they are. They can come back with the join link.",
+            "removeConfirm": "Remove from the class",
+            "removeError": "The student could not be removed. Try again."
+        },
+        "joinLink": {
+            "title": "Join link",
+            "description": "Students join by opening the link after they sign in. Anyone with the link can join, so send it only to your class.",
+            "active": "The class has an open join link. The link is not kept on the platform: if you lost it, generate another.",
+            "inactive": "The class has no open link. Nobody can join until you generate one.",
+            "generate": "Generate a link",
+            "replace": "Generate another link",
+            "revoke": "Close the link",
+            "newLink": "Join link",
+            "copy": "Copy",
+            "copied": "Copied",
+            "shownOnce": "The link is shown only once. Copy it now and send it to your students.",
+            "error": "That did not work. Try again.",
+            "replaceTitle": "Generate another link?",
+            "replaceDescription": "The old link will stop working. Students who already joined stay in the class.",
+            "replaceConfirm": "Generate another link",
+            "revokeTitle": "Close the join link?",
+            "revokeDescription": "Nobody will be able to join with the current link. Students who already joined stay in the class."
+        },
+        "assignments": {
+            "title": "Assignments",
+            "teacherDescription": "An assignment is a problem set with a due day. Students get a notification, and you see who has finished.",
+            "studentDescription": "The problem sets your teacher assigned, each with its due day and your progress.",
+            "emptyTeacher": "No assignments yet. Choose a problem set below.",
+            "emptyStudent": "Your teacher has not assigned anything yet.",
+            "due": "Due:",
+            "dueWas": "Was due:",
+            "problems": "{count, plural, one {# problem} other {# problems}}",
+            "completion": "Finished: {finished} of {total} · on time: {onTime}",
+            "perStudent": "See each student",
+            "studentProgress": "{solved} of {total} solved · on time: {onTime}",
+            "remove": "Delete the assignment",
+            "removeTitle": "Delete the assignment?",
+            "removeDescription": "The assignment “{title}” leaves the class. The problems and the students' solutions stay as they are.",
+            "removeError": "The assignment could not be deleted. Try again.",
+            "addTitle": "New assignment",
+            "set": "Problem set",
+            "setPlaceholder": "Choose a set",
+            "setOption": "{title} ({count, plural, one {# problem} other {# problems}})",
+            "dueDay": "Due day",
+            "note": "Message to students (optional)",
+            "notePlaceholder": "For example: start with the first two problems",
+            "addHint": "The assignment ends at 23:59, Romanian time, on the chosen day. A problem counts as solved at 100 points.",
+            "add": "Assign",
+            "chooseSet": "Choose a problem set.",
+            "dueInFuture": "Choose a due day in the future.",
+            "conflict": "This set is already assigned to the class, or the class already has 40 assignments, the maximum.",
+            "invalid": "The assignment could not be saved. Check the set and the due day, which can be at most a year away.",
+            "error": "The assignment could not be saved. Try again.",
+            "noSets": "There are no public problem sets right now.",
+            "allAssigned": "Every problem set is already assigned to this class.",
+            "ownProgress": "{solved} of {total} problems solved",
+            "openSet": "Open the set",
+            "status": {
+                "DONE_ON_TIME": "Finished on time",
+                "DONE_LATE": "Finished late",
+                "IN_PROGRESS": "In progress",
+                "NOT_STARTED": "Not started",
+                "OVERDUE": "Overdue"
+            }
+        },
+        "leaderboard": {
+            "title": "Class leaderboard",
+            "description": "Points in the {season} season on public problems, among this class's students only.",
+            "caption": "Class leaderboard for the {season} season",
+            "empty": "The leaderboard appears once the first students join.",
+            "rank": "Rank",
+            "student": "Student",
+            "solved": "Solved",
+            "points": "Points",
+            "you": "you"
+        },
+        "settings": {
+            "title": "Class settings",
+            "name": "Class name",
+            "description": "Description (optional)",
+            "nameRequired": "Give the class a name.",
+            "saved": "Saved.",
+            "error": "The changes could not be saved. Try again.",
+            "deleteTitle": "Delete the class",
+            "deleteDescription": "The class goes away with its list of students and its assignments. The students' accounts, solutions and points stay as they are.",
+            "delete": "Delete the class",
+            "deleteConfirmTitle": "Delete the class “{name}”?",
+            "deleteConfirmDescription": "This cannot be undone. Students will no longer see the class or its assignments.",
+            "deleteError": "The class could not be deleted. Try again."
+        },
+        "privacy": {
+            "title": "What your teacher sees",
+            "student": "{teacher} sees your name and username, when you were active and how many solutions you sent, the public problems you solved, your season points, your progress on the ONIA Path and your assignments. They do not see your email address, the code of your solutions or anything from running rounds. You can leave the class at any time."
+        },
+        "leave": {
+            "button": "Leave the class",
+            "title": "Leave the class “{name}”?",
+            "description": "Your teacher will no longer see your progress, and the class's assignments leave your list. Your solutions and points stay as they are. You can come back with the join link.",
+            "error": "We could not take you out of the class. Try again."
+        },
+        "join": {
+            "eyebrow": "Classes",
+            "title": "Join a class",
+            "description": "Your teacher sent you a link. Below are the class and what the teacher will be able to follow; then you decide whether to join.",
+            "loading": "Checking the link…",
+            "invitedTo": "You are invited to the class",
+            "teacher": "Teacher: {name}",
+            "students": "{count, plural, one {# student} other {# students}}",
+            "sees": {
+                "title": "Your teacher will see",
+                "name": "your name and username",
+                "activity": "when you were last active and how many solutions you sent in the last 7 and 30 days",
+                "solved": "how many public problems you solved and your season points",
+                "path": "where you are on the ONIA Path",
+                "assignments": "what you solved from the class's assignments, and whether it was on time"
+            },
+            "hidden": {
+                "title": "Your teacher does not see",
+                "email": "your email address",
+                "code": "the code and files of your solutions",
+                "rounds": "anything from running rounds or private competitions"
+            },
+            "join": "Join the class",
+            "notNow": "Not now",
+            "leaveAnytime": "You can leave the class at any time, from its page.",
+            "signInPrompt": "Sign in to join the class. The link stays valid in this tab.",
+            "signIn": "Sign in",
+            "alreadyMember": "You are already in this class.",
+            "openClass": "Open the class",
+            "ownClass": "This is your own class: send the link to your students.",
+            "openDashboard": "Open the class dashboard",
+            "full": "The class is full: it already has 150 students. Tell your teacher.",
+            "profileNeeded": "Complete your platform profile first, then open the link again.",
+            "error": "We could not add you to the class. Try again.",
+            "toMyClasses": "My classes",
+            "missing": {
+                "title": "The join link is missing",
+                "description": "Open the link exactly as your teacher sent it. If you copied it by hand, check that it is complete."
+            },
+            "invalid": {
+                "title": "This link is no longer valid",
+                "description": "Your teacher closed or replaced this link. Ask them for the new one."
+            },
+            "failed": {
+                "title": "We could not check the link",
+                "description": "Check your internet connection and open the link again."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Theory",
+        "title": "Theory trainer",
+        "description": "Short questions on the topics the IOAI syllabus asks for in theory, each with an explanation. Five a day is enough to keep them fresh.",
+        "backToTrainer": "Theory trainer",
+        "backHome": "Home page",
+        "topicsTitle": "The IOAI syllabus, by topic",
+        "topicsDescription": "How you stand on each topic, by your latest answer to each question.",
+        "syllabus": "Official IOAI syllabus (PDF)",
+        "syllabusIntro": "The questions follow the topics marked “Theory” or “Both” in the syllabus of the International Olympiad in Artificial Intelligence.",
+        "opensInNewTab": "(opens in a new tab)",
+        "answeredOf": "{answered} of {total} questions",
+        "correctOf": "{correct} of {answered} correct",
+        "notAnswered": "Nothing yet",
+        "points": "{count, plural, one {# point} other {# points}}",
+        "signedOut": {
+            "title": "Sign in to practise",
+            "description": "The platform remembers your answers, brings your mistakes back and counts your days in a row.",
+            "signIn": "Sign in"
+        },
+        "how": {
+            "title": "How it works",
+            "daily": {
+                "title": "Daily quiz",
+                "description": "Five new questions every day, from different sections of the syllabus. You see the explanation after each answer."
+            },
+            "review": {
+                "title": "Your mistakes",
+                "description": "Questions you got wrong come back until you get them right, so you repeat exactly what you do not know yet."
+            },
+            "simulation": {
+                "title": "Simulation",
+                "description": "15 questions in 45 minutes, from all five sections. The right answers show at the end, as in a real paper."
+            }
+        },
+        "soon": {
+            "title": "The theory trainer opens soon",
+            "description": "The ONIA team is checking the questions now. Come back in a few days."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Classical machine learning",
+            "NEURAL_NETWORKS": "Neural networks and deep learning",
+            "COMPUTER_VISION": "Computer vision",
+            "NLP_AUDIO": "Language processing and audio",
+            "REINFORCEMENT_LEARNING": "Reinforcement learning"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Linear regression",
+            "LOGISTIC_REGRESSION": "Logistic regression",
+            "REGULARIZATION": "L1 and L2 regularization",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Decision trees",
+            "SVM": "SVM",
+            "KMEANS": "K-Means",
+            "PCA": "PCA",
+            "EVALUATION_METRICS": "Evaluation metrics",
+            "UNDERFITTING_OVERFITTING": "Underfitting and overfitting",
+            "CONFUSION_MATRIX_ROC": "Confusion matrix and ROC curve",
+            "PERCEPTRON": "Perceptron",
+            "GRADIENT_DESCENT": "Gradient descent",
+            "BACKPROPAGATION": "Backpropagation",
+            "ACTIVATION_FUNCTIONS": "Activation functions",
+            "LOSS_FUNCTIONS": "Loss functions",
+            "MLP": "MLP",
+            "EMBEDDINGS": "Embeddings",
+            "POOLING": "Pooling",
+            "ATTENTION": "The attention mechanism",
+            "TRANSFORMERS": "Transformers",
+            "SGD_MINIBATCH": "SGD and mini-batches",
+            "CONVOLUTIONAL_LAYERS": "Convolutional layers",
+            "PRETRAINED_TEXT_ENCODERS": "Pre-trained text encoders",
+            "LANGUAGE_MODELING": "Language modelling",
+            "AGENT_ENVIRONMENT_LOOP": "The agent–environment loop",
+            "POLICIES_RETURNS_DISCOUNT": "Policies, returns and discounting",
+            "VALUE_FUNCTIONS": "The value functions V and Q"
+        },
+        "kinds": {
+            "DAILY": "Daily quiz",
+            "REVIEW": "Review of mistakes",
+            "SIMULATION": "Theory simulation"
+        },
+        "daily": {
+            "eyebrow": "Daily quiz",
+            "title": "{total} questions for today",
+            "resumeTitle": "You answered {answered} of {total}",
+            "doneTitle": "Done for today: {correct} of {total} correct",
+            "description": "It takes about five minutes. You see the explanation after each answer.",
+            "doneDescription": "Five more questions wait for you tomorrow. Until then you can go over your mistakes.",
+            "start": "Start the quiz",
+            "resume": "Continue the quiz",
+            "review": "See today's answers"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {No days in a row yet} one {One day in a row} other {# days in a row}}",
+            "keep": "Do today's quiz to keep your streak.",
+            "longest": "Your longest streak: {count, plural, one {one day} other {# days}}.",
+            "best": "This is your longest streak.",
+            "none": "Your streak starts with the first quiz you finish."
+        },
+        "mistakes": {
+            "title": "Your mistakes",
+            "description": "{count, plural, one {One question whose latest answer was wrong.} other {# questions whose latest answer was wrong.}} You go over them five at a time.",
+            "none": "No mistakes to go over. Questions you get wrong appear here.",
+            "start": "Go over your mistakes"
+        },
+        "simulation": {
+            "title": "Theory simulation",
+            "description": "{questions} questions in {minutes} minutes, from every section of the syllabus. The right answers show at the end.",
+            "unavailable": "Simulations open once at least {questions} questions are published.",
+            "start": "Start a simulation",
+            "resume": "Continue the simulation",
+            "recent": "Latest simulations",
+            "score": "{score} of {max} points",
+            "timeLeft": "Time left",
+            "answered": "{answered}/{total} answered",
+            "handIn": "Hand in",
+            "handInTitle": "Hand in your paper?",
+            "handInDescription": "You answered every question. After handing in you cannot change your answers.",
+            "handInUnanswered": "{count, plural, one {One question has no answer} other {# questions have no answer}}. After handing in you cannot change your answers.",
+            "navigator": "The simulation's questions",
+            "questionAnswered": "Question {number}, answered",
+            "questionOpen": "Question {number}, not answered",
+            "previous": "Back",
+            "next": "Next",
+            "saving": "Saving…",
+            "saved": "Answer saved. You can change it until you hand in.",
+            "minutesLeft": "{minutes, plural, one {One minute left} other {# minutes left}}.",
+            "rules": "Answers are saved as you pick them and can be changed until you hand in. The clock keeps running if you close the page, and the paper hands itself in at the end."
+        },
+        "player": {
+            "progress": "The questions of this session",
+            "questionOf": "Question {number} of {total}",
+            "step": {
+                "current": "Question {number}, in progress",
+                "upcoming": "Question {number}, coming up",
+                "correct": "Question {number}, right answer",
+                "wrong": "Question {number}, wrong answer"
+            },
+            "pick": "Pick an option.",
+            "final": "The answer cannot be changed after you check it.",
+            "check": "Check",
+            "correct": "Correct!",
+            "wrong": "Wrong. The right answer is option {letter}.",
+            "next": "Next question",
+            "seeResults": "See the result"
+        },
+        "question": {
+            "optionLetter": "Option {letter}:",
+            "explanation": "Explanation",
+            "correctAnswer": "The right answer",
+            "yourAnswerCorrect": "Your answer, right",
+            "yourAnswerWrong": "Your answer, wrong"
+        },
+        "results": {
+            "title": "{correct} of {total} correct",
+            "points": "{score} of {max} points",
+            "time": "{minutes, plural, one {handed in after one minute} other {handed in after # minutes}}",
+            "perfect": "No wrong answers. Well done!",
+            "mistakesHint": "The questions you got wrong are now under “Your mistakes”: you can go over them from the trainer.",
+            "reviewHint": "Questions you got wrong again stay under “Your mistakes”.",
+            "skippedHint": "Questions without an answer do not go under “Your mistakes”. You may meet them again in daily quizzes and other simulations.",
+            "back": "Back to the trainer",
+            "reviewTitle": "The questions, one by one",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Right answer",
+                "wrong": "Wrong answer",
+                "skipped": "No answer"
+            }
+        },
+        "errors": {
+            "load": "We could not load the theory trainer.",
+            "session": "We could not load this session.",
+            "start": "The session could not be started. Try again.",
+            "notEnough": "There are not enough published questions for this right now.",
+            "answer": "The answer could not be saved. Check your internet connection and try again.",
+            "finish": "The paper could not be handed in. Try again.",
+            "closed": "The theory trainer is closed until the round that runs in competition mode ends. It returns once the round is over."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "The lessons you finished at Academia AI. Only you see them. They bring no XP and do not count in rankings.",
+        "unavailable": "Your Academia AI progress cannot be read right now. Try again later.",
+        "empty": "You have not finished a lesson at Academia AI yet. The lessons explain the ideas behind the problems here.",
+        "lessons": "Lessons finished",
+        "coursesFinished": "Courses finished",
+        "lastLesson": "Latest lesson",
+        "courseProgress": "{done} of {total} lessons",
+        "courseFinished": "{total, plural, one {one lesson, course finished} other {# lessons, course finished}}",
+        "titlesUnavailable": "The list of courses cannot be read from Academia AI right now. The number of lessons above is up to date.",
+        "continue": "Continue at Academia AI",
+        "start": "Start at Academia AI"
     }
 }

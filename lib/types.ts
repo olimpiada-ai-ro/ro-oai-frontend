@@ -1,4 +1,6 @@
 import type { IdentityPresentation } from '@/lib/identity-presentation';
+import type { SkillTag } from '@/lib/skill-tags';
+import type { RatingTier } from '@/lib/rating';
 
 export type Page<T> = {
     content: T[];
@@ -28,20 +30,71 @@ export type Category = {
 export type Difficulty = 'Easy' | 'Medium' | 'Hard';
 
 /**
- * Attempted status filter options
+ * A student's progress on a problem, computed by the backend from their best score
+ * (task T-08). Solved means the full 100 points.
  */
-export type AttemptedStatus = 'attempted' | 'unattempted' | null;
+export type ProblemProgressStatus = 'SOLVED' | 'IMPROVABLE' | 'ATTEMPTED' | 'UNATTEMPTED';
+
+/** Values of the catalog's status filter, in display order. */
+export const PROBLEM_STATUS_FILTERS = ['solved', 'improvable', 'attempted', 'unattempted'] as const;
+
+/** The catalog's status filter; null shows every problem. */
+export type ProblemStatusFilter = (typeof PROBLEM_STATUS_FILTERS)[number] | null;
+
+/** Where a competition's problems come from, in display order (task T-08). */
+export const PROBLEM_SOURCES = [
+    'ONIA_LOCAL',
+    'ONIA_COUNTY',
+    'ONIA_NATIONAL',
+    'LOT',
+    'IOAI',
+] as const;
+
+export type ProblemSource = (typeof PROBLEM_SOURCES)[number];
+
+/** Catalog orders, in display order (task T-08). */
+export const PROBLEM_SORTS = [
+    'recommended',
+    'easiest',
+    'mostSolved',
+    'newest',
+    'unattempted',
+] as const;
+
+export type ProblemSort = (typeof PROBLEM_SORTS)[number];
+
+/** Solve statistics of a public problem (task T-09). */
+export type ProblemStats = {
+    attemptedCount: number;
+    /** Students whose best score is the full 100 points. */
+    solvedCount: number;
+    /** Median minutes to reach 100 points; null until enough solves are timed. */
+    typicalSolveMinutes: number | null;
+};
+
+/** A removable catalog filter. */
+export type ProblemFilterType =
+    | 'search'
+    | 'difficulty'
+    | 'category'
+    | 'competition'
+    | 'source'
+    | 'tag'
+    | 'status';
 
 /**
  * Filter state for problems page
- * Used for search, difficulty, category, competition, and attempted status filtering
+ * Used for search, difficulty, category, competition, source and status filtering
  */
 export type ProblemFilters = {
     search: string;
     difficulty: Difficulty[];
     categoryIds: number[];
     competitionIds: number[];
-    attemptedStatus: AttemptedStatus;
+    sources: ProblemSource[];
+    /** Skill tags (task T-28): any tag of a group, and every chosen group. */
+    tags: SkillTag[];
+    status: ProblemStatusFilter;
 };
 
 /**
@@ -103,6 +156,12 @@ export type Problem = {
     authors?: ProblemAuthor[];
     previewImage?: ProblemPreviewImage | null;
     lastAttemptedScore: number | null;
+    /** Solve statistics; set on catalog and problem set entries of public problems. */
+    stats?: ProblemStats | null;
+    /** The signed-in student's progress; set on catalog and problem set entries. */
+    progressStatus?: ProblemProgressStatus;
+    /** Skill tags (task T-28), in the taxonomy's order. */
+    skillTags?: SkillTag[];
     topScore?: number;
     partialTopScore: number;
     datasetUrl?: string;
@@ -119,6 +178,15 @@ export type Problem = {
     competitionStartTime?: string;
     competitionEndTime?: string;
     maxSubmissionsPerCompetition?: number;
+    /**
+     * The student's submissions in the running round, counted as the limit is enforced
+     * (task R-09). Null unless the student takes part in the problem's running round.
+     */
+    submissionsUsed?: number | null;
+    /** How many more the round's limit allows; null outside a running round. */
+    submissionsLeft?: number | null;
+    /** When the round stops taking submissions, five minutes before its end; null outside one. */
+    submissionsCloseAt?: string | null;
     selectedSubmissionIds: number[];
     metricPreference: 'SMALLER_IS_BETTER' | 'BIGGER_IS_BETTER' | 'FASTER_SUBMISSION_IS_BETTER';
     // Categories for filtering (optional for backward compatibility)
@@ -244,6 +312,9 @@ export type GenericLeaderboardEntry = {
     level?: number; // User's level (1-50)
     tier?: string; // User's level tier (NOVICE, APPRENTICE, EXPERT, MASTER, LEGEND)
     identityPresentation?: IdentityPresentation | null;
+    /** The rating from rated rounds (task T-11), null before the first one. */
+    rating?: number | null;
+    ratingTier?: RatingTier | null;
 };
 
 export type CompetitionType = 'CLASSIC' | 'CASUAL' | 'HYBRID';
@@ -381,7 +452,16 @@ export type NotificationType =
     | 'MEMBERSHIP_DECLINED'
     | 'INSTITUTION_UNASSIGNED'
     | 'NEW_ACHIEVEMENT'
-    | 'NEW_MODERATION';
+    | 'NEW_MODERATION'
+    | 'COMPETITION_REMINDER'
+    | 'PROBLEM_SET_PUBLISHED'
+    | 'EDITORIAL_PUBLISHED'
+    | 'STREAK_AT_RISK'
+    | 'CLASS_ASSIGNMENT'
+    /** A round's recap for a participant (task R-06); leads to the competition. */
+    | 'COMPETITION_RECAP'
+    /** An editorial to write after a round (task R-06); leads to the writing desk. */
+    | 'EDITORIAL_TASK';
 
 export type Notification = {
     id: number;
@@ -391,6 +471,8 @@ export type Notification = {
     message: string;
     relatedEntityType: string | null;
     relatedEntityId: number | null;
+    /** Where the notification leads, a path within the site (task T-13). */
+    link?: string | null;
     isRead: boolean;
     createdAt: string;
     readAt: string | null;
@@ -420,6 +502,23 @@ export type UserProfile = {
     identityPresentation?: IdentityPresentation | null;
 };
 
+/** Which address a user shows on their profile once email visibility is on. */
+export type EmailVisibilitySource = 'ACCOUNT' | 'CUSTOM';
+
+/** The owner's email visibility setting (`GET /profile/settings`, owner only). */
+export type EmailVisibility = {
+    enabled: boolean;
+    /** When the user turned it on (their consent). */
+    enabledAt: string | null;
+    source: EmailVisibilitySource | null;
+    /** The other address, when source is CUSTOM. */
+    customEmail: string | null;
+    customEmailVerified: boolean;
+    verificationSentAt: string | null;
+    /** The address other people see now, or null. */
+    shownEmail: string | null;
+};
+
 export type UserProfileSettingsResponse = {
     userId: string;
     avatar?: string | null;
@@ -441,6 +540,8 @@ export type UserProfileSettingsResponse = {
     language?: string;
     consentGeneralAnouncements?: boolean;
     consentOlympiadAnouncements?: boolean;
+    /** Present only in the owner's own settings. */
+    emailVisibility?: EmailVisibility | null;
 };
 
 export type UserProfileSettingsUpdateRequest = {
@@ -453,7 +554,7 @@ export type UserProfileSettingsUpdateRequest = {
     website?: string;
     github?: string;
     bio?: string;
-    countryCode?: string | null | undefined; // User can set/clear their country
+    countryCode?: string | null | undefined; // Omitted or null leaves it unchanged; '' clears it
     isPublic?: boolean;
     visibleInLeaderboards?: boolean;
     publicSubmissionHistory?: boolean;
@@ -616,6 +717,8 @@ export type MembershipRequest = {
     requestedAt: Date;
     processedAt?: Date;
     processedBy?: string;
+    /** Public handle of the moderator who processed the request (never an email). */
+    processedByUsername?: string | null;
     notes?: string;
 };
 

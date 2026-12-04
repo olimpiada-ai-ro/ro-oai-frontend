@@ -1,4 +1,16 @@
 {
+    "publicEmailVerify": {
+        "title": "Confirmă adresa de contact",
+        "verifying": "Confirmăm adresa...",
+        "success": "Adresa a fost confirmată. Acum apare pe profilul {username}.",
+        "successNoUser": "Adresa a fost confirmată. Acum apare pe profil.",
+        "expired": "Linkul de confirmare a expirat. Titularul contului poate trimite unul nou din setări.",
+        "invalid": "Linkul de confirmare nu este valid sau a fost deja folosit.",
+        "missingToken": "Linkului îi lipsește codul de confirmare.",
+        "error": "Ceva nu a mers. Încearcă mai târziu.",
+        "goToSettings": "Mergi la setări",
+        "goHome": "Mergi la pagina principală"
+    },
     "seo": {
         "home": {
             "title": "Pregătire pentru ONIA 2027 | MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Realizări - MLCompete",
             "description": "Obține realizări rezolvând probleme și participând la competiții. Afișează-ți realizările și urmărește-ți progresul."
+        },
+        "path": {
+            "title": "Drumul ONIA – pregătire pentru olimpiada de IA",
+            "description": "Pregătire pentru ONIA în module săptămânale: lecții în Academia AI, probleme de concurs și simulări ale rundelor. Progresul tău rămâne salvat."
+        },
+        "theory": {
+            "title": "Antrenor de teorie IA – quiz zilnic | MLCompete",
+            "description": "Întrebări de teorie pe programa IOAI: quiz zilnic de cinci întrebări, recapitularea greșelilor și simulări cronometrate, fiecare cu explicație."
         }
     },
     "common": {
@@ -61,7 +81,7 @@
         "myProblemProposals": "Propunerile mele de probleme",
         "myCompetitions": "Competițiile organizate de mine",
         "achievements": "Realizări",
-        "roadmap": "Plan de Învățare",
+        "roadmap": "Drumul ONIA",
         "profile": "Profil",
         "settings": "Setări",
         "myQuestions": "Întrebările mele",
@@ -69,7 +89,9 @@
         "logout": "Deconectare",
         "login": "Autentificare",
         "learn": "Învață",
-        "createAccount": "Creează cont"
+        "createAccount": "Creează cont",
+        "theory": "Teorie",
+        "myClasses": "Clasele mele"
     },
     "articles": {
         "metaTitle": "Articole și editoriale - MLCompete",
@@ -490,12 +512,12 @@
     "learningMaterials": {
         "badge": "Nou",
         "title": "Materiale noi de învățare",
-        "description": "Am adăugat un plan complet de învățare cu resurse, tutoriale și ghiduri pentru a te pregăti pentru competițiile de machine learning.",
-        "feature1Title": "Plan structurat de învățare",
-        "feature1Description": "Urmează pași clari și progresivi pentru a stăpâni conceptele de ML.",
+        "description": "Drumul ONIA: module săptămânale cu lecții în Academia AI, probleme pe platformă și simulări ale rundelor reale. Platforma ține minte unde ai rămas.",
+        "feature1Title": "Module săptămânale",
+        "feature1Description": "Fiecare modul: lecții, două-trei probleme și o simulare de verificare.",
         "feature2Title": "Resurse atent selectate",
         "feature2Description": "Accesează materiale de calitate pentru fiecare nivel de experiență.",
-        "ctaButton": "Explorează planul de învățare",
+        "ctaButton": "Deschide Drumul ONIA",
         "secondaryButton": "Vezi Problemele"
     },
     "notifications": {
@@ -552,6 +574,28 @@
         "topScore": "Top",
         "lastScore": "Ultima",
         "yourBest": "Maximul tău",
+        "stats": {
+            "label": "Statistici de rezolvare",
+            "attempted": "{count, plural, one {# a încercat} other {# au încercat}}",
+            "solved": "{count, plural, one {# a rezolvat} other {# au rezolvat}}",
+            "noAttempts": "Nimeni nu a încercat-o încă",
+            "typical": "~{time}",
+            "typicalLabel": "Timp tipic până la 100 de puncte: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} h",
+            "hoursMinutes": "{hours} h {minutes} min",
+            "attemptedTitle": "Au încercat",
+            "solvedTitle": "Au rezolvat (100 de puncte)",
+            "typicalTitle": "Timp tipic",
+            "typicalUnknown": "Încă prea puține rezolvări cronometrate",
+            "typicalHelp": "Mediana timpului până la 100 de puncte, de la descărcarea datelor, deschiderea în Colab sau începutul probei."
+        },
+        "progressStatus": {
+            "SOLVED": "Rezolvată",
+            "IMPROVABLE": "De îmbunătățit",
+            "ATTEMPTED": "Încercată",
+            "UNATTEMPTED": "Neîncercată"
+        },
         "submissions": "Trimiteri",
         "solved": "rezolvate",
         "average": "medie",
@@ -583,6 +627,17 @@
         "actions": "Acțiuni",
         "details": "Detalii",
         "evaluating": "Se evaluează...",
+        "queue": {
+            "position": "Locul {position} în coadă",
+            "positionWithWait": "Locul {position} în coadă · {wait}",
+            "newSubmission": "Coada de evaluare: {wait}",
+            "newSubmissionWaiting": "Coada de evaluare: {count, plural, one {o trimitere în așteptare} few {# trimiteri în așteptare} other {# de trimiteri în așteptare}}",
+            "wait": {
+                "seconds": "aproximativ {count, plural, one {o secundă} few {# secunde} other {# de secunde}}",
+                "minutes": "aproximativ {count, plural, one {un minut} few {# minute} other {# de minute}}",
+                "overHour": "peste o oră"
+            }
+        },
         "files": "Fișiere",
         "downloadFiles": "Descarcă fișierele problemei",
         "colab": {
@@ -635,6 +690,10 @@
         },
         "submitSolution": "Trimite soluția",
         "submitSolutionsRemaining": "Trimiteri rămase {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Trimiterile se închid la {time}, ora României.",
+            "closed": "Trimiterile s-au închis la {time}, ora României. În ultimele cinci minute ale rundei nu se mai primesc soluții."
+        },
         "submitSolutionDesc": "Încarcă manual fișierul de rezultat. Poți atașa și codul sursă.",
         "submitSolutionAndSourceCodeDesc": "Încarcă manual fișierul de rezultat și codul sursă.",
         "submissionFile": "Fișier trimitere",
@@ -668,7 +727,7 @@
                 "raggedRow": "Rândul {row} are {actual} valori în loc de {expected}.",
                 "missingIdColumn": "Lipsește coloana „{column}” cu ID-urile.",
                 "duplicateIds": "ID-ul {id} apare de mai multe ori.",
-                "rowCount": "Fișierul are {actual, plural, one {un rând} few {# rânduri} other {# de rânduri}} cu predicții, dar problema așteaptă {expected}.",
+                "rowCount": "Fișierul are {actual, plural, one {un rând} few {# rânduri} other {# de rânduri}} cu predicții, dar problema așteaptă {expected, number}.",
                 "missingIds": "{count, plural, one {Lipsește un ID} few {Lipsesc # ID-uri} other {Lipsesc # de ID-uri}} din setul de test, de exemplu {examples}.",
                 "unknownIds": "{count, plural, one {Un ID nu este} few {# ID-uri nu sunt} other {# de ID-uri nu sunt}} în setul de test, de exemplu {examples}. Ai prezis pentru train.csv?",
                 "emptyValues": "{count, plural, one {O valoare lipsește} few {# valori lipsesc} other {# de valori lipsesc}} (prima pe rândul {row}).",
@@ -782,6 +841,22 @@
             "noDataDescription": "Nu există încă țări cu participanți",
             "errorTitle": "Eroare la încărcarea clasamentului",
             "errorMessage": "Nu s-a putut încărca clasamentul țărilor. Vă rugăm încercați din nou."
+        },
+        "rating": "Rating",
+        "sortByRating": "Ordonează după rating",
+        "sortByScore": "Ordonează după scor",
+        "scope": {
+            "ariaLabel": "Perioada clasamentului",
+            "all": "Din totdeauna",
+            "season": "Sezonul {season}",
+            "seasonHint": "Punctele câștigate de la 1 septembrie, cu aceleași reguli ca în clasamentul general."
+        },
+        "seasonSection": {
+            "title": "Clasamentul sezonului {season}",
+            "institutionDescription": "Elevii acestei școli, după punctele câștigate de la 1 septembrie.",
+            "countyDescription": "Elevii din acest județ, după punctele câștigate de la 1 septembrie.",
+            "empty": "Nimeni de aici nu are încă puncte în acest sezon.",
+            "error": "Nu am putut încărca clasamentul sezonului."
         }
     },
     "settings": {
@@ -821,6 +896,58 @@
         "publicEmailDesc": "Fă email-ul tău vizibil pentru alți utilizatori",
         "publicName": "Nume public",
         "publicNameDesc": "Fă prenumele și numele de familie vizibile pentru alți utilizatori",
+        "practice": {
+            "title": "Ritmul tău de exersare",
+            "description": "Un rezumat pe email o dată pe săptămână, rezumatul de după fiecare rundă și seria pe care o urmărești în panoul Astăzi.",
+            "loading": "Se încarcă…",
+            "loadError": "Nu am putut încărca preferințele. Reîncarcă pagina.",
+            "digestLabel": "Rezumatul săptămânal pe email",
+            "digestDescription": "Duminică după-amiaza: problemele noi, rundele din următoarele două săptămâni și progresul tău. Îl poți opri oricând, de aici sau din linkul din email.",
+            "digestUnavailable": "Rezumatul săptămânal nu este disponibil momentan.",
+            "digestUnder16": "Dacă ai sub 16 ani, activează-l doar cu acordul unui părinte.",
+            "recapLabel": "Rezumat pe e-mail după fiecare rundă",
+            "recapDescription": "După ce rezultatele unei runde la care ai participat devin finale, primești un e-mail cu locul și scorul tău, schimbarea de rating și linkuri către pagina rundei, cu clasamentul final și problemele. Îl poți opri oricând, de aici sau din linkul din e-mail.",
+            "streakLabel": "Cum se numără seria",
+            "streakDescription": "Zilele la rând cu cel puțin o trimitere evaluată, sau săptămânile la rând, de luni până duminică, cu cel puțin una.",
+            "streak": {
+                "DAILY": {
+                    "label": "Zilnică",
+                    "hint": "O trimitere în fiecare zi"
+                },
+                "WEEKLY": {
+                    "label": "Săptămânală",
+                    "hint": "O problemă pe săptămână"
+                }
+            },
+            "saving": "Se salvează…",
+            "saved": "Salvat.",
+            "saveError": "Nu am putut salva. Încearcă din nou."
+        },
+        "emailVisibility": {
+            "title": "Emailul pe profil",
+            "description": "Emailul tău este ascuns implicit pentru ceilalți utilizatori. Activează opțiunea doar dacă vrei ca cei care îți deschid profilul să vadă o adresă de contact.",
+            "switchLabel": "Afișează o adresă de email pe profilul meu",
+            "switchDescription": "Dezactivată implicit. O poți opri oricând.",
+            "chooseLabel": "Ce adresă să vadă ceilalți?",
+            "accountOption": "Emailul contului meu",
+            "accountOptionHint": "Adresa cu care te autentifici: {email}",
+            "customOption": "Altă adresă",
+            "customLabel": "Adresă de contact",
+            "customPlaceholder": "contact@exemplu.ro",
+            "customOptionHint": "Trimitem un link de confirmare la această adresă. Adresa apare doar după ce este confirmată din acea căsuță de email.",
+            "invalidAddress": "Introdu o adresă de email validă, de cel mult 254 de caractere.",
+            "save": "Salvează vizibilitatea emailului",
+            "saving": "Se salvează...",
+            "saved": "Salvat",
+            "statusHidden": "Ascuns. Ceilalți utilizatori nu văd niciun email pe profilul tău.",
+            "statusShown": "Vizibil pe profilul tău: {email}",
+            "statusPending": "Așteaptă confirmarea. Am trimis un link la {email}; nu se afișează nimic până la confirmare.",
+            "enabledSince": "Activat din {date}",
+            "resend": "Trimite din nou linkul",
+            "resent": "Am trimis un nou link de confirmare.",
+            "tooSoon": "Așteaptă un minut înainte să trimiți alt email.",
+            "saveError": "Nu am putut salva vizibilitatea emailului. Încearcă din nou."
+        },
         "consentGeneralAnouncements": "Anunțuri Generale",
         "consentGeneralAnouncementsDesc": "Primește notificări prin email pentru anunțuri generale ale platformei",
         "consentOlympiadAnouncements": "Anunțuri Olimpiadă",
@@ -894,6 +1021,26 @@
         "accessDisabled": "Acces dezactivat",
         "accessDisabledDesc": "Accesul tău la {competition} a fost dezactivat.",
         "accessDisabledMessage": "{name}, contul tău este marcat ca dezactivat pentru această competiție. Dacă crezi că este o eroare, contactează organizatorii.",
+        "unsubscribe": {
+            "title": "Dezabonare",
+            "description": "Confirmă că nu mai vrei să primești aceste emailuri.",
+            "question": "Nu mai vrei să primești {topic}?",
+            "questionUnknown": "Nu mai vrei să primești aceste emailuri?",
+            "topic": {
+                "DIGEST": "rezumatul săptămânal",
+                "GENERAL": "anunțurile generale MLCompete",
+                "OLYMPIAD": "anunțurile despre olimpiadă",
+                "RECAP": "rezumatele de după runde",
+                "ALL": "emailurile de informare MLCompete"
+            },
+            "serviceNote": "Vei primi în continuare emailurile despre contul tău și memento-urile rundelor la care te-ai înscris.",
+            "confirm": "Da, dezabonează-mă",
+            "working": "Se dezabonează…",
+            "keep": "Nu, păstrează-le",
+            "invalid": "Linkul nu mai este valabil: poate a expirat sau a fost copiat incomplet. Poți opri emailurile din setări, după ce te autentifici.",
+            "error": "Nu am putut finaliza dezabonarea. Încearcă din nou peste câteva minute.",
+            "settings": "Mergi la setări"
+        },
         "unsubscribeSuccess": {
             "title": "Dezabonare reușită",
             "description": "Te-ai dezabonat cu succes de la lista noastră de corespondență.",
@@ -1288,6 +1435,7 @@
             "leaveSuccess": "Ai părăsit competiția cu succes",
             "leaveFailed": "Nu s-a putut părăsi competiția. Te rugăm să încerci din nou.",
             "shareCompetition": "Distribuie competiția",
+            "addToCalendar": "Adaugă în calendar",
             "linkCopied": "Link-ul competiției a fost copiat",
             "copyFailed": "Nu s-a putut copia link-ul",
             "dnsBlocking": {
@@ -1372,6 +1520,26 @@
             "viewAll": "Vezi toate competițiile"
         }
     },
+    "competitionMode": {
+        "title": "Ești într-o rundă în mod competiție",
+        "badge": "În desfășurare",
+        "description": "Până la sfârșitul rundei, exersarea este închisă pentru tine, pentru că participi la o rundă care se desfășoară în mod competiție. După ce runda se încheie, totul redevine disponibil.",
+        "closedLabel": "Închise pentru tine până atunci",
+        "closed": {
+            "problems": "Probleme",
+            "path": "Drumul ONIA",
+            "theory": "Teorie",
+            "editorials": "Editoriale",
+            "articles": "Articole"
+        },
+        "open": "Runda ta și pagina de competiții rămân deschise.",
+        "visitor": {
+            "title": "Platforma este în mod competiție",
+            "description": "Se desfășoară o rundă în mod competiție, iar până la sfârșitul ei exersarea este închisă. După ce runda se încheie, totul redevine disponibil.",
+            "closedLabel": "Închise până atunci",
+            "open": "Pagina de competiții rămâne deschisă."
+        }
+    },
     "competitionSeries": {
         "eyebrow": "Serie de competiții",
         "metadataDescription": "Urmărește toate etapele și rezultatele din {name}.",
@@ -1434,8 +1602,8 @@
         "cancel": "Anulează"
     },
     "roadmap": {
-        "title": "Plan de învățare",
-        "description": "Urmează un parcurs clar pentru a te pregăti pentru competițiile de învățare automată.",
+        "title": "Drumul spre ONIA",
+        "description": "Un document din biblioteca Drumului ONIA: programa, cursuri, tutoriale, editoriale și materialele lotului.",
         "lessonDescription": "Lecție din planul de învățare MLCompete pentru Olimpiada de Inteligență Artificială.",
         "lessonKeywords": "învățare automată, inteligență artificială, olimpiada de inteligență artificială, ONIA, plan de învățare"
     },
@@ -1781,6 +1949,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Primii Pași",
+            "FIRST_UPSOLVE": "A doua șansă",
+            "FIRST_EDITORIAL_READ": "Învăț de la cei mai buni",
+            "FIRST_SIMULATION": "Repetiție generală",
             "SOLVE_10": "La Început de Drum",
             "SOLVE_50": "Vânător de Probleme",
             "SOLVE_100": "Clubul Centenarilor",
@@ -1813,10 +1984,14 @@
             "ARTICLE_AUTHOR_10": "Constructor de Cunoaștere",
             "ARTICLE_AUTHOR_25": "Savant al Comunității",
             "FIRST_EDITORIAL": "Clarificator de Probleme",
-            "EDITORIAL_AUTHOR_10": "Mentor Editorial"
+            "EDITORIAL_AUTHOR_10": "Mentor Editorial",
+            "THEORY_STREAK_7": "O săptămână de teorie"
         },
         "descriptions": {
             "FIRST_SOLVE": "Rezolvă prima ta problemă",
+            "FIRST_UPSOLVE": "Rezolvă o problemă dintr-o rundă după ce runda s-a încheiat",
+            "FIRST_EDITORIAL_READ": "Citește primul tău editorial",
+            "FIRST_SIMULATION": "Termină o simulare a unei runde trecute, cu cel puțin o trimitere",
             "SOLVE_10": "Rezolvă 10 probleme",
             "SOLVE_50": "Rezolvă 50 de probleme",
             "SOLVE_100": "Rezolvă 100 de probleme",
@@ -1849,7 +2024,8 @@
             "ARTICLE_AUTHOR_10": "Fii creditat la 10 articole publicate",
             "ARTICLE_AUTHOR_25": "Fii creditat la 25 de articole publicate",
             "FIRST_EDITORIAL": "Fii creditat la primul tău editorial de problemă publicat",
-            "EDITORIAL_AUTHOR_10": "Fii creditat la 10 editoriale de problemă publicate"
+            "EDITORIAL_AUTHOR_10": "Fii creditat la 10 editoriale de problemă publicate",
+            "THEORY_STREAK_7": "Termină quiz-ul zilnic de teorie 7 zile la rând"
         },
         "categories": {
             "PROBLEM_SOLVING": "Rezolvare Probleme",
@@ -1941,7 +2117,33 @@
         "noResultsDescription": "Încearcă să ajustezi filtrele sau căutarea",
         "resultsCount": "{count, plural, =0 {Nicio problemă} =1 {1 problemă} other {# probleme}}",
         "problemsCount": "{count, plural, =1 {problemă} other {probleme}}",
-        "applyingFilters": "Se aplică filtrele..."
+        "applyingFilters": "Se aplică filtrele...",
+        "status": "Stare",
+        "statusOptions": {
+            "all": "Toate problemele",
+            "solved": "Rezolvate",
+            "improvable": "De îmbunătățit",
+            "attempted": "Încercate, fără punctaj",
+            "unattempted": "Neîncercate"
+        },
+        "statusHint": "Rezolvată înseamnă 100 de puncte. De îmbunătățit: ai un punctaj sub 100.",
+        "sources": "Sursă",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – etapa locală",
+            "ONIA_COUNTY": "ONIA – etapa județeană",
+            "ONIA_NATIONAL": "ONIA – etapa națională",
+            "LOT": "Lot",
+            "IOAI": "IOAI"
+        },
+        "sort": "Ordonare",
+        "sortOptions": {
+            "recommended": "Recomandate",
+            "easiest": "Cele mai ușoare",
+            "mostSolved": "Cele mai rezolvate",
+            "newest": "Cele mai noi",
+            "unattempted": "Neîncercate întâi"
+        },
+        "skillTags": "Abilități"
     },
     "requiredFields": {
         "title": "Câmpuri Obligatorii Lipsă",
@@ -2398,7 +2600,8 @@
                 "title": "Creditarea publică a autorului",
                 "help": "Acest format exact de prenume și nume este afișat dacă propunerea este aprobată. Poți credita autorul original al problemei.",
                 "firstName": "Prenume",
-                "lastName": "Nume"
+                "lastName": "Nume",
+                "noEmail": "Numele autorului este public. Folosește un nume, nu o adresă de email."
             },
             "categories": {
                 "label": "Categorii",
@@ -2774,6 +2977,7 @@
         },
         "validation": {
             "name": "Introdu un nume de cel puțin 3 caractere pentru competiție.",
+            "schedule": "Alege data și ora la care începe și se încheie competiția.",
             "problemRequired": "Trimite mai întâi cel puțin o problemă asociată.",
             "notReady": "Completează detaliile obligatorii înainte de verificare."
         },
@@ -2788,7 +2992,91 @@
             "conflict": "Această pagină nu mai este actuală. Reîncarc-o înainte de o nouă modificare.",
             "save": "Cererea de găzduire nu a putut fi salvată.",
             "action": "Cererea de verificare nu a putut fi actualizată.",
-            "delete": "Ciorna nu a putut fi ștearsă."
+            "delete": "Ciorna nu a putut fi ștearsă.",
+            "hasLibraryImports": "Runda are probleme importate din bibliotecă, iar o astfel de rundă trebuie să rămână privată. Cât timp runda nu a început, poți scoate problemele importate din pagina Probleme și apoi o poți face publică."
+        },
+        "clone": {
+            "action": "Clonează",
+            "dialogTitle": "Clonezi „{name}”?",
+            "dialogDescription": "Copia preia textele și setările. Nu preia datele de început și de sfârșit, problemele sau participanții. Este o cerere nouă, în stadiul de ciornă: trece din nou prin verificare înainte de a fi găzduită.",
+            "confirm": "Clonează",
+            "cancel": "Renunță",
+            "created": "Copia a fost creată ca ciornă. Alege datele rundei.",
+            "errors": {
+                "limit": "Ai atins limita de cereri de găzduire. Șterge o ciornă de care nu mai ai nevoie sau încearcă din nou mai târziu.",
+                "generic": "Copia nu a putut fi creată. Încearcă din nou."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: scriere și previzualizare",
+            "write": "Scrie",
+            "preview": "Previzualizează",
+            "hint": "Poți formata textul cu Markdown: titluri (#), liste (-), **text aldin**, linkuri, tabele, blocuri de cod și formule LaTeX între $…$. Scripturile și stilurile sunt eliminate.",
+            "loading": "Se generează previzualizarea…",
+            "empty": "Nu ai scris încă nimic de previzualizat.",
+            "blank": "Din acest text nu rămâne nimic de afișat.",
+            "tooLong": "Previzualizarea funcționează pentru cel mult {max, number} de caractere, iar textul are {count, number}. Textul poate fi salvat și așa.",
+            "retry": "Încearcă din nou",
+            "errors": {
+                "limit": "Ai cerut prea multe previzualizări într-un timp scurt. Așteaptă un minut, apoi încearcă din nou.",
+                "generic": "Previzualizarea nu a putut fi generată. Încearcă din nou."
+            }
+        },
+        "library": {
+            "title": "Probleme din bibliotecă",
+            "description": "Adaugă în runda ta probleme publice de exersare. Fiecare import este o copie: participanții o rezolvă în cadrul rundei, iar problema din bibliotecă rămâne neschimbată.",
+            "privateNote": "O rundă cu probleme importate trebuie să rămână privată: cât timp le are, nu poate fi făcută publică.",
+            "retry": "Încearcă din nou",
+            "unavailable": {
+                "title": "Importul nu este disponibil pentru această rundă",
+                "general": "Importul din bibliotecă funcționează doar pentru rundele private care nu au început încă.",
+                "public": "Runda aceasta este publică.",
+                "started": "Runda aceasta a început deja.",
+                "notApproved": "Găzduirea acestei runde nu a fost încă aprobată."
+            },
+            "imported": {
+                "title": "Importate în această rundă",
+                "count": "{count} din {limit}",
+                "empty": "Nu ai importat încă nicio problemă din bibliotecă.",
+                "importedAt": "Importată la {date}",
+                "remove": "Scoate",
+                "removeLabel": "Scoate problema {title}",
+                "loadError": "Problemele importate nu au putut fi încărcate."
+            },
+            "remove": {
+                "title": "Scoți „{title}” din rundă?",
+                "description": "Copia din runda ta va fi ștearsă. Problema din bibliotecă rămâne neschimbată și o poți importa din nou cât timp runda nu a început.",
+                "confirm": "Scoate",
+                "cancel": "Păstrează problema"
+            },
+            "search": {
+                "title": "Caută în bibliotecă",
+                "label": "Titlul problemei",
+                "placeholder": "de exemplu: clasificare",
+                "submit": "Caută",
+                "loading": "Se caută în bibliotecă…",
+                "results": "{count, plural, =0 {Nicio problemă găsită} one {O problemă găsită} few {# probleme găsite} other {# de probleme găsite}}",
+                "empty": "Nicio problemă publică nu se potrivește căutării.",
+                "error": "Biblioteca nu a putut fi încărcată.",
+                "import": "Importă",
+                "importLabel": "Importă problema {title}",
+                "alreadyImported": "Importată",
+                "alreadyImportedLabel": "Importată: {title}",
+                "opensInNewTab": "(se deschide într-o filă nouă)"
+            },
+            "toasts": {
+                "imported": "Problema a fost importată în rundă",
+                "removed": "Problema a fost scoasă din rundă"
+            },
+            "errors": {
+                "notAllowed": "Importul nu mai este posibil: runda trebuie să fie privată, aprobată și să nu fi început.",
+                "duplicate": "Problema este deja importată în această rundă.",
+                "limit": "Ai atins limita de {limit, plural, one {o problemă importată} few {# probleme importate} other {# de probleme importate}} pentru o rundă.",
+                "notFound": "Problema nu mai este disponibilă în bibliotecă.",
+                "import": "Problema nu a putut fi importată. Încearcă din nou.",
+                "removeNotAllowed": "Problema nu mai poate fi scoasă: problemele importate se pot scoate doar înainte de începerea rundei.",
+                "remove": "Problema nu a putut fi scoasă. Încearcă din nou."
+            }
         },
         "problemStatus": {
             "DRAFT": "Ciornă",
@@ -2974,5 +3262,717 @@
                 "generic": "Nu am putut deschide această invitație."
             }
         }
+    },
+    "problemSets": {
+        "title": "Seturi de probleme",
+        "eyebrow": "Exersează pe teme",
+        "eyebrowSet": "Set de probleme",
+        "description": "Probleme alese de echipa ONIA, în ordinea în care merită rezolvate. Bara arată câte ai rezolvat cu 100 de puncte.",
+        "metaDescription": "Seturi de probleme de inteligență artificială pentru pregătirea ONIA: primele probleme, etapele ONIA 2026, Computer Vision și NLP.",
+        "allProblems": "Toate problemele",
+        "problemCount": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+        "progress": "{solved} din {total} rezolvate",
+        "improvable": "{count} de îmbunătățit",
+        "progressLabel": "Progres în setul {title}: {solved} din {total} probleme rezolvate",
+        "open": "Deschide setul",
+        "start": "Începe cu prima problemă",
+        "continue": "Continuă: {title}",
+        "completed": "Ai rezolvat toate problemele din set. Bravo!",
+        "signInForProgress": "Autentifică-te ca să vezi câte probleme ai rezolvat din fiecare set.",
+        "empty": "Nu există încă seturi publicate.",
+        "errorLoading": "Nu am putut încărca seturile de probleme.",
+        "errorLoadingSet": "Nu am putut încărca setul de probleme.",
+        "backToSets": "Toate seturile",
+        "problemsInSet": "Problemele setului",
+        "noProblemsYet": "Setul nu are încă probleme publice.",
+        "rowTitle": "Seturi de probleme",
+        "rowDescription": "Probleme grupate pe teme și pe etapele ONIA, cu progresul tău.",
+        "viewAll": "Toate seturile"
+    },
+    "simulation": {
+        "title": "Simulează această competiție",
+        "description": "Rezolvă problemele în {duration}, cât a durat proba. La final vezi pe ce loc ai fi fost în clasamentul final, printre {count, plural, one {# participant} few {# participanți} other {# de participanți}}.",
+        "rules": "Contează cel mai bun punctaj al tău la fiecare problemă, din trimiterile făcute în timpul simulării. Spre deosebire de concurs, nu alegi tu ce trimiteri contează. Poți opri simularea oricând.",
+        "start": "Începe simularea",
+        "starting": "Se pornește...",
+        "signIn": "Autentifică-te ca să începi o simulare",
+        "runningElsewhere": "Ai deja o simulare în desfășurare. Termin-o înainte să începi alta.",
+        "goToRunning": "Mergi la simularea în desfășurare",
+        "notYet": "Simularea va fi disponibilă după publicarea rezultatelor finale.",
+        "runningTitle": "Simulare în desfășurare",
+        "timeLeft": "Timp rămas",
+        "problemsTitle": "Problemele simulării",
+        "problem": "Problema",
+        "yourScore": "Punctajul tău",
+        "bestOfficial": "Maximul din concurs",
+        "submissions": "Trimiteri",
+        "noScore": "–",
+        "finishNow": "Termină simularea acum",
+        "finishConfirm": "Sigur vrei să termini acum? Trimiterile de după nu mai contează.",
+        "keepGoing": "Continuă simularea",
+        "finishing": "Se încheie...",
+        "resultTitle": "Rezultatul simulării",
+        "rank": "Ai fi fost pe locul {rank} din {total}",
+        "tied": "{count, plural, one {la egalitate cu un participant} few {la egalitate cu # participanți} other {la egalitate cu # de participanți}}",
+        "betterThan": "Mai bine decât {percent}% dintre participanți",
+        "totalScore": "Punctajul tău",
+        "topScore": "Maximul",
+        "medianScore": "Mediana",
+        "pending": "{count, plural, one {O trimitere încă se evaluează} few {# trimiteri încă se evaluează} other {# de trimiteri încă se evaluează}}; rezultatul se poate schimba.",
+        "tryAgain": "Simulează din nou",
+        "previousAttempts": "Simulările tale anterioare",
+        "attemptSummary": "{score} puncte, locul {rank} din {total}",
+        "banner": "Simulare în desfășurare",
+        "bannerLink": "Vezi simularea",
+        "timeUp": "Timpul a expirat. Se calculează rezultatul...",
+        "error": "Nu am putut actualiza simularea. Încearcă din nou.",
+        "durationHours": "{hours, plural, one {o oră} few {# ore} other {# de ore}}",
+        "durationHoursMinutes": "{hours, plural, one {o oră} few {# ore} other {# de ore}} și {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Abilități",
+        "groups": {
+            "TASK": "Tipul problemei",
+            "DATA": "Date",
+            "TECHNIQUE": "Tehnică",
+            "METRIC": "Metrică"
+        },
+        "tags": {
+            "CLASSIFICATION": "Clasificare",
+            "REGRESSION": "Regresie",
+            "CLUSTERING": "Clustering",
+            "TABULAR": "Date tabelare",
+            "COMPUTER_VISION": "Computer vision",
+            "NLP": "Text (NLP)",
+            "AUDIO": "Audio",
+            "TIME_SERIES": "Serii de timp",
+            "FEATURE_ENGINEERING": "Feature engineering",
+            "METRIC_ACCURACY": "Acuratețe",
+            "METRIC_F1": "F1, precizie, recall",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (eroare absolută)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (clustering)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Corelație (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Scor specific problemei"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Indicii",
+            "progress": "{revealed} din {total} deschise",
+            "hintNumber": "Indiciul {number}",
+            "open": "Deschide indiciul {number}",
+            "tryFirst": "Încearcă întâi singur. Indiciile se deschid pe rând.",
+            "oneAtATime": "Deschide-l pe următorul doar dacă te-ai blocat.",
+            "allOpen": "Ai deschis toate indiciile.",
+            "signInPrompt": "Indiciile se deschid pe rând, pentru fiecare cont.",
+            "signIn": "Autentifică-te ca să le deschizi",
+            "lockedRound": "Indiciile apar după ce se termină runda.",
+            "lockedSimulation": "Indiciile sunt ascunse cât timp simulezi această rundă.",
+            "error": "Nu am putut deschide indiciul. Încearcă din nou."
+        },
+        "editorial": {
+            "title": "Editorial",
+            "lockedAttempt": "Editorialul se deschide după prima ta trimitere la această problemă. Încearcă întâi, apoi citește.",
+            "lockedSignIn": "Autentifică-te și trimite o soluție ca să deschizi editorialul.",
+            "lockedSimulation": "Editorialul e ascuns cât timp simulezi această rundă.",
+            "lockedRound": "Editorialul apare după ce se termină runda.",
+            "waitingOfficial": "Te așteaptă editorialul oficial al rundei, cu soluțiile evidențiate.",
+            "waitingCommunity": "{count, plural, one {Te așteaptă un editorial scris de comunitate.} few {Te așteaptă # editoriale scrise de comunitate.} other {Te așteaptă # de editoriale scrise de comunitate.}}",
+            "signIn": "Autentifică-te",
+            "officialTitle": "Editorialul oficial · {competition}"
+        },
+        "next": {
+            "eyebrow": "Ai rezolvat problema",
+            "title": "Următorul pas: {title}",
+            "reasonSameTagHarder": "Aceeași temă, un pas mai greu.",
+            "reasonPath": "Următoarea problemă din modulul tău de pe Drumul ONIA: {module}.",
+            "reasonRecommended": "Recomandată pentru tine, dintre problemele pe care nu le-ai rezolvat.",
+            "open": "Deschide problema"
+        }
+    },
+    "path": {
+        "eyebrow": "Drumul ONIA",
+        "title": "Drumul spre ONIA",
+        "description": "Module de câteva săptămâni: lecții în Academia AI, probleme pe platformă și o simulare a unei runde reale. Săptămânile se numără de când începi tu, iar progresul rămâne salvat.",
+        "errorLoading": "Nu am putut încărca Drumul ONIA.",
+        "retry": "Încearcă din nou",
+        "startOption": "Săptămâna {week} · Modulul {position}: {title}",
+        "start": {
+            "title": "Începe drumul",
+            "description": "Alege de unde pornești. Dacă știi deja Python, sari peste primele module; săptămânile se numără de azi.",
+            "choose": "Încep de la",
+            "submit": "Începe",
+            "move": "Mută începutul",
+            "error": "Nu am putut salva. Încearcă din nou.",
+            "change": "Schimbă de unde ai pornit",
+            "changeHint": "Altă săptămână de pornire repornește numărătoarea de azi. Lecțiile și problemele făcute rămân bifate."
+        },
+        "signedOut": {
+            "title": "Salvează-ți progresul",
+            "description": "Autentifică-te ca să știi mereu unde ai rămas: platforma ține minte lecțiile din Academia AI, problemele și simulările făcute.",
+            "signIn": "Autentifică-te"
+        },
+        "week": "Săptămâna {week} din {total}",
+        "continue": "Continuă de unde ai rămas",
+        "finished": "Ai parcurs tot drumul. Bravo!",
+        "scheduled": "Săptămâna aceasta: modulul {position}, {title}",
+        "modulesTitle": "Modulele",
+        "modulesDescription": "{total, plural, one {# săptămână} few {# săptămâni} other {# de săptămâni}}, de la primul program în Python la simularea etapei naționale.",
+        "noModules": "Modulele vor apărea aici în curând.",
+        "moduleAriaLabel": "Modulul {position}: {title}",
+        "weeks": "Săptămânile {from}–{to}",
+        "youAreHere": "Ești aici",
+        "yourWeek": "Săptămâna ta",
+        "status": {
+            "NOT_STARTED": "Neînceput",
+            "IN_PROGRESS": "În lucru",
+            "DONE": "Terminat"
+        },
+        "stepsDone": "{done} din {total} pași",
+        "progressLabel": "Progresul în {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Lecție în Academia AI",
+                "PROBLEM": "Problemă",
+                "CHECKPOINT": "Simulare de verificare"
+            },
+            "untitled": "Pasul următor",
+            "openLesson": "Deschide lecția",
+            "solveProblem": "Rezolvă problema",
+            "simulate": "Alege simularea",
+            "opensAcademy": "(se deschide în Academia AI, într-o filă nouă)"
+        },
+        "library": {
+            "title": "Biblioteca",
+            "description": "Documentele vechiului plan de învățare: programa, suporturile de curs, tutorialele, editorialele și materialele lotului. Modulele trimit la ele unde e cazul."
+        },
+        "module": {
+            "back": "Toate modulele",
+            "eyebrow": "Modulul {position} · săptămânile {from}–{to}",
+            "startPath": "Începe drumul ca să vezi unde ești",
+            "signInForProgress": "Autentifică-te ca să vezi ce ai terminat din acest modul.",
+            "lessons": "Lecții în Academia AI",
+            "lessonsHint": "O lecție apare bifată după ce îi rezolvi exercițiul în Academia AI, cu același cont.",
+            "done": "Terminat",
+            "openLesson": "Deschide lecția",
+            "problems": "Probleme",
+            "target": "țintă: {score, plural, one {# punct} few {# puncte} other {# de puncte}}",
+            "anyScore": "orice scor peste 0",
+            "best": "cel mai bun scor al tău: {score}",
+            "openProblem": "Deschide",
+            "checkpoint": "Simulare de verificare",
+            "checkpointHint": "Simulează runda cu timpul ei, ca în concurs, și vezi pe ce loc ai fi ieșit.",
+            "checkpointHintChoice": "Alege runda potrivită clasei tale și simuleaz-o cu timpul ei, ca în concurs. Ajunge una dintre ele.",
+            "duration": "{minutes, plural, =0 {{hours} h} other {{hours} h {minutes} min}}",
+            "simulate": "Simulează",
+            "readings": "Din bibliotecă",
+            "navigation": "Modulele vecine",
+            "previous": "Modulul anterior",
+            "next": "Modulul următor"
+        }
+    },
+    "today": {
+        "title": "Astăzi",
+        "subtitle": "Unde ai rămas și ce faci mai departe.",
+        "continue": {
+            "eyebrow": "Continuă problema",
+            "best": "Cel mai bun scor: {score}",
+            "noScore": "Încă fără scor",
+            "last": "ultima trimitere: {score}",
+            "lastEvaluating": "ultima trimitere se evaluează",
+            "lastError": "ultima trimitere a avut o eroare",
+            "firstEyebrow": "Prima ta problemă",
+            "firstTitle": "Primul tău model",
+            "firstText": "Încă n-ai trimis nicio soluție. Începe cu Problema 0: un scor în 15 minute."
+        },
+        "next": {
+            "eyebrow": "Următoarea problemă",
+            "reasonSameTagHarder": "Aceeași temă, un pas mai greu",
+            "reasonPath": "Din modulul tău de pe Drumul ONIA",
+            "reasonRecommended": "Recomandată pentru tine",
+            "allSolved": "Ai rezolvat toate problemele publice. Impresionant!"
+        },
+        "path": {
+            "eyebrow": "Drumul ONIA",
+            "week": "Drumul ONIA · săptămâna {week} din {total}",
+            "module": "Modulul {position}: {title}",
+            "title": "Drumul spre ONIA",
+            "nextStep": "Pasul următor: {title}",
+            "untitled": "continuă modulul",
+            "finished": "Ai parcurs tot drumul.",
+            "startTitle": "Începe drumul spre ONIA",
+            "startText": "Module săptămânale cu lecții, probleme și simulări de concurs."
+        },
+        "streak": {
+            "eyebrow": "Seria ta",
+            "none": "Nicio serie în curs",
+            "days": "{count, plural, one {# zi la rând} few {# zile la rând} other {# de zile la rând}}",
+            "doneToday": "Ai bifat ziua de azi.",
+            "atRisk": "Trimite o soluție azi ca să nu pierzi seria.",
+            "start": "Trimite o soluție azi ca să începi o serie.",
+            "longest": "{count, plural, one {Recordul tău: # zi.} few {Recordul tău: # zile.} other {Recordul tău: # de zile.}}",
+            "weeks": "{count, plural, one {# săptămână la rând} few {# săptămâni la rând} other {# de săptămâni la rând}}",
+            "doneThisWeek": "Ai bifat săptămâna asta.",
+            "atRiskWeek": "Trimite o soluție până duminică seara ca să nu pierzi seria.",
+            "startWeek": "Trimite o soluție săptămâna asta ca să începi o serie.",
+            "longestWeeks": "{count, plural, one {Recordul tău: # săptămână.} few {Recordul tău: # săptămâni.} other {Recordul tău: # de săptămâni.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptron",
+            "NETWORK": "Rețea",
+            "ENSEMBLE": "Ansamblu",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "Singularitate"
+        },
+        "title": "Rating",
+        "description": "Se actualizează după fiecare rundă cu rating: urci când termini peste așteptări, cobori când termini sub ele.",
+        "unrated": "Fără rating încă",
+        "unratedHint": "Ratingul apare după prima rundă cu rating la care participi.",
+        "unratedHintOther": "Ratingul apare după prima rundă cu rating.",
+        "current": "Rating actual",
+        "peak": "Maxim",
+        "contests": "{count, plural, one {# rundă} few {# runde} other {# de runde}}",
+        "nextTier": "Încă {points} puncte până la {tier}.",
+        "topTier": "Cel mai înalt nivel.",
+        "chartLabel": "Evoluția ratingului, rundă cu rundă",
+        "history": "Ultimele runde",
+        "place": "locul {rank} din {fieldSize}",
+        "loadError": "Nu am putut încărca ratingul.",
+        "start": "Înainte de prima rundă cu rating"
+    },
+    "siteSwitcher": {
+        "label": "Site-urile Olimpiadei de Inteligență Artificială",
+        "onia": "Site ONIA",
+        "practice": "Exersează",
+        "learn": "Învață",
+        "oniaTitle": "Site-ul ONIA",
+        "practiceTitle": "Exersează pe MLCompete",
+        "learnTitle": "Învață la Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Clase",
+        "title": "Clasele mele",
+        "description": "Profesorii își urmăresc elevii și le dau teme din seturile de probleme. Elevii intră într-o clasă cu linkul primit de la profesor.",
+        "errorLoading": "Nu am putut încărca clasele.",
+        "errorLoadingClass": "Nu am putut încărca această clasă.",
+        "backToClasses": "Clasele mele",
+        "teaching": {
+            "title": "Clasele la care predai",
+            "description": "Deschide o clasă ca să vezi progresul elevilor, să dai teme și să descarci situația ca fișier CSV.",
+            "withdrawn": "Contul tău nu mai este aprobat ca profesor, așa că aceste clase nu pot fi deschise. Clasele și elevii lor s-au păstrat."
+        },
+        "create": {
+            "title": "Clasă nouă",
+            "hint": "După ce o creezi, generezi un link de înscriere și îl trimiți elevilor.",
+            "name": "Numele clasei",
+            "namePlaceholder": "De exemplu: a X-a B sau Cercul de IA",
+            "description": "Descriere (opțional)",
+            "descriptionPlaceholder": "Ce vor găsi elevii aici",
+            "submit": "Creează clasa",
+            "nameRequired": "Scrie un nume pentru clasă.",
+            "tooMany": "Ai deja 30 de clase, numărul maxim. Șterge una ca să creezi alta.",
+            "notApproved": "Doar profesorii aprobați de organizatori pot crea clase.",
+            "error": "Clasa nu a putut fi creată. Încearcă din nou."
+        },
+        "learning": {
+            "title": "Clasele în care ești elev",
+            "description": "Aici găsești temele primite și clasamentul clasei.",
+            "empty": "Nu ești încă în nicio clasă",
+            "emptyHint": "Profesorul tău îți trimite un link. Îl deschizi, citești ce va putea vedea profesorul și intri în clasă."
+        },
+        "becomeTeacher": {
+            "title": "Ești profesor?",
+            "description": "Clasele pot fi create de profesorii aprobați de organizatorii ONIA. Scrie-ne de pe adresa școlii, cu numele contului tău de pe platformă:"
+        },
+        "card": {
+            "teaching": "Predai",
+            "teacher": "Profesor: {name}",
+            "studentsLabel": "Elevi",
+            "students": "{count, plural, one {# elev} few {# elevi} other {# de elevi}}",
+            "assignmentsLabel": "Teme în curs",
+            "openAssignments": "{count, plural, =0 {nicio temă în curs} one {# temă în curs} few {# teme în curs} other {# de teme în curs}}",
+            "open": "Deschide clasa",
+            "openDashboard": "Deschide tabloul clasei"
+        },
+        "detail": {
+            "teacherEyebrow": "Clasa ta"
+        },
+        "notApproved": {
+            "title": "Clasa nu poate fi deschisă",
+            "description": "Contul tău nu mai este aprobat ca profesor. Clasa și elevii ei s-au păstrat. Dacă este o greșeală, scrie-ne la contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Elevi ({count})",
+            "description": "Un rând pentru fiecare elev: activitate, probleme rezolvate, Drumul ONIA și teme.",
+            "scope": "Se numără doar problemele publice. Rundele în desfășurare și concursurile private nu apar aici. Nu vezi adresele de e-mail ale elevilor și nici codul soluțiilor lor.",
+            "downloadCsv": "Descarcă CSV",
+            "downloadError": "Fișierul nu a putut fi descărcat.",
+            "caption": "Progresul elevilor din clasă",
+            "empty": "Niciun elev încă. Generează mai jos un link de înscriere și trimite-l clasei.",
+            "student": "Elev",
+            "lastActivity": "Ultima activitate",
+            "never": "Fără activitate",
+            "submissions": "Trimiteri (7 / 30 de zile)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Rezolvate / încercate",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Puncte în sezon",
+            "path": "Drumul ONIA",
+            "pathValue": "Săptămâna {week} din {total} · {done}/{steps} pași",
+            "pathNotStarted": "Neînceput",
+            "pathNotStartedSteps": "Neînceput · {done}/{steps} pași",
+            "assignments": "Teme terminate",
+            "assignmentsValue": "{finished} din {total}",
+            "actions": "Acțiuni",
+            "removeLabel": "Scoate din clasă: {name}",
+            "removeTitle": "Îl scoți pe {name} din clasă?",
+            "removeDescription": "Nu îi vei mai vedea progresul, iar clasa dispare din lista elevului. Contul și soluțiile lui rămân neschimbate. Poate reveni cu linkul de înscriere.",
+            "removeConfirm": "Scoate din clasă",
+            "removeError": "Elevul nu a putut fi scos din clasă. Încearcă din nou."
+        },
+        "joinLink": {
+            "title": "Link de înscriere",
+            "description": "Elevii intră în clasă deschizând linkul, după ce se autentifică. Oricine are linkul poate intra, așa că trimite-l doar clasei.",
+            "active": "Clasa are un link de înscriere deschis. Linkul nu este păstrat pe platformă: dacă l-ai pierdut, generează altul.",
+            "inactive": "Clasa nu are un link deschis. Nimeni nu poate intra până generezi unul.",
+            "generate": "Generează un link",
+            "replace": "Generează alt link",
+            "revoke": "Închide linkul",
+            "newLink": "Linkul de înscriere",
+            "copy": "Copiază",
+            "copied": "Copiat",
+            "shownOnce": "Linkul se vede o singură dată. Copiază-l acum și trimite-l elevilor.",
+            "error": "Operația nu a reușit. Încearcă din nou.",
+            "replaceTitle": "Generezi alt link?",
+            "replaceDescription": "Linkul vechi nu va mai funcționa. Elevii deja înscriși rămân în clasă.",
+            "replaceConfirm": "Generează alt link",
+            "revokeTitle": "Închizi linkul de înscriere?",
+            "revokeDescription": "Nimeni nu va mai putea intra în clasă cu linkul actual. Elevii deja înscriși rămân în clasă."
+        },
+        "assignments": {
+            "title": "Teme",
+            "teacherDescription": "O temă este un set de probleme cu termen. Elevii primesc o notificare, iar tu vezi cine a terminat.",
+            "studentDescription": "Seturile de probleme date de profesor, cu termenul fiecăruia și cu progresul tău.",
+            "emptyTeacher": "Nicio temă încă. Alege mai jos un set de probleme.",
+            "emptyStudent": "Profesorul nu a dat încă nicio temă.",
+            "due": "Termen:",
+            "dueWas": "Termenul a fost:",
+            "problems": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+            "completion": "Au terminat {finished} din {total} · la timp: {onTime}",
+            "perStudent": "Vezi fiecare elev",
+            "studentProgress": "{solved} din {total} rezolvate · la timp: {onTime}",
+            "remove": "Șterge tema",
+            "removeTitle": "Ștergi tema?",
+            "removeDescription": "Tema „{title}” dispare din clasă. Problemele și soluțiile elevilor rămân neschimbate.",
+            "removeError": "Tema nu a putut fi ștearsă. Încearcă din nou.",
+            "addTitle": "Temă nouă",
+            "set": "Set de probleme",
+            "setPlaceholder": "Alege un set",
+            "setOption": "{title} ({count, plural, one {# problemă} few {# probleme} other {# de probleme}})",
+            "dueDay": "Termen (ziua)",
+            "note": "Mesaj pentru elevi (opțional)",
+            "notePlaceholder": "De exemplu: începeți cu primele două probleme",
+            "addHint": "Tema se încheie la 23:59, ora României, în ziua aleasă. O problemă contează ca rezolvată la 100 de puncte.",
+            "add": "Dă tema",
+            "chooseSet": "Alege un set de probleme.",
+            "dueInFuture": "Alege un termen din viitor.",
+            "conflict": "Setul este deja temă în această clasă sau clasa are deja 40 de teme, numărul maxim.",
+            "invalid": "Tema nu a putut fi salvată. Verifică setul și termenul, care poate fi cel mult peste un an.",
+            "error": "Tema nu a putut fi salvată. Încearcă din nou.",
+            "noSets": "Nu există acum seturi de probleme publice.",
+            "allAssigned": "Toate seturile de probleme sunt deja teme în această clasă.",
+            "ownProgress": "{solved} din {total} probleme rezolvate",
+            "openSet": "Deschide setul",
+            "status": {
+                "DONE_ON_TIME": "Terminată la timp",
+                "DONE_LATE": "Terminată după termen",
+                "IN_PROGRESS": "În lucru",
+                "NOT_STARTED": "Neîncepută",
+                "OVERDUE": "Termen depășit"
+            }
+        },
+        "leaderboard": {
+            "title": "Clasamentul clasei",
+            "description": "Punctele din sezonul {season} pe problemele publice, doar între elevii clasei.",
+            "caption": "Clasamentul clasei în sezonul {season}",
+            "empty": "Clasamentul apare după ce intră primii elevi.",
+            "rank": "Loc",
+            "student": "Elev",
+            "solved": "Rezolvate",
+            "points": "Puncte",
+            "you": "tu"
+        },
+        "settings": {
+            "title": "Setările clasei",
+            "name": "Numele clasei",
+            "description": "Descriere (opțional)",
+            "nameRequired": "Scrie un nume pentru clasă.",
+            "saved": "Salvat.",
+            "error": "Modificările nu au putut fi salvate. Încearcă din nou.",
+            "deleteTitle": "Șterge clasa",
+            "deleteDescription": "Clasa dispare împreună cu lista de elevi și cu temele. Conturile elevilor, soluțiile și punctele lor rămân neschimbate.",
+            "delete": "Șterge clasa",
+            "deleteConfirmTitle": "Ștergi clasa „{name}”?",
+            "deleteConfirmDescription": "Ștergerea nu poate fi anulată. Elevii nu mai văd clasa și temele ei.",
+            "deleteError": "Clasa nu a putut fi ștearsă. Încearcă din nou."
+        },
+        "privacy": {
+            "title": "Ce vede profesorul",
+            "student": "{teacher} vede numele și numele tău de utilizator, când ai fost activ și câte soluții ai trimis, problemele publice rezolvate, punctele din sezon, progresul pe Drumul ONIA și temele. Nu vede adresa ta de e-mail, codul soluțiilor și nimic din rundele în desfășurare. Poți ieși oricând din clasă."
+        },
+        "leave": {
+            "button": "Ieși din clasă",
+            "title": "Ieși din clasa „{name}”?",
+            "description": "Profesorul nu îți va mai vedea progresul, iar temele clasei dispar din lista ta. Soluțiile și punctele tale rămân neschimbate. Poți reveni cu linkul de înscriere.",
+            "error": "Nu am putut să te scoatem din clasă. Încearcă din nou."
+        },
+        "join": {
+            "eyebrow": "Clase",
+            "title": "Intră într-o clasă",
+            "description": "Ai primit un link de la profesorul tău. Vezi mai jos clasa și ce va putea urmări profesorul, apoi hotărăști dacă intri.",
+            "loading": "Se verifică linkul…",
+            "invitedTo": "Ești invitat în clasa",
+            "teacher": "Profesor: {name}",
+            "students": "{count, plural, one {# elev} few {# elevi} other {# de elevi}}",
+            "sees": {
+                "title": "Profesorul va vedea",
+                "name": "numele și numele tău de utilizator",
+                "activity": "când ai fost activ ultima oară și câte soluții ai trimis în ultimele 7 și 30 de zile",
+                "solved": "câte probleme publice ai rezolvat și punctele tale din sezon",
+                "path": "unde ai ajuns pe Drumul ONIA",
+                "assignments": "ce ai rezolvat din temele clasei și dacă a fost la timp"
+            },
+            "hidden": {
+                "title": "Profesorul nu vede",
+                "email": "adresa ta de e-mail",
+                "code": "codul și fișierele soluțiilor tale",
+                "rounds": "nimic din rundele în desfășurare sau din concursurile private"
+            },
+            "join": "Intră în clasă",
+            "notNow": "Nu acum",
+            "leaveAnytime": "Poți ieși oricând din clasă, din pagina ei.",
+            "signInPrompt": "Autentifică-te ca să intri în clasă. Linkul rămâne valabil în această filă.",
+            "signIn": "Autentifică-te",
+            "alreadyMember": "Ești deja în această clasă.",
+            "openClass": "Deschide clasa",
+            "ownClass": "Aceasta este clasa ta: trimite linkul elevilor.",
+            "openDashboard": "Deschide tabloul clasei",
+            "full": "Clasa este plină: are deja 150 de elevi. Spune-i profesorului.",
+            "profileNeeded": "Completează-ți întâi profilul de pe platformă, apoi deschide din nou linkul.",
+            "error": "Nu am putut să te adăugăm în clasă. Încearcă din nou.",
+            "toMyClasses": "Clasele mele",
+            "missing": {
+                "title": "Lipsește linkul de înscriere",
+                "description": "Deschide linkul exact așa cum l-ai primit de la profesor. Dacă l-ai copiat de mână, verifică să fie întreg."
+            },
+            "invalid": {
+                "title": "Linkul nu mai este valabil",
+                "description": "Profesorul a închis sau a înlocuit acest link. Cere-i linkul nou."
+            },
+            "failed": {
+                "title": "Nu am putut verifica linkul",
+                "description": "Verifică legătura la internet și deschide din nou linkul."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Teorie",
+        "title": "Antrenor de teorie",
+        "description": "Întrebări scurte pe subiectele pe care programa IOAI le cere și ca teorie, fiecare cu explicație. Cinci pe zi sunt de ajuns ca să nu uiți.",
+        "backToTrainer": "Antrenorul de teorie",
+        "backHome": "Pagina principală",
+        "topicsTitle": "Programa IOAI, pe subiecte",
+        "topicsDescription": "Cum stai pe fiecare subiect, după ultimul răspuns dat la fiecare întrebare.",
+        "syllabus": "Programa IOAI oficială (PDF)",
+        "syllabusIntro": "Întrebările urmează subiectele marcate „Teorie” sau „Ambele” în programa Olimpiadei Internaționale de Inteligență Artificială.",
+        "opensInNewTab": "(se deschide într-o filă nouă)",
+        "answeredOf": "{answered} din {total} întrebări",
+        "correctOf": "{correct} din {answered} corecte",
+        "notAnswered": "Încă nimic",
+        "points": "{count, plural, one {# punct} few {# puncte} other {# de puncte}}",
+        "signedOut": {
+            "title": "Autentifică-te ca să exersezi",
+            "description": "Platforma ține minte ce ai răspuns, îți readuce greșelile și îți numără zilele la rând.",
+            "signIn": "Autentifică-te"
+        },
+        "how": {
+            "title": "Cum funcționează",
+            "daily": {
+                "title": "Quiz-ul zilei",
+                "description": "Cinci întrebări noi în fiecare zi, din secțiuni diferite ale programei. După fiecare răspuns vezi explicația."
+            },
+            "review": {
+                "title": "Greșelile tale",
+                "description": "Întrebările la care ai greșit revin până le nimerești. Așa repeți exact ce nu știi încă."
+            },
+            "simulation": {
+                "title": "Simulare",
+                "description": "15 întrebări în 45 de minute, din toate cele cinci secțiuni. Răspunsurile corecte se văd la final, ca la o probă adevărată."
+            }
+        },
+        "soon": {
+            "title": "Antrenorul de teorie se deschide în curând",
+            "description": "Echipa ONIA verifică acum întrebările. Revino peste câteva zile."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Învățare automată clasică",
+            "NEURAL_NETWORKS": "Rețele neuronale și deep learning",
+            "COMPUTER_VISION": "Computer vision",
+            "NLP_AUDIO": "Procesarea limbajului și audio",
+            "REINFORCEMENT_LEARNING": "Învățare prin recompensă"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Regresie liniară",
+            "LOGISTIC_REGRESSION": "Regresie logistică",
+            "REGULARIZATION": "Regularizare L1 și L2",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Arbori de decizie",
+            "SVM": "SVM",
+            "KMEANS": "K-Means",
+            "PCA": "PCA",
+            "EVALUATION_METRICS": "Metrici de evaluare",
+            "UNDERFITTING_OVERFITTING": "Underfitting și overfitting",
+            "CONFUSION_MATRIX_ROC": "Matricea de confuzie și curba ROC",
+            "PERCEPTRON": "Perceptron",
+            "GRADIENT_DESCENT": "Gradient descent",
+            "BACKPROPAGATION": "Backpropagation",
+            "ACTIVATION_FUNCTIONS": "Funcții de activare",
+            "LOSS_FUNCTIONS": "Funcții de pierdere",
+            "MLP": "MLP",
+            "EMBEDDINGS": "Embedding-uri",
+            "POOLING": "Pooling",
+            "ATTENTION": "Mecanismul de atenție",
+            "TRANSFORMERS": "Transformers",
+            "SGD_MINIBATCH": "SGD și mini-batch",
+            "CONVOLUTIONAL_LAYERS": "Straturi convoluționale",
+            "PRETRAINED_TEXT_ENCODERS": "Encodere de text preantrenate",
+            "LANGUAGE_MODELING": "Modelarea limbajului",
+            "AGENT_ENVIRONMENT_LOOP": "Bucla agent–mediu",
+            "POLICIES_RETURNS_DISCOUNT": "Politici, return și discount",
+            "VALUE_FUNCTIONS": "Funcțiile de valoare V și Q"
+        },
+        "kinds": {
+            "DAILY": "Quiz-ul zilei",
+            "REVIEW": "Recapitularea greșelilor",
+            "SIMULATION": "Simulare de teorie"
+        },
+        "daily": {
+            "eyebrow": "Quiz-ul zilei",
+            "title": "{total} întrebări pentru azi",
+            "resumeTitle": "Ai răspuns la {answered} din {total}",
+            "doneTitle": "Gata pe azi: {correct} din {total} corecte",
+            "description": "Durează cam cinci minute. După fiecare răspuns vezi explicația.",
+            "doneDescription": "Mâine te așteaptă alte cinci întrebări. Până atunci poți relua greșelile.",
+            "start": "Începe quiz-ul",
+            "resume": "Continuă quiz-ul",
+            "review": "Vezi răspunsurile de azi"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Nicio zi la rând încă} one {O zi la rând} few {# zile la rând} other {# de zile la rând}}",
+            "keep": "Fă quiz-ul de azi ca să nu pierzi seria.",
+            "longest": "Cea mai lungă serie a ta: {count, plural, one {o zi} few {# zile} other {# de zile}}.",
+            "best": "Este cea mai lungă serie a ta.",
+            "none": "Seria începe cu primul quiz terminat."
+        },
+        "mistakes": {
+            "title": "Greșelile tale",
+            "description": "{count, plural, one {O întrebare la care ultimul tău răspuns a fost greșit.} few {# întrebări la care ultimul tău răspuns a fost greșit.} other {# de întrebări la care ultimul tău răspuns a fost greșit.}} Le reiei câte cinci.",
+            "none": "Nicio greșeală de reluat. Întrebările greșite apar aici.",
+            "start": "Reia greșelile"
+        },
+        "simulation": {
+            "title": "Simulare de teorie",
+            "description": "{questions} întrebări în {minutes} de minute, din toate secțiunile programei. Răspunsurile corecte se văd la final.",
+            "unavailable": "Simulările se deschid când sunt publicate cel puțin {questions} întrebări.",
+            "start": "Începe o simulare",
+            "resume": "Continuă simularea",
+            "recent": "Ultimele simulări",
+            "score": "{score} din {max} puncte",
+            "timeLeft": "Timp rămas",
+            "answered": "{answered}/{total} răspunse",
+            "handIn": "Predă",
+            "handInTitle": "Predai lucrarea?",
+            "handInDescription": "Ai răspuns la toate întrebările. După predare nu mai poți schimba răspunsurile.",
+            "handInUnanswered": "{count, plural, one {O întrebare a rămas fără răspuns} few {# întrebări au rămas fără răspuns} other {# de întrebări au rămas fără răspuns}}. După predare nu mai poți schimba răspunsurile.",
+            "navigator": "Întrebările simulării",
+            "questionAnswered": "Întrebarea {number}, cu răspuns",
+            "questionOpen": "Întrebarea {number}, fără răspuns",
+            "previous": "Înapoi",
+            "next": "Înainte",
+            "saving": "Se salvează…",
+            "saved": "Răspuns salvat. Îl poți schimba până la predare.",
+            "minutesLeft": "{minutes, plural, one {A mai rămas un minut} few {Au mai rămas # minute} other {Au mai rămas # de minute}}.",
+            "rules": "Răspunsurile se salvează pe măsură ce le alegi și pot fi schimbate până la predare. Timpul curge și dacă închizi pagina, iar la final lucrarea se predă singură."
+        },
+        "player": {
+            "progress": "Întrebările din această sesiune",
+            "questionOf": "Întrebarea {number} din {total}",
+            "step": {
+                "current": "Întrebarea {number}, în lucru",
+                "upcoming": "Întrebarea {number}, urmează",
+                "correct": "Întrebarea {number}, răspuns corect",
+                "wrong": "Întrebarea {number}, răspuns greșit"
+            },
+            "pick": "Alege o variantă.",
+            "final": "Răspunsul nu mai poate fi schimbat după verificare.",
+            "check": "Verifică",
+            "correct": "Corect!",
+            "wrong": "Greșit. Răspunsul corect este varianta {letter}.",
+            "next": "Următoarea întrebare",
+            "seeResults": "Vezi rezultatul"
+        },
+        "question": {
+            "optionLetter": "Varianta {letter}:",
+            "explanation": "Explicație",
+            "correctAnswer": "Răspunsul corect",
+            "yourAnswerCorrect": "Răspunsul tău, corect",
+            "yourAnswerWrong": "Răspunsul tău, greșit"
+        },
+        "results": {
+            "title": "{correct} din {total} corecte",
+            "points": "{score} din {max} puncte",
+            "time": "{minutes, plural, one {predată după un minut} few {predată după # minute} other {predată după # de minute}}",
+            "perfect": "Niciun răspuns greșit. Bravo!",
+            "mistakesHint": "Întrebările greșite au intrat la „Greșelile tale”: le poți relua din antrenor.",
+            "reviewHint": "Întrebările la care ai greșit din nou rămân la „Greșelile tale”.",
+            "skippedHint": "Întrebările fără răspuns nu intră la „Greșelile tale”. Le poți întâlni din nou în quiz-urile zilnice și în alte simulări.",
+            "back": "Înapoi la antrenor",
+            "reviewTitle": "Întrebările, pe rând",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Răspuns corect",
+                "wrong": "Răspuns greșit",
+                "skipped": "Fără răspuns"
+            }
+        },
+        "errors": {
+            "load": "Nu am putut încărca antrenorul de teorie.",
+            "session": "Nu am putut încărca această sesiune.",
+            "start": "Sesiunea nu a putut fi pornită. Încearcă din nou.",
+            "notEnough": "Nu sunt destule întrebări publicate pentru asta acum.",
+            "answer": "Răspunsul nu a putut fi salvat. Verifică legătura la internet și încearcă din nou.",
+            "finish": "Lucrarea nu a putut fi predată. Încearcă din nou.",
+            "closed": "Antrenorul de teorie este închis până la sfârșitul rundei care se desfășoară în mod competiție. Revine după ce runda se încheie."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Lecțiile terminate la Academia AI. Le vezi doar tu. Nu aduc XP și nu intră în clasamente.",
+        "unavailable": "Progresul de la Academia AI nu poate fi citit acum. Încearcă mai târziu.",
+        "empty": "Nu ai terminat încă nicio lecție la Academia AI. Lecțiile explică ideile din spatele problemelor de aici.",
+        "lessons": "Lecții terminate",
+        "coursesFinished": "Cursuri terminate",
+        "lastLesson": "Ultima lecție",
+        "courseProgress": "{done} din {total} lecții",
+        "courseFinished": "{total, plural, one {o lecție, curs terminat} few {# lecții, curs terminat} other {# de lecții, curs terminat}}",
+        "titlesUnavailable": "Lista cursurilor nu poate fi citită acum de la Academia AI. Numărul de lecții de mai sus este la zi.",
+        "continue": "Continuă la Academia AI",
+        "start": "Începe la Academia AI"
     }
 }

@@ -10,6 +10,7 @@ import { RequiredFieldsGate } from '@/components/required-fields-gate';
 import { useOnboardingStatus, shouldShowOnboardingGate } from '@/hooks/use-onboarding-status';
 import { useOnboardingProgress } from '@/hooks/use-onboarding-progress';
 import { fetchApi } from '@/lib/api';
+import type { SimulationState } from '@/lib/simulation';
 import { AlertCircle, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSession } from 'next-auth/react';
@@ -28,6 +29,9 @@ export interface CompetitionDetailsWithOnboardingProps {
     };
     leaderboardUnavailable?: boolean;
     organizerDataConsent?: CompetitionOrganizerDataConsent | null;
+    /** The simulation of a finished competition (task T-07); null when not applicable. */
+    simulationState?: SimulationState | null;
+    signedIn?: boolean;
 }
 
 /**
@@ -48,6 +52,8 @@ export function CompetitionDetailsWithOnboarding({
     leaderboard,
     leaderboardUnavailable = false,
     organizerDataConsent = null,
+    simulationState = null,
+    signedIn = false,
 }: CompetitionDetailsWithOnboardingProps) {
     const t = useTranslations('antiCheat');
     const router = useRouter();
@@ -215,6 +221,8 @@ export function CompetitionDetailsWithOnboarding({
                     isPreJoinedParticipant={isPreJoinedParticipant}
                     onRequiredFieldsDialogOpenChange={setShowRequiredFieldsDialog}
                     organizerDataConsent={organizerDataConsent}
+                    simulationState={simulationState}
+                    signedIn={signedIn}
                     setupNotice={
                         <aside className="mb-8 border border-orange-600/35 bg-orange-400/10 p-4 sm:p-5">
                             <div className="flex items-start gap-4">
@@ -276,6 +284,8 @@ export function CompetitionDetailsWithOnboarding({
                 isPreJoinedParticipant={isPreJoinedParticipant}
                 onRequiredFieldsDialogOpenChange={setShowRequiredFieldsDialog}
                 organizerDataConsent={organizerDataConsent}
+                simulationState={simulationState}
+                signedIn={signedIn}
             />
         </>
     );

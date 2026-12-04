@@ -40,6 +40,7 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
 
     let contextValue: CompetitionData = {
         isAnyCompetitionOngoing: false,
+        competitionModeScope: null,
         isProfileConfirmed: false,
         participantName: null,
         avatar: null,
@@ -80,6 +81,9 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
         }
     }
 
+    // Competition mode restricts the participants of its rounds (task Q-07), or everybody
+    // when an administrator chose so for an on-site stage: the flag is true only for a
+    // restricted caller, and the competitions page tells them why practice is closed.
     if (data.isAnyCompetitionOngoing) {
         if (isCompetitionRestrictedRoute(routePath)) {
             redirect(buildLocalePath('/competitions', currentLocale));

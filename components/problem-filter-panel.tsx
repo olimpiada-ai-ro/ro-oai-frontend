@@ -20,9 +20,16 @@ import {
     SheetTrigger,
 } from '@/components/ui/sheet';
 import { useDebounce } from '@/hooks/use-debounce';
-import type { Difficulty, ProblemFilters, AttemptedStatus } from '@/hooks/use-problem-filters';
-import type { Category, CompetitionFilterOption } from '@/lib/types';
+import type { Difficulty, ProblemFilters, ProblemStatusFilter } from '@/hooks/use-problem-filters';
+import {
+    PROBLEM_SOURCES,
+    PROBLEM_STATUS_FILTERS,
+    type Category,
+    type CompetitionFilterOption,
+    type ProblemSource,
+} from '@/lib/types';
 import { platformSans } from '@/lib/platform-fonts';
+import { SKILL_TAG_GROUPS, skillTagsOfGroup, type SkillTag } from '@/lib/skill-tags';
 
 // Re-export Category for backward compatibility
 export type { Category } from '@/lib/types';
@@ -37,11 +44,17 @@ export type ProblemFilterPanelProps = {
     difficultyCounts: Record<Difficulty, number>;
     categoryCounts: Record<number, number>;
     competitionCounts: Record<number, number>;
+    /** Public problems per source; sources without problems are not offered. */
+    sourceCounts?: Partial<Record<ProblemSource, number>>;
+    /** Public problems per skill tag (task T-28); tags without problems are not offered. */
+    skillTagCounts?: Partial<Record<SkillTag, number>>;
     onSearchChange: (search: string) => void;
     onDifficultyToggle: (difficulty: Difficulty) => void;
     onCategoryToggle: (categoryId: number) => void;
     onCompetitionToggle: (competitionId: number) => void;
-    onAttemptedStatusChange: (status: AttemptedStatus) => void;
+    onSourceToggle: (source: ProblemSource) => void;
+    onTagToggle?: (tag: SkillTag) => void;
+    onStatusChange: (status: ProblemStatusFilter) => void;
     onClearAll: () => void;
     className?: string;
     isLoading?: boolean;
@@ -128,10 +141,14 @@ function FilterPanelContent({
     difficultyCounts,
     categoryCounts,
     competitionCounts,
+    sourceCounts = {},
+    skillTagCounts = {},
     onDifficultyToggle,
     onCategoryToggle,
     onCompetitionToggle,
-    onAttemptedStatusChange,
+    onSourceToggle,
+    onTagToggle,
+    onStatusChange,
     onClearAll,
     searchValue,
     onSearchInputChange,
@@ -151,7 +168,9 @@ function FilterPanelContent({
     const difficultyGroupRef = React.useRef<HTMLDivElement>(null);
     const categoryGroupRef = React.useRef<HTMLDivElement>(null);
     const competitionGroupRef = React.useRef<HTMLDivElement>(null);
-    const attemptedGroupRef = React.useRef<HTMLDivElement>(null);
+    const sourceGroupRef = React.useRef<HTMLDivElement>(null);
+    const tagGroupRef = React.useRef<HTMLDivElement>(null);
+    const statusGroupRef = React.useRef<HTMLDivElement>(null);
     const controlIdPrefix = React.useId();
     const isMobile = variant === 'mobile';
 
@@ -160,8 +179,21 @@ function FilterPanelContent({
         filters.difficulty.length > 0 ||
         filters.categoryIds.length > 0 ||
         filters.competitionIds.length > 0 ||
-        filters.attemptedStatus !== null;
+        filters.sources.length > 0 ||
+        filters.tags.length > 0 ||
+        filters.status !== null;
     const isBusy = isLoading || isApplying;
+    // Offer a source only when it has problems, or when it is already selected.
+    const offeredSources = PROBLEM_SOURCES.filter(
+        (source) => (sourceCounts[source] ?? 0) > 0 || filters.sources.includes(source),
+    );
+    // Skill tags by group, each offered when it has problems or is already selected.
+    const offeredTagGroups = SKILL_TAG_GROUPS.map((group) => ({
+        group,
+        tags: skillTagsOfGroup(group).filter(
+            (tag) => (skillTagCounts[tag] ?? 0) > 0 || filters.tags.includes(tag),
+        ),
+    })).filter(({ tags }) => tags.length > 0);
 
     const optionRowClassName = (isSelected: boolean, hasVerticalPadding = false) =>
         cn(
@@ -304,6 +336,128 @@ function FilterPanelContent({
                         </div>
                     </fieldset>
 
+                    {/* Source Section: ONIA stages, Lot and IOAI rounds */}
+                    {offeredSources.length > 0 && (
+                        <fieldset className={sectionClassName}>
+                            <legend className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
+                                {t('filters.sources')}
+                            </legend>
+                            <div
+                                ref={sourceGroupRef}
+                                className="space-y-2"
+                                role="group"
+                                aria-label={t('filters.sources')}
+                            >
+                                {offeredSources.map((source, index) => {
+                                    const count = sourceCounts[source] ?? 0;
+                                    const isChecked = filters.sources.includes(source);
+                                    const checkboxId = `${controlIdPrefix}-source-${source}`;
+                                    const label = t(`filters.sourceOptions.${source}`);
+
+                                    return (
+                                        <div
+                                            key={source}
+                                            className={optionRowClassName(isChecked)}
+                                            data-selected={isChecked}
+                                        >
+                                            <Checkbox
+                                                id={checkboxId}
+                                                checked={isChecked}
+                                                onCheckedChange={() => onSourceToggle(source)}
+                                                className={controlClassName}
+                                                aria-label={`${label} (${count} ${t('filters.problemsCount', { count })})`}
+                                                onKeyDown={(e) => {
+                                                    const checkboxes = getCheckboxes(
+                                                        sourceGroupRef.current,
+                                                    );
+                                                    handleKeyDown(e, checkboxes, index);
+                                                }}
+                                            />
+                                            <Label
+                                                htmlFor={checkboxId}
+                                                className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 self-stretch py-2 text-sm font-semibold leading-snug"
+                                            >
+                                                <span className="min-w-0">{label}</span>
+                                                <span className={countClassName} aria-hidden="true">
+                                                    {count}
+                                                </span>
+                                            </Label>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </fieldset>
+                    )}
+
+                    {/* Skill tags (task T-28): any tag of a group, every chosen group */}
+                    {onTagToggle && offeredTagGroups.length > 0 && (
+                        <fieldset className={sectionClassName}>
+                            <legend className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
+                                {t('filters.skillTags')}
+                            </legend>
+                            <div
+                                ref={tagGroupRef}
+                                className="space-y-4"
+                                role="group"
+                                aria-label={t('filters.skillTags')}
+                            >
+                                {offeredTagGroups.map(({ group, tags }) => (
+                                    <div key={group} className="space-y-1">
+                                        <p className="text-xs font-semibold text-[var(--platform-ink-muted-strong)]">
+                                            {t(`skillTags.groups.${group}`)}
+                                        </p>
+                                        {tags.map((tag) => {
+                                            const count = skillTagCounts[tag] ?? 0;
+                                            const isChecked = filters.tags.includes(tag);
+                                            const checkboxId = `${controlIdPrefix}-tag-${tag}`;
+                                            const label = t(`skillTags.tags.${tag}`);
+
+                                            return (
+                                                <div
+                                                    key={tag}
+                                                    className={optionRowClassName(isChecked)}
+                                                    data-selected={isChecked}
+                                                >
+                                                    <Checkbox
+                                                        id={checkboxId}
+                                                        checked={isChecked}
+                                                        onCheckedChange={() => onTagToggle(tag)}
+                                                        className={controlClassName}
+                                                        aria-label={`${label} (${count} ${t('filters.problemsCount', { count })})`}
+                                                        onKeyDown={(e) => {
+                                                            const checkboxes = getCheckboxes(
+                                                                tagGroupRef.current,
+                                                            );
+                                                            handleKeyDown(
+                                                                e,
+                                                                checkboxes,
+                                                                checkboxes.indexOf(
+                                                                    e.currentTarget as HTMLElement,
+                                                                ),
+                                                            );
+                                                        }}
+                                                    />
+                                                    <Label
+                                                        htmlFor={checkboxId}
+                                                        className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 self-stretch py-2 text-sm font-semibold leading-snug"
+                                                    >
+                                                        <span className="min-w-0">{label}</span>
+                                                        <span
+                                                            className={countClassName}
+                                                            aria-hidden="true"
+                                                        >
+                                                            {count}
+                                                        </span>
+                                                    </Label>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                ))}
+                            </div>
+                        </fieldset>
+                    )}
+
                     {/* Categories Section */}
                     <fieldset className={sectionClassName}>
                         <legend className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
@@ -439,90 +593,60 @@ function FilterPanelContent({
                         )}
                     </fieldset>
 
-                    {/* Attempted Status Section - Only show when authenticated */}
+                    {/* Status Section - from the student's best score; only when signed in */}
                     {isAuthenticated && (
                         <fieldset className={sectionClassName}>
                             <legend className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
-                                {t('filters.attemptedStatus')}
+                                {t('filters.status')}
                             </legend>
                             <RadioGroup
-                                ref={attemptedGroupRef}
-                                value={filters.attemptedStatus ?? 'all'}
+                                ref={statusGroupRef}
+                                value={filters.status ?? 'all'}
                                 onValueChange={(value) =>
-                                    onAttemptedStatusChange(
-                                        value === 'attempted' || value === 'unattempted'
-                                            ? value
-                                            : null,
+                                    onStatusChange(
+                                        PROBLEM_STATUS_FILTERS.find((status) => status === value) ??
+                                            null,
                                     )
                                 }
                                 className="gap-1"
-                                aria-label={t('filters.attemptedStatus')}
+                                aria-label={t('filters.status')}
+                                aria-describedby={`${controlIdPrefix}-status-hint`}
                             >
-                                <div
-                                    className={optionRowClassName(filters.attemptedStatus === null)}
-                                    data-selected={filters.attemptedStatus === null}
-                                >
-                                    <RadioGroupItem
-                                        id={`${controlIdPrefix}-attempted-all`}
-                                        value="all"
-                                        className={cn(
-                                            'border-[var(--platform-violet)] text-[var(--platform-violet)]',
-                                            isMobile && 'h-5 w-5 shrink-0',
-                                        )}
-                                        aria-label={t('filters.allProblems')}
-                                    />
-                                    <Label
-                                        htmlFor={`${controlIdPrefix}-attempted-all`}
-                                        className="flex flex-1 cursor-pointer items-center self-stretch py-2 text-sm font-semibold"
-                                    >
-                                        {t('filters.allProblems')}
-                                    </Label>
-                                </div>
-                                <div
-                                    className={optionRowClassName(
-                                        filters.attemptedStatus === 'attempted',
-                                    )}
-                                    data-selected={filters.attemptedStatus === 'attempted'}
-                                >
-                                    <RadioGroupItem
-                                        id={`${controlIdPrefix}-attempted-yes`}
-                                        value="attempted"
-                                        className={cn(
-                                            'border-[var(--platform-violet)] text-[var(--platform-violet)]',
-                                            isMobile && 'h-5 w-5 shrink-0',
-                                        )}
-                                        aria-label={t('filters.attempted')}
-                                    />
-                                    <Label
-                                        htmlFor={`${controlIdPrefix}-attempted-yes`}
-                                        className="flex flex-1 cursor-pointer items-center self-stretch py-2 text-sm font-semibold"
-                                    >
-                                        {t('filters.attempted')}
-                                    </Label>
-                                </div>
-                                <div
-                                    className={optionRowClassName(
-                                        filters.attemptedStatus === 'unattempted',
-                                    )}
-                                    data-selected={filters.attemptedStatus === 'unattempted'}
-                                >
-                                    <RadioGroupItem
-                                        id={`${controlIdPrefix}-attempted-no`}
-                                        value="unattempted"
-                                        className={cn(
-                                            'border-[var(--platform-violet)] text-[var(--platform-violet)]',
-                                            isMobile && 'h-5 w-5 shrink-0',
-                                        )}
-                                        aria-label={t('filters.unattempted')}
-                                    />
-                                    <Label
-                                        htmlFor={`${controlIdPrefix}-attempted-no`}
-                                        className="flex flex-1 cursor-pointer items-center self-stretch py-2 text-sm font-semibold"
-                                    >
-                                        {t('filters.unattempted')}
-                                    </Label>
-                                </div>
+                                {(['all', ...PROBLEM_STATUS_FILTERS] as const).map((value) => {
+                                    const isSelected = (filters.status ?? 'all') === value;
+                                    const radioId = `${controlIdPrefix}-status-${value}`;
+                                    const label = t(`filters.statusOptions.${value}`);
+                                    return (
+                                        <div
+                                            key={value}
+                                            className={optionRowClassName(isSelected)}
+                                            data-selected={isSelected}
+                                        >
+                                            <RadioGroupItem
+                                                id={radioId}
+                                                value={value}
+                                                className={cn(
+                                                    'border-[var(--platform-violet)] text-[var(--platform-violet)]',
+                                                    isMobile && 'h-5 w-5 shrink-0',
+                                                )}
+                                                aria-label={label}
+                                            />
+                                            <Label
+                                                htmlFor={radioId}
+                                                className="flex flex-1 cursor-pointer items-center self-stretch py-2 text-sm font-semibold"
+                                            >
+                                                {label}
+                                            </Label>
+                                        </div>
+                                    );
+                                })}
                             </RadioGroup>
+                            <p
+                                id={`${controlIdPrefix}-status-hint`}
+                                className="text-xs leading-5 text-[var(--platform-ink-muted)]"
+                            >
+                                {t('filters.statusHint')}
+                            </p>
                         </fieldset>
                     )}
                 </div>
@@ -645,7 +769,9 @@ export function ProblemFilterPanel(props: ProblemFilterPanelProps) {
         filters.difficulty.length +
         filters.categoryIds.length +
         filters.competitionIds.length +
-        (filters.attemptedStatus ? 1 : 0);
+        filters.sources.length +
+        filters.tags.length +
+        (filters.status ? 1 : 0);
 
     // Mobile: bottom sheet. Explicit rendering avoids a hydration-time sidebar flash.
     if (variant === 'mobile') {

@@ -9,8 +9,8 @@ export const PRACTICE_LEVELS: PracticeLevel[] = ['BEGINNER', 'INTERMEDIATE', 'AD
 
 /** "Primii pași în Python", the first course of the AI Academy. */
 export const ACADEMY_PYTHON_URL = 'https://ai-academia.ro/cursuri/python-start';
-/** The ONIA 2026 local stage (grades 9–10 and 11–12), until T-06 publishes curated sets. */
-export const ONIA_LOCAL_STAGE_COMPETITION_IDS = [11, 12];
+/** The curated set of the ONIA 2026 local stage, grades 9–10 and 11–12 (task T-06). */
+export const ONIA_LOCAL_STAGE_SET_SLUG = 'onia-2026-etapa-locala';
 /** "IOAI 2026 — Arena Avansată de Antrenament". */
 export const ADVANCED_ARENA_COMPETITION_ID = 28;
 /** The official ONIA syllabus, for theory. */
@@ -46,9 +46,7 @@ export function parseFirstProblemId(value: string | null | undefined): number | 
 }
 
 export function getPracticePaths(firstProblemId: number | null): PracticePath[] {
-    const oniaLocalSet = `/problems?${ONIA_LOCAL_STAGE_COMPETITION_IDS.map(
-        (id) => `competitionIds=${id}`,
-    ).join('&')}`;
+    const oniaLocalSet = `/problem-sets/${ONIA_LOCAL_STAGE_SET_SLUG}`;
 
     return [
         {

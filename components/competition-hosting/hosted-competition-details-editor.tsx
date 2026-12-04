@@ -5,6 +5,7 @@ import { AlertCircle, Check, Loader2, Save } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
+import { HostingMarkdownField } from '@/components/competition-hosting/hosting-markdown-field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useRouter } from '@/i18n/routing';
@@ -76,7 +77,13 @@ export function HostedCompetitionDetailsEditor({
             toast.success(t('toasts.competitionSaved'));
             router.refresh();
         } catch (caught) {
-            if (caught instanceof CompetitionHostingApiError && caught.status === 409) {
+            if (
+                caught instanceof CompetitionHostingApiError &&
+                caught.code === 'COMPETITION_HAS_LIBRARY_IMPORTS'
+            ) {
+                // Not a stale page: a round with library problems has to stay private.
+                setError(t('errors.hasLibraryImports'));
+            } else if (caught instanceof CompetitionHostingApiError && caught.status === 409) {
                 setError(t('errors.conflict'));
             } else {
                 setError(caught instanceof Error ? caught.message : t('errors.save'));
@@ -140,32 +147,24 @@ export function HostedCompetitionDetailsEditor({
                             className="mt-2 min-h-28 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)]"
                         />
                     </div>
-                    <div>
-                        <label htmlFor="managed-description" className="text-sm font-bold">
-                            {t('fields.description')}
-                        </label>
-                        <Textarea
-                            id="managed-description"
-                            value={fields.description}
-                            maxLength={100000}
-                            disabled={contentLocked}
-                            onChange={(event) => update('description', event.target.value)}
-                            className="mt-2 min-h-48 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)]"
-                        />
-                    </div>
-                    <div>
-                        <label htmlFor="managed-rules" className="text-sm font-bold">
-                            {t('fields.rules')}
-                        </label>
-                        <Textarea
-                            id="managed-rules"
-                            value={fields.rules}
-                            maxLength={100000}
-                            disabled={contentLocked}
-                            onChange={(event) => update('rules', event.target.value)}
-                            className="mt-2 min-h-36 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)]"
-                        />
-                    </div>
+                    <HostingMarkdownField
+                        id="managed-description"
+                        label={t('fields.description')}
+                        value={fields.description}
+                        maxLength={100000}
+                        disabled={contentLocked}
+                        onChange={(value) => update('description', value)}
+                        textareaClassName="min-h-48"
+                    />
+                    <HostingMarkdownField
+                        id="managed-rules"
+                        label={t('fields.rules')}
+                        value={fields.rules}
+                        maxLength={100000}
+                        disabled={contentLocked}
+                        onChange={(value) => update('rules', value)}
+                        textareaClassName="min-h-36"
+                    />
                     <div className="grid gap-5 border-t border-[var(--platform-line)] pt-6 sm:grid-cols-2">
                         <div>
                             <label htmlFor="managed-start" className="text-sm font-bold">

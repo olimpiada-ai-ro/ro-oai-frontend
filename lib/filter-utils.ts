@@ -1,4 +1,6 @@
-import type { ProblemFilters, Difficulty, AttemptedStatus } from '@/lib/types';
+import type { ProblemFilters, Difficulty } from '@/lib/types';
+import { parseProblemSources, parseProblemStatusFilter } from '@/lib/problem-catalog';
+import { parseSkillTags, skillTagSlug } from '@/lib/skill-tags';
 
 /**
  * URL Parameter Keys for problem filters
@@ -8,7 +10,9 @@ export const FILTER_PARAM_KEYS = {
     DIFFICULTY: 'difficulty',
     CATEGORY_IDS: 'categoryIds',
     COMPETITION_IDS: 'competitionIds',
-    ATTEMPTED_STATUS: 'attemptedStatus',
+    SOURCE: 'source',
+    TAG: 'tag',
+    STATUS: 'status',
 } as const;
 
 /**
@@ -41,8 +45,16 @@ export function serializeFiltersToUrl(filters: ProblemFilters): string {
         params.append(FILTER_PARAM_KEYS.COMPETITION_IDS, id.toString());
     });
 
-    if (filters.attemptedStatus) {
-        params.set(FILTER_PARAM_KEYS.ATTEMPTED_STATUS, filters.attemptedStatus);
+    filters.sources.forEach((source) => {
+        params.append(FILTER_PARAM_KEYS.SOURCE, source);
+    });
+
+    filters.tags.forEach((tag) => {
+        params.append(FILTER_PARAM_KEYS.TAG, skillTagSlug(tag));
+    });
+
+    if (filters.status) {
+        params.set(FILTER_PARAM_KEYS.STATUS, filters.status);
     }
 
     return params.toString();
@@ -75,13 +87,11 @@ export function deserializeFiltersFromUrl(searchParams: URLSearchParams | string
         .map((id) => parseInt(id, 10))
         .filter((id) => !isNaN(id) && id > 0);
 
-    const attemptedStatusParam = params.get(FILTER_PARAM_KEYS.ATTEMPTED_STATUS);
-    const attemptedStatus: AttemptedStatus =
-        attemptedStatusParam === 'attempted' || attemptedStatusParam === 'unattempted'
-            ? attemptedStatusParam
-            : null;
+    const sources = parseProblemSources(params.getAll(FILTER_PARAM_KEYS.SOURCE));
+    const tags = parseSkillTags(params.getAll(FILTER_PARAM_KEYS.TAG));
+    const status = parseProblemStatusFilter(params.get(FILTER_PARAM_KEYS.STATUS));
 
-    return { search, difficulty, categoryIds, competitionIds, attemptedStatus };
+    return { search, difficulty, categoryIds, competitionIds, sources, tags, status };
 }
 
 /**
@@ -126,7 +136,16 @@ export function areFiltersEqual(a: ProblemFilters, b: ProblemFilters): boolean {
         return false;
     }
 
-    return a.attemptedStatus === b.attemptedStatus;
+    // Sources are kept in display order, so compare them as sets.
+    if (a.sources.length !== b.sources.length || !a.sources.every((s) => b.sources.includes(s))) {
+        return false;
+    }
+
+    if (a.tags.length !== b.tags.length || !a.tags.every((tag) => b.tags.includes(tag))) {
+        return false;
+    }
+
+    return a.status === b.status;
 }
 
 /**
@@ -141,7 +160,9 @@ export function hasActiveFilters(filters: ProblemFilters): boolean {
         filters.difficulty.length > 0 ||
         filters.categoryIds.length > 0 ||
         filters.competitionIds.length > 0 ||
-        filters.attemptedStatus !== null
+        filters.sources.length > 0 ||
+        filters.tags.length > 0 ||
+        filters.status !== null
     );
 }
 
@@ -157,7 +178,9 @@ export function countActiveFilters(filters: ProblemFilters): number {
     count += filters.difficulty.length;
     count += filters.categoryIds.length;
     count += filters.competitionIds.length;
-    if (filters.attemptedStatus) count += 1;
+    count += filters.sources.length;
+    count += filters.tags.length;
+    if (filters.status) count += 1;
     return count;
 }
 
@@ -211,10 +234,9 @@ export function mergeFilters(
         categoryIds: updates.categoryIds !== undefined ? updates.categoryIds : current.categoryIds,
         competitionIds:
             updates.competitionIds !== undefined ? updates.competitionIds : current.competitionIds,
-        attemptedStatus:
-            updates.attemptedStatus !== undefined
-                ? updates.attemptedStatus
-                : current.attemptedStatus,
+        sources: updates.sources !== undefined ? updates.sources : current.sources,
+        tags: updates.tags !== undefined ? updates.tags : current.tags,
+        status: updates.status !== undefined ? updates.status : current.status,
     };
 }
 
@@ -229,7 +251,9 @@ export function createEmptyFilters(): ProblemFilters {
         difficulty: [],
         categoryIds: [],
         competitionIds: [],
-        attemptedStatus: null,
+        sources: [],
+        tags: [],
+        status: null,
     };
 }
 
@@ -274,8 +298,16 @@ export function buildApiQueryParams(
         params.append('competitionIds', id.toString());
     });
 
-    if (filters.attemptedStatus) {
-        params.set('attemptedStatus', filters.attemptedStatus);
+    filters.sources.forEach((source) => {
+        params.append('source', source);
+    });
+
+    filters.tags.forEach((tag) => {
+        params.append('tag', skillTagSlug(tag));
+    });
+
+    if (filters.status) {
+        params.set('status', filters.status);
     }
 
     if (page !== undefined) {

@@ -51,6 +51,7 @@ import { getCountryDisplayName } from '@/lib/country-display';
 import { platformSans } from '@/lib/platform-fonts';
 import type { InstitutionResponse, InstitutionType, MembershipRequest } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { SeasonLeaderboardSection } from '@/components/season-leaderboard-section';
 
 interface InstitutionDetailViewProps {
     institutionId: number | null;
@@ -575,6 +576,8 @@ export function InstitutionDetailView({ institutionId }: InstitutionDetailViewPr
                     </span>
                 ) : null}
             </div>
+
+            <SeasonLeaderboardSection institutionId={institution.id} />
 
             {institution.moderators?.length ? (
                 <section className="mt-12" aria-label={t('institutions.moderators')}>

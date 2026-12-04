@@ -1,3 +1,4 @@
+import { NEUTRAL_AUTHOR_NAME, looksLikeEmail, withoutEmail } from '@/lib/privacy/email';
 import type { Problem, ProblemAuthor } from '@/lib/types';
 
 type ProblemAttribution = Pick<Problem, 'author' | 'authors'>;
@@ -6,10 +7,22 @@ function clean(value: string | null | undefined): string {
     return value?.trim().replace(/\s+/g, ' ') ?? '';
 }
 
-/** Prefer the explicit first-name/last-name snapshot required by attribution. */
+/**
+ * Prefer the explicit first-name/last-name snapshot required by attribution. A name that
+ * holds an email address is never shown: the public username or a neutral word is used.
+ */
 export function getProblemAuthorDisplayName(author: ProblemAuthor): string {
-    const fullName = [clean(author.firstName), clean(author.lastName)].filter(Boolean).join(' ');
-    return fullName || clean(author.displayName);
+    const firstName = clean(author.firstName);
+    const lastName = clean(author.lastName);
+    const displayName = clean(author.displayName);
+    if (!looksLikeEmail(firstName) && !looksLikeEmail(lastName)) {
+        const fullName = [firstName, lastName].filter(Boolean).join(' ');
+        if (fullName) return fullName;
+    }
+    if (displayName && !looksLikeEmail(displayName)) return displayName;
+    const username = clean(author.username);
+    if (username && !looksLikeEmail(username)) return username;
+    return firstName || lastName || displayName ? NEUTRAL_AUTHOR_NAME : '';
 }
 
 export function getProblemAuthors(problem: ProblemAttribution): ProblemAuthor[] {
@@ -26,8 +39,8 @@ export function getProblemAuthors(problem: ProblemAttribution): ProblemAuthor[] 
 
     if (structured.length > 0) return structured;
 
-    const legacyName = clean(problem.author);
-    if (!legacyName) return [];
+    const legacyName = withoutEmail(clean(problem.author), NEUTRAL_AUTHOR_NAME);
+    if (!clean(problem.author)) return [];
 
     return [
         {

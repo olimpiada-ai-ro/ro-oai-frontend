@@ -4,6 +4,7 @@ import type {
     ProblemProposalDraftInput,
     ProblemProposalValidationRun,
 } from '@/lib/problem-proposals/types';
+import { looksLikeEmail } from '@/lib/privacy/email';
 
 export const REQUIRED_PROBLEM_PROPOSAL_ASSET_ROLES: ProblemProposalAssetRole[] = [
     'PUBLIC_DATASET',
@@ -48,7 +49,10 @@ export function buildProblemProposalReadiness(
         draft.title.trim().length >= 3 &&
         draft.shortDescription.trim().length >= 20 &&
         draft.authorFirstName.trim().length > 0 &&
-        draft.authorLastName.trim().length > 0;
+        draft.authorLastName.trim().length > 0 &&
+        // The author name is public; the backend rejects an email in it.
+        !looksLikeEmail(draft.authorFirstName) &&
+        !looksLikeEmail(draft.authorLastName);
     const statement = draft.longDescription.trim().length >= 80;
     const files = REQUIRED_PROBLEM_PROPOSAL_ASSET_ROLES.every((role) => roles.has(role));
     const evaluator =

@@ -38,6 +38,7 @@ import type {
     Locale,
     Page,
     Problem,
+    ProblemStats,
     SimpleLeaderboardEntry,
     Submission,
 } from '@/lib/types';
@@ -97,14 +98,32 @@ import {
     type PrecheckIssue,
     type SubmissionFormat,
 } from '@/lib/submission-precheck';
-import { ProblemArticlesSection } from '@/components/articles/problem-articles-section';
+import { ProblemEditorialSection } from '@/components/problem-editorial-section';
+import { ProblemHintsSection } from '@/components/problem-hints';
+import { NextProblemCard } from '@/components/next-problem-card';
+import { SkillTagChips } from '@/components/skill-tag-chips';
+import {
+    isSolvingScore,
+    type ProblemEditorialState,
+    type ProblemHints,
+} from '@/lib/problem-guidance';
 import type { ArticleSummary } from '@/lib/articles';
 import { ProblemAuthors } from '@/components/problem-authors';
 import { getProblemAuthors } from '@/lib/problem-authors';
 import { ProblemPreviewImage } from '@/components/problem-preview-image';
+import { ProblemStatsPanel } from '@/components/problem-stats';
+import { SimulationBanner, type RunningSimulation } from '@/components/simulation-banner';
 import { hasLiveFinalScores } from '@/lib/competition-utils';
 import { ProblemColabWorkspaceCard } from '@/components/problem-colab-workspace-card';
 import { reportDatasetDownload } from '@/lib/funnel-events';
+import { SubmissionQueueNotice, SubmissionQueuePosition } from '@/components/submission-queue';
+import { useSubmissionQueue } from '@/hooks/use-submission-queue';
+import {
+    countSubmission,
+    fetchSubmissionAllowance,
+    readSubmissionAllowance,
+    remainingSubmissions,
+} from '@/lib/submission-queue';
 
 const DismissibleAlert = dynamic(
     () =>
@@ -124,17 +143,15 @@ const CompetitionCountdownClient = dynamic(
 );
 
 const SubmissionPillCounter = ({
-    submissionsSent,
+    submissionsRemaining,
     submissionsMax,
 }: {
-    submissionsSent: number;
+    submissionsRemaining: number;
     submissionsMax: number;
 }) => {
     const t = useTranslations('problems');
-    const text = t('submitSolutionsRemaining', {
-        submissionsRemaining: submissionsMax - submissionsSent,
-        submissionsMax,
-    });
+    const text = t('submitSolutionsRemaining', { submissionsRemaining, submissionsMax });
+    const submissionsSent = submissionsMax - submissionsRemaining;
     if (submissionsSent < submissionsMax * 0.9) {
         return (
             <Badge
@@ -178,18 +195,30 @@ const quickActionClassName =
 
 type ProblemDetailsProps = {
     problem: Problem;
+    /** Solve statistics; null when the problem is not public (task T-09). */
+    stats?: ProblemStats | null;
+    /** The student's running simulation of this problem's competition (task T-07). */
+    simulation?: RunningSimulation | null;
     submissions: Page<Submission> | null;
     submissionsLoadFailed?: boolean;
     relatedArticles?: ArticleSummary[];
     relatedArticleCount?: number;
+    /** Progressive hints for the student (task T-18); null hides them. */
+    hints?: ProblemHints | null;
+    /** What the editorial offers the student (task T-18); null shows the articles as before. */
+    editorial?: ProblemEditorialState | null;
 };
 
 export function ProblemDetails({
     problem,
+    stats = null,
+    simulation = null,
     submissions,
     submissionsLoadFailed = false,
     relatedArticles = [],
     relatedArticleCount = relatedArticles.length,
+    hints = null,
+    editorial = null,
 }: ProblemDetailsProps) {
     const scrollRef = useTableScroll();
     const searchParams = useSearchParams();
@@ -238,6 +267,8 @@ export function ProblemDetails({
     const [savedSelection, setSavedSelection] = useState<boolean>(true);
     const [showSelectionError, setShowSelectionError] = useState<boolean>(false);
     const [dismissedSubmissionCount, setDismissedSubmissionCount] = useState<number | null>(null);
+    // R-09: the student's submissions as the round's limit counts them, and its closing time.
+    const [allowance, setAllowance] = useState(() => readSubmissionAllowance(problem));
 
     const { status } = useSession();
     const { notifications } = useSubmissionNotifications();
@@ -481,6 +512,8 @@ export function ProblemDetails({
         setFile(candidate);
         setFileValidationError(null);
         void runPrecheck(candidate);
+        // The queue's wait, shown above the file picker, should be the one of this moment.
+        refreshQueue();
 
         // Selecting a valid artifact is the first strong signal that work has started.
         try {
@@ -660,6 +693,9 @@ export function ProblemDetails({
             setCurrentSubmissionId(newSubmission.id);
             setShowSubmissionStatus(true);
             void loadSubmissions(submissionPage?.page.number || 0);
+            // The upload counts against the round's limit at once; the server's count follows.
+            setAllowance(countSubmission);
+            if (problem.isInOngoingCompetition) void refreshAllowance();
 
             // Clear file selections and reset inputs
             setFile(null);
@@ -782,6 +818,42 @@ export function ProblemDetails({
         }
     };
 
+    const refreshAllowance = useCallback(async () => {
+        const fresh = await fetchSubmissionAllowance(problem.id);
+        // Outside a running round the server sends no count: keep what the page shows.
+        if (fresh && fresh.left !== null) setAllowance(fresh);
+    }, [problem.id]);
+
+    // R-09: the place in the evaluation queue of the rows that still wait.
+    const processingIds = useMemo(
+        () =>
+            (submissionPage?.content ?? [])
+                .filter((submission) => submission.status === 'PROCESSING')
+                .map((submission) => submission.id),
+        [submissionPage],
+    );
+    const currentSubmissionPage = submissionPage?.page.number ?? 0;
+    const { pending: queuePending, refresh: refreshQueue } = useSubmissionQueue({
+        enabled: status === 'authenticated',
+        problemId: problem.id,
+        processingIds,
+        // A missed websocket message leaves a row waiting: read the list again, quietly,
+        // and keep it only if the student is still on that page of the list.
+        onSettled: () => {
+            void getSubmissions(problem.id, currentSubmissionPage)
+                .then((fresh) =>
+                    setSubmissionPage((shown) =>
+                        shown && shown.page.number !== fresh.page.number ? shown : fresh,
+                    ),
+                )
+                .catch((error) => console.error('Failed to refresh submissions:', error));
+        },
+    });
+    const queuePlaces = useMemo(
+        () => new Map((queuePending?.submissions ?? []).map((entry) => [entry.id, entry])),
+        [queuePending],
+    );
+
     const currentSubmission =
         submittedSubmission?.id === currentSubmissionId
             ? submittedSubmission
@@ -790,6 +862,7 @@ export function ProblemDetails({
     return (
         <>
             <PlatformPageShell contentClassName="!pt-6 sm:!pt-8">
+                {simulation && <SimulationBanner simulation={simulation} />}
                 <div className="space-y-7">
                     <nav aria-label={t('title')}>
                         <Link
@@ -904,6 +977,15 @@ export function ProblemDetails({
                         }
                     />
 
+                    {stats && <ProblemStatsPanel stats={stats} className="mt-6" />}
+                    <SkillTagChips tags={problem.skillTags} linked className="mt-4" />
+                    {!problem.isInOngoingCompetition && (
+                        <NextProblemCard
+                            problemId={problem.id}
+                            initiallySolved={isSolvingScore(problem.lastAttemptedScore)}
+                        />
+                    )}
+
                     <ProblemPreviewImage
                         problemId={problem.id}
                         title={problemContent.title}
@@ -959,7 +1041,10 @@ export function ProblemDetails({
                                     </TabsTrigger>
                                 </TabsList>
                                 {(() => {
-                                    const submissionCount = submissionPage?.page.totalElements ?? 0;
+                                    // The round's own count; every submission on the problem
+                                    // only when the server does not send it.
+                                    const submissionCount =
+                                        allowance.used ?? submissionPage?.page.totalElements ?? 0;
                                     const maxSubmissions =
                                         problem.maxSubmissionsPerCompetition ?? 0;
                                     const shouldShowAlert =
@@ -1012,10 +1097,15 @@ export function ProblemDetails({
                                                         onKeyDown={onLatexKeyDown}
                                                     />
                                                 </Card>
-                                                <ProblemArticlesSection
-                                                    articles={relatedArticles}
-                                                    totalCount={relatedArticleCount}
+                                                <ProblemHintsSection
                                                     problemId={problem.id}
+                                                    initial={hints}
+                                                />
+                                                <ProblemEditorialSection
+                                                    problemId={problem.id}
+                                                    state={editorial}
+                                                    articles={relatedArticles}
+                                                    articleCount={relatedArticleCount}
                                                 />
                                             </div>
                                         )}
@@ -1420,11 +1510,11 @@ export function ProblemDetails({
                                                                                             )}
                                                                                             {sub.status ===
                                                                                                 'PROCESSING' && (
-                                                                                                <span className="text-xs text-muted-foreground italic">
-                                                                                                    {t(
-                                                                                                        'evaluating',
+                                                                                                <SubmissionQueuePosition
+                                                                                                    pending={queuePlaces.get(
+                                                                                                        sub.id,
                                                                                                     )}
-                                                                                                </span>
+                                                                                                />
                                                                                             )}
                                                                                         </TableCell>
                                                                                     </TableRow>
@@ -1525,7 +1615,10 @@ export function ProblemDetails({
                             </Tabs>
                         </div>
 
-                        <aside className="space-y-5 xl:sticky xl:top-24">
+                        {/* Taller than most laptop windows, so at xl it scrolls on its own to keep
+                            the submit button and the Colab card in reach. The physical pr/-mr and
+                            pb leave room for the card shadows, which fall right and down in RTL too. */}
+                        <aside className="space-y-5 xl:sticky xl:top-24 xl:-mr-2 xl:max-h-[calc(100dvh-7rem)] xl:overflow-y-auto xl:pb-2 xl:pr-2">
                             <Card className="rounded-none border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] shadow-[5px_5px_0_var(--platform-line)]">
                                 <CardHeader className="border-b border-[var(--platform-line)] bg-[var(--platform-paper-strong)] px-5 py-4">
                                     <CardTitle className="text-base sm:text-lg">
@@ -1567,9 +1660,11 @@ export function ProblemDetails({
                                                     submissionsMax={
                                                         problem.maxSubmissionsPerCompetition
                                                     }
-                                                    submissionsSent={
-                                                        submissionPage?.page.totalElements || 0
-                                                    }
+                                                    submissionsRemaining={remainingSubmissions(
+                                                        allowance,
+                                                        problem.maxSubmissionsPerCompetition,
+                                                        submissionPage?.page.totalElements || 0,
+                                                    )}
                                                 />
                                             )}
                                     </CardTitle>
@@ -1588,6 +1683,11 @@ export function ProblemDetails({
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-4 p-5">
+                                    <SubmissionQueueNotice
+                                        problemId={problem.id}
+                                        closeAt={allowance.closeAt}
+                                        pending={queuePending}
+                                    />
                                     <div className="space-y-4">
                                         <div>
                                             <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--platform-ink)]">

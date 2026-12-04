@@ -1,4 +1,4 @@
-import type { Page, Problem, Submission } from '@/lib/types';
+import type { Page, Problem, ProblemStats, Submission } from '@/lib/types';
 import type { Metadata } from 'next';
 import { fetchApi, getSubmissions } from '@/lib/api';
 import { getServerSession } from 'next-auth/next';
@@ -20,6 +20,9 @@ import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
 import { AlertTriangle, ArrowLeft, RotateCcw } from 'lucide-react';
 import { getProblemArticles } from '@/lib/articles';
+import { fetchSimulationState } from '@/lib/simulation';
+import { fetchProblemEditorial, fetchProblemHints } from '@/lib/problem-guidance';
+import type { RunningSimulation } from '@/components/simulation-banner';
 
 /**
  * Generate metadata for problem page with problem details
@@ -136,7 +139,7 @@ export default async function ProblemPage({
     let submissions: Page<Submission> | null = null;
     let submissionsLoadFailed = false;
 
-    const [session, relatedArticles] = await Promise.all([
+    const [session, relatedArticles, stats, hints, editorial] = await Promise.all([
         getServerSession(authOptions),
         getProblemArticles(problem.id, { locale }).catch((error) => {
             console.error('[Problem] Failed to fetch related articles:', error);
@@ -145,7 +148,30 @@ export default async function ProblemPage({
                 page: { number: 0, size: 12, totalElements: 0, totalPages: 0 },
             };
         }),
+        getProblemStats(id),
+        // Hints and the editorial depend on the student (task T-18).
+        fetchProblemHints(problem.id),
+        fetchProblemEditorial(problem.id),
     ]);
+
+    // A student simulating this problem's finished competition sees the time left (T-07).
+    let simulation: RunningSimulation | null = null;
+    if (
+        session &&
+        problem.competitionId &&
+        problem.competitionEndTime &&
+        Date.parse(problem.competitionEndTime) < Date.now()
+    ) {
+        const state = await fetchSimulationState(problem.competitionId);
+        if (state?.running) {
+            simulation = {
+                competitionId: state.competitionId,
+                endsAt: state.running.endsAt,
+                serverTime: state.serverTime,
+            };
+        }
+    }
+
     if (session) {
         try {
             submissions = await getSubmissions(id);
@@ -170,10 +196,14 @@ export default async function ProblemPage({
             <StructuredData data={[quizSchema, breadcrumbSchema]} />
             <ProblemDetails
                 problem={problem}
+                stats={stats}
+                simulation={simulation}
                 submissions={submissions}
                 submissionsLoadFailed={submissionsLoadFailed}
                 relatedArticles={relatedArticles.content}
                 relatedArticleCount={relatedArticles.page.totalElements}
+                hints={hints}
+                editorial={editorial}
             />
         </>
     );
@@ -219,5 +249,21 @@ export default async function ProblemPage({
                 />
             </PlatformPageShell>
         );
+    }
+}
+
+/**
+ * Solve statistics of a public problem (task T-09). They are optional: any failure, or a
+ * problem that is not public (404), leaves them out.
+ */
+async function getProblemStats(id: string): Promise<ProblemStats | null> {
+    try {
+        const res = await fetchApi(
+            `${process.env.NEXT_PUBLIC_API_BASE_URL}/problems/${encodeURIComponent(id)}/stats`,
+        );
+        return res.ok ? ((await res.json()) as ProblemStats) : null;
+    } catch (error) {
+        console.error('[Problem] Failed to fetch solve statistics:', error);
+        return null;
     }
 }

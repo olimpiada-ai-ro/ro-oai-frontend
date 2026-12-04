@@ -25,6 +25,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/i18n/routing';
 import { getCountryCountyById } from '@/lib/api';
 import type { CountyResponse, InstitutionType } from '@/lib/types';
+import { SeasonLeaderboardSection } from '@/components/season-leaderboard-section';
 
 interface CountyDetailViewProps {
     countyId: number | null;
@@ -336,6 +337,8 @@ export function CountyDetailView({ countyId, countryCode = 'RO' }: CountyDetailV
                             </dl>
                         </section>
                     </div>
+
+                    <SeasonLeaderboardSection countyId={county.id} />
 
                     {stats.topInstitutions.length > 0 ? (
                         <section className="mt-14" aria-label={t('counties.topInstitutions')}>
