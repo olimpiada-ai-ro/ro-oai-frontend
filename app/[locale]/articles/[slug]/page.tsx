@@ -13,6 +13,7 @@ import {
 import { BASE_URL } from '@/lib/seo/config';
 import { generateBreadcrumbSchema } from '@/lib/seo/structured-data';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string; slug: string }>;
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
 }
 
-export default async function ArticlePage({ params }: Props) {
+async function ArticlePage({ params }: Props) {
     const { locale: localeParam, slug } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -69,3 +70,5 @@ export default async function ArticlePage({ params }: Props) {
         </>
     );
 }
+
+export default withMessages(['articles'], ArticlePage);

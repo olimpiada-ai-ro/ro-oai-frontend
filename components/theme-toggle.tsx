@@ -12,7 +12,8 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useEffect, useState } from 'react';
-import { analytics, AnalyticsEvents } from '@/lib/analytics';
+import { AnalyticsEvents } from '@/lib/analytics/events';
+import { trackEventLater } from '@/lib/analytics/later';
 import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import {
@@ -22,7 +23,7 @@ import {
 } from '@/components/header-styles';
 import { useAppearance } from '@/components/providers/appearance-provider';
 import { isColorMode, isInterfaceTheme } from '@/lib/appearance';
-import { toast } from '@/components/ui/sonner';
+import { withAppToast } from '@/lib/lazy-toast';
 
 type ThemeToggleProps = {
     className?: string;
@@ -42,7 +43,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 
     const trackAppearanceChange = (dimension: 'uiTheme' | 'colorMode', nextValue: string) => {
         try {
-            analytics.trackEvent({
+            trackEventLater({
                 name: AnalyticsEvents.THEME_CHANGE,
                 properties: {
                     dimension,
@@ -59,13 +60,15 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     const persistInterfaceTheme = async (value: string) => {
         if (!isInterfaceTheme(value)) return;
         trackAppearanceChange('uiTheme', value);
-        if (!(await setInterfaceTheme(value))) toast.error(t('appearanceSaveError'));
+        if (!(await setInterfaceTheme(value)))
+            withAppToast((toast) => toast.error(t('appearanceSaveError')));
     };
 
     const persistColorMode = async (value: string) => {
         if (!isColorMode(value)) return;
         trackAppearanceChange('colorMode', value);
-        if (!(await setColorMode(value))) toast.error(t('appearanceSaveError'));
+        if (!(await setColorMode(value)))
+            withAppToast((toast) => toast.error(t('appearanceSaveError')));
     };
 
     if (!mounted) {

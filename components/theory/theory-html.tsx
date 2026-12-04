@@ -2,8 +2,8 @@
 
 import { useMemo } from 'react';
 
+import { RichHtml } from '@/components/rich-html';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
-import { renderLatex } from '@/lib/render-latex';
 import { keepPunctuationWithFormulas } from '@/lib/theory';
 import { cn } from '@/lib/utils';
 
@@ -21,19 +21,19 @@ export function TheoryHtml({
     className?: string;
     inline?: boolean;
 }) {
-    const rendered = useMemo(
-        () => normalizeAuthoredHtmlAnchorTargets(renderLatex(keepPunctuationWithFormulas(html))),
+    const prepared = useMemo(
+        () => normalizeAuthoredHtmlAnchorTargets(keepPunctuationWithFormulas(html)),
         [html],
     );
-    const Tag = inline ? 'span' : 'div';
     return (
-        <Tag
+        <RichHtml
+            as={inline ? 'span' : 'div'}
             className={cn(
                 'themed-html text-[var(--platform-ink)] [&_.latex-display]:overflow-x-auto [&_p:first-child]:mt-0 [&_p:last-child]:mb-0',
                 inline && 'block',
                 className,
             )}
-            dangerouslySetInnerHTML={{ __html: rendered }}
+            html={prepared}
         />
     );
 }

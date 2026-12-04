@@ -26,6 +26,7 @@ import {
 import { Link } from '@/i18n/routing';
 import { generateRoadmapMetadata } from '@/lib/seo/page-metadata';
 import { htmlToDescription } from '@/lib/seo/html-description';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata({
     params,
@@ -72,7 +73,7 @@ export async function generateMetadata({
     return computeMetadata(config);
 }
 
-export default async function RoadmapPage({ params }: { params: Promise<{ slug: string }> }) {
+async function RoadmapPage({ params }: { params: Promise<{ slug: string }> }) {
     const slug = (await params).slug;
     const locale = await getServerLocale();
     const t = await getTranslations();
@@ -164,3 +165,5 @@ export default async function RoadmapPage({ params }: { params: Promise<{ slug: 
         </PlatformPageShell>
     );
 }
+
+export default withMessages(['path'], RoadmapPage);

@@ -14,6 +14,7 @@ import {
     getCompetitionOrganizerDataConsent,
     type CompetitionOrganizerDataConsent,
 } from '@/lib/competition-hosting';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('competitions.list');
@@ -24,11 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-export default async function CompetitionJoinPage({
-    params: paramsPromise,
-}: {
-    params: Promise<{ id: string }>;
-}) {
+async function CompetitionJoinPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
     const { id } = await paramsPromise;
     const t = await getTranslations('competitions.list');
 
@@ -65,3 +62,8 @@ export default async function CompetitionJoinPage({
         <JoinCompetition competition={competition} organizerDataConsent={organizerDataConsent} />
     );
 }
+
+export default withMessages(
+    ['join', 'organizerDataConsent', 'requiredFields'],
+    CompetitionJoinPage,
+);

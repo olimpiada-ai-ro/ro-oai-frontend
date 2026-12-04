@@ -18,6 +18,7 @@ import { getProblemContent } from '@/lib/problem-translations';
 import { fetchProblemSet, localizeProblemSet, nextProblemInSet } from '@/lib/problem-sets';
 import { generateProblemSetMetadata } from '@/lib/seo/page-metadata';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type PageProps = {
     params: Promise<{ slug: string }>;
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 /** One curated problem set, in order, with the student's progress (task T-06). */
-export default async function ProblemSetPage({ params }: PageProps) {
+async function ProblemSetPage({ params }: PageProps) {
     const { slug } = await params;
     if (!SLUG_PATTERN.test(slug)) notFound();
 
@@ -146,3 +147,8 @@ export default async function ProblemSetPage({ params }: PageProps) {
         </PlatformPageShell>
     );
 }
+
+export default withMessages(
+    ['accessibility', 'difficulty', 'problems', 'skillTags'],
+    ProblemSetPage,
+);

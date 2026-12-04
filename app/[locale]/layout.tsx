@@ -9,8 +9,6 @@ import { SiteSwitcher } from '@/components/site-switcher';
 import { Footer } from '@/components/footer';
 import SessionProvider from '@/components/session-provider';
 import ProtectedLayout from '@/app/(protected)/layout';
-import { Toaster as SonnerToaster } from '@/components/ui/sonner';
-import { Toaster as RadixToaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { SkipToContent } from '@/components/skip-to-content';
 import { KeyboardShortcuts } from '@/components/keyboard-shortcuts';
@@ -24,15 +22,16 @@ import { CurrentUserProvider } from '@/components/providers/current-user-provide
 import { DisqualificationNotificationProvider } from '@/components/disqualification-notification-provider';
 import { LocaleProvider } from '@/components/locale-provider';
 import { getMessages, getServerLocaleDirection } from '@/lib/i18n-server';
+import { pickMessages, SHARED_NAMESPACES } from '@/lib/message-namespaces';
 import { TranslationDevTools } from '@/components/translation-dev-tools';
 import { generateOrganizationSchema } from '@/lib/seo/structured-data';
 import { StructuredData } from '@/components/structured-data';
-import { AnalyticsProvider } from '@/components/analytics-provider';
-import { ConsentBanner } from '@/components/consent-banner';
-import { OnboardingProvider } from '@/components/onboarding';
+import { OnboardingProvider } from '@/components/onboarding/onboarding-provider';
 import { SUPPORTED_LOCALES, Locale } from '@/lib/types';
 import { getSession } from '@/lib/auth';
 import { AppearanceProvider } from '@/components/providers/appearance-provider';
+import { MotionProvider } from '@/components/motion-provider';
+import { DeferredChrome } from '@/components/deferred-chrome';
 import { createAppearanceBootstrapScript } from '@/lib/appearance';
 import { getServerAppearancePreferences } from '@/lib/appearance-server';
 import { notFound } from 'next/navigation';
@@ -166,12 +165,16 @@ export default async function LocaleLayout({ children, params }: Props) {
                     initialPreferences={initialAppearance}
                     authenticated={Boolean(session)}
                 >
-                    <TooltipProvider>
-                        <Suspense fallback={null}>
-                            <LocaleProvider messages={messages} locale={validLocale}>
-                                <SessionProvider session={session}>
-                                    <CurrentUserProvider>
-                                        <AnalyticsProvider>
+                    <MotionProvider>
+                        <TooltipProvider>
+                            <Suspense fallback={null}>
+                                {/* Pages add their own namespaces with withMessages() (Q-11). */}
+                                <LocaleProvider
+                                    messages={pickMessages(messages, SHARED_NAMESPACES)}
+                                    locale={validLocale}
+                                >
+                                    <SessionProvider session={session}>
+                                        <CurrentUserProvider>
                                             <ProtectedLayout>
                                                 <SubmissionNotificationProvider>
                                                     <CommentNotificationProvider>
@@ -201,8 +204,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                                                                                     .FIRST_PROBLEM_ID,
                                                                             )}
                                                                         />
-                                                                        <ConsentBanner />
-                                                                        <RadixToaster />
+                                                                        <DeferredChrome />
                                                                     </LevelNotificationProvider>
                                                                 </DisqualificationNotificationProvider>
                                                             </NotificationsProvider>
@@ -210,13 +212,12 @@ export default async function LocaleLayout({ children, params }: Props) {
                                                     </CommentNotificationProvider>
                                                 </SubmissionNotificationProvider>
                                             </ProtectedLayout>
-                                        </AnalyticsProvider>
-                                    </CurrentUserProvider>
-                                </SessionProvider>
-                            </LocaleProvider>
-                        </Suspense>
-                        <SonnerToaster />
-                    </TooltipProvider>
+                                        </CurrentUserProvider>
+                                    </SessionProvider>
+                                </LocaleProvider>
+                            </Suspense>
+                        </TooltipProvider>
+                    </MotionProvider>
                 </AppearanceProvider>
             </body>
         </html>

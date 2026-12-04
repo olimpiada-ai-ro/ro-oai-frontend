@@ -5,8 +5,9 @@ import { HostedCompetitionShell } from '@/components/competition-hosting/hosted-
 import { getSession } from '@/lib/auth';
 import { CompetitionHostingApiError, getMyHostedCompetition } from '@/lib/competition-hosting';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
-export default async function HostedCompetitionLayout({
+async function HostedCompetitionLayout({
     params,
     children,
 }: {
@@ -34,3 +35,5 @@ export default async function HostedCompetitionLayout({
         throw error;
     }
 }
+
+export default withMessages(['competitionHosting'], HostedCompetitionLayout);

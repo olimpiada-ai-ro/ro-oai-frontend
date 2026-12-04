@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
@@ -8,9 +9,22 @@ type LegalDocumentShellProps = {
     eyebrow: string;
     icon: LucideIcon;
     contentLanguage: string;
-    showEnglishNotice: boolean;
+    /** Shown to readers whose language has no version of the document. */
+    englishNotice: ReactNode;
     children: React.ReactNode;
 };
+
+/** The contact address in the notice, as a link. */
+export function noticeEmail(address: ReactNode) {
+    return (
+        <a
+            href="mailto:contact@olimpiada-ai.ro"
+            className="font-bold text-[var(--platform-violet)] underline decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-violet)]"
+        >
+            {address}
+        </a>
+    );
+}
 
 export function LegalDocumentShell({
     title,
@@ -18,7 +32,7 @@ export function LegalDocumentShell({
     eyebrow,
     icon,
     contentLanguage,
-    showEnglishNotice,
+    englishNotice,
     children,
 }: LegalDocumentShellProps) {
     return (
@@ -30,20 +44,9 @@ export function LegalDocumentShell({
                 icon={icon}
             />
 
-            {showEnglishNotice ? (
-                <aside
-                    className="mb-6 border-2 border-[oklch(0.62_0.06_287)] bg-[oklch(0.952_0.026_292)] px-4 py-3 text-sm leading-6 text-[var(--platform-ink-muted)] dark:border-[oklch(0.5_0.07_287)] dark:bg-[oklch(0.215_0.046_286)]"
-                    lang="en"
-                >
-                    This legal document is currently available in English. For clarification or an
-                    accessible copy, contact{' '}
-                    <a
-                        href="mailto:contact@olimpiada-ai.ro"
-                        className="font-bold text-[var(--platform-violet)] underline decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-violet)]"
-                    >
-                        contact@olimpiada-ai.ro
-                    </a>
-                    .
+            {englishNotice ? (
+                <aside className="mb-6 border-2 border-[oklch(0.62_0.06_287)] bg-[oklch(0.952_0.026_292)] px-4 py-3 text-sm leading-6 text-[var(--platform-ink-muted)] dark:border-[oklch(0.5_0.07_287)] dark:bg-[oklch(0.215_0.046_286)]">
+                    {englishNotice}
                 </aside>
             ) : null}
 

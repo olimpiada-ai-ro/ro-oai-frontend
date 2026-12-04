@@ -6,9 +6,8 @@ import { useTranslations } from 'next-intl';
 
 import { createCodeCopyHandler } from '@/components/code-block-copy';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
+import { RichHtml } from '@/components/rich-html';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
-import { renderCodeBlocks } from '@/lib/render-code-blocks';
-import { renderLatex } from '@/lib/render-latex';
 
 type Heading = { id: string; level: number; text: string };
 
@@ -101,15 +100,10 @@ export function ArticleContent({ html, language }: { html: string; language?: st
     const t = useTranslations('articles');
     const tCommon = useTranslations('common');
     const prepared = useMemo(() => prepareArticleHtml(html), [html]);
-    const renderedHtml = useMemo(() => {
-        const withCode = renderCodeBlocks(prepared.html, {
-            copy: tCommon('copyCode'),
-            copied: tCommon('codeCopied'),
-        });
-        return normalizeAuthoredHtmlAnchorTargets(
-            renderLatex(withCode, tCommon('clickToCopyFormula')),
-        );
-    }, [prepared.html, tCommon]);
+    const articleHtml = useMemo(
+        () => normalizeAuthoredHtmlAnchorTargets(prepared.html),
+        [prepared.html],
+    );
     const onCodeCopy = useMemo(() => createCodeCopyHandler(tCommon('codeCopied')), [tCommon]);
     const onLatexClick = useMemo(() => createLatexClickHandler(tCommon('latexCopied')), [tCommon]);
     const onLatexKeyDown = useMemo(
@@ -119,10 +113,13 @@ export function ArticleContent({ html, language }: { html: string; language?: st
 
     return (
         <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_17rem]">
-            <article
+            <RichHtml
+                as="article"
                 lang={language}
                 className="themed-html min-w-0 max-w-[76ch] text-[var(--platform-ink)] xl:col-start-1 xl:row-start-1 [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28"
-                dangerouslySetInnerHTML={{ __html: renderedHtml }}
+                html={articleHtml}
+                formulaTooltip={tCommon('clickToCopyFormula')}
+                codeLabels={{ copy: tCommon('copyCode'), copied: tCommon('codeCopied') }}
                 onClick={(event) => {
                     onCodeCopy(event);
                     onLatexClick(event);

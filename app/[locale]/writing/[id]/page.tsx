@@ -6,6 +6,7 @@ import { ArticleEditor } from '@/components/articles/article-editor';
 import { ArticleApiError, getMyArticle } from '@/lib/articles';
 import { getSession } from '@/lib/auth';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = { params: Promise<{ locale: string; id: string }> };
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     robots: { index: false, follow: false },
 };
 
-export default async function EditArticlePage({ params }: Props) {
+async function EditArticlePage({ params }: Props) {
     const { locale: localeParam, id } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -40,3 +41,5 @@ export default async function EditArticlePage({ params }: Props) {
         throw error;
     }
 }
+
+export default withMessages(['articles', 'languages', 'writing'], EditArticlePage);

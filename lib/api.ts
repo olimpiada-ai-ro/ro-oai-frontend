@@ -1,4 +1,4 @@
-import { getSession as getServerAuthSession, handleLogout } from '@/lib/auth';
+import { handleLogout } from '@/lib/logout';
 import { redirect } from 'next/navigation';
 import type { Locale, Page, RawSubmission, Submission } from '@/lib/types';
 import { detectLocale } from '@/lib/i18n-config';
@@ -95,7 +95,10 @@ export async function fetchApi(input: string | URL, init?: RequestInit): Promise
         return response;
     }
 
-    // Server-side branch
+    // Server-side branch. The server's session comes from `lib/auth.ts`, loaded only here, so
+    // that this module, which client components use too, does not bring it into their
+    // bundles (Q-11).
+    const { getSession: getServerAuthSession } = await import('@/lib/auth');
     const session = await getServerAuthSession();
     const headers = new Headers(init?.headers as HeadersInit);
 

@@ -11,7 +11,8 @@
         "ios_saf >= 15.4"
     ],
     "scripts": {
-        "build": "prettier . --check --ignore-path .prettierignore && next build && node scripts/verify-browser-compatibility.mjs",
+        "build": "prettier . --check --ignore-path .prettierignore && node scripts/check-locale-parity.mjs && next build && node scripts/verify-browser-compatibility.mjs",
+        "check:locales": "node scripts/check-locale-parity.mjs",
         "dev": "next dev",
         "lint": "eslint . --ext .js,.jsx,.ts,.tsx --report-unused-disable-directives --max-warnings=0",
         "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",

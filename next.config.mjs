@@ -62,6 +62,13 @@ const nextConfig = {
     // Performance optimizations
     compiler: {
         removeConsole: process.env.NODE_ENV === 'production',
+        // Sentry's own bundleSizeOptimizations reach only webpack builds. This build uses
+        // Turbopack, so the SDK's debug statements are dropped here instead: it guards them
+        // behind __SENTRY_DEBUG__ (Q-11). Sentry's `debug` option stops working; nothing else
+        // changes in what is reported.
+        define: {
+            __SENTRY_DEBUG__: 'false',
+        },
     },
     // Reduce bundle size
     cacheComponents: false,

@@ -17,6 +17,7 @@ import { getSession } from '@/lib/auth';
 import { fetchMyClasses, type MyClasses } from '@/lib/classes';
 import { ONIA_CONTACT_EMAIL } from '@/lib/sister-sites';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata({
     params,
@@ -45,7 +46,7 @@ async function loadClasses(): Promise<MyClasses | null> {
  * The signed-in account's classes (task T-16): the ones it teaches, when an administrator
  * approved it as a teacher, and the ones it joined as a student.
  */
-export default async function ClassesPage({ params }: { params: Promise<{ locale: string }> }) {
+async function ClassesPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale: localeParam } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -174,3 +175,5 @@ export default async function ClassesPage({ params }: { params: Promise<{ locale
         </PlatformPageShell>
     );
 }
+
+export default withMessages(['classes'], ClassesPage);

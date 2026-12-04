@@ -68,7 +68,9 @@
         "latexCopied": "Formula copied",
         "clickToCopyFormula": "Click to copy formula",
         "copyCode": "Copy code",
-        "codeCopied": "Code copied"
+        "codeCopied": "Code copied",
+        "skipToContent": "Skip to main content",
+        "loadingMoreItems": "Loading more..."
     },
     "navigation": {
         "problems": "Problems",
@@ -904,7 +906,8 @@
             "errorTitle": "Published problems could not be loaded",
             "errorDescription": "This profile is still available. Try loading its problem list again.",
             "retry": "Try again"
-        }
+        },
+        "metadataFallbackDescription": "User profile on MLCompete."
     },
     "settings": {
         "title": "Settings",
@@ -1093,6 +1096,27 @@
             "description": "You have been successfully unsubscribed from our mailing list.",
             "message": "We're sorry to see you go. You can always re-subscribe from your profile settings if you change your mind.",
             "goHome": "Go to Homepage"
+        },
+        "signInPage": {
+            "eyebrow": "Secure access",
+            "title": "Sign in",
+            "description": "Sign in securely and continue exactly where you left off on the platform.",
+            "secureTitle": "One sign-in. Your entire learning journey.",
+            "secureDescription": "Your problems, competitions, and progress stay connected to the same account.",
+            "errorTitle": "Sign-in could not be completed",
+            "errorDescription": "The connection to the identity provider was interrupted. It is safe to try again.",
+            "deniedDescription": "Access was cancelled or denied. Try again whenever you are ready.",
+            "noProviderTitle": "The sign-in service is unavailable",
+            "noProviderDescription": "No authentication provider is currently configured. Please try again in a moment.",
+            "destination": "After sign-in"
+        },
+        "signOutPage": {
+            "eyebrow": "Session",
+            "description": "We are closing both the local session and the identity provider session.",
+            "inProgress": "Signing you out",
+            "inProgressDescription": "You will be returned safely to the platform home page.",
+            "errorTitle": "Sign-out could not be completed",
+            "errorDescription": "The session was not fully closed. Try again to make sure you are signed out."
         }
     },
     "pagination": {
@@ -1242,7 +1266,8 @@
         "customize": "Customize",
         "savePreferences": "Save Preferences",
         "privacyPolicy": "Privacy Policy",
-        "learnMore": "Learn more about how we use cookies"
+        "learnMore": "Learn more about how we use cookies",
+        "eyebrow": "MLCompete / Privacy"
     },
     "admin": {
         "userCountry": "User Country",
@@ -1699,6 +1724,15 @@
                 "lastName": "Last Name",
                 "bio": "Bio / About Me",
                 "location": "Location"
+            },
+            "validation": {
+                "required": "Complete the “{field}” field.",
+                "usernameTooShort": "Username must be at least {min, plural, one {# character} other {# characters}}.",
+                "usernameTooLong": "Username must be at most {max, plural, one {# character} other {# characters}}.",
+                "firstNameTooLong": "First name must be at most {max, plural, one {# character} other {# characters}}.",
+                "lastNameTooLong": "Last name must be at most {max, plural, one {# character} other {# characters}}.",
+                "bioTooLong": "Bio must be at most {max, plural, one {# character} other {# characters}}.",
+                "locationTooLong": "Location must be at most {max, plural, one {# character} other {# characters}}."
             }
         },
         "institutionSelection": {
@@ -1764,7 +1798,8 @@
                 "advancedArena": "Enter the advanced arena",
                 "syllabus": "The ONIA syllabus"
             }
-        }
+        },
+        "wizardEyebrow": "MLCompete / Setup"
     },
     "profileCompletion": {
         "incomplete": "Incomplete",
@@ -2086,7 +2121,13 @@
             "EXPERT": "Levels 21-30: Mastering the fundamentals",
             "MASTER": "Levels 31-40: Achieving excellence",
             "LEGEND": "Levels 41-50: Legendary status"
-        }
+        },
+        "levelTier": "Level {level} • {tier}",
+        "totalXpValue": "Total XP: {xp}",
+        "progressValue": "Progress: {current} / {needed} XP",
+        "toNextLevel": "{percent} to Level {level}",
+        "totalXpMaxLevel": "{xp} XP • Max Level",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filters",
@@ -2216,7 +2257,8 @@
                 "macos": "macOS",
                 "macosDesc": "macOS 11+ (Intel & Apple Silicon)",
                 "linux": "Linux",
-                "linuxDesc": "Ubuntu, Debian, Fedora (64-bit)"
+                "linuxDesc": "Ubuntu, Debian, Fedora (64-bit)",
+                "downloadFor": "Download for {platform}"
             },
             "installSteps": {
                 "title": "Installation Steps",
@@ -3974,5 +4016,39 @@
         "titlesUnavailable": "The list of courses cannot be read from Academia AI right now. The number of lessons above is up to date.",
         "continue": "Continue at Academia AI",
         "start": "Start at Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Final step",
+        "title": "Complete your profile",
+        "description": "Choose a recognizable public name. You will use it across leaderboards, competitions, and conversations.",
+        "step": "Step 01 / 01",
+        "panelTitle": "Your platform identity",
+        "panelDescription": "A clear name makes your progress easy to follow and your profile easy to share.",
+        "benefitOne": "A memorable profile address",
+        "benefitTwo": "One identity across every competition",
+        "fieldTitle": "Choose your public name",
+        "fieldDescription": "You can review it before continuing.",
+        "username": "Username",
+        "placeholder": "example-user",
+        "hint": "3–20 characters: lowercase letters, numbers, and hyphens.",
+        "suggestion": "Recommended version",
+        "useSuggestion": "Use {username}",
+        "validation": "Choose a 3–20 character username using only lowercase letters, numbers, and hyphens.",
+        "taken": "This username is already in use. Try another one.",
+        "saveError": "Your profile could not be confirmed. Check your connection and try again.",
+        "submit": "Confirm profile"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Privacy policy",
+            "description": "How we collect, use, and protect your data across the National AI Olympiad platform.",
+            "eyebrow": "Your data"
+        },
+        "terms": {
+            "title": "Terms & conditions",
+            "description": "The clear rules that keep the platform fair, safe, and useful for the whole community.",
+            "eyebrow": "Platform rules"
+        },
+        "englishNotice": "This legal document is currently available in English. For clarification or an accessible copy, contact <email>contact@olimpiada-ai.ro</email>."
     }
 }

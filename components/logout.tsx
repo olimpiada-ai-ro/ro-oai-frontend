@@ -2,47 +2,25 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, Loader2, LogOut, RotateCcw } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
 
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
 import { Button } from '@/components/ui/button';
-import { handleLogout } from '@/lib/auth';
+import { handleLogout } from '@/lib/logout';
 import { getLocaleHomePath, getSafeReturnPath } from '@/lib/safe-navigation';
-
-const logoutCopy = {
-    ro: {
-        eyebrow: 'Sesiune',
-        description: 'Închidem sesiunea locală și conexiunea cu furnizorul de identitate.',
-        inProgress: 'Deconectare în curs',
-        inProgressDescription: 'Te redirecționăm în siguranță către pagina principală.',
-        errorTitle: 'Deconectarea nu a putut fi finalizată',
-        errorDescription:
-            'Sesiunea nu a fost închisă complet. Reîncearcă pentru a evita să rămâi conectat.',
-    },
-    en: {
-        eyebrow: 'Session',
-        description: 'We are closing both the local session and the identity provider session.',
-        inProgress: 'Signing you out',
-        inProgressDescription: 'You will be returned safely to the platform home page.',
-        errorTitle: 'Sign-out could not be completed',
-        errorDescription:
-            'The session was not fully closed. Try again to make sure you are signed out.',
-    },
-} as const;
 
 export function LogoutLoading() {
     const t = useTranslations('auth');
-    const locale = useLocale();
-    const copy = locale === 'ro' ? logoutCopy.ro : logoutCopy.en;
+    const tPage = useTranslations('auth.signOutPage');
 
     return (
         <PlatformPageShell contentClassName="max-w-4xl space-y-8" aria-busy="true">
             <PlatformPageHeader
-                eyebrow={copy.eyebrow}
+                eyebrow={tPage('eyebrow')}
                 icon={LogOut}
                 title={t('signOut')}
-                description={copy.description}
+                description={tPage('description')}
             />
             <LogoutState />
         </PlatformPageShell>
@@ -51,8 +29,7 @@ export function LogoutLoading() {
 
 function LogoutState({ failed = false, onRetry }: { failed?: boolean; onRetry?: () => void }) {
     const tCommon = useTranslations('common');
-    const locale = useLocale();
-    const copy = locale === 'ro' ? logoutCopy.ro : logoutCopy.en;
+    const tPage = useTranslations('auth.signOutPage');
 
     return (
         <section
@@ -76,10 +53,10 @@ function LogoutState({ failed = false, onRetry }: { failed?: boolean; onRetry?: 
                 </span>
                 <div>
                     <h2 className="text-xl font-bold tracking-[-0.03em] text-[var(--platform-ink)]">
-                        {failed ? copy.errorTitle : copy.inProgress}
+                        {failed ? tPage('errorTitle') : tPage('inProgress')}
                     </h2>
                     <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--platform-ink-muted)]">
-                        {failed ? copy.errorDescription : copy.inProgressDescription}
+                        {failed ? tPage('errorDescription') : tPage('inProgressDescription')}
                     </p>
                 </div>
             </div>
@@ -101,13 +78,12 @@ function LogoutState({ failed = false, onRetry }: { failed?: boolean; onRetry?: 
 
 export function Logout() {
     const t = useTranslations('auth');
-    const locale = useLocale();
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const attempted = useRef(false);
     const inFlight = useRef(false);
     const [failed, setFailed] = useState(false);
-    const copy = locale === 'ro' ? logoutCopy.ro : logoutCopy.en;
+    const tPage = useTranslations('auth.signOutPage');
 
     const returnPath = useMemo(() => {
         const fallback = getLocaleHomePath(pathname);
@@ -143,10 +119,10 @@ export function Logout() {
     return (
         <PlatformPageShell contentClassName="max-w-4xl space-y-8">
             <PlatformPageHeader
-                eyebrow={copy.eyebrow}
+                eyebrow={tPage('eyebrow')}
                 icon={LogOut}
                 title={t('signOut')}
-                description={copy.description}
+                description={tPage('description')}
             />
             <LogoutState failed={failed} onRetry={performLogout} />
         </PlatformPageShell>

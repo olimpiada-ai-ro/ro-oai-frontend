@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import { PublicEmailVerifyView } from '@/components/settings/public-email-verify-view';
+import { withMessages } from '@/lib/page-messages';
 
 /**
  * Opened from the confirmation email sent to a contact address that a user wants to show
@@ -13,10 +14,12 @@ export const metadata: Metadata = {
     referrer: 'no-referrer',
 };
 
-export default function PublicEmailVerifyPage() {
+function PublicEmailVerifyPage() {
     return (
         <Suspense fallback={null}>
             <PublicEmailVerifyView />
         </Suspense>
     );
 }
+
+export default withMessages(['publicEmailVerify'], PublicEmailVerifyPage);

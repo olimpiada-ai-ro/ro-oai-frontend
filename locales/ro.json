@@ -63,12 +63,14 @@
         "pageOf": "Pagina {current} din {total}",
         "na": "N/A",
         "you": "Tu",
-        "selected": "selectate",
+        "selected": "selectată",
         "none": "niciuna",
         "latexCopied": "Formulă copiată",
         "clickToCopyFormula": "Click pentru a copia formula",
         "copyCode": "Copiază cod",
-        "codeCopied": "Cod copiat"
+        "codeCopied": "Cod copiat",
+        "skipToContent": "Sari la conținutul principal",
+        "loadingMoreItems": "Se încarcă mai multe..."
     },
     "navigation": {
         "problems": "Probleme",
@@ -746,7 +748,7 @@
             "description": "Nu am putut salva selecția de trimiteri. Vă rugăm să reîncărcați pagina și să încercați din nou.",
             "reload": "Reîncarcă pagina"
         },
-        "selectionDetails": "Selectează până la {selectionLimit} trimiteri pentru clasamentul final al competiției  — {selectedSubmissions}/{selectionLimit} selectate",
+        "selectionDetails": "Selectează până la {selectionLimit} trimiteri pentru clasamentul final al competiției — {selectedSubmissions}/{selectionLimit} selectate",
         "competitionSubmissionAlert": "Nu uita să selectezi cele mai bune trimiteri pentru clasamentul final al competiției!",
         "backToCompetition": "Înapoi la {competitionName}",
         "competition": "Competiție: {competitionName}",
@@ -874,7 +876,7 @@
         "noAvatar": "Niciun avatar setat",
         "selectAvatar": "Selectează avatarul",
         "selectAvatarDesc": "Încadrează fotografia pentru a crea un avatar pătrat.",
-        "username": "Username",
+        "username": "Nume de utilizator",
         "firstName": "Prenume",
         "lastName": "Nume de familie",
         "email": "Email",
@@ -1046,6 +1048,27 @@
             "description": "Te-ai dezabonat cu succes de la lista noastră de corespondență.",
             "message": "Ne pare rău să te vedem plecând. Te poți reabona oricând din setările profilului tău dacă te răzgândești.",
             "goHome": "Mergi la pagina principală"
+        },
+        "signInPage": {
+            "eyebrow": "Acces securizat",
+            "title": "Autentificare",
+            "description": "Conectează-te în siguranță pentru a continua exact de unde ai rămas pe platformă.",
+            "secureTitle": "O singură autentificare. Tot parcursul tău.",
+            "secureDescription": "Problemele, competițiile și progresul tău rămân legate de același cont.",
+            "errorTitle": "Autentificarea nu a putut fi finalizată",
+            "errorDescription": "Conexiunea cu furnizorul de identitate a fost întreruptă. Poți relua în siguranță.",
+            "deniedDescription": "Accesul a fost anulat sau refuzat. Încearcă din nou când ești pregătit.",
+            "noProviderTitle": "Serviciul de autentificare nu este disponibil",
+            "noProviderDescription": "Nu am găsit niciun furnizor de autentificare configurat. Reîncearcă în câteva momente.",
+            "destination": "După autentificare"
+        },
+        "signOutPage": {
+            "eyebrow": "Sesiune",
+            "description": "Închidem sesiunea locală și conexiunea cu furnizorul de identitate.",
+            "inProgress": "Deconectare în curs",
+            "inProgressDescription": "Te redirecționăm în siguranță către pagina principală.",
+            "errorTitle": "Deconectarea nu a putut fi finalizată",
+            "errorDescription": "Sesiunea nu a fost închisă complet. Reîncearcă pentru a evita să rămâi conectat."
         }
     },
     "pagination": {
@@ -1151,7 +1174,7 @@
         "stderr": "Erori Standard",
         "noOutput": "Fără ieșire",
         "noErrors": "Fără erori",
-        "subtaskResults": "Subtask Results",
+        "subtaskResults": "Rezultate pe subtaskuri",
         "subtask": "Subtask",
         "close": "Închide",
         "retry": "Reîncearcă",
@@ -1159,7 +1182,7 @@
         "errorNotFound": "Soluția nu a fost găsită",
         "errorPermission": "Nu aveți permisiunea de a vizualiza această soluție",
         "errorLoading": "Eroare la încărcarea detaliilor soluției",
-        "submissionStatus": "Submission status",
+        "submissionStatus": "Starea soluției",
         "evaluated": "Evaluată",
         "error": "Eroare",
         "processing": "În Procesare",
@@ -1195,7 +1218,8 @@
         "customize": "Personalizează",
         "savePreferences": "Salvează Preferințele",
         "privacyPolicy": "Politica de Confidențialitate",
-        "learnMore": "Află mai multe despre cum folosim cookie-urile"
+        "learnMore": "Află mai multe despre cum folosim cookie-urile",
+        "eyebrow": "MLCompete / Confidențialitate"
     },
     "admin": {
         "userCountry": "Țara Utilizatorului",
@@ -1497,7 +1521,7 @@
                 "acknowledge": "Am înțeles",
                 "confirmTitle": "Confirmare luare la cunoștință",
                 "confirmDescription": "Confirmi că ai înțeles că trebuie să selectezi manual trimiterile pentru fiecare problemă?",
-                "confirmButton": "Confirm",
+                "confirmButton": "Confirmă",
                 "cancelButton": "Anulează",
                 "participantId": "ID participant",
                 "participantIdPlaceholder": "Introdu ID-ul de participant",
@@ -1670,7 +1694,8 @@
             "errorTitle": "Problemele publicate nu au putut fi încărcate",
             "errorDescription": "Profilul este disponibil în continuare. Încearcă din nou să încarci lista de probleme.",
             "retry": "Încearcă din nou"
-        }
+        },
+        "metadataFallbackDescription": "Profil de utilizator pe platforma MLCompete."
     },
     "onboarding": {
         "dismiss": "Sari peste deocamdată",
@@ -1713,6 +1738,15 @@
                 "lastName": "Nume",
                 "bio": "Bio / Despre mine",
                 "location": "Locație"
+            },
+            "validation": {
+                "required": "Completează câmpul „{field}”.",
+                "usernameTooShort": "Numele de utilizator trebuie să aibă cel puțin {min, plural, one {# caracter} few {# caractere} other {# de caractere}}.",
+                "usernameTooLong": "Numele de utilizator trebuie să aibă cel mult {max, plural, one {# caracter} few {# caractere} other {# de caractere}}.",
+                "firstNameTooLong": "Prenumele trebuie să aibă cel mult {max, plural, one {# caracter} few {# caractere} other {# de caractere}}.",
+                "lastNameTooLong": "Numele trebuie să aibă cel mult {max, plural, one {# caracter} few {# caractere} other {# de caractere}}.",
+                "bioTooLong": "Descrierea trebuie să aibă cel mult {max, plural, one {# caracter} few {# caractere} other {# de caractere}}.",
+                "locationTooLong": "Locația trebuie să aibă cel mult {max, plural, one {# caracter} few {# caractere} other {# de caractere}}."
             }
         },
         "institutionSelection": {
@@ -1778,7 +1812,8 @@
                 "advancedArena": "Intră în arena avansată",
                 "syllabus": "Programa ONIA"
             }
-        }
+        },
+        "wizardEyebrow": "MLCompete / Configurare"
     },
     "profileCompletion": {
         "incomplete": "Incomplet",
@@ -2086,7 +2121,13 @@
             "EXPERT": "Nivelurile 21-30: Stăpânirea fundamentelor",
             "MASTER": "Nivelurile 31-40: Atingerea excelenței",
             "LEGEND": "Nivelurile 41-50: Statut legendar"
-        }
+        },
+        "levelTier": "Nivelul {level} • {tier}",
+        "totalXpValue": "XP total: {xp}",
+        "progressValue": "Progres: {current} / {needed} XP",
+        "toNextLevel": "{percent} până la nivelul {level}",
+        "totalXpMaxLevel": "{xp} XP • Nivel maxim",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filtre",
@@ -2216,7 +2257,8 @@
                 "macos": "macOS",
                 "macosDesc": "macOS 11+ (Intel & Apple Silicon)",
                 "linux": "Linux",
-                "linuxDesc": "Ubuntu, Debian, Fedora (64-bit)"
+                "linuxDesc": "Ubuntu, Debian, Fedora (64-bit)",
+                "downloadFor": "Descarcă pentru {platform}"
             },
             "installSteps": {
                 "title": "Pași de Instalare",
@@ -3974,5 +4016,39 @@
         "titlesUnavailable": "Lista cursurilor nu poate fi citită acum de la Academia AI. Numărul de lecții de mai sus este la zi.",
         "continue": "Continuă la Academia AI",
         "start": "Începe la Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Ultimul pas",
+        "title": "Finalizează-ți profilul",
+        "description": "Alege un nume public ușor de recunoscut. Îl vei folosi în clasamente, competiții și conversații.",
+        "step": "Pasul 01 / 01",
+        "panelTitle": "Identitatea ta pe platformă",
+        "panelDescription": "Un nume clar face progresul tău ușor de urmărit și profilul ușor de distribuit.",
+        "benefitOne": "Adresă de profil memorabilă",
+        "benefitTwo": "Aceeași identitate în toate competițiile",
+        "fieldTitle": "Alege numele public",
+        "fieldDescription": "Îl poți verifica înainte de a continua.",
+        "username": "Nume de utilizator",
+        "placeholder": "exemplu-utilizator",
+        "hint": "3–20 de caractere: litere mici, cifre și cratimă.",
+        "suggestion": "Variantă recomandată",
+        "useSuggestion": "Folosește {username}",
+        "validation": "Alege un nume de 3–20 de caractere care folosește doar litere mici, cifre și cratimă.",
+        "taken": "Acest nume este deja folosit. Încearcă o altă variantă.",
+        "saveError": "Profilul nu a putut fi confirmat. Verifică conexiunea și încearcă din nou.",
+        "submit": "Confirmă profilul"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Politica de confidențialitate",
+            "description": "Cum colectăm, folosim și protejăm datele tale pe platforma Olimpiadei Naționale de Inteligență Artificială.",
+            "eyebrow": "Datele tale"
+        },
+        "terms": {
+            "title": "Termeni și condiții",
+            "description": "Regulile clare care păstrează platforma corectă, sigură și utilă pentru întreaga comunitate.",
+            "eyebrow": "Regulile platformei"
+        },
+        "englishNotice": "Acest document juridic este disponibil momentan doar în limba engleză. Pentru clarificări sau o copie accesibilă, scrie la <email>contact@olimpiada-ai.ro</email>."
     }
 }

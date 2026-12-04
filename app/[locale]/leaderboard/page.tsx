@@ -11,6 +11,7 @@ import { generateLeaderboardMetadata } from '@/lib/seo/page-metadata';
 import { generateItemListSchema } from '@/lib/seo/structured-data';
 import type { GenericLeaderboardEntry } from '@/lib/types';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 /**
  * Generate metadata for leaderboard page.
@@ -61,7 +62,7 @@ async function getGeneralLeaderboard(locale: Locale): Promise<LeaderboardResult>
     }
 }
 
-export default async function LeaderboardPage() {
+async function LeaderboardPage() {
     const locale = await getServerLocale();
     const [{ entries, failed }, t, tRankings] = await Promise.all([
         getGeneralLeaderboard(locale),
@@ -104,3 +105,8 @@ export default async function LeaderboardPage() {
         </PlatformPageShell>
     );
 }
+
+export default withMessages(
+    ['accessibility', 'leaderboard', 'problems', 'rankings', 'rating', 'stats'],
+    LeaderboardPage,
+);

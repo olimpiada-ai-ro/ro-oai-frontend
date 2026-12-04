@@ -19,7 +19,7 @@ vi.mock('@sentry/nextjs', () => ({
     setUser: mocks.setSentryUser,
 }));
 
-vi.mock('@/lib/auth', () => ({
+vi.mock('@/lib/logout', () => ({
     handleLogout: mocks.handleLogout,
 }));
 

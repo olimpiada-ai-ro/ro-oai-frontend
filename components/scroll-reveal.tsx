@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, Variants } from 'framer-motion';
+import { m, Variants } from 'framer-motion';
 import {
     getDirectionalVariants,
     getAnimationConfig,
@@ -137,7 +137,7 @@ export function ScrollReveal({
     // If stagger is enabled, wrap children
     if (stagger) {
         return (
-            <motion.div
+            <m.div
                 ref={ref}
                 className={className}
                 {...animationConfig}
@@ -150,22 +150,22 @@ export function ScrollReveal({
             >
                 {Array.isArray(children)
                     ? children.map((child, index) => (
-                          <motion.div
+                          <m.div
                               key={index}
                               variants={getAnimationConfig(staggerItemVariants)}
                               transition={{ duration }}
                           >
                               {child}
-                          </motion.div>
+                          </m.div>
                       ))
                     : children}
-            </motion.div>
+            </m.div>
         );
     }
 
     // Regular reveal without stagger
     return (
-        <motion.div
+        <m.div
             ref={ref}
             className={className}
             {...animationConfig}
@@ -177,7 +177,7 @@ export function ScrollReveal({
             aria-label={ariaLabel}
         >
             {children}
-        </motion.div>
+        </m.div>
     );
 }
 

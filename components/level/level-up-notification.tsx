@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, ArrowUp, Crown, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, type FocusEvent, type KeyboardEvent } from 'react';
@@ -91,7 +91,7 @@ export function LevelUpNotification({
     };
 
     return (
-        <motion.article
+        <m.article
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
             animate={
                 isExiting ? { opacity: 0, y: 12, scale: 0.98 } : { opacity: 1, y: 0, scale: 1 }
@@ -177,7 +177,7 @@ export function LevelUpNotification({
                     <span>{t('newTierUnlocked', { tier: currentTierName })}</span>
                 </div>
             ) : null}
-        </motion.article>
+        </m.article>
     );
 }
 

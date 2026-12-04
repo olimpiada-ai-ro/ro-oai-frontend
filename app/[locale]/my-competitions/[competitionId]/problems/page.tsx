@@ -13,6 +13,7 @@ import {
     type HostedCompetition,
     type LibraryImport,
 } from '@/lib/competition-hosting';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string; competitionId: string }>;
@@ -46,7 +47,7 @@ function importBlocker(
     return competition.permissions.approvedHosting ? null : 'notApproved';
 }
 
-export default async function HostedCompetitionProblemsPage({ params, searchParams }: Props) {
+async function HostedCompetitionProblemsPage({ params, searchParams }: Props) {
     const [{ locale, competitionId }, query] = await Promise.all([params, searchParams]);
     const id = Number(competitionId);
     const requestedPage = parsePage(query.problemPage);
@@ -225,3 +226,5 @@ export default async function HostedCompetitionProblemsPage({ params, searchPara
         </div>
     );
 }
+
+export default withMessages(['skillTags'], HostedCompetitionProblemsPage);

@@ -33,43 +33,6 @@ function withAuthRequestTimeout<T>(request: Promise<T>): Promise<T> {
     });
 }
 
-const authCopy = {
-    ro: {
-        eyebrow: 'Acces securizat',
-        title: 'Autentificare',
-        description:
-            'Conectează-te în siguranță pentru a continua exact de unde ai rămas pe platformă.',
-        secureTitle: 'O singură autentificare. Tot parcursul tău.',
-        secureDescription:
-            'Problemele, competițiile și progresul tău rămân legate de același cont.',
-        errorTitle: 'Autentificarea nu a putut fi finalizată',
-        errorDescription:
-            'Conexiunea cu furnizorul de identitate a fost întreruptă. Poți relua în siguranță.',
-        deniedDescription:
-            'Accesul a fost anulat sau refuzat. Încearcă din nou când ești pregătit.',
-        noProviderTitle: 'Serviciul de autentificare nu este disponibil',
-        noProviderDescription:
-            'Nu am găsit niciun furnizor de autentificare configurat. Reîncearcă în câteva momente.',
-        destination: 'După autentificare',
-    },
-    en: {
-        eyebrow: 'Secure access',
-        title: 'Sign in',
-        description: 'Sign in securely and continue exactly where you left off on the platform.',
-        secureTitle: 'One sign-in. Your entire learning journey.',
-        secureDescription:
-            'Your problems, competitions, and progress stay connected to the same account.',
-        errorTitle: 'Sign-in could not be completed',
-        errorDescription:
-            'The connection to the identity provider was interrupted. It is safe to try again.',
-        deniedDescription: 'Access was cancelled or denied. Try again whenever you are ready.',
-        noProviderTitle: 'The sign-in service is unavailable',
-        noProviderDescription:
-            'No authentication provider is currently configured. Please try again in a moment.',
-        destination: 'After sign-in',
-    },
-} as const;
-
 function isAuthenticationLoop(path: string): boolean {
     const pathname = path.split(/[?#]/, 1)[0];
     return /\/(?:login|logout)$/.test(pathname);
@@ -85,7 +48,7 @@ export function SignIn() {
     const { data: session, status } = useSession();
     const signInAttempted = useRef(false);
     const queryError = searchParams.get('error');
-    const copy = locale === 'ro' ? authCopy.ro : authCopy.en;
+    const tPage = useTranslations('auth.signInPage');
     const [phase, setPhase] = useState<SignInPhase>(queryError ? 'error' : 'loading');
     const [errorCode, setErrorCode] = useState<string | null>(queryError);
 
@@ -168,26 +131,26 @@ export function SignIn() {
     const isError = phase === 'error' || phase === 'no-provider';
     const statusTitle =
         phase === 'no-provider'
-            ? copy.noProviderTitle
+            ? tPage('noProviderTitle')
             : phase === 'error'
-              ? copy.errorTitle
+              ? tPage('errorTitle')
               : t('signingIn');
     const statusDescription =
         phase === 'no-provider'
-            ? copy.noProviderDescription
+            ? tPage('noProviderDescription')
             : phase === 'error'
               ? errorCode === 'AccessDenied'
-                  ? copy.deniedDescription
-                  : copy.errorDescription
+                  ? tPage('deniedDescription')
+                  : tPage('errorDescription')
               : t('redirecting');
 
     return (
         <PlatformPageShell contentClassName="max-w-5xl space-y-8 md:space-y-10">
             <PlatformPageHeader
-                eyebrow={copy.eyebrow}
+                eyebrow={tPage('eyebrow')}
                 icon={ShieldCheck}
-                title={copy.title}
-                description={copy.description}
+                title={tPage('title')}
+                description={tPage('description')}
             />
 
             <section className="platform-panel grid overflow-hidden lg:grid-cols-[0.8fr_1.2fr]">
@@ -200,10 +163,10 @@ export function SignIn() {
                         MLCompete / ID
                     </p>
                     <h2 className="relative mt-8 max-w-sm text-2xl font-bold tracking-[-0.04em] sm:text-3xl">
-                        {copy.secureTitle}
+                        {tPage('secureTitle')}
                     </h2>
                     <p className="relative mt-4 max-w-md text-sm leading-6 text-white/75">
-                        {copy.secureDescription}
+                        {tPage('secureDescription')}
                     </p>
                 </div>
 
@@ -244,7 +207,7 @@ export function SignIn() {
 
                     <div className="border-t border-[var(--platform-line)] pt-5">
                         <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--platform-ink-muted)]">
-                            {copy.destination}
+                            {tPage('destination')}
                         </p>
                         <p className="mt-2 break-all font-mono text-sm text-[var(--platform-ink)]">
                             {callbackPath}

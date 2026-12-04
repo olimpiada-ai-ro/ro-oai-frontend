@@ -238,13 +238,13 @@ function romanianDay(value: Date): string {
 /**
  * When submissions close, in Romanian time whatever the device's zone: the hour alone
  * on the day itself, with the date on any other day. Empty for what is not an instant.
- * Only Romanian has its own texts here; every other language reads the English ones.
+ * Formatted in the reader's language; English keeps its British day-month order.
  */
 export function formatSubmissionsClose(closeAt: string, locale: string, now: Date): string {
     const date = new Date(closeAt);
     if (Number.isNaN(date.getTime())) return '';
     const sameDay = romanianDay(date) === romanianDay(now);
-    return new Intl.DateTimeFormat(locale === 'ro' ? 'ro-RO' : 'en-GB', {
+    return new Intl.DateTimeFormat(locale === 'ro' ? 'ro-RO' : locale === 'en' ? 'en-GB' : locale, {
         timeZone: ROMANIA,
         ...(sameDay ? {} : { day: 'numeric', month: 'short' }),
         hour: '2-digit',

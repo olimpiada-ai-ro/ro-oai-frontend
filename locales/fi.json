@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Vahvista yhteysosoite",
+        "verifying": "Vahvistetaan osoitetta...",
+        "success": "Osoite vahvistettu. Se näkyy nyt profiilissa {username}.",
+        "successNoUser": "Osoite vahvistettu. Se näkyy nyt profiilissa.",
+        "expired": "Tämä vahvistuslinkki on vanhentunut. Tilin omistaja voi lähettää uuden asetuksistaan.",
+        "invalid": "Tämä vahvistuslinkki ei ole kelvollinen, tai sitä on jo käytetty.",
+        "missingToken": "Linkistä puuttuu vahvistuskoodi.",
+        "error": "Jokin meni pieleen. Yritä myöhemmin uudelleen.",
+        "goToSettings": "Siirry asetuksiin",
+        "goHome": "Siirry etusivulle"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Koneoppimiskilpailujen alusta",
-            "description": "Arvioi koneoppimismallisi ja kilpaile muiden kanssa jännittävissä haasteissa. Liity datatieteilijöiden ja ML-harrastajien yhteisöömme.",
-            "keywords": "koneoppiminen, ML-kilpailu, datatiede, AI-haasteet, mallin arviointi"
+            "title": "ONIA 2027 | MLCompete, tekoälyolympialaisten harjoitusalusta",
+            "description": "Harjoittele Romanian kansallisiin tekoälyolympialaisiin (ONIA) aidoilla koneoppimistehtävillä, jotka arvioidaan automaattisesti. Maksuton.",
+            "keywords": "ONIA, tekoälyolympialaiset, Romanian olympialaiset, olympialaisharjoittelu, koneoppiminen, ML-tehtävät, tekoäly koululaisille"
         },
         "problems": {
             "title": "Tehtävät - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Saavutukset - MLCompete",
             "description": "Ansaitse saavutuksia ratkaisemalla tehtäviä ja kilpailemalla. Esittele saavutuksiasi ja seuraa edistymistäsi."
+        },
+        "path": {
+            "title": "ONIA-polku – valmistaudu tekoälyolympialaisiin viikoittain",
+            "description": "Valmistaudu ONIA-olympialaisiin viikkomoduuleissa: Academia AI -oppitunteja, kilpailutehtäviä ja aiempien kierrosten simulaatioita. Edistymisesi tallentuu."
+        },
+        "theory": {
+            "title": "Tekoälyteorian harjoittelu – päivittäinen visa | MLCompete",
+            "description": "Teoriakysymyksiä IOAI:n opetussuunnitelmasta: päivittäinen viiden kysymyksen visa, virheidesi kertaus ja ajastetut simulaatiot – kaikki selityksineen."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Sinä",
         "selected": "valittu",
         "none": "ei mitään",
+        "latexCopied": "Kaava kopioitu",
+        "clickToCopyFormula": "Klikkaa kopioidaksesi kaavan",
         "copyCode": "Kopioi koodi",
-        "codeCopied": "Koodi kopioitu"
+        "codeCopied": "Koodi kopioitu",
+        "skipToContent": "Siirry pääsisältöön",
+        "loadingMoreItems": "Ladataan lisää..."
     },
     "navigation": {
         "problems": "Tehtävät",
@@ -54,16 +78,22 @@
         "institutions": "Oppilaitokset",
         "counties": "Maakunnat",
         "leaderboard": "Tulostaulukko",
+        "articles": "Artikkelit",
+        "myWriting": "Omat artikkelini",
+        "myProblemProposals": "Omat tehtäväehdotukset",
+        "myCompetitions": "Järjestämäni kilpailut",
         "achievements": "Saavutukset",
-        "roadmap": "Oppimispolku",
+        "roadmap": "ONIA-polku",
         "profile": "Profiili",
         "settings": "Asetukset",
         "myQuestions": "Omat kysymykset",
         "myRecentSubmissions": "Viimeisimmät lähetykset",
         "logout": "Kirjaudu ulos",
         "login": "Kirjaudu sisään",
-        "articles": "Artikkelit",
-        "myWriting": "Omat artikkelini"
+        "learn": "Opi",
+        "createAccount": "Luo tili",
+        "theory": "Teoria",
+        "myClasses": "Omat luokat"
     },
     "articles": {
         "metaTitle": "Artikkelit ja tehtävien ratkaisuselostukset - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Uusimmat yhteisöltä",
             "title": "Opi siitä, mitä muut ajattelevat",
             "description": "Uusi paikka tiukoille selityksille, uudelleenkäytettäville tekniikoille ja toimituksille, jotka saavat vaikeat ongelmat tuntumaan lähestyttäviltä.",
-            "viewAll": "Tutustu kaikkiin artikkeleihin"
+            "viewAll": "Tutustu kaikkiin artikkeleihin",
+            "emptyTitle": "Ensimmäinen hyödyllinen selitys voi alkaa sinusta",
+            "emptyDescription": "Jaa toimivaksi havaittu tekniikka, pura auki vaikea tehtävä tai kirjaa ylös oppi, jonka olisit halunnut löytää aiemmin.",
+            "contributeEyebrow": "Yhteisön rakentama",
+            "contributeTitle": "Löysitkö hyödyllisen lähestymistavan? Jaa se.",
+            "contributeDescription": "Julkaise artikkeli tai ratkaisuselostus tai muokkaa vahvasta koneoppimisideasta kokonainen haaste muille osallistujille.",
+            "writeArticle": "Kirjoita artikkeli tai ratkaisuselostus",
+            "reviewNote": "Artikkelit ja tehtäväehdotukset julkaistaan vasta tarkistuksen jälkeen."
         },
         "pagination": {
             "label": "Artikkelisivut",
@@ -104,12 +141,75 @@
             "description": "Artikkelit ovat tilapäisesti poissa käytöstä. Yritä hetken kuluttua uudelleen.",
             "retry": "Yritä uudelleen"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Laatimillesi tehtäville",
+            "title": "Muuta tehtäväsi pysyviksi selityksiksi",
+            "description": "Katso, mitkä julkaistuista tehtävistäsi tarvitsevat vielä ratkaisuselostuksen, ja palaa yhteisön kanssa jo jaettuihin selityksiin.",
+            "total": "{count, plural, one {# julkaistu tehtävä} other {# julkaistua tehtävää}}",
+            "loading": "Ladataan julkaistuja tehtäviäsi",
+            "without": {
+                "title": "Odottaa ratkaisuselostusta",
+                "description": "Näillä tehtävillä ei ole vielä julkaistua ratkaisuselostusta.",
+                "count": "{count, plural, one {# tehtävä ilman ratkaisuselostusta} other {# tehtävää ilman ratkaisuselostusta}}",
+                "empty": "Jokaisella sinulle merkityllä julkaistulla tehtävällä on jo ratkaisuselostus."
+            },
+            "with": {
+                "title": "Ratkaisuselostus julkaistu",
+                "description": "Tehtäväsi, joilla on jo vähintään yksi julkaistu ratkaisuselostus.",
+                "count": "{count, plural, one {# tehtävä, jolla on ratkaisuselostus} other {# tehtävää, joilla on ratkaisuselostus}}",
+                "empty": "Ensimmäinen julkaistu ratkaisuselostuksesi näkyy tässä."
+            },
+            "writeEditorial": "Kirjoita ratkaisuselostus",
+            "writeFor": "Kirjoita ratkaisuselostus tehtävälle {title}",
+            "openProblem": "Avaa tehtävä {title}",
+            "showAll": "Näytä kaikki {count}",
+            "showLess": "Näytä vähemmän",
+            "empty": {
+                "title": "Sinulle ei ole vielä merkitty julkaistuja tehtäviä",
+                "description": "Kun julkaistussa tehtävässä alustatilisi on merkitty tekijäksi, tehtävä näkyy tässä automaattisesti."
+            },
+            "error": {
+                "title": "Tehtäviäsi ei voitu ladata",
+                "description": "Tämä henkilökohtainen osio ei ole tilapäisesti käytettävissä. Artikkelikirjasto on edelleen käytettävissä alempana.",
+                "retry": "Yritä uudelleen"
+            }
+        },
         "detail": {
             "errorTitle": "Tätä artikkelia ei voitu ladata",
             "errorDescription": "Artikkeli on tilapäisesti poissa käytöstä. Yritä uudelleen.",
             "backToArticles": "Kaikki artikkelit",
             "relatedProblem": "Toteuta se käytännössä",
-            "viewProblem": "Avaa ongelma"
+            "problemAuthor": "Tehtävän tekijä",
+            "problemAuthors": "Tehtävän tekijät: {names}",
+            "viewProblem": "Avaa tehtävä",
+            "solution": {
+                "eyebrow": "Tekijän arvioitu lähetys",
+                "sharedWithConsent": "Tekijän jakama",
+                "title": "Ratkaisun lähdekoodi",
+                "submission": "Lähetys #{id}",
+                "score": "Pisteet: {value}",
+                "metric": "Mittari: {value}",
+                "fileFallback": "Lähdetiedosto",
+                "viewSource": "Näytä lähdekoodi",
+                "hideSource": "Piilota lähdekoodi",
+                "download": "Lataa",
+                "downloadOnly": "Tätä tiedostoa ei voi esikatsella turvallisesti selaimessa. Voit silti ladata alkuperäisen.",
+                "previewTitle": "Lähdekoodin esikatselu",
+                "copy": "Kopioi lähdekoodi",
+                "copied": "Kopioitu",
+                "loading": "Ladataan lähdekoodia...",
+                "previewUnavailableTitle": "Esikatselu ei ole käytettävissä",
+                "errors": {
+                    "binary": "Tämä tiedosto ei ole pelkkää UTF-8-tekstiä. Lataa alkuperäinen tarkastellaksesi sitä omalla laitteellasi.",
+                    "tooLarge": "Tämä tiedosto ylittää esikatselun 512 kt:n rajan. Lataa alkuperäinen tarkastellaksesi sitä omalla laitteellasi.",
+                    "unavailable": "Lähdekoodia ei voitu ladata juuri nyt. Alkuperäinen tiedosto voi silti olla ladattavissa."
+                },
+                "notebook": {
+                    "codeCell": "Koodisolu {number}",
+                    "markdownCell": "Markdown-solu {number}",
+                    "emptyCell": "Tyhjä solu"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Etusivu"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Julkaistu teos",
             "title": "Tämän kirjoittajan artikkelit",
-            "viewAll": "Näytä kaikki tämän kirjoittajan artikkelit",
             "count": "{count, plural, one {# artikkeli} other {# artikkelia}}",
+            "viewAll": "Näytä kaikki tämän kirjoittajan artikkelit",
             "listLabel": "Julkaistut artikkelit",
             "writeArticle": "Kirjoita artikkeli",
             "startWriting": "Aloita kirjoittaminen",
@@ -194,6 +294,12 @@
             "description": "Osallistujan työtila ei ole tilapäisesti käytettävissä. Yritä uudelleen.",
             "retry": "Yritä uudelleen"
         },
+        "editorialPreselection": {
+            "title": "Tälle tehtävälle ei voi kirjoittaa ratkaisuselostusta juuri nyt",
+            "description": "Se ei ehkä ole enää julkinen, tai sen tietoja ei voitu ladata. Emme avanneet yleistä artikkelilomaketta, jotta et aloittaisi väärän tyyppistä luonnosta.",
+            "retry": "Yritä ladata uudelleen",
+            "back": "Takaisin artikkeleihin"
+        },
         "editor": {
             "back": "Takaisin kirjoitukseeni",
             "editEyebrow": "Artikkelin muokkaaminen",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Artikkelityyppi"
             },
+            "language": {
+                "label": "Artikkelin kieli",
+                "help": "Valitse kieli, jolla otsikko ja artikkelin teksti on kirjoitettu. Julkaisun jälkeen kielestä tulee osa artikkelin hakutunnistetta."
+            },
             "problem": {
                 "label": "Ongelma",
                 "placeholder": "Valitse ongelma",
@@ -241,8 +351,39 @@
                 "searchLabel": "Hakuongelmia",
                 "searching": "Hakuongelmia...",
                 "searchError": "Ongelmia ei voitu ladata. Yritä uudelleen.",
+                "retry": "Yritä uudelleen",
                 "noResults": "Vastaavia ongelmia ei löytynyt.",
+                "yourProblems": "Omat tehtäväsi",
+                "otherProblems": "Muut tehtävät",
+                "authoredByYou": "Olet tekijä",
+                "authorNames": "Tekijät: {names}",
                 "help": "Julkaisun jälkeen ratkaisuselostus liitetään tähän tehtävään. Linkitystä ei voi muuttaa myöhemmin."
+            },
+            "solution": {
+                "title": "Jaa lähettämäsi ratkaisu (valinnainen)",
+                "description": "Valitse yksi tämän tehtävän arvioiduista lähetyksistäsi. Jos artikkeli hyväksytään, lukijat voivat tarkastella ja ladata sen lähdetiedoston.",
+                "remove": "Poista ratkaisu",
+                "loading": "Ladataan arvioituja lähetyksiäsi...",
+                "error": "Lähetyksiäsi ei voitu ladata. Luonnoksesi on tallessa; yritä uudelleen, kun olet valmis.",
+                "retry": "Yritä uudelleen",
+                "emptyTitle": "Jaettavaksi valmista arvioitua lähdetiedostoa ei ole",
+                "emptyDescription": "Lähetä tähän tehtävään ratkaisu lähdetiedostoineen, odota sen arviointia ja palaa sitten liittämään se. Voit myös julkaista ratkaisuselostuksen ilman sitä.",
+                "listLabel": "Jaettavissa olevat arvioidut lähetykset",
+                "submission": "Lähetys #{id}",
+                "recommended": "Paras tulos",
+                "evaluated": "Arvioitu",
+                "statuses": {
+                    "PROCESSING": "Käsitellään",
+                    "EVALUATED": "Arvioitu",
+                    "ERROR": "Arviointivirhe"
+                },
+                "score": "Pisteet: {value}",
+                "metric": "Mittari: {value}",
+                "sourceUnavailable": "Ei lähdetiedostoa",
+                "notEvaluated": "Ei vielä arvioitu",
+                "consent": "Hyväksyn lähetyksen #{id} julkaisemisen, mukaan lukien sen lähdekoodin, arvioidut pisteet ja mittarin, lähetyspäivän ja ID:n. Kuka tahansa voi tarkastella näitä tietoja ja ladata lähdekoodin tämän artikkelin yhteydessä.",
+                "consentHelp": "Nämä tiedot tulevat julkisiksi vain, jos toimitus hyväksyy tämän version. Lähetyksen valitseminen ei automaattisesti anna suostumusta.",
+                "consentOwnerOnly": "Vain lähetyksen omistaja voi muuttaa suostumusta, ja vain niin kauan kuin ratkaisu on jaettavissa. Artikkelin muut muokkaajat voivat säilyttää liitteen tai poistaa sen."
             },
             "slug": {
                 "label": "Web-osoite",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Artikkelin runko",
                 "placeholder": "Aloita keskeisestä ideasta ja rakenna selitys askel askeleelta...",
-                "help": "Markdownia, koodilohkoja, linkkejä, luetteloita ja LaTeX-kaavoja tuetaan. Alusta luo ja puhdistaa esikatselun."
+                "help": "Kirjoita visuaalisesti tai siirry Markdowniin, jos haluat tarkemman hallinnan. Koodilohkoja, linkkejä, taulukoita, kuvia, luetteloita ja LaTeX-kaavoja tuetaan."
             }
+        },
+        "images": {
+            "help": "PNG tai JPEG, enintään {size} Mt kuvaa kohden ja {count} kuvaa muokattavassa versiossa. Vain julkaistua versiota varten säilytetyt kuvat eivät vie paikkaa.",
+            "quota": "{used}/{total} kuvaa",
+            "uploading": "Ladataan {count}...",
+            "listLabel": "Tähän artikkeliin ladatut kuvat",
+            "item": "Kuva {number}",
+            "publishedOnly": "Julkaistu versio",
+            "publishedOnlyHelp": "Tämä kuva säilytetään tällä hetkellä julkaistua artikkelia varten, eikä se vie muokattavan version kuvapaikkaa.",
+            "delete": "Poista kuva {number}",
+            "saveFirst": "Lisää otsikko, jotta luonnos voidaan tallentaa ennen kuvan lataamista.",
+            "sizeError": "Tämä kuva on suurempi kuin 1 Mt.",
+            "typeError": "Valitse PNG- tai JPEG-kuva.",
+            "limitError": "Artikkelissa voi olla enintään {count} kuvaa.",
+            "uploadError": "Kuvaa ei voitu ladata.",
+            "deleteError": "Kuvaa ei voitu poistaa.",
+            "removeFromContentFirst": "Poista tämä kuva artikkelista ja tallenna luonnos ennen tiedoston poistamista."
         },
         "validation": {
             "title": "Lisää otsikko ennen tallentamista.",
             "excerpt": "Lisää lyhyt esittely ennen kuin lähetät sen tarkistettavaksi.",
             "markdown": "Lisää artikkelin tekstiosa ennen kuin lähetät sen tarkistettavaksi.",
-            "problem": "Anna kelvollinen ongelmatunnus tälle toimitukselle."
+            "problem": "Anna tälle ratkaisuselostukselle kelvollinen tehtävätunnus.",
+            "sourceConsent": "Vahvista, että hyväksyt valitun lähetyksen lähdekoodin julkaisemisen, ennen kuin lähetät artikkelin tarkistettavaksi."
         },
         "errors": {
             "save": "Luonnosta ei voitu tallentaa.",
             "preview": "Esikatselua ei voitu hahmontaa.",
+            "editorParse": "Visuaalinen editori ei pystynyt lukemaan osaa tästä Markdownista. Vaihda Markdown-tilaan, niin voit korjata sen menettämättä lähdetekstiä.",
             "action": "Tarkistuspyyntöä ei voitu päivittää.",
+            "pendingLimit": "Sinulla voi olla enintään 3 artikkelia odottamassa tarkistusta. Odota päätöstä tai peruuta yksi pyyntö ennen kuin lähetät uuden.",
             "conflict": "Tästä artikkelista on olemassa uudempi versio. Lataa se uudelleen ennen kuin jatkat, jotta kenenkään työtä ei kirjoiteta päälle.",
             "forbidden": "Sinulla ei ole enää oikeutta muokata tätä artikkelia.",
             "reload": "Päivitä uusin versio"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Huomautus toimittajille (valinnainen)",
             "rationalePlaceholder": "Lisää arvostelua helpottava konteksti...",
+            "sharedSolutionNotice": "Tähän tarkistukseen sisältyy lähetys #{id}. Sen lähdekoodi, arvioidut pisteet ja mittari, lähetyspäivä ja ID tulevat julkisiksi, jos tämä versio hyväksytään.",
             "keepEditing": "Jatka muokkaamista"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Uusi",
         "title": "Uusia oppimateriaaleja saatavilla!",
-        "description": "Olemme lisänneet kattavan oppimispolun resursseineen, opetusohjeineen ja oppaineen, jotka auttavat sinua valmistautumaan koneoppimiskilpailuihin.",
-        "feature1Title": "Jäsennelty oppimispolku",
-        "feature1Description": "Seuraa selkeitä, asteittaisia vaiheita ML-käsitteiden hallitsemiseksi",
+        "description": "ONIA-polku: viikoittaisia moduuleja, joissa on Academia AI -oppitunteja, alustan tehtäviä ja todellisten kierrosten simulaatioita. Alusta muistaa, mihin jäit.",
+        "feature1Title": "Viikoittaiset moduulit",
+        "feature1Description": "Jokaisessa moduulissa: oppitunteja, kaksi tai kolme tehtävää ja välietapin simulaatio.",
         "feature2Title": "Kuratoitu sisältö",
         "feature2Description": "Pääsy laadukkaaseen materiaaliin jokaiselle kokemustasolla",
-        "ctaButton": "Tutustu oppimispolkuun",
+        "ctaButton": "Avaa ONIA-polku",
         "secondaryButton": "Näytä tehtävät"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Tutustu ja ratkaise koneoppimishaasteita. Testaa mallejasi ja nouse tulostaulukossa.",
         "ctaExplore": "Tutustu tehtäviin",
+        "oniaTitle": "Valmistaudu ONIA {season} -kilpailuun",
+        "oniaSubtitle": "Oikeita koneoppimistehtäviä, automaattisesti pisteytettyinä ja romaniaksi selitettyinä. Ilmaiseksi ensimmäisestä mallistasi maajoukkueeseen asti.",
+        "ctaPractice": "Aloita harjoittelu",
+        "entryPathsLabel": "Valitse polkusi",
+        "oniaStages": {
+            "local": "paikallisvaihe",
+            "county": "maakuntavaihe",
+            "national": "valtakunnallinen vaihe"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season} {stage}: {days, plural, one {huomenna} other {# päivän päästä}}",
+            "month": "ONIA {season} {stage}: {month}",
+            "today": "ONIA {season} {stage} on tänään. Onnea matkaan!"
+        },
         "platformTitle": "Koneoppimisalustasi",
         "platformSubtitle": "Liity yhteisöömme ja osallistu jännittäviin kilpailuihin"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Näytä kaikki saatavilla olevat tehtävät",
         "difficulty": "Vaikeustaso",
         "author": "Tekijä",
+        "authors": "Tekijät",
         "topScore": "Paras",
         "lastScore": "Viimeisin",
         "yourBest": "Paras tuloksesi",
+        "stats": {
+            "label": "Ratkaisutilastot",
+            "attempted": "{count, plural, one {# yrittänyt} other {# yrittänyttä}}",
+            "solved": "{count, plural, one {# ratkaissut} other {# ratkaissutta}}",
+            "noAttempts": "Kukaan ei ole vielä yrittänyt",
+            "typical": "~{time}",
+            "typicalLabel": "Tyypillinen aika 100 pisteeseen: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} h",
+            "hoursMinutes": "{hours} h {minutes} min",
+            "attemptedTitle": "Yrittäneet",
+            "solvedTitle": "Ratkaisseet (100 pistettä)",
+            "typicalTitle": "Tyypillinen aika",
+            "typicalUnknown": "Ajastettuja ratkaisuja on vielä liian vähän",
+            "typicalHelp": "Mediaaniaika 100 pisteeseen laskettuna datan lataamisesta, Colabin avaamisesta tai kierroksen alusta."
+        },
+        "progressStatus": {
+            "SOLVED": "Ratkaistu",
+            "IMPROVABLE": "Parannettavissa",
+            "ATTEMPTED": "Yritetty",
+            "UNATTEMPTED": "Ei yritetty"
+        },
         "submissions": "Lähetykset",
         "solved": "ratkaistu",
         "average": "keskiarvo",
@@ -430,6 +629,17 @@
         "actions": "Toiminnot",
         "details": "Tiedot",
         "evaluating": "Arvioidaan...",
+        "queue": {
+            "position": "Sija {position} jonossa",
+            "positionWithWait": "Sija {position} jonossa · {wait}",
+            "newSubmission": "Arviointijono: {wait}",
+            "newSubmissionWaiting": "Arviointijono: {count, plural, one {# lähetys odottaa} other {# lähetystä odottaa}}",
+            "wait": {
+                "seconds": "noin {count, plural, one {# sekunti} other {# sekuntia}}",
+                "minutes": "noin {count, plural, one {# minuutti} other {# minuuttia}}",
+                "overHour": "yli tunti"
+            }
+        },
         "files": "Tiedostot",
         "downloadFiles": "Lataa tehtävätiedostot",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Yhdistetään tätä tehtävää…",
             "creatingNotebook": "Luodaan yksityistä muistikirjaasi…",
             "openingColab": "Avataan Google Colabia…",
-            "googleAccountHint": "Google saattaa pyytää sinua valitsemaan tilin ensimmäisellä kerralla.",
-            "configurationUnavailable": "Avaaminen yhdellä napsautuksella ei ole tilapäisesti käytettävissä; käytä alla olevaa manuaalista vaihtoehtoa.",
+            "googleAccountHint": "Google saattaa pyytää sinua valitsemaan tilin.",
+            "configurationUnavailable": "Avaaminen Driven kautta ei ole tilapäisesti käytettävissä. Käytä alla olevaa väliaikaista koodia.",
             "privacyNote": "MLCompete voi käyttää vain Google Driveesi luomaansa muistikirjaa, ei muita tiedostojasi.",
             "manualTitle": "Ei avaudu? Käytä väliaikaista koodia",
             "manualDescription": "Luo koodi tässä, avaa julkinen muistikirja ja syötä koodi, kun ensimmäinen solu pyytää sitä.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Lähetä ratkaisu",
         "submitSolutionsRemaining": "Lähetyksiä jäljellä {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Lähetykset sulkeutuvat klo {time} Romanian aikaa.",
+            "closed": "Lähetykset sulkeutuivat klo {time} Romanian aikaa. Kierroksen viimeisten viiden minuutin aikana ratkaisuja ei oteta vastaan."
+        },
         "submitSolutionDesc": "Lataa tulostiedosto manuaalisesti. Voit liittää myös lähdekoodin.",
         "submitSolutionAndSourceCodeDesc": "Lataa tulostiedosto ja lähdekoodi manuaalisesti.",
         "submissionFile": "Lähetystiedosto",
@@ -496,6 +710,32 @@
         "loginToSubmit": "Kirjaudu sisään lähettääksesi ratkaisun.",
         "loginForUpload": "Kirjaudu sisään ladataksesi",
         "uploadAndEvaluate": "Lähetä arvioitavaksi",
+        "precheck": {
+            "checking": "Tarkistetaan tiedostoa…",
+            "title": "Tiedostosta löytyi ongelmia",
+            "hint": "Korjaa ne ja valitse tiedosto uudelleen. Jos olet varma, että tiedosto on kunnossa, voit silti lähettää sen.",
+            "submitAnyway": "Lähetä silti",
+            "issues": {
+                "spreadsheet": "Tämä näyttää Excel-tiedostolta. Tallenna taulukko CSV-muodossa, esimerkiksi komennolla df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Tiedostoa ei ole tallennettu UTF-8-muodossa. Tallenna se muodossa ”CSV UTF-8” tai kirjoita se pandasilla.",
+                "notZip": "Tiedosto ei ole ZIP-arkisto.",
+                "notNpy": "Tiedosto ei ole NumPyn .npy-tiedosto. Tallenna se komennolla np.save('submission.npy', predictions).",
+                "invalidJson": "Tiedosto ei ole kelvollinen JSON-tiedosto.",
+                "noRows": "Tiedostossa ei ole ennusterivejä.",
+                "semicolonDelimiter": "Sarakkeet on erotettu merkillä ”;” tai sarkaimilla. Käytä pilkkuja, esimerkiksi komennolla df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Ensimmäisellä rivillä on arvoja eikä sarakkeiden nimiä. Lisää otsikkorivi.",
+                "indexColumn": "Ensimmäinen sarake ({column}) näyttää pandasin indeksiltä. Kirjoita tiedosto asetuksella index=False.",
+                "duplicateColumns": "Sarake ”{column}” esiintyy kahdesti.",
+                "raggedRow": "Rivillä {row} on {actual} arvoa, vaikka niitä pitäisi olla {expected}.",
+                "missingIdColumn": "ID-sarake ”{column}” puuttuu.",
+                "duplicateIds": "ID {id} esiintyy useammin kuin kerran.",
+                "rowCount": "Tiedostossa on {actual, plural, one {# ennusterivi} other {# ennusteriviä}}, mutta tehtävä odottaa {expected, number}.",
+                "missingIds": "{count, plural, one {# testi-ID puuttuu} other {# testi-ID:tä puuttuu}}, esimerkiksi {examples}.",
+                "unknownIds": "{count, plural, one {# ID ei ole} other {# ID:tä ei ole}} testijoukossa, esimerkiksi {examples}. Teitkö ennusteet tiedostolle train.csv?",
+                "emptyValues": "{count, plural, one {# arvo puuttuu} other {# arvoa puuttuu}} (ensimmäinen rivillä {row}).",
+                "wrongExtension": "Tehtävä odottaa .{expected}-tiedostoa, mutta valittu tiedosto on .{actual}."
+            }
+        },
         "uploading": "Ladataan...",
         "uploadFailed": "Lataus epäonnistui",
         "info": "Tiedot",
@@ -509,6 +749,7 @@
             "reload": "Lataa sivu uudelleen"
         },
         "selectionDetails": "Valitse enintään {selectionLimit} lähetystä lopulliseen kilpailutulostaulukkoon — {selectedSubmissions}/{selectionLimit} valittu",
+        "competitionSubmissionAlert": "Muista valita parhaat palautuksesi kilpailun lopullista tulostaulua varten!",
         "backToCompetition": "Takaisin kilpailuun {competitionName}",
         "competition": "Kilpailu: {competitionName}",
         "competitionEnded": "Kilpailu päättynyt",
@@ -517,7 +758,34 @@
         "of": "/",
         "previousPage": "Edellinen sivu",
         "nextPage": "Seuraava sivu",
-        "competitionSubmissionAlert": "Muista valita parhaat palautuksesi kilpailun lopullista tulostaulua varten!"
+        "contribution": {
+            "headerAction": "Onko sinulla idea? Ehdota tehtävää",
+            "eyebrow": "Kartuta tehtäväkokoelmaa",
+            "title": "Rakenna haaste, jonka haluaisit itse ratkaista",
+            "description": "Kokoa tehtävänanto, data, arvioija ja pisteytysmalli yksityiseen luonnokseen. Jos ehdotus hyväksytään, julkaistu tehtävä merkitään sinun nimiisi ja se näkyy profiilissasi.",
+            "reviewNote": "Luonnoksesi ja arvioijasi pysyvät yksityisinä sillä aikaa, kun alustan tiimi tarkistaa turvallisuuden, selkeyden ja pisteytyksen.",
+            "primaryAction": "Aloita tehtäväehdotus",
+            "guideAction": "Lue arvioijaopas"
+        },
+        "proposeProblem": "Ehdota tehtävää",
+        "categoryNames": {
+            "imageClassification": "Kuvien luokittelu",
+            "textClassification": "Tekstien luokittelu",
+            "structuredData": "Koneoppiminen rakenteisella datalla",
+            "imageProcessing": "Kuvankäsittely",
+            "unsupervisedLearning": "Ohjaamaton oppiminen"
+        },
+        "quickActions": {
+            "label": "Tehtävän toiminnot",
+            "download": "Lataa",
+            "submit": "Lähetä",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Aloita tästä",
+            "description": "Helppoja tehtäviä, jotka sopivat ensimmäiseksi lähetykseksi.",
+            "viewAll": "Kaikki helpot tehtävät"
+        }
     },
     "difficulty": {
         "easy": "Helppo",
@@ -575,6 +843,22 @@
             "noDataDescription": "Ei vielä maita, joissa on osallistujia",
             "errorTitle": "Sijoitusten lataaminen epäonnistui",
             "errorMessage": "Maasijoituksia ei voitu ladata. Yritä uudelleen."
+        },
+        "rating": "Vahvuusluku",
+        "sortByRating": "Järjestä vahvuusluvun mukaan",
+        "sortByScore": "Järjestä pisteiden mukaan",
+        "scope": {
+            "ariaLabel": "Tulostaulukon ajanjakso",
+            "all": "Kaikki ajat",
+            "season": "Kausi {season}",
+            "seasonHint": "1. syyskuuta jälkeen ansaitut pisteet samoin säännöin kuin kaikkien aikojen tulostaulukossa."
+        },
+        "seasonSection": {
+            "title": "Kauden {season} tulostaulukko",
+            "institutionDescription": "Tämän koulun oppilaat 1. syyskuuta jälkeen ansaittujen pisteiden mukaan.",
+            "countyDescription": "Tämän maakunnan oppilaat 1. syyskuuta jälkeen ansaittujen pisteiden mukaan.",
+            "empty": "Kenelläkään täällä ei ole vielä pisteitä tällä kaudella.",
+            "error": "Kauden tulostaulukkoa ei voitu ladata."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Yksityinen profiili",
         "privateDescription": "Tämä käyttäjä on asettanut profiilinsa yksityiseksi. Voit tarkastella vain julkisia profiileja.",
         "viewLeaderboardCta": "Näytä tulostaulukko",
-        "goHome": "Siirry etusivulle"
+        "goHome": "Siirry etusivulle",
+        "publishedProblems": {
+            "eyebrow": "Tehtävien laatija",
+            "title": "Julkaistut tehtävät",
+            "description": "Julkiset tehtävät, joiden tekijäksi tämä käyttäjä on merkitty MLCompetessa.",
+            "count": "{count, plural, =0 {Ei julkaistuja tehtäviä} =1 {# julkaistu tehtävä} other {# julkaistua tehtävää}}",
+            "countUnavailable": "Määrä ei saatavilla",
+            "listLabel": "Tämän tekijän julkaisemat tehtävät",
+            "openProblem": "Avaa {title}",
+            "emptyTitle": "Ei vielä julkaistuja tehtäviä",
+            "emptyDescription": "Tälle tekijälle merkityt tehtävät näkyvät tässä, kun ne ovat julkisia.",
+            "errorTitle": "Julkaistuja tehtäviä ei voitu ladata",
+            "errorDescription": "Tämä profiili on edelleen käytettävissä. Yritä ladata sen tehtäväluettelo uudelleen.",
+            "retry": "Yritä uudelleen"
+        },
+        "metadataFallbackDescription": "Käyttäjäprofiili MLCompetessa."
     },
     "settings": {
         "title": "Asetukset",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Tee sähköpostisi näkyväksi muille käyttäjille",
         "publicName": "Julkinen nimi",
         "publicNameDesc": "Tee etu- ja sukunimesi näkyväksi muille käyttäjille",
+        "practice": {
+            "title": "Harjoittelurytmisi",
+            "description": "Viikoittainen sähköpostikooste, yhteenveto jokaisen kierroksen jälkeen ja putki, jota seuraat Tänään-paneelissa.",
+            "loading": "Ladataan…",
+            "loadError": "Asetuksiasi ei voitu ladata. Lataa sivu uudelleen.",
+            "digestLabel": "Viikoittainen koosteviesti",
+            "digestDescription": "Sunnuntai-iltapäivisin: uudet tehtävät, seuraavan kahden viikon kierrokset ja edistymisesi. Voit poistaa sen käytöstä milloin tahansa täällä tai sähköpostissa olevasta linkistä.",
+            "digestUnavailable": "Viikkokooste ei ole juuri nyt käytettävissä.",
+            "digestUnder16": "Jos olet alle 16-vuotias, ota se käyttöön vain huoltajasi suostumuksella.",
+            "recapLabel": "Yhteenvetoviesti jokaisen kierroksen jälkeen",
+            "recapDescription": "Kun osallistumasi kierroksen tulokset ovat lopullisia, saat sähköpostin, jossa ovat sijoituksesi ja pisteesi, vahvuuslukusi muutos sekä linkit kierroksen sivulle, jolla on lopullinen tulostaulukko ja tehtävät. Voit poistaa sen käytöstä milloin tahansa täällä tai sähköpostissa olevasta linkistä.",
+            "streakLabel": "Miten putkesi lasketaan",
+            "streakDescription": "Peräkkäiset päivät, joina on vähintään yksi arvioitu lähetys, tai peräkkäiset viikot maanantaista sunnuntaihin, joina on vähintään yksi.",
+            "streak": {
+                "DAILY": {
+                    "label": "Päivittäinen",
+                    "hint": "Lähetys joka päivä"
+                },
+                "WEEKLY": {
+                    "label": "Viikoittainen",
+                    "hint": "Yksi tehtävä viikossa"
+                }
+            },
+            "saving": "Tallennetaan…",
+            "saved": "Tallennettu.",
+            "saveError": "Tallennus epäonnistui. Yritä uudelleen."
+        },
+        "emailVisibility": {
+            "title": "Sähköposti profiilissasi",
+            "description": "Sähköpostiosoitteesi on oletuksena piilotettu muilta käyttäjiltä. Ota tämä käyttöön vain, jos haluat profiilisi avaavien näkevän yhteysosoitteen.",
+            "switchLabel": "Näytä sähköpostiosoite profiilissani",
+            "switchDescription": "Oletuksena pois päältä. Voit poistaa sen käytöstä milloin tahansa.",
+            "chooseLabel": "Minkä osoitteen muut näkevät?",
+            "accountOption": "Tilini sähköpostiosoite",
+            "accountOptionHint": "Osoite, jolla kirjaudut sisään: {email}",
+            "customOption": "Muu osoite",
+            "customLabel": "Yhteysosoite",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "Lähetämme tähän osoitteeseen vahvistuslinkin. Osoite näytetään vasta, kun se on vahvistettu kyseisestä postilaatikosta.",
+            "invalidAddress": "Anna kelvollinen sähköpostiosoite, jossa on enintään 254 merkkiä.",
+            "save": "Tallenna sähköpostin näkyvyys",
+            "saving": "Tallennetaan...",
+            "saved": "Tallennettu",
+            "statusHidden": "Piilotettu. Muut käyttäjät eivät näe profiilissasi sähköpostiosoitetta.",
+            "statusShown": "Näkyy profiilissasi: {email}",
+            "statusPending": "Odottaa vahvistusta. Lähetimme linkin osoitteeseen {email}; mitään ei näytetä ennen vahvistusta.",
+            "enabledSince": "Käytössä {date} alkaen",
+            "resend": "Lähetä linkki uudelleen",
+            "resent": "Lähetimme uuden vahvistuslinkin.",
+            "tooSoon": "Odota minuutti ennen kuin lähetät uuden sähköpostin.",
+            "saveError": "Sähköpostin näkyvyyttä ei voitu tallentaa. Yritä uudelleen."
+        },
         "consentGeneralAnouncements": "Yleiset ilmoitukset",
         "consentGeneralAnouncementsDesc": "Sähköposti-ilmoitukset alustan yleisistä tiedotteista",
         "consentOlympiadAnouncements": "Olympia-ilmoitukset",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Päivitä yksityisyysasetukset",
         "appearanceSettings": "Ulkoasu",
         "appearanceSettingsDesc": "Mukauta alustan ulkoasua ja toimintaa.",
+        "appearanceMenuLabel": "Ulkoasuasetukset",
+        "interfaceStyleLabel": "Alustan tyyli",
+        "interfaceStyleDescription": "Valitse MLCompeten visuaalinen tyyli. Valintasi tallennetaan tilillesi ja seuraa sinua kaikille laitteillesi.",
+        "oniaV2Name": "ONIA v2 · Oletus",
+        "oniaV2Description": "Nykyinen kilpailuvihkotyyli, jossa on terävä geometria ja rohkeat violetit korostukset.",
+        "oniaV1Name": "ONIA v1 · Klassinen",
+        "oniaV1Description": "Tuttu tyyli ajalta ennen vuoden 2026 uudistusta, pyöristetyillä pinnoilla ja sinivioleteilla korostuksilla.",
+        "colorModeLabel": "Väritila",
+        "colorModeDescription": "Valitse, miten vaaleita ja tummia värejä käytetään. Nykyinen tila: {mode}",
+        "appearanceSaving": "Tallennetaan valintaa tilillesi…",
+        "appearanceSaved": "Tallennettu tilillesi. Tätä ulkoasua käytetään myös muilla laitteillasi.",
+        "appearanceSaveError": "Valintaa ei voitu tallentaa. Viimeksi tallentamasi ulkoasu palautettiin.",
         "themeLabel": "Teema",
         "themeDesc": "Valitse haluamasi teema. Nykyinen teema: {theme}",
         "themeLight": "Vaalea",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Ehdotus:",
         "usernameInvalid": "Käyttäjänimi saa sisältää vain pieniä kirjaimia, numeroita ja yhdysmerkkejä. Ehdotus: {suggestion}",
         "clearCountry": "Tyhjennä maa",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Poistetaanko avatar?",
+        "removeAvatarDescription": "Nykyinen avatarisi poistetaan. Voit ladata toisen kuvan milloin tahansa.",
+        "removeAvatarConfirm": "Poista avatar",
+        "unsavedChangesTitle": "Hylätäänkö tallentamattomat muutokset?",
+        "unsavedChangesDescription": "Tämän asetusosion muutoksia ei ole tallennettu.",
+        "keepEditing": "Jatka muokkaamista",
+        "discardChanges": "Hylkää muutokset",
+        "avatarZoom": "Zoomaus",
+        "avatarPreview": "Avatarin esikatselu",
+        "avatarPosition": "Kuvan sijainti",
+        "avatarMoveUp": "Siirrä kuvaa ylöspäin",
+        "avatarMoveDown": "Siirrä kuvaa alaspäin",
+        "avatarMoveLeft": "Siirrä kuvaa vasemmalle",
+        "avatarMoveRight": "Siirrä kuvaa oikealle",
+        "avatarResetPosition": "Palauta sijainti",
+        "avatarInvalidType": "Valitse PNG-, JPG- tai WebP-kuva.",
+        "avatarTooLarge": "Kuvan koko saa olla enintään {size} Mt.",
+        "avatarLoadError": "Kuvaa ei voitu ladata. Valitse toinen tiedosto."
     },
     "auth": {
         "signingIn": "Kirjaudutaan sisään",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Pääsy estetty",
         "accessDisabledDesc": "Pääsysi kilpailuun {competition} on estetty.",
         "accessDisabledMessage": "{name}, tilisi on merkitty estetyksi tässä kilpailussa. Jos uskot tämän olevan virhe, ota yhteyttä järjestäjiin.",
+        "unsubscribe": {
+            "title": "Peruuta tilaus",
+            "description": "Vahvista, ettet enää halua näitä sähköposteja.",
+            "question": "Lopetetaanko {topic}?",
+            "questionUnknown": "Lopetetaanko nämä sähköpostit?",
+            "topic": {
+                "DIGEST": "viikkokooste",
+                "GENERAL": "MLCompeten yleiset tiedotteet",
+                "OLYMPIAD": "olympialaisia koskevat tiedotteet",
+                "RECAP": "kierrosten jälkeiset yhteenvetoviestit",
+                "ALL": "MLCompeten uutiskirjeet"
+            },
+            "serviceNote": "Saat edelleen tiliäsi koskevia sähköposteja ja muistutuksia kierroksista, joihin olet liittynyt.",
+            "confirm": "Kyllä, peruuta tilaus",
+            "working": "Peruutetaan tilausta…",
+            "keep": "Ei, säilytä ne",
+            "invalid": "Tämä linkki ei enää toimi: se on ehkä vanhentunut tai kopioitu vain osittain. Voit poistaa sähköpostit käytöstä asetuksistasi kirjauduttuasi sisään.",
+            "error": "Tilauksen peruuttaminen ei onnistunut. Yritä uudelleen muutaman minuutin kuluttua.",
+            "settings": "Siirry asetuksiin"
+        },
         "unsubscribeSuccess": {
             "title": "Tilauksen peruutus onnistui",
             "description": "Tilauksesi on peruttu onnistuneesti postituslistaltamme.",
             "message": "Olemme pahoillamme, että lähdet. Voit aina tilata viestimme uudelleen profiiliasetuksistasi, jos muutat mielesi.",
             "goHome": "Siirry etusivulle"
+        },
+        "signInPage": {
+            "eyebrow": "Turvallinen pääsy",
+            "title": "Kirjaudu sisään",
+            "description": "Kirjaudu turvallisesti sisään ja jatka alustalla täsmälleen siitä, mihin jäit.",
+            "secureTitle": "Yksi kirjautuminen. Koko oppimismatkasi.",
+            "secureDescription": "Tehtäväsi, kilpailusi ja edistymisesi pysyvät yhdistettyinä samaan tiliin.",
+            "errorTitle": "Kirjautumista ei voitu suorittaa loppuun",
+            "errorDescription": "Yhteys tunnistautumispalveluun katkesi. Voit turvallisesti yrittää uudelleen.",
+            "deniedDescription": "Pääsy peruutettiin tai evättiin. Yritä uudelleen, kun olet valmis.",
+            "noProviderTitle": "Kirjautumispalvelu ei ole käytettävissä",
+            "noProviderDescription": "Tunnistautumispalvelua ei ole tällä hetkellä määritetty. Yritä hetken kuluttua uudelleen.",
+            "destination": "Kirjautumisen jälkeen"
+        },
+        "signOutPage": {
+            "eyebrow": "Istunto",
+            "description": "Suljemme sekä paikallisen istunnon että tunnistautumispalvelun istunnon.",
+            "inProgress": "Kirjaudutaan ulos",
+            "inProgressDescription": "Sinut ohjataan turvallisesti takaisin alustan etusivulle.",
+            "errorTitle": "Uloskirjautumista ei voitu suorittaa loppuun",
+            "errorDescription": "Istuntoa ei suljettu kokonaan. Yritä uudelleen varmistaaksesi, että olet kirjautunut ulos."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Sijoitus {rank}: {username} {score} pisteellä",
         "currentLanguage": "Nykyinen kieli: {language}",
         "languageOptions": "Kielivaihtoehdot",
-        "highlightedCompetition": "Korostettu kilpailu"
+        "highlightedCompetition": "Korostettu kilpailu",
+        "bestScoreLabel": "Paras tuloksesi: {score}",
+        "bestScoreNone": "Paras tuloksesi: ei vielä yritetty"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Lähetyksessäsi oli ongelma",
         "uploadSuccess": "Lähetys ladattu onnistuneesti.",
         "uploadError": "Virhe lähetyksen lataamisessa.",
+        "sebRequired": "Tämä kilpailu edellyttää Safe Exam Browseria. Lataa SEB-määritystiedosto ja lähetä ratkaisusi SEB:n kautta.",
+        "sebVerificationFailed": "Safe Exam Browserin vahvistus epäonnistui. Varmista, että käytät tämän kilpailun oikeaa SEB-määritystä.",
         "close": "Sulje",
         "submissionId": "Lähetyksen ID",
         "submittedAt": "Lähetetty"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Lataa lähetys",
         "downloadSource": "Lataa lähdekoodi",
         "evaluationMessage": "Arviointiviesti",
+        "hints": {
+            "title": "Mitä tämä tarkoittaa ja miten sen korjaa",
+            "indexColumn": "Tiedosto sisältää pandasin indeksin (”Unnamed: 0”). Kirjoita se asetuksella index=False.",
+            "missingColumn": "Arvioija ei löydä saraketta ”{column}”. Tarkista sarakkeiden nimet tehtävänannosta tai esimerkkitiedostosta.",
+            "emptyFile": "Arvioija ei löytänyt tiedostosta ennusteita. Tarkista, että tallensit ennusteet ennen lataamista.",
+            "encoding": "Tiedosto ei ole UTF-8-muodossa. Tallenna se muodossa ”CSV UTF-8” tai kirjoita se pandasilla.",
+            "tooLarge": "Tiedosto on liian suuri. Lähetä vain ne sarakkeet, joita tehtävänanto pyytää.",
+            "zip": "ZIP-arkisto on tyhjä tai vioittunut. Luo se uudelleen niistä tiedostoista, joita tehtävänanto pyytää.",
+            "csvFormat": "Tiedostoa ei voi lukea CSV-muodossa: joillakin riveillä on eri määrä sarakkeita. Tarkista erotin (pilkku) ja lainausmerkit.",
+            "nonNumeric": "Sarake, jossa pitää olla lukuja, sisältää tekstiä. Tarkista, että arvot ovat vaaditussa muodossa ja ettei yhtään puutu.",
+            "rowCount": "Ennusteiden määrä ei vastaa testijoukkoa. Lähetä yksi ennuste testitiedoston jokaista riviä kohden.",
+            "nan": "Tiedostossa on puuttuvia arvoja (NaN). Täytä ne ennen lähettämistä.",
+            "duplicates": "Jotkin ID:t esiintyvät useammin kuin kerran. Säilytä yksi rivi kutakin ID:tä kohden.",
+            "timeout": "Arviointi kesti liian kauan. Yritä uudelleen, ja jos sama toistuu, kysy tehtävän kysymysosiossa."
+        },
         "stdout": "Vakiotuloste",
         "stderr": "Vakiovirhe",
         "noOutput": "Ei tulostetta",
@@ -843,7 +1266,8 @@
         "customize": "Mukauta",
         "savePreferences": "Tallenna asetukset",
         "privacyPolicy": "Tietosuojakäytäntö",
-        "learnMore": "Lue lisää evästeiden käytöstä"
+        "learnMore": "Lue lisää evästeiden käytöstä",
+        "eyebrow": "MLCompete / Tietosuoja"
     },
     "admin": {
         "userCountry": "Käyttäjän maa",
@@ -1038,6 +1462,38 @@
             "starts": "Alkaa",
             "ends": "Päättyy"
         },
+        "hybrid": {
+            "entryCheck": "Tarkista kilpailun osallistumisvaatimukset",
+            "format": "Teoriakoe + projekti",
+            "theory": "Teoriakoe",
+            "project": "Projekti",
+            "theoryReceived": "Lopulliset vastauksesi on vastaanotettu.",
+            "theoryMissing": "Vastauksia ei lähetetty.",
+            "theoryInstructions": "Valitse yksi vastaus kuhunkin kysymykseen. Voit lähettää kokeen vain kerran. Vastauksesi ovat lopullisia, kun lähetät ne.",
+            "points": "{value, plural, one {# piste} other {# pistettä}}",
+            "evaluationCriteria": "Projektin arviointikriteerit",
+            "maximum": "Enimmäispisteet: {maximum}.",
+            "submitTheory": "Lähetä lopulliset vastaukset",
+            "submitting": "Lähetetään…",
+            "score": "Pisteet: {score} / {maximum}",
+            "projectReceived": "Lähetetty tiedosto: {filename}",
+            "projectMissing": "Projektia ei lähetetty.",
+            "fileLabel": "Projektitiedosto",
+            "fileHelp": "Lataa projektisi ZIP- tai PDF-tiedostona (enintään 20 MiB). Voit korvata sen, kunnes kilpailu sulkeutuu.",
+            "replaceProject": "Korvaa lähetetty tiedosto",
+            "uploadProject": "Lähetä projekti",
+            "uploading": "Ladataan…",
+            "feedback": "Tuomariston palaute",
+            "unavailable": "Järjestäjät eivät ole vielä julkaisseet koetta ja projektin tehtävänantoa.",
+            "denied": "Sinulla ei tällä hetkellä ole pääsyä näihin materiaaleihin.",
+            "failed": "Pyyntöä ei voitu suorittaa loppuun. Päivitä lähetystesi tila ja yritä uudelleen.",
+            "fileError": "Valitse ZIP- tai PDF-tiedosto, joka ei ole tyhjä ja jonka koko on enintään 20 MiB.",
+            "conflict": "Lähetystesi tila on muuttunut. Päivitä se ennen kuin yrität uudelleen."
+        },
+        "scoring": {
+            "visible": "Lopulliset pisteet näkyvissä",
+            "visibleDescription": "Lopulliset pisteet ja lopulliset tulostaulukot ovat näkyvissä koko kilpailun ajan."
+        },
         "details": {
             "join": "Liity kilpailuun",
             "joinedBadge": "Liittynyt",
@@ -1051,21 +1507,41 @@
             "leaveSuccess": "Olet poistunut kilpailusta onnistuneesti",
             "leaveFailed": "Kilpailusta poistuminen epäonnistui. Yritä uudelleen.",
             "shareCompetition": "Jaa kilpailu",
+            "addToCalendar": "Lisää kalenteriin",
             "linkCopied": "Kilpailulinkki kopioitu leikepöydälle",
             "copyFailed": "Linkin kopiointi epäonnistui",
+            "dnsBlocking": {
+                "title": "Internet-rajoitukset käytössä",
+                "description": "Tämä kilpailu käyttää DNS-estoa, joka rajoittaa internetyhteyden vain sallittujen luetteloon kuuluviin verkkosivustoihin. Internetyhteytesi on tällä hetkellä rajoitettu.",
+                "recoveryTitle": "⚠️ Tärkeää: internetyhteyden palauttaminen",
+                "recoveryDescription": "Jos sinulla on ongelmia internetyhteyden kanssa kilpailun päätyttyä, avaa MLCompete Companion -sovellus uudelleen. Se palauttaa normaalin internetyhteytesi automaattisesti."
+            },
             "tabs": {
+                "hybrid": "Koe ja projekti",
                 "description": "Kuvaus",
                 "rules": "Säännöt",
                 "problems": "Tehtävät",
                 "partial": "Osittainen tulostaulukko",
                 "final": "Lopullinen tulostaulukko",
                 "editorial": "Ratkaisuselostus",
+                "recording": "Tallenne",
                 "finish": "Lopeta",
                 "diplomas": "Diplomit"
             },
+            "recording": {
+                "title": "Tallenteen linkki",
+                "description": "Tämä kilpailu edellyttää, että annat linkin työskentelyistuntosi tallenteeseen.",
+                "linkLabel": "Tallenteen linkki (esim. Google Drive, YouTube tms.)",
+                "saveButton": "Tallenna linkki",
+                "saveSuccess": "Tallenteen linkki tallennettu",
+                "saveError": "Tallenteen linkin tallentaminen epäonnistui"
+            },
+            "hybridCountdown": "Aikaa on jäljellä alle 10 minuuttia. Tarkista, että olet lähettänyt kokeesi ja projektisi.",
             "finishEarly": {
+                "hybridDescription": "Kun lopetat etuajassa, kokeesi, projektin lataus ja käytännön tehtävien lähetykset sulkeutuvat. Tarkista, että olet lähettänyt kaikki työsi.",
+                "hybridConfirm": "Lopetetaanko osallistumisesi nyt? Voit tarkastella töitäsi uudelleen, kun kilpailu päättyy.",
                 "title": "Lopeta kilpailu etuajassa",
-                "description": "Jos olet ratkaissut kaikki tehtävät ja haluat lopettaa -istunnon, voit tehdä sen tästä. Kun lopetat, et voi enää lähettää ratkaisuja tai nähdä tehtäviä ennen kuin kilpailu päättyy.",
+                "description": "Jos olet ratkaissut kaikki tehtävät ja haluat lopettaa istunnon, voit tehdä sen tästä. Kun lopetat, et voi enää lähettää ratkaisuja tai nähdä tehtäviä ennen kuin kilpailu päättyy.",
                 "button": "Lopeta kilpailu etuajassa",
                 "confirmTitle": "Lopetetaanko kilpailu etuajassa?",
                 "confirmDescription": "Oletko varma, että haluat lopettaa kilpailun etuajassa? Et voi enää lähettää uusia ratkaisuja tai nähdä tehtäviä ennen kuin kilpailu on ohi.",
@@ -1077,34 +1553,38 @@
             "timerLabel": "Aikaa jäljellä: {days} päivää, {hours} tuntia, {minutes} minuuttia, {seconds} sekuntia",
             "timerDays": "pv",
             "timerEndsIn": "Päättyy",
+            "countdownAlert": "Aikaa on jäljellä alle 10 minuuttia! Muista valita parhaat palautuksesi kilpailun lopullista tulostaulua varten!",
+            "finishTabAlert": "Muista valita parhaat palautuksesi kilpailun lopullista tulostaulua varten!",
             "problemsRefreshed": "Tehtävät päivitetty onnistuneesti",
             "refreshFailed": "Tehtävien päivittäminen epäonnistui",
             "problemsHiddenTitle": "Tehtävät piilotettu",
+            "participantFinishedTitle": "Kilpailu päättynyt",
             "missingRequiredFieldsMessage": "Sinun on täytettävä kaikki pakolliset kentät nähdäksesi tehtävät.",
             "anticheatSessionNotOkMessage": "Anti-cheat-istunnossasi on ongelma. Varmista, että se on käynnissä oikein.",
-            "sessionNotOkMessage": "Nykyistä istuntoa ei ole valtuutettu kilpailuun. Ota yhteyttä tekniseen toimikuntaan.",
             "competitionFinishedMessage": "Olet valinnut lopettaa kilpailun aikaisin. Tehtävät ovat jälleen saatavilla kilpailun päätyttyä.",
+            "sessionNotOkMessage": "Nykyistä istuntoa ei ole valtuutettu kilpailuun. Ota yhteyttä tekniseen toimikuntaan.",
             "refreshProblems": "Päivitä tehtävät",
             "submissionSelection": {
-                "alert": "Huomio: Sinun on valittava enintään {count} palautusta kullekin tehtävälle, jotta ne otetaan huomioon lopullisessa tulostaulukossa. Voit muuttaa valintaasi niin monta kertaa kuin haluat.",
+                "alert": "Huomio: sinun on valittava kullekin tehtävälle enintään {count} palautusta, jotka otetaan huomioon lopullisessa tulostaulukossa. Voit muuttaa valintaasi niin monta kertaa kuin haluat. Huomaa, että kilpailun viimeisten 5 minuutin aikana uusia palautuksia ei voi enää lähettää ja vain jo olemassa olevia palautuksia voi valita.",
                 "acknowledge": "Ymmärrän",
                 "confirmTitle": "Vahvistus tiedoksiannosta",
                 "confirmDescription": "Vahvistatko ymmärtäväsi, että sinun on valittava kunkin tehtävän palautukset manuaalisesti?",
                 "confirmButton": "Vahvista",
                 "cancelButton": "Peruuta",
+                "participantId": "Osallistujan ID",
+                "participantIdPlaceholder": "Syötä osallistujan ID",
+                "password": "Tehtävien avaussalasana",
+                "passwordPlaceholder": "Syötä tehtävien avaussalasana",
                 "modalTitle": "Vahvista vastausten valinta",
                 "modalDescription": "Kilpailu on päättynyt. Tarkista, oletko valinnut parhaat vastaukset kuhunkin tehtävään. Näitä käytetään lopullisessa tulosluettelossa.",
                 "noSubmissionsSelected": "Tähän tehtävään ei ole valittu vastauksia!",
                 "reminderToSelect": "Voit vielä valita {count} vastausta."
             },
-            "countdownAlert": "Aikaa on jäljellä alle 10 minuuttia! Muista valita parhaat palautuksesi kilpailun lopullista tulostaulua varten!",
-            "finishTabAlert": "Muista valita parhaat palautuksesi kilpailun lopullista tulostaulua varten!",
             "diplomas": {
                 "title": "Diplomit",
                 "description": "Osallistumisdiplomisi on valmis ladattavaksi.",
                 "downloadButton": "Lataa diplomi"
-            },
-            "participantFinishedTitle": "Kilpailu päättynyt"
+            }
         },
         "home": {
             "title": "Viimeisimmät kilpailut",
@@ -1112,9 +1592,78 @@
             "viewAll": "Näytä kaikki kilpailut"
         }
     },
+    "competitionMode": {
+        "title": "Osallistut kilpailutilassa käytävään kierrokseen",
+        "badge": "Käynnissä",
+        "description": "Harjoittelu on sinulta suljettu kierroksen loppuun asti, koska osallistut kilpailutilassa käytävään kierrokseen. Kun kierros päättyy, kaikki on taas käytettävissä.",
+        "closedLabel": "Suljettu sinulta siihen asti",
+        "closed": {
+            "problems": "Tehtävät",
+            "path": "ONIA-polku",
+            "theory": "Teoria",
+            "editorials": "Ratkaisuselostukset",
+            "articles": "Artikkelit"
+        },
+        "open": "Kierroksesi ja kilpailusivu pysyvät avoinna.",
+        "visitor": {
+            "title": "Alusta on kilpailutilassa",
+            "description": "Kilpailutilassa on käynnissä kierros, ja harjoittelu on suljettu sen loppuun asti. Kun kierros päättyy, kaikki on taas käytettävissä.",
+            "closedLabel": "Suljettu siihen asti",
+            "open": "Kilpailusivu pysyy avoinna."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Kilpailusarja",
+        "metadataDescription": "Seuraa kaikkia sarjan {name} tapahtumia ja tuloksia.",
+        "modes": {
+            "multiRound": "Monikierroksinen",
+            "divisions": "Divisioonat"
+        },
+        "tabs": {
+            "overview": "Yleiskatsaus",
+            "children": "Kierrokset ja divisioonat",
+            "combined": "Yhdistetty tulostaulukko"
+        },
+        "period": "Kokonaisaikaväli",
+        "periodHint": "Lasketaan automaattisesti aikaisimman tapahtuman alusta myöhäisimmän tapahtuman loppuun.",
+        "starts": "Alkaa",
+        "ends": "Päättyy",
+        "events": "{count, plural, one {# tapahtuma} other {# tapahtumaa}}",
+        "problems": "{count, plural, one {# tehtävä} other {# tehtävää}}",
+        "roundLabel": "Kierros {number}",
+        "divisionLabel": "Divisioona {number}",
+        "childrenTitle": "Kilpailun aikataulu",
+        "childrenMultiRoundDescription": "Jokaisella kierroksella on oma päivämääränsä ja kellonaikansa. Avaa kierros liittyäksesi, ratkaistaksesi sen tehtäviä tai tarkastellaksesi sen omaa tulostaulukkoa.",
+        "childrenDivisionsDescription": "Valitse sinua koskeva divisioona. Jokaisella divisioonalla on oma kilpailunsa ja tulostaulukkonsa.",
+        "viewCompetition": "Avaa kilpailu",
+        "viewLeaderboard": "Näytä tulostaulukko",
+        "openSeries": "Avaa kilpailusarja {name}",
+        "combinedTitle": "Yhdistetty tulostaulukko",
+        "combinedDescription": "Kumulatiiviset kokonaispisteet kunkin kierroksen tällä hetkellä näkyvien pisteiden perusteella, eriteltyinä kierroksittain ja tehtävittäin.",
+        "childLeaderboardsTitle": "Tapahtumien tulostaulukot",
+        "childLeaderboardsDescription": "Pikakatsaus kuhunkin tapahtumaan. Avaa kilpailu nähdäksesi täydelliset tulokset.",
+        "rank": "Sijoitus",
+        "participant": "Osallistuja",
+        "total": "Yhteensä",
+        "roundTotals": "Kierrosten pisteet",
+        "problemScores": "Tehtävien pisteet",
+        "noResults": "Tuloksia ei ole vielä julkaistu.",
+        "unavailable": "Yhdistetty tulostaulukko ei ole vielä saatavilla.",
+        "errorTitle": "Tätä kilpailusarjaa ei voitu ladata",
+        "errorDescription": "Sarja ei ehkä ole tilapäisesti käytettävissä. Yritä uudelleen.",
+        "retry": "Yritä uudelleen",
+        "loading": "Ladataan kilpailusarjaa",
+        "childBanner": {
+            "round": "Kierros {number}",
+            "division": "Divisioona {number}",
+            "backToSeries": "Takaisin sarjaan {name}"
+        }
+    },
     "roadmap": {
-        "title": "Oppimispolku",
-        "description": "Vaiheet, joita sinun tulisi seurata valmistautuaksesi koneoppimiskilpailuihin"
+        "title": "Sinun ONIA-polkusi",
+        "description": "Dokumentti ONIA-polun kirjastosta: opetussuunnitelma, kurssit, opetusohjelmat, ratkaisuselostukset ja maajoukkueen materiaalit.",
+        "lessonDescription": "Oppitunti MLCompeten tekoälyolympialaisten oppimissuunnitelmasta.",
+        "lessonKeywords": "koneoppiminen, tekoäly, tekoälyolympialaiset, oppimissuunnitelma"
     },
     "myQuestions": {
         "title": "Omat kysymykset",
@@ -1175,6 +1724,15 @@
                 "lastName": "Sukunimi",
                 "bio": "Kuvaus / Tietoja minusta",
                 "location": "Sijainti"
+            },
+            "validation": {
+                "required": "Täytä kenttä ”{field}”.",
+                "usernameTooShort": "Käyttäjänimessä on oltava vähintään {min, plural, one {# merkki} other {# merkkiä}}.",
+                "usernameTooLong": "Käyttäjänimessä saa olla enintään {max, plural, one {# merkki} other {# merkkiä}}.",
+                "firstNameTooLong": "Etunimessä saa olla enintään {max, plural, one {# merkki} other {# merkkiä}}.",
+                "lastNameTooLong": "Sukunimessä saa olla enintään {max, plural, one {# merkki} other {# merkkiä}}.",
+                "bioTooLong": "Kuvauksessa saa olla enintään {max, plural, one {# merkki} other {# merkkiä}}.",
+                "locationTooLong": "Sijainnissa saa olla enintään {max, plural, one {# merkki} other {# merkkiä}}."
             }
         },
         "institutionSelection": {
@@ -1211,7 +1769,37 @@
                 "liceu": "Lukio",
                 "facultate": "Yliopisto"
             }
-        }
+        },
+        "completeSubtitle": "Kaikki on valmista. Ratkaise tehtävä saadaksesi ensimmäiset pisteesi.",
+        "solveFirstProblem": "Ratkaise ensimmäinen tehtäväsi",
+        "continueWithProblem": "Jatka tällä tehtävällä",
+        "paths": {
+            "title": "Miten haluat aloittaa?",
+            "subtitle": "Valitse sinulle sopiva polku. Muut ovat klikkauksen päässä etusivulla.",
+            "opensInNewTab": "(avautuu uuteen välilehteen)",
+            "BEGINNER": {
+                "title": "Aloittelija",
+                "description": "Et ole vielä kouluttanut mallia. Tehtävä 0 opastaa sinut vaihe vaiheelta Google Colabissa ensimmäisiin pisteisiisi."
+            },
+            "INTERMEDIATE": {
+                "title": "Keskitaso",
+                "description": "Olet ratkaissut koneoppimistehtäviä aiemmin. Harjoittele ONIA 2026 -paikallisvaiheen tehtävillä."
+            },
+            "ADVANCED": {
+                "title": "Edistynyt",
+                "description": "Valmistaudut maajoukkueeseen tai IOAI:hin. Astu edistyneiden areenalle ja kertaa teoria opetussuunnitelman pohjalta."
+            },
+            "links": {
+                "firstProblem": "Aloita tehtävästä 0",
+                "easyProblems": "Ratkaise helppo tehtävä",
+                "academyPython": "Python on sinulle uusi? Aloita Academia AI:sta",
+                "oniaLocalSet": "Paikallisvaiheen tehtävät",
+                "learningPlan": "Oppimissuunnitelma",
+                "advancedArena": "Astu edistyneiden areenalle",
+                "syllabus": "ONIA:n opetussuunnitelma"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Käyttöönotto"
     },
     "profileCompletion": {
         "incomplete": "Keskeneräinen",
@@ -1219,6 +1807,7 @@
         "dismissIndicator": "Ohita profiilin täydentämisen muistutus"
     },
     "join": {
+        "inviteLinkRequired": "Liittyäksesi tähän kilpailuun avaa järjestäjän lähettämä kutsulinkki.",
         "registerFailedInitialMessage": "Rekisteröinti epäonnistui. Tarkista tietosi ja yritä uudelleen.",
         "registerFailedGenericMessage": "Odottamaton virhe. Yritä myöhemmin uudelleen.",
         "participantId": "Osallistujan ID",
@@ -1254,52 +1843,52 @@
         "hasSourceCode": "Sisältää lähdekoodin"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Valitukset",
+        "description": "Valitse tehtävät, joista haluat tehdä valituksen, ja perustele jokainen valitus yksityiskohtaisesti.",
+        "loading": "Ladataan valituksia",
+        "loadErrorTitle": "Valituksiasi ei voitu ladata",
+        "loadErrorDescription": "Yritä uudelleen nähdäksesi valitustesi nykyisen tilan.",
+        "retry": "Yritä uudelleen",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "Odottaa",
+            "accepted": "Hyväksytty",
+            "rejected": "Hylätty"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Aikaa jäljellä: {time}",
+        "problemFallback": "Tehtävä #{id}",
+        "committeeResponse": "Toimikunnan vastaus",
+        "removeAppealAria": "Poista tehtävää {problem} koskeva valitus",
+        "removeProblem": "Poista tehtävä",
+        "reasonLabel": "Valituksen perustelu",
+        "reasonPlaceholder": "Kerro, miksi teet valituksen tästä tehtävästä...",
+        "explanationAria": "Tehtävää {problem} koskevan valituksen perustelu",
+        "minimumCharacters": "Vähintään {minimum} merkkiä ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 merkki} other {# merkkiä}}",
+        "completed": "Valmis",
+        "submitSuccess": "{count, plural, =1 {Valitus lähetetty onnistuneesti} other {# valitusta lähetetty onnistuneesti}}",
+        "submitError": "Valituksiasi ei voitu lähettää. Yritä uudelleen.",
+        "successTitle": "Valitukset lähetetty",
+        "successDescription": "Ilmoitamme sinulle, kun toimikunta vastaa.",
+        "problemsTitle": "Tehtävät",
+        "selectAll": "Valitse kaikki ({count})",
+        "draftsTitle": "{count, plural, =1 {1 lähetettävä valitus} other {# lähetettävää valitusta}}",
+        "selectPrompt": "Aloita valitsemalla yllä yksi tai useampi tehtävä.",
+        "allAppealed": "Olet jo tehnyt valituksen kaikista käytettävissä olevista tehtävistä.",
+        "completedCount": "{completed}/{total} valmiina",
+        "completedProgress": "{completed}/{total} valitusta valmiina",
+        "cancel": "Peruuta",
+        "submitting": "Lähetetään...",
+        "submitCount": "{count, plural, =1 {Lähetä valitus} other {Lähetä # valitusta}}",
+        "yourAppeals": "Valituksesi",
+        "appealOther": "Tee valitus muista tehtävistä",
+        "submitAppeal": "Tee valitus",
+        "registeredTitle": "Valitus kirjattu",
+        "registeredDescription": "Valituksesi on kirjattu. Sen tiedot näkyvät tässä käsittelyn jälkeen.",
+        "expiredDescription": "Valitusten jättöaika on päättynyt.",
+        "discardTitle": "Hylätäänkö nämä valitusluonnokset?",
+        "discardDescription": "Tallentamattomat perustelusi menetetään, jos suljet tämän lomakkeen.",
+        "continueEditing": "Jatka muokkaamista",
+        "discard": "Hylkää"
     },
     "achievements": {
         "title": "Saavutukset",
@@ -1395,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Ensimmäiset askeleet",
+            "FIRST_UPSOLVE": "Toinen tuuli",
+            "FIRST_EDITORIAL_READ": "Opissa parhailta",
+            "FIRST_SIMULATION": "Kenraaliharjoitus",
             "SOLVE_10": "Alkuun pääsy",
             "SOLVE_50": "Tehtävämetsästäjä",
             "SOLVE_100": "Sadan klubi",
@@ -1427,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Tiedon rakentaja",
             "ARTICLE_AUTHOR_25": "Yhteisön tietäjä",
             "FIRST_EDITORIAL": "Tehtävän valaisija",
-            "EDITORIAL_AUTHOR_10": "Ratkaisuselostusten mentori"
+            "EDITORIAL_AUTHOR_10": "Ratkaisuselostusten mentori",
+            "THEORY_STREAK_7": "Teoriaviikko"
         },
         "descriptions": {
             "FIRST_SOLVE": "Ratkaise ensimmäinen tehtäväsi",
+            "FIRST_UPSOLVE": "Ratkaise kierroksen tehtävä kierroksen päätyttyä",
+            "FIRST_EDITORIAL_READ": "Lue ensimmäinen ratkaisuselostuksesi",
+            "FIRST_SIMULATION": "Suorita aiemman kierroksen simulaatio loppuun vähintään yhdellä lähetyksellä",
             "SOLVE_10": "Ratkaise 10 tehtävää",
             "SOLVE_50": "Ratkaise 50 tehtävää",
             "SOLVE_100": "Ratkaise 100 tehtävää",
@@ -1463,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Saa tekijämerkintä 10 julkaistuun artikkeliin",
             "ARTICLE_AUTHOR_25": "Saa tekijämerkintä 25 julkaistuun artikkeliin",
             "FIRST_EDITORIAL": "Saa tekijämerkintä ensimmäiseen julkaistuun tehtävän ratkaisuselostukseesi",
-            "EDITORIAL_AUTHOR_10": "Saa tekijämerkintä 10 julkaistuun tehtävien ratkaisuselostukseen"
+            "EDITORIAL_AUTHOR_10": "Saa tekijämerkintä 10 julkaistuun tehtävien ratkaisuselostukseen",
+            "THEORY_STREAK_7": "Tee päivittäinen teoriavisa 7 päivänä peräkkäin"
         },
         "categories": {
             "PROBLEM_SOLVING": "Tehtävien ratkaisu",
@@ -1524,7 +2121,13 @@
             "EXPERT": "Tasot 21-30: Perusteiden hallinta",
             "MASTER": "Tasot 31-40: Erinomaisuuden saavuttaminen",
             "LEGEND": "Tasot 41-50: Legendaarinen asema"
-        }
+        },
+        "levelTier": "Taso {level} • {tier}",
+        "totalXpValue": "XP yhteensä: {xp}",
+        "progressValue": "Edistyminen: {current} / {needed} XP",
+        "toNextLevel": "{percent} tasoon {level}",
+        "totalXpMaxLevel": "{xp} XP • Maksimitaso",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Suodattimet",
@@ -1555,7 +2158,33 @@
         "noResultsDescription": "Kokeile muuttaa suodattimia tai hakukyselyä",
         "resultsCount": "{count, plural, =0 {Ei tehtäviä} =1 {1 tehtävä} other {# tehtävää}}",
         "problemsCount": "{count, plural, =1 {tehtävä} other {tehtävää}}",
-        "applyingFilters": "Otetaan suodattimia käyttöön..."
+        "applyingFilters": "Otetaan suodattimia käyttöön...",
+        "status": "Tila",
+        "statusOptions": {
+            "all": "Kaikki tehtävät",
+            "solved": "Ratkaistut",
+            "improvable": "Parannettavissa",
+            "attempted": "Yritetyt, ei pisteitä",
+            "unattempted": "Ei yritetty"
+        },
+        "statusHint": "Ratkaistu tarkoittaa 100 pistettä. Parannettavissa: pisteesi ovat alle 100.",
+        "sources": "Lähde",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – paikallisvaihe",
+            "ONIA_COUNTY": "ONIA – maakuntavaihe",
+            "ONIA_NATIONAL": "ONIA – valtakunnallinen vaihe",
+            "LOT": "Maajoukkue (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Järjestys",
+        "sortOptions": {
+            "recommended": "Suositellut",
+            "easiest": "Helpoimmat",
+            "mostSolved": "Eniten ratkaistut",
+            "newest": "Uusimmat",
+            "unattempted": "Yrittämättömät ensin"
+        },
+        "skillTags": "Taidot"
     },
     "requiredFields": {
         "title": "Pakollisia tietoja puuttuu",
@@ -1577,11 +2206,1853 @@
             "schoolTeacher": "Koordinoiva opettaja"
         },
         "selectInstitution": "Valitse instituutti",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Tarkistetaan pakollisia tietoja...",
+        "loadErrorTitle": "Pakollisia tietoja ei voitu tarkistaa",
+        "loadErrorDescription": "Yritä uudelleen ennen kuin jatkat tässä kilpailussa.",
         "success": "Tiedot päivitetty onnistuneesti",
         "error": "Tietojen päivittäminen epäonnistui",
         "updateValues": "Päivitä pakolliset kentät"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Huijauksenesto",
+            "ariaLabel": "Tässä kilpailussa on käytössä huijauksenestovalvonta",
+            "tooltipTitle": "Huijauksenesto käytössä",
+            "tooltipDescription": "Tämä kilpailu edellyttää MLCompete Companion -sovellusta, joka valvoo selaimen toimintaa ja käynnissä olevia prosesseja osallistumisen aikana."
+        },
+        "indicator": {
+            "title": "Huijauksenestovalvonta",
+            "description": "Tämä kilpailu käyttää huijauksenestovalvontaa reilun pelin varmistamiseksi. Osallistujien on asennettava MLCompete Companion -sovellus ja pidettävä se käynnissä.",
+            "requirements": "Vaatimukset",
+            "requirementsList": {
+                "companionApp": "Asenna MLCompete Companion -sovellus",
+                "keepRunning": "Pidä sovellus käynnissä kilpailun ajan",
+                "consent": "Anna suostumus toiminnan valvontaan"
+            },
+            "monitoringScope": "Valvonnan laajuus",
+            "monitoringScopeList": {
+                "browserUrls": "Selaimen aktiiviset URL-osoitteet (verrataan sallittujen luetteloon)",
+                "processes": "Käynnissä olevat prosessit (verrataan estettyjen luetteloon)",
+                "heartbeat": "Yhteyden tila (säännöllinen elossaolosignaali)"
+            },
+            "privacyNote": "Tietosuojahuomautus: vain URL-osoitteet ja prosessien nimet kerätään. Sivujen sisältöä, näppäinpainalluksia tai kuvakaappauksia ei tallenneta."
+        },
+        "rules": {
+            "title": "Huijauksenestosäännöt",
+            "description": "Tätä kilpailua suojaa MLCompeten huijauksenestojärjestelmä. Osallistumalla hyväksyt seuraavat ehdot:",
+            "rule1": "Sinun on asennettava MLCompete Companion -sovellus ja pidettävä se käynnissä koko kilpailun ajan",
+            "rule2": "Selaimesi toimintaa valvotaan sallittujen verkkosivustojen luetteloa vasten",
+            "rule3": "Käynnissä olevat prosessit tarkistetaan kiellettyjen sovellusten luetteloa vasten",
+            "rule4": "Rikkomukset voivat johtaa automaattiseen hylkäämiseen",
+            "rule5": "Uloskirjautuminen ja uudelleen sisäänkirjautuminen kilpailun aikana voi johtaa hylkäämiseen"
+        },
+        "installModal": {
+            "title": "Companion-huijauksenestosovellus vaaditaan",
+            "description": "Tämä kilpailu edellyttää MLCompete Companion -sovellusta reilun pelin varmistamiseksi. Asenna sovellus ja käynnistä se ennen liittymistä.",
+            "downloadSection": {
+                "title": "Lataa Companion-sovellus",
+                "description": "Valitse käyttöjärjestelmäsi ladataksesi asennusohjelman:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64-bittinen)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel ja Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64-bittinen)",
+                "downloadFor": "Lataa alustalle {platform}"
+            },
+            "installSteps": {
+                "title": "Asennusvaiheet",
+                "step1": "Lataa käyttöjärjestelmällesi sopiva asennusohjelma",
+                "step2": "Suorita asennusohjelma ja noudata näytön ohjeita",
+                "step3": "Käynnistä MLCompete Companion -sovellus",
+                "step4": "Kirjaudu sisään MLCompete-tunnuksillasi",
+                "step5": "Valitse tämä kilpailu luettelosta"
+            },
+            "dataCollection": {
+                "title": "Ilmoitus tietojen keräämisestä",
+                "description": "Companion-sovellus kerää kilpailun aikana seuraavia tietoja:",
+                "urls": "Selaimen aktiiviset URL-osoitteet (sallittujen verkkosivustojen tarkistamiseksi)",
+                "processes": "Käynnissä olevien prosessien nimet (kiellettyjen sovellusten havaitsemiseksi)",
+                "timestamps": "Toiminnan aikaleimat (rikkomusten seurantaa varten)",
+                "privacyNote": "EMME kerää: sivujen sisältöä, näppäinpainalluksia, kuvakaappauksia tai henkilökohtaisia tiedostoja."
+            },
+            "consent": {
+                "label": "Ymmärrän yllä kuvatun tietojen keräämisen ja hyväksyn sen",
+                "privacyLink": "Näytä tietosuojakäytäntö"
+            },
+            "buttons": {
+                "cancel": "Peruuta",
+                "confirm": "Olen asentanut ja yhdistänyt",
+                "connecting": "Tarkistetaan yhteyttä..."
+            },
+            "errors": {
+                "notConnected": "Companion-sovellusta ei havaittu. Varmista, että sovellus on käynnissä ja yhdistetty.",
+                "consentRequired": "Sinun on hyväksyttävä tietojen keräämisen ehdot jatkaaksesi."
+            },
+            "status": {
+                "connected": "Companion-sovellus yhdistetty",
+                "disconnected": "Companion-sovellusta ei ole yhdistetty",
+                "checking": "Tarkistetaan yhteyden tilaa..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Sinut on hylätty kilpailusta",
+            "description": "Osallistumisesi tähän kilpailuun on päätetty sääntörikkomuksen vuoksi.",
+            "competitionLabel": "Kilpailu",
+            "reasonLabel": "Syy",
+            "timestampLabel": "Hylkäyksen ajankohta",
+            "warningMessage": "Et voi enää käyttää tämän kilpailun tehtäviä etkä lähettää siihen ratkaisuja.",
+            "acknowledgeButton": "Ymmärrän",
+            "contactSupport": "Jos uskot tämän olevan virhe, ota yhteyttä kilpailun järjestäjiin."
+        },
+        "disqualification": {
+            "bannerTitle": "Sinut on hylätty",
+            "bannerDescription": "Sinut on hylätty tästä kilpailusta. Et voi lähettää ratkaisuja kilpailun ollessa käynnissä.",
+            "reason": "Syy",
+            "disqualifiedAt": "Hylkäyksen ajankohta",
+            "submissionBlocked": "Lähetykset on estetty, koska sinut on hylätty tästä kilpailusta."
+        },
+        "statusIndicator": {
+            "connected": "Yhdistetty",
+            "monitoring": "Valvonta käynnissä",
+            "interrupted": "Keskeytynyt",
+            "disconnected": "Ei yhteyttä",
+            "connectedTooltip": "Companion-sovellus on yhdistetty ja valmis valvontaan.",
+            "monitoringTooltip": "Companion-sovellus valvoo aktiivisesti toimintaasi kilpailun aikana.",
+            "interruptedTooltip": "Yhteys Companion-sovellukseen keskeytyi. Varmista, että sovellus on käynnissä.",
+            "disconnectedTooltip": "Companion-sovellusta ei ole yhdistetty. Käynnistä sovellus ja kirjaudu sisään."
+        },
+        "companionStatus": {
+            "checking": "Tarkistetaan yhteyden tilaa...",
+            "connected": "Companion-sovellus yhdistetty",
+            "connectedWithMode": "Companion-sovellus yhdistetty ({mode})",
+            "disconnected": "Companion-sovellusta ei ole yhdistetty",
+            "modeLabel": "Tila",
+            "modes": {
+                "PreJoin": "Ennen liittymistä",
+                "Active": "Aktiivinen valvonta",
+                "Inactive": "Ei aktiivinen"
+            },
+            "instructions": {
+                "title": "Yhdistä näin:",
+                "step1": "Lataa MLCompete Companion -sovellus",
+                "step2": "Käynnistä sovellus ja kirjaudu sisään",
+                "step3": "Valitse tämä kilpailu sovelluksessa",
+                "refresh": "Tarkista yhteys",
+                "checking": "Tarkistetaan...",
+                "download": "Lataa sovellus"
+            }
+        },
+        "connectionGate": {
+            "checking": "Tarkistetaan yhteyttä Companion-sovellukseen...",
+            "retry": "Yritä uudelleen",
+            "connected": "Companion-sovellus yhdistetty",
+            "notConnected": {
+                "title": "Companion-sovellus vaaditaan",
+                "description": "Tämä kilpailu edellyttää, että MLCompete Companion -sovellus on käynnissä. Käynnistä sovellus ja kirjaudu sisään päästäksesi kilpailun sisältöön.",
+                "steps": {
+                    "title": "Jatka näin:",
+                    "step1": "Lataa ja asenna MLCompete Companion -sovellus",
+                    "step2": "Käynnistä sovellus ja kirjaudu sisään tililläsi",
+                    "step3": "Valitse tämä kilpailu sovelluksessa"
+                },
+                "checkAgain": "Tarkista yhteys",
+                "download": "Lataa sovellus",
+                "startSetup": "Aloita määritys"
+            },
+            "interrupted": {
+                "title": "Yhteys keskeytyi",
+                "description": "Yhteys Companion-sovellukseesi katkesi. Varmista, että sovellus on käynnissä, jotta sinua ei hylätä.",
+                "lastSeen": "Viimeisin signaali: {seconds} sekuntia sitten",
+                "checkNow": "Tarkista nyt"
+            }
+        },
+        "onboardingGate": {
+            "title": "Suojatun selaimen määritys vaaditaan",
+            "sebTitle": "Safe Exam Browserin määritys",
+            "description": "Suorita seuraavat vaiheet liittyäksesi kilpailuun {competitionName}.",
+            "sebDescription": "Tämä kilpailu edellyttää Safe Exam Browseria (SEB) – suojattua selainta, joka estää pääsyn muihin sovelluksiin kokeen aikana. Aloita noudattamalla alla olevia vaiheita.",
+            "setupOnlyTitle": "Viimeistele suojatun selaimen määritys",
+            "setupOnlyDescription": "Sinut on lisätty kilpailuun {competitionName}. Suorita seuraavat vaiheet määrittääksesi Safe Exam Browserin ja päästäksesi kilpailun tehtäviin.",
+            "cancelButton": "Peruuta",
+            "loading": "Tarkistetaan määrityksen tilaa...",
+            "errorLoading": "Määrityksesi tilaa ei voitu tarkistaa. Yritä uudelleen.",
+            "retry": "Yritä uudelleen",
+            "stepIndicator": {
+                "ariaLabel": "Määrityksen edistyminen",
+                "stepComplete": "{step} - Suoritettu",
+                "stepActive": "{step} - Nykyinen vaihe",
+                "stepPending": "{step} - Odottaa"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Lataa Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) on ilmainen, suojattu selain, jota käytetään verkkokokeissa. Lataa ja asenna se laitteellesi.",
+                    "downloadFor": "Lataa alustalle {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64-bittinen)",
+                        "macos": "macOS 11 Big Sur tai uudempi",
+                        "ios": "iOS/iPadOS 12 tai uudempi"
+                    },
+                    "noLinux": "Safe Exam Browser ei ole saatavilla Linuxille. Käytä osallistumiseen Windows-, macOS- tai iOS-laitetta.",
+                    "confirmButton": "Olen asentanut SEB:n",
+                    "learnMore": "Lue lisää Safe Exam Browserista"
+                },
+                "install": {
+                    "title": "Asenna ja käynnistä",
+                    "description": "Asenna Safe Exam Browser laitteellesi ja varmista, että se käynnistyy oikein.",
+                    "confirmButton": "Olen asentanut ja käynnistänyt SEB:n",
+                    "step1": "Avaa ladattu asennustiedosto",
+                    "step2": "Suorita asennus loppuun noudattamalla näytön ohjeita",
+                    "step3": "Käynnistä Safe Exam Browser kerran varmistaaksesi, että se toimii"
+                },
+                "sebConfig": {
+                    "title": "Lataa kilpailun määritystiedosto",
+                    "description": "Lataa määritystiedosto, joka yhdistää Safe Exam Browserin tähän kilpailuun.",
+                    "downloadButton": "Lataa SEB-määritystiedosto",
+                    "instructions": "Kaksoisnapsauta latauksen jälkeen .seb-tiedostoa. Safe Exam Browser avautuu automaattisesti tämän kilpailun oikeilla asetuksilla.",
+                    "confirmButton": "Olen avannut määritystiedoston"
+                },
+                "consent": {
+                    "title": "Hyväksy ja liity",
+                    "description": "Tutustu koeolosuhteisiin ja vahvista liittyminen kilpailuun.",
+                    "sebWarningTitle": "Tärkeää – lue huolellisesti",
+                    "sebWarning1": "Kun aloitat, Safe Exam Browser lukitsee näyttösi kilpailusivulle. Et voi vaihtaa muihin sovelluksiin.",
+                    "sebWarning2": "Safe Exam Browserin sulkeminen tai siitä poistuminen kilpailun aikana johtaa automaattiseen hylkäämiseen.",
+                    "sebWarning3": "Varmista ennen aloittamista, että internetyhteytesi on vakaa.",
+                    "sebCheckboxLabel": "Ymmärrän, että Safe Exam Browserista poistuminen kilpailun aikana johtaa hylkäämiseeni, ja suostun osallistumaan näillä ehdoilla",
+                    "privacyLink": "Näytä tietosuojakäytäntö",
+                    "joinButton": "Liity kilpailuun",
+                    "joining": "Liitytään...",
+                    "completeSetupButton": "Viimeistele määritys",
+                    "completing": "Viimeistellään..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Sinun on hyväksyttävä koeolosuhteet jatkaaksesi.",
+                "joinFailed": "Kilpailuun liittyminen epäonnistui. Yritä uudelleen."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Tarkistetaan huijauksenestotilaa...",
+            "onboardingRequired": {
+                "title": "Huijauksenestomääritys vaaditaan",
+                "description": "Sinun on viimeisteltävä huijauksenestomääritys ennen kuin pääset kilpailun {competitionName} tehtäviin.",
+                "startButton": "Aloita määritys"
+            },
+            "connectionLost": {
+                "title": "Yhteys katkesi",
+                "description": "Yhteys Companion-sovellukseesi katkesi. Varmista, että sovellus on käynnissä, jotta sinua ei hylätä.",
+                "lastSeen": "Viimeisin signaali: {seconds} sekuntia sitten",
+                "reconnect": "Tarkista yhteys"
+            }
+        },
+        "setupRequired": {
+            "title": "Määritys vaaditaan",
+            "description": "Sinut on lisätty tähän kilpailuun, mutta sinun on viimeisteltävä huijauksenestomääritys ennen kuin pääset tehtäviin.",
+            "completeSetup": "Viimeistele määritys"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "SEB vaaditaan",
+            "ariaLabel": "Tämä kilpailu edellyttää Safe Exam Browseria",
+            "tooltipTitle": "Safe Exam Browser vaaditaan",
+            "tooltipDescription": "Sinun on käytettävä Safe Exam Browseria osallistuaksesi tähän kilpailuun."
+        },
+        "download": {
+            "title": "Safe Exam Browser vaaditaan",
+            "description": "Tämä kilpailu edellyttää Safe Exam Browseria (SEB) turvallista osallistumista varten.",
+            "whatIsSeb": "SEB on suojattu selain, joka estää pääsyn muihin sovelluksiin kilpailun aikana.",
+            "downloadConfig": "Lataa SEB-määritys",
+            "downloadConfigDescription": "Lataa tämä tiedosto ja avaa se SEB:llä aloittaaksesi kilpailun.",
+            "installers": {
+                "title": "Asenna Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Näin osallistut",
+                "step1": "Asenna Safe Exam Browser alustallesi",
+                "step2": "Lataa kilpailun määritystiedosto alta",
+                "step3": "Avaa .seb-tiedosto käynnistääksesi SEB:n kioskitilassa",
+                "step4": "Kirjaudu sisään ja suorita kilpailu"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Internet-rajoitukset",
+        "description": "Kilpailuun {competitionName} liittyminen ottaa laitteellasi käyttöön internet-rajoitukset:",
+        "restrictions": {
+            "title": "Rajoitettu internetyhteys",
+            "description": "Internetyhteytesi rajoitetaan vain sallittujen luetteloon kuuluviin verkkosivustoihin. Tämä varmistaa reilun kilpailun estämällä pääsyn luvattomiin resursseihin."
+        },
+        "blockedCategories": {
+            "title": "Estetyt verkkosivustoluokat",
+            "item1": "Sosiaalinen media ja viestintäalustat",
+            "item2": "Tekoälyavustajat ja koodin generointityökalut",
+            "item3": "Kaikki muut sallittujen luetteloon kuulumattomat verkkosivustot"
+        },
+        "automaticRemoval": {
+            "title": "Automaattinen poisto",
+            "description": "Nämä rajoitukset poistetaan automaattisesti, kun kilpailu päättyy tai kun poistut kilpailusta. Normaali internetyhteytesi palautetaan."
+        },
+        "cancel": "Peruuta",
+        "acceptAndJoin": "Hyväksy ja liity"
+    },
+    "problemProposals": {
+        "eyebrow": "Tehtäväpaja",
+        "title": "Muuta vahva idea seuraavaksi haasteeksi",
+        "description": "Rakenna kokonainen tehtäväehdotus, testaa sen arvioija eristetyssä validointiajossa ja lähetä yksi tarkistettu paketti alustan tiimille.",
+        "newProposal": "Uusi tehtäväehdotus",
+        "evaluatorGuide": "Arvioijaopas",
+        "untitled": "Nimetön tehtävä",
+        "noSummary": "Lisää lyhyt tiivistelmä, joka selittää haasteen.",
+        "updated": "Päivitetty {date}",
+        "stats": {
+            "total": "Yhteensä",
+            "inReview": "Tarkistuksessa",
+            "needsWork": "Vaatii muutoksia"
+        },
+        "safety": {
+            "title": "Yksityinen, kunnes ylläpitäjä hyväksyy sen",
+            "description": "Oikeat vastaukset, arvioijan koodi ja validointilähetykset ovat vain tarkastajien nähtävissä. Hyväksyntä tuo tehtäväluonnoksen hallintapaneeliin eikä koskaan julkaise sitä automaattisesti."
+        },
+        "library": {
+            "title": "Ehdotuksesi",
+            "description": "Jatka luonnosta, suorita validointi tai vastaa tarkastajien palautteeseen."
+        },
+        "empty": {
+            "title": "Ensimmäinen tehtäväsi voi alkaa tästä",
+            "description": "Kokoa yhteen idea, tehtävänanto, tiedostot, arvioija ja pisteytysmalli. Voit tallentaa yksityisen luonnoksen ennen kuin kaikki on valmista.",
+            "action": "Aloita ehdotus"
+        },
+        "readiness": {
+            "label": "Ehdotuksen valmiusaste"
+        },
+        "difficulty": {
+            "EASY": "Helppo",
+            "MEDIUM": "Keskitaso",
+            "HARD": "Vaikea"
+        },
+        "status": {
+            "DRAFT": "Luonnos",
+            "PENDING": "Tarkistuksessa",
+            "CHANGES_REQUESTED": "Muutoksia pyydetty",
+            "APPROVED": "Hyväksytty · julkaisu odottaa",
+            "REJECTED": "Ei hyväksytty"
+        },
+        "pagination": {
+            "label": "Tehtäväehdotusten sivut",
+            "previous": "Edellinen sivu",
+            "next": "Seuraava sivu",
+            "page": "Sivu {page}/{pages}"
+        },
+        "access": {
+            "title": "Tehtäväehdotukset eivät ole käytettävissä tällä tilillä",
+            "description": "Tililläsi ei ole vielä pääsyä osallistujien ehdotustyötilaan."
+        },
+        "error": {
+            "title": "Tehtäväehdotuksiasi ei voitu ladata",
+            "description": "Ehdotustyötila ei ole tilapäisesti käytettävissä. Yritä uudelleen.",
+            "retry": "Yritä uudelleen"
+        },
+        "steps": {
+            "label": "Tehtäväehdotuksen vaiheet",
+            "idea": {
+                "short": "Idea",
+                "title": "Määrittele haaste",
+                "description": "Anna tarkastajille lyhin mahdollinen täsmällinen kuva siitä, mitä osallistujat oppivat ja tuottavat."
+            },
+            "statement": {
+                "short": "Tehtävänanto",
+                "title": "Kirjoita tehtävänanto osallistujille",
+                "description": "Selitä tehtävä, data, odotettu tuloste, rajoitukset ja esimerkit. Markdownia, taulukoita, kaavoja ja koodilohkoja tuetaan."
+            },
+            "files": {
+                "short": "Tiedostot",
+                "title": "Kokoa tarkistuspaketti",
+                "description": "Jokaisella tiedostolla on kiinteä rooli ja näkyvyys. Yksityisiä arviointiaineistoja ei koskaan näytetä osallistujille."
+            },
+            "evaluator": {
+                "short": "Arvioija",
+                "title": "Validoi arvioijan rajapinta",
+                "description": "Aja arvioija esimerkkilähetyksesi ja oikeiden vastausten avulla ennen kuin pyydät ylläpitäjää tarkistamaan sen."
+            },
+            "scoring": {
+                "short": "Pisteytys",
+                "title": "Tee pisteytyksestä ymmärrettävä",
+                "description": "Nimeä jokainen osatehtävä ja mittari täsmälleen niin kuin osallistujien pitää nähdä ne arviointituloksissa."
+            },
+            "review": {
+                "short": "Tarkistus",
+                "title": "Lähetä yksi kokonainen, turvallinen paketti",
+                "description": "Ratkaise jokainen valmiustarkistus, lisää tarkastajille hyödyllistä taustatietoa ja lähetä sitten nykyinen versio."
+            }
+        },
+        "editor": {
+            "back": "Takaisin ehdotuksiini",
+            "newEyebrow": "Uusi tehtäväluonnos",
+            "editEyebrow": "Tehtäväehdotuksen muokkaus",
+            "saving": "Tallennetaan...",
+            "autosavePending": "Automaattinen tallennus odottaa",
+            "savedLocally": "Palautettu paikallisesti",
+            "saved": "Kaikki muutokset tallennettu",
+            "save": "Tallenna luonnos",
+            "previous": "Edellinen",
+            "next": "Tallenna ja jatka",
+            "submit": "Lähetä tarkistettavaksi",
+            "resubmit": "Lähetä muutokset uudelleen",
+            "cancelReview": "Peruuta tarkistus",
+            "inReview": "Tarkistus käynnissä",
+            "approved": "Hyväksytty · julkaisu odottaa",
+            "reviewLockedTitle": "Tarkastajat tarkistavat tätä versiota.",
+            "reviewLockedDescription": "Ehdotus on vain luku -tilassa, kun se on jonossa. Peruuta tarkistus, jos sinun on muokattava sitä uudelleen."
+        },
+        "fields": {
+            "title": {
+                "label": "Tehtävän otsikko",
+                "placeholder": "Mieleenpainuva, täsmällinen haasteen otsikko"
+            },
+            "summary": {
+                "label": "Lyhyt tiivistelmä",
+                "placeholder": "Mitä osallistujien on rakennettava, ja mikä tekee haasteesta hyödyllisen?",
+                "help": "Tästä tulee tehtäväkokoelman helposti silmäiltävä kuvaus."
+            },
+            "difficulty": {
+                "label": "Arvioitu vaikeustaso"
+            },
+            "evaluationType": {
+                "label": "Lähetysmuoto",
+                "help": "Valitse muoto, jossa arvioija vastaanottaa osallistujien lähetykset."
+            },
+            "statement": {
+                "label": "Tehtävänanto",
+                "placeholder": "Aloita tavoitteesta ja kuvaa sitten data, tuloste, rajoitukset ja esimerkit...",
+                "help": "Pidä tehtävänanto itsenäisenä. Valinnaisia ladattavia liitteitä hallitaan Tiedostot-osiossa; älä koskaan liitä tähän väliaikaisia lähetys- tai latausosoitteita.",
+                "characters": "{count} merkkiä"
+            },
+            "author": {
+                "title": "Julkinen tekijämerkintä",
+                "help": "Etu- ja sukunimi näytetään täsmälleen tässä muodossa, jos ehdotus hyväksytään. Voit merkitä tekijäksi tehtävän alkuperäisen laatijan.",
+                "firstName": "Etunimi",
+                "lastName": "Sukunimi",
+                "noEmail": "Tekijän nimi on julkinen. Käytä nimeä, älä sähköpostiosoitetta."
+            },
+            "categories": {
+                "label": "Kategoriat",
+                "help": "Valitse aiheet, joiden avulla osallistujat löytävät tehtävän. Voit valita enintään 20."
+            },
+            "metricPreference": {
+                "label": "Järjestysperuste",
+                "help": "Tämä määrää, miten yhtä suuret tai kilpailevat mittariarvot järjestetään tulostaulukoissa."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Suurempi mittariarvo on parempi",
+            "SMALLER_IS_BETTER": "Pienempi mittariarvo on parempi",
+            "FASTER_SUBMISSION_IS_BETTER": "Aiempi lähetys ratkaisee tasatilanteet"
+        },
+        "files": {
+            "privacyNotice": "Vain tarkastajille merkityt tiedostot toimitetaan yksityisen, vanhenevan käyttöoikeuden kautta. Älä sisällytä mihinkään ladattavaan tiedostoon salasanoja, käyttötunnisteita, henkilötietoja tai kolmansien osapuolten salaisuuksia.",
+            "reviewersOnly": "Vain tarkastajille",
+            "publicAfterApproval": "Julkinen hyväksynnän jälkeen",
+            "maxSize": "Enintään {size}",
+            "choose": "Valitse tiedosto",
+            "uploading": "Valmistellaan suojattua latausta...",
+            "hashing": "Tarkistetaan tiedostoa {percent}%",
+            "missing": "Tiedostoa ei ole vielä ladattu.",
+            "tooLarge": "Tämä tiedosto ylittää kokorajan {size}.",
+            "open": "Avaa {name}",
+            "delete": "Poista {name}",
+            "statementImages": "Liitetiedostot ovat vain ladattavia liitteitä. Älä koskaan liitä niiden väliaikaisia lähetys- tai latausosoitteita tehtävänantoon.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Osallistujien aineisto",
+                    "description": "Aineisto tai aloitusarkisto, jonka osallistujat saavat, kun tehtävä julkaistaan."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Oikeat vastaukset (ground truth)",
+                    "description": "Arvioijan käyttämät yksityiset odotetut arvot. Lataa CSV-, TXT-, JSON- tai ZIP-tiedosto osallistujien lähetysmuodosta riippumatta."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Mukautettu arvioija",
+                    "description": "Python-tiedosto, joka toteuttaa arvioijan nykyisen rajapinnan."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Esimerkkilähetys",
+                    "description": "Yksityinen validointiesimerkki, jonka on vastattava valittua lähetysmuotoa. Se poistetaan automaattisesti tarkistuksen jälkeen, eikä sitä koskaan julkaista."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Colab-perusratkaisu",
+                    "description": "Python-tiedosto solution.py, jossa on funktio main(dataset_path, output_path), joka kouluttaa yksinkertaisen mallin ja kirjoittaa lähetystiedoston (esimerkiksi submission.csv). Hyväksynnän jälkeen siitä tulee aloituskoodi jokaisen osallistujan Colab-muistikirjaan."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Referenssilähetys (valinnainen)",
+                    "description": "Valinnainen yksityinen, tunnetusti oikea tuloste, jonka avulla tarkastajat voivat varmistaa pisteet ja arvioijan toiminnan toisella tavalla."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Liitetiedosto",
+                    "description": "Valinnaisia ladattavia kaavioita, dokumentaatiota, lisenssejä tai muita liitteitä. Niitä ei upoteta tehtävänantoon automaattisesti."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Nykyisen rajapinnan mukainen arvioija ajetaan eristetyssä työtilassa {seconds} sekunnin kokonaisaikarajalla.",
+            "openGuide": "Avaa koko opas",
+            "validationTitle": "Arvioijan validointi",
+            "validationDescription": "Alusta tarkistaa tuonnit, tiedostojen yhteensopivuuden, palautusarvot, osatehtävät, aikarajat ja referenssiajon julkaisematta mitään aineistoa.",
+            "run": "Suorita validointi",
+            "retry": "Yritä validointia uudelleen",
+            "running": "Validointi käynnissä",
+            "staleGuidance": "Tämä pyyntö ylitti validoinnin aikarajan tai ei enää vastaa tallennettuja tiedostoja. Aloita uusi validointiajo.",
+            "requiredFiles": "Pakolliset ajoa varten",
+            "addFiles": "Siirry tiedostoihin"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Ei vielä validoitu",
+            "QUEUED": "Jonossa",
+            "RUNNING": "Käynnissä",
+            "PASSED": "Validointi onnistui",
+            "FAILED": "Validointi epäonnistui",
+            "STALE": "Validointi on vanhentunut"
+        },
+        "scoring": {
+            "subtasksTitle": "Osatehtävät ja mittarit",
+            "subtasksDescription": "Funktioiden nimet ovat edelleen subtask1, subtask2 ja niin edelleen. Nämä nimikkeet selittävät niiden tulokset.",
+            "addSubtask": "Lisää osatehtävä",
+            "defaultSubtask": "Osatehtävä {number}",
+            "name": "Osatehtävän nimi",
+            "metric": "Mittarin nimike",
+            "metricPlaceholder": "Tarkkuus, MAE, F1...",
+            "removeSubtask": "Poista osatehtävä {number}"
+        },
+        "review": {
+            "feedbackTitle": "Tarkastajan palaute",
+            "cancelChangesTitle": "Suljetaanko tämä tarkistuspyyntö?",
+            "cancelChangesDescription": "Ehdotuksesi ja tiedostosi säilyvät, ehdotus palaa tavalliseksi luonnokseksi ja poistuu aktiivisesta tarkistusjonosta.",
+            "cancelChangesAction": "Peruuta tarkistuspyyntö",
+            "checklistTitle": "Valmiuden tarkistuslista",
+            "complete": "Valmis",
+            "incomplete": "Kesken",
+            "status": "Nykyinen valmiusaste",
+            "ready": "Tämän version voi lähettää.",
+            "notReady": "Suorita jäljellä olevat vaiheet ennen lähettämistä.",
+            "noteLabel": "Huomautus tarkastajille (valinnainen)",
+            "notePlaceholder": "Selitä epätavalliset tiedostomuodot, arvioijaa koskevat ratkaisut tai kaikki, mitä tarkastajien kannattaa testata huolellisesti...",
+            "noteHelp": "Älä liitä tunnistetietoja tai yksityisiä linkkejä. Tarkastajat saavat jo valvotun pääsyn yksityisiin aineistoihin.",
+            "deleteDraftTitle": "Poista tämä käyttämätön luonnos",
+            "deleteDraftDescription": "Käytettävissä vain, jos ehdotusta ei ole koskaan lähetetty. Luonnosta ja sen ladattuja tiedostoja ei voi palauttaa.",
+            "deleteDraftAction": "Poista luonnos",
+            "deleteConfirmTitle": "Poistetaanko tämä tehtäväluonnos pysyvästi?",
+            "deleteConfirmDescription": "Tämä poistaa ehdotuksen ja ajastaa kaikki ladatut tiedostot turvallisesti poistettaviksi. Toimintoa ei voi kumota.",
+            "deleteConfirmCancel": "Säilytä luonnos",
+            "deleteConfirmAction": "Poista pysyvästi",
+            "acceptedTitle": "Hyväksytty tehtäväkokoelmaan",
+            "publicationPending": "Ylläpitäjällä on nyt valmisteltavanaan piilotettu tehtäväluonnos. Se tulee osallistujien saataville vasta erillisen julkaisuvaiheen jälkeen; sinun ei tarvitse tehdä mitään.",
+            "checks": {
+                "idea": {
+                    "title": "Selkeä idea",
+                    "description": "Otsikko ja tiivistelmä selittävät osallistujien tehtävän."
+                },
+                "statement": {
+                    "title": "Täydellinen tehtävänanto",
+                    "description": "Osallistujille tarkoitettu kuvaus on riittävän yksityiskohtainen tehtävän ratkaisemiseksi."
+                },
+                "files": {
+                    "title": "Pakolliset tiedostot",
+                    "description": "Aineisto, oikeat vastaukset, arvioija ja esimerkkilähetys ovat mukana. Referenssilähetys on valinnainen."
+                },
+                "evaluator": {
+                    "title": "Ajantasainen validointi",
+                    "description": "Viimeisin tallennettu versio läpäisi arvioijan eristetyn validoinnin."
+                },
+                "scoring": {
+                    "title": "Pisteytyksen nimikkeet",
+                    "description": "Jokaisella osatehtävällä on näkyvä nimi ja mittari."
+                }
+            }
+        },
+        "validation": {
+            "title": "Lisää otsikko, jossa on vähintään 3 merkkiä.",
+            "summary": "Lisää lyhyt tiivistelmä, jossa on vähintään 20 merkkiä.",
+            "statement": "Kirjoita tehtävänantoon vähintään 80 merkkiä.",
+            "authorFirstName": "Lisää tekijän etunimi.",
+            "authorLastName": "Lisää tekijän sukunimi.",
+            "notReady": "Suorita kaikki valmiustarkistukset ennen tämän version lähettämistä."
+        },
+        "errors": {
+            "save": "Tehtäväluonnosta ei voitu tallentaa.",
+            "upload": "Tiedostoa ei voitu ladata.",
+            "deleteAsset": "Tiedostoa ei voitu poistaa.",
+            "deleteProposal": "Tehtäväluonnosta ei voitu poistaa.",
+            "validation": "Arvioijan validointia ei voitu käynnistää.",
+            "action": "Tarkistuspyyntöä ei voitu päivittää.",
+            "editorParse": "Visuaalinen editori ei pystynyt lukemaan osaa tästä Markdownista. Vaihda Markdown-tilaan, niin voit korjata sen menettämättä lähdetekstiä.",
+            "conflict": "Ehdotuksesta on olemassa uudempi versio. Lataa se uudelleen ennen kuin jatkat, jotta mitään työtä ei kirjoiteta päälle.",
+            "forbidden": "Sinulla ei ole enää oikeutta muokata tätä ehdotusta.",
+            "pendingLimit": "Sinulla on jo enimmäismäärä ehdotuksia odottamassa tarkistusta. Odota päätöstä tai peruuta yksi pyyntö.",
+            "reload": "Lataa uusin versio"
+        },
+        "toasts": {
+            "saved": "Tehtäväluonnos tallennettu",
+            "fileUploaded": "Tiedosto ladattu turvallisesti",
+            "validationStarted": "Arvioijan validointi käynnistetty",
+            "submitted": "Ehdotus lähetetty tarkistettavaksi",
+            "cancelled": "Tarkistuspyyntö peruutettu",
+            "deleted": "Tehtäväluonnos poistettu"
+        },
+        "guide": {
+            "back": "Takaisin tehtäväehdotuksiin",
+            "eyebrow": "Arvioijan rajapinta v{version}",
+            "title": "Kirjoita arvioija, johon tarkastajat voivat luottaa",
+            "description": "Käytä julkaistua funktiorajapintaa ja minimaalista, determinististä toteutusta. Validointiajo tarkistaa yhteensopivuuden samassa rajoitetussa ympäristössä, jota käytetään tarkistuksen aikana.",
+            "contract": {
+                "title": "Pakollinen Python-rajapinta",
+                "hash": "Rajapinnan sormenjälki",
+                "entrypoint": "Pääfunktio",
+                "returns": "Palautusarvo",
+                "subtasks": "Valinnaiset osatehtävät",
+                "routing": "Manuaalisen reitityksen lippu",
+                "signatures": "Kaikki tuetut syötekombinaatiot",
+                "signatureCase": "{number}. Lähetys: {submission}; oikeat vastaukset: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "dataframe CSV-, TXT-, JSON-, NPY- tai NPZ-tiedostosta",
+                    "ZIP": "purettu ZIP-hakemisto"
+                }
+            },
+            "template": {
+                "title": "Aloituspohja",
+                "copy": "Kopioi pohja",
+                "copied": "Kopioitu"
+            },
+            "files": {
+                "title": "Rakenna toistettava testipaketti",
+                "optional": "Valinnainen",
+                "localTest": "Paikallisen testauksen komento",
+                "dataset": {
+                    "title": "Osallistujien aineisto",
+                    "description": "Lataa täsmälleen se julkinen aineisto tai aloitusarkisto, jonka osallistujat tarvitsevat tehtävän ratkaisemiseen."
+                },
+                "evaluator": {
+                    "title": "Arvioijan skripti",
+                    "description": "Toimita evaluator.py, jossa on jokin neljästä tuetusta signatuurista ja vaadittu neljän arvon palautusmuoto."
+                },
+                "groundTruth": {
+                    "title": "Oikeat vastaukset (ground truth)",
+                    "description": "Käytä edustavia yksityisiä rivejä, joissa on täsmälleen arvioijan odottamat sarakkeet ja tyypit."
+                },
+                "sample": {
+                    "title": "Esimerkkilähetys",
+                    "description": "Toimita yksityinen, tunnetusti oikea testilähetys validointia varten. Se poistetaan automaattisesti tarkistuksen jälkeen, eikä sitä koskaan julkaista."
+                },
+                "reference": {
+                    "title": "Referenssilähetys",
+                    "description": "Voit halutessasi lisätä toisen yksityisen, tunnetusti oikean tulosteen, jonka pisteet osaat selittää. Se poistetaan automaattisesti tarkistuksen jälkeen."
+                }
+            },
+            "security": {
+                "title": "Arvioija on koodia, ei paikka salaisuuksille",
+                "description": "Validointi ajetaan ilman ulospäin suuntautuvaa verkkoyhteyttä ja tiukoin resurssirajoin. Pidä arviointi deterministisenä ja rajattuna annettuihin dataframeihin ja työtilaan."
+            },
+            "limits": {
+                "title": "Ajonaikaiset rajat",
+                "timeout": "Kokonaisaika",
+                "seconds": "{count} sekuntia",
+                "script": "Arvioijatiedosto"
+            },
+            "libraries": {
+                "title": "Käytettävissä olevat kirjastot"
+            },
+            "formats": {
+                "title": "Tuetut datamuodot"
+            },
+            "start": "Aloita tehtäväehdotus"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Jaa lisää tili- ja ilmoittautumistietoja järjestäjälle {organizer}",
+        "thirdPartyExplanation": "{organizer} on tämän kilpailun itsenäinen, ulkopuolinen järjestäjä. Jos annat suostumuksesi, MLCompete luovuttaa järjestäjälle seuraavat tiedot, sikäli kuin ne löytyvät tililtäsi tai kilpailuilmoittautumisestasi, ainoastaan siksi, että järjestäjä voi tarkistaa ja hallinnoida osallistumistasi tähän kilpailuun:",
+        "fields": {
+            "email": "Sähköpostiosoite",
+            "name": "Etu- ja sukunimi",
+            "grade": "Luokka-aste",
+            "institution": "Oppilaitos"
+        },
+        "publicIdentityNotice": "Julkinen näyttönimesi, käyttäjänimesi ja osallistumistilasi näkyvät järjestäjälle joka tapauksessa. Tämä valinta koskee vain yllä lueteltuja lisätietoja.",
+        "optionalAndReversible": "Tämä on vapaaehtoista eikä vaikuta liittymiseen. Voit muuttaa valintaa myöhemmin. Jakamisen poistaminen käytöstä lopettaa näiden lisätietojen näyttämisen järjestäjälle jatkossa, mutta se ei voi perua jo tapahtunutta pääsyä tietoihin. Jos paikallinen laki edellyttää, että vanhempi tai huoltaja hyväksyy tämän valinnan, kysy heiltä ennen suostumuksen antamista.",
+        "explicitConsent": "Annan nimenomaisen suostumukseni siihen, että MLCompete luovuttaa nämä tili- ja ilmoittautumistiedot järjestäjälle {organizer}.",
+        "settings": {
+            "title": "Tietojen jakaminen järjestäjälle",
+            "controlLabel": "Jaa tiedot",
+            "shared": "Jakaminen käytössä",
+            "notShared": "Ei jaettu",
+            "saving": "Tallennetaan…",
+            "error": "Valintaasi ei voitu tallentaa. Sitä ei ole muutettu."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Kilpailujen järjestäminen",
+            "title": "Järjestä kilpailu yhteisösi kanssa",
+            "description": "Pyydä maksutonta isännöintiä, valmistele tarkistetut tehtävät ja hallinnoi osallistujia yhdestä työtilasta.",
+            "newRequest": "Pyydä maksutonta isännöintiä",
+            "participants": "osallistujat",
+            "noDescription": "Ei vielä lyhyttä kuvausta.",
+            "updated": "Päivitetty {date}",
+            "managed": {
+                "title": "Hallinnoimasi kilpailut",
+                "description": "Hyväksytyt kilpailut, joiden tietoja, tehtäviä, kutsuja ja osallistujia hallinnoit.",
+                "emptyTitle": "Ei vielä hallinnoitavia kilpailuja",
+                "emptyDescription": "Hyväksytty isännöintipyyntö näkyy tässä."
+            },
+            "requests": {
+                "title": "Isännöintipyynnöt",
+                "description": "Luonnokset ja pyynnöt, joita MLCompete-tiimi parhaillaan tarkistaa.",
+                "emptyTitle": "Et ole pyytänyt kilpailua",
+                "emptyDescription": "Kuvaile tapahtuma ja sen aikataulu. Isännöinti MLCompetessa on maksutonta."
+            }
+        },
+        "pagination": {
+            "label": "Osion {section} sivut",
+            "page": "Sivu {page}/{pages}",
+            "previous": "Edellinen",
+            "next": "Seuraava"
+        },
+        "status": {
+            "DRAFT": "Luonnos",
+            "PENDING": "Tarkistuksessa",
+            "CHANGES_REQUESTED": "Muutoksia pyydetty",
+            "APPROVED": "Hyväksytty",
+            "REJECTED": "Ei hyväksytty",
+            "CANCELLED": "Peruttu"
+        },
+        "lifecycle": {
+            "UPCOMING": "Tulossa",
+            "ONGOING": "Käynnissä",
+            "ENDED": "Päättynyt"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Ensin kilpailu",
+                "short": "Tehtävät lisätään hyväksynnän jälkeen",
+                "description": "Pyydä kilpailua nyt. Hyväksynnän jälkeen lähetä kukin tehtävä tarkistettavaksi sen järjestäjätyötilasta."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Kilpailu tehtävineen",
+                "short": "Kilpailu ja tehtävät yhdessä",
+                "description": "Valmistele kilpailu ja vähintään yksi valmis tehtäväehdotus ennen pyynnön lähettämistä."
+            }
+        },
+        "requestEditor": {
+            "back": "Takaisin kilpailuihini",
+            "newEyebrow": "Uusi isännöintipyyntö",
+            "editEyebrow": "Isännöintipyyntö",
+            "untitled": "Nimetön kilpailu",
+            "feedback": "Tarkastajan palaute",
+            "format": {
+                "title": "Valitse, miten aloitat",
+                "description": "Voit pyytää pelkkää kilpailua tai sisällyttää tarkistetut tehtäväehdotukset alusta alkaen."
+            },
+            "details": {
+                "title": "Kilpailun tiedot"
+            },
+            "settings": {
+                "title": "Aikataulu ja asetukset"
+            },
+            "problems": {
+                "title": "Tehtävät",
+                "withProblems": "Vähintään yksi linkitetty tehtävä on lähetettävä tarkistettavaksi ennen kuin tämän isännöintipyynnön voi lähettää.",
+                "later": "Kun tämä pyyntö on hyväksytty, lisää ja lähetä tehtävät kilpailun työtilasta.",
+                "add": "Lisää tehtävä",
+                "untitled": "Nimetön tehtävä",
+                "empty": "Tehtäväehdotuksia ei ole vielä linkitetty."
+            },
+            "readiness": {
+                "title": "Valmis tarkistettavaksi",
+                "identity": "Nimi ja tiivistelmä",
+                "schedule": "Tuleva aikataulu, enintään 180 päivää",
+                "details": "Kuvaus ja säännöt",
+                "problem": "Yksi lähetetty tehtävä"
+            }
+        },
+        "fields": {
+            "name": "Kilpailun nimi",
+            "shortDescription": "Lyhyt kuvaus",
+            "description": "Täydellinen kuvaus",
+            "rules": "Säännöt",
+            "startTime": "Alkaa",
+            "endTime": "Päättyy",
+            "competitionType": "Pisteytystapa",
+            "access": "Pääsy",
+            "selectionLimit": "Valittavat lähetykset tehtävää kohden",
+            "commentsEnabled": "Ota keskustelu käyttöön",
+            "commentsEnabledHelp": "Osallistujat voivat käyttää kilpailun keskustelutoimintoja.",
+            "allowPublicQuestions": "Salli julkiset kysymykset",
+            "allowPublicQuestionsHelp": "Hyväksytyt kysymykset voivat näkyä kaikille osallistujille."
+        },
+        "competitionType": {
+            "CLASSIC": "Klassinen, lopulliset pisteet piilossa loppuun asti",
+            "CASUAL": "Rento, lopulliset pisteet näkyvät heti"
+        },
+        "access": {
+            "PRIVATE": "Vain kutsutut",
+            "PUBLIC": "Julkisesti löydettävissä"
+        },
+        "actions": {
+            "save": "Tallenna luonnos",
+            "saveChanges": "Tallenna muutokset",
+            "cancelReview": "Peruuta tarkistus",
+            "manageCompetition": "Hallinnoi kilpailua",
+            "resubmit": "Lähetä muutokset uudelleen",
+            "submit": "Lähetä tarkistettavaksi",
+            "createDraft": "Luo luonnos",
+            "delete": "Poista luonnos"
+        },
+        "deleteDialog": {
+            "title": "Poistetaanko tämä isännöintipyyntö?",
+            "description": "Luonnos poistetaan pysyvästi. Tätä ei voi kumota.",
+            "cancel": "Säilytä luonnos",
+            "confirm": "Poista"
+        },
+        "validation": {
+            "name": "Anna kilpailulle nimi, jossa on vähintään 3 merkkiä.",
+            "schedule": "Valitse kilpailun alkamis- ja päättymisajankohta.",
+            "problemRequired": "Lähetä ensin vähintään yksi linkitetty tehtäväehdotus.",
+            "notReady": "Täytä kilpailun pakolliset tiedot ennen tarkistusta."
+        },
+        "toasts": {
+            "saved": "Isännöintipyyntö tallennettu",
+            "cancelled": "Tarkistus peruutettu",
+            "submitted": "Isännöintipyyntö lähetetty",
+            "deleted": "Luonnos poistettu",
+            "competitionSaved": "Kilpailu päivitetty"
+        },
+        "errors": {
+            "conflict": "Tämä sivu on vanhentunut. Lataa se uudelleen ennen kuin teet uuden muutoksen.",
+            "save": "Isännöintipyyntöä ei voitu tallentaa.",
+            "action": "Tarkistuspyyntöä ei voitu päivittää.",
+            "delete": "Luonnosta ei voitu poistaa.",
+            "hasLibraryImports": "Tällä kierroksella on kirjastosta tuotuja tehtäviä, ja sellaisen kierroksen on pysyttävä yksityisenä. Niin kauan kuin kierros ei ole alkanut, voit poistaa tuodut tehtävät Tehtävät-sivulla ja tehdä kierroksesta sitten julkisen."
+        },
+        "clone": {
+            "action": "Monista",
+            "dialogTitle": "Monistetaanko ”{name}”?",
+            "dialogDescription": "Kopioon tulevat tekstit ja asetukset. Siihen eivät tule alkamis- ja päättymispäivät, tehtävät eivätkä osallistujat. Kopio on uusi pyyntö luonnoksena: se käy uudelleen läpi tarkistuksen ennen isännöintiä.",
+            "confirm": "Monista",
+            "cancel": "Peruuta",
+            "created": "Kopio luotiin luonnoksena. Valitse kierroksen päivämäärät.",
+            "errors": {
+                "limit": "Olet saavuttanut isännöintipyyntöjen enimmäismäärän. Poista luonnos, jota et enää tarvitse, tai yritä myöhemmin uudelleen.",
+                "generic": "Kopiota ei voitu luoda. Yritä uudelleen."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: kirjoitus ja esikatselu",
+            "write": "Kirjoita",
+            "preview": "Esikatselu",
+            "hint": "Muotoile teksti Markdownilla: otsikot (#), luettelot (-), **lihavoitu teksti**, linkit, taulukot, koodilohkot ja LaTeX-kaavat merkkien $…$ välissä. Skriptit ja tyylit poistetaan.",
+            "loading": "Luodaan esikatselua…",
+            "empty": "Et ole vielä kirjoittanut mitään esikatseltavaa.",
+            "blank": "Tästä tekstistä ei jää mitään näytettävää.",
+            "tooLong": "Esikatselu toimii enintään {max, number} merkin tekstille, ja tekstissä on {count, number} merkkiä. Tekstin voi silti tallentaa.",
+            "retry": "Yritä uudelleen",
+            "errors": {
+                "limit": "Pyysit liian monta esikatselua lyhyessä ajassa. Odota minuutti ja yritä sitten uudelleen.",
+                "generic": "Esikatselua ei voitu luoda. Yritä uudelleen."
+            }
+        },
+        "library": {
+            "title": "Tehtävät kirjastosta",
+            "description": "Lisää kierrokseesi julkisia harjoitustehtäviä. Jokainen tuonti on kopio: osallistujat ratkaisevat sen kierroksen sisällä, ja kirjaston tehtävä pysyy ennallaan.",
+            "privateNote": "Kierroksen, jolla on tuotuja tehtäviä, on pysyttävä yksityisenä: niin kauan kuin niitä on, kierrosta ei voi tehdä julkiseksi.",
+            "retry": "Yritä uudelleen",
+            "unavailable": {
+                "title": "Tuonti ei ole käytettävissä tällä kierroksella",
+                "general": "Tuonti kirjastosta toimii vain yksityisillä kierroksilla, jotka eivät ole vielä alkaneet.",
+                "public": "Tämä kierros on julkinen.",
+                "started": "Tämä kierros on jo alkanut.",
+                "notApproved": "Tämän kierroksen isännöintiä ei ole vielä hyväksytty."
+            },
+            "imported": {
+                "title": "Tuotu tälle kierrokselle",
+                "count": "{count}/{limit}",
+                "empty": "Et ole vielä tuonut tehtävää kirjastosta.",
+                "importedAt": "Tuotu {date}",
+                "remove": "Poista",
+                "removeLabel": "Poista tehtävä {title}",
+                "loadError": "Tuotuja tehtäviä ei voitu ladata."
+            },
+            "remove": {
+                "title": "Poistetaanko ”{title}” kierrokselta?",
+                "description": "Kierroksesi kopio poistetaan. Kirjaston tehtävä pysyy ennallaan, ja voit tuoda sen uudelleen niin kauan kuin kierros ei ole alkanut.",
+                "confirm": "Poista",
+                "cancel": "Säilytä tehtävä"
+            },
+            "search": {
+                "title": "Hae kirjastosta",
+                "label": "Tehtävän otsikko",
+                "placeholder": "esimerkiksi: luokittelu",
+                "submit": "Hae",
+                "loading": "Haetaan kirjastosta…",
+                "results": "{count, plural, =0 {Tehtäviä ei löytynyt} one {# tehtävä löytyi} other {# tehtävää löytyi}}",
+                "empty": "Mikään julkinen tehtävä ei vastaa hakua.",
+                "error": "Kirjastoa ei voitu ladata.",
+                "import": "Tuo",
+                "importLabel": "Tuo tehtävä {title}",
+                "alreadyImported": "Tuotu",
+                "alreadyImportedLabel": "Tuotu: {title}",
+                "opensInNewTab": "(avautuu uuteen välilehteen)"
+            },
+            "toasts": {
+                "imported": "Tehtävä tuotiin kierrokselle",
+                "removed": "Tehtävä poistettiin kierrokselta"
+            },
+            "errors": {
+                "notAllowed": "Tuonti ei ole enää mahdollista: kierroksen on oltava yksityinen, hyväksytty ja alkamaton.",
+                "duplicate": "Tämä tehtävä on jo tuotu tälle kierrokselle.",
+                "limit": "Olet saavuttanut kierroskohtaisen rajan: {limit, plural, one {# tuotu tehtävä} other {# tuotua tehtävää}}.",
+                "notFound": "Tämä tehtävä ei ole enää saatavilla kirjastossa.",
+                "import": "Tehtävää ei voitu tuoda. Yritä uudelleen.",
+                "removeNotAllowed": "Tätä tehtävää ei voi enää poistaa: tuodut tehtävät voi poistaa vain ennen kierroksen alkua.",
+                "remove": "Tehtävää ei voitu poistaa. Yritä uudelleen."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Luonnos",
+            "PENDING": "Tarkistuksessa",
+            "CHANGES_REQUESTED": "Muutoksia pyydetty",
+            "APPROVED": "Hyväksytty",
+            "REJECTED": "Ei hyväksytty"
+        },
+        "problemDifficulty": {
+            "EASY": "Helppo",
+            "MEDIUM": "Keskitaso",
+            "HARD": "Vaikea"
+        },
+        "problemEditor": {
+            "back": "Takaisin kilpailuun {competition}",
+            "scopeLabel": "Kilpailutehtävä",
+            "scopeDescription": "Tämä ehdotus kuuluu kilpailuun {competition}. Sitä koskee sama tekninen validointi ja tarkistus kuin kaikkia julkisia tehtäväehdotuksia.",
+            "submit": "Lähetä tehtävä tarkistettavaksi",
+            "approvedTitle": "Tehtävä hyväksytty",
+            "approvedDescription": "Tarkistettu tehtävä on linkitetty kilpailuun {competition}, ja se tulee saataville kilpailun aikataulun mukaisesti."
+        },
+        "publicCta": {
+            "title": "Haluatko järjestää oman kilpailun?",
+            "description": "Isännöinti on maksutonta. Ehdota tapahtumaa, lähetä tarkistetut tehtävät ja kutsu osallistujia järjestäjätyötilastasi.",
+            "action": "Järjestä kilpailu maksutta"
+        },
+        "organizer": {
+            "back": "Takaisin kilpailuihini",
+            "publicPage": "Avaa osallistujien sivu",
+            "eyebrow": "Järjestäjän työtila",
+            "stats": {
+                "status": "Tila",
+                "problems": "Tehtävät",
+                "participants": "Osallistujat"
+            },
+            "tabs": {
+                "label": "Kilpailun hallinta",
+                "overview": "Yleiskatsaus",
+                "details": "Tiedot",
+                "problems": "Tehtävät",
+                "participants": "Osallistujat"
+            },
+            "overview": {
+                "title": "Kilpailun yleiskatsaus",
+                "noDescription": "Lisää lyhyt kuvaus, jotta osallistujat ymmärtävät tapahtuman yhdellä silmäyksellä.",
+                "starts": "Alkaa",
+                "ends": "Päättyy",
+                "access": "Muoto",
+                "attention": "Pikakatsaus",
+                "pendingInvites": "Odottavat kutsut",
+                "problemProposals": "Tehtäväehdotukset",
+                "nextTitle": "Seuraavat toimet",
+                "actions": {
+                    "inviteTitle": "Kutsu osallistujia",
+                    "inviteDescription": "Etsi alustan käyttäjiä tai lähetä suojattu kutsu sähköpostitse.",
+                    "problemTitle": "Lähetä tehtävä",
+                    "problemDescription": "Rakenna aineisto ja arvioija ja lähetä tehtävä sitten tarkistukseen.",
+                    "detailsTitle": "Tarkista kilpailun tiedot",
+                    "detailsDescription": "Pidä aikataulu, säännöt ja näkyvyys ajan tasalla."
+                }
+            },
+            "details": {
+                "title": "Kilpailun tiedot",
+                "description": "Hallinnoi osallistujille näkyvää sisältöä ja asetuksia, joita on tällä hetkellä turvallista muuttaa.",
+                "permissionTitle": "Järjestäjän hallintaoikeudet",
+                "permissionDescription": "Käytettävissä olevat kentät riippuvat kilpailun nykyisestä vaiheesta. Muutokset on suojattu versiotarkistuksilla.",
+                "locked": "Näitä asetuksia ei voi enää muuttaa tässä kilpailun vaiheessa."
+            },
+            "problems": {
+                "title": "Kilpailun tehtävät",
+                "description": "Jokainen tehtävä pysyy linkitettynä tähän kilpailuun ja käy läpi teknisen validoinnin ja toimituksellisen tarkistuksen.",
+                "add": "Lisää tehtävä",
+                "emptyTitle": "Ei vielä tehtäviä",
+                "emptyDescription": "Aloita ehdotus, johon kuuluvat julkinen aineisto, arvioija, oikeat vastaukset ja esimerkkilähetys."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Kutsu osallistujia",
+                "description": "Kutsu olemassa oleva MLCompete-käyttäjä paljastamatta yksityisiä tilitietoja tai lähetä suojattu linkki sähköpostiosoitteeseen.",
+                "mode": {
+                    "PLATFORM_USER": "Alustan käyttäjä",
+                    "EMAIL": "Sähköpostiosoite"
+                },
+                "modeLabel": "Kutsun vastaanottaja",
+                "searchLabel": "Etsi käyttäjä",
+                "searchPlaceholder": "Hae käyttäjänimellä tai nimellä",
+                "clearUser": "Tyhjennä valittu käyttäjä",
+                "noUsers": "Saatavilla olevia käyttäjiä ei löytynyt.",
+                "emailLabel": "Osallistujan sähköposti",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "Vastaanottaja voi kirjautua sisään tai luoda tilin ennen kutsun hyväksymistä.",
+                "messageLabel": "Viesti (valinnainen)",
+                "messagePlaceholder": "Lisää osallistujalle hyödyllistä taustatietoa.",
+                "send": "Lähetä kutsu",
+                "locked": "Kutsut ovat käytettävissä vasta, kun isännöintipyyntö on hyväksytty, ja niin kauan kuin kilpailun osallistujia voi hallinnoida."
+            },
+            "pending": {
+                "title": "Kutsut",
+                "description": "Tarkista kaikki kutsut ja hallinnoi niitä, jotka odottavat vielä. Suojatut linkit vanhenevat seitsemän päivän kuluttua.",
+                "empty": "Kutsuja ei ole vielä.",
+                "resend": "Lähetä uudelleen",
+                "retryEmail": "Yritä sähköpostia uudelleen",
+                "revoke": "Peru",
+                "deliveryLabel": "Sähköpostin toimitus",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "Sähköposti jonossa",
+                    "SENT": "Sähköposti lähetetty",
+                    "FAILED": "Sähköpostin toimitus epäonnistui"
+                },
+                "status": {
+                    "PENDING": "Odottaa",
+                    "ACCEPTED": "Hyväksytty",
+                    "REVOKED": "Peruttu",
+                    "EXPIRED": "Vanhentunut"
+                }
+            },
+            "list": {
+                "title": "Osallistujat",
+                "count": "{count, plural, one {# aktiivinen osallistuja} other {# aktiivista osallistujaa}}",
+                "empty": "Yksikään osallistuja ei ole vielä liittynyt.",
+                "external": "Osallistujatili",
+                "active": "Aktiivinen",
+                "removed": "Poistettu",
+                "removeLabel": "Poista {name}",
+                "profileShared": "Profiili jaettu",
+                "profileNotShared": "Profiilia ei jaettu",
+                "personalFields": {
+                    "name": "Nimi",
+                    "email": "Sähköposti",
+                    "grade": "Luokka-aste",
+                    "institution": "Oppilaitos"
+                }
+            },
+            "remove": {
+                "title": "Poistetaanko {name}?",
+                "description": "Hän menettää pääsyn tähän kilpailuun.",
+                "withSubmissions": "Hän menettää pääsyn, mutta hänen aiemmat lähetyksensä ja tapahtumahistoriansa säilytetään.",
+                "cancel": "Säilytä osallistuja",
+                "confirm": "Poista"
+            },
+            "errors": {
+                "conflict": "Tämä osallistuja tai kutsu on jo muuttunut. Päivitä sivu ja yritä uudelleen.",
+                "chooseUser": "Valitse ensin alustan käyttäjä.",
+                "invitesLocked": "Kutsut eivät ole käytettävissä tässä kilpailun vaiheessa.",
+                "email": "Anna kelvollinen sähköpostiosoite.",
+                "emailDeliveryFailed": "Kutsu luotiin, mutta sen sähköpostia ei voitu toimittaa. Yritä uudelleen alla olevasta kutsusta.",
+                "invite": "Kutsua ei voitu lähettää.",
+                "resend": "Kutsua ei voitu lähettää uudelleen.",
+                "revoke": "Kutsua ei voitu perua.",
+                "remove": "Osallistujaa ei voitu poistaa."
+            },
+            "toasts": {
+                "invited": "Kutsu lähetetty",
+                "resent": "Kutsu lähetetty uudelleen",
+                "emailQueued": "Kutsusähköposti jonossa",
+                "emailSent": "Kutsusähköposti lähetetty",
+                "emailFailed": "Kutsu luotiin, mutta sähköpostin toimitus epäonnistui",
+                "revoked": "Kutsu peruttu",
+                "removed": "Osallistuja poistettu"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Kilpailukutsu",
+            "title": "Sinut on kutsuttu kilpailemaan",
+            "description": "Hyväksy kutsu liittyäksesi tähän kilpailuun MLCompete-tililläsi.",
+            "unavailableTitle": "Tämä kutsu ei ole käytettävissä",
+            "unavailableDescription": "Linkki on ehkä vanhentunut, peruttu tai jo käytetty.",
+            "checking": "Tarkistetaan kutsua turvallisesti…",
+            "retry": "Yritä uudelleen",
+            "browseCompetitions": "Selaa kilpailuja",
+            "competition": "Kilpailu",
+            "organizer": "Järjestäjä",
+            "recipient": "Vastaanottaja",
+            "expires": "Vanhenee",
+            "status": "Tila: {status}",
+            "accept": "Hyväksy ja liity",
+            "accepting": "Liitytään…",
+            "signIn": "Kirjaudu sisään hyväksyäksesi",
+            "errors": {
+                "unavailable": "Tätä kutsua ei voi enää hyväksyä.",
+                "generic": "Tätä kutsua ei voitu avata."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Tehtäväsarjat",
+        "eyebrow": "Harjoittele aiheittain",
+        "eyebrowSet": "Tehtäväsarja",
+        "description": "ONIA-tiimin valitsemia tehtäviä siinä järjestyksessä, jossa ne kannattaa ratkaista. Palkki näyttää, montako olet ratkaissut 100 pisteellä.",
+        "metaDescription": "Koottuja koneoppimisen tehtäväsarjoja ONIA-valmistautumiseen: ensimmäiset tehtävät, ONIA 2026 -vaiheet, konenäkö ja NLP.",
+        "allProblems": "Kaikki tehtävät",
+        "problemCount": "{count, plural, one {# tehtävä} other {# tehtävää}}",
+        "progress": "{solved}/{total} ratkaistu",
+        "improvable": "{count} parannettavissa",
+        "progressLabel": "Edistyminen sarjassa {title}: {solved}/{total} tehtävää ratkaistu",
+        "open": "Avaa sarja",
+        "start": "Aloita ensimmäisestä tehtävästä",
+        "continue": "Jatka: {title}",
+        "completed": "Ratkaisit kaikki tämän sarjan tehtävät. Hienoa!",
+        "signInForProgress": "Kirjaudu sisään nähdäksesi, montako kunkin sarjan tehtävää olet ratkaissut.",
+        "empty": "Tehtäväsarjoja ei ole vielä julkaistu.",
+        "errorLoading": "Tehtäväsarjoja ei voitu ladata.",
+        "errorLoadingSet": "Tätä tehtäväsarjaa ei voitu ladata.",
+        "backToSets": "Kaikki sarjat",
+        "problemsInSet": "Tämän sarjan tehtävät",
+        "noProblemsYet": "Tässä sarjassa ei ole vielä julkisia tehtäviä.",
+        "rowTitle": "Tehtäväsarjat",
+        "rowDescription": "Tehtävät aiheittain ja ONIA-vaiheittain ryhmiteltyinä, edistymisesi kanssa.",
+        "viewAll": "Kaikki sarjat"
+    },
+    "simulation": {
+        "title": "Simuloi tämä kilpailu",
+        "description": "Ratkaise tehtävät: aikaa on {duration}, yhtä kauan kuin kierros kesti. Lopuksi näet, mille sijalle olisit sijoittunut lopullisella tulostaulukolla {count, plural, one {# osallistujan} other {# osallistujan}} joukossa.",
+        "rules": "Kustakin tehtävästä lasketaan paras pistemääräsi simulaation aikana tekemistäsi lähetyksistä. Toisin kuin kierroksella, et valitse itse, mitkä lähetykset lasketaan. Voit lopettaa simulaation milloin tahansa.",
+        "start": "Aloita simulaatio",
+        "starting": "Käynnistetään...",
+        "signIn": "Kirjaudu sisään aloittaaksesi simulaation",
+        "runningElsewhere": "Sinulla on jo simulaatio käynnissä. Lopeta se ennen kuin aloitat uuden.",
+        "goToRunning": "Siirry käynnissä olevaan simulaatioon",
+        "notYet": "Simulaatio tulee saataville, kun lopulliset tulokset on julkaistu.",
+        "runningTitle": "Simulaatio käynnissä",
+        "timeLeft": "Aikaa jäljellä",
+        "problemsTitle": "Simulaation tehtävät",
+        "problem": "Tehtävä",
+        "yourScore": "Pisteesi",
+        "bestOfficial": "Kierroksen paras",
+        "submissions": "Lähetykset",
+        "noScore": "–",
+        "finishNow": "Lopeta simulaatio nyt",
+        "finishConfirm": "Lopetetaanko nyt? Tämän jälkeen tehtyjä lähetyksiä ei lasketa.",
+        "keepGoing": "Jatka simulaatiota",
+        "finishing": "Lopetetaan...",
+        "resultTitle": "Simulaation tulos",
+        "rank": "Olisit sijoittunut sijalle {rank}/{total}",
+        "tied": "{count, plural, one {tasoissa yhden osallistujan kanssa} other {tasoissa # osallistujan kanssa}}",
+        "betterThan": "Parempi kuin {percent}% osallistujista",
+        "totalScore": "Pisteesi",
+        "topScore": "Paras",
+        "medianScore": "Mediaani",
+        "pending": "{count, plural, one {Yhtä lähetystä arvioidaan vielä} other {# lähetystä arvioidaan vielä}}; tulos voi muuttua.",
+        "tryAgain": "Simuloi uudelleen",
+        "previousAttempts": "Aiemmat simulaatiosi",
+        "attemptSummary": "{score} pistettä, sija {rank}/{total}",
+        "banner": "Simulaatio käynnissä",
+        "bannerLink": "Näytä simulaatio",
+        "timeUp": "Aika loppui. Lasketaan tulostasi...",
+        "error": "Simulaatiota ei voitu päivittää. Yritä uudelleen.",
+        "durationHours": "{hours, plural, one {1 tunti} other {# tuntia}}",
+        "durationHoursMinutes": "{hours, plural, one {1 tunti} other {# tuntia}} {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Taidot",
+        "groups": {
+            "TASK": "Tehtävätyyppi",
+            "DATA": "Data",
+            "TECHNIQUE": "Tekniikka",
+            "METRIC": "Mittari"
+        },
+        "tags": {
+            "CLASSIFICATION": "Luokittelu",
+            "REGRESSION": "Regressio",
+            "CLUSTERING": "Klusterointi",
+            "TABULAR": "Taulukkodata",
+            "COMPUTER_VISION": "Konenäkö",
+            "NLP": "Teksti (NLP)",
+            "AUDIO": "Ääni",
+            "TIME_SERIES": "Aikasarjat",
+            "FEATURE_ENGINEERING": "Piirteiden suunnittelu",
+            "METRIC_ACCURACY": "Tarkkuus (accuracy)",
+            "METRIC_F1": "F1, täsmällisyys (precision), saanti (recall)",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absoluuttinen virhe)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (klusterointi)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Korrelaatio (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Tehtäväkohtainen pistemäärä"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Vihjeet",
+            "progress": "{revealed}/{total} avattu",
+            "hintNumber": "Vihje {number}",
+            "open": "Avaa vihje {number}",
+            "tryFirst": "Yritä ensin itse. Vihjeet avautuvat yksi kerrallaan.",
+            "oneAtATime": "Avaa seuraava vain, jos olet jumissa.",
+            "allOpen": "Avasit kaikki vihjeet.",
+            "signInPrompt": "Vihjeet avautuvat yksi kerrallaan, tilikohtaisesti.",
+            "signIn": "Kirjaudu sisään avataksesi ne",
+            "lockedRound": "Vihjeet tulevat näkyviin, kun kierros on päättynyt.",
+            "lockedSimulation": "Vihjeet ovat piilossa, kun simuloit tätä kierrosta.",
+            "error": "Vihjettä ei voitu avata. Yritä uudelleen."
+        },
+        "editorial": {
+            "title": "Ratkaisuselostus",
+            "lockedAttempt": "Ratkaisuselostus avautuu, kun olet tehnyt ensimmäisen lähetyksesi tähän tehtävään. Yritä ensin, lue sitten.",
+            "lockedSignIn": "Kirjaudu sisään ja lähetä ratkaisu avataksesi ratkaisuselostuksen.",
+            "lockedSimulation": "Ratkaisuselostus on piilossa, kun simuloit tätä kierrosta.",
+            "lockedRound": "Ratkaisuselostus tulee näkyviin, kun kierros on päättynyt.",
+            "waitingOfficial": "Kierroksen virallinen ratkaisuselostus esiteltyine ratkaisuineen odottaa sinua.",
+            "waitingCommunity": "{count, plural, one {Yksi yhteisön ratkaisuselostus odottaa.} other {# yhteisön ratkaisuselostusta odottaa.}}",
+            "signIn": "Kirjaudu sisään",
+            "officialTitle": "Virallinen ratkaisuselostus · {competition}"
+        },
+        "next": {
+            "eyebrow": "Ratkaisit sen",
+            "title": "Seuraavaksi: {title}",
+            "reasonSameTagHarder": "Sama aihe, askelta vaikeampi.",
+            "reasonPath": "ONIA-polkusi moduulin seuraava tehtävä: {module}.",
+            "reasonRecommended": "Suositeltu sinulle ratkaisemattomien tehtäviesi joukosta.",
+            "open": "Avaa tehtävä"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA-polku",
+        "title": "Sinun ONIA-polkusi",
+        "description": "Muutaman viikon mittaisia moduuleja: Academia AI -oppitunteja, alustan tehtäviä ja todellisen kierroksen simulaatio. Viikot lasketaan aloituksestasi, ja edistymisesi tallentuu.",
+        "errorLoading": "ONIA-polkua ei voitu ladata.",
+        "retry": "Yritä uudelleen",
+        "startOption": "Viikko {week} · Moduuli {position}: {title}",
+        "start": {
+            "title": "Aloita polku",
+            "description": "Valitse, mistä aloitat. Jos osaat jo Pythonia, ohita ensimmäiset moduulit; viikot lasketaan tästä päivästä.",
+            "choose": "Aloita kohdasta",
+            "submit": "Aloita",
+            "move": "Siirrä aloitusta",
+            "error": "Tallennus epäonnistui. Yritä uudelleen.",
+            "change": "Muuta aloituskohtaasi",
+            "changeHint": "Toinen aloitusviikko käynnistää laskennan uudelleen tästä päivästä. Tekemäsi oppitunnit ja tehtävät pysyvät tehtyinä."
+        },
+        "signedOut": {
+            "title": "Tallenna edistymisesi",
+            "description": "Kirjaudu sisään, niin tiedät aina, mihin jäit: alusta muistaa Academia AI -oppituntisi, tehtäväsi ja simulaatiosi.",
+            "signIn": "Kirjaudu sisään"
+        },
+        "week": "Viikko {week}/{total}",
+        "continue": "Jatka siitä, mihin jäit",
+        "finished": "Kävit koko polun läpi. Hienoa!",
+        "scheduled": "Tällä viikolla: moduuli {position}, {title}",
+        "modulesTitle": "Moduulit",
+        "modulesDescription": "{total, plural, one {# viikko} other {# viikkoa}} ensimmäisestä Python-ohjelmastasi valtakunnallisen vaiheen simulaatioon.",
+        "noModules": "Moduulit ilmestyvät tähän pian.",
+        "moduleAriaLabel": "Moduuli {position}: {title}",
+        "weeks": "Viikot {from}–{to}",
+        "youAreHere": "Olet tässä",
+        "yourWeek": "Sinun viikkosi",
+        "status": {
+            "NOT_STARTED": "Ei aloitettu",
+            "IN_PROGRESS": "Kesken",
+            "DONE": "Valmis"
+        },
+        "stepsDone": "{done}/{total} vaihetta",
+        "progressLabel": "Edistyminen: {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Academia AI -oppitunti",
+                "PROBLEM": "Tehtävä",
+                "CHECKPOINT": "Välietapin simulaatio"
+            },
+            "untitled": "Seuraava vaihe",
+            "openLesson": "Avaa oppitunti",
+            "solveProblem": "Ratkaise tehtävä",
+            "simulate": "Valitse simulaatio",
+            "opensAcademy": "(avaa Academia AI:n uuteen välilehteen)"
+        },
+        "library": {
+            "title": "Kirjasto",
+            "description": "Aiemman oppimissuunnitelman dokumentit: opetussuunnitelma, kurssimuistiinpanot, opetusohjelmat, ratkaisuselostukset ja maajoukkueen materiaalit. Moduulit linkittävät niihin, kun niistä on apua."
+        },
+        "module": {
+            "back": "Kaikki moduulit",
+            "eyebrow": "Moduuli {position} · viikot {from}–{to}",
+            "startPath": "Aloita polku nähdäksesi, missä olet",
+            "signInForProgress": "Kirjaudu sisään nähdäksesi, mitä olet saanut valmiiksi tässä moduulissa.",
+            "lessons": "Academia AI -oppitunnit",
+            "lessonsHint": "Oppitunti merkitään tehdyksi, kun ratkaiset sen harjoituksen Academia AI:ssa samalla tilillä. Oppitunnit ovat romaniaksi.",
+            "done": "Valmis",
+            "openLesson": "Avaa oppitunti",
+            "problems": "Tehtävät",
+            "target": "tavoite: {score, plural, one {# piste} other {# pistettä}}",
+            "anyScore": "mikä tahansa yli 0 pisteen tulos",
+            "best": "paras tuloksesi: {score}",
+            "openProblem": "Avaa",
+            "checkpoint": "Välietapin simulaatio",
+            "checkpointHint": "Simuloi kierros sen omalla aikarajalla kuten kilpailussa ja katso, mille sijalle olisit sijoittunut.",
+            "checkpointHintChoice": "Valitse luokka-asteesi kierros ja simuloi se sen omalla aikarajalla kuten kilpailussa. Kumpi tahansa kelpaa.",
+            "duration": "{minutes, plural, =0 {{hours} h} other {{hours} h {minutes} min}}",
+            "simulate": "Simuloi",
+            "readings": "Kirjastosta",
+            "navigation": "Viereiset moduulit",
+            "previous": "Edellinen moduuli",
+            "next": "Seuraava moduuli"
+        }
+    },
+    "today": {
+        "title": "Tänään",
+        "subtitle": "Mihin jäit ja mitä teet seuraavaksi.",
+        "continue": {
+            "eyebrow": "Jatka tehtävääsi",
+            "best": "Paras tulos: {score}",
+            "noScore": "Ei vielä pisteitä",
+            "last": "viimeisin lähetys: {score}",
+            "lastEvaluating": "viimeisintä lähetystä arvioidaan",
+            "lastError": "viimeisimmässä lähetyksessä oli virhe",
+            "firstEyebrow": "Ensimmäinen tehtäväsi",
+            "firstTitle": "Ensimmäinen mallisi",
+            "firstText": "Et ole vielä lähettänyt mitään. Aloita tehtävästä 0: pisteet 15 minuutissa."
+        },
+        "next": {
+            "eyebrow": "Seuraava tehtävä",
+            "reasonSameTagHarder": "Sama aihe, askelta vaikeampi",
+            "reasonPath": "ONIA-polkusi moduulista",
+            "reasonRecommended": "Suositeltu sinulle",
+            "allSolved": "Olet ratkaissut kaikki julkiset tehtävät. Vaikuttavaa!"
+        },
+        "path": {
+            "eyebrow": "ONIA-polku",
+            "week": "ONIA-polku · viikko {week}/{total}",
+            "module": "Moduuli {position}: {title}",
+            "title": "Sinun ONIA-polkusi",
+            "nextStep": "Seuraava vaihe: {title}",
+            "untitled": "jatka moduulia",
+            "finished": "Kävit koko polun läpi.",
+            "startTitle": "Aloita ONIA-polkusi",
+            "startText": "Viikoittaisia moduuleja, joissa on oppitunteja, tehtäviä ja kilpailusimulaatioita."
+        },
+        "streak": {
+            "eyebrow": "Putkesi",
+            "none": "Ei käynnissä olevaa putkea",
+            "days": "{count, plural, one {# päivä putkeen} other {# päivää putkeen}}",
+            "doneToday": "Tämä päivä on hoidettu.",
+            "atRisk": "Lähetä ratkaisu tänään, jotta putkesi jatkuu.",
+            "start": "Lähetä ratkaisu tänään aloittaaksesi putken.",
+            "longest": "{count, plural, one {Ennätyksesi: # päivä.} other {Ennätyksesi: # päivää.}}",
+            "weeks": "{count, plural, one {# viikko putkeen} other {# viikkoa putkeen}}",
+            "doneThisWeek": "Tämä viikko on hoidettu.",
+            "atRiskWeek": "Lähetä ratkaisu sunnuntai-iltaan mennessä, jotta putkesi jatkuu.",
+            "startWeek": "Lähetä ratkaisu tällä viikolla aloittaaksesi putken.",
+            "longestWeeks": "{count, plural, one {Ennätyksesi: # viikko.} other {Ennätyksesi: # viikkoa.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptroni",
+            "NETWORK": "Verkko",
+            "ENSEMBLE": "Ensemble",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "Singulariteetti"
+        },
+        "title": "Vahvuusluku",
+        "description": "Päivittyy jokaisen vahvuuslukuun vaikuttavan kierroksen jälkeen: se nousee, kun sijoitut odotettua paremmin, ja laskee, kun sijoitut odotettua heikommin.",
+        "unrated": "Ei vielä vahvuuslukua",
+        "unratedHint": "Vahvuuslukusi näkyy, kun olet osallistunut ensimmäiseen vahvuuslukuun vaikuttavaan kierrokseen.",
+        "unratedHintOther": "Vahvuusluku näkyy ensimmäisen vahvuuslukuun vaikuttavan kierroksen jälkeen.",
+        "current": "Nykyinen vahvuusluku",
+        "peak": "Huippu",
+        "contests": "{count, plural, one {# kierros} other {# kierrosta}}",
+        "nextTier": "{points} pistettä lisää tasolle {tier}.",
+        "topTier": "Korkein taso.",
+        "chartLabel": "Vahvuusluku jokaisen kierroksen jälkeen",
+        "history": "Viimeisimmät kierrokset",
+        "place": "{rank}/{fieldSize}",
+        "loadError": "Vahvuuslukua ei voitu ladata.",
+        "start": "Ennen ensimmäistä vahvuuslukuun vaikuttavaa kierrosta"
+    },
+    "siteSwitcher": {
+        "label": "Olimpiada AI -sivustot",
+        "onia": "ONIA-sivusto",
+        "practice": "Harjoittele",
+        "learn": "Opi",
+        "oniaTitle": "ONIA-sivusto",
+        "practiceTitle": "Harjoittele MLCompetessa",
+        "learnTitle": "Opi Academia AI:ssa"
+    },
+    "classes": {
+        "eyebrow": "Luokat",
+        "title": "Omat luokat",
+        "description": "Opettajat seuraavat oppilaitaan ja antavat heille tehtäväsarjoja. Oppilaat liittyvät luokkaan opettajan lähettämällä linkillä.",
+        "errorLoading": "Luokkiasi ei voitu ladata.",
+        "errorLoadingClass": "Tätä luokkaa ei voitu ladata.",
+        "backToClasses": "Omat luokat",
+        "teaching": {
+            "title": "Luokat, joita opetat",
+            "description": "Avaa luokka nähdäksesi oppilaidesi edistymisen, antaaksesi kotitehtäviä ja ladataksesi luvut CSV-tiedostona.",
+            "withdrawn": "Tiliäsi ei ole enää hyväksytty opettajaksi, joten näitä luokkia ei voi avata. Luokat ja niiden oppilaat säilytetään."
+        },
+        "create": {
+            "title": "Uusi luokka",
+            "hint": "Kun olet luonut luokan, luo liittymislinkki ja lähetä se oppilaillesi.",
+            "name": "Luokan nimi",
+            "namePlaceholder": "Esimerkiksi: 10 B tai tekoälykerho",
+            "description": "Kuvaus (valinnainen)",
+            "descriptionPlaceholder": "Mitä oppilaat löytävät täältä",
+            "submit": "Luo luokka",
+            "nameRequired": "Anna luokalle nimi.",
+            "tooMany": "Sinulla on jo 30 luokkaa, mikä on enimmäismäärä. Poista yksi luodaksesi uuden.",
+            "notApproved": "Vain järjestäjien hyväksymät opettajat voivat luoda luokkia.",
+            "error": "Luokkaa ei voitu luoda. Yritä uudelleen."
+        },
+        "learning": {
+            "title": "Luokat, joissa olet oppilaana",
+            "description": "Täältä löydät kotitehtäväsi ja luokan tulostaulukon.",
+            "empty": "Et ole vielä missään luokassa",
+            "emptyHint": "Opettajasi lähettää sinulle linkin. Avaat sen, luet, mitä opettaja pystyy näkemään, ja liityt."
+        },
+        "becomeTeacher": {
+            "title": "Oletko opettaja?",
+            "description": "Luokkia luovat ONIA:n järjestäjien hyväksymät opettajat. Kirjoita meille koulusi sähköpostiosoitteesta ja kerro alustan käyttäjänimesi:"
+        },
+        "card": {
+            "teaching": "Opetat",
+            "teacher": "Opettaja: {name}",
+            "studentsLabel": "Oppilaat",
+            "students": "{count, plural, one {# oppilas} other {# oppilasta}}",
+            "assignmentsLabel": "Avoimet kotitehtävät",
+            "openAssignments": "{count, plural, =0 {ei avoimia kotitehtäviä} one {# avoin kotitehtävä} other {# avointa kotitehtävää}}",
+            "open": "Avaa luokka",
+            "openDashboard": "Avaa luokan koontinäkymä"
+        },
+        "detail": {
+            "teacherEyebrow": "Luokkasi"
+        },
+        "notApproved": {
+            "title": "Tätä luokkaa ei voi avata",
+            "description": "Tiliäsi ei ole enää hyväksytty opettajaksi. Luokka ja sen oppilaat säilytetään. Jos tämä on virhe, kirjoita osoitteeseen contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Oppilaat ({count})",
+            "description": "Yksi rivi oppilasta kohden: aktiivisuus, ratkaistut tehtävät, ONIA-polku ja kotitehtävät.",
+            "scope": "Vain julkiset tehtävät lasketaan. Käynnissä olevat kierrokset ja yksityiset kilpailut eivät näy tässä. Et näe oppilaiden sähköpostiosoitteita etkä heidän ratkaisujensa koodia.",
+            "downloadCsv": "Lataa CSV",
+            "downloadError": "Tiedostoa ei voitu ladata.",
+            "caption": "Tämän luokan oppilaiden edistyminen",
+            "empty": "Ei vielä oppilaita. Luo alla liittymislinkki ja lähetä se luokallesi.",
+            "student": "Oppilas",
+            "lastActivity": "Viimeisin toiminta",
+            "never": "Ei toimintaa",
+            "submissions": "Lähetykset (7 / 30 päivää)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Ratkaistu / yritetty",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Kauden pisteet",
+            "path": "ONIA-polku",
+            "pathValue": "Viikko {week}/{total} · {done}/{steps} vaihetta",
+            "pathNotStarted": "Ei aloitettu",
+            "pathNotStartedSteps": "Ei aloitettu · {done}/{steps} vaihetta",
+            "assignments": "Valmiit kotitehtävät",
+            "assignmentsValue": "{finished}/{total}",
+            "actions": "Toiminnot",
+            "removeLabel": "Poista luokasta: {name}",
+            "removeTitle": "Poistetaanko {name} luokasta?",
+            "removeDescription": "Et enää näe hänen edistymistään, ja luokka poistuu hänen luettelostaan. Hänen tilinsä ja ratkaisunsa säilyvät ennallaan. Hän voi palata liittymislinkillä.",
+            "removeConfirm": "Poista luokasta",
+            "removeError": "Oppilasta ei voitu poistaa. Yritä uudelleen."
+        },
+        "joinLink": {
+            "title": "Liittymislinkki",
+            "description": "Oppilaat liittyvät avaamalla linkin kirjauduttuaan sisään. Kuka tahansa linkin saanut voi liittyä, joten lähetä se vain luokallesi.",
+            "active": "Luokalla on avoin liittymislinkki. Linkkiä ei säilytetä alustalla: jos hukkasit sen, luo uusi.",
+            "inactive": "Luokalla ei ole avointa linkkiä. Kukaan ei voi liittyä, ennen kuin luot sellaisen.",
+            "generate": "Luo linkki",
+            "replace": "Luo uusi linkki",
+            "revoke": "Sulje linkki",
+            "newLink": "Liittymislinkki",
+            "copy": "Kopioi",
+            "copied": "Kopioitu",
+            "shownOnce": "Linkki näytetään vain kerran. Kopioi se nyt ja lähetä se oppilaillesi.",
+            "error": "Se ei onnistunut. Yritä uudelleen.",
+            "replaceTitle": "Luodaanko uusi linkki?",
+            "replaceDescription": "Vanha linkki lakkaa toimimasta. Jo liittyneet oppilaat pysyvät luokassa.",
+            "replaceConfirm": "Luo uusi linkki",
+            "revokeTitle": "Suljetaanko liittymislinkki?",
+            "revokeDescription": "Kukaan ei voi enää liittyä nykyisellä linkillä. Jo liittyneet oppilaat pysyvät luokassa."
+        },
+        "assignments": {
+            "title": "Kotitehtävät",
+            "teacherDescription": "Kotitehtävä on tehtäväsarja, jolla on määräpäivä. Oppilaat saavat ilmoituksen, ja näet, ketkä ovat saaneet sen valmiiksi.",
+            "studentDescription": "Opettajasi antamat tehtäväsarjat määräpäivineen ja edistymisesi niissä.",
+            "emptyTeacher": "Ei vielä kotitehtäviä. Valitse tehtäväsarja alta.",
+            "emptyStudent": "Opettajasi ei ole vielä antanut kotitehtäviä.",
+            "due": "Määräpäivä:",
+            "dueWas": "Määräpäivä oli:",
+            "problems": "{count, plural, one {# tehtävä} other {# tehtävää}}",
+            "completion": "Valmiina: {finished}/{total} · ajoissa: {onTime}",
+            "perStudent": "Näytä oppilaskohtaisesti",
+            "studentProgress": "{solved}/{total} ratkaistu · ajoissa: {onTime}",
+            "remove": "Poista kotitehtävä",
+            "removeTitle": "Poistetaanko kotitehtävä?",
+            "removeDescription": "Kotitehtävä ”{title}” poistuu luokasta. Tehtävät ja oppilaiden ratkaisut säilyvät ennallaan.",
+            "removeError": "Kotitehtävää ei voitu poistaa. Yritä uudelleen.",
+            "addTitle": "Uusi kotitehtävä",
+            "set": "Tehtäväsarja",
+            "setPlaceholder": "Valitse sarja",
+            "setOption": "{title} ({count, plural, one {# tehtävä} other {# tehtävää}})",
+            "dueDay": "Määräpäivä",
+            "note": "Viesti oppilaille (valinnainen)",
+            "notePlaceholder": "Esimerkiksi: aloita kahdesta ensimmäisestä tehtävästä",
+            "addHint": "Kotitehtävä päättyy valittuna päivänä klo 23.59 Romanian aikaa. Tehtävä lasketaan ratkaistuksi 100 pisteellä.",
+            "add": "Anna kotitehtäväksi",
+            "chooseSet": "Valitse tehtäväsarja.",
+            "dueInFuture": "Valitse tulevaisuudessa oleva määräpäivä.",
+            "conflict": "Tämä sarja on jo annettu luokalle kotitehtäväksi, tai luokalla on jo 40 kotitehtävää, mikä on enimmäismäärä.",
+            "invalid": "Kotitehtävää ei voitu tallentaa. Tarkista sarja ja määräpäivä, joka voi olla enintään vuoden päässä.",
+            "error": "Kotitehtävää ei voitu tallentaa. Yritä uudelleen.",
+            "noSets": "Julkisia tehtäväsarjoja ei ole juuri nyt.",
+            "allAssigned": "Kaikki tehtäväsarjat on jo annettu tälle luokalle.",
+            "ownProgress": "{solved}/{total} tehtävää ratkaistu",
+            "openSet": "Avaa sarja",
+            "status": {
+                "DONE_ON_TIME": "Valmis ajoissa",
+                "DONE_LATE": "Valmis myöhässä",
+                "IN_PROGRESS": "Kesken",
+                "NOT_STARTED": "Ei aloitettu",
+                "OVERDUE": "Myöhässä"
+            }
+        },
+        "leaderboard": {
+            "title": "Luokan tulostaulukko",
+            "description": "Kauden {season} pisteet julkisista tehtävistä vain tämän luokan oppilaiden kesken.",
+            "caption": "Luokan tulostaulukko kaudella {season}",
+            "empty": "Tulostaulukko tulee näkyviin, kun ensimmäiset oppilaat liittyvät.",
+            "rank": "Sija",
+            "student": "Oppilas",
+            "solved": "Ratkaistut",
+            "points": "Pisteet",
+            "you": "sinä"
+        },
+        "settings": {
+            "title": "Luokan asetukset",
+            "name": "Luokan nimi",
+            "description": "Kuvaus (valinnainen)",
+            "nameRequired": "Anna luokalle nimi.",
+            "saved": "Tallennettu.",
+            "error": "Muutoksia ei voitu tallentaa. Yritä uudelleen.",
+            "deleteTitle": "Poista luokka",
+            "deleteDescription": "Luokka poistetaan oppilasluetteloineen ja kotitehtävineen. Oppilaiden tilit, ratkaisut ja pisteet säilyvät ennallaan.",
+            "delete": "Poista luokka",
+            "deleteConfirmTitle": "Poistetaanko luokka ”{name}”?",
+            "deleteConfirmDescription": "Tätä ei voi kumota. Oppilaat eivät enää näe luokkaa eivätkä sen kotitehtäviä.",
+            "deleteError": "Luokkaa ei voitu poistaa. Yritä uudelleen."
+        },
+        "privacy": {
+            "title": "Mitä opettajasi näkee",
+            "student": "{teacher} näkee nimesi ja käyttäjänimesi, milloin olit aktiivinen ja montako ratkaisua lähetit, ratkaisemasi julkiset tehtävät, kauden pisteesi, edistymisesi ONIA-polulla ja kotitehtäväsi. Hän ei näe sähköpostiosoitettasi, ratkaisujesi koodia eikä mitään käynnissä olevista kierroksista. Voit poistua luokasta milloin tahansa."
+        },
+        "leave": {
+            "button": "Poistu luokasta",
+            "title": "Poistutko luokasta ”{name}”?",
+            "description": "Opettajasi ei enää näe edistymistäsi, ja luokan kotitehtävät poistuvat luettelostasi. Ratkaisusi ja pisteesi säilyvät ennallaan. Voit palata liittymislinkillä.",
+            "error": "Luokasta poistuminen epäonnistui. Yritä uudelleen."
+        },
+        "join": {
+            "eyebrow": "Luokat",
+            "title": "Liity luokkaan",
+            "description": "Opettajasi lähetti sinulle linkin. Alla näet luokan ja sen, mitä opettaja voi seurata; sitten päätät, liitytkö.",
+            "loading": "Tarkistetaan linkkiä…",
+            "invitedTo": "Sinut on kutsuttu luokkaan",
+            "teacher": "Opettaja: {name}",
+            "students": "{count, plural, one {# oppilas} other {# oppilasta}}",
+            "sees": {
+                "title": "Opettajasi näkee",
+                "name": "nimesi ja käyttäjänimesi",
+                "activity": "milloin olit viimeksi aktiivinen ja montako ratkaisua lähetit viimeisten 7 ja 30 päivän aikana",
+                "solved": "montako julkista tehtävää olet ratkaissut ja kauden pisteesi",
+                "path": "missä olet ONIA-polulla",
+                "assignments": "mitä olet ratkaissut luokan kotitehtävistä ja oliko se ajoissa"
+            },
+            "hidden": {
+                "title": "Opettajasi ei näe",
+                "email": "sähköpostiosoitettasi",
+                "code": "ratkaisujesi koodia ja tiedostoja",
+                "rounds": "mitään käynnissä olevista kierroksista tai yksityisistä kilpailuista"
+            },
+            "join": "Liity luokkaan",
+            "notNow": "Ei nyt",
+            "leaveAnytime": "Voit poistua luokasta milloin tahansa sen sivulta.",
+            "signInPrompt": "Kirjaudu sisään liittyäksesi luokkaan. Linkki pysyy voimassa tässä välilehdessä.",
+            "signIn": "Kirjaudu sisään",
+            "alreadyMember": "Olet jo tässä luokassa.",
+            "openClass": "Avaa luokka",
+            "ownClass": "Tämä on oma luokkasi: lähetä linkki oppilaillesi.",
+            "openDashboard": "Avaa luokan koontinäkymä",
+            "full": "Luokka on täynnä: siinä on jo 150 oppilasta. Kerro asiasta opettajallesi.",
+            "profileNeeded": "Täydennä ensin profiilisi alustalla ja avaa sitten linkki uudelleen.",
+            "error": "Emme voineet lisätä sinua luokkaan. Yritä uudelleen.",
+            "toMyClasses": "Omat luokat",
+            "missing": {
+                "title": "Liittymislinkki puuttuu",
+                "description": "Avaa linkki täsmälleen sellaisena kuin opettajasi sen lähetti. Jos kopioit sen käsin, tarkista, että se on kokonainen."
+            },
+            "invalid": {
+                "title": "Tämä linkki ei ole enää voimassa",
+                "description": "Opettajasi on sulkenut tai korvannut tämän linkin. Pyydä häneltä uusi."
+            },
+            "failed": {
+                "title": "Linkkiä ei voitu tarkistaa",
+                "description": "Tarkista internetyhteytesi ja avaa linkki uudelleen."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Teoria",
+        "title": "Teoriaharjoittelu",
+        "description": "Lyhyitä kysymyksiä aiheista, joita IOAI:n opetussuunnitelma edellyttää teoriassa, jokainen selityksineen. Viisi päivässä riittää pitämään ne tuoreina mielessä.",
+        "backToTrainer": "Teoriaharjoittelu",
+        "backHome": "Etusivu",
+        "topicsTitle": "IOAI:n opetussuunnitelma aiheittain",
+        "topicsDescription": "Miten pärjäät kussakin aiheessa, kunkin kysymyksen viimeisimmän vastauksesi perusteella.",
+        "syllabus": "IOAI:n virallinen opetussuunnitelma (PDF)",
+        "syllabusIntro": "Kysymykset noudattavat Kansainvälisten tekoälyolympialaisten opetussuunnitelman aiheita, joiden merkintä on ”Theory” tai ”Both”.",
+        "opensInNewTab": "(avautuu uuteen välilehteen)",
+        "answeredOf": "{answered}/{total} kysymystä",
+        "correctOf": "{correct}/{answered} oikein",
+        "notAnswered": "Ei vielä mitään",
+        "points": "{count, plural, one {# piste} other {# pistettä}}",
+        "signedOut": {
+            "title": "Kirjaudu sisään harjoitellaksesi",
+            "description": "Alusta muistaa vastauksesi, tuo virheesi uudelleen eteesi ja laskee peräkkäiset päiväsi.",
+            "signIn": "Kirjaudu sisään"
+        },
+        "how": {
+            "title": "Näin se toimii",
+            "daily": {
+                "title": "Päivän visa",
+                "description": "Viisi uutta kysymystä joka päivä opetussuunnitelman eri osioista. Näet selityksen jokaisen vastauksen jälkeen."
+            },
+            "review": {
+                "title": "Virheesi",
+                "description": "Väärin menneet kysymykset palaavat, kunnes vastaat niihin oikein, joten kertaat juuri sitä, mitä et vielä osaa."
+            },
+            "simulation": {
+                "title": "Simulaatio",
+                "description": "15 kysymystä 45 minuutissa kaikista viidestä osiosta. Oikeat vastaukset näytetään lopuksi, kuten oikeassa kokeessa."
+            }
+        },
+        "soon": {
+            "title": "Teoriaharjoittelu avautuu pian",
+            "description": "ONIA-tiimi tarkistaa kysymyksiä parhaillaan. Palaa muutaman päivän kuluttua."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klassinen koneoppiminen",
+            "NEURAL_NETWORKS": "Neuroverkot ja syväoppiminen",
+            "COMPUTER_VISION": "Konenäkö",
+            "NLP_AUDIO": "Kielen ja äänen käsittely",
+            "REINFORCEMENT_LEARNING": "Vahvistusoppiminen"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Lineaarinen regressio",
+            "LOGISTIC_REGRESSION": "Logistinen regressio",
+            "REGULARIZATION": "L1- ja L2-regularisointi",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Päätöspuut",
+            "SVM": "Tukivektorikoneet (SVM)",
+            "KMEANS": "K-means-klusterointi",
+            "PCA": "Pääkomponenttianalyysi (PCA)",
+            "EVALUATION_METRICS": "Arviointimittarit",
+            "UNDERFITTING_OVERFITTING": "Alisovitus ja ylisovitus",
+            "CONFUSION_MATRIX_ROC": "Sekaannusmatriisi ja ROC-käyrä",
+            "PERCEPTRON": "Perceptroni",
+            "GRADIENT_DESCENT": "Gradienttimenetelmä",
+            "BACKPROPAGATION": "Vastavirta-algoritmi",
+            "ACTIVATION_FUNCTIONS": "Aktivointifunktiot",
+            "LOSS_FUNCTIONS": "Häviöfunktiot",
+            "MLP": "Monikerroksinen perceptroni (MLP)",
+            "EMBEDDINGS": "Upotukset",
+            "POOLING": "Pooling-kerrokset",
+            "ATTENTION": "Huomiomekanismi",
+            "TRANSFORMERS": "Transformer-mallit",
+            "SGD_MINIBATCH": "SGD ja minierät",
+            "CONVOLUTIONAL_LAYERS": "Konvoluutiokerrokset",
+            "PRETRAINED_TEXT_ENCODERS": "Esikoulutetut tekstienkooderit",
+            "LANGUAGE_MODELING": "Kielen mallintaminen",
+            "AGENT_ENVIRONMENT_LOOP": "Agentin ja ympäristön silmukka",
+            "POLICIES_RETURNS_DISCOUNT": "Politiikat, tuotot ja diskonttaus",
+            "VALUE_FUNCTIONS": "Arvofunktiot V ja Q"
+        },
+        "kinds": {
+            "DAILY": "Päivän visa",
+            "REVIEW": "Virheiden kertaus",
+            "SIMULATION": "Teoriasimulaatio"
+        },
+        "daily": {
+            "eyebrow": "Päivän visa",
+            "title": "{total} kysymystä tälle päivälle",
+            "resumeTitle": "Olet vastannut: {answered}/{total}",
+            "doneTitle": "Päivän osuus tehty: {correct}/{total} oikein",
+            "description": "Siihen menee noin viisi minuuttia. Näet selityksen jokaisen vastauksen jälkeen.",
+            "doneDescription": "Huomenna sinua odottaa viisi uutta kysymystä. Sitä ennen voit kerrata virheitäsi.",
+            "start": "Aloita visa",
+            "resume": "Jatka visaa",
+            "review": "Näytä tämän päivän vastaukset"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Ei vielä peräkkäisiä päiviä} one {Yksi päivä putkeen} other {# päivää putkeen}}",
+            "keep": "Tee tämän päivän visa, jotta putkesi jatkuu.",
+            "longest": "Pisin putkesi: {count, plural, one {yksi päivä} other {# päivää}}.",
+            "best": "Tämä on pisin putkesi.",
+            "none": "Putkesi alkaa ensimmäisestä visasta, jonka suoritat loppuun."
+        },
+        "mistakes": {
+            "title": "Virheesi",
+            "description": "{count, plural, one {Yksi kysymys, johon viimeisin vastauksesi oli väärä.} other {# kysymystä, joihin viimeisin vastauksesi oli väärä.}} Kertaat niitä viisi kerrallaan.",
+            "none": "Ei kerrattavia virheitä. Väärin menneet kysymykset näkyvät tässä.",
+            "start": "Kertaa virheesi"
+        },
+        "simulation": {
+            "title": "Teoriasimulaatio",
+            "description": "{questions} kysymystä {minutes} minuutissa opetussuunnitelman kaikista osioista. Oikeat vastaukset näytetään lopuksi.",
+            "unavailable": "Simulaatiot avautuvat, kun vähintään {questions} kysymystä on julkaistu.",
+            "start": "Aloita simulaatio",
+            "resume": "Jatka simulaatiota",
+            "recent": "Viimeisimmät simulaatiot",
+            "score": "{score}/{max} pistettä",
+            "timeLeft": "Aikaa jäljellä",
+            "answered": "{answered}/{total} vastattu",
+            "handIn": "Palauta",
+            "handInTitle": "Palautatko kokeesi?",
+            "handInDescription": "Olet vastannut kaikkiin kysymyksiin. Palautuksen jälkeen et voi muuttaa vastauksiasi.",
+            "handInUnanswered": "{count, plural, one {Yhteen kysymykseen ei ole vastattu} other {# kysymykseen ei ole vastattu}}. Palautuksen jälkeen et voi muuttaa vastauksiasi.",
+            "navigator": "Simulaation kysymykset",
+            "questionAnswered": "Kysymys {number}, vastattu",
+            "questionOpen": "Kysymys {number}, ei vastattu",
+            "previous": "Edellinen",
+            "next": "Seuraava",
+            "saving": "Tallennetaan…",
+            "saved": "Vastaus tallennettu. Voit muuttaa sitä palautukseen asti.",
+            "minutesLeft": "{minutes, plural, one {Yksi minuutti jäljellä} other {# minuuttia jäljellä}}.",
+            "rules": "Vastaukset tallennetaan sitä mukaa kuin valitset ne, ja niitä voi muuttaa palautukseen asti. Kello käy, vaikka suljet sivun, ja koe palautuu itsestään ajan päättyessä."
+        },
+        "player": {
+            "progress": "Tämän harjoituskerran kysymykset",
+            "questionOf": "Kysymys {number}/{total}",
+            "step": {
+                "current": "Kysymys {number}, käynnissä",
+                "upcoming": "Kysymys {number}, tulossa",
+                "correct": "Kysymys {number}, oikea vastaus",
+                "wrong": "Kysymys {number}, väärä vastaus"
+            },
+            "pick": "Valitse vaihtoehto.",
+            "final": "Vastausta ei voi muuttaa sen jälkeen, kun olet tarkistanut sen.",
+            "check": "Tarkista",
+            "correct": "Oikein!",
+            "wrong": "Väärin. Oikea vastaus on vaihtoehto {letter}.",
+            "next": "Seuraava kysymys",
+            "seeResults": "Näytä tulos"
+        },
+        "question": {
+            "optionLetter": "Vaihtoehto {letter}:",
+            "explanation": "Selitys",
+            "correctAnswer": "Oikea vastaus",
+            "yourAnswerCorrect": "Vastauksesi, oikein",
+            "yourAnswerWrong": "Vastauksesi, väärin"
+        },
+        "results": {
+            "title": "{correct}/{total} oikein",
+            "points": "{score}/{max} pistettä",
+            "time": "{minutes, plural, one {palautettu yhden minuutin jälkeen} other {palautettu # minuutin jälkeen}}",
+            "perfect": "Ei yhtään väärää vastausta. Hienoa!",
+            "mistakesHint": "Väärin menneet kysymykset ovat nyt kohdassa ”Virheesi”: voit kerrata niitä teoriaharjoittelun sivulta.",
+            "reviewHint": "Uudelleen väärin menneet kysymykset jäävät kohtaan ”Virheesi”.",
+            "skippedHint": "Vastaamattomat kysymykset eivät siirry kohtaan ”Virheesi”. Voit kohdata ne uudelleen päivän visoissa ja muissa simulaatioissa.",
+            "back": "Takaisin teoriaharjoitteluun",
+            "reviewTitle": "Kysymykset yksi kerrallaan",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Oikea vastaus",
+                "wrong": "Väärä vastaus",
+                "skipped": "Ei vastausta"
+            }
+        },
+        "errors": {
+            "load": "Teoriaharjoittelua ei voitu ladata.",
+            "session": "Tätä harjoituskertaa ei voitu ladata.",
+            "start": "Harjoituskertaa ei voitu aloittaa. Yritä uudelleen.",
+            "notEnough": "Tähän ei ole juuri nyt tarpeeksi julkaistuja kysymyksiä.",
+            "answer": "Vastausta ei voitu tallentaa. Tarkista internetyhteytesi ja yritä uudelleen.",
+            "finish": "Koetta ei voitu palauttaa. Yritä uudelleen.",
+            "closed": "Teoriaharjoittelu on suljettu, kunnes kilpailutilassa käytävä kierros päättyy. Se palaa, kun kierros on ohi."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Academia AI:ssa suorittamasi oppitunnit. Vain sinä näet ne. Niistä ei saa XP:tä, eivätkä ne vaikuta sijoituksiin.",
+        "unavailable": "Academia AI -edistymistäsi ei voi lukea juuri nyt. Yritä myöhemmin uudelleen.",
+        "empty": "Et ole vielä suorittanut yhtään oppituntia Academia AI:ssa. Oppitunnit selittävät täällä olevien tehtävien taustalla olevat ideat.",
+        "lessons": "Suoritetut oppitunnit",
+        "coursesFinished": "Suoritetut kurssit",
+        "lastLesson": "Viimeisin oppitunti",
+        "courseProgress": "{done}/{total} oppituntia",
+        "courseFinished": "{total, plural, one {yksi oppitunti, kurssi suoritettu} other {# oppituntia, kurssi suoritettu}}",
+        "titlesUnavailable": "Kurssiluetteloa ei voi lukea Academia AI:sta juuri nyt. Yllä oleva oppituntien määrä on ajan tasalla.",
+        "continue": "Jatka Academia AI:ssa",
+        "start": "Aloita Academia AI:ssa"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Viimeinen vaihe",
+        "title": "Täydennä profiilisi",
+        "description": "Valitse helposti tunnistettava julkinen nimi. Käytät sitä tulostaulukoissa, kilpailuissa ja keskusteluissa.",
+        "step": "Vaihe 01 / 01",
+        "panelTitle": "Identiteettisi alustalla",
+        "panelDescription": "Selkeän nimen ansiosta edistymistäsi on helppo seurata ja profiiliasi helppo jakaa.",
+        "benefitOne": "Helposti muistettava profiiliosoite",
+        "benefitTwo": "Yksi identiteetti kaikissa kilpailuissa",
+        "fieldTitle": "Valitse julkinen nimesi",
+        "fieldDescription": "Voit tarkistaa sen ennen kuin jatkat.",
+        "username": "Käyttäjänimi",
+        "placeholder": "esimerkki-nimi",
+        "hint": "3–20 merkkiä: pieniä kirjaimia, numeroita ja yhdysmerkkejä.",
+        "suggestion": "Suositeltu versio",
+        "useSuggestion": "Käytä nimeä {username}",
+        "validation": "Valitse 3–20 merkin käyttäjänimi, jossa on vain pieniä kirjaimia, numeroita ja yhdysmerkkejä.",
+        "taken": "Tämä käyttäjänimi on jo käytössä. Kokeile toista.",
+        "saveError": "Profiilia ei voitu vahvistaa. Tarkista yhteytesi ja yritä uudelleen.",
+        "submit": "Vahvista profiili"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Tietosuojakäytäntö",
+            "description": "Miten keräämme, käytämme ja suojaamme tietojasi kansallisten tekoälyolympialaisten alustalla.",
+            "eyebrow": "Tietosi"
+        },
+        "terms": {
+            "title": "Käyttöehdot",
+            "description": "Selkeät säännöt, jotka pitävät alustan reiluna, turvallisena ja hyödyllisenä koko yhteisölle.",
+            "eyebrow": "Alustan säännöt"
+        },
+        "englishNotice": "Tämä oikeudellinen asiakirja on tällä hetkellä saatavilla vain englanniksi. Jos tarvitset lisätietoja tai saavutettavan version, ota yhteyttä osoitteeseen <email>contact@olimpiada-ai.ro</email>."
     }
 }

@@ -44,6 +44,7 @@ import {
 } from '@/lib/profile-published-problems';
 import { getTranslations } from 'next-intl/server';
 import { AlertTriangle, CircleUserRound, Home, LockKeyhole, RotateCcw, Trophy } from 'lucide-react';
+import { withMessages } from '@/lib/page-messages';
 
 /**
  * Enable ISR (Incremental Static Regeneration) for profile pages.
@@ -266,16 +267,13 @@ export async function generateMetadata({
         // The page handles the error display; profiles are never indexed (see above).
         return {
             title: { absolute: `${tProfile('title')} - MLCompete` },
-            description:
-                locale === 'ro'
-                    ? 'Profil de utilizator pe platforma MLCompete.'
-                    : 'User profile on MLCompete.',
+            description: tProfile('metadataFallbackDescription'),
             robots: { index: false, follow: true },
         };
     }
 }
 
-export default async function ProfilePage({
+async function ProfilePage({
     params: paramsPromise,
     searchParams: searchParamsPromise,
 }: {
@@ -648,3 +646,8 @@ function StateAction({
         </Link>
     );
 }
+
+export default withMessages(
+    ['academyProgress', 'articles', 'editorial', 'profile', 'rating'],
+    ProfilePage,
+);

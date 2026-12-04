@@ -24,6 +24,7 @@ import {
     TheoryError,
     type TheoryOverview,
 } from '@/lib/theory';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata(): Promise<Metadata> {
     const locale = await getServerLocale();
@@ -47,7 +48,7 @@ async function loadOverview(): Promise<Loaded> {
  * The theory trainer (task T-17): short questions on the subtopics the IOAI syllabus
  * asks for in theory. Visitors read what it is; signed-in students practise.
  */
-export default async function TheoryPage() {
+async function TheoryPage() {
     const [t, tCommon, locale, session] = await Promise.all([
         getTranslations('theory'),
         getTranslations('common'),
@@ -194,3 +195,5 @@ export default async function TheoryPage() {
         </PlatformPageShell>
     );
 }
+
+export default withMessages(['theory'], TheoryPage);

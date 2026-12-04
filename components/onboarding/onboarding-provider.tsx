@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useSession } from 'next-auth/react';
 
 import { useCompetitionData } from '@/components/competition-data-provider';
-import { OnboardingWizard } from '@/components/onboarding/onboarding-wizard';
+import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
 import { fetchApi } from '@/lib/api';
 import { normalizeOnboardingProfile, type ProfilePayload } from '@/lib/onboarding-profile-response';
@@ -17,6 +17,12 @@ class OnboardingProfileError extends Error {
         super(status ? `Profile request failed (${status})` : 'Profile request failed');
     }
 }
+
+// Loaded only for a signed-in student who has not finished onboarding (Q-11).
+const OnboardingWizard = dynamic(
+    () => import('@/components/onboarding/onboarding-wizard').then((m) => m.OnboardingWizard),
+    { ssr: false },
+);
 
 export function OnboardingProvider({ firstProblemId = null }: { firstProblemId?: number | null }) {
     const { data: session, status } = useSession();

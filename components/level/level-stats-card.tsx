@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { AwardIcon, SparklesIcon, TrendingUpIcon } from 'lucide-react';
@@ -174,14 +174,14 @@ export function LevelStatsCard({
     // Apply hover animation if reduced motion is not preferred
     if (!prefersReducedMotion) {
         return (
-            <motion.div
+            <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ ...motionTransition, duration: 0.5 }}
                 whileHover={{ scale: 1.02 }}
             >
                 {cardContent}
-            </motion.div>
+            </m.div>
         );
     }
 

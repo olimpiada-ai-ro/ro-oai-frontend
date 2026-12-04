@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SignIn } from '@/components/sign-in';
 import { getServerLocale } from '@/lib/i18n-server';
 import { generateLoginMetadata } from '@/lib/seo/page-metadata';
+import { withMessages } from '@/lib/page-messages';
 
 /**
  * Generate metadata for login page
@@ -21,6 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-export default async function LoginPage() {
+async function LoginPage() {
     return <SignIn />;
 }
+
+export default withMessages(['auth'], LoginPage);

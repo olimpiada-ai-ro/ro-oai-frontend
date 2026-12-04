@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactNode, memo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useLocale } from '@/hooks/use-locale';
 import { languageSwitchVariants } from '@/lib/animations';
 
@@ -40,7 +40,7 @@ export const TranslatedContent = memo(function TranslatedContent({
 
     return (
         <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
                 key={locale}
                 variants={languageSwitchVariants}
                 initial="hidden"
@@ -49,7 +49,7 @@ export const TranslatedContent = memo(function TranslatedContent({
                 className={className}
             >
                 {children}
-            </motion.div>
+            </m.div>
         </AnimatePresence>
     );
 });

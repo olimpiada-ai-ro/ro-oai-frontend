@@ -2,7 +2,7 @@ import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import type React from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 
 import roMessages from '@/locales/ro.json';
@@ -34,6 +34,12 @@ vi.mock('@/lib/theory', async (importOriginal) => ({
 }));
 
 import { TheorySessionPlayer } from '@/components/theory/theory-session-player';
+import { loadCodeRenderer, loadLatexRenderer } from '@/lib/rich-text';
+
+beforeAll(async () => {
+    // Formulas are drawn once KaTeX has loaded; load it first, as a page shown before has.
+    await Promise.all([loadLatexRenderer(), loadCodeRenderer()]);
+});
 
 function question(id: number, overrides: Partial<TheoryQuestion> = {}): TheoryQuestion {
     return {

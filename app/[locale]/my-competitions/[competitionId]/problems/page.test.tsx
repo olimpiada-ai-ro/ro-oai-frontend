@@ -22,6 +22,10 @@ vi.mock('next-intl/server', () => ({
     ),
 }));
 vi.mock('next/navigation', () => ({ redirect: vi.fn(), unstable_rethrow: mocks.rethrow }));
+// The page itself, without the messages it sends to the browser (lib/message-namespaces.test.ts).
+vi.mock('@/lib/page-messages', () => ({
+    withMessages: (_namespaces: unknown, Route: unknown) => Route,
+}));
 vi.mock('@/i18n/routing', () => ({
     Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
         <a href={href} {...rest}>

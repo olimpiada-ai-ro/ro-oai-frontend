@@ -6,6 +6,7 @@ import { EvaluatorGuide } from '@/components/problem-proposals/evaluator-guide';
 import { getSession } from '@/lib/auth';
 import { getEvaluatorContract } from '@/lib/problem-proposals';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string }>;
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
         'The supported evaluator contract, templates, file roles, and validation rules for MLCompete problem proposals.',
 };
 
-export default async function ProblemProposalEvaluatorGuidePage({ params }: Props) {
+async function ProblemProposalEvaluatorGuidePage({ params }: Props) {
     const { locale: localeParam } = await params;
     setRequestLocale(localeParam as Locale);
     const [session, contract] = await Promise.all([getSession(), getEvaluatorContract()]);
@@ -27,3 +28,5 @@ export default async function ProblemProposalEvaluatorGuidePage({ params }: Prop
     }
     return <EvaluatorGuide contract={contract} />;
 }
+
+export default withMessages(['problemProposals'], ProblemProposalEvaluatorGuidePage);

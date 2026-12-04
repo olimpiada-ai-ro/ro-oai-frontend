@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence, Variants } from 'framer-motion';
+import { m, AnimatePresence, Variants } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { ReactNode, useState, useEffect } from 'react';
 import { pageTransitionVariants, getAnimationConfig, DURATION } from '@/lib/animations';
@@ -144,11 +144,11 @@ export function PageTransition({
             </div>
 
             <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={pathname} className={className} {...animationConfig}>
+                <m.div key={pathname} className={className} {...animationConfig}>
                     {isLoading && showLoadingSkeleton
                         ? loadingComponent || <DefaultLoadingSkeleton />
                         : children}
-                </motion.div>
+                </m.div>
             </AnimatePresence>
         </>
     );

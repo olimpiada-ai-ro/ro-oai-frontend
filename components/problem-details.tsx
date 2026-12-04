@@ -69,8 +69,7 @@ import { formatShortDate, formatTime } from '@/lib/i18n-formatting';
 import { analytics, AnalyticsEvents } from '@/lib/analytics';
 import { mapSimpleLeaderboardEntry } from '@/lib/mappers';
 import { getProblemContent } from '@/lib/problem-translations';
-import { renderLatex } from '@/lib/render-latex';
-import { renderCodeBlocks } from '@/lib/render-code-blocks';
+import { RichHtml } from '@/components/rich-html';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
 import { createCodeCopyHandler } from '@/components/code-block-copy';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
@@ -281,26 +280,30 @@ export function ProblemDetails({
     const tDifficulty = useTranslations('difficulty');
     const tSubmissionStatus = useTranslations('submissionStatus');
     const tMyQuestions = useTranslations('myQuestions');
+    const tSubmissionDetails = useTranslations('submissionDetails');
+    const submissionStatusLabel = (status: string) =>
+        ({
+            EVALUATED: tSubmissionDetails('evaluated'),
+            PROCESSING: tSubmissionDetails('processing'),
+            PENDING: tSubmissionDetails('processing'),
+            ERROR: tSubmissionDetails('error'),
+        })[status] ?? status;
     const canViewSubmissions =
         submissionPage !== null || submissionsLoadFailed || status === 'authenticated';
 
     // Get translated problem content based on current locale
     const problemContent = getProblemContent(problem, locale);
     const problemAuthors = getProblemAuthors(problem);
-    const renderedDescription = useMemo(() => {
-        const withCode = renderCodeBlocks(problemContent.longDescription, {
-            copy: tCommon('copyCode'),
-            copied: tCommon('codeCopied'),
-        });
-        const withLatex = renderLatex(withCode, tCommon('clickToCopyFormula'));
-
-        // The page header owns the single h1. Problem-authored HTML starts at h2.
-        const normalizedHeadings = withLatex
-            .replace(/<h1(?=\s|>)/gi, '<h2')
-            .replace(/<\/h1\s*>/gi, '</h2>');
-
-        return normalizeAuthoredHtmlAnchorTargets(normalizedHeadings);
-    }, [problemContent.longDescription, tCommon]);
+    // The page header owns the single h1. Problem-authored HTML starts at h2.
+    const descriptionHtml = useMemo(
+        () =>
+            normalizeAuthoredHtmlAnchorTargets(
+                problemContent.longDescription
+                    .replace(/<h1(?=\s|>)/gi, '<h2')
+                    .replace(/<\/h1\s*>/gi, '</h2>'),
+            ),
+        [problemContent.longDescription],
+    );
     const onLatexClick = useMemo(() => createLatexClickHandler(tCommon('latexCopied')), [tCommon]);
     const onLatexKeyDown = useMemo(
         () => createLatexKeyDownHandler(tCommon('latexCopied')),
@@ -1090,12 +1093,20 @@ export function ProblemDetails({
                                                     </CardHeader>
                                                     <CardContent
                                                         className="themed-html max-w-none px-5 py-6 text-sm leading-relaxed text-[var(--platform-ink)] sm:px-7 sm:py-8 sm:text-base [&_p]:max-w-[72ch]"
-                                                        dangerouslySetInnerHTML={{
-                                                            __html: renderedDescription,
-                                                        }}
                                                         onClick={onContentClick}
                                                         onKeyDown={onLatexKeyDown}
-                                                    />
+                                                    >
+                                                        <RichHtml
+                                                            html={descriptionHtml}
+                                                            formulaTooltip={tCommon(
+                                                                'clickToCopyFormula',
+                                                            )}
+                                                            codeLabels={{
+                                                                copy: tCommon('copyCode'),
+                                                                copied: tCommon('codeCopied'),
+                                                            }}
+                                                        />
+                                                    </CardContent>
                                                 </Card>
                                                 <ProblemHintsSection
                                                     problemId={problem.id}
@@ -1450,9 +1461,9 @@ export function ProblemDetails({
                                                                                                         className="rounded-none border border-emerald-700/35 bg-emerald-500/10 text-xs text-emerald-800 hover:bg-emerald-500/15 dark:text-emerald-200"
                                                                                                     >
                                                                                                         <CheckCircle2Icon className="h-3 w-3 mr-1" />
-                                                                                                        {
-                                                                                                            sub.status
-                                                                                                        }
+                                                                                                        {submissionStatusLabel(
+                                                                                                            sub.status,
+                                                                                                        )}
                                                                                                     </Badge>
                                                                                                 ) : sub.status ===
                                                                                                   'PROCESSING' ? (
@@ -1461,9 +1472,9 @@ export function ProblemDetails({
                                                                                                         className="rounded-none border border-amber-700/35 bg-amber-500/10 text-xs text-amber-800 dark:text-amber-200"
                                                                                                     >
                                                                                                         <Loader2Icon className="me-1 h-3 w-3 animate-spin" />
-                                                                                                        {
-                                                                                                            sub.status
-                                                                                                        }
+                                                                                                        {submissionStatusLabel(
+                                                                                                            sub.status,
+                                                                                                        )}
                                                                                                     </Badge>
                                                                                                 ) : sub.status ===
                                                                                                   'ERROR' ? (
@@ -1472,18 +1483,18 @@ export function ProblemDetails({
                                                                                                         className="rounded-none text-xs"
                                                                                                     >
                                                                                                         <XCircleIcon className="h-3 w-3 mr-1" />
-                                                                                                        {
-                                                                                                            sub.status
-                                                                                                        }
+                                                                                                        {submissionStatusLabel(
+                                                                                                            sub.status,
+                                                                                                        )}
                                                                                                     </Badge>
                                                                                                 ) : (
                                                                                                     <Badge
                                                                                                         variant="secondary"
                                                                                                         className="rounded-none text-xs"
                                                                                                     >
-                                                                                                        {
-                                                                                                            sub.status
-                                                                                                        }
+                                                                                                        {submissionStatusLabel(
+                                                                                                            sub.status,
+                                                                                                        )}
                                                                                                     </Badge>
                                                                                                 )}
                                                                                             </div>

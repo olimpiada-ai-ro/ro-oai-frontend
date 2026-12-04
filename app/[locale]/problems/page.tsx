@@ -34,6 +34,7 @@ import {
 import { Link } from '@/i18n/routing';
 import { getServerLocale } from '@/lib/i18n-server';
 import { generateProblemsListMetadata } from '@/lib/seo/page-metadata';
+import { withMessages } from '@/lib/page-messages';
 
 // Types mirroring the home page
 type PageProps = {
@@ -223,7 +224,7 @@ function calculateCategoryCounts(categories: Category[]): Record<number, number>
     return counts;
 }
 
-export default async function ProblemsPage({ searchParams }: PageProps) {
+async function ProblemsPage({ searchParams }: PageProps) {
     const t = await getTranslations('problems');
     const tCommon = await getTranslations('common');
     const tCategoryNames = await getTranslations('problems.categoryNames');
@@ -475,3 +476,8 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
         </PlatformPageShell>
     );
 }
+
+export default withMessages(
+    ['accessibility', 'difficulty', 'filters', 'pagination', 'problems', 'skillTags'],
+    ProblemsPage,
+);

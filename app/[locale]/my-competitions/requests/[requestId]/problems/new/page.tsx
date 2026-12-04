@@ -11,11 +11,12 @@ import {
 } from '@/lib/competition-hosting';
 import { getEvaluatorContract } from '@/lib/problem-proposals';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = { params: Promise<{ locale: string; requestId: string }> };
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-export default async function NewHostingRequestProblemPage({ params }: Props) {
+async function NewHostingRequestProblemPage({ params }: Props) {
     const { locale: localeParam, requestId } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -55,3 +56,8 @@ export default async function NewHostingRequestProblemPage({ params }: Props) {
         throw error;
     }
 }
+
+export default withMessages(
+    ['competitionHosting', 'problemProposals', 'problems'],
+    NewHostingRequestProblemPage,
+);

@@ -14,10 +14,14 @@ import { useSession } from 'next-auth/react';
 import { useAchievementNotifications } from '@/components/achievements/achievement-notification-provider';
 import type { LevelUpNotification as LevelUpNotificationType } from '@/lib/level/types';
 
-import {
-    LevelNotificationContainer,
-    type LevelNotificationItem,
-} from './level-notification-container';
+import dynamic from 'next/dynamic';
+import type { LevelNotificationItem } from './level-notification-container';
+
+// Loaded once there is a level-up to announce, never for visitors (Q-11).
+const LevelNotificationContainer = dynamic(
+    () => import('./level-notification-container').then((m) => m.LevelNotificationContainer),
+    { ssr: false },
+);
 
 // Re-export the type for consumers
 export type { LevelNotificationItem };
@@ -152,12 +156,14 @@ export function LevelNotificationProvider({
             {children}
 
             {/* Render notification toasts */}
-            <LevelNotificationContainer
-                notifications={hasActiveAchievement ? [] : notifications}
-                onDismiss={dismissNotification}
-                maxVisible={maxVisible}
-                autoDismissDuration={autoDismissDuration}
-            />
+            {notifications.length > 0 && (
+                <LevelNotificationContainer
+                    notifications={hasActiveAchievement ? [] : notifications}
+                    onDismiss={dismissNotification}
+                    maxVisible={maxVisible}
+                    autoDismissDuration={autoDismissDuration}
+                />
+            )}
         </LevelNotificationContext.Provider>
     );
 }

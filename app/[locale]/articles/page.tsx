@@ -18,6 +18,7 @@ import {
     getOgLocale,
 } from '@/lib/seo/config';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string }>;
@@ -98,7 +99,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     };
 }
 
-export default async function ArticlesPage({ params, searchParams }: Props) {
+async function ArticlesPage({ params, searchParams }: Props) {
     const [{ locale: localeParam }, query] = await Promise.all([params, searchParams]);
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -151,3 +152,5 @@ export default async function ArticlesPage({ params, searchParams }: Props) {
         <ArticleIndexView articles={articles} locale={locale} labels={labels} filters={filters} />
     );
 }
+
+export default withMessages(['articles'], ArticlesPage);

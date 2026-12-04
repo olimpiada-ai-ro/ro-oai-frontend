@@ -6,13 +6,14 @@ import { getServerLocale } from '@/lib/i18n-server';
 import { getTranslations } from 'next-intl/server';
 import { FileText } from 'lucide-react';
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata() {
     const locale = await getServerLocale();
     return generateMyRequestsMetadata(locale);
 }
 
-export default async function MyRequestsPage() {
+async function MyRequestsPage() {
     const t = await getTranslations('myRequests');
 
     return (
@@ -46,3 +47,5 @@ function MyRequestsSkeleton() {
         </div>
     );
 }
+
+export default withMessages(['myRequests'], MyRequestsPage);

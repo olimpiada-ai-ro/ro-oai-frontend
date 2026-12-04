@@ -1,7 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import {
@@ -85,9 +86,11 @@ export function LevelBadge({
     showTierIcon = false,
     className,
 }: LevelBadgeProps) {
+    const t = useTranslations('level');
     // Calculate tier from level if not provided
     const tier = providedTier ?? getTierForLevel(level);
     const tierConfig = TIER_CONFIG[tier];
+    const tierName = t(`tiers.${tier}`);
     const sizeStyle = sizeStyles[size];
 
     // Check for reduced motion preference
@@ -138,7 +141,7 @@ export function LevelBadge({
                 ['--level-glow-color' as string]: tierConfig.glowColor,
             }}
             role="img"
-            aria-label={`Level ${level} - ${tierConfig.name} tier`}
+            aria-label={t('levelBadgeAriaLabel', { level, tier: tierName })}
             onMouseEnter={(e) => {
                 if (!prefersReducedMotion) {
                     e.currentTarget.style.boxShadow = `0 0 ${hoverGlowSize}px ${tierConfig.glowColor}`;
@@ -170,9 +173,7 @@ export function LevelBadge({
             <TooltipContent>
                 <div className="flex items-center gap-1.5">
                     <span aria-hidden="true">{tierConfig.icon}</span>
-                    <span>
-                        Level {level} • {tierConfig.name}
-                    </span>
+                    <span>{t('levelTier', { level, tier: tierName })}</span>
                 </div>
             </TooltipContent>
         </Tooltip>
@@ -181,14 +182,14 @@ export function LevelBadge({
     // Apply hover animation if reduced motion is not preferred
     if (!prefersReducedMotion) {
         return (
-            <motion.div
+            <m.div
                 className="inline-flex"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
                 transition={motionTransition}
             >
                 {badgeWithTooltip}
-            </motion.div>
+            </m.div>
         );
     }
 

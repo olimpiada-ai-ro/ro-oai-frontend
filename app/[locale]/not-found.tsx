@@ -6,7 +6,7 @@ import { getMessages, getServerLocale } from '@/lib/i18n-server';
 import { generateMetadata as generateSEOMetadata } from '@/lib/seo/metadata';
 import type { MetadataConfig } from '@/lib/seo/types';
 import { getCanonicalUrl } from '@/lib/seo/canonical';
-import { NotFoundTracker } from '@/components/not-found-tracker';
+import { LazyNotFoundTracker } from '@/components/not-found-tracker-lazy';
 import { PlatformPageShell } from '@/components/platform-page-shell';
 
 const primaryLinkClassName =
@@ -51,7 +51,7 @@ export default async function NotFound() {
 
     return (
         <PlatformPageShell contentClassName="flex min-h-[calc(100dvh-9rem)] items-center">
-            <NotFoundTracker />
+            <LazyNotFoundTracker />
             <section className="grid w-full items-center gap-10 py-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
                 <div className="min-w-0">
                     <p className="platform-page-eyebrow">

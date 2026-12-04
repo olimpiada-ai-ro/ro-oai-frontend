@@ -18,6 +18,7 @@ import { render, screen, cleanup } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { ExperienceBar } from './experience-bar';
 import { getTierForLevel } from '@/lib/level/tier-config';
+import enMessages from '@/locales/en.json';
 import type { LevelProgress } from '@/lib/level/types';
 
 // Wrapper component for testing with TooltipProvider
@@ -27,7 +28,7 @@ function renderWithTooltip(ui: React.ReactElement) {
     // Clean up any previous renders
     cleanup();
     return render(
-        <NextIntlClientProvider locale="en" messages={{}}>
+        <NextIntlClientProvider locale="en" messages={enMessages}>
             <TooltipProvider>{ui}</TooltipProvider>
         </NextIntlClientProvider>,
     );
@@ -120,8 +121,8 @@ describe('ExperienceBar Property-Based Tests', () => {
                 // Get the progress bar
                 const progressBar = screen.getByRole('progressbar');
 
-                // Should contain "MAX LEVEL" text
-                expect(progressBar.textContent).toContain('MAX LEVEL');
+                // Should contain the "Max Level" text, shown in capitals by CSS
+                expect(progressBar.textContent).toContain('Max Level');
 
                 // Details section should show "Max Level"
                 const container = progressBar.parentElement;
