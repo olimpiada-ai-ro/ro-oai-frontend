@@ -1012,6 +1012,8 @@
         "oniaV2Description": "L’attuale stile «quaderno di gara», con geometrie nette e decisi accenti viola.",
         "oniaV1Name": "ONIA v1 · Classico",
         "oniaV1Description": "Lo stile familiare di prima del restyling del 2026, con superfici arrotondate e accenti blu-viola.",
+        "plainName": "Semplice",
+        "plainDescription": "Un layout piatto e minimale, con link blu e schede sottolineate, nello spirito dei classici giudici online.",
         "colorModeLabel": "Modalità colore",
         "colorModeDescription": "Scegli come applicare i colori chiari e scuri. Modalità attuale: {mode}",
         "appearanceSaving": "Salvataggio della scelta nel tuo account…",

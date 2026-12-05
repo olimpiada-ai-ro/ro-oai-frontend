@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Obecny styl inspirowany zeszytem konkursowym, z wyrazistą geometrią i mocnymi fioletowymi akcentami.",
         "oniaV1Name": "ONIA v1 · Klasyczny",
         "oniaV1Description": "Znany styl sprzed przeprojektowania w 2026 roku, z zaokrąglonymi powierzchniami i niebiesko-fioletowymi akcentami.",
+        "plainName": "Prosty",
+        "plainDescription": "Płaski, minimalistyczny układ z niebieskimi linkami i podkreślonymi kartami, w duchu klasycznych sprawdzarek online.",
         "colorModeLabel": "Tryb kolorów",
         "colorModeDescription": "Wybierz, jak stosowane są jasne i ciemne kolory. Bieżący tryb: {mode}",
         "appearanceSaving": "Zapisywanie wyboru na Twoim koncie…",

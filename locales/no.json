@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Den nåværende stilen, inspirert av notatbøker fra konkurranser, med skarp geometri og kraftige fiolette aksenter.",
         "oniaV1Name": "ONIA v1 · Klassisk",
         "oniaV1Description": "Den kjente stilen fra før redesignet i 2026, med avrundede flater og blåfiolette aksenter.",
+        "plainName": "Enkel",
+        "plainDescription": "Et flatt, minimalistisk oppsett med blå lenker og understrekede faner, i stil med klassiske nettbaserte bedømmingssystemer.",
         "colorModeLabel": "Fargemodus",
         "colorModeDescription": "Velg hvordan lyse og mørke farger brukes. Nåværende modus: {mode}",
         "appearanceSaving": "Lagrer valget på kontoen din…",

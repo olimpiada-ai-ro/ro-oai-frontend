@@ -1012,6 +1012,8 @@
         "oniaV2Description": "当前的竞赛笔记本风格，线条利落，搭配醒目的紫色点缀。",
         "oniaV1Name": "ONIA v1 · 经典",
         "oniaV1Description": "2026 年改版前的熟悉风格，圆角界面，搭配蓝紫色点缀。",
+        "plainName": "简洁",
+        "plainDescription": "扁平、极简的布局，蓝色链接和下划线标签页，延续经典在线评测系统的风格。",
         "colorModeLabel": "颜色模式",
         "colorModeDescription": "选择浅色和深色的应用方式。当前模式：{mode}",
         "appearanceSaving": "正在将此选择保存到您的账户…",

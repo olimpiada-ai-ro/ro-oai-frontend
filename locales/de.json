@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Der aktuelle Stil im Look eines Wettbewerbshefts, mit klaren Formen und kräftigen violetten Akzenten.",
         "oniaV1Name": "ONIA v1 · Klassisch",
         "oniaV1Description": "Der vertraute Stil aus der Zeit vor dem Redesign 2026, mit abgerundeten Flächen und blauvioletten Akzenten.",
+        "plainName": "Schlicht",
+        "plainDescription": "Ein flaches, minimalistisches Layout mit blauen Links und unterstrichenen Tabs, im Stil klassischer Online-Judges.",
         "colorModeLabel": "Farbmodus",
         "colorModeDescription": "Wähle, wie helle und dunkle Farben angewendet werden. Aktueller Modus: {mode}",
         "appearanceSaving": "Auswahl wird in deinem Konto gespeichert…",

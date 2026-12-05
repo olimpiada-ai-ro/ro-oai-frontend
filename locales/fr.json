@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Le style actuel, inspiré du cahier de concours, avec une géométrie nette et des accents violets prononcés.",
         "oniaV1Name": "ONIA v1 · Classique",
         "oniaV1Description": "Le style familier d’avant la refonte de 2026, avec des surfaces arrondies et des accents bleu-violet.",
+        "plainName": "Sobre",
+        "plainDescription": "Une mise en page plate et minimaliste, avec des liens bleus et des onglets soulignés, dans l’esprit des juges en ligne classiques.",
         "colorModeLabel": "Mode de couleur",
         "colorModeDescription": "Choisissez comment les couleurs claires et sombres sont appliquées. Mode actuel : {mode}",
         "appearanceSaving": "Enregistrement de ce choix dans votre compte…",

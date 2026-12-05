@@ -1012,6 +1012,8 @@
         "oniaV2Description": "A jelenlegi, versenyfüzet-ihlette stílus, éles formákkal és erőteljes ibolyaszínű hangsúlyokkal.",
         "oniaV1Name": "ONIA v1 · Klasszikus",
         "oniaV1Description": "A 2026-os újratervezés előtti megszokott stílus, lekerekített felületekkel és kékes-ibolya hangsúlyokkal.",
+        "plainName": "Egyszerű",
+        "plainDescription": "Lapos, minimalista elrendezés kék hivatkozásokkal és aláhúzott fülekkel, a klasszikus online értékelő rendszerek szellemében.",
         "colorModeLabel": "Színmód",
         "colorModeDescription": "Válassza ki, hogyan legyenek alkalmazva a világos és a sötét színek. Jelenlegi mód: {mode}",
         "appearanceSaving": "A választás mentése a fiókjába…",

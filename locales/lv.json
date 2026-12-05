@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Pašreizējais sacensību piezīmju grāmatiņas stils ar asām formām un spilgtiem violetiem akcentiem.",
         "oniaV1Name": "ONIA v1 · Klasiskais",
         "oniaV1Description": "Pazīstamais stils no laika pirms 2026. gada dizaina atjaunināšanas, ar noapaļotām virsmām un zili violetiem akcentiem.",
+        "plainName": "Vienkāršs",
+        "plainDescription": "Plakans, minimālistisks izkārtojums ar zilām saitēm un pasvītrotām cilnēm klasisko tiešsaistes vērtēšanas sistēmu garā.",
         "colorModeLabel": "Krāsu režīms",
         "colorModeDescription": "Izvēlieties, kā tiek lietotas gaišās un tumšās krāsas. Pašreizējais režīms: {mode}",
         "appearanceSaving": "Saglabā šo izvēli jūsu kontā…",

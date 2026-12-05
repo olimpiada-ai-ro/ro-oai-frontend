@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Dabartinis varžybų sąsiuvinio stilius su aiškiomis geometrinėmis formomis ir ryškiais violetiniais akcentais.",
         "oniaV1Name": "ONIA v1 · Klasikinis",
         "oniaV1Description": "Pažįstamas stilius, naudotas iki 2026 m. dizaino atnaujinimo, su suapvalintais paviršiais ir mėlynai violetiniais akcentais.",
+        "plainName": "Paprastas",
+        "plainDescription": "Plokščias, minimalistinis išdėstymas su mėlynomis nuorodomis ir pabrauktais skirtukais, klasikinių internetinių vertinimo sistemų dvasia.",
         "colorModeLabel": "Spalvų režimas",
         "colorModeDescription": "Pasirinkite, kaip taikomos šviesios ir tamsios spalvos. Dabartinis režimas: {mode}",
         "appearanceSaving": "Šis pasirinkimas išsaugomas jūsų paskyroje…",

@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Nykyinen kilpailuvihkotyyli, jossa on terävä geometria ja rohkeat violetit korostukset.",
         "oniaV1Name": "ONIA v1 · Klassinen",
         "oniaV1Description": "Tuttu tyyli ajalta ennen vuoden 2026 uudistusta, pyöristetyillä pinnoilla ja sinivioleteilla korostuksilla.",
+        "plainName": "Pelkistetty",
+        "plainDescription": "Litteä ja minimalistinen asettelu sinisillä linkeillä ja alleviivatuilla välilehdillä klassisten verkkoarvioijien hengessä.",
         "colorModeLabel": "Väritila",
         "colorModeDescription": "Valitse, miten vaaleita ja tummia värejä käytetään. Nykyinen tila: {mode}",
         "appearanceSaving": "Tallennetaan valintaa tilillesi…",

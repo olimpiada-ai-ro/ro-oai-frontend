@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Trenutačni stil natjecateljske bilježnice, s oštrom geometrijom i izraženim ljubičastim naglascima.",
         "oniaV1Name": "ONIA v1 · Klasični",
         "oniaV1Description": "Poznati stil iz vremena prije redizajna 2026., sa zaobljenim površinama i plavo-ljubičastim naglascima.",
+        "plainName": "Jednostavno",
+        "plainDescription": "Ravan, minimalistički izgled s plavim poveznicama i podcrtanim karticama, u duhu klasičnih online sustava za vrednovanje.",
         "colorModeLabel": "Način boja",
         "colorModeDescription": "Odaberite kako se primjenjuju svijetle i tamne boje. Trenutačni način: {mode}",
         "appearanceSaving": "Spremanje odabira u vaš račun…",

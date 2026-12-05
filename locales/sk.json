@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Aktuálny štýl inšpirovaný súťažným zošitom s ostrou geometriou a výraznými fialovými akcentmi.",
         "oniaV1Name": "ONIA v1 · Klasický",
         "oniaV1Description": "Známy štýl spred redizajnu v roku 2026 so zaoblenými plochami a modrofialovými akcentmi.",
+        "plainName": "Jednoduchý",
+        "plainDescription": "Plochý, minimalistický vzhľad s modrými odkazmi a podčiarknutými záložkami v duchu klasických online hodnotiacich systémov.",
         "colorModeLabel": "Farebný režim",
         "colorModeDescription": "Vyberte, ako sa použijú svetlé a tmavé farby. Aktuálny režim: {mode}",
         "appearanceSaving": "Táto voľba sa ukladá do vášho účtu…",

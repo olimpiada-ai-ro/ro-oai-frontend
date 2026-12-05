@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Trenutni slog, ki spominja na tekmovalni zvezek, z ostro geometrijo in izrazitimi vijoličnimi poudarki.",
         "oniaV1Name": "ONIA v1 · Klasično",
         "oniaV1Description": "Znani slog izpred prenove leta 2026, z zaobljenimi površinami in modro-vijoličnimi poudarki.",
+        "plainName": "Preprosto",
+        "plainDescription": "Ploska, minimalistična postavitev z modrimi povezavami in podčrtanimi zavihki v duhu klasičnih spletnih ocenjevalnikov.",
         "colorModeLabel": "Barvni način",
         "colorModeDescription": "Izberite, kako se uporabljajo svetle in temne barve. Trenutni način: {mode}",
         "appearanceSaving": "Shranjevanje te izbire v vaš račun…",
