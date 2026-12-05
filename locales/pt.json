@@ -1012,6 +1012,8 @@
         "oniaV2Description": "O estilo atual de caderno de competição, com geometria nítida e realces violeta marcantes.",
         "oniaV1Name": "ONIA v1 · Clássico",
         "oniaV1Description": "O estilo familiar de antes do redesenho de 2026, com superfícies arredondadas e realces azul-violeta.",
+        "plainName": "Simples",
+        "plainDescription": "Um layout plano e minimalista, com links azuis e abas sublinhadas, no espírito dos juízes online clássicos.",
         "colorModeLabel": "Modo de cor",
         "colorModeDescription": "Escolhe como são aplicadas as cores claras e escuras. Modo atual: {mode}",
         "appearanceSaving": "A guardar esta escolha na tua conta…",

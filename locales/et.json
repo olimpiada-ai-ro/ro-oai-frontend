@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Praegune võistlusvihiku stiil selgete geomeetriliste vormide ja julgete violetsete aktsentidega.",
         "oniaV1Name": "ONIA v1 · Klassikaline",
         "oniaV1Description": "Tuttav stiil enne 2026. aasta ümberkujundust, ümarate pindade ja sinakasvioletsete aktsentidega.",
+        "plainName": "Lihtne",
+        "plainDescription": "Lame ja minimalistlik kujundus siniste linkide ja allajoonitud vahekaartidega klassikaliste veebihindajate vaimus.",
         "colorModeLabel": "Värvirežiim",
         "colorModeDescription": "Vali, kuidas heledaid ja tumedaid värve rakendatakse. Praegune režiim: {mode}",
         "appearanceSaving": "Selle valiku salvestamine sinu kontole…",

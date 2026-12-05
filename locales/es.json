@@ -1012,6 +1012,8 @@
         "oniaV2Description": "El estilo actual de cuaderno de competición, con geometría nítida y acentos violetas intensos.",
         "oniaV1Name": "ONIA v1 · Clásico",
         "oniaV1Description": "El estilo de siempre, anterior al rediseño de 2026, con superficies redondeadas y acentos azul violeta.",
+        "plainName": "Sencillo",
+        "plainDescription": "Un diseño plano y minimalista con enlaces azules y pestañas subrayadas, al estilo de los jueces en línea clásicos.",
         "colorModeLabel": "Modo de color",
         "colorModeDescription": "Elige cómo se aplican los colores claros y oscuros. Modo actual: {mode}",
         "appearanceSaving": "Guardando esta elección en tu cuenta…",

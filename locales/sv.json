@@ -1012,6 +1012,8 @@
         "oniaV2Description": "Den nuvarande stilen, inspirerad av ett tävlingshäfte, med skarp geometri och kraftfulla violetta accenter.",
         "oniaV1Name": "ONIA v1 · Klassisk",
         "oniaV1Description": "Den välbekanta stilen från före omdesignen 2026, med rundade ytor och blåvioletta accenter.",
+        "plainName": "Enkel",
+        "plainDescription": "En platt, minimalistisk layout med blå länkar och understrukna flikar, i stil med klassiska onlinedomare.",
         "colorModeLabel": "Färgläge",
         "colorModeDescription": "Välj hur ljusa och mörka färger tillämpas. Nuvarande läge: {mode}",
         "appearanceSaving": "Sparar valet i ditt konto…",

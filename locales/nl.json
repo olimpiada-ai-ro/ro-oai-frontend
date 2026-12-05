@@ -1012,6 +1012,8 @@
         "oniaV2Description": "De huidige stijl, geïnspireerd op een wedstrijdschrift, met strakke geometrie en uitgesproken violette accenten.",
         "oniaV1Name": "ONIA v1 · Klassiek",
         "oniaV1Description": "De vertrouwde stijl van vóór het herontwerp van 2026, met afgeronde vlakken en blauwviolette accenten.",
+        "plainName": "Eenvoudig",
+        "plainDescription": "Een vlakke, minimalistische indeling met blauwe links en onderstreepte tabbladen, in de geest van klassieke online judges.",
         "colorModeLabel": "Kleurmodus",
         "colorModeDescription": "Kies hoe lichte en donkere kleuren worden toegepast. Huidige modus: {mode}",
         "appearanceSaving": "Deze keuze wordt in je account opgeslagen…",
