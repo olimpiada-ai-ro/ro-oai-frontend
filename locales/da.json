@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Bekræft kontaktadresse",
+        "verifying": "Bekræfter adressen...",
+        "success": "Adressen er bekræftet. Den vises nu på profilen {username}.",
+        "successNoUser": "Adressen er bekræftet. Den vises nu på profilen.",
+        "expired": "Dette bekræftelseslink er udløbet. Kontoejeren kan sende et nyt fra sine indstillinger.",
+        "invalid": "Dette bekræftelseslink er ugyldigt eller er allerede blevet brugt.",
+        "missingToken": "Linket mangler sin bekræftelseskode.",
+        "error": "Noget gik galt. Prøv igen senere.",
+        "goToSettings": "Gå til indstillinger",
+        "goHome": "Gå til forsiden"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Platform for Machine Learning-konkurrencer",
-            "description": "Evaluer dine machine learning-modeller og konkurrér med andre i spændende udfordringer. Bliv en del af vores fællesskab af dataforskere og ML-entusiaster.",
-            "keywords": "machine learning, ML-konkurrence, datavidenskab, AI-udfordringer, modelevaluering"
+            "title": "Træning til ONIA 2027 | MLCompete, AI-olympiadens platform",
+            "description": "Øv dig til Rumæniens nationale olympiade i kunstig intelligens (ONIA) på rigtige maskinlæringsopgaver, der bedømmes automatisk. Gratis at bruge.",
+            "keywords": "ONIA, AI-olympiade, rumænsk olympiade, olympiadetræning, maskinlæring, ML-opgaver, AI for elever"
         },
         "problems": {
             "title": "Opgaver - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Præstationer - MLCompete",
             "description": "Optjen præstationer ved at løse opgaver og konkurrere. Vis dine resultater frem og følg din fremgang."
+        },
+        "path": {
+            "title": "ONIA-stien – forberedelse til AI-olympiaden uge for uge",
+            "description": "Forbered dig til ONIA i ugentlige moduler: lektioner fra Academia AI, konkurrenceopgaver og simuleringer af tidligere runder. Dine fremskridt gemmes."
+        },
+        "theory": {
+            "title": "AI-teoritræner – daglig quiz | MLCompete",
+            "description": "Teorispørgsmål om IOAI-pensummet: en daglig quiz med fem spørgsmål, en gennemgang af dine fejl og simuleringer på tid, hver med en forklaring."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Dig",
         "selected": "valgte",
         "none": "ingen",
+        "latexCopied": "Formel kopieret",
+        "clickToCopyFormula": "Klik for at kopiere formlen",
         "copyCode": "Kopier kode",
-        "codeCopied": "Kode kopieret"
+        "codeCopied": "Kode kopieret",
+        "skipToContent": "Spring til hovedindholdet",
+        "loadingMoreItems": "Indlæser flere..."
     },
     "navigation": {
         "problems": "Opgaver",
@@ -54,16 +78,22 @@
         "institutions": "Institutioner",
         "counties": "Amter",
         "leaderboard": "Rangliste",
+        "articles": "Artikler",
+        "myWriting": "Mine artikler",
+        "myProblemProposals": "Mine opgaveforslag",
+        "myCompetitions": "Mine arrangerede konkurrencer",
         "achievements": "Præstationer",
-        "roadmap": "Læringssti",
+        "roadmap": "ONIA-stien",
         "profile": "Profil",
         "settings": "Indstillinger",
         "myQuestions": "Mine spørgsmål",
         "myRecentSubmissions": "Mine seneste indsendelser",
         "logout": "Log ud",
         "login": "Log ind",
-        "articles": "Artikler",
-        "myWriting": "Mine artikler"
+        "learn": "Lær",
+        "createAccount": "Opret konto",
+        "theory": "Teori",
+        "myClasses": "Mine klasser"
     },
     "articles": {
         "metaTitle": "Artikler og opgaveløsninger - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Seneste fra fællesskabet",
             "title": "Lær af, hvordan andre tænker",
             "description": "Et nyt sted for strenge forklaringer, genanvendelige teknikker og redaktionelle artikler, der får vanskelige problemer til at føles tilgængelige.",
-            "viewAll": "Udforsk alle artikler"
+            "viewAll": "Udforsk alle artikler",
+            "emptyTitle": "Den første nyttige forklaring kan starte med dig",
+            "emptyDescription": "Del en teknik, der virkede, gennemgå en svær opgave, eller skriv den lektion ned, du ville ønske, du havde fundet tidligere.",
+            "contributeEyebrow": "Skabt af fællesskabet",
+            "contributeTitle": "Har du fundet en nyttig tilgang? Del den.",
+            "contributeDescription": "Udgiv en artikel eller en opgaveløsning, eller gør en stærk maskinlæringsidé til en komplet udfordring for andre deltagere.",
+            "writeArticle": "Skriv en artikel eller opgaveløsning",
+            "reviewNote": "Artikler og opgaveforslag udgives først efter gennemgang."
         },
         "pagination": {
             "label": "Artikelsider",
@@ -104,12 +141,75 @@
             "description": "Artiklerne er midlertidigt utilgængelige. Prøv venligst igen om et øjeblik.",
             "retry": "Prøv igen"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Til opgaver, du er forfatter til",
+            "title": "Gør dine opgaver til varige forklaringer",
+            "description": "Se, hvilke af dine udgivne opgaver der stadig mangler en opgaveløsning, og vend tilbage til de forklaringer, der allerede er delt med fællesskabet.",
+            "total": "{count, plural, one {# udgivet opgave} other {# udgivne opgaver}}",
+            "loading": "Indlæser dine udgivne opgaver",
+            "without": {
+                "title": "Venter på en opgaveløsning",
+                "description": "Disse opgaver har endnu ingen udgivet opgaveløsning.",
+                "count": "{count, plural, one {# opgave uden opgaveløsning} other {# opgaver uden opgaveløsning}}",
+                "empty": "Alle udgivne opgaver, der er tilskrevet dig, har allerede en opgaveløsning."
+            },
+            "with": {
+                "title": "Opgaveløsning udgivet",
+                "description": "Dine opgaver, der allerede har mindst én udgivet opgaveløsning.",
+                "count": "{count, plural, one {# opgave med opgaveløsning} other {# opgaver med opgaveløsning}}",
+                "empty": "Din første udgivne opgaveløsning vises her."
+            },
+            "writeEditorial": "Skriv opgaveløsning",
+            "writeFor": "Skriv en opgaveløsning til {title}",
+            "openProblem": "Åbn opgaven {title}",
+            "showAll": "Vis alle {count}",
+            "showLess": "Vis færre",
+            "empty": {
+                "title": "Der er endnu ingen udgivne opgaver tilskrevet dig",
+                "description": "Når en udgivet opgave angiver din platformskonto som forfatter, vises den automatisk her."
+            },
+            "error": {
+                "title": "Dine opgaver kunne ikke indlæses",
+                "description": "Denne personlige sektion er midlertidigt utilgængelig. Artikelbiblioteket er stadig tilgængeligt nedenfor.",
+                "retry": "Prøv igen"
+            }
+        },
         "detail": {
             "errorTitle": "Denne artikel kunne ikke indlæses",
             "errorDescription": "Artiklen er midlertidigt utilgængelig. Prøv venligst igen.",
             "backToArticles": "Alle artikler",
             "relatedProblem": "Udfør det i praksis",
-            "viewProblem": "Åbent problem"
+            "problemAuthor": "Opgavens forfatter",
+            "problemAuthors": "Opgaven er lavet af {names}",
+            "viewProblem": "Åbn opgaven",
+            "solution": {
+                "eyebrow": "Forfatterens evaluerede indsendelse",
+                "sharedWithConsent": "Delt af forfatteren",
+                "title": "Løsningens kildekode",
+                "submission": "Indsendelse #{id}",
+                "score": "Score: {value}",
+                "metric": "Metrik: {value}",
+                "fileFallback": "Kildefil",
+                "viewSource": "Vis kildekode",
+                "hideSource": "Skjul kildekode",
+                "download": "Hent",
+                "downloadOnly": "Denne fil kan ikke forhåndsvises sikkert i browseren. Du kan stadig downloade originalen.",
+                "previewTitle": "Forhåndsvisning af kildekode",
+                "copy": "Kopier kildekode",
+                "copied": "Kopieret",
+                "loading": "Indlæser kildekoden...",
+                "previewUnavailableTitle": "Forhåndsvisningen er ikke tilgængelig",
+                "errors": {
+                    "binary": "Denne fil er ikke ren UTF-8-tekst. Download originalen for at undersøge den lokalt.",
+                    "tooLarge": "Denne fil overskrider grænsen på 512 KB for forhåndsvisning. Download originalen for at undersøge den lokalt.",
+                    "unavailable": "Kildekoden kunne ikke indlæses lige nu. Originalen kan muligvis stadig downloades."
+                },
+                "notebook": {
+                    "codeCell": "Kodecelle {number}",
+                    "markdownCell": "Markdown-celle {number}",
+                    "emptyCell": "Tom celle"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Hjem"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Udgivet arbejde",
             "title": "Artikler af denne bidragyder",
-            "viewAll": "Se alle artikler af denne bidragyder",
             "count": "{count, plural, one {# artikel} other {# artikler}}",
+            "viewAll": "Se alle artikler af denne bidragyder",
             "listLabel": "Udgivne artikler",
             "writeArticle": "Skriv en artikel",
             "startWriting": "Begynd at skrive",
@@ -194,6 +294,12 @@
             "description": "Bidragyders arbejdsområde er midlertidigt utilgængeligt. Prøv venligst igen.",
             "retry": "Prøv igen"
         },
+        "editorialPreselection": {
+            "title": "Denne opgave er ikke tilgængelig for en opgaveløsning lige nu",
+            "description": "Den er måske ikke længere offentlig, eller dens oplysninger kunne ikke indlæses. Vi har ikke sendt dig videre til den generelle artikelformular, så du ikke starter den forkerte type udkast.",
+            "retry": "Prøv at indlæse den igen",
+            "back": "Tilbage til artikler"
+        },
         "editor": {
             "back": "Tilbage til mit forfatterskab",
             "editEyebrow": "Redigering af artikel",
@@ -234,15 +340,50 @@
             "kind": {
                 "label": "Artikeltype"
             },
+            "language": {
+                "label": "Artiklens sprog",
+                "help": "Vælg det sprog, der bruges i titlen og artiklens brødtekst. Efter udgivelsen bliver det en del af artiklens identitet i søgemaskiner."
+            },
             "problem": {
-                "label": "Problem",
+                "label": "Opgave",
                 "placeholder": "Vælg et problem",
                 "searchPlaceholder": "Søg efter problemtitel...",
                 "searchLabel": "Søgeproblemer",
                 "searching": "Søger problemer...",
                 "searchError": "Problemer kunne ikke indlæses. Prøv igen.",
+                "retry": "Prøv igen",
                 "noResults": "Ingen matchende problemer fundet.",
+                "yourProblems": "Dine opgaver",
+                "otherProblems": "Andre opgaver",
+                "authoredByYou": "Du er forfatter",
+                "authorNames": "Forfattere: {names}",
                 "help": "Efter udgivelse knyttes løsningen til denne opgave. Tilknytningen kan ikke ændres senere."
+            },
+            "solution": {
+                "title": "Del en indsendt løsning (valgfrit)",
+                "description": "Vælg en af dine evaluerede indsendelser til denne opgave. Hvis artiklen godkendes, kan læserne se og downloade dens kildefil.",
+                "remove": "Fjern løsning",
+                "loading": "Indlæser dine evaluerede indsendelser...",
+                "error": "Dine indsendelser kunne ikke indlæses. Dit udkast er i sikkerhed; prøv igen, når du er klar.",
+                "retry": "Prøv igen",
+                "emptyTitle": "Ingen evalueret kildefil er klar til deling",
+                "emptyDescription": "Indsend en løsning med en kildefil til denne opgave, og få den evalueret. Vend derefter tilbage for at vedhæfte den. Du kan også udgive opgaveløsningen uden.",
+                "listLabel": "Evaluerede indsendelser, der kan deles",
+                "submission": "Indsendelse #{id}",
+                "recommended": "Bedste resultat",
+                "evaluated": "Evalueret",
+                "statuses": {
+                    "PROCESSING": "Behandles",
+                    "EVALUATED": "Evalueret",
+                    "ERROR": "Evalueringsfejl"
+                },
+                "score": "Score: {value}",
+                "metric": "Metrik: {value}",
+                "sourceUnavailable": "Ingen kildefil",
+                "notEvaluated": "Ikke evalueret endnu",
+                "consent": "Jeg accepterer, at indsendelse #{id} udgives, herunder dens kildekode, evaluerede score og metrik, indsendelsesdato og ID. Alle kan se disse oplysninger og downloade kildekoden sammen med denne artikel.",
+                "consentHelp": "Disse oplysninger bliver kun offentlige, hvis redaktionen godkender denne version. At vælge en indsendelse giver ikke automatisk samtykke.",
+                "consentOwnerOnly": "Samtykket kan kun ændres af indsendelsens ejer, så længe løsningen kan deles. Andre redaktører af artiklen kan beholde eller fjerne vedhæftningen."
             },
             "slug": {
                 "label": "Webadresse",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Artikeltekst",
                 "placeholder": "Start med den centrale idé, og byg derefter forklaringen trin for trin...",
-                "help": "Markdown, kodeblokke, links, lister og LaTeX-formler understøttes. Platformen genererer og sikrer forhåndsvisningen."
+                "help": "Skriv visuelt, eller skift til Markdown for at få præcis kontrol. Kodeblokke, links, tabeller, billeder, lister og LaTeX-formler understøttes."
             }
+        },
+        "images": {
+            "help": "PNG eller JPEG, op til {size} MB hver og {count} billeder i den redigerbare version. Billeder, der kun bevares til den udgivne version, optager ikke en plads.",
+            "quota": "{used}/{total} billeder",
+            "uploading": "Uploader {count}...",
+            "listLabel": "Billeder uploadet til denne artikel",
+            "item": "Billede {number}",
+            "publishedOnly": "Udgivet version",
+            "publishedOnlyHelp": "Dette billede bevares til den aktuelt udgivne artikel og optager ikke en redigerbar billedplads.",
+            "delete": "Slet billede {number}",
+            "saveFirst": "Tilføj en titel, så udkastet kan gemmes, før du uploader et billede.",
+            "sizeError": "Dette billede er større end 1 MB.",
+            "typeError": "Vælg et PNG- eller JPEG-billede.",
+            "limitError": "En artikel kan højst indeholde {count} billeder.",
+            "uploadError": "Billedet kunne ikke uploades.",
+            "deleteError": "Billedet kunne ikke slettes.",
+            "removeFromContentFirst": "Fjern dette billede fra artiklen, og gem udkastet, før du sletter filen."
         },
         "validation": {
             "title": "Tilføj en titel før du gemmer.",
             "excerpt": "Tilføj en kort introduktion, før du indsender til gennemgang.",
             "markdown": "Tilføj artiklens brødtekst før indsendelse til gennemgang.",
-            "problem": "Indtast et gyldigt problem-id for denne redaktion."
+            "problem": "Indtast et gyldigt opgave-id til denne opgaveløsning.",
+            "sourceConsent": "Bekræft, at du accepterer, at den valgte indsendelses kildekode udgives, før du sender til gennemgang."
         },
         "errors": {
             "save": "Kladden kunne ikke gemmes.",
             "preview": "Forhåndsvisningen kunne ikke gengives.",
+            "editorParse": "Den visuelle editor kunne ikke læse en del af denne Markdown. Skift til Markdown-tilstand for at rette det uden at miste kildeteksten.",
             "action": "Anmodningen om gennemgang kunne ikke opdateres.",
+            "pendingLimit": "Du kan højst have 3 artikler, der afventer gennemgang. Vent på en afgørelse, eller annuller en anmodning, før du sender en ny.",
             "conflict": "Der findes en nyere version af denne artikel. Genindlæs det, før du fortsætter, så ingens arbejde overskrives.",
             "forbidden": "Du har ikke længere adgang til at redigere denne artikel.",
             "reload": "Genindlæs seneste version"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Bemærkning til redaktørerne (valgfrit)",
             "rationalePlaceholder": "Tilføj kontekst, der hjælper gennemgangen...",
+            "sharedSolutionNotice": "Denne gennemgang omfatter indsendelse #{id}. Dens kildekode, evaluerede score og metrik, indsendelsesdato og ID bliver offentlige, hvis denne version godkendes.",
             "keepEditing": "Fortsæt med at redigere"
         },
         "pagination": {
@@ -319,7 +481,7 @@
             "unavailableTitle": "Denne invitation er ikke længere tilgængelig",
             "unavailableDescription": "Det kan være udløbet, blevet tilbagekaldt eller allerede været brugt.",
             "article": "Artikel",
-            "problem": "Problem",
+            "problem": "Opgave",
             "recipient": "Sendt til",
             "expires": "Udløber",
             "status": "Invitationsstatus: {status}",
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Nyt",
         "title": "Nye læringsmaterialer tilgængelige!",
-        "description": "Vi har tilføjet en omfattende læringssti med ressourcer, vejledninger og guider til at hjælpe dig med at forberede dig til maskinlæringskonkurrencer.",
-        "feature1Title": "Struktureret læringssti",
-        "feature1Description": "Følg klare, progressive trin for at mestre ML-koncepter",
+        "description": "ONIA-stien: ugentlige moduler med lektioner fra Academia AI, opgaver på platformen og simuleringer af rigtige runder. Platformen husker, hvor du slap.",
+        "feature1Title": "Ugentlige moduler",
+        "feature1Description": "Hvert modul: lektioner, to-tre opgaver og en kontrolsimulering.",
         "feature2Title": "Udvalgte ressourcer",
         "feature2Description": "Få adgang til kvalitetsmaterialer for alle erfaringsniveauer",
-        "ctaButton": "Udforsk læringssti",
+        "ctaButton": "Åbn ONIA-stien",
         "secondaryButton": "Se opgaver"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Udforsk og løs maskinlæringsudfordringer. Test dine modeller og klatr op ad ranglisten.",
         "ctaExplore": "Udforsk opgaver",
+        "oniaTitle": "Forbered dig til ONIA {season}",
+        "oniaSubtitle": "Rigtige maskinlæringsopgaver, der bedømmes automatisk og forklares på rumænsk. Gratis, fra din første model til landsholdet.",
+        "ctaPractice": "Begynd at øve dig",
+        "entryPathsLabel": "Vælg din vej",
+        "oniaStages": {
+            "local": "lokal etape",
+            "county": "amtsetape",
+            "national": "national etape"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season}, {stage}: {days, plural, one {i morgen} other {om # dage}}",
+            "month": "ONIA {season}, {stage}: i {month}",
+            "today": "I dag er det ONIA {season}, {stage}. Held og lykke!"
+        },
         "platformTitle": "Din maskinlæringsplatform",
         "platformSubtitle": "Bliv en del af vores fællesskab og deltag i spændende konkurrencer"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Se alle tilgængelige opgaver",
         "difficulty": "Sværhedsgrad",
         "author": "Forfatter",
-        "topScore": "Top",
+        "authors": "Forfattere",
+        "topScore": "Topscore",
         "lastScore": "Seneste",
         "yourBest": "Din bedste score",
+        "stats": {
+            "label": "Løsningsstatistik",
+            "attempted": "{count, plural, one {# har prøvet} other {# har prøvet}}",
+            "solved": "{count, plural, one {# har løst} other {# har løst}}",
+            "noAttempts": "Ingen har prøvet den endnu",
+            "typical": "~{time}",
+            "typicalLabel": "Typisk tid til 100 point: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} t",
+            "hoursMinutes": "{hours} t {minutes} min",
+            "attemptedTitle": "Har prøvet",
+            "solvedTitle": "Har løst (100 point)",
+            "typicalTitle": "Typisk tid",
+            "typicalUnknown": "For få tidsmålte løsninger indtil videre",
+            "typicalHelp": "Mediantid til 100 point, regnet fra download af data, åbning af Colab eller rundens start."
+        },
+        "progressStatus": {
+            "SOLVED": "Løst",
+            "IMPROVABLE": "Kan forbedres",
+            "ATTEMPTED": "Forsøgt",
+            "UNATTEMPTED": "Ikke forsøgt"
+        },
         "submissions": "Indsendelser",
         "solved": "løst",
         "average": "gennemsnit",
@@ -430,6 +629,17 @@
         "actions": "Handlinger",
         "details": "Detaljer",
         "evaluating": "Evaluerer...",
+        "queue": {
+            "position": "Nummer {position} i køen",
+            "positionWithWait": "Nummer {position} i køen · {wait}",
+            "newSubmission": "Evalueringskø: {wait}",
+            "newSubmissionWaiting": "Evalueringskø: {count, plural, one {# indsendelse venter} other {# indsendelser venter}}",
+            "wait": {
+                "seconds": "ca. {count, plural, one {# sekund} other {# sekunder}}",
+                "minutes": "ca. {count, plural, one {# minut} other {# minutter}}",
+                "overHour": "over en time"
+            }
+        },
         "files": "Filer",
         "downloadFiles": "Download opgavefiler",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Forbinder denne opgave…",
             "creatingNotebook": "Opretter din private notebook…",
             "openingColab": "Åbner Google Colab…",
-            "googleAccountHint": "Google kan bede dig om at vælge en konto første gang.",
-            "configurationUnavailable": "Start med ét klik er midlertidigt utilgængelig; brug den manuelle mulighed nedenfor.",
+            "googleAccountHint": "Google kan bede dig om at vælge en konto.",
+            "configurationUnavailable": "Åbning via Drive er midlertidigt utilgængelig. Brug den midlertidige kode nedenfor.",
             "privacyNote": "MLCompete har kun adgang til den notebook, tjenesten opretter i dit Google Drive, ikke til dine andre filer.",
             "manualTitle": "Åbner den ikke? Brug en midlertidig kode",
             "manualDescription": "Opret koden her, åbn den offentlige notebook, og indtast den, når den første celle beder om den.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Indsend løsning",
         "submitSolutionsRemaining": "Resterende indsendelser {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Indsendelse lukker kl. {time}, rumænsk tid.",
+            "closed": "Indsendelse lukkede kl. {time}, rumænsk tid. Der modtages ingen løsninger i rundens sidste fem minutter."
+        },
         "submitSolutionDesc": "Upload resultatfilen manuelt. Du kan også vedhæfte kildekoden.",
         "submitSolutionAndSourceCodeDesc": "Upload resultatfilen og kildekoden manuelt.",
         "submissionFile": "Indsendelsesfil",
@@ -496,10 +710,36 @@
         "loginToSubmit": "Log ind for at uploade en indsendelse.",
         "loginForUpload": "Log ind for at uploade",
         "uploadAndEvaluate": "Indsend til evaluering",
+        "precheck": {
+            "checking": "Kontrollerer filen…",
+            "title": "Vi fandt problemer i filen",
+            "hint": "Ret dem, og vælg filen igen. Hvis du er sikker på, at den er i orden, kan du stadig indsende den.",
+            "submitAnyway": "Indsend alligevel",
+            "issues": {
+                "spreadsheet": "Det ligner en Excel-fil. Gem tabellen som CSV, for eksempel med df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Filen er ikke gemt som UTF-8. Gem den som \"CSV UTF-8\", eller skriv den med pandas.",
+                "notZip": "Filen er ikke et ZIP-arkiv.",
+                "notNpy": "Filen er ikke en NumPy .npy-fil. Gem den med np.save('submission.npy', predictions).",
+                "invalidJson": "Filen er ikke gyldig JSON.",
+                "noRows": "Filen har ingen rækker med forudsigelser.",
+                "semicolonDelimiter": "Kolonnerne er adskilt af \";\" eller tabulatorer. Brug kommaer, for eksempel med df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Den første række indeholder værdier, ikke kolonnenavne. Tilføj rækken med kolonnenavne.",
+                "indexColumn": "Den første kolonne ({column}) ligner pandas-indekset. Skriv filen med index=False.",
+                "duplicateColumns": "Kolonnen \"{column}\" optræder to gange.",
+                "raggedRow": "Række {row} har {actual} værdier i stedet for {expected}.",
+                "missingIdColumn": "ID-kolonnen \"{column}\" mangler.",
+                "duplicateIds": "ID {id} optræder mere end én gang.",
+                "rowCount": "Filen har {actual, plural, one {# forudsigelsesrække} other {# forudsigelsesrækker}}, men opgaven forventer {expected, number}.",
+                "missingIds": "{count, plural, one {# test-ID mangler} other {# test-ID’er mangler}}, for eksempel {examples}.",
+                "unknownIds": "{count, plural, one {# ID findes} other {# ID’er findes}} ikke i testsættet, for eksempel {examples}. Har du lavet forudsigelser for train.csv?",
+                "emptyValues": "{count, plural, one {# værdi mangler} other {# værdier mangler}} (den første i række {row}).",
+                "wrongExtension": "Opgaven forventer en .{expected}-fil, men den valgte fil er .{actual}."
+            }
+        },
         "uploading": "Uploader...",
         "uploadFailed": "Upload mislykkedes",
         "info": "Info",
-        "top": "Top",
+        "top": "Rangliste",
         "saveSelection": "Gem valg",
         "savingSelection": "Gemmer...",
         "savedSelection": "Valg gemt",
@@ -509,6 +749,7 @@
             "reload": "Genindlæs side"
         },
         "selectionDetails": "Vælg op til {selectionLimit} indsendelser til den endelige konkurrencerangliste — {selectedSubmissions}/{selectionLimit} valgt",
+        "competitionSubmissionAlert": "Husk at vælge dine bedste besvarelser til konkurrencens endelige leaderboard!",
         "backToCompetition": "Tilbage til {competitionName}",
         "competition": "Konkurrence: {competitionName}",
         "competitionEnded": "Konkurrence afsluttet",
@@ -517,7 +758,34 @@
         "of": "af",
         "previousPage": "Forrige side",
         "nextPage": "Næste side",
-        "competitionSubmissionAlert": "Husk at vælge dine bedste besvarelser til konkurrencens endelige leaderboard!"
+        "contribution": {
+            "headerAction": "Har du en idé? Foreslå en opgave",
+            "eyebrow": "Bidrag til kataloget",
+            "title": "Byg den udfordring, du selv kunne tænke dig at løse",
+            "description": "Saml opgaveteksten, data, evaluatoren og pointmodellen i et privat udkast. Hvis forslaget accepteres, krediteres den udgivne opgave til dig og vises på din profil.",
+            "reviewNote": "Dit udkast og din evaluator forbliver private, mens platformens team validerer sikkerhed, klarhed og pointgivning.",
+            "primaryAction": "Start et opgaveforslag",
+            "guideAction": "Læs vejledningen til evaluatoren"
+        },
+        "proposeProblem": "Foreslå en opgave",
+        "categoryNames": {
+            "imageClassification": "Billedklassifikation",
+            "textClassification": "Tekstklassifikation",
+            "structuredData": "ML med strukturerede data",
+            "imageProcessing": "Billedbehandling",
+            "unsupervisedLearning": "Uovervåget læring"
+        },
+        "quickActions": {
+            "label": "Opgavehandlinger",
+            "download": "Hent",
+            "submit": "Indsend",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Start her",
+            "description": "Lette opgaver, der egner sig godt til din første indsendelse.",
+            "viewAll": "Alle lette opgaver"
+        }
     },
     "difficulty": {
         "easy": "Let",
@@ -575,6 +843,22 @@
             "noDataDescription": "Der er ingen lande med deltagere endnu",
             "errorTitle": "Kunne ikke indlæse rangliste",
             "errorMessage": "Kunne ikke indlæse landerangliste. Prøv igen."
+        },
+        "rating": "Rating",
+        "sortByRating": "Sorter efter rating",
+        "sortByScore": "Sorter efter score",
+        "scope": {
+            "ariaLabel": "Ranglistens periode",
+            "all": "Alle tider",
+            "season": "Sæson {season}",
+            "seasonHint": "Point optjent siden 1. september efter de samme regler som ranglisten for alle tider."
+        },
+        "seasonSection": {
+            "title": "Rangliste for sæson {season}",
+            "institutionDescription": "Skolens elever efter de point, de har optjent siden 1. september.",
+            "countyDescription": "Elever fra dette amt efter de point, de har optjent siden 1. september.",
+            "empty": "Ingen her har point i denne sæson endnu.",
+            "error": "Vi kunne ikke indlæse sæsonens rangliste."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Privat profil",
         "privateDescription": "Denne bruger har sat sin profil til privat. Du kan kun se offentlige profiler.",
         "viewLeaderboardCta": "Se rangliste",
-        "goHome": "Gå til forsiden"
+        "goHome": "Gå til forsiden",
+        "publishedProblems": {
+            "eyebrow": "Opgaveforfatter",
+            "title": "Udgivne opgaver",
+            "description": "Offentlige opgaver, som denne forfatter er krediteret for på MLCompete.",
+            "count": "{count, plural, =0 {Ingen udgivne opgaver} =1 {# udgivet opgave} other {# udgivne opgaver}}",
+            "countUnavailable": "Antal ikke tilgængeligt",
+            "listLabel": "Opgaver udgivet af denne forfatter",
+            "openProblem": "Åbn {title}",
+            "emptyTitle": "Ingen udgivne opgaver endnu",
+            "emptyDescription": "Opgaver, der tilskrives denne forfatter, vises her, når de er offentlige.",
+            "errorTitle": "De udgivne opgaver kunne ikke indlæses",
+            "errorDescription": "Profilen er stadig tilgængelig. Prøv at indlæse opgavelisten igen.",
+            "retry": "Prøv igen"
+        },
+        "metadataFallbackDescription": "Brugerprofil på MLCompete."
     },
     "settings": {
         "title": "Indstillinger",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Gør din e-mail synlig for andre brugere",
         "publicName": "Offentligt navn",
         "publicNameDesc": "Gør dit fornavn og efternavn synligt for andre brugere",
+        "practice": {
+            "title": "Din træningsrytme",
+            "description": "Et ugentligt resumé på e-mail, opsummeringen efter hver runde og den serie, du følger i panelet I dag.",
+            "loading": "Indlæser…",
+            "loadError": "Vi kunne ikke indlæse dine præferencer. Genindlæs siden.",
+            "digestLabel": "Ugentligt resumé på e-mail",
+            "digestDescription": "Søndag eftermiddag: nye opgaver, de næste to ugers runder og dine fremskridt. Slå det fra når som helst, her eller via linket i e-mailen.",
+            "digestUnavailable": "Det ugentlige resumé er ikke tilgængeligt lige nu.",
+            "digestUnder16": "Hvis du er under 16 år, må du kun slå det til med samtykke fra en forælder.",
+            "recapLabel": "Opsummering på e-mail efter hver runde",
+            "recapDescription": "Når resultaterne af en runde, du har deltaget i, er endelige, får du en e-mail med din placering og score, din ratingændring og links til rundens side med den endelige rangliste og opgaverne. Slå det fra når som helst, her eller via linket i e-mailen.",
+            "streakLabel": "Sådan tælles din serie",
+            "streakDescription": "Dage i træk med mindst én evalueret indsendelse eller uger i træk, mandag til søndag, med mindst én.",
+            "streak": {
+                "DAILY": {
+                    "label": "Daglig",
+                    "hint": "En indsendelse hver dag"
+                },
+                "WEEKLY": {
+                    "label": "Ugentlig",
+                    "hint": "Én opgave om ugen"
+                }
+            },
+            "saving": "Gemmer…",
+            "saved": "Gemt.",
+            "saveError": "Vi kunne ikke gemme det. Prøv igen."
+        },
+        "emailVisibility": {
+            "title": "E-mail på din profil",
+            "description": "Din e-mail er som standard skjult for andre brugere. Slå dette til, kun hvis du vil have, at personer, der åbner din profil, kan se en kontaktadresse.",
+            "switchLabel": "Vis en e-mailadresse på min profil",
+            "switchDescription": "Slået fra som standard. Du kan slå det fra når som helst.",
+            "chooseLabel": "Hvilken adresse skal andre se?",
+            "accountOption": "Min kontos e-mail",
+            "accountOptionHint": "Den adresse, du logger ind med: {email}",
+            "customOption": "En anden adresse",
+            "customLabel": "Kontaktadresse",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "Vi sender et bekræftelseslink til denne adresse. Den vises først, når den er bekræftet fra den indbakke.",
+            "invalidAddress": "Indtast en gyldig e-mailadresse på højst 254 tegn.",
+            "save": "Gem e-mailens synlighed",
+            "saving": "Gemmer...",
+            "saved": "Gemt",
+            "statusHidden": "Skjult. Andre brugere kan ikke se nogen e-mail på din profil.",
+            "statusShown": "Synlig på din profil: {email}",
+            "statusPending": "Afventer bekræftelse. Vi har sendt et link til {email}; intet vises, før adressen er bekræftet.",
+            "enabledSince": "Slået til siden {date}",
+            "resend": "Send linket igen",
+            "resent": "Vi har sendt et nyt bekræftelseslink.",
+            "tooSoon": "Vent et minut, før du sender en ny e-mail.",
+            "saveError": "Kunne ikke gemme din e-mails synlighed. Prøv igen."
+        },
         "consentGeneralAnouncements": "Generelle meddelelser",
         "consentGeneralAnouncementsDesc": "Modtag e-mail-meddelelser om generelle platformsmeddelelser",
         "consentOlympiadAnouncements": "Olympiade-meddelelser",
@@ -654,11 +1005,23 @@
         "updatePrivacySettings": "Opdater privatlivsindstillinger",
         "appearanceSettings": "Udseende",
         "appearanceSettingsDesc": "Tilpas platformens udseende og adfærd.",
+        "appearanceMenuLabel": "Indstillinger for udseende",
+        "interfaceStyleLabel": "Platformens stil",
+        "interfaceStyleDescription": "Vælg den visuelle stil, der bruges i hele MLCompete. Dit valg gemmes på din konto og følger dig på alle enheder.",
+        "oniaV2Name": "ONIA v2 · Standard",
+        "oniaV2Description": "Den aktuelle stil som en konkurrencenotesbog, med skarp geometri og markante violette accenter.",
+        "oniaV1Name": "ONIA v1 · Klassisk",
+        "oniaV1Description": "Den velkendte stil fra før redesignet i 2026 med afrundede flader og blåviolette accenter.",
+        "colorModeLabel": "Farvetilstand",
+        "colorModeDescription": "Vælg, hvordan lyse og mørke farver anvendes. Nuværende tilstand: {mode}",
+        "appearanceSaving": "Gemmer dette valg på din konto…",
+        "appearanceSaved": "Gemt på din konto. Dette udseende bruges også på dine andre enheder.",
+        "appearanceSaveError": "Vi kunne ikke gemme dette valg. Dit senest gemte udseende er gendannet.",
         "themeLabel": "Tema",
         "themeDesc": "Vælg dit foretrukne tema. Nuværende tema: {theme}",
         "themeLight": "Lyst",
         "themeDark": "Mørkt",
-        "themeSystem": "System",
+        "themeSystem": "Systemstandard",
         "themeApplied": "✅ Temaændringer anvendes automatisk",
         "errorLoadingSettings": "Kunne ikke indlæse indstillinger",
         "errorSavingSettings": "Kunne ikke gemme indstillinger",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Forslag:",
         "usernameInvalid": "Brugernavnet må kun indeholde små bogstaver, tal og bindestreger. Forslag: {suggestion}",
         "clearCountry": "Ryd land",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Fjern avatar?",
+        "removeAvatarDescription": "Din nuværende avatar bliver fjernet. Du kan uploade et andet billede når som helst.",
+        "removeAvatarConfirm": "Fjern avatar",
+        "unsavedChangesTitle": "Kassér ikke-gemte ændringer?",
+        "unsavedChangesDescription": "Ændringerne i denne del af indstillingerne er ikke blevet gemt.",
+        "keepEditing": "Fortsæt med at redigere",
+        "discardChanges": "Kassér ændringer",
+        "avatarZoom": "Forstørrelse",
+        "avatarPreview": "Forhåndsvisning af avatar",
+        "avatarPosition": "Placer billedet",
+        "avatarMoveUp": "Flyt billedet op",
+        "avatarMoveDown": "Flyt billedet ned",
+        "avatarMoveLeft": "Flyt billedet til venstre",
+        "avatarMoveRight": "Flyt billedet til højre",
+        "avatarResetPosition": "Nulstil placering",
+        "avatarInvalidType": "Vælg et billede i formatet PNG, JPG eller WebP.",
+        "avatarTooLarge": "Billedet må højst fylde {size} MB.",
+        "avatarLoadError": "Billedet kunne ikke indlæses. Vælg en anden fil."
     },
     "auth": {
         "signingIn": "Logger dig ind",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Adgang deaktiveret",
         "accessDisabledDesc": "Din adgang til {competition} er blevet deaktiveret.",
         "accessDisabledMessage": "{name}, din konto er markeret som deaktiveret for denne konkurrence. Hvis du mener, dette er en fejl, kontakt venligst arrangørerne.",
+        "unsubscribe": {
+            "title": "Afmeld",
+            "description": "Bekræft, at du ikke længere ønsker disse e-mails.",
+            "question": "Vil du stoppe med at modtage {topic}?",
+            "questionUnknown": "Vil du stoppe med at modtage disse e-mails?",
+            "topic": {
+                "DIGEST": "det ugentlige resumé",
+                "GENERAL": "generelle meddelelser fra MLCompete",
+                "OLYMPIAD": "meddelelser om olympiaden",
+                "RECAP": "opsummeringsmailene efter runder",
+                "ALL": "nyhedsbreve fra MLCompete"
+            },
+            "serviceNote": "Du får stadig e-mails om din konto og påmindelser om de runder, du er tilmeldt.",
+            "confirm": "Ja, afmeld mig",
+            "working": "Afmelder…",
+            "keep": "Nej, behold dem",
+            "invalid": "Dette link virker ikke længere: det kan være udløbet eller kun delvist kopieret. Du kan slå e-mails fra i dine indstillinger, når du er logget ind.",
+            "error": "Vi kunne ikke gennemføre afmeldingen. Prøv igen om et par minutter.",
+            "settings": "Gå til indstillinger"
+        },
         "unsubscribeSuccess": {
             "title": "Afmeldt med succes",
             "description": "Du er nu afmeldt vores mailingliste.",
             "message": "Vi er kede af at se dig gå. Du kan altid tilmelde dig igen fra dine profilindstillinger, hvis du fortryder.",
             "goHome": "Gå til forsiden"
+        },
+        "signInPage": {
+            "eyebrow": "Sikker adgang",
+            "title": "Log ind",
+            "description": "Log sikkert ind, og fortsæt præcis dér, hvor du slap på platformen.",
+            "secureTitle": "Ét login. Hele din læringsrejse.",
+            "secureDescription": "Dine opgaver, konkurrencer og fremskridt forbliver knyttet til den samme konto.",
+            "errorTitle": "Indlogningen kunne ikke gennemføres",
+            "errorDescription": "Forbindelsen til identitetsudbyderen blev afbrudt. Du kan roligt prøve igen.",
+            "deniedDescription": "Adgangen blev annulleret eller afvist. Prøv igen, når du er klar.",
+            "noProviderTitle": "Login-tjenesten er ikke tilgængelig",
+            "noProviderDescription": "Der er i øjeblikket ikke konfigureret nogen godkendelsesudbyder. Prøv igen om lidt.",
+            "destination": "Efter login"
+        },
+        "signOutPage": {
+            "eyebrow": "Session",
+            "description": "Vi lukker både den lokale session og sessionen hos identitetsudbyderen.",
+            "inProgress": "Logger dig ud",
+            "inProgressDescription": "Du bliver sikkert sendt tilbage til platformens forside.",
+            "errorTitle": "Udlogningen kunne ikke gennemføres",
+            "errorDescription": "Sessionen blev ikke lukket helt. Prøv igen for at sikre, at du er logget ud."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Rang {rank}: {username} med {score} point",
         "currentLanguage": "Nuværende sprog: {language}",
         "languageOptions": "Sprogmuligheder",
-        "highlightedCompetition": "Fremhævet konkurrence"
+        "highlightedCompetition": "Fremhævet konkurrence",
+        "bestScoreLabel": "Din bedste score: {score}",
+        "bestScoreNone": "Din bedste score: ikke forsøgt endnu"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Der opstod et problem med din indsendelse",
         "uploadSuccess": "Indsendelse uploadet.",
         "uploadError": "Fejl ved upload af indsendelse.",
+        "sebRequired": "Denne konkurrence kræver Safe Exam Browser. Download SEB-konfigurationsfilen, og indsend inde fra SEB.",
+        "sebVerificationFailed": "Verificeringen af Safe Exam Browser mislykkedes. Sørg for, at du bruger den korrekte SEB-konfiguration til denne konkurrence.",
         "close": "Luk",
         "submissionId": "Indsendelses-ID",
         "submittedAt": "Indsendt den"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Download indsendelse",
         "downloadSource": "Download kildekode",
         "evaluationMessage": "Evalueringsbesked",
+        "hints": {
+            "title": "Hvad det betyder, og hvordan du retter det",
+            "indexColumn": "Filen indeholder pandas-indekset (\"Unnamed: 0\"). Skriv den med index=False.",
+            "missingColumn": "Evaluatoren kan ikke finde kolonnen \"{column}\". Kontroller kolonnenavnene i opgaveteksten eller i eksempelfilen.",
+            "emptyFile": "Evaluatoren fandt ingen forudsigelser i filen. Kontroller, at du gemte forudsigelserne, før du uploadede.",
+            "encoding": "Filen er ikke UTF-8. Gem den som \"CSV UTF-8\", eller skriv den med pandas.",
+            "tooLarge": "Filen er for stor. Indsend kun de kolonner, opgaveteksten beder om.",
+            "zip": "ZIP-arkivet er tomt eller beskadiget. Opret det igen med de filer, opgaveteksten beder om.",
+            "csvFormat": "Filen kan ikke læses som CSV: nogle rækker har et andet antal kolonner. Kontroller separatoren (komma) og anførselstegnene.",
+            "nonNumeric": "En kolonne, der skal indeholde tal, indeholder tekst. Kontroller, at værdierne har det krævede format, og at ingen mangler.",
+            "rowCount": "Antallet af forudsigelser passer ikke med testsættet. Indsend én forudsigelse pr. række i testfilen.",
+            "nan": "Filen indeholder manglende værdier (NaN). Udfyld dem, før du indsender.",
+            "duplicates": "Nogle ID’er optræder mere end én gang. Behold én række pr. ID.",
+            "timeout": "Evalueringen tog for lang tid. Prøv igen, og hvis det sker igen, så spørg i opgavens spørgsmålssektion."
+        },
         "stdout": "Standardoutput",
         "stderr": "Standardfejl",
         "noOutput": "Ingen output",
@@ -843,7 +1266,8 @@
         "customize": "Tilpas",
         "savePreferences": "Gem præferencer",
         "privacyPolicy": "Privatlivspolitik",
-        "learnMore": "Læs mere om, hvordan vi bruger cookies"
+        "learnMore": "Læs mere om, hvordan vi bruger cookies",
+        "eyebrow": "MLCompete / Privatliv"
     },
     "admin": {
         "userCountry": "Brugerland",
@@ -1038,6 +1462,38 @@
             "starts": "Starter",
             "ends": "Slutter"
         },
+        "hybrid": {
+            "entryCheck": "Se konkurrencens adgangskrav",
+            "format": "Teoriprøve + projekt",
+            "theory": "Teoriprøve",
+            "project": "Projekt",
+            "theoryReceived": "Dine endelige svar er modtaget.",
+            "theoryMissing": "Der blev ikke indsendt nogen svar.",
+            "theoryInstructions": "Vælg ét svar til hvert spørgsmål. Du kan indsende prøven én gang. Dine svar er endelige, når du indsender.",
+            "points": "{value, plural, one {# point} other {# point}}",
+            "evaluationCriteria": "Kriterier for bedømmelse af projektet",
+            "maximum": "Maksimal score: {maximum}.",
+            "submitTheory": "Indsend endelige svar",
+            "submitting": "Indsender…",
+            "score": "Score: {score} / {maximum}",
+            "projectReceived": "Indsendt fil: {filename}",
+            "projectMissing": "Der blev ikke indsendt noget projekt.",
+            "fileLabel": "Projektfil",
+            "fileHelp": "Upload dit projekt som en ZIP- eller PDF-fil (op til 20 MiB). Du kan erstatte den, indtil konkurrencen lukker.",
+            "replaceProject": "Erstat indsendt fil",
+            "uploadProject": "Indsend projekt",
+            "uploading": "Uploader…",
+            "feedback": "Juryens feedback",
+            "unavailable": "Arrangørerne har endnu ikke offentliggjort prøven og projektbeskrivelsen.",
+            "denied": "Du har i øjeblikket ikke adgang til disse materialer.",
+            "failed": "Anmodningen kunne ikke gennemføres. Opdater din indsendelsesstatus, og prøv igen.",
+            "fileError": "Vælg en ZIP- eller PDF-fil, der ikke er tom, på op til 20 MiB.",
+            "conflict": "Din indsendelsesstatus er ændret. Opdater den, før du prøver igen."
+        },
+        "scoring": {
+            "visible": "Endelige scorer synlige",
+            "visibleDescription": "Endelige scorer og endelige ranglister er synlige under hele denne konkurrence."
+        },
         "details": {
             "join": "Tilmeld konkurrence",
             "joinedBadge": "Tilmeldt",
@@ -1051,9 +1507,17 @@
             "leaveSuccess": "Du har forladt konkurrencen",
             "leaveFailed": "Kunne ikke forlade konkurrence. Prøv igen.",
             "shareCompetition": "Del konkurrence",
+            "addToCalendar": "Føj til kalender",
             "linkCopied": "Konkurrencelink kopieret til udklipsholder",
             "copyFailed": "Kunne ikke kopiere link",
+            "dnsBlocking": {
+                "title": "Internetbegrænsninger er aktive",
+                "description": "Denne konkurrence bruger DNS-blokering til kun at give internetadgang til godkendte websteder. Din internetadgang er i øjeblikket begrænset.",
+                "recoveryTitle": "⚠️ Vigtigt: Gendannelse af internetadgang",
+                "recoveryDescription": "Hvis du oplever problemer med internetforbindelsen, efter konkurrencen er slut, skal du blot åbne MLCompete Companion App igen. Det gendanner automatisk din normale internetadgang."
+            },
             "tabs": {
+                "hybrid": "Prøve og projekt",
                 "description": "Beskrivelse",
                 "rules": "Regler",
                 "problems": "Opgaver",
@@ -1072,9 +1536,12 @@
                 "saveSuccess": "Optagelseslink gemt",
                 "saveError": "Kunne ikke gemme optagelseslinket"
             },
+            "hybridCountdown": "Der er under 10 minutter tilbage. Kontroller, at du har indsendt din prøve og dit projekt.",
             "finishEarly": {
+                "hybridDescription": "Hvis du afslutter tidligt, lukkes din prøve, projektupload og praktiske indsendelser. Kontroller, at du har indsendt alt dit arbejde.",
+                "hybridConfirm": "Vil du afslutte din deltagelse nu? Du kan se dit arbejde igen, når konkurrencen er slut.",
                 "title": "Afslut konkurrencen tidligt",
-                "description": "Hvis du er færdig med alle opgaver og ønsker at afslutte -sessionen, kan du gøre det her. Når du har afsluttet, vil du ikke længere kunne indsende løsninger eller se opgaverne, før konkurrencen er slut.",
+                "description": "Hvis du er færdig med alle opgaver og ønsker at afslutte sessionen, kan du gøre det her. Når du har afsluttet, vil du ikke længere kunne indsende løsninger eller se opgaverne, før konkurrencen er slut.",
                 "button": "Afslut konkurrencen tidligt",
                 "confirmTitle": "Afslutte konkurrencen tidligt?",
                 "confirmDescription": "Er du sikker på, at du vil afslutte konkurrencen tidligt? Du vil ikke kunne indsende flere løsninger eller se opgaverne, før konkurrencen er slut.",
@@ -1086,34 +1553,38 @@
             "timerLabel": "Resterende tid: {days} dage, {hours} timer, {minutes} minutter, {seconds} sekunder",
             "timerDays": "d",
             "timerEndsIn": "Slutter om",
+            "countdownAlert": "Der er under 10 minutter tilbage! Husk at vælge dine bedste besvarelser til konkurrencens endelige leaderboard!",
+            "finishTabAlert": "Husk at vælge dine bedste besvarelser til konkurrencens endelige leaderboard!",
             "problemsRefreshed": "Opgaverne er blevet opdateret",
             "refreshFailed": "Kunne ikke opdatere opgaverne",
             "problemsHiddenTitle": "Skjulte opgaver",
+            "participantFinishedTitle": "Konkurrence afsluttet",
             "missingRequiredFieldsMessage": "Du skal udfylde alle påkrævede felter for at se opgaverne.",
             "anticheatSessionNotOkMessage": "Der er et problem med din anti-cheat-session. Sørg for, at den kører korrekt.",
-            "sessionNotOkMessage": "Den aktuelle session er ikke godkendt til konkurrencen. Kontakt venligst den tekniske kommission.",
             "competitionFinishedMessage": "Du har valgt at afslutte konkurrencen tidligt. Problemerne vil være tilgængelige igen efter dens afslutning.",
+            "sessionNotOkMessage": "Den aktuelle session er ikke godkendt til konkurrencen. Kontakt venligst den tekniske kommission.",
             "refreshProblems": "Opdater opgaver",
             "submissionSelection": {
-                "alert": "Bemærk: Du skal vælge maksimalt {count} besvarelser for hver opgave for at blive betragtet til den endelige rangliste. Dette valg kan foretages så mange gange du ønsker.",
+                "alert": "Bemærk: Du skal vælge højst {count} indsendelser for hver opgave, som skal tælle med i den endelige rangliste. Du kan foretage dette valg så mange gange, du vil. Vær opmærksom på, at der i konkurrencens sidste 5 minutter ikke kan foretages nye indsendelser, og at der kun kan vælges blandt de allerede eksisterende.",
                 "acknowledge": "Jeg forstår",
                 "confirmTitle": "Bekræftelse af kendskab",
                 "confirmDescription": "Bekræfter du, at du har forstået, at du manuelt skal vælge besvarelser for hver opgave?",
                 "confirmButton": "Bekræft",
                 "cancelButton": "Annuller",
+                "participantId": "Deltager-ID",
+                "participantIdPlaceholder": "Indtast dit deltager-ID",
+                "password": "Adgangskode til opgaverne",
+                "passwordPlaceholder": "Indtast adgangskoden til opgaverne",
                 "modalTitle": "Bekræft dit valg af indsendelser",
                 "modalDescription": "Konkurrencen er slut. Bekræft venligst, om du har valgt de bedste indsendelser for hver opgave. Disse vil blive brugt til den endelige rangliste.",
                 "noSubmissionsSelected": "Ingen indsendelser valgt for denne opgave!",
                 "reminderToSelect": "Du kan stadig vælge {count} flere indsendelser."
             },
-            "countdownAlert": "Der er under 10 minutter tilbage! Husk at vælge dine bedste besvarelser til konkurrencens endelige leaderboard!",
-            "finishTabAlert": "Husk at vælge dine bedste besvarelser til konkurrencens endelige leaderboard!",
             "diplomas": {
                 "title": "Diplomer",
                 "description": "Dit deltagelsesdiplom er klar til download.",
                 "downloadButton": "Download diplom"
-            },
-            "participantFinishedTitle": "Konkurrence afsluttet"
+            }
         },
         "home": {
             "title": "Seneste konkurrencer",
@@ -1121,9 +1592,78 @@
             "viewAll": "Se alle konkurrencer"
         }
     },
+    "competitionMode": {
+        "title": "Du deltager i en runde i konkurrencetilstand",
+        "badge": "I gang",
+        "description": "Indtil runden slutter, er træning lukket for dig, fordi du deltager i en runde, der kører i konkurrencetilstand. Når runden er slut, er alt tilgængeligt igen.",
+        "closedLabel": "Lukket for dig indtil da",
+        "closed": {
+            "problems": "Opgaver",
+            "path": "ONIA-stien",
+            "theory": "Teori",
+            "editorials": "Opgaveløsninger",
+            "articles": "Artikler"
+        },
+        "open": "Din runde og konkurrencesiden forbliver åbne.",
+        "visitor": {
+            "title": "Platformen er i konkurrencetilstand",
+            "description": "En runde kører i konkurrencetilstand, og træning er lukket, indtil den slutter. Når runden er slut, er alt tilgængeligt igen.",
+            "closedLabel": "Lukket indtil da",
+            "open": "Konkurrencesiden forbliver åben."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Konkurrenceserie",
+        "metadataDescription": "Følg alle konkurrencer og resultater i {name}.",
+        "modes": {
+            "multiRound": "Flere runder",
+            "divisions": "Divisioner"
+        },
+        "tabs": {
+            "overview": "Oversigt",
+            "children": "Runder og divisioner",
+            "combined": "Samlet rangliste"
+        },
+        "period": "Samlet periode",
+        "periodHint": "Beregnes automatisk ud fra den tidligste start og den seneste afslutning blandt konkurrencerne.",
+        "starts": "Starter",
+        "ends": "Slutter",
+        "events": "{count, plural, one {# konkurrence} other {# konkurrencer}}",
+        "problems": "{count, plural, one {# opgave} other {# opgaver}}",
+        "roundLabel": "Runde {number}",
+        "divisionLabel": "{number}. division",
+        "childrenTitle": "Konkurrenceprogram",
+        "childrenMultiRoundDescription": "Hver runde har sin egen dato og tid. Åbn den for at tilmelde dig, løse dens opgaver eller se dens egen rangliste.",
+        "childrenDivisionsDescription": "Vælg den division, der gælder for dig. Hver division har sin egen konkurrence og rangliste.",
+        "viewCompetition": "Åbn konkurrence",
+        "viewLeaderboard": "Se rangliste",
+        "openSeries": "Åbn konkurrenceserien {name}",
+        "combinedTitle": "Samlet rangliste",
+        "combinedDescription": "Akkumulerede totaler baseret på de scorer, der aktuelt er synlige i hver runde, med fordeling på runder og opgaver.",
+        "childLeaderboardsTitle": "Ranglister for de enkelte konkurrencer",
+        "childLeaderboardsDescription": "Et hurtigt overblik over hver konkurrence. Åbn konkurrencen for at se den fulde stilling.",
+        "rank": "Rang",
+        "participant": "Deltager",
+        "total": "I alt",
+        "roundTotals": "Totaler pr. runde",
+        "problemScores": "Scorer pr. opgave",
+        "noResults": "Der er endnu ikke offentliggjort nogen resultater.",
+        "unavailable": "Den samlede rangliste er ikke tilgængelig endnu.",
+        "errorTitle": "Denne konkurrenceserie kunne ikke indlæses",
+        "errorDescription": "Serien er muligvis midlertidigt utilgængelig. Prøv igen.",
+        "retry": "Prøv igen",
+        "loading": "Indlæser konkurrenceserie",
+        "childBanner": {
+            "round": "Runde {number}",
+            "division": "{number}. division",
+            "backToSeries": "Tilbage til {name}"
+        }
+    },
     "roadmap": {
-        "title": "Læringssti",
-        "description": "De trin du skal følge for at forberede dig til maskinlæringskonkurrencer"
+        "title": "Din vej til ONIA",
+        "description": "Et dokument fra ONIA-stiens bibliotek: pensum, kurser, vejledninger, opgaveløsninger og materialer fra landsholdet.",
+        "lessonDescription": "En lektion fra MLCompetes læringsplan til olympiaden i kunstig intelligens.",
+        "lessonKeywords": "maskinlæring, kunstig intelligens, AI-olympiade, læringsplan"
     },
     "myQuestions": {
         "title": "Mine spørgsmål",
@@ -1184,6 +1724,15 @@
                 "lastName": "Efternavn",
                 "bio": "Bio / Om mig",
                 "location": "Placering"
+            },
+            "validation": {
+                "required": "Udfyld feltet “{field}”.",
+                "usernameTooShort": "Brugernavnet skal være på mindst {min, plural, one {# tegn} other {# tegn}}.",
+                "usernameTooLong": "Brugernavnet må højst være på {max, plural, one {# tegn} other {# tegn}}.",
+                "firstNameTooLong": "Fornavnet må højst være på {max, plural, one {# tegn} other {# tegn}}.",
+                "lastNameTooLong": "Efternavnet må højst være på {max, plural, one {# tegn} other {# tegn}}.",
+                "bioTooLong": "Din bio må højst være på {max, plural, one {# tegn} other {# tegn}}.",
+                "locationTooLong": "Placeringen må højst være på {max, plural, one {# tegn} other {# tegn}}."
             }
         },
         "institutionSelection": {
@@ -1220,7 +1769,37 @@
                 "liceu": "Gymnasium",
                 "facultate": "Universitet"
             }
-        }
+        },
+        "completeSubtitle": "Du er klar. Løs en opgave for at få din første score.",
+        "solveFirstProblem": "Løs din første opgave",
+        "continueWithProblem": "Fortsæt med denne opgave",
+        "paths": {
+            "title": "Hvordan vil du starte?",
+            "subtitle": "Vælg den vej, der passer til dig. De andre er kun et klik væk på forsiden.",
+            "opensInNewTab": "(åbner i en ny fane)",
+            "BEGINNER": {
+                "title": "Begynder",
+                "description": "Du har endnu ikke trænet en model. Opgave 0 guider dig trin for trin i Google Colab frem til din første score."
+            },
+            "INTERMEDIATE": {
+                "title": "Øvet",
+                "description": "Du har løst maskinlæringsopgaver før. Øv dig på opgaverne fra den lokale etape af ONIA 2026."
+            },
+            "ADVANCED": {
+                "title": "Avanceret",
+                "description": "Du forbereder dig til landsholdet eller IOAI. Gå ind i den avancerede arena, og repeter teorien i pensummet."
+            },
+            "links": {
+                "firstProblem": "Start med Opgave 0",
+                "easyProblems": "Løs en let opgave",
+                "academyPython": "Ny i Python? Start med Academia AI",
+                "oniaLocalSet": "Opgaver fra den lokale etape",
+                "learningPlan": "Læringsplanen",
+                "advancedArena": "Gå ind i den avancerede arena",
+                "syllabus": "ONIA-pensummet"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Opsætning"
     },
     "profileCompletion": {
         "incomplete": "Ufuldstændig",
@@ -1228,6 +1807,7 @@
         "dismissIndicator": "Afvis profil fuldførelsespåmindelse"
     },
     "join": {
+        "inviteLinkRequired": "For at tilmelde dig denne konkurrence skal du åbne invitationslinket fra arrangøren.",
         "registerFailedInitialMessage": "Registrering mislykkedes. Kontroller venligst dine oplysninger og prøv igen.",
         "registerFailedGenericMessage": "Uventet fejl. Prøv igen senere.",
         "participantId": "Deltager-ID",
@@ -1247,7 +1827,7 @@
         "viewSource": "Se kildekode",
         "showCode": "Vis kode",
         "hideCode": "Skjul kode",
-        "download": "Download",
+        "download": "Hent",
         "copy": "Kopier",
         "copied": "Kopieret!",
         "sourceCode": "Kildekode",
@@ -1263,52 +1843,52 @@
         "hasSourceCode": "Inkluderer kildekode"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Klager",
+        "description": "Vælg de opgaver, du vil klage over, og giv en detaljeret begrundelse for hver af dem.",
+        "loading": "Indlæser klager",
+        "loadErrorTitle": "Vi kunne ikke indlæse dine klager",
+        "loadErrorDescription": "Prøv igen for at se den aktuelle status for dine klager.",
+        "retry": "Prøv igen",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "Afventer",
+            "accepted": "Godkendt",
+            "rejected": "Afvist"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Resterende tid: {time}",
+        "problemFallback": "Opgave #{id}",
+        "committeeResponse": "Udvalgets svar",
+        "removeAppealAria": "Fjern klagen over {problem}",
+        "removeProblem": "Fjern opgave",
+        "reasonLabel": "Begrundelse for klagen",
+        "reasonPlaceholder": "Forklar, hvorfor du klager over denne opgave...",
+        "explanationAria": "Begrundelse for klagen over {problem}",
+        "minimumCharacters": "Mindst {minimum} tegn ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 tegn} other {# tegn}}",
+        "completed": "Fuldført",
+        "submitSuccess": "{count, plural, =1 {Klagen er indsendt} other {# klager er indsendt}}",
+        "submitError": "Vi kunne ikke indsende dine klager. Prøv igen.",
+        "successTitle": "Klagerne er indsendt",
+        "successDescription": "Vi giver dig besked, når udvalget svarer.",
+        "problemsTitle": "Opgaver",
+        "selectAll": "Vælg alle ({count})",
+        "draftsTitle": "{count, plural, =1 {1 klage skal indsendes} other {# klager skal indsendes}}",
+        "selectPrompt": "Vælg en eller flere opgaver ovenfor for at begynde.",
+        "allAppealed": "Du har allerede klaget over alle tilgængelige opgaver.",
+        "completedCount": "{completed}/{total} fuldført",
+        "completedProgress": "{completed} af {total} klager er fuldført",
+        "cancel": "Annuller",
+        "submitting": "Indsender...",
+        "submitCount": "{count, plural, =1 {Indsend klage} other {Indsend # klager}}",
+        "yourAppeals": "Dine klager",
+        "appealOther": "Klag over andre opgaver",
+        "submitAppeal": "Indsend en klage",
+        "registeredTitle": "Klagen er registreret",
+        "registeredDescription": "Din klage er registreret. Detaljerne vises her, når den er behandlet.",
+        "expiredDescription": "Fristen for at indsende klager er udløbet.",
+        "discardTitle": "Kassér disse klager?",
+        "discardDescription": "Dine ikke-gemte begrundelser går tabt, hvis du lukker denne formular.",
+        "continueEditing": "Fortsæt med at redigere",
+        "discard": "Kassér"
     },
     "achievements": {
         "title": "Præstationer",
@@ -1404,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Første skridt",
+            "FIRST_UPSOLVE": "Nyt pust",
+            "FIRST_EDITORIAL_READ": "Lær af de bedste",
+            "FIRST_SIMULATION": "Generalprøve",
             "SOLVE_10": "Kom godt i gang",
             "SOLVE_50": "Opgavejæger",
             "SOLVE_100": "Århundredeklub",
@@ -1436,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Vidensbygger",
             "ARTICLE_AUTHOR_25": "Fællesskabets vidensdeler",
             "FIRST_EDITORIAL": "Problemformidler",
-            "EDITORIAL_AUTHOR_10": "Løsningsmentor"
+            "EDITORIAL_AUTHOR_10": "Løsningsmentor",
+            "THEORY_STREAK_7": "Teoriuge"
         },
         "descriptions": {
             "FIRST_SOLVE": "Løs din første opgave",
+            "FIRST_UPSOLVE": "Løs en opgave fra en runde, efter at runden er slut",
+            "FIRST_EDITORIAL_READ": "Læs din første opgaveløsning",
+            "FIRST_SIMULATION": "Gennemfør en simulering af en tidligere runde med mindst én indsendelse",
             "SOLVE_10": "Løs 10 opgaver",
             "SOLVE_50": "Løs 50 opgaver",
             "SOLVE_100": "Løs 100 opgaver",
@@ -1472,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Bliv krediteret på 10 udgivne artikler",
             "ARTICLE_AUTHOR_25": "Bliv krediteret på 25 udgivne artikler",
             "FIRST_EDITORIAL": "Bliv krediteret på din første udgivne løsningsartikel",
-            "EDITORIAL_AUTHOR_10": "Bliv krediteret på 10 udgivne løsningsartikler"
+            "EDITORIAL_AUTHOR_10": "Bliv krediteret på 10 udgivne løsningsartikler",
+            "THEORY_STREAK_7": "Gennemfør den daglige teoriquiz 7 dage i træk"
         },
         "categories": {
             "PROBLEM_SOLVING": "Problemløsning",
@@ -1533,7 +2121,13 @@
             "EXPERT": "Niveau 21-30: Mestrer grundlæggende",
             "MASTER": "Niveau 31-40: Opnår excellence",
             "LEGEND": "Niveau 41-50: Legendarisk status"
-        }
+        },
+        "levelTier": "Niveau {level} • {tier}",
+        "totalXpValue": "Samlet XP: {xp}",
+        "progressValue": "Fremskridt: {current} / {needed} XP",
+        "toNextLevel": "{percent} til niveau {level}",
+        "totalXpMaxLevel": "{xp} XP • Maks. niveau",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filtre",
@@ -1564,7 +2158,33 @@
         "noResultsDescription": "Prøv at justere dine filtre eller søgeforespørgsel",
         "resultsCount": "{count, plural, =0 {Ingen opgaver} =1 {1 opgave} other {# opgaver}}",
         "problemsCount": "{count, plural, =1 {opgave} other {opgaver}}",
-        "applyingFilters": "Anvender filtre..."
+        "applyingFilters": "Anvender filtre...",
+        "status": "Status",
+        "statusOptions": {
+            "all": "Alle opgaver",
+            "solved": "Løst",
+            "improvable": "Kan forbedres",
+            "attempted": "Forsøgt, ingen score",
+            "unattempted": "Ikke forsøgt"
+        },
+        "statusHint": "Løst betyder 100 point. Kan forbedres: du har en score under 100.",
+        "sources": "Kilde",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – lokal etape",
+            "ONIA_COUNTY": "ONIA – amtsetape",
+            "ONIA_NATIONAL": "ONIA – national etape",
+            "LOT": "Landsholdet (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Sortering",
+        "sortOptions": {
+            "recommended": "Anbefalede",
+            "easiest": "Letteste",
+            "mostSolved": "Mest løste",
+            "newest": "Nyeste",
+            "unattempted": "Ikke forsøgte først"
+        },
+        "skillTags": "Færdigheder"
     },
     "requiredFields": {
         "title": "Obligatoriske felter mangler",
@@ -1586,11 +2206,1853 @@
             "schoolTeacher": "Koordinerende lærer"
         },
         "selectInstitution": "Vælg institution",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Kontrollerer de påkrævede oplysninger...",
+        "loadErrorTitle": "Vi kunne ikke kontrollere de påkrævede oplysninger",
+        "loadErrorDescription": "Prøv igen, før du fortsætter med denne konkurrence.",
         "success": "Oplysningerne blev opdateret",
         "error": "Kunne ikke opdatere oplysningerne",
         "updateValues": "Opdater påkrævede felter"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Anti-cheat",
+            "ariaLabel": "Denne konkurrence har anti-cheat-overvågning slået til",
+            "tooltipTitle": "Beskyttet af anti-cheat",
+            "tooltipDescription": "Denne konkurrence kræver MLCompete Companion App til at overvåge browseraktivitet og kørende processer under deltagelsen."
+        },
+        "indicator": {
+            "title": "Anti-cheat-overvågning",
+            "description": "Denne konkurrence bruger anti-cheat-overvågning for at sikre fair play. Deltagerne skal installere og køre MLCompete Companion App.",
+            "requirements": "Krav",
+            "requirementsList": {
+                "companionApp": "Installer MLCompete Companion App",
+                "keepRunning": "Hold appen kørende under konkurrencen",
+                "consent": "Giv samtykke til overvågning af aktivitet"
+            },
+            "monitoringScope": "Overvågningens omfang",
+            "monitoringScopeList": {
+                "browserUrls": "Aktive URL’er i browseren (kontrolleres mod en liste over tilladte websteder)",
+                "processes": "Kørende processer (kontrolleres mod en liste over forbudte programmer)",
+                "heartbeat": "Forbindelsesstatus (periodisk livstegn)"
+            },
+            "privacyNote": "Om privatliv: Kun URL’er og procesnavne indsamles. Der registreres ikke sideindhold, tastetryk eller skærmbilleder."
+        },
+        "rules": {
+            "title": "Anti-cheat-regler",
+            "description": "Denne konkurrence er beskyttet af MLCompete Anti-Cheat System. Ved at deltage accepterer du følgende:",
+            "rule1": "Du skal installere og køre MLCompete Companion App under hele konkurrencen",
+            "rule2": "Din browseraktivitet overvåges ud fra en liste over tilladte websteder",
+            "rule3": "Kørende processer kontrolleres mod en liste over forbudte programmer",
+            "rule4": "Overtrædelser kan medføre automatisk diskvalifikation",
+            "rule5": "Hvis du logger ud og ind igen under konkurrencen, kan det udløse diskvalifikation"
+        },
+        "installModal": {
+            "title": "Companion-appen til anti-cheat er påkrævet",
+            "description": "Denne konkurrence kræver MLCompete Companion App for at sikre fair play. Installer og kør appen, før du tilmelder dig.",
+            "downloadSection": {
+                "title": "Download Companion-appen",
+                "description": "Vælg dit styresystem for at downloade installationsprogrammet:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64-bit)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel og Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64-bit)",
+                "downloadFor": "Download til {platform}"
+            },
+            "installSteps": {
+                "title": "Installationstrin",
+                "step1": "Download installationsprogrammet til dit styresystem",
+                "step2": "Kør installationsprogrammet, og følg instruktionerne på skærmen",
+                "step3": "Start MLCompete Companion App",
+                "step4": "Log ind med dine MLCompete-loginoplysninger",
+                "step5": "Vælg denne konkurrence på listen"
+            },
+            "dataCollection": {
+                "title": "Meddelelse om dataindsamling",
+                "description": "Companion-appen indsamler følgende data under konkurrencen:",
+                "urls": "Aktive URL’er i browseren (for at kontrollere tilladte websteder)",
+                "processes": "Navne på kørende processer (for at opdage forbudte programmer)",
+                "timestamps": "Tidsstempler for aktivitet (til registrering af overtrædelser)",
+                "privacyNote": "Vi indsamler IKKE: sideindhold, tastetryk, skærmbilleder eller personlige filer."
+            },
+            "consent": {
+                "label": "Jeg forstår og accepterer den dataindsamling, der er beskrevet ovenfor",
+                "privacyLink": "Se privatlivspolitikken"
+            },
+            "buttons": {
+                "cancel": "Annuller",
+                "confirm": "Jeg har installeret og forbundet",
+                "connecting": "Kontrollerer forbindelsen..."
+            },
+            "errors": {
+                "notConnected": "Companion-appen blev ikke fundet. Sørg for, at appen kører og er forbundet.",
+                "consentRequired": "Du skal acceptere vilkårene for dataindsamling for at fortsætte."
+            },
+            "status": {
+                "connected": "Companion-appen er forbundet",
+                "disconnected": "Companion-appen er ikke forbundet",
+                "checking": "Kontrollerer forbindelsesstatus..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Du er blevet diskvalificeret",
+            "description": "Din deltagelse i denne konkurrence er blevet afbrudt på grund af en regelovertrædelse.",
+            "competitionLabel": "Konkurrence",
+            "reasonLabel": "Årsag",
+            "timestampLabel": "Diskvalificeret den",
+            "warningMessage": "Du har ikke længere adgang til konkurrencens opgaver og kan ikke indsende løsninger i denne konkurrence.",
+            "acknowledgeButton": "Jeg forstår",
+            "contactSupport": "Hvis du mener, at dette er en fejl, så kontakt konkurrencens arrangører."
+        },
+        "disqualification": {
+            "bannerTitle": "Du er diskvalificeret",
+            "bannerDescription": "Du er blevet diskvalificeret fra denne konkurrence. Du kan ikke indsende løsninger, mens konkurrencen er i gang.",
+            "reason": "Årsag",
+            "disqualifiedAt": "Diskvalificeret den",
+            "submissionBlocked": "Indsendelser er blokeret, fordi du er diskvalificeret fra denne konkurrence."
+        },
+        "statusIndicator": {
+            "connected": "Forbundet",
+            "monitoring": "Overvåger",
+            "interrupted": "Afbrudt",
+            "disconnected": "Ikke forbundet",
+            "connectedTooltip": "Companion-appen er forbundet og klar til at overvåge.",
+            "monitoringTooltip": "Companion-appen overvåger aktivt din aktivitet under konkurrencen.",
+            "interruptedTooltip": "Forbindelsen til Companion-appen blev afbrudt. Sørg for, at appen kører.",
+            "disconnectedTooltip": "Companion-appen er ikke forbundet. Start appen, og log ind."
+        },
+        "companionStatus": {
+            "checking": "Kontrollerer forbindelsesstatus...",
+            "connected": "Companion-appen er forbundet",
+            "connectedWithMode": "Companion-appen er forbundet ({mode})",
+            "disconnected": "Companion-appen er ikke forbundet",
+            "modeLabel": "Tilstand",
+            "modes": {
+                "PreJoin": "Før tilmelding",
+                "Active": "Aktiv overvågning",
+                "Inactive": "Inaktiv"
+            },
+            "instructions": {
+                "title": "Sådan forbinder du:",
+                "step1": "Download MLCompete Companion App",
+                "step2": "Start appen, og log ind",
+                "step3": "Vælg denne konkurrence i appen",
+                "refresh": "Kontroller forbindelsen",
+                "checking": "Kontrollerer...",
+                "download": "Download appen"
+            }
+        },
+        "connectionGate": {
+            "checking": "Kontrollerer forbindelsen til Companion-appen...",
+            "retry": "Prøv igen",
+            "connected": "Companion-appen er forbundet",
+            "notConnected": {
+                "title": "Companion-appen er påkrævet",
+                "description": "Denne konkurrence kræver, at MLCompete Companion App kører. Start appen, og log ind for at få adgang til konkurrencens indhold.",
+                "steps": {
+                    "title": "For at fortsætte:",
+                    "step1": "Download og installer MLCompete Companion App",
+                    "step2": "Start appen, og log ind med din konto",
+                    "step3": "Vælg denne konkurrence i appen"
+                },
+                "checkAgain": "Kontroller forbindelsen",
+                "download": "Download appen",
+                "startSetup": "Start opsætning"
+            },
+            "interrupted": {
+                "title": "Forbindelsen er afbrudt",
+                "description": "Forbindelsen til din Companion-app gik tabt. Sørg for, at appen kører, så du undgår diskvalifikation.",
+                "lastSeen": "Seneste livstegn: for {seconds} sekunder siden",
+                "checkNow": "Kontroller nu"
+            }
+        },
+        "onboardingGate": {
+            "title": "Opsætning af sikker browser er påkrævet",
+            "sebTitle": "Opsætning af Safe Exam Browser",
+            "description": "Gennemfør følgende trin for at tilmelde dig {competitionName}.",
+            "sebDescription": "Denne konkurrence kræver Safe Exam Browser (SEB) — en sikker browser, der forhindrer adgang til andre programmer under prøven. Følg trinene nedenfor for at komme i gang.",
+            "setupOnlyTitle": "Fuldfør opsætningen af den sikre browser",
+            "setupOnlyDescription": "Du er blevet tilføjet til {competitionName}. Gennemfør følgende trin for at konfigurere Safe Exam Browser og få adgang til konkurrencens opgaver.",
+            "cancelButton": "Annuller",
+            "loading": "Kontrollerer opsætningsstatus...",
+            "errorLoading": "Kunne ikke kontrollere din opsætningsstatus. Prøv igen.",
+            "retry": "Prøv igen",
+            "stepIndicator": {
+                "ariaLabel": "Fremskridt i opsætningen",
+                "stepComplete": "{step} - Fuldført",
+                "stepActive": "{step} - Nuværende trin",
+                "stepPending": "{step} - Afventer"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Hent Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) er en gratis, sikker browser til onlineprøver. Download og installer den på din enhed.",
+                    "downloadFor": "Download til {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64-bit)",
+                        "macos": "macOS 11 Big Sur eller nyere",
+                        "ios": "iOS/iPadOS 12 eller nyere"
+                    },
+                    "noLinux": "Safe Exam Browser findes ikke til Linux. Brug en Windows-, macOS- eller iOS-enhed for at deltage.",
+                    "confirmButton": "Jeg har installeret SEB",
+                    "learnMore": "Læs mere om Safe Exam Browser"
+                },
+                "install": {
+                    "title": "Installer og start",
+                    "description": "Installer Safe Exam Browser på din enhed, og sørg for, at den starter korrekt.",
+                    "confirmButton": "Jeg har installeret og startet SEB",
+                    "step1": "Åbn den downloadede installationsfil",
+                    "step2": "Følg instruktionerne på skærmen for at fuldføre installationen",
+                    "step3": "Start Safe Exam Browser én gang for at kontrollere, at den virker"
+                },
+                "sebConfig": {
+                    "title": "Download konkurrencens konfiguration",
+                    "description": "Download konfigurationsfilen, der forbinder Safe Exam Browser med denne konkurrence.",
+                    "downloadButton": "Download SEB-konfigurationsfil",
+                    "instructions": "Når filen er downloadet, skal du dobbeltklikke på .seb-filen. Det åbner automatisk Safe Exam Browser med de korrekte indstillinger til denne konkurrence.",
+                    "confirmButton": "Jeg har åbnet konfigurationsfilen"
+                },
+                "consent": {
+                    "title": "Accepter og tilmeld dig",
+                    "description": "Læs prøvebetingelserne, og bekræft for at tilmelde dig konkurrencen.",
+                    "sebWarningTitle": "Vigtigt — læs omhyggeligt",
+                    "sebWarning1": "Når du starter, låser Safe Exam Browser din skærm til konkurrencesiden. Du kan ikke skifte til andre programmer.",
+                    "sebWarning2": "Hvis du lukker eller afslutter Safe Exam Browser under konkurrencen, medfører det automatisk diskvalifikation.",
+                    "sebWarning3": "Sørg for, at du har en stabil internetforbindelse, før du starter.",
+                    "sebCheckboxLabel": "Jeg forstår, at jeg bliver diskvalificeret, hvis jeg afslutter Safe Exam Browser under konkurrencen, og jeg accepterer at deltage på disse betingelser",
+                    "privacyLink": "Se privatlivspolitikken",
+                    "joinButton": "Tilmeld dig konkurrencen",
+                    "joining": "Tilmelder...",
+                    "completeSetupButton": "Fuldfør opsætningen",
+                    "completing": "Fuldfører..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Du skal acceptere prøvebetingelserne for at fortsætte.",
+                "joinFailed": "Tilmeldingen til konkurrencen mislykkedes. Prøv igen."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Kontrollerer anti-cheat-status...",
+            "onboardingRequired": {
+                "title": "Opsætning af anti-cheat er påkrævet",
+                "description": "Du skal fuldføre opsætningen af anti-cheat, før du får adgang til opgaverne i {competitionName}.",
+                "startButton": "Start opsætning"
+            },
+            "connectionLost": {
+                "title": "Forbindelsen er tabt",
+                "description": "Forbindelsen til din Companion-app gik tabt. Sørg for, at appen kører, så du undgår diskvalifikation.",
+                "lastSeen": "Seneste livstegn: for {seconds} sekunder siden",
+                "reconnect": "Kontroller forbindelsen"
+            }
+        },
+        "setupRequired": {
+            "title": "Opsætning påkrævet",
+            "description": "Du er blevet tilføjet til denne konkurrence, men skal fuldføre opsætningen af anti-cheat, før du får adgang til opgaverne.",
+            "completeSetup": "Fuldfør opsætningen"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "SEB påkrævet",
+            "ariaLabel": "Denne konkurrence kræver Safe Exam Browser",
+            "tooltipTitle": "Safe Exam Browser er påkrævet",
+            "tooltipDescription": "Du skal bruge Safe Exam Browser for at deltage i denne konkurrence."
+        },
+        "download": {
+            "title": "Safe Exam Browser er påkrævet",
+            "description": "Denne konkurrence kræver Safe Exam Browser (SEB) for sikker deltagelse.",
+            "whatIsSeb": "SEB er en sikker browser, der forhindrer adgang til andre programmer under konkurrencen.",
+            "downloadConfig": "Download SEB-konfiguration",
+            "downloadConfigDescription": "Download denne fil, og åbn den med SEB for at starte konkurrencen.",
+            "installers": {
+                "title": "Installer Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Sådan deltager du",
+                "step1": "Installer Safe Exam Browser til din platform",
+                "step2": "Download konkurrencens konfigurationsfil nedenfor",
+                "step3": "Åbn .seb-filen for at starte SEB i kiosktilstand",
+                "step4": "Log ind, og gennemfør konkurrencen"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Internetbegrænsninger",
+        "description": "Når du tilmelder dig {competitionName}, aktiveres internetbegrænsninger på din enhed:",
+        "restrictions": {
+            "title": "Begrænset internetadgang",
+            "description": "Din internetadgang begrænses til godkendte websteder. Det sikrer en fair konkurrence ved at forhindre adgang til uautoriserede ressourcer."
+        },
+        "blockedCategories": {
+            "title": "Blokerede kategorier af websteder",
+            "item1": "Sociale medier og beskedtjenester",
+            "item2": "AI-assistenter og værktøjer til kodegenerering",
+            "item3": "Alle andre websteder, der ikke er godkendt"
+        },
+        "automaticRemoval": {
+            "title": "Automatisk fjernelse",
+            "description": "Disse begrænsninger fjernes automatisk, når konkurrencen slutter, eller når du forlader konkurrencen. Din normale internetadgang bliver gendannet."
+        },
+        "cancel": "Annuller",
+        "acceptAndJoin": "Accepter og tilmeld dig"
+    },
+    "problemProposals": {
+        "eyebrow": "Opgavelaboratorium",
+        "title": "Gør en stærk idé til den næste udfordring",
+        "description": "Byg et komplet opgaveforslag, test evaluatoren i en isoleret valideringskørsel, og send én færdig pakke til gennemgang hos platformens team.",
+        "newProposal": "Nyt opgaveforslag",
+        "evaluatorGuide": "Vejledning til evaluatoren",
+        "untitled": "Unavngivet opgave",
+        "noSummary": "Tilføj et kort resumé, der forklarer udfordringen.",
+        "updated": "Opdateret {date}",
+        "stats": {
+            "total": "I alt",
+            "inReview": "Under gennemgang",
+            "needsWork": "Kræver ændringer"
+        },
+        "safety": {
+            "title": "Privat, indtil en administrator godkender det",
+            "description": "Facit, evaluatorkode og valideringsindsendelser er kun tilgængelige for bedømmerne. En godkendelse importerer et opgaveudkast til administrationspanelet og udgiver det aldrig automatisk."
+        },
+        "library": {
+            "title": "Dine forslag",
+            "description": "Fortsæt et udkast, kør validering, eller svar på feedback fra bedømmerne."
+        },
+        "empty": {
+            "title": "Din første opgave kan begynde her",
+            "description": "Saml idéen, opgaveteksten, filerne, evaluatoren og pointmodellen. Du kan gemme et privat udkast, før alt er klar.",
+            "action": "Start et forslag"
+        },
+        "readiness": {
+            "label": "Forslagets parathed"
+        },
+        "difficulty": {
+            "EASY": "Let",
+            "MEDIUM": "Mellem",
+            "HARD": "Svær"
+        },
+        "status": {
+            "DRAFT": "Udkast",
+            "PENDING": "Under gennemgang",
+            "CHANGES_REQUESTED": "Ændringer anmodet",
+            "APPROVED": "Accepteret · afventer udgivelse",
+            "REJECTED": "Ikke godkendt"
+        },
+        "pagination": {
+            "label": "Sider med opgaveforslag",
+            "previous": "Forrige side",
+            "next": "Næste side",
+            "page": "Side {page} af {pages}"
+        },
+        "access": {
+            "title": "Opgaveforslag er ikke tilgængelige for denne konto",
+            "description": "Din konto har endnu ikke adgang til deltagernes arbejdsområde for forslag."
+        },
+        "error": {
+            "title": "Dine opgaveforslag kunne ikke indlæses",
+            "description": "Arbejdsområdet for forslag er midlertidigt utilgængeligt. Prøv igen.",
+            "retry": "Prøv igen"
+        },
+        "steps": {
+            "label": "Trin i opgaveforslaget",
+            "idea": {
+                "short": "Idé",
+                "title": "Definer udfordringen",
+                "description": "Giv bedømmerne et kort og præcist billede af, hvad deltagerne skal lære og producere."
+            },
+            "statement": {
+                "short": "Opgavetekst",
+                "title": "Skriv opgaveteksten til deltagerne",
+                "description": "Forklar opgaven, data, forventet output, begrænsninger og eksempler. Markdown, tabeller, formler og kodeblokke understøttes."
+            },
+            "files": {
+                "short": "Filer",
+                "title": "Saml pakken til gennemgang",
+                "description": "Hver fil har en fast rolle og synlighed. Private evalueringsfiler bliver aldrig vist for deltagerne."
+            },
+            "evaluator": {
+                "short": "Evaluator",
+                "title": "Valider evaluatorens kontrakt",
+                "description": "Kør evaluatoren på dit eksempel og dit facit, før du beder en administrator om at gennemgå den."
+            },
+            "scoring": {
+                "short": "Pointgivning",
+                "title": "Gør pointgivningen forståelig",
+                "description": "Navngiv hver delopgave og metrik præcis, som deltagerne skal se dem i evalueringsresultaterne."
+            },
+            "review": {
+                "short": "Gennemgang",
+                "title": "Send én komplet og sikker pakke",
+                "description": "Løs alle parathedstjek, tilføj nyttig kontekst til bedømmerne, og indsend derefter den aktuelle version."
+            }
+        },
+        "editor": {
+            "back": "Tilbage til mine forslag",
+            "newEyebrow": "Nyt opgaveudkast",
+            "editEyebrow": "Redigerer opgaveforslag",
+            "saving": "Gemmer...",
+            "autosavePending": "Automatisk lagring afventer",
+            "savedLocally": "Gendannet lokalt",
+            "saved": "Alle ændringer er gemt",
+            "save": "Gem udkast",
+            "previous": "Forrige",
+            "next": "Gem og fortsæt",
+            "submit": "Send til gennemgang",
+            "resubmit": "Genindsend ændringer",
+            "cancelReview": "Annuller gennemgang",
+            "inReview": "Gennemgang i gang",
+            "approved": "Accepteret · afventer udgivelse",
+            "reviewLockedTitle": "Bedømmerne gennemgår denne version.",
+            "reviewLockedDescription": "Forslaget er skrivebeskyttet, mens det er i køen. Annuller gennemgangen, hvis du skal redigere det igen."
+        },
+        "fields": {
+            "title": {
+                "label": "Opgavens titel",
+                "placeholder": "En mindeværdig og præcis titel på udfordringen"
+            },
+            "summary": {
+                "label": "Kort resumé",
+                "placeholder": "Hvad skal deltagerne bygge, og hvad gør udfordringen nyttig?",
+                "help": "Dette bliver den letlæselige beskrivelse i opgavekataloget."
+            },
+            "difficulty": {
+                "label": "Forventet sværhedsgrad"
+            },
+            "evaluationType": {
+                "label": "Indsendelsesformat",
+                "help": "Vælg det format, evaluatoren modtager fra deltagerne."
+            },
+            "statement": {
+                "label": "Opgavetekst",
+                "placeholder": "Start med målet, og beskriv derefter data, output, begrænsninger og eksempler...",
+                "help": "Hold opgaveteksten selvstændig. Valgfrie vedhæftninger til download håndteres under Filer; indsæt aldrig midlertidige upload- eller download-URL’er her.",
+                "characters": "{count} tegn"
+            },
+            "author": {
+                "title": "Offentlig angivelse af forfatter",
+                "help": "Netop dette for- og efternavn vises, hvis forslaget godkendes. Du kan kreditere opgavens oprindelige forfatter.",
+                "firstName": "Fornavn",
+                "lastName": "Efternavn",
+                "noEmail": "Forfatternavnet er offentligt. Brug et navn, ikke en e-mailadresse."
+            },
+            "categories": {
+                "label": "Kategorier",
+                "help": "Vælg de emner, der hjælper deltagerne med at finde opgaven. Du kan vælge op til 20."
+            },
+            "metricPreference": {
+                "label": "Rangeringspræference",
+                "help": "Dette styrer, hvordan ens eller konkurrerende metrikværdier sorteres på ranglister."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Højere metrik er bedre",
+            "SMALLER_IS_BETTER": "Lavere metrik er bedre",
+            "FASTER_SUBMISSION_IS_BETTER": "Tidligere indsendelse afgør ved lighed"
+        },
+        "files": {
+            "privacyNotice": "Filer, der kun er til bedømmerne, leveres via privat, tidsbegrænset adgang. Medtag ikke adgangskoder, adgangstokens, persondata eller tredjeparters hemmeligheder i nogen upload.",
+            "reviewersOnly": "Kun bedømmere",
+            "publicAfterApproval": "Offentlig efter godkendelse",
+            "maxSize": "Maks. {size}",
+            "choose": "Vælg fil",
+            "uploading": "Forbereder sikker upload...",
+            "hashing": "Kontrollerer fil {percent}%",
+            "missing": "Ingen fil er uploadet endnu.",
+            "tooLarge": "Denne fil overskrider grænsen på {size}.",
+            "open": "Åbn {name}",
+            "delete": "Slet {name}",
+            "statementImages": "Supplerende filer er kun vedhæftninger til download. Indsæt aldrig deres midlertidige upload- eller download-URL’er i opgaveteksten.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Datasæt til deltagerne",
+                    "description": "Det datasæt eller startarkiv, deltagerne får, når opgaven udgives."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Facit",
+                    "description": "De private forventede værdier, som evaluatoren bruger. Upload CSV, TXT, JSON eller ZIP uafhængigt af deltagernes indsendelsesformat."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Tilpasset evaluator",
+                    "description": "En Python-fil, der implementerer den aktuelle evaluatorkontrakt."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Eksempel på indsendelse",
+                    "description": "Et privat valideringseksempel, der skal passe til det valgte indsendelsesformat. Det slettes automatisk efter gennemgangen og udgives aldrig."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Basisløsning til Colab",
+                    "description": "En Python-fil solution.py med en funktion main(dataset_path, output_path), der træner en simpel model og skriver indsendelsesfilen (for eksempel submission.csv). Når den er godkendt, bliver den startkoden i hver deltagers Colab-notebook."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Referenceindsendelse (valgfri)",
+                    "description": "Et valgfrit privat output, der vides at være korrekt, og som giver bedømmerne en ekstra måde at kontrollere scorer og evaluatorens adfærd på."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Supplerende fil",
+                    "description": "Valgfrie diagrammer, dokumentation, licenser eller andre vedhæftninger til download. De indsættes ikke automatisk i opgaveteksten."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Den aktuelle kontrakt kører i et isoleret arbejdsområde med en tidsgrænse på {seconds} sekunder (reel tid).",
+            "openGuide": "Åbn hele vejledningen",
+            "validationTitle": "Validering af evaluatoren",
+            "validationDescription": "Platformen kontrollerer imports, filkompatibilitet, returværdier, delopgaver, tidsgrænser og en referencekørsel uden at udgive nogen filer.",
+            "run": "Kør validering",
+            "retry": "Kør validering igen",
+            "running": "Validering kører",
+            "staleGuidance": "Denne anmodning overskred valideringens tidsgrænse eller passer ikke længere til de gemte filer. Start en ny valideringskørsel.",
+            "requiredFiles": "Påkrævet for en kørsel",
+            "addFiles": "Gå til filer"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Ikke valideret endnu",
+            "QUEUED": "I kø",
+            "RUNNING": "Kører",
+            "PASSED": "Validering bestået",
+            "FAILED": "Validering mislykkedes",
+            "STALE": "Valideringen er forældet"
+        },
+        "scoring": {
+            "subtasksTitle": "Delopgaver og metrikker",
+            "subtasksDescription": "Funktionsnavnene forbliver subtask1, subtask2 osv. Disse betegnelser forklarer deres resultater.",
+            "addSubtask": "Tilføj delopgave",
+            "defaultSubtask": "Delopgave {number}",
+            "name": "Delopgavens navn",
+            "metric": "Metrikbetegnelse",
+            "metricPlaceholder": "Nøjagtighed, MAE, F1...",
+            "removeSubtask": "Fjern delopgave {number}"
+        },
+        "review": {
+            "feedbackTitle": "Feedback fra bedømmerne",
+            "cancelChangesTitle": "Vil du lukke denne anmodning om gennemgang?",
+            "cancelChangesDescription": "Dit forslag og dine filer bevares, forslaget bliver igen et almindeligt udkast og fjernes fra den aktive gennemgangskø.",
+            "cancelChangesAction": "Annuller anmodning om gennemgang",
+            "checklistTitle": "Tjekliste for parathed",
+            "complete": "Fuldført",
+            "incomplete": "Ufuldstændig",
+            "status": "Aktuel parathed",
+            "ready": "Denne version kan indsendes.",
+            "notReady": "Fuldfør de resterende trin før indsendelse.",
+            "noteLabel": "Bemærkning til bedømmerne (valgfrit)",
+            "notePlaceholder": "Forklar usædvanlige filformater, valg i evaluatoren eller andet, som bedømmerne bør teste grundigt...",
+            "noteHelp": "Indsæt ikke loginoplysninger eller private links. Bedømmerne har allerede kontrolleret adgang til private filer.",
+            "deleteDraftTitle": "Slet dette ubrugte udkast",
+            "deleteDraftDescription": "Kun muligt, før forslaget nogensinde er blevet indsendt. Udkastet og dets uploadede filer kan ikke gendannes.",
+            "deleteDraftAction": "Slet udkast",
+            "deleteConfirmTitle": "Vil du slette dette opgaveudkast permanent?",
+            "deleteConfirmDescription": "Dette fjerner forslaget og planlægger sikker sletning af alle uploadede filer. Handlingen kan ikke fortrydes.",
+            "deleteConfirmCancel": "Behold udkast",
+            "deleteConfirmAction": "Slet permanent",
+            "acceptedTitle": "Accepteret til opgavekataloget",
+            "publicationPending": "En administrator har nu et skjult opgaveudkast, der skal klargøres. Det bliver først tilgængeligt for deltagerne efter et særskilt udgivelsestrin; du behøver ikke at gøre noget.",
+            "checks": {
+                "idea": {
+                    "title": "Klar idé",
+                    "description": "Titlen og resuméet forklarer deltagernes opgave."
+                },
+                "statement": {
+                    "title": "Fuldstændig opgavetekst",
+                    "description": "Beskrivelsen til deltagerne er detaljeret nok til, at opgaven kan løses."
+                },
+                "files": {
+                    "title": "Påkrævede filer",
+                    "description": "Datasæt, facit, evaluator og eksempel på indsendelse er til stede. En referenceindsendelse er valgfri."
+                },
+                "evaluator": {
+                    "title": "Aktuel validering",
+                    "description": "Den senest gemte version har bestået den isolerede validering af evaluatoren."
+                },
+                "scoring": {
+                    "title": "Betegnelser for pointgivning",
+                    "description": "Hver delopgave har et synligt navn og en synlig metrik."
+                }
+            }
+        },
+        "validation": {
+            "title": "Tilføj en titel på mindst 3 tegn.",
+            "summary": "Tilføj et kort resumé på mindst 20 tegn.",
+            "statement": "Skriv mindst 80 tegn i opgaveteksten.",
+            "authorFirstName": "Tilføj forfatterens fornavn.",
+            "authorLastName": "Tilføj forfatterens efternavn.",
+            "notReady": "Gennemfør alle parathedstjek, før du indsender denne version."
+        },
+        "errors": {
+            "save": "Opgaveudkastet kunne ikke gemmes.",
+            "upload": "Filen kunne ikke uploades.",
+            "deleteAsset": "Filen kunne ikke fjernes.",
+            "deleteProposal": "Opgaveudkastet kunne ikke slettes.",
+            "validation": "Valideringen af evaluatoren kunne ikke startes.",
+            "action": "Anmodningen om gennemgang kunne ikke opdateres.",
+            "editorParse": "Den visuelle editor kunne ikke læse en del af denne Markdown. Skift til Markdown-tilstand for at rette det uden at miste kildeteksten.",
+            "conflict": "Der findes en nyere version af forslaget. Genindlæs den, før du fortsætter, så intet arbejde overskrives.",
+            "forbidden": "Du har ikke længere adgang til at redigere dette forslag.",
+            "pendingLimit": "Du har allerede det maksimale antal forslag, der afventer gennemgang. Vent på en afgørelse, eller annuller en anmodning.",
+            "reload": "Genindlæs seneste version"
+        },
+        "toasts": {
+            "saved": "Opgaveudkast gemt",
+            "fileUploaded": "Filen er uploadet sikkert",
+            "validationStarted": "Validering af evaluatoren er startet",
+            "submitted": "Forslaget er sendt til gennemgang",
+            "cancelled": "Anmodning om gennemgang annulleret",
+            "deleted": "Opgaveudkast slettet"
+        },
+        "guide": {
+            "back": "Tilbage til opgaveforslag",
+            "eyebrow": "Evaluatorkontrakt v{version}",
+            "title": "Skriv en evaluator, som bedømmerne kan stole på",
+            "description": "Brug den offentliggjorte funktionskontrakt og en minimal, deterministisk implementering. Valideringskørslen kontrollerer kompatibiliteten i det samme begrænsede miljø, som bruges under gennemgangen.",
+            "contract": {
+                "title": "Påkrævet Python-kontrakt",
+                "hash": "Kontraktens fingeraftryk",
+                "entrypoint": "Primært indgangspunkt",
+                "returns": "Returværdi",
+                "subtasks": "Valgfrie delopgaver",
+                "routing": "Flag for manuel routing",
+                "signatures": "Alle understøttede inputkombinationer",
+                "signatureCase": "{number}. Indsendelse: {submission}; facit: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "dataframe fra CSV, TXT, JSON, NPY eller NPZ",
+                    "ZIP": "udpakket ZIP-mappe"
+                }
+            },
+            "template": {
+                "title": "Startskabelon",
+                "copy": "Kopier skabelon",
+                "copied": "Kopieret"
+            },
+            "files": {
+                "title": "Byg en reproducerbar testpakke",
+                "optional": "Valgfri",
+                "localTest": "Kommando til lokal test",
+                "dataset": {
+                    "title": "Datasæt til deltagerne",
+                    "description": "Upload præcis det offentlige datasæt eller startarkiv, som deltagerne skal bruge for at løse opgaven."
+                },
+                "evaluator": {
+                    "title": "Evaluatorscript",
+                    "description": "Lever evaluator.py med en af de fire understøttede signaturer og den påkrævede returværdi med fire værdier."
+                },
+                "groundTruth": {
+                    "title": "Facit",
+                    "description": "Brug repræsentative private rækker med præcis de kolonner og typer, som evaluatoren forventer."
+                },
+                "sample": {
+                    "title": "Eksempel på indsendelse",
+                    "description": "Lever en privat testindsendelse, der vides at være korrekt, til validering. Den slettes automatisk efter gennemgangen og udgives aldrig."
+                },
+                "reference": {
+                    "title": "Referenceindsendelse",
+                    "description": "Medtag eventuelt endnu et privat output, der vides at være korrekt, og hvis score du kan forklare. Det slettes automatisk efter gennemgangen."
+                }
+            },
+            "security": {
+                "title": "Evaluatoren er kode, ikke et sted til hemmeligheder",
+                "description": "Valideringen kører uden udgående netværksadgang og med strenge ressourcegrænser. Hold evalueringen deterministisk og begrænset til de leverede dataframes og arbejdsområdet."
+            },
+            "limits": {
+                "title": "Grænser for kørsel",
+                "timeout": "Reel tid",
+                "seconds": "{count} sekunder",
+                "script": "Evaluatorfil"
+            },
+            "libraries": {
+                "title": "Tilgængelige biblioteker"
+            },
+            "formats": {
+                "title": "Understøttede dataformater"
+            },
+            "start": "Start et opgaveforslag"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Del yderligere konto- og tilmeldingsoplysninger med {organizer}",
+        "thirdPartyExplanation": "{organizer} er den uafhængige tredjepart, der arrangerer denne konkurrence. Hvis du siger ja, videregiver MLCompete følgende oplysninger, når de findes i din konto eller din tilmelding til konkurrencen, udelukkende så arrangøren kan verificere og administrere din deltagelse i denne konkurrence:",
+        "fields": {
+            "email": "E-mailadresse",
+            "name": "For- og efternavn",
+            "grade": "Klassetrin",
+            "institution": "Institution"
+        },
+        "publicIdentityNotice": "Dit offentlige visningsnavn, dit brugernavn og din deltagelsesstatus er under alle omstændigheder synlige for arrangøren. Dette valg gælder kun de yderligere oplysninger, der er nævnt ovenfor.",
+        "optionalAndReversible": "Dette er valgfrit og påvirker ikke din tilmelding. Du kan ændre det senere. Hvis du slår deling fra, viser MLCompete ikke længere disse yderligere oplysninger til arrangøren fremover, men adgang, der allerede har fundet sted, kan ikke gøres om. Hvis lokal lovgivning kræver, at en forælder eller værge godkender dette valg, så spørg dem, før du siger ja.",
+        "explicitConsent": "Jeg giver udtrykkeligt samtykke til, at MLCompete videregiver disse yderligere konto- og tilmeldingsoplysninger til {organizer}.",
+        "settings": {
+            "title": "Datadeling med arrangøren",
+            "controlLabel": "Del oplysninger",
+            "shared": "Deling slået til",
+            "notShared": "Ikke delt",
+            "saving": "Gemmer…",
+            "error": "Dit valg kunne ikke gemmes. Det er ikke blevet ændret."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Afholdelse af konkurrencer",
+            "title": "Afhold en konkurrence med dit fællesskab",
+            "description": "Anmod om gratis hosting, forbered gennemgåede opgaver, og administrer deltagere fra ét arbejdsområde.",
+            "newRequest": "Anmod om gratis hosting",
+            "participants": "deltagere",
+            "noDescription": "Ingen kort beskrivelse endnu.",
+            "updated": "Opdateret {date}",
+            "managed": {
+                "title": "Konkurrencer, du administrerer",
+                "description": "Godkendte konkurrencer, hvor du styrer detaljer, opgaver, invitationer og deltagere.",
+                "emptyTitle": "Ingen administrerede konkurrencer endnu",
+                "emptyDescription": "En godkendt anmodning om hosting vises her."
+            },
+            "requests": {
+                "title": "Anmodninger om hosting",
+                "description": "Udkast og anmodninger, som MLCompete-teamet er ved at gennemgå.",
+                "emptyTitle": "Du har ikke anmodet om en konkurrence",
+                "emptyDescription": "Beskriv arrangementet og dets tidsplan. Hosting på MLCompete er gratis."
+            }
+        },
+        "pagination": {
+            "label": "Sider i {section}",
+            "page": "Side {page} af {pages}",
+            "previous": "Forrige",
+            "next": "Næste"
+        },
+        "status": {
+            "DRAFT": "Udkast",
+            "PENDING": "Under gennemgang",
+            "CHANGES_REQUESTED": "Ændringer anmodet",
+            "APPROVED": "Godkendt",
+            "REJECTED": "Ikke godkendt",
+            "CANCELLED": "Annulleret"
+        },
+        "lifecycle": {
+            "UPCOMING": "Kommende",
+            "ONGOING": "Igangværende",
+            "ENDED": "Afsluttet"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Konkurrencen først",
+                "short": "Opgaver tilføjes efter godkendelse",
+                "description": "Anmod om konkurrencen nu. Efter godkendelsen indsender du hver opgave til gennemgang fra konkurrencens arbejdsområde for arrangører."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Konkurrence med opgaver",
+                "short": "Konkurrence og opgaver samlet",
+                "description": "Forbered konkurrencen og mindst ét komplet opgaveforslag, før du sender anmodningen."
+            }
+        },
+        "requestEditor": {
+            "back": "Tilbage til mine konkurrencer",
+            "newEyebrow": "Ny anmodning om hosting",
+            "editEyebrow": "Anmodning om hosting",
+            "untitled": "Unavngivet konkurrence",
+            "feedback": "Feedback fra bedømmeren",
+            "format": {
+                "title": "Vælg, hvordan du vil starte",
+                "description": "Du kan anmode om kun konkurrencen eller medtage opgaveforslag til gennemgang fra starten."
+            },
+            "details": {
+                "title": "Konkurrencens detaljer"
+            },
+            "settings": {
+                "title": "Tidsplan og indstillinger"
+            },
+            "problems": {
+                "title": "Opgaver",
+                "withProblems": "Mindst én tilknyttet opgave skal være indsendt til gennemgang, før denne anmodning om hosting kan sendes.",
+                "later": "Når denne anmodning er godkendt, kan du tilføje og indsende opgaver fra konkurrencens arbejdsområde.",
+                "add": "Tilføj en opgave",
+                "untitled": "Unavngivet opgave",
+                "empty": "Der er endnu ikke tilknyttet nogen opgaveforslag."
+            },
+            "readiness": {
+                "title": "Klar til gennemgang",
+                "identity": "Navn og resumé",
+                "schedule": "Fremtidig tidsplan, højst 180 dage",
+                "details": "Beskrivelse og regler",
+                "problem": "Én indsendt opgave"
+            }
+        },
+        "fields": {
+            "name": "Konkurrencens navn",
+            "shortDescription": "Kort beskrivelse",
+            "description": "Fuld beskrivelse",
+            "rules": "Regler",
+            "startTime": "Starter",
+            "endTime": "Slutter",
+            "competitionType": "Bedømmelsesform",
+            "access": "Adgang",
+            "selectionLimit": "Valgte indsendelser pr. opgave",
+            "commentsEnabled": "Slå diskussion til",
+            "commentsEnabledHelp": "Deltagerne kan bruge konkurrencens diskussionsfunktioner.",
+            "allowPublicQuestions": "Tillad offentlige spørgsmål",
+            "allowPublicQuestionsHelp": "Godkendte spørgsmål kan være synlige for alle deltagere."
+        },
+        "competitionType": {
+            "CLASSIC": "Klassisk, endelige scorer skjult til slutningen",
+            "CASUAL": "Afslappet, endelige scorer synlige med det samme"
+        },
+        "access": {
+            "PRIVATE": "Kun med invitation",
+            "PUBLIC": "Kan findes offentligt"
+        },
+        "actions": {
+            "save": "Gem udkast",
+            "saveChanges": "Gem ændringer",
+            "cancelReview": "Annuller gennemgang",
+            "manageCompetition": "Administrer konkurrence",
+            "resubmit": "Genindsend ændringer",
+            "submit": "Send til gennemgang",
+            "createDraft": "Opret udkast",
+            "delete": "Slet udkast"
+        },
+        "deleteDialog": {
+            "title": "Vil du slette denne anmodning om hosting?",
+            "description": "Udkastet fjernes permanent. Det kan ikke fortrydes.",
+            "cancel": "Behold udkast",
+            "confirm": "Slet"
+        },
+        "validation": {
+            "name": "Indtast et konkurrencenavn på mindst 3 tegn.",
+            "schedule": "Vælg dato og tidspunkt for konkurrencens start og slutning.",
+            "problemRequired": "Indsend først mindst ét tilknyttet opgaveforslag.",
+            "notReady": "Udfyld konkurrencens påkrævede oplysninger før gennemgang."
+        },
+        "toasts": {
+            "saved": "Anmodning om hosting gemt",
+            "cancelled": "Gennemgang annulleret",
+            "submitted": "Anmodning om hosting indsendt",
+            "deleted": "Udkast slettet",
+            "competitionSaved": "Konkurrence opdateret"
+        },
+        "errors": {
+            "conflict": "Denne side er forældet. Genindlæs den, før du foretager en ny ændring.",
+            "save": "Anmodningen om hosting kunne ikke gemmes.",
+            "action": "Anmodningen om gennemgang kunne ikke opdateres.",
+            "delete": "Udkastet kunne ikke slettes.",
+            "hasLibraryImports": "Denne runde har opgaver importeret fra biblioteket, og en sådan runde skal forblive privat. Så længe runden ikke er startet, kan du fjerne de importerede opgaver på siden Opgaver og derefter gøre den offentlig."
+        },
+        "clone": {
+            "action": "Klon",
+            "dialogTitle": "Vil du klone “{name}”?",
+            "dialogDescription": "Kopien får teksterne og indstillingerne med. Den får ikke start- og slutdatoerne, opgaverne eller deltagerne med. Det er en ny anmodning, gemt som udkast: den skal gennemgås igen, før den hostes.",
+            "confirm": "Klon",
+            "cancel": "Annuller",
+            "created": "Kopien er oprettet som udkast. Vælg rundens datoer.",
+            "errors": {
+                "limit": "Du har nået grænsen for anmodninger om hosting. Slet et udkast, du ikke længere har brug for, eller prøv igen senere.",
+                "generic": "Kopien kunne ikke oprettes. Prøv igen."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: skriv og forhåndsvis",
+            "write": "Skriv",
+            "preview": "Forhåndsvisning",
+            "hint": "Formater teksten med Markdown: overskrifter (#), lister (-), **fed tekst**, links, tabeller, kodeblokke og LaTeX-formler mellem $…$. Scripts og styles fjernes.",
+            "loading": "Genererer forhåndsvisningen…",
+            "empty": "Du har endnu ikke skrevet noget, der kan forhåndsvises.",
+            "blank": "Der er intet tilbage af denne tekst at vise.",
+            "tooLong": "Forhåndsvisningen virker for højst {max, number} tegn, og teksten har {count, number}. Teksten kan stadig gemmes.",
+            "retry": "Prøv igen",
+            "errors": {
+                "limit": "Du har bedt om for mange forhåndsvisninger på kort tid. Vent et minut, og prøv så igen.",
+                "generic": "Forhåndsvisningen kunne ikke genereres. Prøv igen."
+            }
+        },
+        "library": {
+            "title": "Opgaver fra biblioteket",
+            "description": "Føj offentlige træningsopgaver til din runde. Hver import er en kopi: deltagerne løser den i runden, og opgaven i biblioteket forbliver uændret.",
+            "privateNote": "En runde med importerede opgaver skal forblive privat: så længe den har dem, kan den ikke gøres offentlig.",
+            "retry": "Prøv igen",
+            "unavailable": {
+                "title": "Import er ikke tilgængelig for denne runde",
+                "general": "Import fra biblioteket virker kun for private runder, der endnu ikke er startet.",
+                "public": "Denne runde er offentlig.",
+                "started": "Denne runde er allerede startet.",
+                "notApproved": "Hosting af denne runde er endnu ikke godkendt."
+            },
+            "imported": {
+                "title": "Importeret til denne runde",
+                "count": "{count} af {limit}",
+                "empty": "Du har endnu ikke importeret en opgave fra biblioteket.",
+                "importedAt": "Importeret den {date}",
+                "remove": "Fjern",
+                "removeLabel": "Fjern opgaven {title}",
+                "loadError": "De importerede opgaver kunne ikke indlæses."
+            },
+            "remove": {
+                "title": "Vil du fjerne “{title}” fra runden?",
+                "description": "Kopien i din runde slettes. Opgaven i biblioteket forbliver uændret, og du kan importere den igen, så længe runden ikke er startet.",
+                "confirm": "Fjern",
+                "cancel": "Behold opgaven"
+            },
+            "search": {
+                "title": "Søg i biblioteket",
+                "label": "Opgavens titel",
+                "placeholder": "for eksempel: klassifikation",
+                "submit": "Søg",
+                "loading": "Søger i biblioteket…",
+                "results": "{count, plural, =0 {Ingen opgaver fundet} one {# opgave fundet} other {# opgaver fundet}}",
+                "empty": "Ingen offentlige opgaver matcher søgningen.",
+                "error": "Biblioteket kunne ikke indlæses.",
+                "import": "Importer",
+                "importLabel": "Importer opgaven {title}",
+                "alreadyImported": "Importeret",
+                "alreadyImportedLabel": "Importeret: {title}",
+                "opensInNewTab": "(åbner i en ny fane)"
+            },
+            "toasts": {
+                "imported": "Opgaven blev importeret til runden",
+                "removed": "Opgaven blev fjernet fra runden"
+            },
+            "errors": {
+                "notAllowed": "Import er ikke længere mulig: runden skal være privat, godkendt og ikke startet.",
+                "duplicate": "Denne opgave er allerede importeret til denne runde.",
+                "limit": "Du har nået grænsen på {limit, plural, one {# importeret opgave} other {# importerede opgaver}} for en runde.",
+                "notFound": "Denne opgave er ikke længere tilgængelig i biblioteket.",
+                "import": "Opgaven kunne ikke importeres. Prøv igen.",
+                "removeNotAllowed": "Denne opgave kan ikke længere fjernes: importerede opgaver kan kun fjernes, før runden starter.",
+                "remove": "Opgaven kunne ikke fjernes. Prøv igen."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Udkast",
+            "PENDING": "Under gennemgang",
+            "CHANGES_REQUESTED": "Ændringer anmodet",
+            "APPROVED": "Godkendt",
+            "REJECTED": "Ikke godkendt"
+        },
+        "problemDifficulty": {
+            "EASY": "Let",
+            "MEDIUM": "Mellem",
+            "HARD": "Svær"
+        },
+        "problemEditor": {
+            "back": "Tilbage til {competition}",
+            "scopeLabel": "Konkurrenceopgave",
+            "scopeDescription": "Dette forslag hører til {competition}. Det gennemgår samme tekniske validering og gennemgang som alle offentlige opgaveforslag.",
+            "submit": "Send opgaven til gennemgang",
+            "approvedTitle": "Opgave godkendt",
+            "approvedDescription": "Den gennemgåede opgave er knyttet til {competition} og bliver tilgængelig i henhold til konkurrencens tidsplan."
+        },
+        "publicCta": {
+            "title": "Vil du afholde din egen konkurrence?",
+            "description": "Hosting er gratis. Foreslå arrangementet, indsend opgaver til gennemgang, og inviter deltagere fra dit arbejdsområde som arrangør.",
+            "action": "Afhold en konkurrence gratis"
+        },
+        "organizer": {
+            "back": "Tilbage til mine konkurrencer",
+            "publicPage": "Åbn deltagersiden",
+            "eyebrow": "Arrangørens arbejdsområde",
+            "stats": {
+                "status": "Status",
+                "problems": "Opgaver",
+                "participants": "Deltagere"
+            },
+            "tabs": {
+                "label": "Administration af konkurrencen",
+                "overview": "Oversigt",
+                "details": "Detaljer",
+                "problems": "Opgaver",
+                "participants": "Deltagere"
+            },
+            "overview": {
+                "title": "Oversigt over konkurrencen",
+                "noDescription": "Tilføj en kort beskrivelse, så deltagerne hurtigt forstår arrangementet.",
+                "starts": "Starter",
+                "ends": "Slutter",
+                "access": "Adgangsform",
+                "attention": "Overblik",
+                "pendingInvites": "Afventende invitationer",
+                "problemProposals": "Opgaveforslag",
+                "nextTitle": "Næste skridt",
+                "actions": {
+                    "inviteTitle": "Inviter deltagere",
+                    "inviteDescription": "Find brugere på platformen, eller send en sikker invitation via e-mail.",
+                    "problemTitle": "Indsend en opgave",
+                    "problemDescription": "Byg datasættet og evaluatoren, og send derefter opgaven til gennemgang.",
+                    "detailsTitle": "Gennemgå konkurrencens detaljer",
+                    "detailsDescription": "Hold tidsplan, regler og synlighed opdateret."
+                }
+            },
+            "details": {
+                "title": "Konkurrencens detaljer",
+                "description": "Administrer det indhold, deltagerne ser, og de indstillinger, der i øjeblikket trygt kan ændres.",
+                "permissionTitle": "Arrangørens muligheder",
+                "permissionDescription": "De tilgængelige felter afspejler konkurrencens aktuelle fase. Ændringer er beskyttet af versionskontrol.",
+                "locked": "Disse indstillinger kan ikke længere ændres i denne fase af konkurrencen."
+            },
+            "problems": {
+                "title": "Konkurrencens opgaver",
+                "description": "Hver opgave forbliver knyttet til denne konkurrence og gennemgår teknisk validering og redaktionel gennemgang.",
+                "add": "Tilføj en opgave",
+                "emptyTitle": "Ingen opgaver endnu",
+                "emptyDescription": "Start et forslag med offentligt datasæt, evaluator, facit og eksempel på indsendelse."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Inviter deltagere",
+                "description": "Inviter en eksisterende MLCompete-bruger uden at afsløre private kontooplysninger, eller send et sikkert link til en e-mailadresse.",
+                "mode": {
+                    "PLATFORM_USER": "Bruger på platformen",
+                    "EMAIL": "E-mailadresse"
+                },
+                "modeLabel": "Modtager af invitationen",
+                "searchLabel": "Find en bruger",
+                "searchPlaceholder": "Søg efter brugernavn eller navn",
+                "clearUser": "Ryd valgt bruger",
+                "noUsers": "Ingen tilgængelige brugere fundet.",
+                "emailLabel": "Deltagerens e-mail",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "Modtageren kan logge ind eller oprette en konto, før invitationen accepteres.",
+                "messageLabel": "Besked (valgfrit)",
+                "messagePlaceholder": "Tilføj nyttig kontekst til deltageren.",
+                "send": "Send invitationen",
+                "locked": "Invitationer er kun tilgængelige, når anmodningen om hosting er godkendt, og så længe konkurrencen er åben for administration af deltagere."
+            },
+            "pending": {
+                "title": "Invitationer",
+                "description": "Gennemgå alle invitationer, og administrer dem, der stadig afventer. Sikre links udløber efter syv dage.",
+                "empty": "Der er endnu ingen invitationer.",
+                "resend": "Send igen",
+                "retryEmail": "Prøv at sende igen",
+                "revoke": "Tilbagekald",
+                "deliveryLabel": "Levering af e-mail",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "E-mail i kø",
+                    "SENT": "E-mail sendt",
+                    "FAILED": "Levering af e-mail mislykkedes"
+                },
+                "status": {
+                    "PENDING": "Afventer",
+                    "ACCEPTED": "Accepteret",
+                    "REVOKED": "Tilbagekaldt",
+                    "EXPIRED": "Udløbet"
+                }
+            },
+            "list": {
+                "title": "Deltagere",
+                "count": "{count, plural, one {# aktiv deltager} other {# aktive deltagere}}",
+                "empty": "Ingen deltagere har tilmeldt sig endnu.",
+                "external": "Deltagerkonto",
+                "active": "Aktiv",
+                "removed": "Fjernet",
+                "removeLabel": "Fjern {name}",
+                "profileShared": "Profil delt",
+                "profileNotShared": "Profil ikke delt",
+                "personalFields": {
+                    "name": "Navn",
+                    "email": "E-mail",
+                    "grade": "Klassetrin",
+                    "institution": "Institution"
+                }
+            },
+            "remove": {
+                "title": "Vil du fjerne {name}?",
+                "description": "Deltageren mister adgangen til denne konkurrence.",
+                "withSubmissions": "Deltageren mister adgangen, men eksisterende indsendelser og revisionshistorik bevares.",
+                "cancel": "Behold deltager",
+                "confirm": "Fjern"
+            },
+            "errors": {
+                "conflict": "Denne deltager eller invitation er allerede ændret. Opdater siden, og prøv igen.",
+                "chooseUser": "Vælg først en bruger på platformen.",
+                "invitesLocked": "Invitationer er ikke tilgængelige i denne fase af konkurrencen.",
+                "email": "Indtast en gyldig e-mailadresse.",
+                "emailDeliveryFailed": "Invitationen blev oprettet, men e-mailen kunne ikke leveres. Prøv igen fra invitationen nedenfor.",
+                "invite": "Invitationen kunne ikke sendes.",
+                "resend": "Invitationen kunne ikke sendes igen.",
+                "revoke": "Invitationen kunne ikke tilbagekaldes.",
+                "remove": "Deltageren kunne ikke fjernes."
+            },
+            "toasts": {
+                "invited": "Invitation sendt",
+                "resent": "Invitation sendt igen",
+                "emailQueued": "E-mail med invitation sat i kø",
+                "emailSent": "E-mail med invitation sendt",
+                "emailFailed": "Invitation oprettet, men levering af e-mail mislykkedes",
+                "revoked": "Invitation tilbagekaldt",
+                "removed": "Deltager fjernet"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Invitation til konkurrence",
+            "title": "Du er inviteret til at deltage",
+            "description": "Accepter invitationen for at tilmelde dig denne konkurrence med din MLCompete-konto.",
+            "unavailableTitle": "Denne invitation er ikke tilgængelig",
+            "unavailableDescription": "Linket kan være udløbet, tilbagekaldt eller allerede brugt.",
+            "checking": "Kontrollerer invitationen sikkert…",
+            "retry": "Prøv igen",
+            "browseCompetitions": "Gennemse konkurrencer",
+            "competition": "Konkurrence",
+            "organizer": "Arrangør",
+            "recipient": "Modtager",
+            "expires": "Udløber",
+            "status": "Invitationsstatus: {status}",
+            "accept": "Accepter og tilmeld dig",
+            "accepting": "Tilmelder…",
+            "signIn": "Log ind for at acceptere",
+            "errors": {
+                "unavailable": "Denne invitation kan ikke længere accepteres.",
+                "generic": "Vi kunne ikke åbne denne invitation."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Opgavesæt",
+        "eyebrow": "Øv dig efter emne",
+        "eyebrowSet": "Opgavesæt",
+        "description": "Opgaver udvalgt af ONIA-teamet i den rækkefølge, de er værd at løse i. Bjælken viser, hvor mange du har løst med 100 point.",
+        "metaDescription": "Udvalgte opgavesæt i maskinlæring til forberedelse til ONIA: første opgaver, etaperne i ONIA 2026, Computer Vision og NLP.",
+        "allProblems": "Alle opgaver",
+        "problemCount": "{count, plural, one {# opgave} other {# opgaver}}",
+        "progress": "{solved} af {total} løst",
+        "improvable": "{count} kan forbedres",
+        "progressLabel": "Fremskridt i {title}: {solved} af {total} opgaver løst",
+        "open": "Åbn sættet",
+        "start": "Start med den første opgave",
+        "continue": "Fortsæt: {title}",
+        "completed": "Du har løst alle opgaverne i dette sæt. Godt klaret!",
+        "signInForProgress": "Log ind for at se, hvor mange opgaver du har løst i hvert sæt.",
+        "empty": "Der er endnu ikke udgivet nogen opgavesæt.",
+        "errorLoading": "Vi kunne ikke indlæse opgavesættene.",
+        "errorLoadingSet": "Vi kunne ikke indlæse dette opgavesæt.",
+        "backToSets": "Alle sæt",
+        "problemsInSet": "Opgaver i dette sæt",
+        "noProblemsYet": "Dette sæt har endnu ingen offentlige opgaver.",
+        "rowTitle": "Opgavesæt",
+        "rowDescription": "Opgaver grupperet efter emne og efter ONIA-etape med dine fremskridt.",
+        "viewAll": "Alle sæt"
+    },
+    "simulation": {
+        "title": "Simuler denne konkurrence",
+        "description": "Løs opgaverne på {duration}, lige så længe som runden varede. Til sidst ser du, hvor du ville have placeret dig på den endelige rangliste blandt {count, plural, one {# deltager} other {# deltagere}}.",
+        "rules": "Din bedste score på hver opgave tæller, ud fra de indsendelser, du laver under simuleringen. I modsætning til i runden vælger du ikke selv, hvilke indsendelser der tæller. Du kan stoppe simuleringen når som helst.",
+        "start": "Start simuleringen",
+        "starting": "Starter...",
+        "signIn": "Log ind for at starte en simulering",
+        "runningElsewhere": "Du har allerede en simulering i gang. Afslut den, før du starter en ny.",
+        "goToRunning": "Gå til den igangværende simulering",
+        "notYet": "Simuleringen bliver tilgængelig, når de endelige resultater er offentliggjort.",
+        "runningTitle": "Simulering i gang",
+        "timeLeft": "Resterende tid",
+        "problemsTitle": "Simuleringens opgaver",
+        "problem": "Opgave",
+        "yourScore": "Din score",
+        "bestOfficial": "Bedste i runden",
+        "submissions": "Indsendelser",
+        "noScore": "–",
+        "finishNow": "Afslut simuleringen nu",
+        "finishConfirm": "Vil du afslutte nu? Indsendelser herefter tæller ikke.",
+        "keepGoing": "Fortsæt",
+        "finishing": "Afslutter...",
+        "resultTitle": "Simuleringens resultat",
+        "rank": "Du ville have været nummer {rank} af {total}",
+        "tied": "{count, plural, one {delt placering med én deltager} other {delt placering med # deltagere}}",
+        "betterThan": "Bedre end {percent}% af deltagerne",
+        "totalScore": "Din score",
+        "topScore": "Bedste",
+        "medianScore": "Median",
+        "pending": "{count, plural, one {Én indsendelse evalueres stadig} other {# indsendelser evalueres stadig}}; resultatet kan ændre sig.",
+        "tryAgain": "Simuler igen",
+        "previousAttempts": "Dine tidligere simuleringer",
+        "attemptSummary": "{score} point, nummer {rank} af {total}",
+        "banner": "Simulering i gang",
+        "bannerLink": "Se simuleringen",
+        "timeUp": "Tiden er gået. Beregner dit resultat...",
+        "error": "Vi kunne ikke opdatere simuleringen. Prøv igen.",
+        "durationHours": "{hours, plural, one {1 time} other {# timer}}",
+        "durationHoursMinutes": "{hours, plural, one {1 time} other {# timer}} {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Færdigheder",
+        "groups": {
+            "TASK": "Opgavetype",
+            "DATA": "Datatype",
+            "TECHNIQUE": "Teknik",
+            "METRIC": "Metrik"
+        },
+        "tags": {
+            "CLASSIFICATION": "Klassifikation",
+            "REGRESSION": "Regression",
+            "CLUSTERING": "Klyngeanalyse",
+            "TABULAR": "Tabeldata",
+            "COMPUTER_VISION": "Computersyn",
+            "NLP": "Tekst (NLP)",
+            "AUDIO": "Lyd",
+            "TIME_SERIES": "Tidsserier",
+            "FEATURE_ENGINEERING": "Egenskabskonstruktion",
+            "METRIC_ACCURACY": "Nøjagtighed (accuracy)",
+            "METRIC_F1": "F1, præcision, genkaldelse",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absolut fejl)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (klyngeanalyse)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Korrelation (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Opgavespecifik score"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Tips",
+            "progress": "{revealed} af {total} åbnet",
+            "hintNumber": "Tip {number}",
+            "open": "Åbn tip {number}",
+            "tryFirst": "Prøv selv først. Tipsene åbnes ét ad gangen.",
+            "oneAtATime": "Åbn kun det næste, hvis du sidder fast.",
+            "allOpen": "Du har åbnet alle tipsene.",
+            "signInPrompt": "Tipsene åbnes ét ad gangen for hver konto.",
+            "signIn": "Log ind for at åbne dem",
+            "lockedRound": "Tipsene vises, når runden er slut.",
+            "lockedSimulation": "Tipsene er skjult, mens du simulerer denne runde.",
+            "error": "Vi kunne ikke åbne tippet. Prøv igen."
+        },
+        "editorial": {
+            "title": "Opgaveløsning",
+            "lockedAttempt": "Opgaveløsningen åbnes efter din første indsendelse til denne opgave. Prøv først, og læs bagefter.",
+            "lockedSignIn": "Log ind, og indsend en løsning for at åbne opgaveløsningen.",
+            "lockedSimulation": "Opgaveløsningen er skjult, mens du simulerer denne runde.",
+            "lockedRound": "Opgaveløsningen vises, når runden er slut.",
+            "waitingOfficial": "Rundens officielle opgaveløsning med de fremhævede løsninger venter på dig.",
+            "waitingCommunity": "{count, plural, one {Én opgaveløsning fra fællesskabet venter.} other {# opgaveløsninger fra fællesskabet venter.}}",
+            "signIn": "Log ind",
+            "officialTitle": "Officiel opgaveløsning · {competition}"
+        },
+        "next": {
+            "eyebrow": "Du har løst den",
+            "title": "Næste: {title}",
+            "reasonSameTagHarder": "Samme emne, et trin sværere.",
+            "reasonPath": "Den næste opgave i dit modul på ONIA-stien: {module}.",
+            "reasonRecommended": "Anbefalet til dig blandt de opgaver, du ikke har løst.",
+            "open": "Åbn opgaven"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA-stien",
+        "title": "Din vej til ONIA",
+        "description": "Moduler på hver et par uger: lektioner fra Academia AI, opgaver på platformen og en simulering af en rigtig runde. Ugerne tælles fra det tidspunkt, du starter, og dine fremskridt gemmes.",
+        "errorLoading": "Vi kunne ikke indlæse ONIA-stien.",
+        "retry": "Prøv igen",
+        "startOption": "Uge {week} · Modul {position}: {title}",
+        "start": {
+            "title": "Start på stien",
+            "description": "Vælg, hvor du vil starte. Hvis du allerede kan Python, så spring de første moduler over; ugerne tælles fra i dag.",
+            "choose": "Start ved",
+            "submit": "Begynd",
+            "move": "Flyt starten",
+            "error": "Vi kunne ikke gemme det. Prøv igen.",
+            "change": "Skift, hvor du startede",
+            "changeHint": "En anden startuge starter optællingen forfra fra i dag. Lektioner og opgaver, du har lavet, forbliver gennemført."
+        },
+        "signedOut": {
+            "title": "Gem dine fremskridt",
+            "description": "Log ind for altid at vide, hvor du slap: platformen husker dine lektioner fra Academia AI, opgaver og simuleringer.",
+            "signIn": "Log ind"
+        },
+        "week": "Uge {week} af {total}",
+        "continue": "Fortsæt, hvor du slap",
+        "finished": "Du har gennemført hele stien. Godt klaret!",
+        "scheduled": "Denne uge: modul {position}, {title}",
+        "modulesTitle": "Moduler",
+        "modulesDescription": "{total, plural, one {# uge} other {# uger}}, fra dit første Python-program til en simulering af den nationale etape.",
+        "noModules": "Modulerne vises snart her.",
+        "moduleAriaLabel": "Modul {position}: {title}",
+        "weeks": "Uge {from}–{to}",
+        "youAreHere": "Du er her",
+        "yourWeek": "Din uge",
+        "status": {
+            "NOT_STARTED": "Ikke startet",
+            "IN_PROGRESS": "I gang",
+            "DONE": "Færdig"
+        },
+        "stepsDone": "{done} af {total} trin",
+        "progressLabel": "Fremskridt i {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Lektion i Academia AI",
+                "PROBLEM": "Opgave",
+                "CHECKPOINT": "Kontrolsimulering"
+            },
+            "untitled": "Næste trin",
+            "openLesson": "Åbn lektionen",
+            "solveProblem": "Løs opgaven",
+            "simulate": "Vælg simuleringen",
+            "opensAcademy": "(åbner Academia AI i en ny fane)"
+        },
+        "library": {
+            "title": "Bibliotek",
+            "description": "Dokumenterne fra den tidligere læringsplan: pensum, kursusnoter, vejledninger, opgaveløsninger og materialer fra landsholdet. Modulerne linker til dem, hvor de er nyttige."
+        },
+        "module": {
+            "back": "Alle moduler",
+            "eyebrow": "Modul {position} · uge {from}–{to}",
+            "startPath": "Start på stien for at se, hvor du er",
+            "signInForProgress": "Log ind for at se, hvad du har gennemført i dette modul.",
+            "lessons": "Lektioner i Academia AI",
+            "lessonsHint": "En lektion bliver markeret som færdig, når du løser dens øvelse på Academia AI med den samme konto. Lektionerne er på rumænsk.",
+            "done": "Færdig",
+            "openLesson": "Åbn lektionen",
+            "problems": "Opgaver",
+            "target": "mål: {score, plural, one {# point} other {# point}}",
+            "anyScore": "enhver score over 0",
+            "best": "din bedste score: {score}",
+            "openProblem": "Åbn",
+            "checkpoint": "Kontrolsimulering",
+            "checkpointHint": "Simuler runden med dens egen tidsgrænse, som i konkurrencen, og se, hvor du ville have placeret dig.",
+            "checkpointHintChoice": "Vælg runden for dit klassetrin, og simuler den med dens egen tidsgrænse, som i konkurrencen. Begge tæller.",
+            "duration": "{minutes, plural, =0 {{hours} t} other {{hours} t {minutes} min}}",
+            "simulate": "Simuler",
+            "readings": "Fra biblioteket",
+            "navigation": "Nabomoduler",
+            "previous": "Forrige modul",
+            "next": "Næste modul"
+        }
+    },
+    "today": {
+        "title": "I dag",
+        "subtitle": "Hvor du slap, og hvad du skal gøre nu.",
+        "continue": {
+            "eyebrow": "Fortsæt din opgave",
+            "best": "Bedste score: {score}",
+            "noScore": "Ingen score endnu",
+            "last": "seneste indsendelse: {score}",
+            "lastEvaluating": "seneste indsendelse evalueres",
+            "lastError": "seneste indsendelse havde en fejl",
+            "firstEyebrow": "Din første opgave",
+            "firstTitle": "Din første model",
+            "firstText": "Du har ikke indsendt noget endnu. Start med Opgave 0: en score på 15 minutter."
+        },
+        "next": {
+            "eyebrow": "Næste opgave",
+            "reasonSameTagHarder": "Samme emne, et trin sværere",
+            "reasonPath": "Fra dit modul på ONIA-stien",
+            "reasonRecommended": "Anbefalet til dig",
+            "allSolved": "Du har løst alle offentlige opgaver. Imponerende!"
+        },
+        "path": {
+            "eyebrow": "ONIA-stien",
+            "week": "ONIA-stien · uge {week} af {total}",
+            "module": "Modul {position}: {title}",
+            "title": "Din vej til ONIA",
+            "nextStep": "Næste trin: {title}",
+            "untitled": "fortsæt modulet",
+            "finished": "Du har gennemført hele stien.",
+            "startTitle": "Start din vej til ONIA",
+            "startText": "Ugentlige moduler med lektioner, opgaver og konkurrencesimuleringer."
+        },
+        "streak": {
+            "eyebrow": "Din serie",
+            "none": "Ingen aktiv serie",
+            "days": "{count, plural, one {# dag i træk} other {# dage i træk}}",
+            "doneToday": "Dagen i dag er klaret.",
+            "atRisk": "Indsend en løsning i dag for at holde din serie i live.",
+            "start": "Indsend en løsning i dag for at starte en serie.",
+            "longest": "{count, plural, one {Din rekord: # dag.} other {Din rekord: # dage.}}",
+            "weeks": "{count, plural, one {# uge i træk} other {# uger i træk}}",
+            "doneThisWeek": "Denne uge er klaret.",
+            "atRiskWeek": "Indsend en løsning senest søndag aften for at holde din serie i live.",
+            "startWeek": "Indsend en løsning i denne uge for at starte en serie.",
+            "longestWeeks": "{count, plural, one {Din rekord: # uge.} other {Din rekord: # uger.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptron",
+            "NETWORK": "Netværk",
+            "ENSEMBLE": "Ensemble",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "Singularitet"
+        },
+        "title": "Rating",
+        "description": "Opdateres efter hver ratet runde: den stiger, når du klarer dig bedre end forventet, og falder, når du klarer dig dårligere.",
+        "unrated": "Ingen rating endnu",
+        "unratedHint": "Din rating vises efter den første ratede runde, du deltager i.",
+        "unratedHintOther": "Ratingen vises efter den første ratede runde.",
+        "current": "Nuværende rating",
+        "peak": "Højeste",
+        "contests": "{count, plural, one {# runde} other {# runder}}",
+        "nextTier": "{points} point mere til {tier}.",
+        "topTier": "Det højeste niveau.",
+        "chartLabel": "Rating efter hver runde",
+        "history": "Seneste runder",
+        "place": "{rank} af {fieldSize}",
+        "loadError": "Vi kunne ikke indlæse ratingen.",
+        "start": "Før den første ratede runde"
+    },
+    "siteSwitcher": {
+        "label": "Websteder for Olimpiada AI",
+        "onia": "ONIA-websted",
+        "practice": "Øv dig",
+        "learn": "Lær",
+        "oniaTitle": "ONIA-webstedet",
+        "practiceTitle": "Øv dig på MLCompete",
+        "learnTitle": "Lær på Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Klasser",
+        "title": "Mine klasser",
+        "description": "Lærere følger deres elever og tildeler opgavesæt. Elever tilmelder sig en klasse via det link, deres lærer sender.",
+        "errorLoading": "Vi kunne ikke indlæse dine klasser.",
+        "errorLoadingClass": "Vi kunne ikke indlæse denne klasse.",
+        "backToClasses": "Mine klasser",
+        "teaching": {
+            "title": "Klasser, du underviser",
+            "description": "Åbn en klasse for at se dine elevers fremskridt, tildele afleveringer og downloade tallene som en CSV-fil.",
+            "withdrawn": "Din konto er ikke længere godkendt som lærer, så disse klasser kan ikke åbnes. Klasserne og deres elever bevares."
+        },
+        "create": {
+            "title": "Ny klasse",
+            "hint": "Når du har oprettet den, skal du generere et tilmeldingslink og sende det til dine elever.",
+            "name": "Klassens navn",
+            "namePlaceholder": "For eksempel: 2.b eller AI-klubben",
+            "description": "Beskrivelse (valgfri)",
+            "descriptionPlaceholder": "Hvad eleverne finder her",
+            "submit": "Opret klassen",
+            "nameRequired": "Giv klassen et navn.",
+            "tooMany": "Du har allerede 30 klasser, som er det maksimale antal. Slet en for at oprette en ny.",
+            "notApproved": "Kun lærere, der er godkendt af arrangørerne, kan oprette klasser.",
+            "error": "Klassen kunne ikke oprettes. Prøv igen."
+        },
+        "learning": {
+            "title": "Klasser, du er elev i",
+            "description": "Her finder du dine afleveringer og klassens rangliste.",
+            "empty": "Du er ikke i nogen klasse endnu",
+            "emptyHint": "Din lærer sender dig et link. Du åbner det, læser, hvad læreren vil kunne se, og tilmelder dig."
+        },
+        "becomeTeacher": {
+            "title": "Er du lærer?",
+            "description": "Klasser oprettes af lærere, som ONIA-arrangørerne har godkendt. Skriv til os fra din skoleadresse med dit brugernavn på platformen:"
+        },
+        "card": {
+            "teaching": "Du underviser",
+            "teacher": "Lærer: {name}",
+            "studentsLabel": "Elever",
+            "students": "{count, plural, one {# elev} other {# elever}}",
+            "assignmentsLabel": "Åbne afleveringer",
+            "openAssignments": "{count, plural, =0 {ingen åbne afleveringer} one {# åben aflevering} other {# åbne afleveringer}}",
+            "open": "Åbn klassen",
+            "openDashboard": "Åbn klassens oversigt"
+        },
+        "detail": {
+            "teacherEyebrow": "Din klasse"
+        },
+        "notApproved": {
+            "title": "Denne klasse kan ikke åbnes",
+            "description": "Din konto er ikke længere godkendt som lærer. Klassen og dens elever bevares. Hvis dette er en fejl, så skriv til contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Elever ({count})",
+            "description": "Én række pr. elev: aktivitet, løste opgaver, ONIA-stien og afleveringer.",
+            "scope": "Kun offentlige opgaver tæller. Igangværende runder og private konkurrencer vises ikke her. Du kan ikke se elevernes e-mailadresser eller koden i deres løsninger.",
+            "downloadCsv": "Download som CSV",
+            "downloadError": "Filen kunne ikke downloades.",
+            "caption": "Fremskridt for eleverne i denne klasse",
+            "empty": "Ingen elever endnu. Generer et tilmeldingslink nedenfor, og send det til din klasse.",
+            "student": "Elev",
+            "lastActivity": "Seneste aktivitet",
+            "never": "Ingen aktivitet",
+            "submissions": "Indsendelser (7 / 30 dage)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Løst / forsøgt",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Sæsonpoint",
+            "path": "ONIA-stien",
+            "pathValue": "Uge {week} af {total} · {done}/{steps} trin",
+            "pathNotStarted": "Ikke startet",
+            "pathNotStartedSteps": "Ikke startet · {done}/{steps} trin",
+            "assignments": "Afsluttede afleveringer",
+            "assignmentsValue": "{finished} af {total}",
+            "actions": "Handlinger",
+            "removeLabel": "Fjern fra klassen: {name}",
+            "removeTitle": "Vil du fjerne {name} fra klassen?",
+            "removeDescription": "Du kan ikke længere se elevens fremskridt, og klassen forsvinder fra elevens liste. Elevens konto og løsninger forbliver uændrede. Eleven kan vende tilbage via tilmeldingslinket.",
+            "removeConfirm": "Fjern fra klassen",
+            "removeError": "Eleven kunne ikke fjernes. Prøv igen."
+        },
+        "joinLink": {
+            "title": "Tilmeldingslink",
+            "description": "Eleverne tilmelder sig ved at åbne linket, når de er logget ind. Alle med linket kan tilmelde sig, så send det kun til din klasse.",
+            "active": "Klassen har et åbent tilmeldingslink. Linket gemmes ikke på platformen: hvis du har mistet det, så generer et nyt.",
+            "inactive": "Klassen har intet åbent link. Ingen kan tilmelde sig, før du genererer et.",
+            "generate": "Generer et link",
+            "replace": "Generer et nyt link",
+            "revoke": "Luk linket",
+            "newLink": "Tilmeldingslink",
+            "copy": "Kopier",
+            "copied": "Kopieret",
+            "shownOnce": "Linket vises kun én gang. Kopier det nu, og send det til dine elever.",
+            "error": "Det lykkedes ikke. Prøv igen.",
+            "replaceTitle": "Vil du generere et nyt link?",
+            "replaceDescription": "Det gamle link holder op med at virke. Elever, der allerede har tilmeldt sig, forbliver i klassen.",
+            "replaceConfirm": "Generer et nyt link",
+            "revokeTitle": "Vil du lukke tilmeldingslinket?",
+            "revokeDescription": "Ingen vil kunne tilmelde sig med det nuværende link. Elever, der allerede har tilmeldt sig, forbliver i klassen."
+        },
+        "assignments": {
+            "title": "Afleveringer",
+            "teacherDescription": "En aflevering er et opgavesæt med en afleveringsdag. Eleverne får en notifikation, og du kan se, hvem der er færdige.",
+            "studentDescription": "De opgavesæt, din lærer har tildelt, hver med sin afleveringsdag og dine fremskridt.",
+            "emptyTeacher": "Ingen afleveringer endnu. Vælg et opgavesæt nedenfor.",
+            "emptyStudent": "Din lærer har ikke tildelt noget endnu.",
+            "due": "Afleveres:",
+            "dueWas": "Skulle afleveres:",
+            "problems": "{count, plural, one {# opgave} other {# opgaver}}",
+            "completion": "Færdige: {finished} af {total} · til tiden: {onTime}",
+            "perStudent": "Se hver elev",
+            "studentProgress": "{solved} af {total} løst · til tiden: {onTime}",
+            "remove": "Slet afleveringen",
+            "removeTitle": "Vil du slette afleveringen?",
+            "removeDescription": "Afleveringen “{title}” fjernes fra klassen. Opgaverne og elevernes løsninger forbliver uændrede.",
+            "removeError": "Afleveringen kunne ikke slettes. Prøv igen.",
+            "addTitle": "Ny aflevering",
+            "set": "Opgavesæt",
+            "setPlaceholder": "Vælg et sæt",
+            "setOption": "{title} ({count, plural, one {# opgave} other {# opgaver}})",
+            "dueDay": "Afleveringsdag",
+            "note": "Besked til eleverne (valgfrit)",
+            "notePlaceholder": "For eksempel: start med de to første opgaver",
+            "addHint": "Afleveringen slutter kl. 23:59, rumænsk tid, på den valgte dag. En opgave tæller som løst ved 100 point.",
+            "add": "Tildel",
+            "chooseSet": "Vælg et opgavesæt.",
+            "dueInFuture": "Vælg en afleveringsdag i fremtiden.",
+            "conflict": "Dette sæt er allerede tildelt klassen, eller klassen har allerede 40 afleveringer, som er det maksimale antal.",
+            "invalid": "Afleveringen kunne ikke gemmes. Kontroller sættet og afleveringsdagen, som højst må ligge et år ude i fremtiden.",
+            "error": "Afleveringen kunne ikke gemmes. Prøv igen.",
+            "noSets": "Der er ingen offentlige opgavesæt lige nu.",
+            "allAssigned": "Alle opgavesæt er allerede tildelt denne klasse.",
+            "ownProgress": "{solved} af {total} opgaver løst",
+            "openSet": "Åbn sættet",
+            "status": {
+                "DONE_ON_TIME": "Færdig til tiden",
+                "DONE_LATE": "Færdig for sent",
+                "IN_PROGRESS": "I gang",
+                "NOT_STARTED": "Ikke startet",
+                "OVERDUE": "Forsinket"
+            }
+        },
+        "leaderboard": {
+            "title": "Klassens rangliste",
+            "description": "Point i sæsonen {season} på offentlige opgaver, kun blandt denne klasses elever.",
+            "caption": "Klassens rangliste for sæsonen {season}",
+            "empty": "Ranglisten vises, når de første elever har tilmeldt sig.",
+            "rank": "Rang",
+            "student": "Elev",
+            "solved": "Løst",
+            "points": "Point",
+            "you": "dig"
+        },
+        "settings": {
+            "title": "Klassens indstillinger",
+            "name": "Klassens navn",
+            "description": "Beskrivelse (valgfri)",
+            "nameRequired": "Giv klassen et navn.",
+            "saved": "Gemt.",
+            "error": "Ændringerne kunne ikke gemmes. Prøv igen.",
+            "deleteTitle": "Slet klassen",
+            "deleteDescription": "Klassen forsvinder sammen med elevlisten og afleveringerne. Elevernes konti, løsninger og point forbliver uændrede.",
+            "delete": "Slet klassen",
+            "deleteConfirmTitle": "Vil du slette klassen “{name}”?",
+            "deleteConfirmDescription": "Dette kan ikke fortrydes. Eleverne vil ikke længere kunne se klassen eller dens afleveringer.",
+            "deleteError": "Klassen kunne ikke slettes. Prøv igen."
+        },
+        "privacy": {
+            "title": "Hvad din lærer kan se",
+            "student": "{teacher} kan se dit navn og brugernavn, hvornår du var aktiv, og hvor mange løsninger du har sendt, de offentlige opgaver, du har løst, dine sæsonpoint, dine fremskridt på ONIA-stien og dine afleveringer. Læreren kan ikke se din e-mailadresse, koden i dine løsninger eller noget fra igangværende runder. Du kan forlade klassen når som helst."
+        },
+        "leave": {
+            "button": "Forlad klassen",
+            "title": "Vil du forlade klassen “{name}”?",
+            "description": "Din lærer kan ikke længere se dine fremskridt, og klassens afleveringer forsvinder fra din liste. Dine løsninger og point forbliver uændrede. Du kan vende tilbage via tilmeldingslinket.",
+            "error": "Vi kunne ikke fjerne dig fra klassen. Prøv igen."
+        },
+        "join": {
+            "eyebrow": "Klasser",
+            "title": "Tilmeld dig en klasse",
+            "description": "Din lærer har sendt dig et link. Nedenfor ser du klassen, og hvad læreren vil kunne følge; derefter beslutter du, om du vil tilmelde dig.",
+            "loading": "Kontrollerer linket…",
+            "invitedTo": "Du er inviteret til klassen",
+            "teacher": "Lærer: {name}",
+            "students": "{count, plural, one {# elev} other {# elever}}",
+            "sees": {
+                "title": "Din lærer kan se",
+                "name": "dit navn og brugernavn",
+                "activity": "hvornår du sidst var aktiv, og hvor mange løsninger du har sendt inden for de seneste 7 og 30 dage",
+                "solved": "hvor mange offentlige opgaver du har løst, og dine sæsonpoint",
+                "path": "hvor du er på ONIA-stien",
+                "assignments": "hvad du har løst af klassens afleveringer, og om det var til tiden"
+            },
+            "hidden": {
+                "title": "Din lærer kan ikke se",
+                "email": "din e-mailadresse",
+                "code": "koden og filerne i dine løsninger",
+                "rounds": "noget fra igangværende runder eller private konkurrencer"
+            },
+            "join": "Tilmeld dig klassen",
+            "notNow": "Ikke nu",
+            "leaveAnytime": "Du kan til enhver tid forlade klassen fra dens side.",
+            "signInPrompt": "Log ind for at tilmelde dig klassen. Linket forbliver gyldigt i denne fane.",
+            "signIn": "Log ind",
+            "alreadyMember": "Du er allerede i denne klasse.",
+            "openClass": "Åbn klassen",
+            "ownClass": "Dette er din egen klasse: send linket til dine elever.",
+            "openDashboard": "Åbn klassens oversigt",
+            "full": "Klassen er fuld: den har allerede 150 elever. Sig det til din lærer.",
+            "profileNeeded": "Udfyld først din profil på platformen, og åbn derefter linket igen.",
+            "error": "Vi kunne ikke tilføje dig til klassen. Prøv igen.",
+            "toMyClasses": "Mine klasser",
+            "missing": {
+                "title": "Tilmeldingslinket mangler",
+                "description": "Åbn linket præcis, som din lærer sendte det. Hvis du har kopieret det manuelt, så kontroller, at det er komplet."
+            },
+            "invalid": {
+                "title": "Dette link er ikke længere gyldigt",
+                "description": "Din lærer har lukket eller erstattet dette link. Bed læreren om det nye."
+            },
+            "failed": {
+                "title": "Vi kunne ikke kontrollere linket",
+                "description": "Kontroller din internetforbindelse, og åbn linket igen."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Teori",
+        "title": "Teoritræner",
+        "description": "Korte spørgsmål om de emner, IOAI-pensummet kræver i teori, hver med en forklaring. Fem om dagen er nok til at holde dem friske.",
+        "backToTrainer": "Teoritræner",
+        "backHome": "Forside",
+        "topicsTitle": "IOAI-pensummet efter emne",
+        "topicsDescription": "Hvordan du står i hvert emne, ud fra dit seneste svar på hvert spørgsmål.",
+        "syllabus": "Officielt IOAI-pensum (PDF)",
+        "syllabusIntro": "Spørgsmålene følger de emner, der er markeret med “Teori” eller “Begge” i pensummet for den internationale olympiade i kunstig intelligens.",
+        "opensInNewTab": "(åbner i en ny fane)",
+        "answeredOf": "{answered} af {total} spørgsmål",
+        "correctOf": "{correct} af {answered} rigtige",
+        "notAnswered": "Intet endnu",
+        "points": "{count, plural, one {# point} other {# point}}",
+        "signedOut": {
+            "title": "Log ind for at øve dig",
+            "description": "Platformen husker dine svar, giver dig dine fejl igen og tæller dine dage i træk.",
+            "signIn": "Log ind"
+        },
+        "how": {
+            "title": "Sådan fungerer det",
+            "daily": {
+                "title": "Dagens quiz",
+                "description": "Fem nye spørgsmål hver dag fra forskellige dele af pensummet. Du ser forklaringen efter hvert svar."
+            },
+            "review": {
+                "title": "Dine fejl",
+                "description": "Spørgsmål, du har svaret forkert på, kommer igen, indtil du svarer rigtigt, så du gentager præcis det, du endnu ikke kan."
+            },
+            "simulation": {
+                "title": "Simulering",
+                "description": "15 spørgsmål på 45 minutter fra alle fem dele. De rigtige svar vises til sidst, som i en rigtig prøve."
+            }
+        },
+        "soon": {
+            "title": "Teoritræneren åbner snart",
+            "description": "ONIA-teamet gennemgår spørgsmålene nu. Kom tilbage om et par dage."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klassisk maskinlæring",
+            "NEURAL_NETWORKS": "Neurale netværk og deep learning",
+            "COMPUTER_VISION": "Computersyn",
+            "NLP_AUDIO": "Sprogbehandling og lyd",
+            "REINFORCEMENT_LEARNING": "Forstærkningslæring"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Lineær regression",
+            "LOGISTIC_REGRESSION": "Logistisk regression",
+            "REGULARIZATION": "L1- og L2-regularisering",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Beslutningstræer",
+            "SVM": "SVM",
+            "KMEANS": "K-means",
+            "PCA": "PCA",
+            "EVALUATION_METRICS": "Evalueringsmetrikker",
+            "UNDERFITTING_OVERFITTING": "Underfitting og overfitting",
+            "CONFUSION_MATRIX_ROC": "Konfusionsmatrix og ROC-kurve",
+            "PERCEPTRON": "Perceptronen",
+            "GRADIENT_DESCENT": "Gradientnedstigning",
+            "BACKPROPAGATION": "Tilbagepropagering",
+            "ACTIVATION_FUNCTIONS": "Aktiveringsfunktioner",
+            "LOSS_FUNCTIONS": "Tabsfunktioner",
+            "MLP": "MLP",
+            "EMBEDDINGS": "Indlejringer (embeddings)",
+            "POOLING": "Pooling-lag",
+            "ATTENTION": "Attention-mekanismen",
+            "TRANSFORMERS": "Transformere",
+            "SGD_MINIBATCH": "SGD og minibatches",
+            "CONVOLUTIONAL_LAYERS": "Konvolutionslag",
+            "PRETRAINED_TEXT_ENCODERS": "Prætrænede tekstencodere",
+            "LANGUAGE_MODELING": "Sprogmodellering",
+            "AGENT_ENVIRONMENT_LOOP": "Agent–miljø-løkken",
+            "POLICIES_RETURNS_DISCOUNT": "Politikker, afkast og diskontering",
+            "VALUE_FUNCTIONS": "Værdifunktionerne V og Q"
+        },
+        "kinds": {
+            "DAILY": "Dagens quiz",
+            "REVIEW": "Gennemgang af fejl",
+            "SIMULATION": "Teorisimulering"
+        },
+        "daily": {
+            "eyebrow": "Dagens quiz",
+            "title": "{total} spørgsmål i dag",
+            "resumeTitle": "Du har besvaret {answered} af {total}",
+            "doneTitle": "Færdig for i dag: {correct} af {total} rigtige",
+            "description": "Det tager omkring fem minutter. Du ser forklaringen efter hvert svar.",
+            "doneDescription": "I morgen venter fem nye spørgsmål. Indtil da kan du gennemgå dine fejl.",
+            "start": "Start quizzen",
+            "resume": "Fortsæt quizzen",
+            "review": "Se dagens svar"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Ingen dage i træk endnu} one {Én dag i træk} other {# dage i træk}}",
+            "keep": "Tag dagens quiz for at holde din serie i live.",
+            "longest": "Din længste serie: {count, plural, one {én dag} other {# dage}}.",
+            "best": "Dette er din længste serie.",
+            "none": "Din serie starter med den første quiz, du gennemfører."
+        },
+        "mistakes": {
+            "title": "Dine fejl",
+            "description": "{count, plural, one {Ét spørgsmål, hvor dit seneste svar var forkert.} other {# spørgsmål, hvor dit seneste svar var forkert.}} Du gennemgår dem fem ad gangen.",
+            "none": "Ingen fejl at gennemgå. Spørgsmål, du svarer forkert på, vises her.",
+            "start": "Gennemgå dine fejl"
+        },
+        "simulation": {
+            "title": "Teorisimulering",
+            "description": "{questions} spørgsmål på {minutes} minutter fra alle dele af pensummet. De rigtige svar vises til sidst.",
+            "unavailable": "Simuleringer åbner, når mindst {questions} spørgsmål er udgivet.",
+            "start": "Start en simulering",
+            "resume": "Fortsæt simuleringen",
+            "recent": "Seneste simuleringer",
+            "score": "{score} af {max} point",
+            "timeLeft": "Resterende tid",
+            "answered": "{answered}/{total} besvaret",
+            "handIn": "Aflever",
+            "handInTitle": "Vil du aflevere din besvarelse?",
+            "handInDescription": "Du har besvaret alle spørgsmål. Når du har afleveret, kan du ikke ændre dine svar.",
+            "handInUnanswered": "{count, plural, one {Ét spørgsmål er ikke besvaret} other {# spørgsmål er ikke besvaret}}. Når du har afleveret, kan du ikke ændre dine svar.",
+            "navigator": "Simuleringens spørgsmål",
+            "questionAnswered": "Spørgsmål {number}, besvaret",
+            "questionOpen": "Spørgsmål {number}, ikke besvaret",
+            "previous": "Tilbage",
+            "next": "Næste",
+            "saving": "Gemmer…",
+            "saved": "Svaret er gemt. Du kan ændre det, indtil du afleverer.",
+            "minutesLeft": "{minutes, plural, one {Ét minut tilbage} other {# minutter tilbage}}.",
+            "rules": "Svarene gemmes, når du vælger dem, og kan ændres, indtil du afleverer. Uret fortsætter, hvis du lukker siden, og besvarelsen afleveres automatisk til sidst."
+        },
+        "player": {
+            "progress": "Spørgsmålene i denne session",
+            "questionOf": "Spørgsmål {number} af {total}",
+            "step": {
+                "current": "Spørgsmål {number}, i gang",
+                "upcoming": "Spørgsmål {number}, kommer senere",
+                "correct": "Spørgsmål {number}, rigtigt svar",
+                "wrong": "Spørgsmål {number}, forkert svar"
+            },
+            "pick": "Vælg en mulighed.",
+            "final": "Svaret kan ikke ændres, når du har tjekket det.",
+            "check": "Tjek",
+            "correct": "Rigtigt!",
+            "wrong": "Forkert. Det rigtige svar er mulighed {letter}.",
+            "next": "Næste spørgsmål",
+            "seeResults": "Se resultatet"
+        },
+        "question": {
+            "optionLetter": "Mulighed {letter}:",
+            "explanation": "Forklaring",
+            "correctAnswer": "Det rigtige svar",
+            "yourAnswerCorrect": "Dit svar, rigtigt",
+            "yourAnswerWrong": "Dit svar, forkert"
+        },
+        "results": {
+            "title": "{correct} af {total} rigtige",
+            "points": "{score} af {max} point",
+            "time": "{minutes, plural, one {afleveret efter ét minut} other {afleveret efter # minutter}}",
+            "perfect": "Ingen forkerte svar. Godt klaret!",
+            "mistakesHint": "De spørgsmål, du svarede forkert på, ligger nu under “Dine fejl”: du kan gennemgå dem fra træneren.",
+            "reviewHint": "Spørgsmål, du igen svarede forkert på, bliver under “Dine fejl”.",
+            "skippedHint": "Spørgsmål uden svar kommer ikke under “Dine fejl”. Du kan møde dem igen i daglige quizzer og andre simuleringer.",
+            "back": "Tilbage til træneren",
+            "reviewTitle": "Spørgsmålene, ét ad gangen",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Rigtigt svar",
+                "wrong": "Forkert svar",
+                "skipped": "Intet svar"
+            }
+        },
+        "errors": {
+            "load": "Vi kunne ikke indlæse teoritræneren.",
+            "session": "Vi kunne ikke indlæse denne session.",
+            "start": "Sessionen kunne ikke startes. Prøv igen.",
+            "notEnough": "Der er ikke nok udgivne spørgsmål til dette lige nu.",
+            "answer": "Svaret kunne ikke gemmes. Kontroller din internetforbindelse, og prøv igen.",
+            "finish": "Besvarelsen kunne ikke afleveres. Prøv igen.",
+            "closed": "Teoritræneren er lukket, indtil runden, der kører i konkurrencetilstand, slutter. Den vender tilbage, når runden er forbi."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "De lektioner, du har gennemført på Academia AI. Kun du kan se dem. De giver ingen XP og tæller ikke med i ranglister.",
+        "unavailable": "Dine fremskridt på Academia AI kan ikke læses lige nu. Prøv igen senere.",
+        "empty": "Du har endnu ikke gennemført en lektion på Academia AI. Lektionerne forklarer idéerne bag opgaverne her.",
+        "lessons": "Gennemførte lektioner",
+        "coursesFinished": "Gennemførte kurser",
+        "lastLesson": "Seneste lektion",
+        "courseProgress": "{done} af {total} lektioner",
+        "courseFinished": "{total, plural, one {én lektion, kurset er gennemført} other {# lektioner, kurset er gennemført}}",
+        "titlesUnavailable": "Listen over kurser kan ikke hentes fra Academia AI lige nu. Antallet af lektioner ovenfor er opdateret.",
+        "continue": "Fortsæt på Academia AI",
+        "start": "Start på Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Sidste trin",
+        "title": "Færdiggør din profil",
+        "description": "Vælg et offentligt navn, der er let at genkende. Du bruger det på ranglister, i konkurrencer og i samtaler.",
+        "step": "Trin 01 / 01",
+        "panelTitle": "Din identitet på platformen",
+        "panelDescription": "Med et tydeligt navn er dine fremskridt nemme at følge og din profil nem at dele.",
+        "benefitOne": "En profiladresse, der er let at huske",
+        "benefitTwo": "Én identitet i alle konkurrencer",
+        "fieldTitle": "Vælg dit offentlige navn",
+        "fieldDescription": "Du kan gennemse det, før du fortsætter.",
+        "username": "Brugernavn",
+        "placeholder": "eksempel-bruger",
+        "hint": "3–20 tegn: små bogstaver (a–z), tal og bindestreger.",
+        "suggestion": "Anbefalet version",
+        "useSuggestion": "Brug {username}",
+        "validation": "Vælg et brugernavn på 3–20 tegn med kun små bogstaver (a–z), tal og bindestreger.",
+        "taken": "Brugernavnet er allerede i brug. Prøv et andet.",
+        "saveError": "Din profil kunne ikke bekræftes. Tjek din forbindelse, og prøv igen.",
+        "submit": "Bekræft profil"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Privatlivspolitik",
+            "description": "Sådan indsamler, bruger og beskytter vi dine data på platformen for den nationale olympiade i kunstig intelligens.",
+            "eyebrow": "Dine data"
+        },
+        "terms": {
+            "title": "Vilkår og betingelser",
+            "description": "De klare regler, der holder platformen fair, sikker og nyttig for hele fællesskabet.",
+            "eyebrow": "Platformens regler"
+        },
+        "englishNotice": "Dette juridiske dokument findes i øjeblikket på engelsk. Hvis du har brug for uddybning eller en tilgængelig udgave, kan du kontakte <email>contact@olimpiada-ai.ro</email>."
     }
 }

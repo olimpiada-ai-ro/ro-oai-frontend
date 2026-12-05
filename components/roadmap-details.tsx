@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { BookOpen, ChevronDown } from 'lucide-react';
-import { renderLatex } from '@/lib/render-latex';
-import { renderCodeBlocks } from '@/lib/render-code-blocks';
+import { RichHtml } from '@/components/rich-html';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
 import { createCodeCopyHandler } from '@/components/code-block-copy';
 import { cn } from '@/lib/utils';
@@ -156,7 +155,7 @@ export default function RoadmapDetails({
     showTitle?: boolean;
 }) {
     const tCommon = useTranslations('common');
-    const tNavigation = useTranslations('navigation');
+    const tPath = useTranslations('path');
     const locale = useLocale();
     const articleRef = useRef<HTMLElement>(null);
     const mobileNavigationRef = useRef<HTMLDetailsElement>(null);
@@ -166,19 +165,20 @@ export default function RoadmapDetails({
         mobileNavigationRef.current?.removeAttribute('open');
     };
 
-    // Same pipeline as problem descriptions: render code blocks first so that
-    // LaTeX processing skips the <pre><code> content produced here.
-    const renderedHtml = useMemo(() => {
-        // The shell owns the single page h1; API-authored h1 elements are article sections.
-        const normalizedHeadings = page.html.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>');
-        const withCode = renderCodeBlocks(normalizedHeadings, {
-            copy: tCommon('copyCode'),
-            copied: tCommon('codeCopied'),
-        });
-        return normalizeAuthoredHtmlAnchorTargets(
-            renderLatex(withCode, tCommon('clickToCopyFormula')),
-        );
-    }, [page.html, tCommon]);
+    // The shell owns the single page h1; API-authored h1 elements are article sections.
+    // RichHtml then formats code blocks and LaTeX, as for problem descriptions.
+    const lessonHtml = useMemo(
+        () =>
+            normalizeAuthoredHtmlAnchorTargets(
+                page.html.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>'),
+            ),
+        [page.html],
+    );
+    // Counts the times the formatted lesson entered the document, for the effects that read
+    // its elements: when formatting finishes after a navigation, it replaces them.
+    const [formattedCount, setFormattedCount] = useState(0);
+    const onLessonFormatted = useCallback(() => setFormattedCount((count) => count + 1), []);
+    const hashScrollRef = useRef<{ html: string; target: HTMLElement } | null>(null);
 
     const onCodeCopy = useMemo(() => createCodeCopyHandler(tCommon('codeCopied')), [tCommon]);
     const onLatexClick = useMemo(() => createLatexClickHandler(tCommon('latexCopied')), [tCommon]);
@@ -220,12 +220,13 @@ export default function RoadmapDetails({
     );
 
     /**
-     * On mount and whenever the rendered HTML changes, scroll to the hash
+     * On mount and whenever the lesson changes, scroll to the hash
      * present in the URL. This handles the case where the page is opened
      * directly with `#section` — the markdown is injected via
      * dangerouslySetInnerHTML after the initial paint, so the browser's
      * native scroll-to-hash has already failed by the time the heading
-     * exists in the DOM.
+     * exists in the DOM. Scroll again only if formatting the lesson
+     * replaced the heading, not when it kept the server's elements.
      */
     useEffect(() => {
         if (!articleRef.current) return;
@@ -235,6 +236,9 @@ export default function RoadmapDetails({
         const decodedId = decodeHash(hash);
         if (!decodedId) return;
 
+        const scrolled = hashScrollRef.current;
+        if (scrolled && scrolled.html === lessonHtml && scrolled.target.isConnected) return;
+
         // Two attempts: first immediately (works when content was cached),
         // then after a frame to catch images/fonts that affect layout height.
         const tryScroll = (smooth: boolean) => {
@@ -242,6 +246,7 @@ export default function RoadmapDetails({
                 articleRef.current?.querySelector<HTMLElement>(`[id="${CSS.escape(decodedId)}"]`) ??
                 document.getElementById(decodedId);
             if (target) {
+                hashScrollRef.current = { html: lessonHtml, target };
                 scrollToTarget(target, smooth);
                 setActiveHeadingId(decodedId);
                 return true;
@@ -258,7 +263,7 @@ export default function RoadmapDetails({
             });
             return () => window.cancelAnimationFrame(raf);
         }
-    }, [renderedHtml]);
+    }, [lessonHtml, formattedCount]);
 
     /**
      * Track which heading is currently active in the viewport so we can
@@ -293,7 +298,7 @@ export default function RoadmapDetails({
 
         headings.forEach((h) => observer.observe(h));
         return () => observer.disconnect();
-    }, [renderedHtml]);
+    }, [lessonHtml, formattedCount]);
 
     return (
         <div className="mt-10" style={roadmapSurfaceVariables}>
@@ -308,14 +313,14 @@ export default function RoadmapDetails({
                             className="h-5 w-5 text-[var(--roadmap-violet)]"
                             aria-hidden="true"
                         />
-                        {tNavigation('roadmap')}
+                        {tPath('library.title')}
                         <ChevronDown
                             className="ms-auto h-4 w-4 group-open:rotate-180"
                             aria-hidden="true"
                         />
                     </summary>
                     <nav
-                        aria-label={tNavigation('roadmap')}
+                        aria-label={tPath('library.title')}
                         className="max-h-[60dvh] overflow-y-auto border-t border-[var(--roadmap-line)] p-3"
                     >
                         <NavTree
@@ -341,10 +346,10 @@ export default function RoadmapDetails({
                                 className="h-4 w-4 text-[var(--roadmap-violet)]"
                                 aria-hidden="true"
                             />
-                            {tNavigation('roadmap')}
+                            {tPath('library.title')}
                         </div>
                         <nav
-                            aria-label={tNavigation('roadmap')}
+                            aria-label={tPath('library.title')}
                             className="max-h-[calc(100dvh-10.5rem)] overflow-y-auto p-3"
                         >
                             <NavTree nodes={tree} activeSlug={page.slug} locale={locale} />
@@ -364,10 +369,19 @@ export default function RoadmapDetails({
                         ref={articleRef}
                         className="themed-html mx-auto max-w-[78ch] border-t border-[var(--roadmap-line)] pt-8 [&_a]:decoration-[var(--roadmap-coral)] [&_a]:decoration-2 [&_blockquote]:border [&_blockquote]:border-[var(--roadmap-coral)] [&_blockquote]:bg-[var(--roadmap-paper-strong)] [&_blockquote]:p-4 [&_h2]:border-b [&_h2]:border-[var(--roadmap-line)] [&_h2]:pb-3 [&_table]:border [&_table]:border-[var(--roadmap-line-strong)]"
                         data-active-heading={activeHeadingId ?? undefined}
-                        dangerouslySetInnerHTML={{ __html: renderedHtml }}
                         onClick={onContentClick}
                         onKeyDown={onLatexKeyDown}
-                    />
+                    >
+                        <RichHtml
+                            html={lessonHtml}
+                            formulaTooltip={tCommon('clickToCopyFormula')}
+                            codeLabels={{
+                                copy: tCommon('copyCode'),
+                                copied: tCommon('codeCopied'),
+                            }}
+                            onFormatted={onLessonFormatted}
+                        />
+                    </article>
                 </div>
             </div>
         </div>

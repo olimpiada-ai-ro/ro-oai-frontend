@@ -1,4 +1,10 @@
-import type { Problem, CompetitionFilterOption, AttemptedStatus } from '@/lib/types';
+import type {
+    CompetitionFilterOption,
+    Problem,
+    ProblemSort,
+    ProblemSource,
+    ProblemStatusFilter,
+} from '@/lib/types';
 import type { Metadata } from 'next';
 import type { Category } from '@/components/problem-filter-panel';
 import type { Difficulty } from '@/hooks/use-problem-filters';
@@ -6,7 +12,16 @@ import { ProblemsPageClient } from '@/components/problems-page-client';
 import { fetchApi } from '@/lib/api';
 import { localizeCategoryName } from '@/lib/category-names';
 import { parseStarterProblemIds, selectStarterProblems } from '@/lib/starter-problems';
+import {
+    PROBLEM_SORT_HEADER,
+    parseProblemSort,
+    parseProblemSources,
+    parseProblemStatusFilter,
+} from '@/lib/problem-catalog';
+import { parseSkillTags, skillTagSlug, type SkillTag } from '@/lib/skill-tags';
 import { ProblemStarterRow } from '@/components/problem-starter-row';
+import { ProblemSetsRow } from '@/components/problem-sets-row';
+import { fetchProblemSets, type ProblemSetSummary } from '@/lib/problem-sets';
 import { getTranslations } from 'next-intl/server';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
@@ -19,6 +34,7 @@ import {
 import { Link } from '@/i18n/routing';
 import { getServerLocale } from '@/lib/i18n-server';
 import { generateProblemsListMetadata } from '@/lib/seo/page-metadata';
+import { withMessages } from '@/lib/page-messages';
 
 // Types mirroring the home page
 type PageProps = {
@@ -115,16 +131,31 @@ function parseSearchParams(
         });
     }
 
-    // Parse attemptedStatus
-    const attemptedStatusParam = Array.isArray(searchParams?.attemptedStatus)
-        ? searchParams?.attemptedStatus[0]
-        : searchParams?.attemptedStatus;
-    const attemptedStatus: AttemptedStatus =
-        attemptedStatusParam === 'attempted' || attemptedStatusParam === 'unattempted'
-            ? attemptedStatusParam
-            : null;
+    const first = (value: string | string[] | undefined) =>
+        Array.isArray(value) ? value[0] : value;
+    const sourceParam = searchParams?.source;
+    const sources = parseProblemSources(
+        sourceParam === undefined ? [] : Array.isArray(sourceParam) ? sourceParam : [sourceParam],
+    );
+    const status = parseProblemStatusFilter(first(searchParams?.status));
+    const sort = parseProblemSort(first(searchParams?.sort));
+    const tagParam = searchParams?.tag;
+    const tags = parseSkillTags(
+        tagParam === undefined ? [] : Array.isArray(tagParam) ? tagParam : [tagParam],
+    );
 
-    return { page, size, search, difficulty, categoryIds, competitionIds, attemptedStatus };
+    return {
+        page,
+        size,
+        search,
+        difficulty,
+        categoryIds,
+        competitionIds,
+        sources,
+        status,
+        sort,
+        tags,
+    };
 }
 
 /**
@@ -138,7 +169,10 @@ function buildProblemsApiUrl(
     difficulty: Difficulty[],
     categoryIds: number[],
     competitionIds: number[],
-    attemptedStatus: AttemptedStatus,
+    sources: ProblemSource[],
+    status: ProblemStatusFilter,
+    sort: ProblemSort | null,
+    tags: SkillTag[] = [],
 ): URL {
     const url = new URL(`${baseUrl}/problems`);
     url.searchParams.set('page', String(page));
@@ -160,8 +194,20 @@ function buildProblemsApiUrl(
         url.searchParams.append('competitionIds', id.toString());
     });
 
-    if (attemptedStatus) {
-        url.searchParams.set('attemptedStatus', attemptedStatus);
+    sources.forEach((source) => {
+        url.searchParams.append('source', source);
+    });
+
+    tags.forEach((tag) => {
+        url.searchParams.append('tag', skillTagSlug(tag));
+    });
+
+    if (status) {
+        url.searchParams.set('status', status);
+    }
+
+    if (sort) {
+        url.searchParams.set('sort', sort);
     }
 
     return url;
@@ -178,14 +224,24 @@ function calculateCategoryCounts(categories: Category[]): Record<number, number>
     return counts;
 }
 
-export default async function ProblemsPage({ searchParams }: PageProps) {
+async function ProblemsPage({ searchParams }: PageProps) {
     const t = await getTranslations('problems');
     const tCommon = await getTranslations('common');
     const tCategoryNames = await getTranslations('problems.categoryNames');
     const locale = await getServerLocale();
     const resolvedSearchParams = await searchParams;
-    const { page, size, search, difficulty, categoryIds, competitionIds, attemptedStatus } =
-        parseSearchParams(resolvedSearchParams);
+    const {
+        page,
+        size,
+        search,
+        difficulty,
+        categoryIds,
+        competitionIds,
+        sources,
+        status,
+        sort,
+        tags,
+    } = parseSearchParams(resolvedSearchParams);
 
     // Check if user is authenticated using next-auth
     const session = await getServerSession(authOptions);
@@ -200,7 +256,10 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
         difficulty,
         categoryIds,
         competitionIds,
-        attemptedStatus,
+        sources,
+        status,
+        sort,
+        tags,
     );
 
     // Fetch categories
@@ -219,7 +278,9 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
         difficulty.length === 0 &&
         categoryIds.length === 0 &&
         competitionIds.length === 0 &&
-        !attemptedStatus;
+        sources.length === 0 &&
+        tags.length === 0 &&
+        !status;
     const starterUrl = buildProblemsApiUrl(
         process.env.NEXT_PUBLIC_API_BASE_URL!,
         0,
@@ -228,7 +289,9 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
         ['Easy'],
         [],
         [],
+        [],
         null,
+        'newest',
     );
 
     const renderErrorPage = () => (
@@ -263,6 +326,7 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
         fetchApi(filterCountsUrl),
         fetchApi(competitionsUrl),
         showStarterRow ? fetchApi(starterUrl.toString()) : Promise.resolve(null),
+        showStarterRow ? fetchProblemSets(locale) : Promise.resolve(null),
     ]);
 
     const [
@@ -271,7 +335,11 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
         filterCountsResult,
         competitionsResult,
         starterResult,
+        problemSetsResult,
     ] = responses;
+    // Problem sets are optional too: any failure hides their row.
+    const problemSets: ProblemSetSummary[] =
+        problemSetsResult.status === 'fulfilled' ? (problemSetsResult.value ?? []) : [];
     const problemsRes = problemsResult.status === 'fulfilled' ? problemsResult.value : null;
     const categoriesRes = categoriesResult.status === 'fulfilled' ? categoriesResult.value : null;
     const filterCountsRes =
@@ -285,6 +353,8 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
     }
 
     const problemsJson = (await problemsRes.json()) as PageResponse<Problem>;
+    // Without a chosen order the backend picks one per student; show the one it used.
+    const appliedSort = parseProblemSort(problemsRes.headers.get(PROBLEM_SORT_HEADER)) ?? sort;
     const problems = problemsJson.content;
     const totalPages = problemsJson.page.totalPages;
     const totalElements = problemsJson.page.totalElements;
@@ -324,11 +394,17 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
 
     // Get difficulty counts from API
     let difficultyCounts: Record<Difficulty, number> = { Easy: 0, Medium: 0, Hard: 0 };
+    let sourceCounts: Partial<Record<ProblemSource, number>> = {};
+    let skillTagCounts: Partial<Record<SkillTag, number>> = {};
     if (filterCountsRes?.ok) {
         try {
             const filterCountsJson = (await filterCountsRes.json()) as {
                 difficultyCounts: Record<string, number>;
+                sourceCounts?: Partial<Record<ProblemSource, number>>;
+                skillTagCounts?: Partial<Record<SkillTag, number>>;
             };
+            sourceCounts = filterCountsJson.sourceCounts ?? {};
+            skillTagCounts = filterCountsJson.skillTagCounts ?? {};
             // Map the API response to our expected format (EASY -> Easy, etc.)
             difficultyCounts = {
                 Easy: filterCountsJson.difficultyCounts?.EASY ?? 0,
@@ -380,6 +456,7 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
                 }
             />
             <ProblemStarterRow problems={starterProblems} locale={locale} />
+            <ProblemSetsRow sets={problemSets} locale={locale} signedIn={isAuthenticated} />
             <ProblemsPageClient
                 initialProblems={problems}
                 categories={categories}
@@ -391,8 +468,16 @@ export default async function ProblemsPage({ searchParams }: PageProps) {
                 difficultyCounts={difficultyCounts}
                 categoryCounts={categoryCounts}
                 competitionCounts={competitionCounts}
+                sourceCounts={sourceCounts}
+                skillTagCounts={skillTagCounts}
+                appliedSort={appliedSort}
                 isAuthenticated={isAuthenticated}
             />
         </PlatformPageShell>
     );
 }
+
+export default withMessages(
+    ['accessibility', 'difficulty', 'filters', 'pagination', 'problems', 'skillTags'],
+    ProblemsPage,
+);

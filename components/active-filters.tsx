@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { Difficulty, ProblemFilters } from '@/hooks/use-problem-filters';
-import type { Category, CompetitionFilterOption } from '@/lib/types';
+import type { Category, CompetitionFilterOption, ProblemFilterType } from '@/lib/types';
 
 /**
  * Props for the ActiveFilters component
@@ -17,10 +17,7 @@ export type ActiveFiltersProps = {
     filters: ProblemFilters;
     categories: Category[];
     competitions: CompetitionFilterOption[];
-    onRemoveFilter: (
-        type: 'search' | 'difficulty' | 'category' | 'competition' | 'attemptedStatus',
-        value?: string | number,
-    ) => void;
+    onRemoveFilter: (type: ProblemFilterType, value?: string | number) => void;
     onClearAll: () => void;
     className?: string;
     isLoading?: boolean;
@@ -73,9 +70,17 @@ export function ActiveFilters({
     const hasDifficulty = filters.difficulty.length > 0;
     const hasCategories = filters.categoryIds.length > 0;
     const hasCompetitions = filters.competitionIds.length > 0;
-    const hasAttemptedStatus = filters.attemptedStatus !== null;
+    const hasSources = filters.sources.length > 0;
+    const hasTags = filters.tags.length > 0;
+    const hasStatus = filters.status !== null;
     const hasActiveFilters =
-        hasSearch || hasDifficulty || hasCategories || hasCompetitions || hasAttemptedStatus;
+        hasSearch ||
+        hasDifficulty ||
+        hasCategories ||
+        hasCompetitions ||
+        hasSources ||
+        hasTags ||
+        hasStatus;
 
     // Count total active filter values
     const activeFilterCount =
@@ -83,7 +88,9 @@ export function ActiveFilters({
         filters.difficulty.length +
         filters.categoryIds.length +
         filters.competitionIds.length +
-        (hasAttemptedStatus ? 1 : 0);
+        filters.sources.length +
+        filters.tags.length +
+        (hasStatus ? 1 : 0);
 
     // Don't render if no active filters
     if (!hasActiveFilters) {
@@ -105,7 +112,7 @@ export function ActiveFilters({
     // Handle keyboard interaction for filter badges
     const handleBadgeKeyDown = (
         e: React.KeyboardEvent,
-        type: 'search' | 'difficulty' | 'category' | 'competition' | 'attemptedStatus',
+        type: ProblemFilterType,
         value?: string | number,
     ) => {
         if (e.key === 'Enter' || e.key === ' ' || e.key === 'Delete' || e.key === 'Backspace') {
@@ -233,22 +240,71 @@ export function ActiveFilters({
                 </Badge>
             ))}
 
-            {/* Attempted status filter chip */}
-            {hasAttemptedStatus && (
+            {/* Source filter chips */}
+            {filters.sources.map((source) => (
                 <Badge
+                    key={`source-${source}`}
                     variant="secondary"
                     className={cn(
-                        'gap-1 pr-1 cursor-pointer',
                         'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pr-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     )}
-                    onClick={() => onRemoveFilter('attemptedStatus')}
-                    onKeyDown={(e) => handleBadgeKeyDown(e, 'attemptedStatus')}
+                    onClick={() => onRemoveFilter('source', source)}
+                    onKeyDown={(e) => handleBadgeKeyDown(e, 'source', source)}
                     role="button"
                     tabIndex={0}
-                    aria-label={`${t('filters.removeFilter')}: ${t(`filters.${filters.attemptedStatus}`)}`}
+                    aria-label={`${t('filters.removeFilter')}: ${t(`filters.sourceOptions.${source}`)}`}
                 >
-                    {t(`filters.${filters.attemptedStatus}`)}
+                    {t(`filters.sourceOptions.${source}`)}
+                    <span
+                        className="ml-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
+                        aria-hidden="true"
+                    >
+                        <X className="h-3 w-3" />
+                    </span>
+                </Badge>
+            ))}
+
+            {/* Skill tag chips (task T-28) */}
+            {filters.tags.map((tag) => (
+                <Badge
+                    key={`tag-${tag}`}
+                    variant="secondary"
+                    className={cn(
+                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pr-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
+                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                    )}
+                    onClick={() => onRemoveFilter('tag', tag)}
+                    onKeyDown={(e) => handleBadgeKeyDown(e, 'tag', tag)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${t('filters.removeFilter')}: ${t(`skillTags.tags.${tag}`)}`}
+                >
+                    {t(`skillTags.tags.${tag}`)}
+                    <span
+                        className="ml-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
+                        aria-hidden="true"
+                    >
+                        <X className="h-3 w-3" />
+                    </span>
+                </Badge>
+            ))}
+
+            {/* Status filter chip */}
+            {hasStatus && (
+                <Badge
+                    variant="secondary"
+                    className={cn(
+                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pr-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
+                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                    )}
+                    onClick={() => onRemoveFilter('status')}
+                    onKeyDown={(e) => handleBadgeKeyDown(e, 'status')}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${t('filters.removeFilter')}: ${t(`filters.statusOptions.${filters.status}`)}`}
+                >
+                    {t(`filters.statusOptions.${filters.status}`)}
                     <span
                         className="ml-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
                         aria-hidden="true"

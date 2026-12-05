@@ -9,6 +9,8 @@ import { getProblemContent } from '@/lib/problem-translations';
 import { formatProblemAuthorNames } from '@/lib/problem-authors';
 import type { Locale, Problem } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ProblemStatsLine, ProblemStatusBadge } from '@/components/problem-stats';
+import { SkillTagChips } from '@/components/skill-tag-chips';
 import { cn } from '@/lib/utils';
 
 type ProblemListProps = {
@@ -122,6 +124,14 @@ export function ProblemList({
                 const bestScore = problem.lastAttemptedScore;
                 const hasScore = bestScore !== null;
                 const idBase = `${idPrefix}-p${problem.id}`;
+                const describedBy = [
+                    `${idBase}-description`,
+                    problem.stats ? `${idBase}-stats` : null,
+                    `${idBase}-author`,
+                    `${idBase}-score`,
+                ]
+                    .filter(Boolean)
+                    .join(' ');
 
                 if (variant === 'ledger') {
                     return (
@@ -134,7 +144,7 @@ export function ProblemList({
                                 href={`/problems/${problem.id}`}
                                 className="group grid min-h-44 grid-cols-[2.5rem_minmax(0,1fr)_2.75rem] gap-x-3 px-3 py-5 text-[var(--platform-ink)] hover:bg-[var(--platform-paper-strong)] sm:grid-cols-[3rem_minmax(0,1fr)_3rem] sm:gap-x-5 sm:px-5 sm:py-6"
                                 aria-labelledby={`${idBase}-title ${idBase}-difficulty`}
-                                aria-describedby={`${idBase}-description ${idBase}-author ${idBase}-score`}
+                                aria-describedby={describedBy}
                             >
                                 <span
                                     className="pt-1 font-mono text-xs font-bold tabular-nums text-[var(--platform-violet)]"
@@ -165,6 +175,7 @@ export function ProblemList({
                                         <span className="font-mono text-xs tabular-nums text-[var(--platform-ink-muted)]">
                                             #{problem.id}
                                         </span>
+                                        <ProblemStatusBadge status={problem.progressStatus} />
                                     </div>
 
                                     <h2
@@ -179,6 +190,19 @@ export function ProblemList({
                                     >
                                         {problemContent.shortDescription}
                                     </p>
+                                    {problem.stats && (
+                                        <ProblemStatsLine
+                                            stats={problem.stats}
+                                            id={`${idBase}-stats`}
+                                            className="mt-3 text-xs font-medium text-[var(--platform-ink-muted-strong)]"
+                                        />
+                                    )}
+                                    <SkillTagChips
+                                        tags={problem.skillTags}
+                                        teachingOnly
+                                        max={3}
+                                        className="mt-3"
+                                    />
 
                                     <div
                                         className="mt-4 flex flex-col gap-2 border-t border-[var(--platform-line)] pt-3 text-xs text-[var(--platform-ink-muted)] sm:flex-row sm:items-center sm:justify-between"
@@ -248,7 +272,7 @@ export function ProblemList({
                             href={`/problems/${problem.id}`}
                             className="group relative flex h-full min-h-[16rem] flex-col overflow-hidden rounded-2xl border border-border/75 bg-card p-5 shadow-[0_18px_55px_-44px_hsl(var(--foreground)/0.55)] transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_24px_65px_-42px_hsl(var(--primary)/0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-6"
                             aria-labelledby={`${idBase}-title ${idBase}-difficulty`}
-                            aria-describedby={`${idBase}-description ${idBase}-author ${idBase}-score`}
+                            aria-describedby={describedBy}
                         >
                             <div className="flex items-start justify-between gap-4">
                                 <div className="flex items-center gap-2.5">
@@ -277,6 +301,7 @@ export function ProblemList({
                                         />
                                         {tDifficulty(difficultyKey)}
                                     </span>
+                                    <ProblemStatusBadge status={problem.progressStatus} />
                                 </div>
                                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-background text-muted-foreground transition-[transform,color,border-color,background-color] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-primary/30 group-hover:bg-primary group-hover:text-primary-foreground">
                                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -296,6 +321,19 @@ export function ProblemList({
                                 >
                                     {problemContent.shortDescription}
                                 </p>
+                                {problem.stats && (
+                                    <ProblemStatsLine
+                                        stats={problem.stats}
+                                        id={`${idBase}-stats`}
+                                        className="mt-3 text-xs text-muted-foreground"
+                                    />
+                                )}
+                                <SkillTagChips
+                                    tags={problem.skillTags}
+                                    teachingOnly
+                                    max={3}
+                                    className="mt-3"
+                                />
                             </div>
 
                             <div

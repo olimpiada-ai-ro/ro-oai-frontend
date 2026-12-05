@@ -28,6 +28,8 @@ import {
 
 import AvatarCropper from '@/components/avatar-cropper';
 import { CountrySelector } from '@/components/country-selector';
+import { EmailVisibilitySection } from '@/components/settings/email-visibility-section';
+import { PracticePreferencesSection } from '@/components/settings/practice-preferences-section';
 import {
     PlatformEmptyState,
     PlatformPageHeader,
@@ -814,7 +816,6 @@ export function SettingsView() {
                     changedFields.push('visibleInLeaderboards');
                 if (form.publicSubmissionHistory !== initial.publicSubmissionHistory)
                     changedFields.push('publicSubmissionHistory');
-                if (form.emailPublic !== initial.emailPublic) changedFields.push('emailPublic');
                 if (form.namePublic !== initial.namePublic) changedFields.push('namePublic');
                 if (form.consentGeneralAnouncements !== initial.consentGeneralAnouncements)
                     changedFields.push('consentGeneralAnouncements');
@@ -822,12 +823,23 @@ export function SettingsView() {
                     changedFields.push('consentOlympiadAnouncements');
             }
 
+            // Email visibility has its own section and endpoint (consent and address
+            // confirmation); a stale value from this form must never change it.
+            const {
+                emailPublic: _emailPublic,
+                emailVisibility: _emailVisibility,
+                ...settingsBody
+            } = form as UserProfileSettingsUpdateRequest & { emailVisibility?: unknown };
+            // The form keeps "no country" as null so the selector shows none, but the API
+            // reads a null countryCode as "leave unchanged" (partial updates such as the
+            // onboarding language sync rely on that) and only a blank one as "clear".
+            if (settingsBody.countryCode === null) settingsBody.countryCode = '';
             const resp = await fetchApi(
                 `${process.env.NEXT_PUBLIC_API_BASE_URL}/profile/settings`,
                 {
                     method: 'PUT',
                     headers: { 'content-type': 'application/json' },
-                    body: JSON.stringify(form),
+                    body: JSON.stringify(settingsBody),
                 },
             );
             if (!resp.ok) {
@@ -1392,15 +1404,6 @@ export function SettingsView() {
                                     }
                                 />
                                 <PrivacyToggleRow
-                                    id="emailPublic"
-                                    label={t('publicEmail')}
-                                    description={t('publicEmailDesc')}
-                                    checked={!!form.emailPublic}
-                                    onCheckedChange={(checked) =>
-                                        updateForm({ emailPublic: checked })
-                                    }
-                                />
-                                <PrivacyToggleRow
                                     id="namePublic"
                                     label={t('publicName')}
                                     description={t('publicNameDesc')}
@@ -1440,6 +1443,14 @@ export function SettingsView() {
                                 />
                             </div>
                         </form>
+
+                        <EmailVisibilitySection
+                            accountEmail={user?.email}
+                            initial={user?.emailVisibility}
+                            onSaved={() => void refetchUser()}
+                        />
+
+                        <PracticePreferencesSection />
                     </TabsContent>
 
                     <TabsContent value="appearance" className="mt-0">

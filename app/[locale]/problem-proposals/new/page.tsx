@@ -7,6 +7,7 @@ import { getCategories } from '@/lib/api';
 import { getSession } from '@/lib/auth';
 import { getEvaluatorContract } from '@/lib/problem-proposals';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string }>;
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     robots: { index: false, follow: false },
 };
 
-export default async function NewProblemProposalPage({ params }: Props) {
+async function NewProblemProposalPage({ params }: Props) {
     const { locale: localeParam } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -40,3 +41,8 @@ export default async function NewProblemProposalPage({ params }: Props) {
         />
     );
 }
+
+export default withMessages(
+    ['competitionHosting', 'problemProposals', 'problems'],
+    NewProblemProposalPage,
+);

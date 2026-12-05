@@ -25,7 +25,14 @@ import {
     VALID_DIFFICULTIES,
     buildApiQueryParams,
 } from '../filter-utils';
-import type { ProblemFilters, Difficulty, AttemptedStatus } from '@/hooks/use-problem-filters';
+import type { ProblemFilters, Difficulty } from '@/hooks/use-problem-filters';
+import {
+    PROBLEM_SOURCES,
+    PROBLEM_STATUS_FILTERS,
+    type ProblemSource,
+    type ProblemStatusFilter,
+} from '@/lib/types';
+import { SKILL_TAGS, type SkillTag } from '@/lib/skill-tags';
 
 // Arbitrary for generating valid difficulty values
 const difficultyArbitrary = fc.constantFrom<Difficulty>('Easy', 'Medium', 'Hard');
@@ -41,7 +48,11 @@ const categoryIdArbitrary = fc.integer({ min: 1, max: 10000 });
 // Arbitrary for generating arrays of unique category IDs
 const categoryIdsArrayArbitrary = fc.uniqueArray(categoryIdArbitrary, { maxLength: 10 });
 const competitionIdsArrayArbitrary = fc.uniqueArray(categoryIdArbitrary, { maxLength: 10 });
-const attemptedStatusArbitrary = fc.constantFrom<AttemptedStatus>(null, 'attempted', 'unattempted');
+const statusArbitrary = fc.constantFrom<ProblemStatusFilter>(null, ...PROBLEM_STATUS_FILTERS);
+const sourcesArbitrary = fc.uniqueArray(fc.constantFrom<ProblemSource>(...PROBLEM_SOURCES), {
+    maxLength: 5,
+});
+const tagsArbitrary = fc.uniqueArray(fc.constantFrom<SkillTag>(...SKILL_TAGS), { maxLength: 6 });
 
 // Arbitrary for generating search strings (alphanumeric with spaces)
 const searchStringArbitrary = fc.string({ minLength: 0, maxLength: 50 }).map((s) =>
@@ -55,7 +66,9 @@ const problemFiltersArbitrary: fc.Arbitrary<ProblemFilters> = fc.record({
     difficulty: difficultyArrayArbitrary,
     categoryIds: categoryIdsArrayArbitrary,
     competitionIds: competitionIdsArrayArbitrary,
-    attemptedStatus: attemptedStatusArbitrary,
+    sources: sourcesArbitrary,
+    tags: tagsArbitrary,
+    status: statusArbitrary,
 });
 
 describe('Filter Utils Property-Based Tests', () => {
@@ -76,7 +89,9 @@ describe('Filter Utils Property-Based Tests', () => {
                     difficulty: [...filters.difficulty].sort(),
                     categoryIds: [...filters.categoryIds].sort((a, b) => a - b),
                     competitionIds: [...filters.competitionIds].sort((a, b) => a - b),
-                    attemptedStatus: filters.attemptedStatus,
+                    sources: [...filters.sources].sort(),
+                    tags: [...filters.tags].sort(),
+                    status: filters.status,
                 };
 
                 const normalizedRestored: ProblemFilters = {
@@ -84,7 +99,9 @@ describe('Filter Utils Property-Based Tests', () => {
                     difficulty: [...restored.difficulty].sort(),
                     categoryIds: [...restored.categoryIds].sort((a, b) => a - b),
                     competitionIds: [...restored.competitionIds].sort((a, b) => a - b),
-                    attemptedStatus: restored.attemptedStatus,
+                    sources: [...restored.sources].sort(),
+                    tags: [...restored.tags].sort(),
+                    status: restored.status,
                 };
 
                 expect(normalizedRestored.search).toBe(normalizedOriginal.search);
@@ -93,7 +110,9 @@ describe('Filter Utils Property-Based Tests', () => {
                 expect(normalizedRestored.competitionIds).toEqual(
                     normalizedOriginal.competitionIds,
                 );
-                expect(normalizedRestored.attemptedStatus).toBe(normalizedOriginal.attemptedStatus);
+                expect(normalizedRestored.sources).toEqual(normalizedOriginal.sources);
+                expect(normalizedRestored.tags).toEqual(normalizedOriginal.tags);
+                expect(normalizedRestored.status).toBe(normalizedOriginal.status);
             },
         );
 
@@ -106,7 +125,9 @@ describe('Filter Utils Property-Based Tests', () => {
                     difficulty: [...filters.difficulty],
                     categoryIds: [...filters.categoryIds],
                     competitionIds: [...filters.competitionIds],
-                    attemptedStatus: filters.attemptedStatus,
+                    sources: [...filters.sources],
+                    tags: [...filters.tags],
+                    status: filters.status,
                 };
 
                 expect(areFiltersEqual(filters, copy)).toBe(true);
@@ -130,7 +151,8 @@ describe('Filter Utils Property-Based Tests', () => {
                     filters.difficulty.length > 0 ||
                     filters.categoryIds.length > 0 ||
                     filters.competitionIds.length > 0 ||
-                    filters.attemptedStatus !== null;
+                    filters.sources.length > 0 ||
+                    filters.status !== null;
 
                 expect(hasActive).toBe(expectedHasActive);
             },
@@ -145,7 +167,9 @@ describe('Filter Utils Property-Based Tests', () => {
                 expectedCount += filters.difficulty.length;
                 expectedCount += filters.categoryIds.length;
                 expectedCount += filters.competitionIds.length;
-                if (filters.attemptedStatus) expectedCount += 1;
+                expectedCount += filters.sources.length;
+                expectedCount += filters.tags.length;
+                if (filters.status) expectedCount += 1;
 
                 expect(count).toBe(expectedCount);
             },
@@ -184,7 +208,8 @@ describe('Filter Utils Property-Based Tests', () => {
                     expect(competitionIdsParams).toContain(id.toString());
                 });
 
-                expect(params.get('attemptedStatus')).toBe(filters.attemptedStatus);
+                expect(params.getAll('source').sort()).toEqual([...filters.sources].sort());
+                expect(params.get('status')).toBe(filters.status);
             },
         );
 
@@ -232,7 +257,8 @@ describe('Filter Utils Property-Based Tests', () => {
                 expect(empty.difficulty).toEqual([]);
                 expect(empty.categoryIds).toEqual([]);
                 expect(empty.competitionIds).toEqual([]);
-                expect(empty.attemptedStatus).toBeNull();
+                expect(empty.sources).toEqual([]);
+                expect(empty.status).toBeNull();
                 expect(hasActiveFilters(empty)).toBe(false);
                 expect(countActiveFilters(empty)).toBe(0);
             },
@@ -257,7 +283,8 @@ describe('Filter Utils Property-Based Tests', () => {
                 expect(restored.difficulty).toEqual([]);
                 expect(restored.categoryIds).toEqual([]);
                 expect(restored.competitionIds).toEqual([]);
-                expect(restored.attemptedStatus).toBeNull();
+                expect(restored.sources).toEqual([]);
+                expect(restored.status).toBeNull();
             },
         );
     });
@@ -290,14 +317,28 @@ describe('Filter Utils Property-Based Tests', () => {
             },
         );
 
-        test.prop([fc.string().filter((status) => !['attempted', 'unattempted'].includes(status))])(
-            'deserializing should ignore invalid attempted statuses',
-            (invalidStatus) => {
-                const restored = deserializeFiltersFromUrl(
-                    `attemptedStatus=${encodeURIComponent(invalidStatus)}`,
-                );
-                expect(restored.attemptedStatus).toBeNull();
-            },
-        );
+        test.prop([
+            fc
+                .string()
+                .filter(
+                    (status) => !(PROBLEM_STATUS_FILTERS as readonly string[]).includes(status),
+                ),
+        ])('deserializing should ignore invalid statuses', (invalidStatus) => {
+            const restored = deserializeFiltersFromUrl(
+                `status=${encodeURIComponent(invalidStatus)}`,
+            );
+            expect(restored.status).toBeNull();
+        });
+
+        test.prop([
+            fc
+                .string()
+                .filter((source) => !(PROBLEM_SOURCES as readonly string[]).includes(source)),
+        ])('deserializing should ignore unknown sources', (invalidSource) => {
+            const restored = deserializeFiltersFromUrl(
+                `source=${encodeURIComponent(invalidSource)}`,
+            );
+            expect(restored.sources).toEqual([]);
+        });
     });
 });

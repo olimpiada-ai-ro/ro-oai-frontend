@@ -41,7 +41,7 @@ export const WizardBanner = forwardRef<HTMLDivElement, WizardBannerProps>(functi
             >
                 <header className="relative shrink-0 border-b border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] p-5 pe-16 sm:p-7 sm:pe-52">
                     <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[var(--platform-violet)]">
-                        MLCompete / Setup
+                        {t('wizardEyebrow')}
                     </p>
                     <DialogTitle className="font-[family-name:var(--font-home-display)] text-xl font-bold leading-tight tracking-[-0.04em] text-[var(--platform-ink)] sm:text-2xl">
                         {t('wizardTitle')}

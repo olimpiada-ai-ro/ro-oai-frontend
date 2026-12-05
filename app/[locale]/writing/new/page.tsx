@@ -9,6 +9,7 @@ import { Link } from '@/i18n/routing';
 import { getArticleProblemOption } from '@/lib/articles';
 import { getSession } from '@/lib/auth';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string }>;
@@ -26,7 +27,7 @@ function parseProblemId(value: string | string[] | undefined): number | null {
     return Number.isSafeInteger(problemId) && problemId > 0 ? problemId : null;
 }
 
-export default async function NewArticlePage({ params, searchParams }: Props) {
+async function NewArticlePage({ params, searchParams }: Props) {
     const [{ locale: localeParam }, query] = await Promise.all([params, searchParams]);
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -90,3 +91,5 @@ export default async function NewArticlePage({ params, searchParams }: Props) {
         />
     );
 }
+
+export default withMessages(['articles', 'languages', 'writing'], NewArticlePage);

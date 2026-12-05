@@ -30,6 +30,8 @@ import { CountryFlag } from '@/components/country-flag';
 import { EditorialContributionsSection } from '@/components/editorial';
 import { ProfileAuthoredArticles } from '@/components/articles/profile-authored-articles';
 import { ProfilePublishedProblems } from '@/components/profile-published-problems';
+import { ProfileAcademyCard } from '@/components/academy/profile-academy-card';
+import { ProfileRatingCard } from '@/components/rating/profile-rating-card';
 import {
     PlatformEmptyState,
     PlatformPageHeader,
@@ -61,6 +63,7 @@ import type {
 import { cn } from '@/lib/utils';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { limitProfileBio } from '@/lib/profile-bio';
+import type { AcademyProgressView } from '@/lib/academy-progress';
 import type { ArticleSummary } from '@/lib/articles';
 import type { ProfilePublishedProblem } from '@/lib/profile-published-problems';
 
@@ -82,6 +85,8 @@ type ProfileViewProps = {
     achievementStats?: AchievementStats;
     allAchievements?: Achievement[];
     userLevel?: UserLevel;
+    /** The student's Academia AI progress; passed for their own profile only. */
+    academyProgress?: AcademyProgressView | null;
 };
 
 const rarityOrder: AchievementRarity[] = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
@@ -112,6 +117,7 @@ export function ProfileView({
     achievementStats,
     allAchievements = [],
     userLevel,
+    academyProgress = null,
 }: ProfileViewProps) {
     const t = useTranslations('profile');
     const tCommon = useTranslations('common');
@@ -324,6 +330,15 @@ export function ProfileView({
                                 maxLevel: tLevel('maxLevel'),
                             }}
                         />
+                    ) : null}
+
+                    <ProfileRatingCard
+                        profileIdentifier={profile.userId}
+                        isOwnProfile={isOwnProfile}
+                    />
+
+                    {isOwnProfile && academyProgress ? (
+                        <ProfileAcademyCard progress={academyProgress} />
                     ) : null}
 
                     <ProfilePublishedProblems

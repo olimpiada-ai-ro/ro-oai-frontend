@@ -60,6 +60,6 @@ export const config = {
         // Match all pathnames except for
         // - … if they start with `/api`, `/_next` or `/_vercel`
         // - … if they contain a dot (e.g. `favicon.ico`)
-        '/((?!api|article-media|_next|_vercel|monitoring|.*\\..*).*)',
+        '/((?!api|article-media|competition-calendar|_next|_vercel|monitoring|.*\\..*).*)',
     ],
 };

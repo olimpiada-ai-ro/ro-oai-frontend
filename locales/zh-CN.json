@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "确认联系邮箱",
+        "verifying": "正在确认邮箱地址...",
+        "success": "邮箱地址已确认，现已显示在 {username} 的个人资料中。",
+        "successNoUser": "邮箱地址已确认，现已显示在个人资料中。",
+        "expired": "此确认链接已过期。账户所有者可以在其设置中重新发送确认链接。",
+        "invalid": "此确认链接无效或已被使用。",
+        "missingToken": "链接中缺少确认码。",
+        "error": "出了点问题，请稍后重试。",
+        "goToSettings": "前往设置",
+        "goHome": "返回首页"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - 机器学习竞赛平台",
-            "description": "评估您的机器学习模型，与他人在激动人心的挑战中竞争。加入我们的数据科学家和ML爱好者社区。",
-            "keywords": "机器学习, ML竞赛, 数据科学, AI挑战, 模型评估"
+            "title": "ONIA 2027 备赛练习 | MLCompete，AI 奥赛平台",
+            "description": "备战罗马尼亚全国人工智能奥林匹克竞赛（ONIA）：在真实的机器学习题目上练习，系统自动评分，免费使用。",
+            "keywords": "ONIA, 人工智能奥赛, 罗马尼亚奥赛, 奥赛练习, 机器学习, ML 题目, 面向学生的人工智能"
         },
         "problems": {
             "title": "题目 - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "成就 - MLCompete",
             "description": "通过解决问题和参与竞赛获得成就。展示您的成就并追踪进度。"
+        },
+        "path": {
+            "title": "ONIA 学习路线 – 按周循序渐进备战 AI 奥赛",
+            "description": "按每周模块备战 ONIA：Academia AI 课时、竞赛题目和往届比赛模拟。您的进度会自动保存。"
+        },
+        "theory": {
+            "title": "AI 理论训练 – 每日测验 | MLCompete",
+            "description": "基于 IOAI 大纲的理论题：每日五题测验、错题回顾和限时模拟，每道题都附有解析。"
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "您",
         "selected": "已选择",
         "none": "无",
+        "latexCopied": "公式已复制",
+        "clickToCopyFormula": "点击复制公式",
         "copyCode": "复制代码",
-        "codeCopied": "代码已复制"
+        "codeCopied": "代码已复制",
+        "skipToContent": "跳至主要内容",
+        "loadingMoreItems": "正在加载更多..."
     },
     "navigation": {
         "problems": "题目",
@@ -56,14 +80,20 @@
         "leaderboard": "排行榜",
         "articles": "文章",
         "myWriting": "我的创作",
+        "myProblemProposals": "我的题目提案",
+        "myCompetitions": "我主办的竞赛",
         "achievements": "成就",
-        "roadmap": "学习路线",
+        "roadmap": "ONIA 学习路线",
         "profile": "个人资料",
         "settings": "设置",
         "myQuestions": "我的问题",
         "myRecentSubmissions": "我的最近提交",
         "logout": "退出登录",
-        "login": "登录"
+        "login": "登录",
+        "learn": "学习",
+        "createAccount": "创建账户",
+        "theory": "理论",
+        "myClasses": "我的班级"
     },
     "articles": {
         "metaTitle": "文章与题解 - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "社区最新内容",
             "title": "从他人的思路中学习",
             "description": "一个汇集严谨讲解、可复用技巧和清晰题解的新空间，让复杂问题更容易理解。",
-            "viewAll": "浏览全部文章"
+            "viewAll": "浏览全部文章",
+            "emptyTitle": "第一篇有用的讲解可以从你开始",
+            "emptyDescription": "分享一个行之有效的技巧，剖析一道难题，或记录下你希望早些学到的经验。",
+            "contributeEyebrow": "由社区共建",
+            "contributeTitle": "发现了有用的方法？分享出来吧。",
+            "contributeDescription": "发布文章或题解，或将一个出色的机器学习想法打造成供其他参与者挑战的完整题目。",
+            "writeArticle": "撰写文章或题解",
+            "reviewNote": "文章和题目提案须经审核后才会发布。"
         },
         "pagination": {
             "label": "文章分页",
@@ -104,12 +141,75 @@
             "description": "文章暂时不可用，请稍后重试。",
             "retry": "重试"
         },
+        "editorialOpportunities": {
+            "eyebrow": "针对你创作的题目",
+            "title": "为你的题目留下经久可读的讲解",
+            "description": "查看你已发布的题目中哪些还需要题解，并回顾已与社区分享的讲解。",
+            "total": "{count, plural, other {# 道已发布题目}}",
+            "loading": "正在加载你已发布的题目",
+            "without": {
+                "title": "等待题解",
+                "description": "这些题目尚无已发布的题解。",
+                "count": "{count, plural, other {# 道题目尚无题解}}",
+                "empty": "所有署名为你的已发布题目都已有题解。"
+            },
+            "with": {
+                "title": "题解已发布",
+                "description": "你的这些题目已有至少一篇已发布的题解。",
+                "count": "{count, plural, other {# 道题目已有题解}}",
+                "empty": "你发布的第一篇题解将显示在这里。"
+            },
+            "writeEditorial": "撰写题解",
+            "writeFor": "为 {title} 撰写题解",
+            "openProblem": "打开题目 {title}",
+            "showAll": "显示全部 {count} 项",
+            "showLess": "收起",
+            "empty": {
+                "title": "目前还没有署名为你的已发布题目",
+                "description": "当某道已发布题目将你的平台账户列为作者时，它会自动显示在这里。"
+            },
+            "error": {
+                "title": "无法加载你的题目",
+                "description": "此个性化区域暂时不可用。下方的文章库仍可正常浏览。",
+                "retry": "重试"
+            }
+        },
         "detail": {
             "errorTitle": "无法加载此文章",
             "errorDescription": "文章暂时不可用，请重试。",
             "backToArticles": "全部文章",
             "relatedProblem": "投入实践",
-            "viewProblem": "打开题目"
+            "problemAuthor": "题目作者",
+            "problemAuthors": "题目由 {names} 创作",
+            "viewProblem": "打开题目",
+            "solution": {
+                "eyebrow": "作者已评测的提交",
+                "sharedWithConsent": "经作者同意分享",
+                "title": "解答源代码",
+                "submission": "提交 #{id}",
+                "score": "分数：{value}",
+                "metric": "指标：{value}",
+                "fileFallback": "源文件",
+                "viewSource": "查看源代码",
+                "hideSource": "隐藏源代码",
+                "download": "下载",
+                "downloadOnly": "此文件无法在浏览器中安全预览，但你仍可下载原始文件。",
+                "previewTitle": "源代码预览",
+                "copy": "复制源代码",
+                "copied": "已复制",
+                "loading": "正在加载源代码...",
+                "previewUnavailableTitle": "预览不可用",
+                "errors": {
+                    "binary": "此文件不是纯 UTF-8 文本。请下载原始文件在本地查看。",
+                    "tooLarge": "此文件超过 512 KB 的预览上限。请下载原始文件在本地查看。",
+                    "unavailable": "暂时无法加载源代码，但原始文件可能仍可下载。"
+                },
+                "notebook": {
+                    "codeCell": "代码单元格 {number}",
+                    "markdownCell": "Markdown 单元格 {number}",
+                    "emptyCell": "空单元格"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "首页"
@@ -194,6 +294,12 @@
             "description": "贡献者工作区暂时不可用，请重试。",
             "retry": "重试"
         },
+        "editorialPreselection": {
+            "title": "这道题目目前无法撰写题解",
+            "description": "它可能已不再公开，或无法加载其详情。为避免你创建错误类型的草稿，我们没有为你打开普通文章表单。",
+            "retry": "重新加载",
+            "back": "返回文章"
+        },
         "editor": {
             "back": "返回我的创作",
             "editEyebrow": "编辑文章",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "文章类型"
             },
+            "language": {
+                "label": "文章语言",
+                "help": "选择标题和正文所用的语言。发布后，它将成为文章搜索标识的一部分。"
+            },
             "problem": {
                 "label": "题目",
                 "placeholder": "选择一道题目",
@@ -241,8 +351,39 @@
                 "searchLabel": "搜索题目",
                 "searching": "正在搜索题目...",
                 "searchError": "无法加载题目，请重试。",
+                "retry": "重试",
                 "noResults": "未找到匹配的题目。",
+                "yourProblems": "你的题目",
+                "otherProblems": "其他题目",
+                "authoredByYou": "你是作者",
+                "authorNames": "作者：{names}",
                 "help": "题解发布后将关联到这道题目，之后无法更改此关联。"
+            },
+            "solution": {
+                "title": "分享已提交的解答（可选）",
+                "description": "从你在这道题上已评测的提交中选择一个。文章获批后，读者可以查看并下载其源文件。",
+                "remove": "移除解答",
+                "loading": "正在加载你已评测的提交...",
+                "error": "无法加载你的提交。你的草稿不受影响，准备好后请重试。",
+                "retry": "重试",
+                "emptyTitle": "暂无可分享的已评测源文件",
+                "emptyDescription": "请先为这道题提交一份附带源文件的解答并完成评测，然后回来附上它。你也可以不附解答直接发布题解。",
+                "listLabel": "可分享的已评测提交",
+                "submission": "提交 #{id}",
+                "recommended": "最佳结果",
+                "evaluated": "已评测",
+                "statuses": {
+                    "PROCESSING": "处理中",
+                    "EVALUATED": "已评测",
+                    "ERROR": "评测出错"
+                },
+                "score": "分数：{value}",
+                "metric": "指标：{value}",
+                "sourceUnavailable": "无源文件",
+                "notEvaluated": "尚未评测",
+                "consent": "我同意公开提交 #{id}，包括其源代码、评测分数和指标、提交日期及 ID。任何人都可以随本文查看这些信息并下载源代码。",
+                "consentHelp": "只有在编辑团队批准此版本后，这些信息才会公开。选择提交并不代表自动同意公开。",
+                "consentOwnerOnly": "在解答可供分享期间，只有提交的所有者才能更改同意设置。文章的其他编辑者可以保留或移除该附件。"
             },
             "slug": {
                 "label": "网页地址",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "文章正文",
                 "placeholder": "从核心思路开始，再逐步展开讲解...",
-                "help": "支持 Markdown、代码块、链接、列表和 LaTeX 公式。预览内容将由平台渲染并进行安全清理。"
+                "help": "可以使用可视化方式编写，也可以切换到 Markdown 进行精确控制。支持代码块、链接、表格、图片、列表和 LaTeX 公式。"
             }
+        },
+        "images": {
+            "help": "支持 PNG 或 JPEG，每张不超过 {size} MB，可编辑版本最多 {count} 张图片。仅为已发布版本保留的图片不占用名额。",
+            "quota": "{used}/{total} 张图片",
+            "uploading": "正在上传 {count} 张图片...",
+            "listLabel": "已上传到本文的图片",
+            "item": "图片 {number}",
+            "publishedOnly": "已发布版本",
+            "publishedOnlyHelp": "此图片为当前已发布的文章保留，不占用可编辑图片名额。",
+            "delete": "删除图片 {number}",
+            "saveFirst": "请先添加标题，以便在上传图片前保存草稿。",
+            "sizeError": "此图片超过 1 MB。",
+            "typeError": "请选择 PNG 或 JPEG 图片。",
+            "limitError": "一篇文章最多可包含 {count} 张图片。",
+            "uploadError": "无法上传图片。",
+            "deleteError": "无法删除图片。",
+            "removeFromContentFirst": "请先从文章中移除此图片并保存草稿，然后再删除文件。"
         },
         "validation": {
             "title": "请在保存前添加标题。",
             "excerpt": "请在提交审核前添加简短介绍。",
             "markdown": "请在提交审核前添加文章正文。",
-            "problem": "请为此题解输入有效的题目 ID。"
+            "problem": "请为此题解输入有效的题目 ID。",
+            "sourceConsent": "提交审核前，请确认你同意公开所选提交的源代码。"
         },
         "errors": {
             "save": "无法保存草稿。",
             "preview": "无法渲染预览。",
+            "editorParse": "可视化编辑器无法读取此 Markdown 的部分内容。请切换到 Markdown 模式进行修正，源内容不会丢失。",
             "action": "无法更新审核申请。",
+            "pendingLimit": "你最多只能有 3 篇文章同时等待审核。请等待审核结果，或先取消一个申请，再提交新的文章。",
             "conflict": "此文章已有更新版本。请先重新加载再继续，以免覆盖他人的工作。",
             "forbidden": "你已无权编辑此文章。",
             "reload": "重新加载最新版本"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "给编辑的说明（可选）",
             "rationalePlaceholder": "补充有助于审核的背景信息...",
+            "sharedSolutionNotice": "本次审核包含提交 #{id}。如果此版本获批，其源代码、评测分数和指标、提交日期及 ID 将会公开。",
             "keepEditing": "继续编辑"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "新",
         "title": "新学习资料已上线！",
-        "description": "我们添加了全面的学习路线图，包含资源、教程和指南，帮助您为机器学习竞赛做好准备。",
-        "feature1Title": "结构化学习路径",
-        "feature1Description": "按照清晰、循序渐进的步骤掌握机器学习概念",
+        "description": "ONIA 学习路线：每周模块包含 Academia AI 课时、平台题目和真实比赛的模拟。平台会记住您学到了哪里。",
+        "feature1Title": "每周模块",
+        "feature1Description": "每个模块：课时、两到三道题目和一次阶段检测模拟。",
         "feature2Title": "精选资源",
         "feature2Description": "获取适合各种经验水平的优质材料",
-        "ctaButton": "探索学习路线",
+        "ctaButton": "打开 ONIA 学习路线",
         "secondaryButton": "查看题目"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "探索并解决机器学习挑战。测试您的模型并登上排行榜。",
         "ctaExplore": "探索题目",
+        "oniaTitle": "备战 ONIA {season}",
+        "oniaSubtitle": "真实的机器学习题目，自动评分，并配有罗马尼亚语讲解。完全免费，从您的第一个模型一路陪伴到国家队。",
+        "ctaPractice": "开始练习",
+        "entryPathsLabel": "选择您的路线",
+        "oniaStages": {
+            "local": "地方阶段",
+            "county": "县级阶段",
+            "national": "全国阶段"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season} {stage}：{days, plural, =1 {明天} other {# 天后}}",
+            "month": "ONIA {season} {stage}：将于{month}举行",
+            "today": "ONIA {season} {stage}就在今天，祝您好运！"
+        },
         "platformTitle": "您的机器学习平台",
         "platformSubtitle": "加入我们的社区，参与精彩的竞赛"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "查看所有可用题目",
         "difficulty": "难度",
         "author": "作者",
+        "authors": "作者",
         "topScore": "最高分",
         "lastScore": "最近分数",
         "yourBest": "您的最佳成绩",
+        "stats": {
+            "label": "解题统计",
+            "attempted": "{count, plural, other {# 人已尝试}}",
+            "solved": "{count, plural, other {# 人已解决}}",
+            "noAttempts": "尚无人尝试",
+            "typical": "约 {time}",
+            "typicalLabel": "达到 100 分的典型用时：{time}",
+            "minutes": "{minutes} 分钟",
+            "hours": "{hours} 小时",
+            "hoursMinutes": "{hours} 小时 {minutes} 分钟",
+            "attemptedTitle": "已尝试",
+            "solvedTitle": "已解决（100 分）",
+            "typicalTitle": "典型用时",
+            "typicalUnknown": "目前计时的解题记录太少",
+            "typicalHelp": "从下载数据、打开 Colab 或比赛开始时起算，达到 100 分所用时间的中位数。"
+        },
+        "progressStatus": {
+            "SOLVED": "已解决",
+            "IMPROVABLE": "可提升",
+            "ATTEMPTED": "已尝试",
+            "UNATTEMPTED": "未尝试"
+        },
         "submissions": "提交",
         "solved": "已解决",
         "average": "平均",
@@ -430,6 +629,17 @@
         "actions": "操作",
         "details": "详情",
         "evaluating": "评测中...",
+        "queue": {
+            "position": "队列中第 {position} 位",
+            "positionWithWait": "队列中第 {position} 位 · {wait}",
+            "newSubmission": "评测队列：{wait}",
+            "newSubmissionWaiting": "评测队列：{count, plural, other {# 个提交等待中}}",
+            "wait": {
+                "seconds": "约 {count, plural, other {# 秒}}",
+                "minutes": "约 {count, plural, other {# 分钟}}",
+                "overHour": "超过一小时"
+            }
+        },
         "files": "文件",
         "downloadFiles": "下载题目文件",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "正在连接此题…",
             "creatingNotebook": "正在创建您的私密笔记本…",
             "openingColab": "正在打开 Google Colab…",
-            "googleAccountHint": "首次使用时，Google 可能会要求您选择账号。",
-            "configurationUnavailable": "一键启动暂时不可用，请使用下方的手动选项。",
+            "googleAccountHint": "Google 可能会要求您选择账号。",
+            "configurationUnavailable": "暂时无法通过 Drive 打开。请使用下方的临时代码。",
             "privacyNote": "MLCompete 只能访问它在 Google Drive 中创建的笔记本，无法访问您的其他文件。",
             "manualTitle": "无法打开？使用临时代码",
             "manualDescription": "在此生成代码，打开公共笔记本，并在第一个单元格提示时输入该代码。",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "提交解答",
         "submitSolutionsRemaining": "剩余提交次数 {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "提交将于罗马尼亚时间 {time} 截止。",
+            "closed": "提交已于罗马尼亚时间 {time} 截止。比赛最后五分钟内不接受任何解答。"
+        },
         "submitSolutionDesc": "手动上传结果文件，也可以附上源代码。",
         "submitSolutionAndSourceCodeDesc": "手动上传结果文件和源代码。",
         "submissionFile": "提交文件",
@@ -496,6 +710,32 @@
         "loginToSubmit": "登录以上传提交。",
         "loginForUpload": "登录以上传",
         "uploadAndEvaluate": "提交评测",
+        "precheck": {
+            "checking": "正在检查文件…",
+            "title": "我们在文件中发现了问题",
+            "hint": "请修正后重新选择文件。如果您确定文件没有问题，仍可直接提交。",
+            "submitAnyway": "仍然提交",
+            "issues": {
+                "spreadsheet": "这看起来是一个 Excel 文件。请将表格保存为 CSV，例如使用 df.to_csv('submission.csv', index=False)。",
+                "notUtf8": "文件未以 UTF-8 编码保存。请将其另存为“CSV UTF-8”，或使用 pandas 写入。",
+                "notZip": "该文件不是 ZIP 压缩包。",
+                "notNpy": "该文件不是 NumPy .npy 文件。请使用 np.save('submission.npy', predictions) 保存。",
+                "invalidJson": "该文件不是有效的 JSON。",
+                "noRows": "该文件中没有任何预测行。",
+                "semicolonDelimiter": "各列以“;”或制表符分隔。请改用逗号分隔，例如使用 df.to_csv('submission.csv', index=False)。",
+                "headerLooksLikeData": "第一行是数值而不是列名。请添加表头行。",
+                "indexColumn": "第一列（{column}）看起来是 pandas 索引。请在写入文件时使用 index=False。",
+                "duplicateColumns": "列“{column}”出现了两次。",
+                "raggedRow": "第 {row} 行有 {actual} 个值，而不是 {expected} 个。",
+                "missingIdColumn": "缺少 ID 列“{column}”。",
+                "duplicateIds": "ID {id} 出现了不止一次。",
+                "rowCount": "该文件有 {actual, plural, other {# 行预测}}，但题目要求 {expected, number} 行。",
+                "missingIds": "缺少 {count, plural, other {# 个测试 ID}}，例如 {examples}。",
+                "unknownIds": "有 {count, plural, other {# 个 ID}} 不在测试集中，例如 {examples}。您是否对 train.csv 做了预测？",
+                "emptyValues": "缺失 {count, plural, other {# 个值}}（第一个位于第 {row} 行）。",
+                "wrongExtension": "题目要求 .{expected} 文件，而所选文件为 .{actual}。"
+            }
+        },
         "uploading": "上传中...",
         "uploadFailed": "上传失败",
         "info": "信息",
@@ -509,6 +749,7 @@
             "reload": "刷新页面"
         },
         "selectionDetails": "为最终竞赛排行榜选择最多 {selectionLimit} 个提交 — 已选择 {selectedSubmissions}/{selectionLimit}",
+        "competitionSubmissionAlert": "别忘了为竞赛最终排行榜选择你表现最好的提交！",
         "backToCompetition": "返回 {competitionName}",
         "competition": "竞赛：{competitionName}",
         "competitionEnded": "竞赛已结束",
@@ -517,7 +758,34 @@
         "of": "/",
         "previousPage": "上一页",
         "nextPage": "下一页",
-        "competitionSubmissionAlert": "别忘了为竞赛最终排行榜选择你表现最好的提交！"
+        "contribution": {
+            "headerAction": "有想法？提议一道题目",
+            "eyebrow": "为题库做贡献",
+            "title": "打造一道您自己也想挑战的题目",
+            "description": "在私密草稿中整合题面、数据、评测器和评分模型。提案被采纳后，发布的题目将署上您的名字，并显示在您的个人资料中。",
+            "reviewNote": "在平台团队验证安全性、清晰度和评分方式期间，您的草稿和评测器将保持私密。",
+            "primaryAction": "开始题目提案",
+            "guideAction": "阅读评测器指南"
+        },
+        "proposeProblem": "提议题目",
+        "categoryNames": {
+            "imageClassification": "图像分类",
+            "textClassification": "文本分类",
+            "structuredData": "结构化数据机器学习",
+            "imageProcessing": "图像处理",
+            "unsupervisedLearning": "无监督学习"
+        },
+        "quickActions": {
+            "label": "题目操作",
+            "download": "下载",
+            "submit": "提交",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "从这里开始",
+            "description": "适合首次提交的简单题目。",
+            "viewAll": "所有简单题目"
+        }
     },
     "difficulty": {
         "easy": "简单",
@@ -575,6 +843,22 @@
             "noDataDescription": "目前还没有有参与者的国家",
             "errorTitle": "加载排名失败",
             "errorMessage": "无法加载国家排名。请重试。"
+        },
+        "rating": "等级分",
+        "sortByRating": "按等级分排序",
+        "sortByScore": "按分数排序",
+        "scope": {
+            "ariaLabel": "排行榜时间范围",
+            "all": "历史总榜",
+            "season": "{season} 赛季",
+            "seasonHint": "自 9 月 1 日以来获得的积分，计分规则与历史总排行榜相同。"
+        },
+        "seasonSection": {
+            "title": "{season} 赛季排行榜",
+            "institutionDescription": "本校学生，按自 9 月 1 日以来获得的积分排名。",
+            "countyDescription": "本县区的学生，按自 9 月 1 日以来获得的积分排名。",
+            "empty": "本赛季这里还没有人获得积分。",
+            "error": "无法加载赛季排行榜。"
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "私密资料",
         "privateDescription": "此用户已将其资料设为私密。您只能查看公开资料。",
         "viewLeaderboardCta": "查看排行榜",
-        "goHome": "返回首页"
+        "goHome": "返回首页",
+        "publishedProblems": {
+            "eyebrow": "题目创作",
+            "title": "已发布题目",
+            "description": "MLCompete 上署名为该作者的公开题目。",
+            "count": "{count, plural, =0 {暂无已发布题目} =1 {# 道已发布题目} other {# 道已发布题目}}",
+            "countUnavailable": "数量不可用",
+            "listLabel": "该作者发布的题目",
+            "openProblem": "打开 {title}",
+            "emptyTitle": "尚无已发布题目",
+            "emptyDescription": "署名为该作者的题目公开后将列在这里。",
+            "errorTitle": "无法加载已发布题目",
+            "errorDescription": "此个人资料仍可查看。请尝试重新加载其题目列表。",
+            "retry": "重试"
+        },
+        "metadataFallbackDescription": "MLCompete 上的用户个人资料。"
     },
     "settings": {
         "title": "设置",
@@ -632,7 +931,7 @@
         "location": "城市",
         "website": "网站",
         "github": "GitHub",
-        "githubPlaceholder": "https://github.com/username",
+        "githubPlaceholder": "https://github.com/用户名",
         "bio": "关于",
         "saveChanges": "保存更改",
         "privacySettings": "隐私设置",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "让其他用户可以看到您的电子邮件",
         "publicName": "公开姓名",
         "publicNameDesc": "让其他用户可以看到您的名字和姓氏",
+        "practice": {
+            "title": "您的练习节奏",
+            "description": "每周邮件摘要、每场比赛后的回顾，以及您在“今日”面板中关注的连续记录。",
+            "loading": "加载中…",
+            "loadError": "无法加载您的偏好设置。请刷新页面。",
+            "digestLabel": "每周摘要邮件",
+            "digestDescription": "每周日下午发送：新题目、未来两周的比赛以及您的进度。您可以随时在此处或通过邮件中的链接关闭。",
+            "digestUnavailable": "每周摘要目前不可用。",
+            "digestUnder16": "如果您未满 16 岁，请仅在征得父母同意后开启。",
+            "recapLabel": "每场比赛后的回顾邮件",
+            "recapDescription": "您参加的比赛结果确定后，您会收到一封邮件，内含您的排名和分数、等级分变化，以及该比赛页面的链接（含最终排行榜和题目）。您可以随时在此处或通过邮件中的链接关闭。",
+            "streakLabel": "连续记录的计算方式",
+            "streakDescription": "每天至少有一次已评测提交的连续天数，或每周（周一至周日）至少有一次已评测提交的连续周数。",
+            "streak": {
+                "DAILY": {
+                    "label": "按天",
+                    "hint": "每天提交一次"
+                },
+                "WEEKLY": {
+                    "label": "按周",
+                    "hint": "每周一道题"
+                }
+            },
+            "saving": "保存中…",
+            "saved": "已保存。",
+            "saveError": "无法保存，请重试。"
+        },
+        "emailVisibility": {
+            "title": "个人资料中的电子邮件",
+            "description": "默认情况下，其他用户看不到您的电子邮件。仅当您希望查看您个人资料的人看到联系邮箱时，才开启此项。",
+            "switchLabel": "在我的个人资料中显示电子邮件地址",
+            "switchDescription": "默认关闭。您可以随时关闭。",
+            "chooseLabel": "希望他人看到哪个地址？",
+            "accountOption": "我的账户邮箱",
+            "accountOptionHint": "您用于登录的地址：{email}",
+            "customOption": "其他地址",
+            "customLabel": "联系邮箱",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "我们会向此地址发送确认链接。只有在该邮箱中完成确认后，地址才会显示。",
+            "invalidAddress": "请输入不超过 254 个字符的有效电子邮件地址。",
+            "save": "保存邮箱可见性设置",
+            "saving": "保存中...",
+            "saved": "已保存",
+            "statusHidden": "已隐藏。其他用户在您的个人资料中看不到任何电子邮件。",
+            "statusShown": "在您的个人资料中可见：{email}",
+            "statusPending": "等待确认。我们已向 {email} 发送链接；确认之前不会显示任何内容。",
+            "enabledSince": "自 {date} 起开启",
+            "resend": "重新发送链接",
+            "resent": "我们已发送新的确认链接。",
+            "tooSoon": "请等待一分钟后再发送邮件。",
+            "saveError": "无法保存您的邮箱可见性设置，请重试。"
+        },
         "consentGeneralAnouncements": "一般公告",
         "consentGeneralAnouncementsDesc": "接收平台一般公告的电子邮件通知",
         "consentOlympiadAnouncements": "奥林匹克竞赛公告",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "更新隐私设置",
         "appearanceSettings": "外观",
         "appearanceSettingsDesc": "自定义平台的外观和行为。",
+        "appearanceMenuLabel": "外观设置",
+        "interfaceStyleLabel": "平台风格",
+        "interfaceStyleDescription": "选择 MLCompete 全站使用的视觉风格。您的选择会保存到账户中，并在您的所有设备上同步。",
+        "oniaV2Name": "ONIA v2 · 默认",
+        "oniaV2Description": "当前的竞赛笔记本风格，线条利落，搭配醒目的紫色点缀。",
+        "oniaV1Name": "ONIA v1 · 经典",
+        "oniaV1Description": "2026 年改版前的熟悉风格，圆角界面，搭配蓝紫色点缀。",
+        "colorModeLabel": "颜色模式",
+        "colorModeDescription": "选择浅色和深色的应用方式。当前模式：{mode}",
+        "appearanceSaving": "正在将此选择保存到您的账户…",
+        "appearanceSaved": "已保存到您的账户。您的其他设备也将使用此外观。",
+        "appearanceSaveError": "无法保存此选择。已恢复您上次保存的外观。",
         "themeLabel": "主题",
         "themeDesc": "选择您喜欢的主题。当前主题：{theme}",
         "themeLight": "浅色",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "建议：",
         "usernameInvalid": "用户名只能包含小写字母、数字和连字符。建议：{suggestion}",
         "clearCountry": "清除国家/地区",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "移除头像？",
+        "removeAvatarDescription": "您当前的头像将被移除。您可以随时上传其他图片。",
+        "removeAvatarConfirm": "移除头像",
+        "unsavedChangesTitle": "放弃未保存的更改？",
+        "unsavedChangesDescription": "此设置部分中的更改尚未保存。",
+        "keepEditing": "继续编辑",
+        "discardChanges": "放弃更改",
+        "avatarZoom": "缩放",
+        "avatarPreview": "头像预览",
+        "avatarPosition": "调整图片位置",
+        "avatarMoveUp": "向上移动图片",
+        "avatarMoveDown": "向下移动图片",
+        "avatarMoveLeft": "向左移动图片",
+        "avatarMoveRight": "向右移动图片",
+        "avatarResetPosition": "重置位置",
+        "avatarInvalidType": "请选择 PNG、JPG 或 WebP 格式的图片。",
+        "avatarTooLarge": "图片大小不能超过 {size} MB。",
+        "avatarLoadError": "无法加载该图片。请选择其他文件。"
     },
     "auth": {
         "signingIn": "正在登录",
@@ -708,11 +1071,52 @@
         "accessDisabled": "访问已禁用",
         "accessDisabledDesc": "您对 {competition} 的访问已被禁用。",
         "accessDisabledMessage": "{name}，您的账户在此竞赛中被标记为已禁用。如果您认为这是错误的，请联系组织者。",
+        "unsubscribe": {
+            "title": "取消订阅",
+            "description": "请确认您不再希望收到这些邮件。",
+            "question": "确定不再接收“{topic}”吗？",
+            "questionUnknown": "确定不再接收这些邮件吗？",
+            "topic": {
+                "DIGEST": "每周摘要",
+                "GENERAL": "MLCompete 一般公告",
+                "OLYMPIAD": "奥林匹克竞赛公告",
+                "RECAP": "比赛后的回顾邮件",
+                "ALL": "MLCompete 资讯邮件"
+            },
+            "serviceNote": "您仍会收到与账户相关的邮件以及您已报名比赛的提醒。",
+            "confirm": "是，取消订阅",
+            "working": "正在取消订阅…",
+            "keep": "不，继续接收",
+            "invalid": "此链接已失效：可能已过期，或只复制了一部分。登录后，您可以在设置中关闭邮件。",
+            "error": "无法完成取消订阅，请几分钟后重试。",
+            "settings": "前往设置"
+        },
         "unsubscribeSuccess": {
             "title": "成功取消订阅",
             "description": "您已成功从我们的邮件列表中取消订阅。",
             "message": "很遗憾看到您离开。如果您改变主意，可以随时在个人资料设置中重新订阅。",
             "goHome": "返回首页"
+        },
+        "signInPage": {
+            "eyebrow": "安全访问",
+            "title": "登录",
+            "description": "安全登录，从您在平台上离开的地方继续。",
+            "secureTitle": "一次登录，贯穿您的整个学习旅程。",
+            "secureDescription": "您的题目、竞赛和进度都关联到同一个账户。",
+            "errorTitle": "无法完成登录",
+            "errorDescription": "与身份提供方的连接已中断。您可以放心重试。",
+            "deniedDescription": "访问已被取消或拒绝。准备好后请重试。",
+            "noProviderTitle": "登录服务不可用",
+            "noProviderDescription": "当前未配置任何身份验证提供方。请稍后重试。",
+            "destination": "登录后前往"
+        },
+        "signOutPage": {
+            "eyebrow": "会话",
+            "description": "我们正在同时关闭本地会话和身份提供方的会话。",
+            "inProgress": "正在退出登录",
+            "inProgressDescription": "您将被安全地带回平台首页。",
+            "errorTitle": "无法完成退出登录",
+            "errorDescription": "会话未完全关闭。请重试，以确保您已退出登录。"
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "排名 {rank}：{username}，{score} 分",
         "currentLanguage": "当前语言：{language}",
         "languageOptions": "语言选项",
-        "highlightedCompetition": "精选竞赛"
+        "highlightedCompetition": "精选竞赛",
+        "bestScoreLabel": "您的最佳成绩：{score}",
+        "bestScoreNone": "您的最佳成绩：尚未尝试"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "您的提交出现问题",
         "uploadSuccess": "提交上传成功。",
         "uploadError": "上传提交时出错。",
+        "sebRequired": "本竞赛要求使用 Safe Exam Browser。请下载 SEB 配置文件，并在 SEB 中提交。",
+        "sebVerificationFailed": "Safe Exam Browser 验证失败。请确保您使用的是本竞赛正确的 SEB 配置。",
         "close": "关闭",
         "submissionId": "提交 ID",
         "submittedAt": "提交时间"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "下载提交",
         "downloadSource": "下载源代码",
         "evaluationMessage": "评测消息",
+        "hints": {
+            "title": "这意味着什么，以及如何修复",
+            "indexColumn": "文件中包含 pandas 索引（“Unnamed: 0”）。请在写入时使用 index=False。",
+            "missingColumn": "评测器找不到“{column}”列。请检查题面或示例文件中的列名。",
+            "emptyFile": "评测器在文件中未找到任何预测。请确认上传前已保存预测结果。",
+            "encoding": "文件不是 UTF-8 编码。请将其另存为“CSV UTF-8”，或使用 pandas 写入。",
+            "tooLarge": "文件过大。请只提交题面要求的列。",
+            "zip": "ZIP 压缩包为空或已损坏。请用题面要求的文件重新创建。",
+            "csvFormat": "无法将文件读取为 CSV：部分行的列数不一致。请检查分隔符（逗号）和引号。",
+            "nonNumeric": "某个必须为数值的列中包含文本。请检查数值是否符合要求的格式，且没有缺失。",
+            "rowCount": "预测数量与测试集不符。请为测试文件的每一行提交一个预测。",
+            "nan": "文件中包含缺失值（NaN）。请在提交前将其填充。",
+            "duplicates": "部分 ID 出现了不止一次。每个 ID 只保留一行。",
+            "timeout": "评测耗时过长。请重试；如果再次发生，请在该题的提问区提问。"
+        },
         "stdout": "标准输出",
         "stderr": "标准错误",
         "noOutput": "无输出",
@@ -843,7 +1266,8 @@
         "customize": "自定义",
         "savePreferences": "保存偏好设置",
         "privacyPolicy": "隐私政策",
-        "learnMore": "了解更多关于我们如何使用 Cookie"
+        "learnMore": "了解更多关于我们如何使用 Cookie",
+        "eyebrow": "MLCompete / 隐私"
     },
     "admin": {
         "userCountry": "用户国家",
@@ -1038,6 +1462,38 @@
             "starts": "开始时间",
             "ends": "结束时间"
         },
+        "hybrid": {
+            "entryCheck": "查看竞赛参赛要求",
+            "format": "理论测试 + 项目",
+            "theory": "理论测试",
+            "project": "项目",
+            "theoryReceived": "您的最终答案已收到。",
+            "theoryMissing": "未提交任何答案。",
+            "theoryInstructions": "每道题选择一个答案。测试只能提交一次，提交后答案即为最终答案。",
+            "points": "{value, plural, other {# 分}}",
+            "evaluationCriteria": "项目评分标准",
+            "maximum": "满分：{maximum}。",
+            "submitTheory": "提交最终答案",
+            "submitting": "提交中…",
+            "score": "得分：{score} / {maximum}",
+            "projectReceived": "已提交文件：{filename}",
+            "projectMissing": "未提交任何项目。",
+            "fileLabel": "项目文件",
+            "fileHelp": "请以 ZIP 或 PDF 文件上传您的项目（不超过 20 MiB）。在竞赛结束前，您可以随时替换。",
+            "replaceProject": "替换已提交的文件",
+            "uploadProject": "提交项目",
+            "uploading": "上传中…",
+            "feedback": "评委反馈",
+            "unavailable": "组织者尚未发布测试和项目说明。",
+            "denied": "您目前无权访问这些材料。",
+            "failed": "无法完成请求。请刷新您的提交状态后重试。",
+            "fileError": "请选择一个非空的 ZIP 或 PDF 文件，大小不超过 20 MiB。",
+            "conflict": "您的提交状态已变更。请先刷新再重试。"
+        },
+        "scoring": {
+            "visible": "最终分数可见",
+            "visibleDescription": "在本竞赛期间，最终分数和最终排行榜始终可见。"
+        },
         "details": {
             "join": "加入竞赛",
             "joinedBadge": "已加入",
@@ -1051,21 +1507,41 @@
             "leaveSuccess": "您已成功退出竞赛",
             "leaveFailed": "退出竞赛失败。请重试。",
             "shareCompetition": "分享竞赛",
+            "addToCalendar": "添加到日历",
             "linkCopied": "竞赛链接已复制到剪贴板",
             "copyFailed": "复制链接失败",
+            "dnsBlocking": {
+                "title": "网络限制已启用",
+                "description": "本竞赛使用 DNS 拦截，仅允许访问白名单中的网站。您的网络访问目前受到限制。",
+                "recoveryTitle": "⚠️ 重要：恢复网络",
+                "recoveryDescription": "如果竞赛结束后出现网络连接问题，只需重新打开 MLCompete Companion 应用，即可自动恢复正常的网络访问。"
+            },
             "tabs": {
+                "hybrid": "测试与项目",
                 "description": "描述",
                 "rules": "规则",
                 "problems": "题目",
                 "partial": "部分排行榜",
                 "final": "最终排行榜",
                 "editorial": "题解",
+                "recording": "录屏",
                 "finish": "结束",
                 "diplomas": "证书"
             },
+            "recording": {
+                "title": "录屏链接",
+                "description": "本竞赛要求您提供一个工作过程录屏的链接。",
+                "linkLabel": "录屏链接（例如 Google Drive、YouTube 等）",
+                "saveButton": "保存链接",
+                "saveSuccess": "录屏链接保存成功",
+                "saveError": "保存录屏链接失败"
+            },
+            "hybridCountdown": "剩余时间不足 10 分钟。请检查您是否已提交测试和项目。",
             "finishEarly": {
+                "hybridDescription": "提前结束将关闭您的测试、项目上传和实践题提交。请检查您是否已提交所有内容。",
+                "hybridConfirm": "现在结束您的参赛吗？竞赛结束后，您可以再次查看您的作答。",
                 "title": "提前结束竞赛",
-                "description": "如果您已完成所有题目并希望结束作弊检测会话，可以在此处操作。一旦结束，您将无法再提交解答或查看题目，直到竞赛正式结束。",
+                "description": "如果您已完成所有题目并希望结束本次会话，可以在此处操作。一旦结束，您将无法再提交解答或查看题目，直到竞赛正式结束。",
                 "button": "提前结束竞赛",
                 "confirmTitle": "确认提前结束竞赛？",
                 "confirmDescription": "您确定要提前结束竞赛吗？结束后您将无法再提交任何解答或查看题目，直到竞赛结束。",
@@ -1077,34 +1553,38 @@
             "timerLabel": "剩余时间：{days} 天，{hours} 小时，{minutes} 分钟，{seconds} 秒",
             "timerDays": "天",
             "timerEndsIn": "结束倒计时",
+            "countdownAlert": "剩余时间不足 10 分钟！别忘了为竞赛最终排行榜选择你表现最好的提交！",
+            "finishTabAlert": "别忘了为竞赛最终排行榜选择你表现最好的提交！",
             "problemsRefreshed": "题目刷新成功",
             "refreshFailed": "刷新题目失败",
             "problemsHiddenTitle": "题目已隐藏",
+            "participantFinishedTitle": "竞赛已结束",
             "missingRequiredFieldsMessage": "您需要填写所有必填字段才能查看题目。",
             "anticheatSessionNotOkMessage": "您的反作弊会话出现问题。请确保其运行正常。",
-            "sessionNotOkMessage": "当前会话未获得参赛授权。请联系技术委员会。",
             "competitionFinishedMessage": "您已选择提前结束比赛。比赛结束后，题目将再次开放。",
+            "sessionNotOkMessage": "当前会话未获得参赛授权。请联系技术委员会。",
             "refreshProblems": "刷新题目",
             "submissionSelection": {
-                "alert": "注意：您必须为每个题目选择最多 {count} 个提交，以便计入最终排名。您可以根据需要多次进行此选择。",
+                "alert": "注意：您必须为每个题目选择最多 {count} 个提交，以便计入最终排名。您可以根据需要多次进行此选择。请注意，在竞赛的最后 5 分钟内无法再发送新的提交，只能选择已有的提交。",
                 "acknowledge": "我明白了",
                 "confirmTitle": "知晓确认",
                 "confirmDescription": "您是否确认已明白必须为每个题目手动选择提交？",
                 "confirmButton": "确认",
                 "cancelButton": "取消",
+                "participantId": "参与者 ID",
+                "participantIdPlaceholder": "输入您的参与者 ID",
+                "password": "试题访问密码",
+                "passwordPlaceholder": "输入试题访问密码",
                 "modalTitle": "确认您的提交选择",
                 "modalDescription": "比赛已结束。请确认您是否已为每个题目选择了最佳提交。这些提交将用于最终排行榜。",
                 "noSubmissionsSelected": "此题目未选择任何提交！",
                 "reminderToSelect": "您还可以选择 {count} 个提交。"
             },
-            "countdownAlert": "剩余时间不足 10 分钟！别忘了为竞赛最终排行榜选择你表现最好的提交！",
-            "finishTabAlert": "别忘了为竞赛最终排行榜选择你表现最好的提交！",
             "diplomas": {
                 "title": "证书",
                 "description": "您的参赛证书已准备好下载。",
                 "downloadButton": "下载证书"
-            },
-            "participantFinishedTitle": "竞赛已结束"
+            }
         },
         "home": {
             "title": "最新竞赛",
@@ -1112,9 +1592,78 @@
             "viewAll": "查看所有竞赛"
         }
     },
+    "competitionMode": {
+        "title": "您正在参加一场竞赛模式下的比赛",
+        "badge": "进行中",
+        "description": "由于您正在参加一场以竞赛模式进行的比赛，在比赛结束前，练习功能对您关闭。比赛结束后，所有内容将重新开放。",
+        "closedLabel": "在此之前对您关闭",
+        "closed": {
+            "problems": "题目",
+            "path": "ONIA 学习路线",
+            "theory": "理论",
+            "editorials": "题解",
+            "articles": "文章"
+        },
+        "open": "您的比赛和竞赛页面仍然开放。",
+        "visitor": {
+            "title": "平台正处于竞赛模式",
+            "description": "一场比赛正以竞赛模式进行，练习功能在其结束前关闭。比赛结束后，所有内容将重新开放。",
+            "closedLabel": "在此之前关闭",
+            "open": "竞赛页面仍然开放。"
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "竞赛系列",
+        "metadataDescription": "关注 {name} 中的所有赛事和结果。",
+        "modes": {
+            "multiRound": "多轮赛制",
+            "divisions": "分组赛制"
+        },
+        "tabs": {
+            "overview": "概览",
+            "children": "轮次与组别",
+            "combined": "综合排行榜"
+        },
+        "period": "总体日期范围",
+        "periodHint": "根据最早的赛事开始时间和最晚的赛事结束时间自动计算。",
+        "starts": "开始",
+        "ends": "结束",
+        "events": "{count, plural, other {# 场赛事}}",
+        "problems": "{count, plural, other {# 道题目}}",
+        "roundLabel": "第 {number} 轮",
+        "divisionLabel": "第 {number} 组",
+        "childrenTitle": "竞赛日程",
+        "childrenMultiRoundDescription": "每一轮都有各自的日期和时间。打开某一轮即可报名参加、解答其题目或查看其单独的排行榜。",
+        "childrenDivisionsDescription": "请选择适合您的组别。每个组别都有各自的竞赛和排行榜。",
+        "viewCompetition": "打开竞赛",
+        "viewLeaderboard": "查看排行榜",
+        "openSeries": "打开竞赛系列 {name}",
+        "combinedTitle": "综合排行榜",
+        "combinedDescription": "基于各轮当前可见分数的累计总分，并按轮次和题目分项列出。",
+        "childLeaderboardsTitle": "各场赛事排行榜",
+        "childLeaderboardsDescription": "快速浏览每场赛事。打开相应竞赛即可查看完整排名。",
+        "rank": "排名",
+        "participant": "参与者",
+        "total": "总分",
+        "roundTotals": "各轮总分",
+        "problemScores": "各题得分",
+        "noResults": "尚未发布任何结果。",
+        "unavailable": "综合排行榜暂不可用。",
+        "errorTitle": "无法加载此竞赛系列",
+        "errorDescription": "该系列可能暂时不可用，请重试。",
+        "retry": "重试",
+        "loading": "正在加载竞赛系列",
+        "childBanner": {
+            "round": "第 {number} 轮",
+            "division": "第 {number} 组",
+            "backToSeries": "返回 {name}"
+        }
+    },
     "roadmap": {
-        "title": "学习路线",
-        "description": "您应该遵循的步骤来为机器学习竞赛做准备"
+        "title": "您的 ONIA 备赛之路",
+        "description": "ONIA 学习路线资料库中的文档：大纲、课程、教程、题解和国家队资料。",
+        "lessonDescription": "MLCompete 人工智能奥林匹克竞赛学习计划中的一课。",
+        "lessonKeywords": "机器学习, 人工智能, AI 奥赛, 学习计划"
     },
     "myQuestions": {
         "title": "我的问题",
@@ -1175,6 +1724,15 @@
                 "lastName": "姓氏",
                 "bio": "个人简介",
                 "location": "位置"
+            },
+            "validation": {
+                "required": "请填写“{field}”字段。",
+                "usernameTooShort": "用户名至少需要 {min, plural, other {# 个字符}}。",
+                "usernameTooLong": "用户名不能超过 {max, plural, other {# 个字符}}。",
+                "firstNameTooLong": "名字不能超过 {max, plural, other {# 个字符}}。",
+                "lastNameTooLong": "姓氏不能超过 {max, plural, other {# 个字符}}。",
+                "bioTooLong": "个人简介不能超过 {max, plural, other {# 个字符}}。",
+                "locationTooLong": "位置不能超过 {max, plural, other {# 个字符}}。"
             }
         },
         "institutionSelection": {
@@ -1211,7 +1769,37 @@
                 "liceu": "高中",
                 "facultate": "大学"
             }
-        }
+        },
+        "completeSubtitle": "一切就绪。解决一道题目，获得您的第一个分数。",
+        "solveFirstProblem": "解决您的第一道题目",
+        "continueWithProblem": "继续这道题目",
+        "paths": {
+            "title": "您想如何开始？",
+            "subtitle": "选择适合您的路线。其他路线仍在首页上，一键即可访问。",
+            "opensInNewTab": "（在新标签页中打开）",
+            "BEGINNER": {
+                "title": "入门",
+                "description": "您还没有训练过模型。第 0 题将在 Google Colab 中一步步引导您获得第一个分数。"
+            },
+            "INTERMEDIATE": {
+                "title": "进阶",
+                "description": "您之前解过机器学习题目。来练习 ONIA 2026 地方阶段的题目吧。"
+            },
+            "ADVANCED": {
+                "title": "高级",
+                "description": "您正在备战国家队或 IOAI。进入高级竞技场，并复习大纲中的理论。"
+            },
+            "links": {
+                "firstProblem": "从第 0 题开始",
+                "easyProblems": "解一道简单题目",
+                "academyPython": "刚接触 Python？从 Academia AI 开始",
+                "oniaLocalSet": "地方阶段题目",
+                "learningPlan": "学习计划",
+                "advancedArena": "进入高级竞技场",
+                "syllabus": "ONIA 大纲"
+            }
+        },
+        "wizardEyebrow": "MLCompete / 设置"
     },
     "profileCompletion": {
         "incomplete": "未完成",
@@ -1219,6 +1807,7 @@
         "dismissIndicator": "关闭资料完善提醒"
     },
     "join": {
+        "inviteLinkRequired": "要加入本竞赛，请打开组织者发送的邀请链接。",
         "registerFailedInitialMessage": "注册失败。请检查您的信息并重试。",
         "registerFailedGenericMessage": "意外错误。请稍后重试。",
         "participantId": "参与者 ID",
@@ -1254,52 +1843,52 @@
         "hasSourceCode": "包含源代码"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "申诉",
+        "description": "选择您要申诉的题目，并为每道题目提供详细说明。",
+        "loading": "正在加载申诉",
+        "loadErrorTitle": "无法加载您的申诉",
+        "loadErrorDescription": "请重试，以查看您的申诉的当前状态。",
+        "retry": "重试",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "待处理",
+            "accepted": "已通过",
+            "rejected": "已驳回"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "剩余时间：{time}",
+        "problemFallback": "题目 #{id}",
+        "committeeResponse": "委员会答复",
+        "removeAppealAria": "移除对 {problem} 的申诉",
+        "removeProblem": "移除题目",
+        "reasonLabel": "申诉理由",
+        "reasonPlaceholder": "请说明您对这道题目提出申诉的原因...",
+        "explanationAria": "{problem} 的申诉说明",
+        "minimumCharacters": "至少 {minimum} 个字符（{count}/{minimum}）",
+        "characterCount": "{count, plural, other {# 个字符}}",
+        "completed": "已填写",
+        "submitSuccess": "{count, plural, =1 {申诉提交成功} other {已成功提交 # 项申诉}}",
+        "submitError": "无法提交您的申诉。请重试。",
+        "successTitle": "申诉已提交",
+        "successDescription": "委员会答复后，我们会通知您。",
+        "problemsTitle": "题目",
+        "selectAll": "全选（{count}）",
+        "draftsTitle": "{count, plural, other {# 项待提交的申诉}}",
+        "selectPrompt": "请在上方选择一道或多道题目以开始。",
+        "allAppealed": "您已对所有可申诉的题目提出了申诉。",
+        "completedCount": "已填写 {completed}/{total}",
+        "completedProgress": "已填写 {completed} 项申诉，共 {total} 项",
+        "cancel": "取消",
+        "submitting": "正在提交...",
+        "submitCount": "{count, plural, =1 {提交申诉} other {提交 # 项申诉}}",
+        "yourAppeals": "您的申诉",
+        "appealOther": "申诉其他题目",
+        "submitAppeal": "提交申诉",
+        "registeredTitle": "申诉已登记",
+        "registeredDescription": "您的申诉已登记。处理完成后，详细信息将显示在这里。",
+        "expiredDescription": "申诉提交期限已结束。",
+        "discardTitle": "放弃这些申诉？",
+        "discardDescription": "如果关闭此表单，您未保存的说明将会丢失。",
+        "continueEditing": "继续编辑",
+        "discard": "放弃"
     },
     "achievements": {
         "title": "成就",
@@ -1395,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "第一步",
+            "FIRST_UPSOLVE": "重整旗鼓",
+            "FIRST_EDITORIAL_READ": "向高手学习",
+            "FIRST_SIMULATION": "全真演练",
             "SOLVE_10": "入门",
             "SOLVE_50": "题目猎人",
             "SOLVE_100": "百题俱乐部",
@@ -1427,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "知识筑造者",
             "ARTICLE_AUTHOR_25": "社区学者",
             "FIRST_EDITORIAL": "题目解惑者",
-            "EDITORIAL_AUTHOR_10": "题解导师"
+            "EDITORIAL_AUTHOR_10": "题解导师",
+            "THEORY_STREAK_7": "理论周"
         },
         "descriptions": {
             "FIRST_SOLVE": "解决您的第一道题目",
+            "FIRST_UPSOLVE": "在比赛结束后解决该比赛的一道题目",
+            "FIRST_EDITORIAL_READ": "阅读您的第一篇题解",
+            "FIRST_SIMULATION": "完成一场往届比赛的模拟赛，且至少提交一次",
             "SOLVE_10": "解决 10 道题目",
             "SOLVE_50": "解决 50 道题目",
             "SOLVE_100": "解决 100 道题目",
@@ -1463,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "在 10 篇已发布文章中署名",
             "ARTICLE_AUTHOR_25": "在 25 篇已发布文章中署名",
             "FIRST_EDITORIAL": "首次在已发布的题解中署名",
-            "EDITORIAL_AUTHOR_10": "在 10 篇已发布的题解中署名"
+            "EDITORIAL_AUTHOR_10": "在 10 篇已发布的题解中署名",
+            "THEORY_STREAK_7": "连续 7 天完成每日理论测验"
         },
         "categories": {
             "PROBLEM_SOLVING": "解题",
@@ -1524,7 +2121,13 @@
             "EXPERT": "等级 21-30：掌握基础知识",
             "MASTER": "等级 31-40：追求卓越",
             "LEGEND": "等级 41-50：传奇地位"
-        }
+        },
+        "levelTier": "等级 {level} • {tier}",
+        "totalXpValue": "总经验值：{xp}",
+        "progressValue": "进度：{current} / {needed} 经验值",
+        "toNextLevel": "升至等级 {level}：已完成 {percent}",
+        "totalXpMaxLevel": "{xp} 经验值 • 最高等级",
+        "xpProgressPercent": "{current} / {needed} 经验值（{percent}）"
     },
     "filters": {
         "title": "筛选",
@@ -1555,7 +2158,33 @@
         "noResultsDescription": "尝试调整您的筛选条件或搜索查询",
         "resultsCount": "{count, plural, =0 {无题目} =1 {1 道题目} other {# 道题目}}",
         "problemsCount": "{count, plural, =1 {道题目} other {道题目}}",
-        "applyingFilters": "正在应用筛选..."
+        "applyingFilters": "正在应用筛选...",
+        "status": "状态",
+        "statusOptions": {
+            "all": "所有题目",
+            "solved": "已解决",
+            "improvable": "可提升",
+            "attempted": "已尝试，无得分",
+            "unattempted": "未尝试"
+        },
+        "statusHint": "“已解决”表示获得 100 分。“可提升”表示您的分数低于 100 分。",
+        "sources": "来源",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – 地方阶段",
+            "ONIA_COUNTY": "ONIA – 县级阶段",
+            "ONIA_NATIONAL": "ONIA – 全国阶段",
+            "LOT": "国家队（Lot）",
+            "IOAI": "IOAI"
+        },
+        "sort": "排序",
+        "sortOptions": {
+            "recommended": "推荐",
+            "easiest": "由易到难",
+            "mostSolved": "解决人数最多",
+            "newest": "最新",
+            "unattempted": "未尝试优先"
+        },
+        "skillTags": "技能"
     },
     "requiredFields": {
         "title": "缺少必填字段",
@@ -1577,11 +2206,1853 @@
             "schoolTeacher": "协调老师"
         },
         "selectInstitution": "选择机构",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "正在检查必填信息...",
+        "loadErrorTitle": "无法检查必填信息",
+        "loadErrorDescription": "请重试，然后再继续参加此竞赛。",
         "success": "信息更新成功",
         "error": "更新信息失败",
         "updateValues": "更新必填字段"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "反作弊",
+            "ariaLabel": "本竞赛已启用反作弊监控",
+            "tooltipTitle": "反作弊保护",
+            "tooltipDescription": "本竞赛要求使用 MLCompete Companion 应用，在参赛期间监控浏览器活动和正在运行的进程。"
+        },
+        "indicator": {
+            "title": "反作弊监控",
+            "description": "本竞赛使用反作弊监控以确保公平竞争。参与者必须安装并运行 MLCompete Companion 应用。",
+            "requirements": "要求",
+            "requirementsList": {
+                "companionApp": "安装 MLCompete Companion 应用",
+                "keepRunning": "在竞赛期间保持应用运行",
+                "consent": "同意进行活动监控"
+            },
+            "monitoringScope": "监控范围",
+            "monitoringScopeList": {
+                "browserUrls": "活动的浏览器 URL（对照白名单检查）",
+                "processes": "正在运行的进程（对照黑名单检查）",
+                "heartbeat": "连接状态（定期心跳信号）"
+            },
+            "privacyNote": "隐私说明：仅收集 URL 和进程名称。不会记录任何页面内容、键盘输入或屏幕截图。"
+        },
+        "rules": {
+            "title": "反作弊规则",
+            "description": "本竞赛受 MLCompete 反作弊系统保护。参加即表示您同意以下内容：",
+            "rule1": "您必须在整个竞赛期间安装并运行 MLCompete Companion 应用",
+            "rule2": "您的浏览器活动将对照允许访问的网站白名单进行监控",
+            "rule3": "正在运行的进程将对照禁用应用黑名单进行检查",
+            "rule4": "违规可能导致自动取消资格",
+            "rule5": "在竞赛期间退出并重新登录可能导致取消资格"
+        },
+        "installModal": {
+            "title": "需要反作弊 Companion 应用",
+            "description": "本竞赛要求使用 MLCompete Companion 应用以确保公平竞争。请在加入前安装并运行该应用。",
+            "downloadSection": {
+                "title": "下载 Companion 应用",
+                "description": "选择您的操作系统以下载安装程序：",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11（64 位）",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+（Intel 和 Apple Silicon）",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu、Debian、Fedora（64 位）",
+                "downloadFor": "下载 {platform} 版"
+            },
+            "installSteps": {
+                "title": "安装步骤",
+                "step1": "下载适用于您操作系统的安装程序",
+                "step2": "运行安装程序并按照屏幕上的说明操作",
+                "step3": "启动 MLCompete Companion 应用",
+                "step4": "使用您的 MLCompete 账户凭据登录",
+                "step5": "从列表中选择本竞赛"
+            },
+            "dataCollection": {
+                "title": "数据收集声明",
+                "description": "Companion 应用在竞赛期间会收集以下数据：",
+                "urls": "活动的浏览器 URL（用于验证允许访问的网站）",
+                "processes": "正在运行的进程名称（用于检测禁用的应用）",
+                "timestamps": "活动时间戳（用于追踪违规行为）",
+                "privacyNote": "我们不会收集：页面内容、键盘输入、屏幕截图或个人文件。"
+            },
+            "consent": {
+                "label": "我理解并同意上述数据收集",
+                "privacyLink": "查看隐私政策"
+            },
+            "buttons": {
+                "cancel": "取消",
+                "confirm": "我已安装并连接",
+                "connecting": "正在检查连接..."
+            },
+            "errors": {
+                "notConnected": "未检测到 Companion 应用。请确保应用正在运行并已连接。",
+                "consentRequired": "您必须同意数据收集条款才能继续。"
+            },
+            "status": {
+                "connected": "Companion 应用已连接",
+                "disconnected": "Companion 应用未连接",
+                "checking": "正在检查连接状态..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "您已被取消资格",
+            "description": "由于违反规则，您在本竞赛中的参赛资格已被终止。",
+            "competitionLabel": "竞赛",
+            "reasonLabel": "原因",
+            "timestampLabel": "取消资格时间",
+            "warningMessage": "您将无法再访问本竞赛的题目或提交解答。",
+            "acknowledgeButton": "我明白了",
+            "contactSupport": "如果您认为这是错误，请联系竞赛组织者。"
+        },
+        "disqualification": {
+            "bannerTitle": "您已被取消资格",
+            "bannerDescription": "您已被取消本竞赛的参赛资格。在竞赛进行期间，您无法提交解答。",
+            "reason": "原因",
+            "disqualifiedAt": "取消资格时间",
+            "submissionBlocked": "由于您已被取消本竞赛的参赛资格，提交已被阻止。"
+        },
+        "statusIndicator": {
+            "connected": "已连接",
+            "monitoring": "监控中",
+            "interrupted": "已中断",
+            "disconnected": "已断开",
+            "connectedTooltip": "Companion 应用已连接，准备开始监控。",
+            "monitoringTooltip": "Companion 应用正在竞赛期间主动监控您的活动。",
+            "interruptedTooltip": "与 Companion 应用的连接已中断。请确保应用正在运行。",
+            "disconnectedTooltip": "Companion 应用未连接。请启动应用并登录。"
+        },
+        "companionStatus": {
+            "checking": "正在检查连接状态...",
+            "connected": "Companion 应用已连接",
+            "connectedWithMode": "Companion 应用已连接（{mode}）",
+            "disconnected": "Companion 应用未连接",
+            "modeLabel": "模式",
+            "modes": {
+                "PreJoin": "加入前",
+                "Active": "主动监控",
+                "Inactive": "未激活"
+            },
+            "instructions": {
+                "title": "连接步骤：",
+                "step1": "下载 MLCompete Companion 应用",
+                "step2": "启动应用并登录",
+                "step3": "在应用中选择本竞赛",
+                "refresh": "检查连接",
+                "checking": "检查中...",
+                "download": "下载应用"
+            }
+        },
+        "connectionGate": {
+            "checking": "正在检查 Companion 应用连接...",
+            "retry": "重试",
+            "connected": "Companion 应用已连接",
+            "notConnected": {
+                "title": "需要 Companion 应用",
+                "description": "本竞赛要求运行 MLCompete Companion 应用。请启动应用并登录，以访问竞赛内容。",
+                "steps": {
+                    "title": "继续操作的步骤：",
+                    "step1": "下载并安装 MLCompete Companion 应用",
+                    "step2": "启动应用并使用您的账户登录",
+                    "step3": "在应用中选择本竞赛"
+                },
+                "checkAgain": "检查连接",
+                "download": "下载应用",
+                "startSetup": "开始设置"
+            },
+            "interrupted": {
+                "title": "连接已中断",
+                "description": "与您的 Companion 应用的连接已丢失。请确保应用正在运行，以免被取消资格。",
+                "lastSeen": "上次心跳：{seconds} 秒前",
+                "checkNow": "立即检查"
+            }
+        },
+        "onboardingGate": {
+            "title": "需要设置安全浏览器",
+            "sebTitle": "Safe Exam Browser 设置",
+            "description": "完成以下步骤以加入 {competitionName}。",
+            "sebDescription": "本竞赛要求使用 Safe Exam Browser（SEB）——一款在考试期间阻止访问其他应用的安全浏览器。请按照以下步骤开始。",
+            "setupOnlyTitle": "完成安全浏览器设置",
+            "setupOnlyDescription": "您已被添加到 {competitionName}。请完成以下步骤，设置 Safe Exam Browser 并访问竞赛题目。",
+            "cancelButton": "取消",
+            "loading": "正在检查设置状态...",
+            "errorLoading": "无法检查您的设置状态，请重试。",
+            "retry": "重试",
+            "stepIndicator": {
+                "ariaLabel": "设置进度",
+                "stepComplete": "{step} - 已完成",
+                "stepActive": "{step} - 当前步骤",
+                "stepPending": "{step} - 待完成"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "下载 Safe Exam Browser",
+                    "description": "Safe Exam Browser（SEB）是一款用于在线考试的免费安全浏览器。请下载并安装到您的设备上。",
+                    "downloadFor": "下载 {platform} 版",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11（64 位）",
+                        "macos": "macOS 11 Big Sur 或更高版本",
+                        "ios": "iOS/iPadOS 12 或更高版本"
+                    },
+                    "noLinux": "Safe Exam Browser 不支持 Linux。请使用 Windows、macOS 或 iOS 设备参加。",
+                    "confirmButton": "我已安装 SEB",
+                    "learnMore": "了解更多关于 Safe Exam Browser 的信息"
+                },
+                "install": {
+                    "title": "安装并启动",
+                    "description": "在您的设备上安装 Safe Exam Browser，并确保它能正常启动。",
+                    "confirmButton": "我已安装并启动 SEB",
+                    "step1": "打开下载的安装文件",
+                    "step2": "按照屏幕上的说明完成安装",
+                    "step3": "启动一次 Safe Exam Browser，确认其可以正常运行"
+                },
+                "sebConfig": {
+                    "title": "下载竞赛配置",
+                    "description": "下载用于将 Safe Exam Browser 连接到本竞赛的配置文件。",
+                    "downloadButton": "下载 SEB 配置文件",
+                    "instructions": "下载后，双击该 .seb 文件。系统将自动以本竞赛的正确设置打开 Safe Exam Browser。",
+                    "confirmButton": "我已打开配置文件"
+                },
+                "consent": {
+                    "title": "同意并加入",
+                    "description": "查看考试条件并确认加入竞赛。",
+                    "sebWarningTitle": "重要——请仔细阅读",
+                    "sebWarning1": "开始后，Safe Exam Browser 会将您的屏幕锁定在竞赛页面，您将无法切换到其他应用。",
+                    "sebWarning2": "在竞赛期间关闭或退出 Safe Exam Browser 将导致自动取消资格。",
+                    "sebWarning3": "开始前，请确保您的网络连接稳定。",
+                    "sebCheckboxLabel": "我理解在竞赛期间退出 Safe Exam Browser 将导致我被取消资格，并同意在这些条件下参赛",
+                    "privacyLink": "查看隐私政策",
+                    "joinButton": "加入竞赛",
+                    "joining": "正在加入...",
+                    "completeSetupButton": "完成设置",
+                    "completing": "正在完成..."
+                }
+            },
+            "errors": {
+                "consentRequired": "您必须同意考试条件才能继续。",
+                "joinFailed": "加入竞赛失败，请重试。"
+            }
+        },
+        "problemAccessGate": {
+            "checking": "正在检查反作弊状态...",
+            "onboardingRequired": {
+                "title": "需要完成反作弊设置",
+                "description": "您必须先完成反作弊设置，才能访问 {competitionName} 中的题目。",
+                "startButton": "开始设置"
+            },
+            "connectionLost": {
+                "title": "连接已丢失",
+                "description": "与您的 Companion 应用的连接已丢失。请确保应用正在运行，以免被取消资格。",
+                "lastSeen": "上次心跳：{seconds} 秒前",
+                "reconnect": "检查连接"
+            }
+        },
+        "setupRequired": {
+            "title": "需要完成设置",
+            "description": "您已被添加到本竞赛，但需要先完成反作弊设置才能访问题目。",
+            "completeSetup": "完成设置"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "需要 SEB",
+            "ariaLabel": "本竞赛要求使用 Safe Exam Browser",
+            "tooltipTitle": "需要 Safe Exam Browser",
+            "tooltipDescription": "您必须使用 Safe Exam Browser 参加本竞赛。"
+        },
+        "download": {
+            "title": "需要 Safe Exam Browser",
+            "description": "本竞赛要求使用 Safe Exam Browser（SEB）以确保安全参赛。",
+            "whatIsSeb": "SEB 是一款安全浏览器，可在竞赛期间阻止访问其他应用。",
+            "downloadConfig": "下载 SEB 配置",
+            "downloadConfigDescription": "下载此文件并用 SEB 打开，即可开始竞赛。",
+            "installers": {
+                "title": "安装 Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "如何参赛",
+                "step1": "安装适用于您平台的 Safe Exam Browser",
+                "step2": "下载下方的竞赛配置文件",
+                "step3": "打开 .seb 文件，以全屏锁定（kiosk）模式启动 SEB",
+                "step4": "登录并完成竞赛"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "网络限制",
+        "description": "加入 {competitionName} 将在您的设备上启用网络限制：",
+        "restrictions": {
+            "title": "受限的网络访问",
+            "description": "您的网络访问将仅限于白名单中的网站。这可以防止访问未经授权的资源，从而确保公平竞争。"
+        },
+        "blockedCategories": {
+            "title": "被屏蔽的网站类别",
+            "item1": "社交媒体和即时通讯平台",
+            "item2": "AI 助手和代码生成工具",
+            "item3": "所有其他不在白名单中的网站"
+        },
+        "automaticRemoval": {
+            "title": "自动解除",
+            "description": "竞赛结束或您退出竞赛时，这些限制将自动解除，您的正常网络访问将会恢复。"
+        },
+        "cancel": "取消",
+        "acceptAndJoin": "接受并加入"
+    },
+    "problemProposals": {
+        "eyebrow": "出题工坊",
+        "title": "将好想法变成下一道挑战题",
+        "description": "构建完整的题目提案，在隔离的验证运行中测试其评测器，然后将一份待审核的完整材料包发送给平台团队。",
+        "newProposal": "新建题目提案",
+        "evaluatorGuide": "评测器指南",
+        "untitled": "未命名题目",
+        "noSummary": "添加简短摘要来说明这道挑战。",
+        "updated": "更新于 {date}",
+        "stats": {
+            "total": "总计",
+            "inReview": "审核中",
+            "needsWork": "需要修改"
+        },
+        "safety": {
+            "title": "在管理员批准前保持私密",
+            "description": "标准答案、评测器代码和验证提交仅限审核人员访问。批准后会将题目草稿导入管理面板，但绝不会自动发布。"
+        },
+        "library": {
+            "title": "您的提案",
+            "description": "继续编辑草稿、运行验证或回复审核人员的反馈。"
+        },
+        "empty": {
+            "title": "您的第一道题目可以从这里开始",
+            "description": "将想法、题面、文件、评测器和评分模型整合在一起。在一切准备就绪之前，您可以先保存私密草稿。",
+            "action": "开始提案"
+        },
+        "readiness": {
+            "label": "提案就绪程度"
+        },
+        "difficulty": {
+            "EASY": "简单",
+            "MEDIUM": "中等",
+            "HARD": "困难"
+        },
+        "status": {
+            "DRAFT": "草稿",
+            "PENDING": "审核中",
+            "CHANGES_REQUESTED": "需要修改",
+            "APPROVED": "已采纳 · 等待发布",
+            "REJECTED": "未批准"
+        },
+        "pagination": {
+            "label": "题目提案分页",
+            "previous": "上一页",
+            "next": "下一页",
+            "page": "第 {page} 页，共 {pages} 页"
+        },
+        "access": {
+            "title": "此账户无法使用题目提案功能",
+            "description": "您的账户暂时无法访问参与者提案工作区。"
+        },
+        "error": {
+            "title": "无法加载您的题目提案",
+            "description": "提案工作区暂时不可用，请重试。",
+            "retry": "重试"
+        },
+        "steps": {
+            "label": "题目提案步骤",
+            "idea": {
+                "short": "想法",
+                "title": "定义挑战",
+                "description": "用最简洁准确的方式向审核人员说明参与者将学到什么、需要产出什么。"
+            },
+            "statement": {
+                "short": "题面",
+                "title": "撰写面向参与者的题面",
+                "description": "说明任务、数据、预期输出、约束条件和示例。支持 Markdown、表格、公式和代码块。"
+            },
+            "files": {
+                "short": "文件",
+                "title": "整理审核材料包",
+                "description": "每个文件都有固定的用途和可见性。私密的评测资源绝不会向参与者公开。"
+            },
+            "evaluator": {
+                "short": "评测器",
+                "title": "验证评测器接口规范",
+                "description": "在请管理员审核之前，先用您的示例提交和标准答案运行评测器。"
+            },
+            "scoring": {
+                "short": "评分",
+                "title": "让评分易于理解",
+                "description": "为每个子任务和指标命名，名称应与参与者在评测结果中看到的完全一致。"
+            },
+            "review": {
+                "short": "审核",
+                "title": "发送一份完整、安全的材料包",
+                "description": "解决所有就绪检查项，为审核人员补充有用的背景信息，然后提交当前版本。"
+            }
+        },
+        "editor": {
+            "back": "返回我的提案",
+            "newEyebrow": "新题目草稿",
+            "editEyebrow": "正在编辑题目提案",
+            "saving": "保存中...",
+            "autosavePending": "等待自动保存",
+            "savedLocally": "已在本地恢复",
+            "saved": "所有更改均已保存",
+            "save": "保存草稿",
+            "previous": "上一步",
+            "next": "保存并继续",
+            "submit": "提交审核",
+            "resubmit": "重新提交修改",
+            "cancelReview": "取消审核",
+            "inReview": "审核进行中",
+            "approved": "已采纳 · 等待发布",
+            "reviewLockedTitle": "审核人员正在检查此版本。",
+            "reviewLockedDescription": "提案在队列中时为只读状态。如需再次编辑，请取消审核。"
+        },
+        "fields": {
+            "title": {
+                "label": "题目标题",
+                "placeholder": "一个令人难忘且准确的挑战标题"
+            },
+            "summary": {
+                "label": "简短摘要",
+                "placeholder": "参与者需要构建什么？这道挑战有什么价值？",
+                "help": "这将作为题库中便于快速浏览的简介。"
+            },
+            "difficulty": {
+                "label": "预期难度"
+            },
+            "evaluationType": {
+                "label": "提交格式",
+                "help": "选择评测器从参与者处接收的格式。"
+            },
+            "statement": {
+                "label": "题面",
+                "placeholder": "先说明目标，然后描述数据、输出、约束条件和示例...",
+                "help": "题面应自成一体。可选的下载附件在“文件”中管理；切勿在此粘贴临时上传或下载 URL。",
+                "characters": "{count} 个字符"
+            },
+            "author": {
+                "title": "公开作者署名",
+                "help": "提案获批后，将完全按照此名字和姓氏格式显示。您可以署名题目的原作者。",
+                "firstName": "名字",
+                "lastName": "姓氏",
+                "noEmail": "作者姓名会公开显示。请使用姓名，而不是电子邮件地址。"
+            },
+            "categories": {
+                "label": "类别",
+                "help": "选择有助于参与者发现此题目的主题。最多可选择 20 个。"
+            },
+            "metricPreference": {
+                "label": "排名偏好",
+                "help": "此设置决定指标值相同或相互竞争时在排行榜上的排序方式。"
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "指标越高越好",
+            "SMALLER_IS_BETTER": "指标越低越好",
+            "FASTER_SUBMISSION_IS_BETTER": "同分时提交较早者优先"
+        },
+        "files": {
+            "privacyNotice": "标记为仅限审核人员的文件将通过私密的限时访问方式提供。请勿在任何上传内容中包含密码、访问令牌、个人数据或第三方机密信息。",
+            "reviewersOnly": "仅限审核人员",
+            "publicAfterApproval": "批准后公开",
+            "maxSize": "最大 {size}",
+            "choose": "选择文件",
+            "uploading": "正在准备安全上传...",
+            "hashing": "正在检查文件 {percent}%",
+            "missing": "尚未上传文件。",
+            "tooLarge": "此文件超过 {size} 的限制。",
+            "open": "打开 {name}",
+            "delete": "删除 {name}",
+            "statementImages": "支持文件仅作为可下载附件。切勿将其临时上传或下载 URL 粘贴到题面中。",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "参与者数据集",
+                    "description": "题目发布后参与者获得的数据集或入门压缩包。"
+                },
+                "GROUND_TRUTH": {
+                    "title": "标准答案",
+                    "description": "评测器使用的私密预期值。可上传 CSV、TXT、JSON 或 ZIP，与参与者的提交格式无关。"
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "自定义评测器",
+                    "description": "实现当前评测器接口规范的 Python 文件。"
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "示例提交",
+                    "description": "一个私密的验证示例，必须符合所选的提交格式。审核结束后会自动删除，且绝不会发布。"
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Colab 基线代码",
+                    "description": "一个 Python 文件 solution.py，其中包含 main(dataset_path, output_path) 函数，用于训练一个简单模型并写出提交文件（例如 submission.csv）。获批后，它将成为每位参与者 Colab 笔记本中的入门代码。"
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "参考提交（可选）",
+                    "description": "可选的私密已知正确输出，为审核人员提供另一种验证分数和评测器行为的方式。"
+                },
+                "SUPPORTING_FILE": {
+                    "title": "支持文件",
+                    "description": "可选的可下载图表、文档、许可证或其他附件。它们不会自动嵌入题面。"
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "当前接口规范在隔离的工作区中运行，实际运行时间上限为 {seconds} 秒。",
+            "openGuide": "打开完整指南",
+            "validationTitle": "评测器验证",
+            "validationDescription": "平台会检查导入、文件兼容性、返回值、子任务、时间限制，并进行一次参考运行，整个过程不会发布任何资源。",
+            "run": "运行验证",
+            "retry": "重新验证",
+            "running": "验证运行中",
+            "staleGuidance": "此请求已超过验证时间限制，或已与保存的文件不再匹配。请开始新的验证运行。",
+            "requiredFiles": "运行所需文件",
+            "addFiles": "前往文件"
+        },
+        "validationStatus": {
+            "NOT_RUN": "尚未验证",
+            "QUEUED": "排队中",
+            "RUNNING": "运行中",
+            "PASSED": "验证通过",
+            "FAILED": "验证失败",
+            "STALE": "验证已过期"
+        },
+        "scoring": {
+            "subtasksTitle": "子任务与指标",
+            "subtasksDescription": "函数名称仍为 subtask1、subtask2 等。这些标签用于说明它们的结果。",
+            "addSubtask": "添加子任务",
+            "defaultSubtask": "子任务 {number}",
+            "name": "子任务名称",
+            "metric": "指标标签",
+            "metricPlaceholder": "准确率、MAE、F1...",
+            "removeSubtask": "移除子任务 {number}"
+        },
+        "review": {
+            "feedbackTitle": "审核人员反馈",
+            "cancelChangesTitle": "关闭此审核申请？",
+            "cancelChangesDescription": "此操作会保留您的提案和文件，将其恢复为普通草稿，并从当前审核队列中移除。",
+            "cancelChangesAction": "取消审核申请",
+            "checklistTitle": "就绪检查清单",
+            "complete": "已完成",
+            "incomplete": "未完成",
+            "status": "当前就绪状态",
+            "ready": "此版本可以提交。",
+            "notReady": "请先完成剩余步骤再提交。",
+            "noteLabel": "给审核人员的说明（可选）",
+            "notePlaceholder": "说明特殊的文件格式、评测器的设计决策，或审核人员需要仔细测试的任何内容...",
+            "noteHelp": "请勿粘贴凭据或私密链接。审核人员已获得私密资源的受控访问权限。",
+            "deleteDraftTitle": "删除此未使用的草稿",
+            "deleteDraftDescription": "仅在提案从未提交过时可用。草稿及其上传的文件将无法恢复。",
+            "deleteDraftAction": "删除草稿",
+            "deleteConfirmTitle": "永久删除此题目草稿？",
+            "deleteConfirmDescription": "此操作会移除提案，并安排安全删除所有已上传的文件。此操作无法撤销。",
+            "deleteConfirmCancel": "保留草稿",
+            "deleteConfirmAction": "永久删除",
+            "acceptedTitle": "已被题库采纳",
+            "publicationPending": "管理员现在会准备一份隐藏的题目草稿。只有在单独的发布步骤完成后，题目才会向参与者开放；您无需执行任何操作。",
+            "checks": {
+                "idea": {
+                    "title": "想法清晰",
+                    "description": "标题和摘要说明了参与者的任务。"
+                },
+                "statement": {
+                    "title": "题面完整",
+                    "description": "面向参与者的说明足够详细，足以完成该任务。"
+                },
+                "files": {
+                    "title": "必需文件",
+                    "description": "数据集、标准答案、评测器和示例提交均已提供。参考提交为可选项。"
+                },
+                "evaluator": {
+                    "title": "当前验证",
+                    "description": "最新保存的版本已通过隔离环境中的评测器验证。"
+                },
+                "scoring": {
+                    "title": "评分标签",
+                    "description": "每个子任务都有可见的名称和指标。"
+                }
+            }
+        },
+        "validation": {
+            "title": "请添加至少 3 个字符的标题。",
+            "summary": "请添加至少 20 个字符的简短摘要。",
+            "statement": "题面至少需要 80 个字符。",
+            "authorFirstName": "请添加作者的名字。",
+            "authorLastName": "请添加作者的姓氏。",
+            "notReady": "提交此版本前，请完成所有就绪检查。"
+        },
+        "errors": {
+            "save": "无法保存题目草稿。",
+            "upload": "无法上传文件。",
+            "deleteAsset": "无法移除文件。",
+            "deleteProposal": "无法删除题目草稿。",
+            "validation": "无法启动评测器验证。",
+            "action": "无法更新审核申请。",
+            "editorParse": "可视化编辑器无法读取此 Markdown 的部分内容。请切换到 Markdown 模式进行修正，源内容不会丢失。",
+            "conflict": "已存在更新的提案版本。请先重新加载再继续，以免覆盖任何工作。",
+            "forbidden": "您已无权编辑此提案。",
+            "pendingLimit": "您等待审核的提案数量已达上限。请等待审核结果，或取消其中一个申请。",
+            "reload": "重新加载最新版本"
+        },
+        "toasts": {
+            "saved": "题目草稿已保存",
+            "fileUploaded": "文件已安全上传",
+            "validationStarted": "评测器验证已开始",
+            "submitted": "提案已提交审核",
+            "cancelled": "审核申请已取消",
+            "deleted": "题目草稿已删除"
+        },
+        "guide": {
+            "back": "返回题目提案",
+            "eyebrow": "评测器接口规范 v{version}",
+            "title": "编写值得审核人员信赖的评测器",
+            "description": "请遵循已发布的函数接口规范，并采用最简洁、结果确定的实现。验证运行会在与审核时相同的受限环境中检查兼容性。",
+            "contract": {
+                "title": "必需的 Python 接口规范",
+                "hash": "接口规范指纹",
+                "entrypoint": "主入口函数",
+                "returns": "返回值",
+                "subtasks": "可选子任务",
+                "routing": "手动路由标志",
+                "signatures": "所有支持的输入组合",
+                "signatureCase": "{number}. 提交：{submission}；标准答案：{groundTruth}",
+                "inputKind": {
+                    "TABULAR": "CSV、TXT、JSON、NPY 或 NPZ 格式的 DataFrame",
+                    "ZIP": "解压后的 ZIP 目录"
+                }
+            },
+            "template": {
+                "title": "入门模板",
+                "copy": "复制模板",
+                "copied": "已复制"
+            },
+            "files": {
+                "title": "构建可复现的测试包",
+                "optional": "可选",
+                "localTest": "本地测试命令",
+                "dataset": {
+                    "title": "参与者数据集",
+                    "description": "上传参与者解题所需的、完全一致的公开数据集或入门压缩包。"
+                },
+                "evaluator": {
+                    "title": "评测器脚本",
+                    "description": "提供 evaluator.py，采用四种受支持的函数签名之一，并返回规定的四值结构。"
+                },
+                "groundTruth": {
+                    "title": "标准答案",
+                    "description": "使用具有代表性的私密数据行，其列和类型须与评测器的预期完全一致。"
+                },
+                "sample": {
+                    "title": "示例提交",
+                    "description": "提供一个私密的、已知正确的测试提交用于验证。审核结束后会自动删除，且绝不会发布。"
+                },
+                "reference": {
+                    "title": "参考提交",
+                    "description": "可选择再附上一个私密的、已知正确的输出，且您能解释其分数。审核结束后会自动删除。"
+                }
+            },
+            "security": {
+                "title": "评测器是代码，不是存放机密的地方",
+                "description": "验证运行时无法访问外部网络，并受到严格的资源限制。请确保评测结果确定，且只使用所提供的 DataFrame 和工作区。"
+            },
+            "limits": {
+                "title": "运行限制",
+                "timeout": "实际运行时间",
+                "seconds": "{count} 秒",
+                "script": "评测器文件"
+            },
+            "libraries": {
+                "title": "可用的库"
+            },
+            "formats": {
+                "title": "支持的数据格式"
+            },
+            "start": "开始题目提案"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "与 {organizer} 共享额外的账户和报名信息",
+        "thirdPartyExplanation": "{organizer} 是本竞赛独立的第三方组织者。如果您选择同意，当您的账户或竞赛报名信息中存在以下信息时，MLCompete 会将其提供给组织者，仅供其核实和管理您在本竞赛中的参赛情况：",
+        "fields": {
+            "email": "电子邮件地址",
+            "name": "名字和姓氏",
+            "grade": "年级",
+            "institution": "机构"
+        },
+        "publicIdentityNotice": "无论如何选择，组织者都能看到您的公开显示名称、用户名和参赛状态。此选项仅控制上面列出的额外信息。",
+        "optionalAndReversible": "此项为可选，不影响加入竞赛，您之后也可以更改。关闭共享后，MLCompete 今后将不再向组织者显示这些额外信息，但无法撤销已经发生的访问。如果当地法律要求由父母或监护人授权此选择，请在同意前先征得他们的许可。",
+        "explicitConsent": "我明确同意 MLCompete 向 {organizer} 提供这些额外的账户和报名信息。",
+        "settings": {
+            "title": "与组织者共享数据",
+            "controlLabel": "共享信息",
+            "shared": "已开启共享",
+            "notShared": "未共享",
+            "saving": "保存中…",
+            "error": "无法保存您的选择，设置未作更改。"
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "举办竞赛",
+            "title": "与您的社区一起举办竞赛",
+            "description": "在一个工作区中申请免费托管、准备经过审核的题目并管理参与者。",
+            "newRequest": "申请免费托管",
+            "participants": "参与者",
+            "noDescription": "尚无简短描述。",
+            "updated": "更新于 {date}",
+            "managed": {
+                "title": "您管理的竞赛",
+                "description": "已获批准的竞赛，您可以在其中管理详情、题目、邀请和参与者。",
+                "emptyTitle": "尚无您管理的竞赛",
+                "emptyDescription": "获批的托管申请将显示在这里。"
+            },
+            "requests": {
+                "title": "托管申请",
+                "description": "草稿以及 MLCompete 团队正在审核的申请。",
+                "emptyTitle": "您尚未申请举办竞赛",
+                "emptyDescription": "描述赛事及其日程安排。在 MLCompete 上托管竞赛完全免费。"
+            }
+        },
+        "pagination": {
+            "label": "{section}分页",
+            "page": "第 {page} 页，共 {pages} 页",
+            "previous": "上一页",
+            "next": "下一页"
+        },
+        "status": {
+            "DRAFT": "草稿",
+            "PENDING": "审核中",
+            "CHANGES_REQUESTED": "需要修改",
+            "APPROVED": "已批准",
+            "REJECTED": "未批准",
+            "CANCELLED": "已取消"
+        },
+        "lifecycle": {
+            "UPCOMING": "即将开始",
+            "ONGOING": "进行中",
+            "ENDED": "已结束"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "先申请竞赛",
+                "short": "获批后再添加题目",
+                "description": "现在申请竞赛。获批后，在组织者工作区中逐一提交题目进行审核。"
+            },
+            "WITH_PROBLEMS": {
+                "title": "竞赛与题目",
+                "short": "竞赛与题目一并提交",
+                "description": "在发送申请前，准备好竞赛以及至少一道完整的题目提案。"
+            }
+        },
+        "requestEditor": {
+            "back": "返回我的竞赛",
+            "newEyebrow": "新的托管申请",
+            "editEyebrow": "托管申请",
+            "untitled": "未命名竞赛",
+            "feedback": "审核人员反馈",
+            "format": {
+                "title": "选择开始方式",
+                "description": "您可以只申请竞赛，也可以从一开始就附上经过审核的题目提案。"
+            },
+            "details": {
+                "title": "竞赛详情"
+            },
+            "settings": {
+                "title": "日程与设置"
+            },
+            "problems": {
+                "title": "题目",
+                "withProblems": "在发送此托管申请之前，必须至少提交一道关联题目进行审核。",
+                "later": "此申请获批后，请在竞赛工作区中添加并提交题目。",
+                "add": "添加题目",
+                "untitled": "未命名题目",
+                "empty": "尚未关联任何题目提案。"
+            },
+            "readiness": {
+                "title": "准备好审核",
+                "identity": "名称和摘要",
+                "schedule": "未来的日程，不超过 180 天",
+                "details": "描述和规则",
+                "problem": "一道已提交的题目"
+            }
+        },
+        "fields": {
+            "name": "竞赛名称",
+            "shortDescription": "简短描述",
+            "description": "完整描述",
+            "rules": "规则",
+            "startTime": "开始时间",
+            "endTime": "结束时间",
+            "competitionType": "计分模式",
+            "access": "访问方式",
+            "selectionLimit": "每道题选定的提交数",
+            "commentsEnabled": "启用讨论",
+            "commentsEnabledHelp": "参与者可以使用竞赛讨论功能。",
+            "allowPublicQuestions": "允许公开提问",
+            "allowPublicQuestionsHelp": "获批准的问题可能对所有参与者可见。"
+        },
+        "competitionType": {
+            "CLASSIC": "经典模式，最终分数在结束前隐藏",
+            "CASUAL": "休闲模式，最终分数立即可见"
+        },
+        "access": {
+            "PRIVATE": "仅限受邀者",
+            "PUBLIC": "可公开发现"
+        },
+        "actions": {
+            "save": "保存草稿",
+            "saveChanges": "保存更改",
+            "cancelReview": "取消审核",
+            "manageCompetition": "管理竞赛",
+            "resubmit": "重新提交修改",
+            "submit": "提交审核",
+            "createDraft": "创建草稿",
+            "delete": "删除草稿"
+        },
+        "deleteDialog": {
+            "title": "删除此托管申请？",
+            "description": "草稿将被永久删除，此操作无法撤销。",
+            "cancel": "保留草稿",
+            "confirm": "删除"
+        },
+        "validation": {
+            "name": "请输入至少 3 个字符的竞赛名称。",
+            "schedule": "请选择竞赛开始和结束的日期与时间。",
+            "problemRequired": "请先提交至少一道关联的题目提案。",
+            "notReady": "审核前请先填写必需的竞赛详情。"
+        },
+        "toasts": {
+            "saved": "托管申请已保存",
+            "cancelled": "审核已取消",
+            "submitted": "托管申请已提交",
+            "deleted": "草稿已删除",
+            "competitionSaved": "竞赛已更新"
+        },
+        "errors": {
+            "conflict": "此页面已过期。请先重新加载再进行其他更改。",
+            "save": "无法保存托管申请。",
+            "action": "无法更新审核申请。",
+            "delete": "无法删除草稿。",
+            "hasLibraryImports": "本场比赛包含从题库导入的题目，此类比赛必须保持私密。在比赛开始前，您可以在“题目”页面中移除导入的题目，然后再将其设为公开。"
+        },
+        "clone": {
+            "action": "克隆",
+            "dialogTitle": "克隆“{name}”？",
+            "dialogDescription": "副本会保留文本和设置，但不包括开始和结束日期、题目或参与者。副本是一份新的草稿申请：在托管之前需要重新审核。",
+            "confirm": "克隆",
+            "cancel": "取消",
+            "created": "副本已创建为草稿。请选择比赛日期。",
+            "errors": {
+                "limit": "您的托管申请数量已达上限。请删除不再需要的草稿，或稍后重试。",
+                "generic": "无法创建副本，请重试。"
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}：撰写与预览",
+            "write": "撰写",
+            "preview": "预览",
+            "hint": "使用 Markdown 设置文本格式：标题（#）、列表（-）、**粗体文本**、链接、表格、代码块，以及写在 $…$ 之间的 LaTeX 公式。脚本和样式会被移除。",
+            "loading": "正在生成预览…",
+            "empty": "您还没有写任何可预览的内容。",
+            "blank": "此文本中没有剩余可显示的内容。",
+            "tooLong": "预览最多支持 {max, number} 个字符，而该文本有 {count, number} 个字符。文本仍可保存。",
+            "retry": "重试",
+            "errors": {
+                "limit": "您在短时间内请求预览的次数过多。请等待一分钟后重试。",
+                "generic": "无法生成预览，请重试。"
+            }
+        },
+        "library": {
+            "title": "题库中的题目",
+            "description": "将公开的练习题添加到您的比赛中。每次导入都是一份副本：参与者在比赛中解答副本，题库中的原题保持不变。",
+            "privateNote": "包含导入题目的比赛必须保持私密：只要其中有导入的题目，就不能设为公开。",
+            "retry": "重试",
+            "unavailable": {
+                "title": "本场比赛无法导入题目",
+                "general": "只有尚未开始的私密比赛才能从题库导入题目。",
+                "public": "本场比赛是公开的。",
+                "started": "本场比赛已经开始。",
+                "notApproved": "本场比赛的托管尚未获批。"
+            },
+            "imported": {
+                "title": "已导入本场比赛",
+                "count": "{count} / {limit}",
+                "empty": "您尚未从题库导入任何题目。",
+                "importedAt": "导入于 {date}",
+                "remove": "移除",
+                "removeLabel": "移除题目 {title}",
+                "loadError": "无法加载已导入的题目。"
+            },
+            "remove": {
+                "title": "从比赛中移除“{title}”？",
+                "description": "您比赛中的副本将被删除。题库中的原题保持不变，在比赛开始前您可以再次导入。",
+                "confirm": "移除",
+                "cancel": "保留题目"
+            },
+            "search": {
+                "title": "搜索题库",
+                "label": "题目标题",
+                "placeholder": "例如：分类",
+                "submit": "搜索",
+                "loading": "正在搜索题库…",
+                "results": "{count, plural, =0 {未找到题目} other {找到 # 道题目}}",
+                "empty": "没有符合搜索条件的公开题目。",
+                "error": "无法加载题库。",
+                "import": "导入",
+                "importLabel": "导入题目 {title}",
+                "alreadyImported": "已导入",
+                "alreadyImportedLabel": "已导入：{title}",
+                "opensInNewTab": "（在新标签页中打开）"
+            },
+            "toasts": {
+                "imported": "题目已导入比赛",
+                "removed": "题目已从比赛中移除"
+            },
+            "errors": {
+                "notAllowed": "已无法导入：比赛必须是私密的、已获批准且尚未开始。",
+                "duplicate": "此题目已导入本场比赛。",
+                "limit": "您已达到每场比赛最多 {limit, plural, other {# 道导入题目}}的上限。",
+                "notFound": "此题目在题库中已不可用。",
+                "import": "无法导入题目，请重试。",
+                "removeNotAllowed": "此题目已无法移除：导入的题目只能在比赛开始前移除。",
+                "remove": "无法移除题目，请重试。"
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "草稿",
+            "PENDING": "审核中",
+            "CHANGES_REQUESTED": "需要修改",
+            "APPROVED": "已批准",
+            "REJECTED": "未批准"
+        },
+        "problemDifficulty": {
+            "EASY": "简单",
+            "MEDIUM": "中等",
+            "HARD": "困难"
+        },
+        "problemEditor": {
+            "back": "返回 {competition}",
+            "scopeLabel": "竞赛题目",
+            "scopeDescription": "此提案属于 {competition}。它与所有公开题目提案一样，需要经过相同的技术验证和审核。",
+            "submit": "提交题目审核",
+            "approvedTitle": "题目已获批准",
+            "approvedDescription": "已审核的题目已关联到 {competition}，并将按照竞赛日程开放。"
+        },
+        "publicCta": {
+            "title": "想举办自己的竞赛吗？",
+            "description": "托管完全免费。提议赛事、提交经过审核的题目，并在组织者工作区中邀请参与者。",
+            "action": "免费举办竞赛"
+        },
+        "organizer": {
+            "back": "返回我的竞赛",
+            "publicPage": "打开参与者页面",
+            "eyebrow": "组织者工作区",
+            "stats": {
+                "status": "状态",
+                "problems": "题目",
+                "participants": "参与者"
+            },
+            "tabs": {
+                "label": "竞赛管理",
+                "overview": "概览",
+                "details": "详情",
+                "problems": "题目",
+                "participants": "参与者"
+            },
+            "overview": {
+                "title": "竞赛概览",
+                "noDescription": "添加简短描述，让参与者一眼就能了解这项赛事。",
+                "starts": "开始",
+                "ends": "结束",
+                "access": "形式",
+                "attention": "速览",
+                "pendingInvites": "待处理的邀请",
+                "problemProposals": "题目提案",
+                "nextTitle": "后续操作",
+                "actions": {
+                    "inviteTitle": "邀请参与者",
+                    "inviteDescription": "查找平台用户，或通过电子邮件发送安全邀请。",
+                    "problemTitle": "提交题目",
+                    "problemDescription": "构建数据集和评测器，然后将题目提交审核。",
+                    "detailsTitle": "检查竞赛详情",
+                    "detailsDescription": "确保日程、规则和可见性准确无误。"
+                }
+            },
+            "details": {
+                "title": "竞赛详情",
+                "description": "管理面向参与者的内容，以及当前可以安全更改的设置。",
+                "permissionTitle": "组织者控制项",
+                "permissionDescription": "可编辑的字段取决于竞赛当前所处的阶段。所有更改都受版本检查保护。",
+                "locked": "在竞赛的当前阶段，这些设置已无法更改。"
+            },
+            "problems": {
+                "title": "竞赛题目",
+                "description": "每道题目都会与本竞赛保持关联，并需通过技术验证和编辑审核。",
+                "add": "添加题目",
+                "emptyTitle": "尚无题目",
+                "emptyDescription": "开始一个提案，附上其公开数据集、评测器、标准答案和示例提交。"
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "邀请参与者",
+                "description": "邀请现有的 MLCompete 用户（不会暴露其私密账户数据），或向电子邮件地址发送安全链接。",
+                "mode": {
+                    "PLATFORM_USER": "平台用户",
+                    "EMAIL": "电子邮件地址"
+                },
+                "modeLabel": "邀请对象",
+                "searchLabel": "查找用户",
+                "searchPlaceholder": "按用户名或姓名搜索",
+                "clearUser": "清除所选用户",
+                "noUsers": "未找到可邀请的用户。",
+                "emailLabel": "参与者电子邮件",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "收件人可以在接受邀请前登录或创建账户。",
+                "messageLabel": "留言（可选）",
+                "messagePlaceholder": "为参与者补充有用的背景信息。",
+                "send": "发送邀请",
+                "locked": "只有在托管申请获批后，且竞赛仍处于可管理参与者的阶段时，才能发送邀请。"
+            },
+            "pending": {
+                "title": "邀请",
+                "description": "查看所有邀请并管理仍在等待中的邀请。安全链接将在七天后失效。",
+                "empty": "尚无邀请。",
+                "resend": "重新发送",
+                "retryEmail": "重试发送邮件",
+                "revoke": "撤销",
+                "deliveryLabel": "邮件投递",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "邮件排队中",
+                    "SENT": "邮件已发送",
+                    "FAILED": "邮件投递失败"
+                },
+                "status": {
+                    "PENDING": "待处理",
+                    "ACCEPTED": "已接受",
+                    "REVOKED": "已撤销",
+                    "EXPIRED": "已过期"
+                }
+            },
+            "list": {
+                "title": "参与者",
+                "count": "{count, plural, other {# 名活跃参与者}}",
+                "empty": "尚无参与者加入。",
+                "external": "参与者账户",
+                "active": "活跃",
+                "removed": "已移除",
+                "removeLabel": "移除 {name}",
+                "profileShared": "已共享资料",
+                "profileNotShared": "未共享资料",
+                "personalFields": {
+                    "name": "姓名",
+                    "email": "电子邮件",
+                    "grade": "年级",
+                    "institution": "机构"
+                }
+            },
+            "remove": {
+                "title": "移除 {name}？",
+                "description": "对方将失去访问本竞赛的权限。",
+                "withSubmissions": "对方将失去访问权限，但其现有的提交和审计记录将被保留。",
+                "cancel": "保留参与者",
+                "confirm": "移除"
+            },
+            "errors": {
+                "conflict": "该参与者或邀请已发生变化。请刷新后重试。",
+                "chooseUser": "请先选择一位平台用户。",
+                "invitesLocked": "在竞赛的当前阶段无法发送邀请。",
+                "email": "请输入有效的电子邮件地址。",
+                "emailDeliveryFailed": "邀请已创建，但邀请邮件无法送达。请在下方的邀请中重试。",
+                "invite": "无法发送邀请。",
+                "resend": "无法重新发送邀请。",
+                "revoke": "无法撤销邀请。",
+                "remove": "无法移除参与者。"
+            },
+            "toasts": {
+                "invited": "邀请已发送",
+                "resent": "邀请已重新发送",
+                "emailQueued": "邀请邮件已加入发送队列",
+                "emailSent": "邀请邮件已发送",
+                "emailFailed": "邀请已创建，但邮件投递失败",
+                "revoked": "邀请已撤销",
+                "removed": "参与者已移除"
+            }
+        },
+        "invitation": {
+            "eyebrow": "竞赛邀请",
+            "title": "您受邀参加竞赛",
+            "description": "接受邀请，使用您的 MLCompete 账户加入本竞赛。",
+            "unavailableTitle": "此邀请不可用",
+            "unavailableDescription": "链接可能已过期、被撤销或已被使用。",
+            "checking": "正在安全地验证邀请…",
+            "retry": "重试",
+            "browseCompetitions": "浏览竞赛",
+            "competition": "竞赛",
+            "organizer": "组织者",
+            "recipient": "收件人",
+            "expires": "到期时间",
+            "status": "状态：{status}",
+            "accept": "接受并加入",
+            "accepting": "正在加入…",
+            "signIn": "登录后接受",
+            "errors": {
+                "unavailable": "此邀请已无法接受。",
+                "generic": "我们无法打开此邀请。"
+            }
+        }
+    },
+    "problemSets": {
+        "title": "题单",
+        "eyebrow": "按主题练习",
+        "eyebrowSet": "题单",
+        "description": "由 ONIA 团队精选的题目，按推荐的解题顺序排列。进度条显示您已获得 100 分的题目数量。",
+        "metaDescription": "为备战 ONIA 精选的机器学习题单：入门题目、ONIA 2026 各阶段、计算机视觉和 NLP。",
+        "allProblems": "所有题目",
+        "problemCount": "{count, plural, other {# 道题目}}",
+        "progress": "已解决 {solved}/{total}",
+        "improvable": "{count} 道可提升",
+        "progressLabel": "{title} 的进度：已解决 {solved}/{total} 道题目",
+        "open": "打开题单",
+        "start": "从第一道题开始",
+        "continue": "继续：{title}",
+        "completed": "您已解决此题单中的所有题目。干得好！",
+        "signInForProgress": "登录后即可查看您在每个题单中解决了多少道题目。",
+        "empty": "尚未发布任何题单。",
+        "errorLoading": "我们无法加载题单。",
+        "errorLoadingSet": "我们无法加载此题单。",
+        "backToSets": "全部题单",
+        "problemsInSet": "此题单中的题目",
+        "noProblemsYet": "此题单还没有公开的题目。",
+        "rowTitle": "题单",
+        "rowDescription": "按主题和 ONIA 阶段分组的题目，附带您的进度。",
+        "viewAll": "全部题单"
+    },
+    "simulation": {
+        "title": "模拟这场竞赛",
+        "description": "在 {duration} 内解答题目，时长与原比赛相同。结束时，您可以看到自己在共 {count, plural, other {# 名参与者}}的最终排行榜上会排在第几名。",
+        "rules": "每道题按您在模拟期间提交中的最佳分数计算。与正式比赛不同，您无需选择计分的提交。您可以随时结束模拟。",
+        "start": "开始模拟",
+        "starting": "正在开始...",
+        "signIn": "登录后开始模拟",
+        "runningElsewhere": "您已有一场正在进行的模拟。请先完成它，再开始新的模拟。",
+        "goToRunning": "前往进行中的模拟",
+        "notYet": "最终结果公布后即可进行模拟。",
+        "runningTitle": "模拟进行中",
+        "timeLeft": "剩余时间",
+        "problemsTitle": "模拟题目",
+        "problem": "题目",
+        "yourScore": "您的分数",
+        "bestOfficial": "比赛中的最高分",
+        "submissions": "提交",
+        "noScore": "–",
+        "finishNow": "立即结束模拟",
+        "finishConfirm": "现在结束吗？此后的提交将不计分。",
+        "keepGoing": "继续模拟",
+        "finishing": "正在结束...",
+        "resultTitle": "模拟结果",
+        "rank": "您将排在第 {rank} 名（共 {total} 名）",
+        "tied": "{count, plural, other {与 # 名参与者并列}}",
+        "betterThan": "超过了 {percent}% 的参与者",
+        "totalScore": "您的分数",
+        "topScore": "最高分",
+        "medianScore": "中位数",
+        "pending": "{count, plural, other {还有 # 个提交正在评测中}}；结果可能会变化。",
+        "tryAgain": "再次模拟",
+        "previousAttempts": "您之前的模拟",
+        "attemptSummary": "{score} 分，第 {rank} 名（共 {total} 名）",
+        "banner": "模拟进行中",
+        "bannerLink": "查看模拟",
+        "timeUp": "时间到。正在计算您的结果...",
+        "error": "我们无法更新模拟，请重试。",
+        "durationHours": "{hours, plural, other {# 小时}}",
+        "durationHoursMinutes": "{hours, plural, other {# 小时}} {minutes} 分钟",
+        "durationMinutes": "{minutes} 分钟"
+    },
+    "skillTags": {
+        "label": "技能",
+        "groups": {
+            "TASK": "任务类型",
+            "DATA": "数据",
+            "TECHNIQUE": "技术",
+            "METRIC": "指标"
+        },
+        "tags": {
+            "CLASSIFICATION": "分类",
+            "REGRESSION": "回归",
+            "CLUSTERING": "聚类",
+            "TABULAR": "表格数据",
+            "COMPUTER_VISION": "计算机视觉",
+            "NLP": "文本（NLP）",
+            "AUDIO": "音频",
+            "TIME_SERIES": "时间序列",
+            "FEATURE_ENGINEERING": "特征工程",
+            "METRIC_ACCURACY": "准确率",
+            "METRIC_F1": "F1、精确率、召回率",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE（绝对误差）",
+            "METRIC_MSE": "MSE、RMSE、R²",
+            "METRIC_CLUSTERING": "ARI、NMI（聚类）",
+            "METRIC_IOU": "IoU、mAP",
+            "METRIC_CORRELATION": "相关性（Spearman、Pearson、MCC）",
+            "METRIC_CUSTOM": "题目专属分数"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "提示",
+            "progress": "已打开 {revealed}/{total}",
+            "hintNumber": "提示 {number}",
+            "open": "打开提示 {number}",
+            "tryFirst": "请先自己尝试。提示需逐条打开。",
+            "oneAtATime": "只有在卡住时才打开下一条。",
+            "allOpen": "您已打开所有提示。",
+            "signInPrompt": "提示需逐条打开，按账户分别记录。",
+            "signIn": "登录后打开",
+            "lockedRound": "比赛结束后才会显示提示。",
+            "lockedSimulation": "在您模拟这场比赛期间，提示将被隐藏。",
+            "error": "无法打开提示，请重试。"
+        },
+        "editorial": {
+            "title": "题解",
+            "lockedAttempt": "在您首次提交此题后，题解才会开放。先尝试，再阅读。",
+            "lockedSignIn": "登录并提交解答即可打开题解。",
+            "lockedSimulation": "在您模拟这场比赛期间，题解将被隐藏。",
+            "lockedRound": "比赛结束后才会显示题解。",
+            "waitingOfficial": "本场比赛的官方题解（附精选解答）正等着您。",
+            "waitingCommunity": "{count, plural, other {有 # 篇社区题解正等着您。}}",
+            "signIn": "登录",
+            "officialTitle": "官方题解 · {competition}"
+        },
+        "next": {
+            "eyebrow": "您已解决此题",
+            "title": "下一题：{title}",
+            "reasonSameTagHarder": "同一主题，难度更进一步。",
+            "reasonPath": "您的 ONIA 学习路线模块中的下一道题：{module}。",
+            "reasonRecommended": "从您尚未解决的题目中为您推荐。",
+            "open": "打开题目"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA 学习路线",
+        "title": "您的 ONIA 备赛之路",
+        "description": "每个模块为期数周：包括 Academia AI 课时、平台题目和一次真实比赛的模拟。周数从您开始时算起，您的进度会被保存。",
+        "errorLoading": "我们无法加载 ONIA 学习路线。",
+        "retry": "重试",
+        "startOption": "第 {week} 周 · 模块 {position}：{title}",
+        "start": {
+            "title": "开始学习路线",
+            "description": "选择从哪里开始。如果您已经掌握 Python，可以跳过前几个模块；周数从今天开始计算。",
+            "choose": "起始位置",
+            "submit": "开始",
+            "move": "调整起点",
+            "error": "无法保存，请重试。",
+            "change": "更改起点",
+            "changeHint": "选择其他起始周会从今天重新开始计算。您已完成的课时和题目仍保持已完成状态。"
+        },
+        "signedOut": {
+            "title": "保存您的进度",
+            "description": "登录后，您随时都能知道自己学到了哪里：平台会记住您的 Academia AI 课时、题目和模拟。",
+            "signIn": "登录"
+        },
+        "week": "第 {week} 周，共 {total} 周",
+        "continue": "从上次中断处继续",
+        "finished": "您已完成整条学习路线。干得好！",
+        "scheduled": "本周：模块 {position}，{title}",
+        "modulesTitle": "模块",
+        "modulesDescription": "{total, plural, other {共 # 周}}，从您的第一个 Python 程序到全国阶段的模拟。",
+        "noModules": "模块即将在这里显示。",
+        "moduleAriaLabel": "模块 {position}：{title}",
+        "weeks": "第 {from}–{to} 周",
+        "youAreHere": "您在这里",
+        "yourWeek": "您的当前周",
+        "status": {
+            "NOT_STARTED": "未开始",
+            "IN_PROGRESS": "进行中",
+            "DONE": "已完成"
+        },
+        "stepsDone": "已完成 {done}/{total} 步",
+        "progressLabel": "{title} 的进度",
+        "next": {
+            "kind": {
+                "LESSON": "Academia AI 课时",
+                "PROBLEM": "题目",
+                "CHECKPOINT": "阶段检测模拟"
+            },
+            "untitled": "下一步",
+            "openLesson": "打开课时",
+            "solveProblem": "解答题目",
+            "simulate": "选择模拟",
+            "opensAcademy": "（在新标签页中打开 Academia AI）"
+        },
+        "library": {
+            "title": "资料库",
+            "description": "原学习计划中的文档：大纲、课程讲义、教程、题解和国家队资料。模块会在有帮助的地方链接到它们。"
+        },
+        "module": {
+            "back": "全部模块",
+            "eyebrow": "模块 {position} · 第 {from}–{to} 周",
+            "startPath": "开始学习路线，查看您所在的位置",
+            "signInForProgress": "登录后即可查看您在此模块中完成的内容。",
+            "lessons": "Academia AI 课时",
+            "lessonsHint": "使用同一账户在 Academia AI 上完成某一课时的练习后，该课时就会被勾选。课时内容为罗马尼亚语。",
+            "done": "已完成",
+            "openLesson": "打开课时",
+            "problems": "题目",
+            "target": "目标：{score, plural, other {# 分}}",
+            "anyScore": "任意大于 0 的分数",
+            "best": "您的最佳成绩：{score}",
+            "openProblem": "打开",
+            "checkpoint": "阶段检测模拟",
+            "checkpointHint": "按照比赛自身的时间限制模拟这场比赛，与正式比赛一样，并查看您会排在第几名。",
+            "checkpointHintChoice": "选择与您年级对应的比赛，按照其时间限制进行模拟，与正式比赛一样。任选其一均可计入。",
+            "duration": "{minutes, plural, =0 {{hours} 小时} other {{hours} 小时 {minutes} 分钟}}",
+            "simulate": "模拟",
+            "readings": "来自资料库",
+            "navigation": "相邻模块",
+            "previous": "上一个模块",
+            "next": "下一个模块"
+        }
+    },
+    "today": {
+        "title": "今日",
+        "subtitle": "您上次学到哪里，以及接下来做什么。",
+        "continue": {
+            "eyebrow": "继续您的题目",
+            "best": "最佳成绩：{score}",
+            "noScore": "尚无分数",
+            "last": "最近一次提交：{score}",
+            "lastEvaluating": "最近一次提交正在评测中",
+            "lastError": "最近一次提交出现错误",
+            "firstEyebrow": "您的第一道题目",
+            "firstTitle": "您的第一个模型",
+            "firstText": "您还没有提交过任何内容。从第 0 题开始：15 分钟就能获得分数。"
+        },
+        "next": {
+            "eyebrow": "下一道题目",
+            "reasonSameTagHarder": "同一主题，难度更进一步",
+            "reasonPath": "来自您的 ONIA 学习路线模块",
+            "reasonRecommended": "为您推荐",
+            "allSolved": "您已解决所有公开题目。太厉害了！"
+        },
+        "path": {
+            "eyebrow": "ONIA 学习路线",
+            "week": "ONIA 学习路线 · 第 {week} 周，共 {total} 周",
+            "module": "模块 {position}：{title}",
+            "title": "您的 ONIA 备赛之路",
+            "nextStep": "下一步：{title}",
+            "untitled": "继续该模块",
+            "finished": "您已完成整条学习路线。",
+            "startTitle": "开启您的 ONIA 备赛之路",
+            "startText": "每周模块，包含课时、题目和比赛模拟。"
+        },
+        "streak": {
+            "eyebrow": "您的连续记录",
+            "none": "暂无进行中的连续记录",
+            "days": "{count, plural, other {连续 # 天}}",
+            "doneToday": "今天的任务已完成。",
+            "atRisk": "今天提交一份解答，以保持您的连续记录。",
+            "start": "今天提交一份解答，开始您的连续记录。",
+            "longest": "{count, plural, other {您的最高纪录：# 天。}}",
+            "weeks": "{count, plural, other {连续 # 周}}",
+            "doneThisWeek": "本周的任务已完成。",
+            "atRiskWeek": "在周日晚上之前提交一份解答，以保持您的连续记录。",
+            "startWeek": "本周提交一份解答，开始您的连续记录。",
+            "longestWeeks": "{count, plural, other {您的最高纪录：# 周。}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "感知机",
+            "NETWORK": "神经网络",
+            "ENSEMBLE": "集成模型",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "奇点"
+        },
+        "title": "等级分",
+        "description": "每场计入等级分的比赛后更新：比赛成绩高于预期时上升，低于预期时下降。",
+        "unrated": "暂无等级分",
+        "unratedHint": "您参加第一场计入等级分的比赛后，您的等级分就会显示。",
+        "unratedHintOther": "参加第一场计入等级分的比赛后，等级分才会显示。",
+        "current": "当前等级分",
+        "peak": "历史最高",
+        "contests": "{count, plural, other {# 场比赛}}",
+        "nextTier": "距离“{tier}”还差 {points} 分。",
+        "topTier": "最高级别。",
+        "chartLabel": "每场比赛后的等级分",
+        "history": "最近的比赛",
+        "place": "第 {rank} 名（共 {fieldSize} 名）",
+        "loadError": "无法加载等级分。",
+        "start": "首场计入等级分的比赛之前"
+    },
+    "siteSwitcher": {
+        "label": "Olimpiada AI 旗下网站",
+        "onia": "ONIA 网站",
+        "practice": "练习",
+        "learn": "学习",
+        "oniaTitle": "ONIA 官方网站",
+        "practiceTitle": "在 MLCompete 上练习",
+        "learnTitle": "在 Academia AI 学习"
+    },
+    "classes": {
+        "eyebrow": "班级",
+        "title": "我的班级",
+        "description": "教师可以跟踪学生的学习情况并布置题单。学生通过老师发送的链接加入班级。",
+        "errorLoading": "我们无法加载您的班级。",
+        "errorLoadingClass": "我们无法加载此班级。",
+        "backToClasses": "我的班级",
+        "teaching": {
+            "title": "您任教的班级",
+            "description": "打开班级即可查看学生的进度、布置作业，并以 CSV 文件下载数据。",
+            "withdrawn": "您的账户已不再具有教师资格，因此无法打开这些班级。班级及其学生仍会保留。"
+        },
+        "create": {
+            "title": "新建班级",
+            "hint": "创建后，请生成加入链接并发送给您的学生。",
+            "name": "班级名称",
+            "namePlaceholder": "例如：10 B 班或 AI 社团",
+            "description": "描述（可选）",
+            "descriptionPlaceholder": "学生会在这里看到什么",
+            "submit": "创建班级",
+            "nameRequired": "请为班级命名。",
+            "tooMany": "您已拥有 30 个班级，已达上限。请删除一个后再创建新班级。",
+            "notApproved": "只有经组织者批准的教师才能创建班级。",
+            "error": "无法创建班级，请重试。"
+        },
+        "learning": {
+            "title": "您作为学生加入的班级",
+            "description": "您的作业和班级排行榜都在这里。",
+            "empty": "您还没有加入任何班级",
+            "emptyHint": "老师会发给您一个链接。打开链接，阅读老师能看到哪些信息，然后加入。"
+        },
+        "becomeTeacher": {
+            "title": "您是教师吗？",
+            "description": "班级由经 ONIA 组织者批准的教师创建。请用您的学校邮箱给我们写信，并附上您的平台用户名："
+        },
+        "card": {
+            "teaching": "由您任教",
+            "teacher": "教师：{name}",
+            "studentsLabel": "学生",
+            "students": "{count, plural, other {# 名学生}}",
+            "assignmentsLabel": "进行中的作业",
+            "openAssignments": "{count, plural, =0 {没有进行中的作业} other {# 项进行中的作业}}",
+            "open": "打开班级",
+            "openDashboard": "打开班级面板"
+        },
+        "detail": {
+            "teacherEyebrow": "您的班级"
+        },
+        "notApproved": {
+            "title": "无法打开此班级",
+            "description": "您的账户已不再具有教师资格。班级及其学生仍会保留。如有误，请写信至 contact@olimpiada-ai.ro。"
+        },
+        "students": {
+            "title": "学生（{count}）",
+            "description": "每名学生一行：活动情况、已解决的题目、ONIA 学习路线和作业。",
+            "scope": "仅统计公开题目。正在进行的比赛和私密竞赛不会显示在这里。您看不到学生的电子邮件地址或其解答代码。",
+            "downloadCsv": "下载 CSV",
+            "downloadError": "无法下载文件。",
+            "caption": "本班学生的进度",
+            "empty": "还没有学生。请在下方生成加入链接并发送给您的班级。",
+            "student": "学生",
+            "lastActivity": "最近活动",
+            "never": "无活动",
+            "submissions": "提交（7 天 / 30 天）",
+            "submissionsValue": "{week} / {month}",
+            "solved": "已解决 / 已尝试",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "赛季积分",
+            "path": "ONIA 学习路线",
+            "pathValue": "第 {week} 周，共 {total} 周 · {done}/{steps} 步",
+            "pathNotStarted": "未开始",
+            "pathNotStartedSteps": "未开始 · {done}/{steps} 步",
+            "assignments": "已完成的作业",
+            "assignmentsValue": "{finished}/{total}",
+            "actions": "操作",
+            "removeLabel": "从班级中移除：{name}",
+            "removeTitle": "将 {name} 移出班级？",
+            "removeDescription": "您将无法再看到其进度，该班级也会从其列表中移除。其账户和解答保持不变。对方可以通过加入链接重新加入。",
+            "removeConfirm": "移出班级",
+            "removeError": "无法移除该学生，请重试。"
+        },
+        "joinLink": {
+            "title": "加入链接",
+            "description": "学生登录后打开链接即可加入。任何拥有此链接的人都可以加入，因此请只发送给您的班级。",
+            "active": "该班级有一个有效的加入链接。平台不会保存该链接：如果您弄丢了，请重新生成一个。",
+            "inactive": "该班级没有有效的链接。在您生成链接之前，任何人都无法加入。",
+            "generate": "生成链接",
+            "replace": "生成新链接",
+            "revoke": "关闭链接",
+            "newLink": "加入链接",
+            "copy": "复制",
+            "copied": "已复制",
+            "shownOnce": "此链接只显示一次。请立即复制并发送给您的学生。",
+            "error": "操作未成功，请重试。",
+            "replaceTitle": "生成新链接？",
+            "replaceDescription": "旧链接将失效。已加入的学生仍留在班级中。",
+            "replaceConfirm": "生成新链接",
+            "revokeTitle": "关闭加入链接？",
+            "revokeDescription": "任何人都将无法再通过当前链接加入。已加入的学生仍留在班级中。"
+        },
+        "assignments": {
+            "title": "作业",
+            "teacherDescription": "作业是一个带有截止日期的题单。学生会收到通知，您可以看到谁已完成。",
+            "studentDescription": "老师布置的题单，每个都附有截止日期和您的进度。",
+            "emptyTeacher": "尚无作业。请在下方选择一个题单。",
+            "emptyStudent": "老师还没有布置任何作业。",
+            "due": "截止：",
+            "dueWas": "原截止：",
+            "problems": "{count, plural, other {# 道题目}}",
+            "completion": "已完成：{finished}/{total} · 按时完成：{onTime}",
+            "perStudent": "查看每名学生",
+            "studentProgress": "已解决 {solved}/{total} · 按时完成：{onTime}",
+            "remove": "删除作业",
+            "removeTitle": "删除作业？",
+            "removeDescription": "作业“{title}”将从班级中移除。题目和学生的解答保持不变。",
+            "removeError": "无法删除作业，请重试。",
+            "addTitle": "新建作业",
+            "set": "题单",
+            "setPlaceholder": "选择题单",
+            "setOption": "{title}（{count, plural, other {# 道题目}}）",
+            "dueDay": "截止日期",
+            "note": "给学生的留言（可选）",
+            "notePlaceholder": "例如：先做前两道题",
+            "addHint": "作业将在所选日期的罗马尼亚时间 23:59 截止。获得 100 分的题目视为已解决。",
+            "add": "布置",
+            "chooseSet": "请选择一个题单。",
+            "dueInFuture": "请选择一个未来的截止日期。",
+            "conflict": "此题单已布置给该班级，或该班级的作业已达 40 项上限。",
+            "invalid": "无法保存作业。请检查题单和截止日期（最多为一年以内）。",
+            "error": "无法保存作业，请重试。",
+            "noSets": "目前没有公开的题单。",
+            "allAssigned": "所有题单都已布置给此班级。",
+            "ownProgress": "已解决 {solved}/{total} 道题目",
+            "openSet": "打开题单",
+            "status": {
+                "DONE_ON_TIME": "按时完成",
+                "DONE_LATE": "逾期完成",
+                "IN_PROGRESS": "进行中",
+                "NOT_STARTED": "未开始",
+                "OVERDUE": "已逾期"
+            }
+        },
+        "leaderboard": {
+            "title": "班级排行榜",
+            "description": "仅在本班学生中，按 {season} 赛季公开题目所得积分排名。",
+            "caption": "{season} 赛季班级排行榜",
+            "empty": "第一批学生加入后，排行榜就会显示。",
+            "rank": "排名",
+            "student": "学生",
+            "solved": "已解决",
+            "points": "积分",
+            "you": "您"
+        },
+        "settings": {
+            "title": "班级设置",
+            "name": "班级名称",
+            "description": "描述（可选）",
+            "nameRequired": "请为班级命名。",
+            "saved": "已保存。",
+            "error": "无法保存更改，请重试。",
+            "deleteTitle": "删除班级",
+            "deleteDescription": "班级及其学生名单和作业将被删除。学生的账户、解答和积分保持不变。",
+            "delete": "删除班级",
+            "deleteConfirmTitle": "删除班级“{name}”？",
+            "deleteConfirmDescription": "此操作无法撤销。学生将无法再看到该班级或其作业。",
+            "deleteError": "无法删除班级，请重试。"
+        },
+        "privacy": {
+            "title": "您的老师能看到什么",
+            "student": "{teacher} 可以看到您的姓名和用户名、您的活跃时间和提交解答的数量、您解决的公开题目、您的赛季积分、您在 ONIA 学习路线上的进度以及您的作业。对方看不到您的电子邮件地址、您的解答代码，也看不到正在进行的比赛中的任何内容。您可以随时退出班级。"
+        },
+        "leave": {
+            "button": "退出班级",
+            "title": "退出班级“{name}”？",
+            "description": "您的老师将无法再看到您的进度，该班级的作业也会从您的列表中移除。您的解答和积分保持不变。您可以通过加入链接重新加入。",
+            "error": "无法将您移出班级，请重试。"
+        },
+        "join": {
+            "eyebrow": "班级",
+            "title": "加入班级",
+            "description": "您的老师给您发送了一个链接。下方显示了班级信息以及老师能够查看的内容，然后由您决定是否加入。",
+            "loading": "正在检查链接…",
+            "invitedTo": "您受邀加入班级",
+            "teacher": "教师：{name}",
+            "students": "{count, plural, other {# 名学生}}",
+            "sees": {
+                "title": "您的老师可以看到",
+                "name": "您的姓名和用户名",
+                "activity": "您最近一次活跃的时间，以及您在过去 7 天和 30 天内提交的解答数量",
+                "solved": "您解决了多少道公开题目，以及您的赛季积分",
+                "path": "您在 ONIA 学习路线上的进度",
+                "assignments": "您在班级作业中解决了哪些题目，以及是否按时完成"
+            },
+            "hidden": {
+                "title": "您的老师看不到",
+                "email": "您的电子邮件地址",
+                "code": "您解答的代码和文件",
+                "rounds": "正在进行的比赛或私密竞赛中的任何内容"
+            },
+            "join": "加入班级",
+            "notNow": "暂不加入",
+            "leaveAnytime": "您可以随时在班级页面退出班级。",
+            "signInPrompt": "登录后即可加入班级。此链接在本标签页中保持有效。",
+            "signIn": "登录",
+            "alreadyMember": "您已在此班级中。",
+            "openClass": "打开班级",
+            "ownClass": "这是您自己的班级：请将链接发送给您的学生。",
+            "openDashboard": "打开班级面板",
+            "full": "该班级已满：已有 150 名学生。请告知您的老师。",
+            "profileNeeded": "请先完善您的平台个人资料，然后重新打开链接。",
+            "error": "我们无法将您加入班级，请重试。",
+            "toMyClasses": "我的班级",
+            "missing": {
+                "title": "缺少加入链接",
+                "description": "请完全按照老师发送的链接打开。如果您是手动复制的，请检查链接是否完整。"
+            },
+            "invalid": {
+                "title": "此链接已失效",
+                "description": "您的老师已关闭或替换了此链接。请向老师索取新链接。"
+            },
+            "failed": {
+                "title": "我们无法检查此链接",
+                "description": "请检查您的网络连接，然后重新打开链接。"
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "理论",
+        "title": "理论训练",
+        "description": "围绕 IOAI 大纲中理论部分要求的主题设置简短问题，每道题都附有解析。每天五道题，足以让知识常记常新。",
+        "backToTrainer": "理论训练",
+        "backHome": "首页",
+        "topicsTitle": "IOAI 大纲（按主题）",
+        "topicsDescription": "根据您对每道题的最新作答，显示您在各主题上的掌握情况。",
+        "syllabus": "IOAI 官方大纲（PDF）",
+        "syllabusIntro": "题目涵盖国际人工智能奥林匹克竞赛大纲中标注为“Theory”（理论）或“Both”（两者）的主题。",
+        "opensInNewTab": "（在新标签页中打开）",
+        "answeredOf": "已答 {answered}/{total} 题",
+        "correctOf": "答对 {correct}/{answered} 题",
+        "notAnswered": "尚未作答",
+        "points": "{count, plural, other {# 分}}",
+        "signedOut": {
+            "title": "登录后开始练习",
+            "description": "平台会记住您的答案，让您的错题再次出现，并记录您的连续天数。",
+            "signIn": "登录"
+        },
+        "how": {
+            "title": "使用方法",
+            "daily": {
+                "title": "每日测验",
+                "description": "每天五道新题，来自大纲的不同部分。每次作答后即可查看解析。"
+            },
+            "review": {
+                "title": "您的错题",
+                "description": "答错的题目会反复出现，直到您答对为止，这样您复习的正是自己还没掌握的内容。"
+            },
+            "simulation": {
+                "title": "模拟测试",
+                "description": "45 分钟内完成 15 道题，覆盖全部五个部分。与真实试卷一样，正确答案在最后公布。"
+            }
+        },
+        "soon": {
+            "title": "理论训练即将开放",
+            "description": "ONIA 团队正在审核题目，请过几天再来。"
+        },
+        "sections": {
+            "CLASSICAL_ML": "经典机器学习",
+            "NEURAL_NETWORKS": "神经网络与深度学习",
+            "COMPUTER_VISION": "计算机视觉",
+            "NLP_AUDIO": "语言处理与音频",
+            "REINFORCEMENT_LEARNING": "强化学习"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "线性回归",
+            "LOGISTIC_REGRESSION": "逻辑回归",
+            "REGULARIZATION": "L1 与 L2 正则化",
+            "KNN": "K 近邻（K-NN）",
+            "DECISION_TREES": "决策树",
+            "SVM": "支持向量机（SVM）",
+            "KMEANS": "K 均值（K-Means）",
+            "PCA": "主成分分析（PCA）",
+            "EVALUATION_METRICS": "评估指标",
+            "UNDERFITTING_OVERFITTING": "欠拟合与过拟合",
+            "CONFUSION_MATRIX_ROC": "混淆矩阵与 ROC 曲线",
+            "PERCEPTRON": "感知机",
+            "GRADIENT_DESCENT": "梯度下降",
+            "BACKPROPAGATION": "反向传播",
+            "ACTIVATION_FUNCTIONS": "激活函数",
+            "LOSS_FUNCTIONS": "损失函数",
+            "MLP": "多层感知机（MLP）",
+            "EMBEDDINGS": "嵌入（Embedding）",
+            "POOLING": "池化",
+            "ATTENTION": "注意力机制",
+            "TRANSFORMERS": "Transformer 模型",
+            "SGD_MINIBATCH": "SGD 与小批量",
+            "CONVOLUTIONAL_LAYERS": "卷积层",
+            "PRETRAINED_TEXT_ENCODERS": "预训练文本编码器",
+            "LANGUAGE_MODELING": "语言建模",
+            "AGENT_ENVIRONMENT_LOOP": "智能体–环境交互循环",
+            "POLICIES_RETURNS_DISCOUNT": "策略、回报与折扣",
+            "VALUE_FUNCTIONS": "价值函数 V 和 Q"
+        },
+        "kinds": {
+            "DAILY": "每日测验",
+            "REVIEW": "错题复习",
+            "SIMULATION": "理论模拟测试"
+        },
+        "daily": {
+            "eyebrow": "每日测验",
+            "title": "今日 {total} 道题",
+            "resumeTitle": "您已作答 {answered}/{total} 题",
+            "doneTitle": "今日已完成：答对 {correct}/{total} 题",
+            "description": "大约需要五分钟。每次作答后即可查看解析。",
+            "doneDescription": "明天还有五道新题等着您。在此之前，您可以复习错题。",
+            "start": "开始测验",
+            "resume": "继续测验",
+            "review": "查看今日答案"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {尚无连续天数} other {连续 # 天}}",
+            "keep": "完成今天的测验，保持您的连续记录。",
+            "longest": "您的最长连续记录：{count, plural, other {# 天}}。",
+            "best": "这是您最长的连续记录。",
+            "none": "完成第一次测验后，您的连续记录就开始了。"
+        },
+        "mistakes": {
+            "title": "您的错题",
+            "description": "{count, plural, other {有 # 道题的最新答案是错误的。}}每次复习五道。",
+            "none": "没有需要复习的错题。答错的题目会显示在这里。",
+            "start": "复习错题"
+        },
+        "simulation": {
+            "title": "理论模拟测试",
+            "description": "{minutes} 分钟内完成 {questions} 道题，覆盖大纲的每个部分。正确答案在最后公布。",
+            "unavailable": "至少发布 {questions} 道题后，才会开放模拟测试。",
+            "start": "开始模拟测试",
+            "resume": "继续模拟测试",
+            "recent": "最近的模拟测试",
+            "score": "{score}/{max} 分",
+            "timeLeft": "剩余时间",
+            "answered": "已答 {answered}/{total}",
+            "handIn": "交卷",
+            "handInTitle": "确认交卷？",
+            "handInDescription": "您已回答所有题目。交卷后将无法修改答案。",
+            "handInUnanswered": "{count, plural, other {还有 # 道题未作答}}。交卷后将无法修改答案。",
+            "navigator": "模拟测试题目",
+            "questionAnswered": "第 {number} 题，已作答",
+            "questionOpen": "第 {number} 题，未作答",
+            "previous": "上一题",
+            "next": "下一题",
+            "saving": "保存中…",
+            "saved": "答案已保存。交卷前您都可以修改。",
+            "minutesLeft": "{minutes, plural, other {还剩 # 分钟}}。",
+            "rules": "答案在您选择时即会保存，交卷前均可修改。即使关闭页面，计时也会继续，时间结束时试卷将自动提交。"
+        },
+        "player": {
+            "progress": "本次练习的题目",
+            "questionOf": "第 {number} 题，共 {total} 题",
+            "step": {
+                "current": "第 {number} 题，进行中",
+                "upcoming": "第 {number} 题，待作答",
+                "correct": "第 {number} 题，回答正确",
+                "wrong": "第 {number} 题，回答错误"
+            },
+            "pick": "请选择一个选项。",
+            "final": "核对后将无法更改答案。",
+            "check": "核对答案",
+            "correct": "正确！",
+            "wrong": "错误。正确答案是选项 {letter}。",
+            "next": "下一题",
+            "seeResults": "查看结果"
+        },
+        "question": {
+            "optionLetter": "选项 {letter}：",
+            "explanation": "解析",
+            "correctAnswer": "正确答案",
+            "yourAnswerCorrect": "您的答案，正确",
+            "yourAnswerWrong": "您的答案，错误"
+        },
+        "results": {
+            "title": "答对 {correct}/{total} 题",
+            "points": "{score}/{max} 分",
+            "time": "{minutes, plural, other {用时 # 分钟交卷}}",
+            "perfect": "没有答错的题目。干得好！",
+            "mistakesHint": "您答错的题目现已归入“您的错题”：您可以在理论训练页面中复习它们。",
+            "reviewHint": "再次答错的题目会继续保留在“您的错题”中。",
+            "skippedHint": "未作答的题目不会归入“您的错题”。您可能会在每日测验和其他模拟测试中再次遇到它们。",
+            "back": "返回理论训练",
+            "reviewTitle": "逐题回顾",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "回答正确",
+                "wrong": "回答错误",
+                "skipped": "未作答"
+            }
+        },
+        "errors": {
+            "load": "我们无法加载理论训练。",
+            "session": "我们无法加载此次练习。",
+            "start": "无法开始练习，请重试。",
+            "notEnough": "目前已发布的题目数量不足。",
+            "answer": "无法保存答案。请检查您的网络连接后重试。",
+            "finish": "无法交卷，请重试。",
+            "closed": "在以竞赛模式进行的比赛结束前，理论训练暂时关闭。比赛结束后将重新开放。"
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "您在 Academia AI 完成的课时。仅您自己可见。这些课时不提供经验值，也不计入排名。",
+        "unavailable": "暂时无法读取您的 Academia AI 进度，请稍后重试。",
+        "empty": "您还没有在 Academia AI 完成任何课时。这些课时讲解了此处题目背后的思路。",
+        "lessons": "已完成课时",
+        "coursesFinished": "已完成课程",
+        "lastLesson": "最近的课时",
+        "courseProgress": "{done}/{total} 课时",
+        "courseFinished": "{total, plural, other {# 课时，课程已完成}}",
+        "titlesUnavailable": "暂时无法从 Academia AI 读取课程列表。上方的课时数量是最新的。",
+        "continue": "在 Academia AI 继续学习",
+        "start": "在 Academia AI 开始学习"
+    },
+    "profileConfirmation": {
+        "eyebrow": "最后一步",
+        "title": "完善您的资料",
+        "description": "选择一个易于识别的公开名称。您将在排行榜、竞赛和对话中使用它。",
+        "step": "步骤 01 / 01",
+        "panelTitle": "您在平台上的身份",
+        "panelDescription": "清晰的名称让您的进度易于追踪，也让您的个人资料便于分享。",
+        "benefitOne": "好记的个人主页地址",
+        "benefitTwo": "在所有竞赛中使用同一身份",
+        "fieldTitle": "选择您的公开名称",
+        "fieldDescription": "继续之前，您可以再检查一遍。",
+        "username": "用户名",
+        "placeholder": "zhang-san",
+        "hint": "3–20 个字符：小写英文字母、数字和连字符。",
+        "suggestion": "推荐写法",
+        "useSuggestion": "使用 {username}",
+        "validation": "请选择 3–20 个字符的用户名，只能包含小写英文字母、数字和连字符。",
+        "taken": "该用户名已被使用。请换一个试试。",
+        "saveError": "无法确认您的资料。请检查网络连接后重试。",
+        "submit": "确认资料"
+    },
+    "legal": {
+        "privacy": {
+            "title": "隐私政策",
+            "description": "我们如何在全国人工智能奥林匹克竞赛平台上收集、使用和保护您的数据。",
+            "eyebrow": "您的数据"
+        },
+        "terms": {
+            "title": "条款和条件",
+            "description": "让平台对整个社区保持公平、安全、实用的明确规则。",
+            "eyebrow": "平台规则"
+        },
+        "englishNotice": "本法律文件目前仅提供英文版本。如需说明或无障碍版本，请联系 <email>contact@olimpiada-ai.ro</email>。"
     }
 }

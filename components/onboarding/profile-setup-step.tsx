@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle2, Circle, UserIcon, ArrowRight, Edit2 } from 'lucide-react';
@@ -104,7 +104,7 @@ export function ProfileSetupStep({
     const shouldReduceMotion = prefersReducedMotion();
 
     return (
-        <motion.div
+        <m.div
             initial={shouldReduceMotion ? undefined : 'hidden'}
             animate={shouldReduceMotion ? undefined : 'visible'}
             exit={shouldReduceMotion ? undefined : 'exit'}
@@ -262,6 +262,6 @@ export function ProfileSetupStep({
                     </div>
                 </CardContent>
             </Card>
-        </motion.div>
+        </m.div>
     );
 }

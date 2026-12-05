@@ -4,13 +4,14 @@ import { getServerLocale } from '@/lib/i18n-server';
 import { getTranslations } from 'next-intl/server';
 import { MessageSquare } from 'lucide-react';
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata() {
     const locale = await getServerLocale();
     return generateMyQuestionsMetadata(locale);
 }
 
-export default async function MyQuestions() {
+async function MyQuestions() {
     const t = await getTranslations('myQuestions');
 
     return (
@@ -25,3 +26,5 @@ export default async function MyQuestions() {
         </PlatformPageShell>
     );
 }
+
+export default withMessages(['myQuestions'], MyQuestions);

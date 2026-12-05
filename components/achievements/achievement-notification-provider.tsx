@@ -12,7 +12,16 @@ import React, {
 import { useSession } from 'next-auth/react';
 import { fetchUnnotifiedAchievements, markAchievementsNotified } from '@/lib/api';
 import type { UserAchievement } from '@/lib/types';
-import { AchievementNotificationContainer } from './achievement-notification-container';
+import dynamic from 'next/dynamic';
+
+// Loaded once there is an achievement to announce, never for visitors (Q-11).
+const AchievementNotificationContainer = dynamic(
+    () =>
+        import('./achievement-notification-container').then(
+            (m) => m.AchievementNotificationContainer,
+        ),
+    { ssr: false },
+);
 
 /**
  * Achievement notification item in the queue
@@ -266,11 +275,13 @@ export function AchievementNotificationProvider({
             {children}
 
             {/* Render notification toasts */}
-            <AchievementNotificationContainer
-                notifications={notifications}
-                onDismiss={dismissNotification}
-                maxVisible={1}
-            />
+            {notifications.length > 0 && (
+                <AchievementNotificationContainer
+                    notifications={notifications}
+                    onDismiss={dismissNotification}
+                    maxVisible={1}
+                />
+            )}
         </AchievementNotificationContext.Provider>
     );
 }

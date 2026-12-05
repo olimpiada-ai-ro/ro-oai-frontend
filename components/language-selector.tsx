@@ -11,7 +11,8 @@ import { useLocale } from '@/hooks/use-locale';
 import { LOCALES, type LocaleConfig } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useRef, useEffect, useState, memo, useMemo } from 'react';
-import { analytics, AnalyticsEvents } from '@/lib/analytics';
+import { AnalyticsEvents } from '@/lib/analytics/events';
+import { trackEventLater } from '@/lib/analytics/later';
 import { useTranslations } from 'next-intl';
 import {
     headerControlClassName,
@@ -108,7 +109,7 @@ export const LanguageSelector = memo(function LanguageSelector({
 
         // Track language change event
         try {
-            analytics.trackEvent({
+            trackEventLater({
                 name: AnalyticsEvents.LANGUAGE_CHANGE,
                 properties: {
                     fromLanguage: locale,

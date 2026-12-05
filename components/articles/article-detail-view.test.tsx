@@ -14,6 +14,8 @@ const mocks = vi.hoisted(() => ({
 vi.mock('next-intl/server', () => ({
     getTranslations: vi.fn(async () => (key: string) => key),
 }));
+vi.mock('next-auth/react', () => ({ useSession: () => ({ status: 'unauthenticated' }) }));
+
 vi.mock('@/i18n/routing', () => ({
     Link: ({ children, href, ...props }: React.ComponentProps<'a'>) => (
         <a href={String(href)} {...props}>

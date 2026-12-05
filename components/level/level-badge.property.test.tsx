@@ -17,9 +17,11 @@ import * as React from 'react';
 import { describe, expect } from 'vitest';
 import { fc, test } from '@fast-check/vitest';
 import { render, screen, cleanup } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
 import { LevelBadge, getLevelBadgeConfig } from './level-badge';
 import { getTierForLevel, TIER_CONFIG } from '@/lib/level/tier-config';
 import type { LevelTier } from '@/lib/level/types';
+import enMessages from '@/locales/en.json';
 
 // All possible tier values
 const ALL_TIERS: LevelTier[] = ['NOVICE', 'APPRENTICE', 'EXPERT', 'MASTER', 'LEGEND'];
@@ -39,7 +41,11 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 function renderWithTooltip(ui: React.ReactElement) {
     // Clean up any previous renders
     cleanup();
-    return render(<TooltipProvider>{ui}</TooltipProvider>);
+    return render(
+        <NextIntlClientProvider locale="en" messages={enMessages}>
+            <TooltipProvider>{ui}</TooltipProvider>
+        </NextIntlClientProvider>,
+    );
 }
 
 describe('LevelBadge Property-Based Tests', () => {

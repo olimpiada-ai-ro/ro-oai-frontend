@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Kontaktadreses apstiprināšana",
+        "verifying": "Notiek adreses apstiprināšana...",
+        "success": "Adrese apstiprināta. Tagad tā tiek rādīta profilā {username}.",
+        "successNoUser": "Adrese apstiprināta. Tagad tā tiek rādīta profilā.",
+        "expired": "Šīs apstiprinājuma saites derīguma termiņš ir beidzies. Konta īpašnieks var nosūtīt jaunu saiti savos iestatījumos.",
+        "invalid": "Šī apstiprinājuma saite nav derīga vai jau ir izmantota.",
+        "missingToken": "Saitē trūkst apstiprinājuma koda.",
+        "error": "Kaut kas nogāja greizi. Mēģiniet vēlreiz vēlāk.",
+        "goToSettings": "Doties uz iestatījumiem",
+        "goHome": "Doties uz sākumlapu"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Mašīnmācīšanās sacensību platforma",
-            "description": "Novērtējiet savus mašīnmācīšanās modeļus un sacenšaties ar citiem aizraujošos izaicinājumos. Pievienojieties mūsu datu zinātnieku un ML entuziastu kopienai.",
-            "keywords": "mašīnmācīšanās, ML sacensības, datu zinātne, AI izaicinājumi, modeļa novērtēšana"
+            "title": "Gatavošanās ONIA 2027 | MLCompete, MI olimpiādes platforma",
+            "description": "Gatavojieties Rumānijas Nacionālajai mākslīgā intelekta olimpiādei (ONIA), risinot īstus mašīnmācīšanās uzdevumus ar automātisku vērtēšanu. Bez maksas.",
+            "keywords": "ONIA, MI olimpiāde, Rumānijas olimpiāde, gatavošanās olimpiādei, mašīnmācīšanās, ML uzdevumi, MI skolēniem"
         },
         "problems": {
             "title": "Uzdevumi - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Sasniegumi - MLCompete",
             "description": "Nopelniet sasniegumus, risinot uzdevumus un sacenšoties. Parādiet savus sasniegumus un sekojiet progresam."
+        },
+        "path": {
+            "title": "ONIA ceļš – sagatavošanās MI olimpiādei nedēļu pa nedēļai",
+            "description": "Gatavojieties ONIA iknedēļas moduļos: Academia AI nodarbības, sacensību uzdevumi un iepriekšējo kārtu simulācijas. Jūsu progress tiek saglabāts."
+        },
+        "theory": {
+            "title": "MI teorijas trenažieris – ikdienas viktorīna | MLCompete",
+            "description": "Teorijas jautājumi pēc IOAI programmas: ikdienas viktorīna ar pieciem jautājumiem, kļūdu pārskats un simulācijas ar laika ierobežojumu, katrs ar skaidrojumu."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Jūs",
         "selected": "atlasīts",
         "none": "nav",
+        "latexCopied": "Formula nokopēta",
+        "clickToCopyFormula": "Noklikšķiniet, lai nokopētu formulu",
         "copyCode": "Kopēt kodu",
-        "codeCopied": "Kods nokopēts"
+        "codeCopied": "Kods nokopēts",
+        "skipToContent": "Pāriet uz galveno saturu",
+        "loadingMoreItems": "Ielādē vēl..."
     },
     "navigation": {
         "problems": "Uzdevumi",
@@ -54,16 +78,22 @@
         "institutions": "Iestādes",
         "counties": "Novadi",
         "leaderboard": "Līderu saraksts",
+        "articles": "Raksti",
+        "myWriting": "Mani raksti",
+        "myProblemProposals": "Mani uzdevumu priekšlikumi",
+        "myCompetitions": "Manis rīkotās sacensības",
         "achievements": "Sasniegumi",
-        "roadmap": "Mācību ceļvedis",
+        "roadmap": "ONIA ceļš",
         "profile": "Profils",
         "settings": "Iestatījumi",
         "myQuestions": "Mani jautājumi",
         "myRecentSubmissions": "Manas nesenās iesūtīšanas",
         "logout": "Izrakstīties",
         "login": "Ierakstīties",
-        "articles": "Raksti",
-        "myWriting": "Mani raksti"
+        "learn": "Mācīties",
+        "createAccount": "Izveidot kontu",
+        "theory": "Teorija",
+        "myClasses": "Manas klases"
     },
     "articles": {
         "metaTitle": "Raksti un uzdevumu risinājumi - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Jaunākais no kopienas",
             "title": "Uzziniet, kā citi domā",
             "description": "Jauna vieta stingriem paskaidrojumiem, atkārtoti lietojamām metodēm un redakcionāliem rakstiem, kas sarežģī sarežģītas problēmas ļauj justies sasniedzamām.",
-            "viewAll": "Izpētiet visus rakstus"
+            "viewAll": "Izpētiet visus rakstus",
+            "emptyTitle": "Pirmais noderīgais skaidrojums var sākties ar jums",
+            "emptyDescription": "Dalieties ar paņēmienu, kas nostrādāja, izskaidrojiet sarežģītu uzdevumu vai aprakstiet atziņu, ko būtu vēlējies uzzināt agrāk.",
+            "contributeEyebrow": "Veidojusi kopiena",
+            "contributeTitle": "Atradāt noderīgu pieeju? Dalieties ar to.",
+            "contributeDescription": "Publicējiet rakstu vai uzdevuma risinājumu vai pārvērtiet spēcīgu mašīnmācīšanās ideju pilnvērtīgā izaicinājumā citiem dalībniekiem.",
+            "writeArticle": "Rakstīt rakstu vai uzdevuma risinājumu",
+            "reviewNote": "Raksti un uzdevumu priekšlikumi tiek publicēti tikai pēc pārskatīšanas."
         },
         "pagination": {
             "label": "Rakstu lapas",
@@ -104,12 +141,75 @@
             "description": "Raksti īslaicīgi nav pieejami. Lūdzu, pēc brīža mēģiniet vēlreiz.",
             "retry": "Mēģiniet vēlreiz"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Jūsu veidotajiem uzdevumiem",
+            "title": "Pārvērtiet savus uzdevumus paliekošos skaidrojumos",
+            "description": "Skatiet, kuriem no jūsu publicētajiem uzdevumiem vēl nav publicēta risinājuma, un pārskatiet kopienai jau kopīgotos skaidrojumus.",
+            "total": "{count, plural, zero {# publicēti uzdevumi} one {# publicēts uzdevums} other {# publicēti uzdevumi}}",
+            "loading": "Notiek jūsu publicēto uzdevumu ielāde",
+            "without": {
+                "title": "Gaida uzdevuma risinājumu",
+                "description": "Šiem uzdevumiem vēl nav publicēta risinājuma.",
+                "count": "{count, plural, zero {# uzdevumi bez risinājuma} one {# uzdevums bez risinājuma} other {# uzdevumi bez risinājuma}}",
+                "empty": "Visiem publicētajiem uzdevumiem, kuru autors esat jūs, jau ir publicēts risinājums."
+            },
+            "with": {
+                "title": "Risinājums publicēts",
+                "description": "Jūsu uzdevumi, kuriem jau ir vismaz viens publicēts risinājums.",
+                "count": "{count, plural, zero {# uzdevumi ar risinājumu} one {# uzdevums ar risinājumu} other {# uzdevumi ar risinājumu}}",
+                "empty": "Šeit parādīsies jūsu pirmais publicētais uzdevuma risinājums."
+            },
+            "writeEditorial": "Rakstīt risinājumu",
+            "writeFor": "Rakstīt risinājumu uzdevumam {title}",
+            "openProblem": "Atvērt uzdevumu {title}",
+            "showAll": "Rādīt visus ({count})",
+            "showLess": "Rādīt mazāk",
+            "empty": {
+                "title": "Jums vēl nav piedēvētu publicētu uzdevumu",
+                "description": "Kad publicētā uzdevumā jūsu platformas konts būs norādīts kā autors, tas šeit parādīsies automātiski."
+            },
+            "error": {
+                "title": "Jūsu uzdevumus neizdevās ielādēt",
+                "description": "Šī personalizētā sadaļa īslaicīgi nav pieejama. Rakstu bibliotēka joprojām ir pieejama zemāk.",
+                "retry": "Mēģināt vēlreiz"
+            }
+        },
         "detail": {
             "errorTitle": "Šo rakstu nevarēja ielādēt",
             "errorDescription": "Raksts īslaicīgi nav pieejams. Lūdzu, mēģiniet vēlreiz.",
             "backToArticles": "Visi raksti",
             "relatedProblem": "Pielietojiet to praksē",
-            "viewProblem": "Atvērt problēmu"
+            "problemAuthor": "Uzdevuma autors",
+            "problemAuthors": "Uzdevumu izveidoja {names}",
+            "viewProblem": "Atvērt uzdevumu",
+            "solution": {
+                "eyebrow": "Autora novērtētā iesūtīšana",
+                "sharedWithConsent": "Kopīgojis autors",
+                "title": "Risinājuma pirmkods",
+                "submission": "Iesūtīšana #{id}",
+                "score": "Rezultāts: {value}",
+                "metric": "Metrika: {value}",
+                "fileFallback": "Pirmkoda fails",
+                "viewSource": "Skatīt pirmkodu",
+                "hideSource": "Slēpt pirmkodu",
+                "download": "Lejupielādēt",
+                "downloadOnly": "Šo failu nevar droši priekšskatīt pārlūkprogrammā. Jūs joprojām varat lejupielādēt oriģinālu.",
+                "previewTitle": "Pirmkoda priekšskatījums",
+                "copy": "Kopēt pirmkodu",
+                "copied": "Nokopēts",
+                "loading": "Ielādē pirmkodu...",
+                "previewUnavailableTitle": "Priekšskatījums nav pieejams",
+                "errors": {
+                    "binary": "Šis fails nav vienkāršs UTF-8 teksts. Lejupielādējiet oriģinālu, lai to apskatītu lokāli.",
+                    "tooLarge": "Šis fails pārsniedz 512 KB priekšskatījuma ierobežojumu. Lejupielādējiet oriģinālu, lai to apskatītu lokāli.",
+                    "unavailable": "Pirmkodu pašlaik neizdevās ielādēt. Oriģināla lejupielāde, iespējams, joprojām ir pieejama."
+                },
+                "notebook": {
+                    "codeCell": "Koda šūna {number}",
+                    "markdownCell": "Markdown šūna {number}",
+                    "emptyCell": "Tukša šūna"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Sākums"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Publicēts darbs",
             "title": "Šī līdzstrādnieka raksti",
-            "viewAll": "Skatīt visus šī līdzstrādnieka rakstus",
             "count": "{count, plural, one {# raksts} other {# raksti}}",
+            "viewAll": "Skatīt visus šī līdzstrādnieka rakstus",
             "listLabel": "Publicētie raksti",
             "writeArticle": "Rakstīt rakstu",
             "startWriting": "Sākt rakstīt",
@@ -194,6 +294,12 @@
             "description": "Līdzautora darbvieta īslaicīgi nav pieejama. Lūdzu, mēģiniet vēlreiz.",
             "retry": "Mēģiniet vēlreiz"
         },
+        "editorialPreselection": {
+            "title": "Šim uzdevumam pašlaik nevar rakstīt risinājumu",
+            "description": "Iespējams, tas vairs nav publisks vai tā informāciju neizdevās ielādēt. Mēs neatvērām vispārīgā raksta veidlapu, lai jūs nesāktu nepareiza veida melnrakstu.",
+            "retry": "Mēģināt ielādēt vēlreiz",
+            "back": "Atpakaļ uz rakstiem"
+        },
         "editor": {
             "back": "Atpakaļ pie mana raksta",
             "editEyebrow": "Raksta rediģēšana",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Raksta veids"
             },
+            "language": {
+                "label": "Raksta valoda",
+                "help": "Izvēlieties valodu, kurā rakstīts nosaukums un raksta pamatteksts. Pēc publicēšanas tā kļūst par daļu no raksta meklēšanas identitātes."
+            },
             "problem": {
                 "label": "Problēma",
                 "placeholder": "Izvēlieties problēmu",
@@ -241,8 +351,39 @@
                 "searchLabel": "Meklēšanas problēmas",
                 "searching": "Meklēšanas problēmas...",
                 "searchError": "Problēmas nevarēja ielādēt. Mēģiniet vēlreiz.",
+                "retry": "Mēģināt vēlreiz",
                 "noResults": "Atbilstoša problēma nav atrasta.",
+                "yourProblems": "Jūsu uzdevumi",
+                "otherProblems": "Citi uzdevumi",
+                "authoredByYou": "Jūs esat autors",
+                "authorNames": "Autori: {names}",
                 "help": "Pēc publicēšanas risinājums tiks piesaistīts šim uzdevumam. Šo saiti vēlāk nevarēs mainīt."
+            },
+            "solution": {
+                "title": "Kopīgot iesūtītu risinājumu (neobligāti)",
+                "description": "Izvēlieties vienu no savām novērtētajām iesūtīšanām šim uzdevumam. Ja raksts tiks apstiprināts, lasītāji varēs apskatīt un lejupielādēt tās pirmkoda failu.",
+                "remove": "Noņemt risinājumu",
+                "loading": "Ielādē jūsu novērtētās iesūtīšanas...",
+                "error": "Jūsu iesūtīšanas neizdevās ielādēt. Jūsu melnraksts ir drošībā; mēģiniet vēlreiz, kad būsiet gatavs.",
+                "retry": "Mēģināt vēlreiz",
+                "emptyTitle": "Nav neviena novērtēta pirmkoda faila, ko kopīgot",
+                "emptyDescription": "Iesūtiet šim uzdevumam risinājumu ar pirmkoda failu un sagaidiet tā novērtēšanu, tad atgriezieties, lai to pievienotu. Uzdevuma risinājumu varat publicēt arī bez tā.",
+                "listLabel": "Kopīgošanai pieejamās novērtētās iesūtīšanas",
+                "submission": "Iesūtīšana #{id}",
+                "recommended": "Labākais rezultāts",
+                "evaluated": "Novērtēta",
+                "statuses": {
+                    "PROCESSING": "Apstrādā",
+                    "EVALUATED": "Novērtēta",
+                    "ERROR": "Vērtēšanas kļūda"
+                },
+                "score": "Rezultāts: {value}",
+                "metric": "Metrika: {value}",
+                "sourceUnavailable": "Nav pirmkoda faila",
+                "notEvaluated": "Vēl nav novērtēta",
+                "consent": "Piekrītu iesūtīšanas #{id} publicēšanai, ieskaitot tās pirmkodu, novērtēto rezultātu un metriku, iesūtīšanas datumu un ID. Ikviens varēs apskatīt šo informāciju un lejupielādēt pirmkodu kopā ar šo rakstu.",
+                "consentHelp": "Šī informācija kļūst publiska tikai tad, ja redakcija apstiprina šo versiju. Iesūtīšanas izvēle automātiski nenozīmē piekrišanu.",
+                "consentOwnerOnly": "Piekrišanu var mainīt tikai iesūtīšanas īpašnieks, kamēr risinājumu ir atļauts kopīgot. Citi raksta redaktori var saglabāt vai noņemt pielikumu."
             },
             "slug": {
                 "label": "Tīmekļa adrese",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Raksta pamatteksts",
                 "placeholder": "Sāciet ar galveno ideju, pēc tam soli pa solim izveidojiet skaidrojumu...",
-                "help": "Tiek atbalstīts Markdown, koda bloki, saites, saraksti un LaTeX formulas. Platforma ģenerē un droši attīra priekšskatījumu."
+                "help": "Rakstiet vizuāli vai pārslēdzieties uz Markdown precīzākai kontrolei. Tiek atbalstīti koda bloki, saites, tabulas, attēli, saraksti un LaTeX formulas."
             }
+        },
+        "images": {
+            "help": "PNG vai JPEG, katrs līdz {size} MB; maksimālais attēlu skaits rediģējamajā versijā: {count}. Attēli, kas saglabāti tikai publicētajai versijai, šajā limitā netiek ieskaitīti.",
+            "quota": "{used}/{total} attēli",
+            "uploading": "Augšupielādē {count}...",
+            "listLabel": "Šim rakstam augšupielādētie attēli",
+            "item": "Attēls {number}",
+            "publishedOnly": "Publicētā versija",
+            "publishedOnlyHelp": "Šis attēls tiek saglabāts pašreiz publicētajam rakstam un netiek ieskaitīts rediģējamo attēlu limitā.",
+            "delete": "Dzēst attēlu {number}",
+            "saveFirst": "Pievienojiet nosaukumu, lai melnrakstu varētu saglabāt pirms attēla augšupielādes.",
+            "sizeError": "Šis attēls ir lielāks par 1 MB.",
+            "typeError": "Izvēlieties PNG vai JPEG attēlu.",
+            "limitError": "Maksimālais attēlu skaits rakstā ir {count}.",
+            "uploadError": "Attēlu neizdevās augšupielādēt.",
+            "deleteError": "Attēlu neizdevās izdzēst.",
+            "removeFromContentFirst": "Pirms faila dzēšanas noņemiet šo attēlu no raksta un saglabājiet melnrakstu."
         },
         "validation": {
             "title": "Pirms saglabāšanas pievienojiet nosaukumu.",
             "excerpt": "Pirms iesniegšanas pārskatīšanai pievienojiet īsu ievadu.",
             "markdown": "Pirms iesniegšanas pārskatīšanai pievienojiet raksta pamattekstu.",
-            "problem": "Ievadiet derīgu problēmas ID šai redakcijai."
+            "problem": "Ievadiet derīgu ID uzdevumam, kuram paredzēts šis uzdevuma risinājums.",
+            "sourceConsent": "Pirms iesniegšanas pārskatīšanai apstipriniet, ka piekrītat atlasītās iesūtīšanas pirmkoda publicēšanai."
         },
         "errors": {
             "save": "Melnrakstu nevarēja saglabāt.",
             "preview": "Priekšskatījumu nevarēja atveidot.",
+            "editorParse": "Vizuālais redaktors nevarēja nolasīt daļu no šī Markdown. Pārslēdzieties uz Markdown režīmu, lai to izlabotu, nezaudējot avota tekstu.",
             "action": "Pārskatīšanas pieprasījumu nevarēja atjaunināt.",
+            "pendingLimit": "Vienlaikus pārskatīšanu var gaidīt ne vairāk kā 3 jūsu raksti. Pirms iesniedzat nākamo, sagaidiet lēmumu vai atceliet kādu pieprasījumu.",
             "conflict": "Pastāv jaunāka šī raksta versija. Pirms turpināt, ielādējiet to atkārtoti, lai neviena darbs netiktu pārrakstīts.",
             "forbidden": "Jums vairs nav piekļuves šī raksta rediģēšanai.",
             "reload": "Atkārtoti ielādējiet jaunāko versiju"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Piezīme redaktoriem (neobligāti)",
             "rationalePlaceholder": "Pievienojiet kontekstu, kas palīdz pārskatīšanai...",
+            "sharedSolutionNotice": "Šajā pārskatīšanā ir iekļauta iesūtīšana #{id}. Ja šī versija tiks apstiprināta, tās pirmkods, novērtētais rezultāts un metrika, iesūtīšanas datums un ID kļūs publiski.",
             "keepEditing": "Turpiniet rediģēt"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Jauns",
         "title": "Pieejami jauni mācību materiāli!",
-        "description": "Mēs esam pievienojuši visaptverošu mācību ceļvedi ar resursiem, pamācībām un rokasgrāmatām, lai palīdzētu jums sagatavoties mašīnmācīšanās sacensībām.",
-        "feature1Title": "Strukturēts mācību ceļš",
-        "feature1Description": "Sekojiet skaidriem, progresīviem soļiem, lai apgūtu ML konceptus",
+        "description": "ONIA ceļš: iknedēļas moduļi ar Academia AI nodarbībām, platformas uzdevumiem un īstu kārtu simulācijām. Platforma atceras, kur palikāt.",
+        "feature1Title": "Iknedēļas moduļi",
+        "feature1Description": "Katrā modulī: nodarbības, divi vai trīs uzdevumi un kontrolsimulācija.",
         "feature2Title": "Atlasīti resursi",
         "feature2Description": "Piekļuve kvalitatīviem materiāliem visiem pieredzes līmeņiem",
-        "ctaButton": "Izpētīt mācību ceļvedi",
+        "ctaButton": "Atvērt ONIA ceļu",
         "secondaryButton": "Skatīt uzdevumus"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Izpētiet un risiniet mašīnmācīšanās izaicinājumus. Testējiet savus modeļus un kāpiet līderu sarakstā.",
         "ctaExplore": "Izpētīt uzdevumus",
+        "oniaTitle": "Gatavojieties ONIA {season}",
+        "oniaSubtitle": "Īsti mašīnmācīšanās uzdevumi ar automātisku vērtēšanu un skaidrojumiem rumāņu valodā. Bez maksas – no pirmā modeļa līdz nacionālajai izlasei.",
+        "ctaPractice": "Sākt trenēties",
+        "entryPathsLabel": "Izvēlieties savu ceļu",
+        "oniaStages": {
+            "local": "vietējais posms",
+            "county": "novada posms",
+            "national": "valsts posms"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season} {stage}: {days, plural, =1 {rīt} zero {pēc # dienām} one {pēc # dienas} other {pēc # dienām}}",
+            "month": "ONIA {season} {stage}: {month}",
+            "today": "ONIA {season} {stage} notiek šodien. Veiksmi!"
+        },
         "platformTitle": "Jūsu mašīnmācīšanās platforma",
         "platformSubtitle": "Pievienojieties mūsu kopienai un piedalieties aizraujošās sacensībās"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Skatīt visus pieejamos uzdevumus",
         "difficulty": "Grūtības pakāpe",
         "author": "Autors",
+        "authors": "Autori",
         "topScore": "Labākais",
         "lastScore": "Pēdējais",
         "yourBest": "Jūsu labākais rezultāts",
+        "stats": {
+            "label": "Risināšanas statistika",
+            "attempted": "{count, plural, zero {# mēģināja} one {# mēģināja} other {# mēģināja}}",
+            "solved": "{count, plural, zero {# atrisināja} one {# atrisināja} other {# atrisināja}}",
+            "noAttempts": "Neviens to vēl nav mēģinājis",
+            "typical": "~{time}",
+            "typicalLabel": "Tipiskais laiks līdz 100 punktiem: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} st.",
+            "hoursMinutes": "{hours} st. {minutes} min",
+            "attemptedTitle": "Mēģināja",
+            "solvedTitle": "Atrisināja (100 punkti)",
+            "typicalTitle": "Tipiskais laiks",
+            "typicalUnknown": "Pagaidām pārāk maz atrisinājumu ar mērītu laiku",
+            "typicalHelp": "Mediānais laiks līdz 100 punktiem, skaitot no datu lejupielādes, Colab atvēršanas vai kārtas sākuma."
+        },
+        "progressStatus": {
+            "SOLVED": "Atrisināts",
+            "IMPROVABLE": "Var uzlabot",
+            "ATTEMPTED": "Mēģināts",
+            "UNATTEMPTED": "Nav mēģināts"
+        },
         "submissions": "Iesūtīšanas",
         "solved": "atrisināts",
         "average": "vidējais",
@@ -430,6 +629,17 @@
         "actions": "Darbības",
         "details": "Detaļas",
         "evaluating": "Novērtē...",
+        "queue": {
+            "position": "{position}. vieta rindā",
+            "positionWithWait": "{position}. vieta rindā · {wait}",
+            "newSubmission": "Vērtēšanas rinda: {wait}",
+            "newSubmissionWaiting": "Vērtēšanas rinda: {count, plural, zero {# iesūtīšanas gaida} one {# iesūtīšana gaida} other {# iesūtīšanas gaida}}",
+            "wait": {
+                "seconds": "apmēram {count, plural, zero {# sekundes} one {# sekunde} other {# sekundes}}",
+                "minutes": "apmēram {count, plural, zero {# minūtes} one {# minūte} other {# minūtes}}",
+                "overHour": "vairāk nekā stunda"
+            }
+        },
         "files": "Faili",
         "downloadFiles": "Lejupielādēt uzdevuma failus",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Notiek šī uzdevuma pieslēgšana…",
             "creatingNotebook": "Notiek jūsu privātās piezīmju grāmatas izveide…",
             "openingColab": "Notiek Google Colab atvēršana…",
-            "googleAccountHint": "Pirmajā reizē Google var lūgt izvēlēties kontu.",
-            "configurationUnavailable": "Palaišana ar vienu klikšķi īslaicīgi nav pieejama; izmantojiet tālāk norādīto manuālo iespēju.",
+            "googleAccountHint": "Google var lūgt izvēlēties kontu.",
+            "configurationUnavailable": "Atvēršana caur Google Drive īslaicīgi nav pieejama. Izmantojiet tālāk norādīto pagaidu kodu.",
             "privacyNote": "MLCompete var piekļūt tikai piezīmju grāmatai, ko tas izveido jūsu Google Drive, nevis citiem failiem.",
             "manualTitle": "Neatveras? Izmantojiet pagaidu kodu",
             "manualDescription": "Izveidojiet kodu šeit, atveriet publisko piezīmju grāmatu un ievadiet to, kad pirmā šūna to pieprasa.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Iesūtīt risinājumu",
         "submitSolutionsRemaining": "Atlikušās iesūtīšanas {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Iesūtīšana tiek slēgta plkst. {time} pēc Rumānijas laika.",
+            "closed": "Iesūtīšana tika slēgta plkst. {time} pēc Rumānijas laika. Pēdējās piecās kārtas minūtēs risinājumi netiek pieņemti."
+        },
         "submitSolutionDesc": "Augšupielādējiet rezultātu failu manuāli. Varat pievienot arī pirmkodu.",
         "submitSolutionAndSourceCodeDesc": "Augšupielādējiet rezultātu failu un pirmkodu manuāli.",
         "submissionFile": "Iesūtīšanas fails",
@@ -496,6 +710,32 @@
         "loginToSubmit": "Ierakstieties, lai augšupielādētu iesūtīšanu.",
         "loginForUpload": "Ierakstieties, lai augšupielādētu",
         "uploadAndEvaluate": "Iesniegt vērtēšanai",
+        "precheck": {
+            "checking": "Pārbauda failu…",
+            "title": "Failā atrastas problēmas",
+            "hint": "Izlabojiet tās un izvēlieties failu vēlreiz. Ja esat pārliecināts, ka viss ir kārtībā, varat to tomēr iesūtīt.",
+            "submitAnyway": "Tomēr iesūtīt",
+            "issues": {
+                "spreadsheet": "Šķiet, ka tas ir Excel fails. Saglabājiet tabulu CSV formātā, piemēram, ar df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Fails nav saglabāts UTF-8 kodējumā. Saglabājiet to kā „CSV UTF-8“ vai ierakstiet to ar pandas.",
+                "notZip": "Fails nav ZIP arhīvs.",
+                "notNpy": "Fails nav NumPy .npy fails. Saglabājiet to ar np.save('submission.npy', predictions).",
+                "invalidJson": "Fails nav derīgs JSON.",
+                "noRows": "Failā nav nevienas prognožu rindas.",
+                "semicolonDelimiter": "Kolonnas ir atdalītas ar „;“ vai tabulācijas zīmēm. Izmantojiet komatus, piemēram, ar df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Pirmajā rindā ir vērtības, nevis kolonnu nosaukumi. Pievienojiet galvenes rindu.",
+                "indexColumn": "Pirmā kolonna ({column}) izskatās pēc pandas indeksa. Ierakstiet failu ar index=False.",
+                "duplicateColumns": "Kolonna „{column}“ parādās divreiz.",
+                "raggedRow": "Rindā {row} vērtību skaits ir {actual}, nevis {expected}.",
+                "missingIdColumn": "Trūkst ID kolonnas „{column}“.",
+                "duplicateIds": "ID {id} atkārtojas vairākas reizes.",
+                "rowCount": "Failā ir {actual, plural, zero {# prognožu rindas} one {# prognožu rinda} other {# prognožu rindas}}, bet uzdevums paredz {expected, number}.",
+                "missingIds": "Trūkst {count, plural, zero {# testa ID} one {# testa ID} other {# testa ID}}, piemēram, {examples}.",
+                "unknownIds": "{count, plural, zero {# ID neietilpst} one {# ID neietilpst} other {# ID neietilpst}} testa kopā, piemēram, {examples}. Vai prognozējāt failam train.csv?",
+                "emptyValues": "{count, plural, zero {Trūkst # vērtību} one {Trūkst # vērtības} other {Trūkst # vērtību}} (pirmā – rindā {row}).",
+                "wrongExtension": "Uzdevums paredz .{expected} failu, bet izvēlētais fails ir .{actual}."
+            }
+        },
         "uploading": "Augšupielādē...",
         "uploadFailed": "Augšupielāde neizdevās",
         "info": "Informācija",
@@ -509,6 +749,7 @@
             "reload": "Pārlādēt lapu"
         },
         "selectionDetails": "Izvēlieties līdz {selectionLimit} iesūtīšanām gala sacensību līderu sarakstam — {selectedSubmissions}/{selectionLimit} izvēlēti",
+        "competitionSubmissionAlert": "Neaizmirstiet izvēlēties savus labākos iesniegumus konkursa galīgajam rezultātu sarakstam!",
         "backToCompetition": "Atpakaļ uz {competitionName}",
         "competition": "Sacensības: {competitionName}",
         "competitionEnded": "Sacensības beigušās",
@@ -517,7 +758,34 @@
         "of": "no",
         "previousPage": "Iepriekšējā lapa",
         "nextPage": "Nākamā lapa",
-        "competitionSubmissionAlert": "Neaizmirstiet izvēlēties savus labākos iesniegumus konkursa galīgajam rezultātu sarakstam!"
+        "contribution": {
+            "headerAction": "Ir ideja? Iesakiet uzdevumu",
+            "eyebrow": "Papildiniet katalogu",
+            "title": "Izveidojiet izaicinājumu, kuru pats vēlētos risināt",
+            "description": "Apvienojiet uzdevuma formulējumu, datus, vērtētāju un vērtēšanas modeli privātā melnrakstā. Ja priekšlikums tiks pieņemts, publicētais uzdevums tiks piedēvēts jums un parādīsies jūsu profilā.",
+            "reviewNote": "Jūsu melnraksts un vērtētājs paliek privāti, kamēr platformas komanda pārbauda drošību, skaidrību un vērtēšanu.",
+            "primaryAction": "Sākt uzdevuma priekšlikumu",
+            "guideAction": "Lasīt vērtētāja rokasgrāmatu"
+        },
+        "proposeProblem": "Ieteikt uzdevumu",
+        "categoryNames": {
+            "imageClassification": "Attēlu klasifikācija",
+            "textClassification": "Teksta klasifikācija",
+            "structuredData": "ML ar strukturētiem datiem",
+            "imageProcessing": "Attēlu apstrāde",
+            "unsupervisedLearning": "Nepārraudzītā mācīšanās"
+        },
+        "quickActions": {
+            "label": "Uzdevuma darbības",
+            "download": "Lejupielādēt",
+            "submit": "Iesūtīt",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Sāciet šeit",
+            "description": "Viegli uzdevumi, kas lieliski der pirmajai iesūtīšanai.",
+            "viewAll": "Visi vieglie uzdevumi"
+        }
     },
     "difficulty": {
         "easy": "Viegls",
@@ -575,6 +843,22 @@
             "noDataDescription": "Vēl nav valstu ar dalībniekiem",
             "errorTitle": "Neizdevās ielādēt reitingus",
             "errorMessage": "Nevar ielādēt valstu reitingus. Lūdzu, mēģiniet vēlreiz."
+        },
+        "rating": "Reitings",
+        "sortByRating": "Kārtot pēc reitinga",
+        "sortByScore": "Kārtot pēc rezultāta",
+        "scope": {
+            "ariaLabel": "Līderu saraksta periods",
+            "all": "Visu laiku",
+            "season": "Sezona {season}",
+            "seasonHint": "Punkti, kas iegūti kopš 1. septembra, pēc tiem pašiem noteikumiem kā visu laiku līderu sarakstā."
+        },
+        "seasonSection": {
+            "title": "Sezonas {season} līderu saraksts",
+            "institutionDescription": "Šīs skolas skolēni pēc punktiem, kas iegūti kopš 1. septembra.",
+            "countyDescription": "Šī novada skolēni pēc punktiem, kas iegūti kopš 1. septembra.",
+            "empty": "Šajā sezonā šeit vēl nevienam nav punktu.",
+            "error": "Neizdevās ielādēt sezonas līderu sarakstu."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Privāts profils",
         "privateDescription": "Šis lietotājs ir iestatījis savu profilu kā privātu. Jūs varat skatīt tikai publiskos profilus.",
         "viewLeaderboardCta": "Skatīt līderu sarakstu",
-        "goHome": "Doties uz sākumlapu"
+        "goHome": "Doties uz sākumlapu",
+        "publishedProblems": {
+            "eyebrow": "Uzdevumu autorība",
+            "title": "Publicētie uzdevumi",
+            "description": "Publiskie uzdevumi, kas MLCompete piedēvēti šim autoram.",
+            "count": "{count, plural, =0 {Nav publicētu uzdevumu} =1 {# publicēts uzdevums} zero {# publicēti uzdevumi} one {# publicēts uzdevums} other {# publicēti uzdevumi}}",
+            "countUnavailable": "Skaits nav pieejams",
+            "listLabel": "Šī autora publicētie uzdevumi",
+            "openProblem": "Atvērt {title}",
+            "emptyTitle": "Vēl nav publicētu uzdevumu",
+            "emptyDescription": "Šim autoram piedēvētie uzdevumi šeit būs redzami, tiklīdz tie kļūs publiski.",
+            "errorTitle": "Publicētos uzdevumus neizdevās ielādēt",
+            "errorDescription": "Šis profils joprojām ir pieejams. Mēģiniet vēlreiz ielādēt tā uzdevumu sarakstu.",
+            "retry": "Mēģināt vēlreiz"
+        },
+        "metadataFallbackDescription": "Lietotāja profils platformā MLCompete."
     },
     "settings": {
         "title": "Iestatījumi",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Padarīt jūsu e-pastu redzamu citiem lietotājiem",
         "publicName": "Publiskais vārds",
         "publicNameDesc": "Padariet savu vārdu un uzvārdu redzamu citiem lietotājiem",
+        "practice": {
+            "title": "Jūsu treniņu ritms",
+            "description": "Iknedēļas kopsavilkums e-pastā, apkopojums pēc katras kārtas un sērija, kurai sekojat panelī „Šodien“.",
+            "loading": "Ielādē…",
+            "loadError": "Neizdevās ielādēt jūsu preferences. Pārlādējiet lapu.",
+            "digestLabel": "Iknedēļas kopsavilkums e-pastā",
+            "digestDescription": "Svētdienu pēcpusdienās: jauni uzdevumi, nākamo divu nedēļu kārtas un jūsu progress. Varat to jebkurā laikā izslēgt – šeit vai ar saiti e-pastā.",
+            "digestUnavailable": "Iknedēļas kopsavilkums pašlaik nav pieejams.",
+            "digestUnder16": "Ja jums vēl nav 16 gadu, ieslēdziet to tikai ar vecāku piekrišanu.",
+            "recapLabel": "Apkopojums e-pastā pēc katras kārtas",
+            "recapDescription": "Kad kārtas, kurā piedalījāties, rezultāti ir galīgi, jūs saņemat e-pastu ar savu vietu un rezultātu, reitinga izmaiņām un saitēm uz kārtas lapu ar gala līderu sarakstu un uzdevumiem. Varat to jebkurā laikā izslēgt – šeit vai ar saiti e-pastā.",
+            "streakLabel": "Kā tiek skaitīta jūsu sērija",
+            "streakDescription": "Dienas pēc kārtas ar vismaz vienu novērtētu iesūtīšanu vai nedēļas pēc kārtas (no pirmdienas līdz svētdienai) ar vismaz vienu.",
+            "streak": {
+                "DAILY": {
+                    "label": "Dienas sērija",
+                    "hint": "Iesūtīšana katru dienu"
+                },
+                "WEEKLY": {
+                    "label": "Nedēļas sērija",
+                    "hint": "Viens uzdevums nedēļā"
+                }
+            },
+            "saving": "Saglabā…",
+            "saved": "Saglabāts.",
+            "saveError": "Neizdevās saglabāt. Mēģiniet vēlreiz."
+        },
+        "emailVisibility": {
+            "title": "E-pasts jūsu profilā",
+            "description": "Pēc noklusējuma jūsu e-pasts citiem lietotājiem ir paslēpts. Ieslēdziet šo tikai tad, ja vēlaties, lai cilvēki, kas atver jūsu profilu, redzētu kontaktadresi.",
+            "switchLabel": "Rādīt e-pasta adresi manā profilā",
+            "switchDescription": "Pēc noklusējuma izslēgts. To var izslēgt jebkurā laikā.",
+            "chooseLabel": "Kuru adresi rādīt citiem?",
+            "accountOption": "Mana konta e-pasts",
+            "accountOptionHint": "Adrese, ar kuru pierakstāties: {email}",
+            "customOption": "Cita adrese",
+            "customLabel": "Kontaktadrese",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "Uz šo adresi nosūtīsim apstiprinājuma saiti. Adrese tiks rādīta tikai pēc tam, kad tā būs apstiprināta no šīs pastkastes.",
+            "invalidAddress": "Ievadiet derīgu e-pasta adresi (ne vairāk kā 254 rakstzīmes).",
+            "save": "Saglabāt e-pasta redzamību",
+            "saving": "Saglabā...",
+            "saved": "Saglabāts",
+            "statusHidden": "Paslēpts. Citi lietotāji jūsu profilā neredz nevienu e-pasta adresi.",
+            "statusShown": "Redzams jūsu profilā: {email}",
+            "statusPending": "Gaida apstiprinājumu. Mēs nosūtījām saiti uz {email}; līdz apstiprināšanai nekas netiek rādīts.",
+            "enabledSince": "Ieslēgts kopš {date}",
+            "resend": "Nosūtīt saiti vēlreiz",
+            "resent": "Mēs nosūtījām jaunu apstiprinājuma saiti.",
+            "tooSoon": "Pirms nākamā e-pasta nosūtīšanas pagaidiet minūti.",
+            "saveError": "Neizdevās saglabāt e-pasta redzamību. Mēģiniet vēlreiz."
+        },
         "consentGeneralAnouncements": "Vispārīgi paziņojumi",
         "consentGeneralAnouncementsDesc": "Saņemt e-pasta paziņojumus par vispārīgiem platformas paziņojumiem",
         "consentOlympiadAnouncements": "Olimpiādes paziņojumi",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Atjaunināt privātuma iestatījumus",
         "appearanceSettings": "Izskats",
         "appearanceSettingsDesc": "Pielāgojiet platformas izskatu un uzvedību.",
+        "appearanceMenuLabel": "Izskata iestatījumi",
+        "interfaceStyleLabel": "Platformas stils",
+        "interfaceStyleDescription": "Izvēlieties vizuālo stilu, kas tiks izmantots visā MLCompete. Jūsu izvēle tiek saglabāta kontā un būs spēkā visās jūsu ierīcēs.",
+        "oniaV2Name": "ONIA v2 · Noklusējuma",
+        "oniaV2Description": "Pašreizējais sacensību piezīmju grāmatiņas stils ar asām formām un spilgtiem violetiem akcentiem.",
+        "oniaV1Name": "ONIA v1 · Klasiskais",
+        "oniaV1Description": "Pazīstamais stils no laika pirms 2026. gada dizaina atjaunināšanas, ar noapaļotām virsmām un zili violetiem akcentiem.",
+        "colorModeLabel": "Krāsu režīms",
+        "colorModeDescription": "Izvēlieties, kā tiek lietotas gaišās un tumšās krāsas. Pašreizējais režīms: {mode}",
+        "appearanceSaving": "Saglabā šo izvēli jūsu kontā…",
+        "appearanceSaved": "Saglabāts jūsu kontā. Šis izskats tiks izmantots arī citās jūsu ierīcēs.",
+        "appearanceSaveError": "Neizdevās saglabāt šo izvēli. Tika atjaunots jūsu pēdējais saglabātais izskats.",
         "themeLabel": "Tēma",
         "themeDesc": "Izvēlieties vēlamo tēmu. Pašreizējā tēma: {theme}",
         "themeLight": "Gaišs",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Ieteikums:",
         "usernameInvalid": "Lietotājvārdā drīkst būt tikai mazie burti, cipari un defises. Ieteikums: {suggestion}",
         "clearCountry": "Notīrīt valsti",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Vai noņemt avatāru?",
+        "removeAvatarDescription": "Jūsu pašreizējais avatārs tiks noņemts. Jebkurā laikā varat augšupielādēt citu attēlu.",
+        "removeAvatarConfirm": "Noņemt avatāru",
+        "unsavedChangesTitle": "Vai atmest nesaglabātās izmaiņas?",
+        "unsavedChangesDescription": "Izmaiņas šajā iestatījumu sadaļā nav saglabātas.",
+        "keepEditing": "Turpināt rediģēt",
+        "discardChanges": "Atmest izmaiņas",
+        "avatarZoom": "Tālummaiņa",
+        "avatarPreview": "Avatāra priekšskatījums",
+        "avatarPosition": "Novietot attēlu",
+        "avatarMoveUp": "Pārvietot attēlu uz augšu",
+        "avatarMoveDown": "Pārvietot attēlu uz leju",
+        "avatarMoveLeft": "Pārvietot attēlu pa kreisi",
+        "avatarMoveRight": "Pārvietot attēlu pa labi",
+        "avatarResetPosition": "Atiestatīt novietojumu",
+        "avatarInvalidType": "Izvēlieties PNG, JPG vai WebP attēlu.",
+        "avatarTooLarge": "Attēla izmērs nedrīkst pārsniegt {size} MB.",
+        "avatarLoadError": "Attēlu neizdevās ielādēt. Izvēlieties citu failu."
     },
     "auth": {
         "signingIn": "Ierakstās",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Piekļuve atspējota",
         "accessDisabledDesc": "Jūsu piekļuve {competition} ir atspējota.",
         "accessDisabledMessage": "{name}, jūsu konts ir atzīmēts kā atspējots šīm sacensībām. Ja uzskatāt, ka tā ir kļūda, lūdzu, sazinieties ar organizatoriem.",
+        "unsubscribe": {
+            "title": "Atrakstīšanās",
+            "description": "Apstipriniet, ka vairs nevēlaties saņemt šos e-pastus.",
+            "question": "Vai pārtraukt saņemt {topic}?",
+            "questionUnknown": "Vai pārtraukt saņemt šos e-pastus?",
+            "topic": {
+                "DIGEST": "iknedēļas kopsavilkumu",
+                "GENERAL": "vispārīgos MLCompete paziņojumus",
+                "OLYMPIAD": "olimpiādes paziņojumus",
+                "RECAP": "apkopojuma e-pastus pēc kārtām",
+                "ALL": "MLCompete jaunumu vēstules"
+            },
+            "serviceNote": "Jūs joprojām saņemsiet e-pastus par savu kontu un atgādinājumus par kārtām, kurām esat pievienojies.",
+            "confirm": "Jā, atrakstīt mani",
+            "working": "Notiek atrakstīšana…",
+            "keep": "Nē, turpināt saņemt",
+            "invalid": "Šī saite vairs nedarbojas: iespējams, tai beidzies derīguma termiņš vai tā nokopēta tikai daļēji. E-pastus varat izslēgt savos iestatījumos pēc pierakstīšanās.",
+            "error": "Neizdevās pabeigt atrakstīšanu. Mēģiniet vēlreiz pēc dažām minūtēm.",
+            "settings": "Doties uz iestatījumiem"
+        },
         "unsubscribeSuccess": {
             "title": "Atrakstīšanās veiksmīga",
             "description": "Jūs esat veiksmīgi atrakstījies no mūsu adresātu saraksta.",
             "message": "Mums žēl, ka dodaties prom. Ja pārdomājat, jebkurā laikā varat atkal pieteikties sava profila iestatījumos.",
             "goHome": "Uz sākumlapu"
+        },
+        "signInPage": {
+            "eyebrow": "Droša piekļuve",
+            "title": "Pierakstīties",
+            "description": "Droši pierakstieties un turpiniet platformā tieši tur, kur palikāt.",
+            "secureTitle": "Viena pierakstīšanās. Viss jūsu mācību ceļš.",
+            "secureDescription": "Jūsu uzdevumi, sacensības un progress paliek saistīti ar vienu un to pašu kontu.",
+            "errorTitle": "Pierakstīšanos neizdevās pabeigt",
+            "errorDescription": "Savienojums ar identitātes pakalpojumu sniedzēju tika pārtraukts. Varat droši mēģināt vēlreiz.",
+            "deniedDescription": "Piekļuve tika atcelta vai liegta. Mēģiniet vēlreiz, kad būsiet gatavs.",
+            "noProviderTitle": "Pierakstīšanās pakalpojums nav pieejams",
+            "noProviderDescription": "Pašlaik nav konfigurēts neviens autentifikācijas pakalpojumu sniedzējs. Lūdzu, pēc brīža mēģiniet vēlreiz.",
+            "destination": "Pēc pierakstīšanās"
+        },
+        "signOutPage": {
+            "eyebrow": "Sesija",
+            "description": "Mēs noslēdzam gan vietējo sesiju, gan sesiju pie identitātes pakalpojumu sniedzēja.",
+            "inProgress": "Notiek izrakstīšanās",
+            "inProgressDescription": "Jūs tiksiet droši novirzīts atpakaļ uz platformas sākumlapu.",
+            "errorTitle": "Izrakstīšanos neizdevās pabeigt",
+            "errorDescription": "Sesija netika pilnībā noslēgta. Mēģiniet vēlreiz, lai pārliecinātos, ka esat izrakstījies."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Vieta {rank}: {username} ar {score} punktiem",
         "currentLanguage": "Pašreizējā valoda: {language}",
         "languageOptions": "Valodu opcijas",
-        "highlightedCompetition": "Izceltās sacensības"
+        "highlightedCompetition": "Izceltās sacensības",
+        "bestScoreLabel": "Jūsu labākais rezultāts: {score}",
+        "bestScoreNone": "Jūsu labākais rezultāts: vēl nav mēģināts"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Radās problēma ar jūsu iesūtīšanu",
         "uploadSuccess": "Iesūtīšana veiksmīgi augšupielādēta.",
         "uploadError": "Kļūda augšupielādējot iesūtīšanu.",
+        "sebRequired": "Šīm sacensībām nepieciešams Safe Exam Browser. Lūdzu, lejupielādējiet SEB konfigurācijas failu un iesūtiet risinājumu no SEB.",
+        "sebVerificationFailed": "Safe Exam Browser pārbaude neizdevās. Lūdzu, pārliecinieties, ka izmantojat šīm sacensībām paredzēto SEB konfigurāciju.",
         "close": "Aizvērt",
         "submissionId": "Iesūtīšanas ID",
         "submittedAt": "Iesūtīts"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Lejupielādēt iesūtīšanu",
         "downloadSource": "Lejupielādēt pirmkodu",
         "evaluationMessage": "Novērtējuma ziņojums",
+        "hints": {
+            "title": "Ko tas nozīmē un kā to labot",
+            "indexColumn": "Failā ir pandas indekss („Unnamed: 0“). Ierakstiet to ar index=False.",
+            "missingColumn": "Vērtētājs nevar atrast kolonnu „{column}“. Pārbaudiet kolonnu nosaukumus uzdevuma formulējumā vai parauga failā.",
+            "emptyFile": "Vērtētājs failā neatrada nevienu prognozi. Pārbaudiet, vai pirms augšupielādes saglabājāt prognozes.",
+            "encoding": "Fails nav UTF-8 kodējumā. Saglabājiet to kā „CSV UTF-8“ vai ierakstiet to ar pandas.",
+            "tooLarge": "Fails ir pārāk liels. Iesūtiet tikai tās kolonnas, kuras prasa uzdevuma formulējums.",
+            "zip": "ZIP arhīvs ir tukšs vai bojāts. Izveidojiet to no jauna ar failiem, kurus prasa uzdevuma formulējums.",
+            "csvFormat": "Failu nevar nolasīt kā CSV: dažās rindās ir atšķirīgs kolonnu skaits. Pārbaudiet atdalītāju (komatu) un pēdiņas.",
+            "nonNumeric": "Kolonnā, kurā jābūt skaitļiem, ir teksts. Pārbaudiet, vai vērtības ir prasītajā formātā un vai neviena netrūkst.",
+            "rowCount": "Prognožu skaits neatbilst testa kopai. Iesūtiet vienu prognozi katrai testa faila rindai.",
+            "nan": "Failā ir trūkstošas vērtības (NaN). Aizpildiet tās pirms iesūtīšanas.",
+            "duplicates": "Daži ID atkārtojas vairākas reizes. Atstājiet vienu rindu katram ID.",
+            "timeout": "Vērtēšana ilga pārāk ilgi. Mēģiniet vēlreiz, un, ja tas atkārtojas, jautājiet uzdevuma jautājumu sadaļā."
+        },
         "stdout": "Standarta izvade",
         "stderr": "Standarta kļūda",
         "noOutput": "Nav izvades",
@@ -843,7 +1266,8 @@
         "customize": "Pielāgot",
         "savePreferences": "Saglabāt preferences",
         "privacyPolicy": "Privātuma politika",
-        "learnMore": "Uzziniet vairāk par to, kā mēs izmantojam sīkdatnes"
+        "learnMore": "Uzziniet vairāk par to, kā mēs izmantojam sīkdatnes",
+        "eyebrow": "MLCompete / Privātums"
     },
     "admin": {
         "userCountry": "Lietotāja valsts",
@@ -1038,6 +1462,38 @@
             "starts": "Sākas",
             "ends": "Beidzas"
         },
+        "hybrid": {
+            "entryCheck": "Pārskatīt sacensību dalības prasības",
+            "format": "Teorijas tests + projekts",
+            "theory": "Teorijas tests",
+            "project": "Projekts",
+            "theoryReceived": "Jūsu galīgās atbildes ir saņemtas.",
+            "theoryMissing": "Atbildes netika iesniegtas.",
+            "theoryInstructions": "Katram jautājumam izvēlieties vienu atbildi. Testu var iesniegt vienu reizi. Pēc iesniegšanas jūsu atbildes ir galīgas.",
+            "points": "{value, plural, zero {# punkti} one {# punkts} other {# punkti}}",
+            "evaluationCriteria": "Projekta vērtēšanas kritēriji",
+            "maximum": "Maksimālais punktu skaits: {maximum}.",
+            "submitTheory": "Iesniegt galīgās atbildes",
+            "submitting": "Iesniedz…",
+            "score": "Punkti: {score} / {maximum}",
+            "projectReceived": "Iesniegtais fails: {filename}",
+            "projectMissing": "Projekts netika iesniegts.",
+            "fileLabel": "Projekta fails",
+            "fileHelp": "Augšupielādējiet projektu kā ZIP vai PDF failu (līdz 20 MiB). Varat to aizstāt līdz sacensību noslēgumam.",
+            "replaceProject": "Aizstāt iesniegto failu",
+            "uploadProject": "Iesniegt projektu",
+            "uploading": "Augšupielādē…",
+            "feedback": "Žūrijas atsauksmes",
+            "unavailable": "Organizatori vēl nav publicējuši testu un projekta aprakstu.",
+            "denied": "Jums pašlaik nav piekļuves šiem materiāliem.",
+            "failed": "Pieprasījumu neizdevās izpildīt. Atsvaidziniet iesniegšanas statusu un mēģiniet vēlreiz.",
+            "fileError": "Izvēlieties netukšu ZIP vai PDF failu līdz 20 MiB.",
+            "conflict": "Jūsu iesniegšanas statuss ir mainījies. Atsvaidziniet to, pirms mēģināt vēlreiz."
+        },
+        "scoring": {
+            "visible": "Gala rezultāti redzami",
+            "visibleDescription": "Gala rezultāti un gala līderu saraksti ir redzami visu šo sacensību laiku."
+        },
         "details": {
             "join": "Pievienoties sacensībām",
             "joinedBadge": "Pievienojies",
@@ -1051,19 +1507,39 @@
             "leaveSuccess": "Jūs esat veiksmīgi pametis sacensības",
             "leaveFailed": "Neizdevās pamest sacensības. Lūdzu, mēģiniet vēlreiz.",
             "shareCompetition": "Kopīgot sacensības",
+            "addToCalendar": "Pievienot kalendāram",
             "linkCopied": "Sacensību saite nokopēta starpliktuvē",
             "copyFailed": "Neizdevās nokopēt saiti",
+            "dnsBlocking": {
+                "title": "Interneta ierobežojumi ir aktīvi",
+                "description": "Šīs sacensības izmanto DNS bloķēšanu, lai interneta piekļuvi ierobežotu tikai ar atļauto vietņu sarakstā iekļautajām vietnēm. Jūsu interneta piekļuve pašlaik ir ierobežota.",
+                "recoveryTitle": "⚠️ Svarīgi: interneta piekļuves atjaunošana",
+                "recoveryDescription": "Ja pēc sacensību beigām rodas interneta savienojuma problēmas, vienkārši vēlreiz atveriet lietotni MLCompete Companion. Tā automātiski atjaunos jūsu parasto interneta piekļuvi."
+            },
             "tabs": {
+                "hybrid": "Tests un projekts",
                 "description": "Apraksts",
                 "rules": "Noteikumi",
                 "problems": "Uzdevumi",
                 "partial": "Daļējais līderu saraksts",
                 "final": "Gala līderu saraksts",
                 "editorial": "Redakcijas raksts",
+                "recording": "Ieraksts",
                 "finish": "Pabeigt",
                 "diplomas": "Diplomi"
             },
+            "recording": {
+                "title": "Ieraksta saite",
+                "description": "Šajās sacensībās jums jānorāda saite uz jūsu darba sesijas ierakstu.",
+                "linkLabel": "Ieraksta saite (piem., Google Drive, YouTube u. c.)",
+                "saveButton": "Saglabāt saiti",
+                "saveSuccess": "Ieraksta saite veiksmīgi saglabāta",
+                "saveError": "Neizdevās saglabāt ieraksta saiti"
+            },
+            "hybridCountdown": "Atlikušas mazāk nekā 10 minūtes. Pārbaudiet, vai esat iesniedzis testu un projektu.",
             "finishEarly": {
+                "hybridDescription": "Ja pabeigsiet priekšlaicīgi, tiks slēgts jūsu tests, projekta augšupielāde un praktisko risinājumu iesūtīšana. Pārbaudiet, vai esat iesniedzis visu savu darbu.",
+                "hybridConfirm": "Vai pabeigt dalību tagad? Savu darbu varēsiet atkal apskatīt pēc sacensību beigām.",
                 "title": "Pabeigt sacensības priekšlaicīgi",
                 "description": "Ja esat izpildījis visus uzdevumus un vēlaties pabeigt sesiju, varat to izdarīt šeit. Kad būsiet pabeidzis, jūs vairs nevarēsiet iesniegt risinājumus vai skatīt uzdevumus līdz sacensību beigām.",
                 "button": "Pabeigt sacensības priekšlaicīgi",
@@ -1077,34 +1553,38 @@
             "timerLabel": "Atlikušais laiks: {days} dienas, {hours} stundas, {minutes} minūtes, {seconds} sekundes",
             "timerDays": "d",
             "timerEndsIn": "Beidzas pēc",
+            "countdownAlert": "Atlikušas mazāk nekā 10 minūtes! Neaizmirstiet izvēlēties savus labākos iesniegumus konkursa galīgajam rezultātu sarakstam!",
+            "finishTabAlert": "Neaizmirstiet izvēlēties savus labākos iesniegumus konkursa galīgajam rezultātu sarakstam!",
             "problemsRefreshed": "Uzdevumi veiksmīgi atjaunināti",
             "refreshFailed": "Neizdevās atjaunināt uzdevumus",
             "problemsHiddenTitle": "Uzdevumi paslēpti",
+            "participantFinishedTitle": "Konkurss beidzies",
             "missingRequiredFieldsMessage": "Jums ir jāaizpilda visi obligātie lauki, lai redzētu uzdevumus.",
             "anticheatSessionNotOkMessage": "Ir radusies problēma ar jūsu anti-cheat sesiju. Lūdzu, pārliecinieties, ka tā darbojas pareizi.",
-            "sessionNotOkMessage": "Pašreizējā sesija nav autorizēta konkursam. Lūdzu, sazinieties ar tehnisko komisiju.",
             "competitionFinishedMessage": "Jūs esat izvēlējies pabeigt konkursu priekšlaicīgi. Uzdevumi atkal būs pieejami pēc tā noslēguma.",
+            "sessionNotOkMessage": "Pašreizējā sesija nav autorizēta konkursam. Lūdzu, sazinieties ar tehnisko komisiju.",
             "refreshProblems": "Atjaunināt uzdevumus",
             "submissionSelection": {
-                "alert": "Uzmanību: Katram uzdevumam ir jāizvēlas ne vairāk kā {count} iesniegumi, lai tie tiktu ņemti vērā galīgajā rezultātu sarakstā. Šo izvēli var veikt tik reižu, cik vēlaties.",
+                "alert": "Uzmanību: katram uzdevumam ir jāizvēlas ne vairāk kā {count} iesniegumi, lai tie tiktu ņemti vērā galīgajā rezultātu sarakstā. Šo izvēli var veikt tik reižu, cik vēlaties. Ņemiet vērā, ka sacensību pēdējās 5 minūtēs jaunus iesniegumus nosūtīt vairs nevar – var tikai izvēlēties no jau esošajiem iesniegumiem.",
                 "acknowledge": "Sapratu",
                 "confirmTitle": "Iepazīšanās apstiprinājums",
                 "confirmDescription": "Vai apstiprināt, ka saprotat, ka jums manuāli jāizvēlas iesniegumi katram uzdevumam?",
                 "confirmButton": "Apstiprināt",
                 "cancelButton": "Atcelt",
+                "participantId": "Dalībnieka ID",
+                "participantIdPlaceholder": "Ievadiet savu dalībnieka ID",
+                "password": "Uzdevumu piekļuves parole",
+                "passwordPlaceholder": "Ievadiet uzdevumu piekļuves paroli",
                 "modalTitle": "Pārbaudiet savu iesniegumu izvēli",
                 "modalDescription": "Konkurss ir noslēdzies. Lūdzu, pārbaudiet, vai esat izvēlējies labākos iesniegumus katram uzdevumam. Tie tiks izmantoti galīgajam kopvērtējumam.",
                 "noSubmissionsSelected": "Šim uzdevumam nav atlasītu iesniegumu!",
                 "reminderToSelect": "Jūs joprojām varat atlasīt vēl {count} iesniegumus."
             },
-            "countdownAlert": "Atlikušas mazāk nekā 10 minūtes! Neaizmirstiet izvēlēties savus labākos iesniegumus konkursa galīgajam rezultātu sarakstam!",
-            "finishTabAlert": "Neaizmirstiet izvēlēties savus labākos iesniegumus konkursa galīgajam rezultātu sarakstam!",
             "diplomas": {
                 "title": "Diplomi",
                 "description": "Jūsu dalības diploms ir gatavs lejupielādei.",
                 "downloadButton": "Lejupielādēt diplomu"
-            },
-            "participantFinishedTitle": "Konkurss beidzies"
+            }
         },
         "home": {
             "title": "Jaunākās sacensības",
@@ -1112,9 +1592,78 @@
             "viewAll": "Skatīt visas sacensības"
         }
     },
+    "competitionMode": {
+        "title": "Jūs piedalāties kārtā sacensību režīmā",
+        "badge": "Notiek",
+        "description": "Līdz kārtas beigām treniņš jums ir slēgts, jo jūs piedalāties kārtā, kas notiek sacensību režīmā. Kad kārta beigsies, viss atkal būs pieejams.",
+        "closedLabel": "Līdz tam jums nav pieejams",
+        "closed": {
+            "problems": "Uzdevumi",
+            "path": "ONIA ceļš",
+            "theory": "Teorija",
+            "editorials": "Uzdevumu risinājumi",
+            "articles": "Raksti"
+        },
+        "open": "Jūsu kārta un sacensību lapa paliek atvērtas.",
+        "visitor": {
+            "title": "Platforma darbojas sacensību režīmā",
+            "description": "Notiek kārta sacensību režīmā, un treniņš ir slēgts līdz tās beigām. Kad kārta beigsies, viss atkal būs pieejams.",
+            "closedLabel": "Līdz tam nav pieejams",
+            "open": "Sacensību lapa paliek atvērta."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Sacensību sērija",
+        "metadataDescription": "Sekojiet visiem posmiem un rezultātiem sērijā {name}.",
+        "modes": {
+            "multiRound": "Vairākas kārtas",
+            "divisions": "Divīzijas"
+        },
+        "tabs": {
+            "overview": "Pārskats",
+            "children": "Kārtas un divīzijas",
+            "combined": "Kopējais līderu saraksts"
+        },
+        "period": "Kopējais norises laiks",
+        "periodHint": "Aprēķināts automātiski no agrākā posma sākuma līdz vēlākā posma beigām.",
+        "starts": "Sākas",
+        "ends": "Beidzas",
+        "events": "{count, plural, zero {# posmi} one {# posms} other {# posmi}}",
+        "problems": "{count, plural, zero {# uzdevumi} one {# uzdevums} other {# uzdevumi}}",
+        "roundLabel": "{number}. kārta",
+        "divisionLabel": "{number}. divīzija",
+        "childrenTitle": "Sacensību grafiks",
+        "childrenMultiRoundDescription": "Katrai kārtai ir savs datums un laiks. Atveriet to, lai pievienotos, risinātu tās uzdevumus vai apskatītu tās atsevišķo līderu sarakstu.",
+        "childrenDivisionsDescription": "Izvēlieties divīziju, kas attiecas uz jums. Katrai divīzijai ir savas sacensības un līderu saraksts.",
+        "viewCompetition": "Atvērt sacensības",
+        "viewLeaderboard": "Skatīt līderu sarakstu",
+        "openSeries": "Atvērt sacensību sēriju {name}",
+        "combinedTitle": "Kopējais līderu saraksts",
+        "combinedDescription": "Kumulatīvās kopsummas, kas balstītas uz katrā kārtā pašlaik redzamajiem rezultātiem, ar sadalījumu pa kārtām un uzdevumiem.",
+        "childLeaderboardsTitle": "Posmu līderu saraksti",
+        "childLeaderboardsDescription": "Īss pārskats par katru posmu. Atveriet sacensības, lai redzētu pilnu kopvērtējumu.",
+        "rank": "Vieta",
+        "participant": "Dalībnieks",
+        "total": "Kopā",
+        "roundTotals": "Kārtu kopsummas",
+        "problemScores": "Uzdevumu rezultāti",
+        "noResults": "Rezultāti vēl nav publicēti.",
+        "unavailable": "Kopējais līderu saraksts vēl nav pieejams.",
+        "errorTitle": "Šo sacensību sēriju neizdevās ielādēt",
+        "errorDescription": "Sērija, iespējams, īslaicīgi nav pieejama. Lūdzu, mēģiniet vēlreiz.",
+        "retry": "Mēģināt vēlreiz",
+        "loading": "Ielādē sacensību sēriju",
+        "childBanner": {
+            "round": "{number}. kārta",
+            "division": "{number}. divīzija",
+            "backToSeries": "Atpakaļ uz {name}"
+        }
+    },
     "roadmap": {
-        "title": "Ceļvedis",
-        "description": "Soļi, kas jums jāseko, lai sagatavotos mašīnmācīšanās sacensībām"
+        "title": "Jūsu ceļš uz ONIA",
+        "description": "Dokuments no ONIA ceļa bibliotēkas: programma, kursi, pamācības, uzdevumu risinājumi un nacionālās izlases materiāli.",
+        "lessonDescription": "Nodarbība no MLCompete mācību plāna sagatavošanās mākslīgā intelekta olimpiādei.",
+        "lessonKeywords": "mašīnmācīšanās, mākslīgais intelekts, MI olimpiāde, mācību plāns"
     },
     "myQuestions": {
         "title": "Mani jautājumi",
@@ -1175,6 +1724,15 @@
                 "lastName": "Uzvārds",
                 "bio": "Biogrāfija / Par mani",
                 "location": "Atrašanās vieta"
+            },
+            "validation": {
+                "required": "Aizpildiet lauku „{field}“.",
+                "usernameTooShort": "Lietotājvārdā jābūt vismaz {min, plural, zero {# rakstzīmēm} one {# rakstzīmei} other {# rakstzīmēm}}.",
+                "usernameTooLong": "Lietotājvārds nedrīkst pārsniegt {max, plural, zero {# rakstzīmes} one {# rakstzīmi} other {# rakstzīmes}}.",
+                "firstNameTooLong": "Vārds nedrīkst pārsniegt {max, plural, zero {# rakstzīmes} one {# rakstzīmi} other {# rakstzīmes}}.",
+                "lastNameTooLong": "Uzvārds nedrīkst pārsniegt {max, plural, zero {# rakstzīmes} one {# rakstzīmi} other {# rakstzīmes}}.",
+                "bioTooLong": "Biogrāfija nedrīkst pārsniegt {max, plural, zero {# rakstzīmes} one {# rakstzīmi} other {# rakstzīmes}}.",
+                "locationTooLong": "Atrašanās vieta nedrīkst pārsniegt {max, plural, zero {# rakstzīmes} one {# rakstzīmi} other {# rakstzīmes}}."
             }
         },
         "institutionSelection": {
@@ -1211,7 +1769,37 @@
                 "liceu": "Vidusskola",
                 "facultate": "Universitāte"
             }
-        }
+        },
+        "completeSubtitle": "Viss ir gatavs. Atrisiniet uzdevumu, lai iegūtu savu pirmo rezultātu.",
+        "solveFirstProblem": "Atrisināt pirmo uzdevumu",
+        "continueWithProblem": "Turpināt ar šo uzdevumu",
+        "paths": {
+            "title": "Kā vēlaties sākt?",
+            "subtitle": "Izvēlieties sev piemērotāko ceļu. Pārējie paliek viena klikšķa attālumā – sākumlapā.",
+            "opensInNewTab": "(atveras jaunā cilnē)",
+            "BEGINNER": {
+                "title": "Iesācējs",
+                "description": "Jūs vēl neesat apmācījis nevienu modeli. 0. uzdevums soli pa solim Google Colab vidē aizvedīs jūs līdz pirmajam rezultātam."
+            },
+            "INTERMEDIATE": {
+                "title": "Vidēji pieredzējis",
+                "description": "Jūs jau esat risinājis mašīnmācīšanās uzdevumus. Trenējieties ar ONIA 2026 vietējā posma uzdevumiem."
+            },
+            "ADVANCED": {
+                "title": "Pieredzējis",
+                "description": "Jūs gatavojaties nacionālajai izlasei vai IOAI. Ieejiet pieredzējušo arēnā un atkārtojiet programmā iekļauto teoriju."
+            },
+            "links": {
+                "firstProblem": "Sākt ar 0. uzdevumu",
+                "easyProblems": "Atrisināt vieglu uzdevumu",
+                "academyPython": "Vēl neprotat Python? Sāciet ar Academia AI",
+                "oniaLocalSet": "Vietējā posma uzdevumi",
+                "learningPlan": "Mācību plāns",
+                "advancedArena": "Ieiet pieredzējušo arēnā",
+                "syllabus": "ONIA programma"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Iestatīšana"
     },
     "profileCompletion": {
         "incomplete": "Nepabeigts",
@@ -1219,6 +1807,7 @@
         "dismissIndicator": "Noraidīt profila aizpildīšanas atgādinājumu"
     },
     "join": {
+        "inviteLinkRequired": "Lai pievienotos šīm sacensībām, atveriet organizatora nosūtīto ielūguma saiti.",
         "registerFailedInitialMessage": "Reģistrācija neizdevās. Lūdzu, pārbaudiet savus datus un mēģiniet vēlreiz.",
         "registerFailedGenericMessage": "Neparedzēta kļūda. Lūdzu, mēģiniet vēlāk.",
         "participantId": "Dalībnieka ID",
@@ -1254,52 +1843,52 @@
         "hasSourceCode": "Iekļauj pirmkodu"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Apelācijas",
+        "description": "Izvēlieties uzdevumus, par kuriem vēlaties iesniegt apelāciju, un katram no tiem sniedziet detalizētu skaidrojumu.",
+        "loading": "Ielādē apelācijas",
+        "loadErrorTitle": "Neizdevās ielādēt jūsu apelācijas",
+        "loadErrorDescription": "Mēģiniet vēlreiz, lai redzētu savu apelāciju pašreizējo statusu.",
+        "retry": "Mēģināt vēlreiz",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "Gaida izskatīšanu",
+            "accepted": "Pieņemta",
+            "rejected": "Noraidīta"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Atlikušais laiks: {time}",
+        "problemFallback": "Uzdevums #{id}",
+        "committeeResponse": "Komisijas atbilde",
+        "removeAppealAria": "Noņemt apelāciju par {problem}",
+        "removeProblem": "Noņemt uzdevumu",
+        "reasonLabel": "Apelācijas iemesls",
+        "reasonPlaceholder": "Paskaidrojiet, kāpēc iesniedzat apelāciju par šo uzdevumu...",
+        "explanationAria": "Apelācijas skaidrojums: {problem}",
+        "minimumCharacters": "Vismaz {minimum} rakstzīmes ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 rakstzīme} zero {# rakstzīmes} one {# rakstzīme} other {# rakstzīmes}}",
+        "completed": "Aizpildīts",
+        "submitSuccess": "{count, plural, =1 {Apelācija veiksmīgi iesniegta} zero {# apelācijas veiksmīgi iesniegtas} one {# apelācija veiksmīgi iesniegta} other {# apelācijas veiksmīgi iesniegtas}}",
+        "submitError": "Neizdevās iesniegt jūsu apelācijas. Lūdzu, mēģiniet vēlreiz.",
+        "successTitle": "Apelācijas iesniegtas",
+        "successDescription": "Mēs jums paziņosim, kad komisija atbildēs.",
+        "problemsTitle": "Uzdevumi",
+        "selectAll": "Atlasīt visus ({count})",
+        "draftsTitle": "{count, plural, =1 {1 iesniedzama apelācija} zero {# iesniedzamas apelācijas} one {# iesniedzama apelācija} other {# iesniedzamas apelācijas}}",
+        "selectPrompt": "Lai sāktu, augstāk atlasiet vienu vai vairākus uzdevumus.",
+        "allAppealed": "Jūs jau esat iesniedzis apelāciju par visiem pieejamajiem uzdevumiem.",
+        "completedCount": "Aizpildītas {completed}/{total}",
+        "completedProgress": "Aizpildītas {completed} no {total} apelācijām",
+        "cancel": "Atcelt",
+        "submitting": "Iesniedz...",
+        "submitCount": "{count, plural, =1 {Iesniegt apelāciju} zero {Iesniegt # apelācijas} one {Iesniegt # apelāciju} other {Iesniegt # apelācijas}}",
+        "yourAppeals": "Jūsu apelācijas",
+        "appealOther": "Iesniegt apelāciju par citiem uzdevumiem",
+        "submitAppeal": "Iesniegt apelāciju",
+        "registeredTitle": "Apelācija reģistrēta",
+        "registeredDescription": "Jūsu apelācija ir reģistrēta. Sīkāka informācija šeit parādīsies pēc tās apstrādes.",
+        "expiredDescription": "Apelāciju iesniegšanas termiņš ir beidzies.",
+        "discardTitle": "Vai atmest šīs apelācijas?",
+        "discardDescription": "Ja aizvērsiet šo veidlapu, jūsu nesaglabātie skaidrojumi tiks zaudēti.",
+        "continueEditing": "Turpināt rediģēt",
+        "discard": "Atmest"
     },
     "achievements": {
         "title": "Sasniegumi",
@@ -1395,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Pirmie soļi",
+            "FIRST_UPSOLVE": "Otrā elpa",
+            "FIRST_EDITORIAL_READ": "Mācos no labākajiem",
+            "FIRST_SIMULATION": "Ģenerālmēģinājums",
             "SOLVE_10": "Sākums",
             "SOLVE_50": "Uzdevumu mednieks",
             "SOLVE_100": "Simtnieku klubs",
@@ -1427,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Zināšanu veidotājs",
             "ARTICLE_AUTHOR_25": "Kopienas zinātnieks",
             "FIRST_EDITORIAL": "Uzdevumu izgaismotājs",
-            "EDITORIAL_AUTHOR_10": "Uzdevumu risinājumu mentors"
+            "EDITORIAL_AUTHOR_10": "Uzdevumu risinājumu mentors",
+            "THEORY_STREAK_7": "Teorijas nedēļa"
         },
         "descriptions": {
             "FIRST_SOLVE": "Atrisiniet savu pirmo uzdevumu",
+            "FIRST_UPSOLVE": "Atrisiniet kārtas uzdevumu pēc tam, kad kārta ir beigusies",
+            "FIRST_EDITORIAL_READ": "Izlasiet savu pirmo uzdevuma risinājumu",
+            "FIRST_SIMULATION": "Pabeidziet iepriekšējas kārtas simulāciju ar vismaz vienu iesūtīšanu",
             "SOLVE_10": "Atrisiniet 10 uzdevumus",
             "SOLVE_50": "Atrisiniet 50 uzdevumus",
             "SOLVE_100": "Atrisiniet 100 uzdevumus",
@@ -1463,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Esiet norādīts kā autors 10 publicētos rakstos",
             "ARTICLE_AUTHOR_25": "Esiet norādīts kā autors 25 publicētos rakstos",
             "FIRST_EDITORIAL": "Esiet norādīts kā autors savā pirmajā publicētajā uzdevuma risinājumā",
-            "EDITORIAL_AUTHOR_10": "Esiet norādīts kā autors 10 publicētos uzdevumu risinājumos"
+            "EDITORIAL_AUTHOR_10": "Esiet norādīts kā autors 10 publicētos uzdevumu risinājumos",
+            "THEORY_STREAK_7": "Pabeidziet ikdienas teorijas viktorīnu 7 dienas pēc kārtas"
         },
         "categories": {
             "PROBLEM_SOLVING": "Uzdevumu risināšana",
@@ -1524,7 +2121,13 @@
             "EXPERT": "21.-30. līmenis: Apgūstat pamatus",
             "MASTER": "31.-40. līmenis: Sasniedzat izcilību",
             "LEGEND": "41.-50. līmenis: Leģendārais statuss"
-        }
+        },
+        "levelTier": "{level}. līmenis • {tier}",
+        "totalXpValue": "Kopā XP: {xp}",
+        "progressValue": "Progress: {current} / {needed} XP",
+        "toNextLevel": "{percent} līdz {level}. līmenim",
+        "totalXpMaxLevel": "{xp} XP • Maksimālais līmenis",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filtri",
@@ -1555,7 +2158,33 @@
         "noResultsDescription": "Mēģiniet pielāgot filtrus vai meklēšanas vaicājumu",
         "resultsCount": "{count, plural, =0 {Nav uzdevumu} =1 {1 uzdevums} other {# uzdevumi}}",
         "problemsCount": "{count, plural, =1 {uzdevums} other {uzdevumi}}",
-        "applyingFilters": "Piemēro filtrus..."
+        "applyingFilters": "Piemēro filtrus...",
+        "status": "Statuss",
+        "statusOptions": {
+            "all": "Visi uzdevumi",
+            "solved": "Atrisināti",
+            "improvable": "Var uzlabot",
+            "attempted": "Mēģināti, bez rezultāta",
+            "unattempted": "Nav mēģināti"
+        },
+        "statusHint": "„Atrisināti“ nozīmē 100 punktus. „Var uzlabot“ – jūsu rezultāts ir zem 100.",
+        "sources": "Avots",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – vietējais posms",
+            "ONIA_COUNTY": "ONIA – novada posms",
+            "ONIA_NATIONAL": "ONIA – valsts posms",
+            "LOT": "Nacionālā izlase (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Kārtot",
+        "sortOptions": {
+            "recommended": "Ieteiktie",
+            "easiest": "Vieglākie",
+            "mostSolved": "Visvairāk atrisinātie",
+            "newest": "Jaunākie",
+            "unattempted": "Vispirms nemēģinātie"
+        },
+        "skillTags": "Prasmes"
     },
     "requiredFields": {
         "title": "Trūkst obligāto lauku",
@@ -1577,11 +2206,1853 @@
             "schoolTeacher": "Koordinējošais skolotājs"
         },
         "selectInstitution": "Izvēlēties iestādi",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Pārbauda nepieciešamo informāciju...",
+        "loadErrorTitle": "Neizdevās pārbaudīt nepieciešamo informāciju",
+        "loadErrorDescription": "Mēģiniet vēlreiz, pirms turpināt dalību šajās sacensībās.",
         "success": "Informācija veiksmīgi atjaunināta",
         "error": "Neizdevās atjaunināt informāciju",
         "updateValues": "Atjaunināt obligātos laukus"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Pretkrāpšanas kontrole",
+            "ariaLabel": "Šajās sacensībās ir ieslēgta pretkrāpšanas uzraudzība",
+            "tooltipTitle": "Pretkrāpšanas aizsardzība",
+            "tooltipDescription": "Šīm sacensībām nepieciešama lietotne MLCompete Companion, kas dalības laikā uzrauga pārlūkprogrammas darbības un palaistos procesus."
+        },
+        "indicator": {
+            "title": "Pretkrāpšanas uzraudzība",
+            "description": "Šīs sacensības izmanto pretkrāpšanas uzraudzību, lai nodrošinātu godīgu norisi. Dalībniekiem jāinstalē un jāpalaiž lietotne MLCompete Companion.",
+            "requirements": "Prasības",
+            "requirementsList": {
+                "companionApp": "Instalējiet lietotni MLCompete Companion",
+                "keepRunning": "Sacensību laikā turiet lietotni palaistu",
+                "consent": "Sniedziet piekrišanu darbību uzraudzībai"
+            },
+            "monitoringScope": "Uzraudzības apjoms",
+            "monitoringScopeList": {
+                "browserUrls": "Aktīvie pārlūkprogrammas URL (salīdzināti ar atļauto sarakstu)",
+                "processes": "Palaistie procesi (salīdzināti ar aizliegto sarakstu)",
+                "heartbeat": "Savienojuma statuss (periodisks signāls)"
+            },
+            "privacyNote": "Piezīme par privātumu: tiek vākti tikai URL un procesu nosaukumi. Lapu saturs, taustiņsitieni un ekrānuzņēmumi netiek ierakstīti."
+        },
+        "rules": {
+            "title": "Pretkrāpšanas noteikumi",
+            "description": "Šīs sacensības aizsargā MLCompete pretkrāpšanas sistēma. Piedaloties jūs piekrītat tālāk minētajam:",
+            "rule1": "Visu sacensību laiku jums jābūt instalētai un palaistai lietotnei MLCompete Companion",
+            "rule2": "Jūsu pārlūkprogrammas darbības tiks salīdzinātas ar atļauto vietņu sarakstu",
+            "rule3": "Palaistie procesi tiks salīdzināti ar aizliegto lietotņu sarakstu",
+            "rule4": "Pārkāpumi var izraisīt automātisku diskvalifikāciju",
+            "rule5": "Izrakstīšanās un atkārtota pierakstīšanās sacensību laikā var izraisīt diskvalifikāciju"
+        },
+        "installModal": {
+            "title": "Nepieciešama pretkrāpšanas lietotne MLCompete Companion",
+            "description": "Šīm sacensībām godīgas norises nodrošināšanai nepieciešama lietotne MLCompete Companion. Lūdzu, instalējiet un palaidiet lietotni pirms pievienošanās.",
+            "downloadSection": {
+                "title": "Lejupielādēt lietotni Companion",
+                "description": "Izvēlieties savu operētājsistēmu, lai lejupielādētu instalētāju:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64 bitu)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel un Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64 bitu)",
+                "downloadFor": "Lejupielādēt platformai {platform}"
+            },
+            "installSteps": {
+                "title": "Instalēšanas soļi",
+                "step1": "Lejupielādējiet instalētāju savai operētājsistēmai",
+                "step2": "Palaidiet instalētāju un izpildiet ekrānā redzamos norādījumus",
+                "step3": "Palaidiet lietotni MLCompete Companion",
+                "step4": "Pierakstieties ar saviem MLCompete pieteikšanās datiem",
+                "step5": "Izvēlieties šīs sacensības no saraksta"
+            },
+            "dataCollection": {
+                "title": "Paziņojums par datu vākšanu",
+                "description": "Sacensību laikā lietotne Companion vāc šādus datus:",
+                "urls": "Aktīvie pārlūkprogrammas URL (lai pārbaudītu atļautās vietnes)",
+                "processes": "Palaisto procesu nosaukumi (lai atklātu aizliegtas lietotnes)",
+                "timestamps": "Darbību laikspiedoli (pārkāpumu uzskaitei)",
+                "privacyNote": "Mēs NEVĀCAM: lapu saturu, taustiņsitienus, ekrānuzņēmumus vai personiskos failus."
+            },
+            "consent": {
+                "label": "Es saprotu un piekrītu iepriekš aprakstītajai datu vākšanai",
+                "privacyLink": "Skatīt privātuma politiku"
+            },
+            "buttons": {
+                "cancel": "Atcelt",
+                "confirm": "Lietotne ir instalēta un savienota",
+                "connecting": "Pārbauda savienojumu..."
+            },
+            "errors": {
+                "notConnected": "Lietotne Companion netika atrasta. Lūdzu, pārliecinieties, ka lietotne ir palaista un savienota.",
+                "consentRequired": "Lai turpinātu, jums jāpiekrīt datu vākšanas noteikumiem."
+            },
+            "status": {
+                "connected": "Lietotne Companion savienota",
+                "disconnected": "Lietotne Companion nav savienota",
+                "checking": "Pārbauda savienojuma statusu..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Jūs esat diskvalificēts",
+            "description": "Jūsu dalība šajās sacensībās ir pārtraukta noteikumu pārkāpuma dēļ.",
+            "competitionLabel": "Sacensības",
+            "reasonLabel": "Iemesls",
+            "timestampLabel": "Diskvalifikācijas laiks",
+            "warningMessage": "Jūs vairs nevarat piekļūt šo sacensību uzdevumiem vai iesūtīt risinājumus.",
+            "acknowledgeButton": "Saprotu",
+            "contactSupport": "Ja uzskatāt, ka tā ir kļūda, lūdzu, sazinieties ar sacensību organizatoriem."
+        },
+        "disqualification": {
+            "bannerTitle": "Jūs esat diskvalificēts",
+            "bannerDescription": "Jūs esat diskvalificēts no šīm sacensībām. Kamēr sacensības notiek, jūs nevarat iesūtīt risinājumus.",
+            "reason": "Iemesls",
+            "disqualifiedAt": "Diskvalifikācijas laiks",
+            "submissionBlocked": "Iesūtīšana ir bloķēta, jo jūs esat diskvalificēts no šīm sacensībām."
+        },
+        "statusIndicator": {
+            "connected": "Savienots",
+            "monitoring": "Notiek uzraudzība",
+            "interrupted": "Pārtraukts",
+            "disconnected": "Atvienots",
+            "connectedTooltip": "Lietotne Companion ir savienota un gatava uzraudzībai.",
+            "monitoringTooltip": "Lietotne Companion sacensību laikā aktīvi uzrauga jūsu darbības.",
+            "interruptedTooltip": "Savienojums ar lietotni Companion tika pārtraukts. Lūdzu, pārliecinieties, ka lietotne ir palaista.",
+            "disconnectedTooltip": "Lietotne Companion nav savienota. Lūdzu, palaidiet lietotni un pierakstieties."
+        },
+        "companionStatus": {
+            "checking": "Pārbauda savienojuma statusu...",
+            "connected": "Lietotne Companion savienota",
+            "connectedWithMode": "Lietotne Companion savienota ({mode})",
+            "disconnected": "Lietotne Companion nav savienota",
+            "modeLabel": "Režīms",
+            "modes": {
+                "PreJoin": "Pirms pievienošanās",
+                "Active": "Aktīva uzraudzība",
+                "Inactive": "Neaktīvs"
+            },
+            "instructions": {
+                "title": "Lai savienotu:",
+                "step1": "Lejupielādējiet lietotni MLCompete Companion",
+                "step2": "Palaidiet lietotni un pierakstieties",
+                "step3": "Lietotnē izvēlieties šīs sacensības",
+                "refresh": "Pārbaudīt savienojumu",
+                "checking": "Pārbauda...",
+                "download": "Lejupielādēt lietotni"
+            }
+        },
+        "connectionGate": {
+            "checking": "Pārbauda savienojumu ar lietotni Companion...",
+            "retry": "Mēģināt vēlreiz",
+            "connected": "Lietotne Companion savienota",
+            "notConnected": {
+                "title": "Nepieciešama lietotne Companion",
+                "description": "Šīm sacensībām nepieciešama palaista lietotne MLCompete Companion. Lūdzu, palaidiet lietotni un pierakstieties, lai piekļūtu sacensību saturam.",
+                "steps": {
+                    "title": "Lai turpinātu:",
+                    "step1": "Lejupielādējiet un instalējiet lietotni MLCompete Companion",
+                    "step2": "Palaidiet lietotni un pierakstieties ar savu kontu",
+                    "step3": "Lietotnē izvēlieties šīs sacensības"
+                },
+                "checkAgain": "Pārbaudīt savienojumu",
+                "download": "Lejupielādēt lietotni",
+                "startSetup": "Sākt iestatīšanu"
+            },
+            "interrupted": {
+                "title": "Savienojums pārtraukts",
+                "description": "Savienojums ar jūsu lietotni Companion tika zaudēts. Lūdzu, pārliecinieties, ka lietotne ir palaista, lai izvairītos no diskvalifikācijas.",
+                "lastSeen": "Pēdējais signāls: pirms {seconds} s",
+                "checkNow": "Pārbaudīt tagad"
+            }
+        },
+        "onboardingGate": {
+            "title": "Nepieciešama drošās pārlūkprogrammas iestatīšana",
+            "sebTitle": "Safe Exam Browser iestatīšana",
+            "description": "Izpildiet tālāk norādītos soļus, lai pievienotos sacensībām {competitionName}.",
+            "sebDescription": "Šīm sacensībām nepieciešams Safe Exam Browser (SEB) — droša pārlūkprogramma, kas eksāmena laikā neļauj piekļūt citām lietotnēm. Lai sāktu, izpildiet tālāk norādītos soļus.",
+            "setupOnlyTitle": "Pabeidziet drošās pārlūkprogrammas iestatīšanu",
+            "setupOnlyDescription": "Jūs esat pievienots sacensībām {competitionName}. Izpildiet tālāk norādītos soļus, lai iestatītu Safe Exam Browser un piekļūtu sacensību uzdevumiem.",
+            "cancelButton": "Atcelt",
+            "loading": "Pārbauda iestatīšanas statusu...",
+            "errorLoading": "Neizdevās pārbaudīt jūsu iestatīšanas statusu. Lūdzu, mēģiniet vēlreiz.",
+            "retry": "Mēģināt vēlreiz",
+            "stepIndicator": {
+                "ariaLabel": "Iestatīšanas progress",
+                "stepComplete": "{step} - Pabeigts",
+                "stepActive": "{step} - Pašreizējais solis",
+                "stepPending": "{step} - Gaida"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Lejupielādēt Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) ir bezmaksas droša pārlūkprogramma, ko izmanto tiešsaistes eksāmeniem. Lejupielādējiet un instalējiet to savā ierīcē.",
+                    "downloadFor": "Lejupielādēt platformai {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64 bitu)",
+                        "macos": "macOS 11 Big Sur vai jaunāka versija",
+                        "ios": "iOS/iPadOS 12 vai jaunāka versija"
+                    },
+                    "noLinux": "Safe Exam Browser nav pieejams Linux sistēmai. Lai piedalītos, lūdzu, izmantojiet Windows, macOS vai iOS ierīci.",
+                    "confirmButton": "Esmu instalējis SEB",
+                    "learnMore": "Uzzināt vairāk par Safe Exam Browser"
+                },
+                "install": {
+                    "title": "Instalēšana un palaišana",
+                    "description": "Instalējiet Safe Exam Browser savā ierīcē un pārliecinieties, ka tas pareizi palaižas.",
+                    "confirmButton": "Esmu instalējis un palaidis SEB",
+                    "step1": "Atveriet lejupielādēto instalētāja failu",
+                    "step2": "Izpildiet ekrānā redzamos norādījumus, lai pabeigtu instalēšanu",
+                    "step3": "Vienreiz palaidiet Safe Exam Browser, lai pārbaudītu, vai tas darbojas"
+                },
+                "sebConfig": {
+                    "title": "Lejupielādēt sacensību konfigurāciju",
+                    "description": "Lejupielādējiet konfigurācijas failu, kas savieno Safe Exam Browser ar šīm sacensībām.",
+                    "downloadButton": "Lejupielādēt SEB konfigurācijas failu",
+                    "instructions": "Pēc lejupielādes veiciet dubultklikšķi uz .seb faila. Tas automātiski atvērs Safe Exam Browser ar šīm sacensībām pareizajiem iestatījumiem.",
+                    "confirmButton": "Esmu atvēris konfigurācijas failu"
+                },
+                "consent": {
+                    "title": "Piekrist un pievienoties",
+                    "description": "Iepazīstieties ar eksāmena nosacījumiem un apstipriniet, lai pievienotos sacensībām.",
+                    "sebWarningTitle": "Svarīgi — lūdzu, izlasiet uzmanīgi",
+                    "sebWarning1": "Tiklīdz sāksiet, Safe Exam Browser fiksēs jūsu ekrānu sacensību lapā. Jūs nevarēsiet pārslēgties uz citām lietotnēm.",
+                    "sebWarning2": "Safe Exam Browser aizvēršana vai iziešana no tā sacensību laikā izraisīs automātisku diskvalifikāciju.",
+                    "sebWarning3": "Pirms sākšanas pārliecinieties, ka jums ir stabils interneta savienojums.",
+                    "sebCheckboxLabel": "Es saprotu, ka iziešana no Safe Exam Browser sacensību laikā izraisīs manu diskvalifikāciju, un piekrītu piedalīties ar šiem nosacījumiem",
+                    "privacyLink": "Skatīt privātuma politiku",
+                    "joinButton": "Pievienoties sacensībām",
+                    "joining": "Pievienojas...",
+                    "completeSetupButton": "Pabeigt iestatīšanu",
+                    "completing": "Pabeidz..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Lai turpinātu, jums jāpiekrīt eksāmena nosacījumiem.",
+                "joinFailed": "Neizdevās pievienoties sacensībām. Lūdzu, mēģiniet vēlreiz."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Pārbauda pretkrāpšanas statusu...",
+            "onboardingRequired": {
+                "title": "Nepieciešama pretkrāpšanas iestatīšana",
+                "description": "Pirms piekļūt sacensību {competitionName} uzdevumiem, jums jāpabeidz pretkrāpšanas iestatīšana.",
+                "startButton": "Sākt iestatīšanu"
+            },
+            "connectionLost": {
+                "title": "Savienojums zaudēts",
+                "description": "Savienojums ar jūsu lietotni Companion tika zaudēts. Lūdzu, pārliecinieties, ka lietotne ir palaista, lai izvairītos no diskvalifikācijas.",
+                "lastSeen": "Pēdējais signāls: pirms {seconds} s",
+                "reconnect": "Pārbaudīt savienojumu"
+            }
+        },
+        "setupRequired": {
+            "title": "Nepieciešama iestatīšana",
+            "description": "Jūs esat pievienots šīm sacensībām, taču pirms piekļuves uzdevumiem jums jāpabeidz pretkrāpšanas iestatīšana.",
+            "completeSetup": "Pabeigt iestatīšanu"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "Nepieciešams SEB",
+            "ariaLabel": "Šīm sacensībām nepieciešams Safe Exam Browser",
+            "tooltipTitle": "Nepieciešams Safe Exam Browser",
+            "tooltipDescription": "Lai piedalītos šajās sacensībās, jums jāizmanto Safe Exam Browser."
+        },
+        "download": {
+            "title": "Nepieciešams Safe Exam Browser",
+            "description": "Drošai dalībai šajās sacensībās nepieciešams Safe Exam Browser (SEB).",
+            "whatIsSeb": "SEB ir droša pārlūkprogramma, kas sacensību laikā neļauj piekļūt citām lietotnēm.",
+            "downloadConfig": "Lejupielādēt SEB konfigurāciju",
+            "downloadConfigDescription": "Lejupielādējiet šo failu un atveriet to ar SEB, lai sāktu sacensības.",
+            "installers": {
+                "title": "Instalēt Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Kā piedalīties",
+                "step1": "Instalējiet Safe Exam Browser savai platformai",
+                "step2": "Lejupielādējiet tālāk pieejamo sacensību konfigurācijas failu",
+                "step3": "Atveriet .seb failu, lai palaistu SEB kioska režīmā",
+                "step4": "Pierakstieties un aizvadiet sacensības"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Interneta ierobežojumi",
+        "description": "Ja pievienosieties sacensībām {competitionName}, jūsu ierīcē tiks ieslēgti interneta ierobežojumi:",
+        "restrictions": {
+            "title": "Ierobežota interneta piekļuve",
+            "description": "Jūsu interneta piekļuve tiks ierobežota tikai ar atļauto vietņu sarakstā iekļautajām vietnēm. Tas nodrošina godīgu sacensību norisi, liedzot piekļuvi neatļautiem resursiem."
+        },
+        "blockedCategories": {
+            "title": "Bloķētās vietņu kategorijas",
+            "item1": "Sociālie tīkli un ziņapmaiņas platformas",
+            "item2": "MI asistenti un koda ģenerēšanas rīki",
+            "item3": "Visas pārējās vietnes, kas nav atļauto sarakstā"
+        },
+        "automaticRemoval": {
+            "title": "Automātiska noņemšana",
+            "description": "Šie ierobežojumi tiks automātiski noņemti, kad sacensības beigsies vai kad jūs tās pametīsiet. Jūsu parastā interneta piekļuve tiks atjaunota."
+        },
+        "cancel": "Atcelt",
+        "acceptAndJoin": "Pieņemt un pievienoties"
+    },
+    "problemProposals": {
+        "eyebrow": "Uzdevumu laboratorija",
+        "title": "Pārvērtiet spēcīgu ideju nākamajā izaicinājumā",
+        "description": "Izveidojiet pilnīgu uzdevuma priekšlikumu, pārbaudiet tā vērtētāju izolētā validācijas palaidienā un nosūtiet vienu pārskatītu paketi platformas komandai.",
+        "newProposal": "Jauns uzdevuma priekšlikums",
+        "evaluatorGuide": "Vērtētāja rokasgrāmata",
+        "untitled": "Uzdevums bez nosaukuma",
+        "noSummary": "Pievienojiet īsu kopsavilkumu, lai izskaidrotu izaicinājumu.",
+        "updated": "Atjaunināts {date}",
+        "stats": {
+            "total": "Kopā",
+            "inReview": "Pārskatīšanā",
+            "needsWork": "Nepieciešamas izmaiņas"
+        },
+        "safety": {
+            "title": "Privāts, līdz to apstiprina administrators",
+            "description": "Patiesās vērtības, vērtētāja kods un validācijas iesūtīšanas ir pieejamas tikai pārskatītājiem. Apstiprināšana importē uzdevuma melnrakstu administrēšanas panelī un nekad to nepublicē automātiski."
+        },
+        "library": {
+            "title": "Jūsu priekšlikumi",
+            "description": "Turpiniet melnrakstu, palaidiet validāciju vai atbildiet uz pārskatītāju atsauksmēm."
+        },
+        "empty": {
+            "title": "Jūsu pirmais uzdevums var sākties šeit",
+            "description": "Apvienojiet ideju, formulējumu, failus, vērtētāju un vērtēšanas modeli. Privātu melnrakstu varat saglabāt, pirms viss ir gatavs.",
+            "action": "Sākt priekšlikumu"
+        },
+        "readiness": {
+            "label": "Priekšlikuma gatavība"
+        },
+        "difficulty": {
+            "EASY": "Viegls",
+            "MEDIUM": "Vidējs",
+            "HARD": "Grūts"
+        },
+        "status": {
+            "DRAFT": "Melnraksts",
+            "PENDING": "Pārskatīšanā",
+            "CHANGES_REQUESTED": "Pieprasītas izmaiņas",
+            "APPROVED": "Pieņemts · gaida publicēšanu",
+            "REJECTED": "Nav apstiprināts"
+        },
+        "pagination": {
+            "label": "Uzdevumu priekšlikumu lapas",
+            "previous": "Iepriekšējā lapa",
+            "next": "Nākamā lapa",
+            "page": "Lapa {page} no {pages}"
+        },
+        "access": {
+            "title": "Uzdevumu priekšlikumi šim kontam nav pieejami",
+            "description": "Jūsu konts vēl nevar piekļūt dalībnieku priekšlikumu darbvietai."
+        },
+        "error": {
+            "title": "Jūsu uzdevumu priekšlikumus neizdevās ielādēt",
+            "description": "Priekšlikumu darbvieta īslaicīgi nav pieejama. Lūdzu, mēģiniet vēlreiz.",
+            "retry": "Mēģināt vēlreiz"
+        },
+        "steps": {
+            "label": "Uzdevuma priekšlikuma soļi",
+            "idea": {
+                "short": "Ideja",
+                "title": "Definējiet izaicinājumu",
+                "description": "Sniedziet pārskatītājiem īsāko precīzo priekšstatu par to, ko dalībnieki apgūs un izveidos."
+            },
+            "statement": {
+                "short": "Formulējums",
+                "title": "Uzrakstiet formulējumu dalībniekiem",
+                "description": "Izskaidrojiet uzdevumu, datus, sagaidāmo izvadi, ierobežojumus un piemērus. Tiek atbalstīts Markdown, tabulas, formulas un koda bloki."
+            },
+            "files": {
+                "short": "Faili",
+                "title": "Sagatavojiet pārskatīšanas paketi",
+                "description": "Katram failam ir noteikta loma un redzamība. Privātie vērtēšanas resursi nekad netiek atklāti dalībniekiem."
+            },
+            "evaluator": {
+                "short": "Vērtētājs",
+                "title": "Validējiet vērtētāja kontraktu",
+                "description": "Palaidiet vērtētāju ar savu paraugu un patiesajām vērtībām, pirms lūdzat administratoram to pārskatīt."
+            },
+            "scoring": {
+                "short": "Vērtēšana",
+                "title": "Padariet vērtēšanu saprotamu",
+                "description": "Nosauciet katru apakšuzdevumu un metriku tieši tā, kā dalībniekiem tie jāredz vērtēšanas rezultātos."
+            },
+            "review": {
+                "short": "Pārskatīšana",
+                "title": "Nosūtiet vienu pilnīgu, drošu paketi",
+                "description": "Izpildiet visas gatavības pārbaudes, pievienojiet pārskatītājiem noderīgu kontekstu un pēc tam iesniedziet pašreizējo versiju."
+            }
+        },
+        "editor": {
+            "back": "Atpakaļ uz maniem priekšlikumiem",
+            "newEyebrow": "Jauns uzdevuma melnraksts",
+            "editEyebrow": "Uzdevuma priekšlikuma rediģēšana",
+            "saving": "Saglabā...",
+            "autosavePending": "Gaida automātisko saglabāšanu",
+            "savedLocally": "Atjaunots lokāli",
+            "saved": "Visas izmaiņas ir saglabātas",
+            "save": "Saglabāt melnrakstu",
+            "previous": "Atpakaļ",
+            "next": "Saglabāt un turpināt",
+            "submit": "Iesniegt pārskatīšanai",
+            "resubmit": "Atkārtoti iesniegt izmaiņas",
+            "cancelReview": "Atcelt pārskatīšanu",
+            "inReview": "Notiek pārskatīšana",
+            "approved": "Pieņemts · gaida publicēšanu",
+            "reviewLockedTitle": "Pārskatītāji pārbauda šo versiju.",
+            "reviewLockedDescription": "Kamēr priekšlikums ir rindā, tas ir tikai lasāms. Atceliet pārskatīšanu, ja jums tas atkal jārediģē."
+        },
+        "fields": {
+            "title": {
+                "label": "Uzdevuma nosaukums",
+                "placeholder": "Viegli iegaumējams, precīzs izaicinājuma nosaukums"
+            },
+            "summary": {
+                "label": "Īss kopsavilkums",
+                "placeholder": "Kas dalībniekiem jāizveido, un kas padara šo izaicinājumu noderīgu?",
+                "help": "Tas kļūs par viegli pārskatāmu aprakstu uzdevumu katalogā."
+            },
+            "difficulty": {
+                "label": "Paredzamā grūtības pakāpe"
+            },
+            "evaluationType": {
+                "label": "Iesūtīšanas formāts",
+                "help": "Izvēlieties formātu, kādā vērtētājs saņem dalībnieku iesūtītos datus."
+            },
+            "statement": {
+                "label": "Uzdevuma formulējums",
+                "placeholder": "Sāciet ar mērķi, pēc tam aprakstiet datus, izvadi, ierobežojumus un piemērus...",
+                "help": "Formulējumam jābūt pašpietiekamam. Neobligātos lejupielādējamos pielikumus pārvalda sadaļā „Faili“; nekad neielīmējiet šeit pagaidu augšupielādes vai lejupielādes URL.",
+                "characters": "Rakstzīmes: {count}"
+            },
+            "author": {
+                "title": "Publiska autora norāde",
+                "help": "Ja priekšlikums tiks apstiprināts, tiks rādīts tieši šāds vārds un uzvārds. Varat norādīt uzdevuma sākotnējo autoru.",
+                "firstName": "Vārds",
+                "lastName": "Uzvārds",
+                "noEmail": "Autora vārds ir publisks. Izmantojiet vārdu, nevis e-pasta adresi."
+            },
+            "categories": {
+                "label": "Kategorijas",
+                "help": "Izvēlieties tēmas, kas palīdz dalībniekiem atrast uzdevumu. Varat atlasīt līdz 20."
+            },
+            "metricPreference": {
+                "label": "Kārtošanas princips",
+                "help": "Tas nosaka, kā līderu sarakstos tiek sakārtotas vienādas vai konkurējošas metrikas vērtības."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Lielāka metrika ir labāka",
+            "SMALLER_IS_BETTER": "Mazāka metrika ir labāka",
+            "FASTER_SUBMISSION_IS_BETTER": "Vienādu rezultātu gadījumā priekšroka agrākai iesūtīšanai"
+        },
+        "files": {
+            "privacyNotice": "Faili, kas atzīmēti kā pieejami tikai pārskatītājiem, tiek nodrošināti ar privātu piekļuvi uz ierobežotu laiku. Neiekļaujiet nevienā augšupielādē paroles, piekļuves pilnvaras, personas datus vai trešo pušu noslēpumus.",
+            "reviewersOnly": "Tikai pārskatītājiem",
+            "publicAfterApproval": "Publisks pēc apstiprināšanas",
+            "maxSize": "Maksimums {size}",
+            "choose": "Izvēlēties failu",
+            "uploading": "Sagatavo drošu augšupielādi...",
+            "hashing": "Pārbauda failu: {percent}%",
+            "missing": "Fails vēl nav augšupielādēts.",
+            "tooLarge": "Šis fails pārsniedz {size} ierobežojumu.",
+            "open": "Atvērt {name}",
+            "delete": "Dzēst {name}",
+            "statementImages": "Papildu faili ir tikai lejupielādējami pielikumi. Nekad neielīmējiet to pagaidu augšupielādes vai lejupielādes URL formulējumā.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Dalībnieku datu kopa",
+                    "description": "Datu kopa vai sākuma arhīvs, ko dalībnieki saņem, kad uzdevums tiek publicēts."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Patiesās vērtības",
+                    "description": "Privātās sagaidāmās vērtības, ko izmanto vērtētājs. Augšupielādējiet CSV, TXT, JSON vai ZIP neatkarīgi no dalībnieku iesūtīšanas formāta."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Pielāgots vērtētājs",
+                    "description": "Python fails, kas īsteno pašreizējo vērtētāja kontraktu."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Iesūtīšanas paraugs",
+                    "description": "Privāts validācijas piemērs, kam jāatbilst izvēlētajam iesūtīšanas formātam. Pēc pārskatīšanas tas tiek automātiski dzēsts un nekad netiek publicēts."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Colab bāzes risinājums",
+                    "description": "Python fails solution.py ar funkciju main(dataset_path, output_path), kas apmāca vienkāršu modeli un ieraksta iesūtīšanas failu (piemēram, submission.csv). Pēc apstiprināšanas tas kļūst par sākuma kodu katra dalībnieka Colab piezīmju grāmatiņā."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Atsauces iesūtīšana (neobligāti)",
+                    "description": "Neobligāta privāta, noteikti pareiza izvade, kas pārskatītājiem dod vēl vienu veidu, kā pārbaudīt rezultātus un vērtētāja darbību."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Papildu fails",
+                    "description": "Neobligātas lejupielādējamas diagrammas, dokumentācija, licences vai citi pielikumi. Tie netiek automātiski iegulti formulējumā."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Saskaņā ar pašreizējo kontraktu vērtētājs darbojas izolētā darbvietā ar reālā laika ierobežojumu {seconds} s.",
+            "openGuide": "Atvērt pilno rokasgrāmatu",
+            "validationTitle": "Vērtētāja validācija",
+            "validationDescription": "Platforma pārbauda importus, failu saderību, atgrieztās vērtības, apakšuzdevumus, laika ierobežojumus un atsauces palaidienu, nepublicējot nevienu resursu.",
+            "run": "Palaist validāciju",
+            "retry": "Atkārtot validāciju",
+            "running": "Notiek validācija",
+            "staleGuidance": "Šis pieprasījums pārsniedza validācijas laika ierobežojumu vai vairs neatbilst saglabātajiem failiem. Sāciet jaunu validācijas palaidienu.",
+            "requiredFiles": "Nepieciešami palaidienam",
+            "addFiles": "Doties uz failiem"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Vēl nav validēts",
+            "QUEUED": "Rindā",
+            "RUNNING": "Notiek",
+            "PASSED": "Validācija sekmīga",
+            "FAILED": "Validācija neizdevās",
+            "STALE": "Validācija ir novecojusi"
+        },
+        "scoring": {
+            "subtasksTitle": "Apakšuzdevumi un metrikas",
+            "subtasksDescription": "Funkciju nosaukumi paliek subtask1, subtask2 utt. Šīs etiķetes izskaidro to rezultātus.",
+            "addSubtask": "Pievienot apakšuzdevumu",
+            "defaultSubtask": "Apakšuzdevums {number}",
+            "name": "Apakšuzdevuma nosaukums",
+            "metric": "Metrikas nosaukums",
+            "metricPlaceholder": "Pareizība, MAE, F1...",
+            "removeSubtask": "Noņemt apakšuzdevumu {number}"
+        },
+        "review": {
+            "feedbackTitle": "Pārskatītāja atsauksmes",
+            "cancelChangesTitle": "Vai slēgt šo pārskatīšanas pieprasījumu?",
+            "cancelChangesDescription": "Jūsu priekšlikums un faili tiks saglabāti, priekšlikums atgriezīsies parastā melnraksta stāvoklī un tiks izņemts no aktīvās pārskatīšanas rindas.",
+            "cancelChangesAction": "Atcelt pārskatīšanas pieprasījumu",
+            "checklistTitle": "Gatavības kontrolsaraksts",
+            "complete": "Pabeigts",
+            "incomplete": "Nepabeigts",
+            "status": "Pašreizējā gatavība",
+            "ready": "Šo versiju var iesniegt.",
+            "notReady": "Pirms iesniegšanas pabeidziet atlikušos soļus.",
+            "noteLabel": "Piezīme pārskatītājiem (neobligāti)",
+            "notePlaceholder": "Izskaidrojiet neparastus failu formātus, vērtētāja lēmumus vai jebko, ko pārskatītājiem vajadzētu rūpīgi pārbaudīt...",
+            "noteHelp": "Neielīmējiet piekļuves datus vai privātas saites. Pārskatītāji jau saņem kontrolētu piekļuvi privātajiem resursiem.",
+            "deleteDraftTitle": "Dzēst šo neizmantoto melnrakstu",
+            "deleteDraftDescription": "Pieejams tikai tad, ja priekšlikums vēl nekad nav iesniegts. Melnrakstu un tā augšupielādētos failus nevarēs atjaunot.",
+            "deleteDraftAction": "Dzēst melnrakstu",
+            "deleteConfirmTitle": "Vai neatgriezeniski dzēst šo uzdevuma melnrakstu?",
+            "deleteConfirmDescription": "Tiks noņemts priekšlikums, un visi augšupielādētie faili tiks ieplānoti drošai dzēšanai. Šo darbību nevar atsaukt.",
+            "deleteConfirmCancel": "Paturēt melnrakstu",
+            "deleteConfirmAction": "Dzēst neatgriezeniski",
+            "acceptedTitle": "Pieņemts uzdevumu katalogam",
+            "publicationPending": "Administratoram tagad jāsagatavo slēpts uzdevuma melnraksts. Dalībniekiem tas kļūs pieejams tikai pēc atsevišķa publicēšanas soļa; no jums nekāda rīcība nav nepieciešama.",
+            "checks": {
+                "idea": {
+                    "title": "Skaidra ideja",
+                    "description": "Nosaukums un kopsavilkums izskaidro dalībnieku uzdevumu."
+                },
+                "statement": {
+                    "title": "Pilnīgs formulējums",
+                    "description": "Dalībniekiem paredzētajā aprakstā ir pietiekami daudz informācijas uzdevuma atrisināšanai."
+                },
+                "files": {
+                    "title": "Obligātie faili",
+                    "description": "Ir pievienota datu kopa, patiesās vērtības, vērtētājs un iesūtīšanas paraugs. Atsauces iesūtīšana nav obligāta."
+                },
+                "evaluator": {
+                    "title": "Aktuāla validācija",
+                    "description": "Jaunākā saglabātā versija sekmīgi izturēja izolēto vērtētāja validāciju."
+                },
+                "scoring": {
+                    "title": "Vērtēšanas nosaukumi",
+                    "description": "Katram apakšuzdevumam ir redzams nosaukums un metrika."
+                }
+            }
+        },
+        "validation": {
+            "title": "Pievienojiet nosaukumu ar vismaz 3 rakstzīmēm.",
+            "summary": "Pievienojiet īsu kopsavilkumu ar vismaz 20 rakstzīmēm.",
+            "statement": "Uzdevuma formulējumā uzrakstiet vismaz 80 rakstzīmes.",
+            "authorFirstName": "Pievienojiet autora vārdu.",
+            "authorLastName": "Pievienojiet autora uzvārdu.",
+            "notReady": "Pirms šīs versijas iesniegšanas izpildiet visas gatavības pārbaudes."
+        },
+        "errors": {
+            "save": "Uzdevuma melnrakstu neizdevās saglabāt.",
+            "upload": "Failu neizdevās augšupielādēt.",
+            "deleteAsset": "Failu neizdevās noņemt.",
+            "deleteProposal": "Uzdevuma melnrakstu neizdevās izdzēst.",
+            "validation": "Vērtētāja validāciju neizdevās sākt.",
+            "action": "Pārskatīšanas pieprasījumu neizdevās atjaunināt.",
+            "editorParse": "Vizuālais redaktors nevarēja nolasīt daļu no šī Markdown. Pārslēdzieties uz Markdown režīmu, lai to izlabotu, nezaudējot avota tekstu.",
+            "conflict": "Pastāv jaunāka priekšlikuma versija. Pirms turpināt, ielādējiet to atkārtoti, lai neviena darbs netiktu pārrakstīts.",
+            "forbidden": "Jums vairs nav piekļuves šī priekšlikuma rediģēšanai.",
+            "pendingLimit": "Jums jau ir maksimālais pārskatīšanu gaidošo priekšlikumu skaits. Sagaidiet lēmumu vai atceliet kādu pieprasījumu.",
+            "reload": "Atkārtoti ielādēt jaunāko versiju"
+        },
+        "toasts": {
+            "saved": "Uzdevuma melnraksts saglabāts",
+            "fileUploaded": "Fails droši augšupielādēts",
+            "validationStarted": "Vērtētāja validācija sākta",
+            "submitted": "Priekšlikums nosūtīts pārskatīšanai",
+            "cancelled": "Pārskatīšanas pieprasījums atcelts",
+            "deleted": "Uzdevuma melnraksts dzēsts"
+        },
+        "guide": {
+            "back": "Atpakaļ uz uzdevumu priekšlikumiem",
+            "eyebrow": "Vērtētāja kontrakts v{version}",
+            "title": "Uzrakstiet vērtētāju, kam pārskatītāji var uzticēties",
+            "description": "Izmantojiet publicēto funkciju kontraktu un minimālu, determinētu implementāciju. Validācijas palaidiens pārbauda saderību tajā pašā ierobežotajā vidē, kas tiek izmantota pārskatīšanas laikā.",
+            "contract": {
+                "title": "Obligātais Python kontrakts",
+                "hash": "Kontrakta nospiedums",
+                "entrypoint": "Galvenā ieejas funkcija",
+                "returns": "Atgriežamā vērtība",
+                "subtasks": "Neobligātie apakšuzdevumi",
+                "routing": "Manuālās maršrutēšanas karodziņš",
+                "signatures": "Visas atbalstītās ievades kombinācijas",
+                "signatureCase": "{number}. Iesūtīšana: {submission}; patiesās vērtības: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "CSV, TXT, JSON, NPY vai NPZ datu ietvars",
+                    "ZIP": "izpakota ZIP direktorija"
+                }
+            },
+            "template": {
+                "title": "Sākuma veidne",
+                "copy": "Kopēt veidni",
+                "copied": "Nokopēts"
+            },
+            "files": {
+                "title": "Izveidojiet reproducējamu testa paketi",
+                "optional": "Neobligāti",
+                "localTest": "Lokālās testēšanas komanda",
+                "dataset": {
+                    "title": "Dalībnieku datu kopa",
+                    "description": "Augšupielādējiet tieši to publisko datu kopu vai sākuma arhīvu, kas dalībniekiem nepieciešams uzdevuma atrisināšanai."
+                },
+                "evaluator": {
+                    "title": "Vērtētāja skripts",
+                    "description": "Pievienojiet evaluator.py ar vienu no četrām atbalstītajām signatūrām un nepieciešamo četru vērtību atgriešanas formu."
+                },
+                "groundTruth": {
+                    "title": "Patiesās vērtības",
+                    "description": "Izmantojiet reprezentatīvas privātas rindas ar tieši tām kolonnām un tipiem, ko sagaida vērtētājs."
+                },
+                "sample": {
+                    "title": "Iesūtīšanas paraugs",
+                    "description": "Pievienojiet privātu, noteikti pareizu testa iesūtīšanu validācijai. Pēc pārskatīšanas tā tiek automātiski dzēsta un nekad netiek publicēta."
+                },
+                "reference": {
+                    "title": "Atsauces iesūtīšana",
+                    "description": "Pēc izvēles pievienojiet vēl vienu privātu, noteikti pareizu izvadi, kuras rezultātu varat izskaidrot. Pēc pārskatīšanas tā tiek automātiski dzēsta."
+                }
+            },
+            "security": {
+                "title": "Vērtētājs ir kods, nevis vieta noslēpumiem",
+                "description": "Validācija notiek bez izejošas tīkla piekļuves un ar stingriem resursu ierobežojumiem. Vērtēšanai jābūt determinētai un jāaprobežojas ar nodrošinātajiem datu ietvariem un darbvietu."
+            },
+            "limits": {
+                "title": "Izpildes ierobežojumi",
+                "timeout": "Reālais laiks",
+                "seconds": "{count} s",
+                "script": "Vērtētāja fails"
+            },
+            "libraries": {
+                "title": "Pieejamās bibliotēkas"
+            },
+            "formats": {
+                "title": "Atbalstītie datu formāti"
+            },
+            "start": "Sākt uzdevuma priekšlikumu"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Kopīgot papildu konta un reģistrācijas datus ar organizatoru {organizer}",
+        "thirdPartyExplanation": "{organizer} ir šo sacensību neatkarīgais trešās puses organizators. Ja piekritīsiet, MLCompete nodos tālāk norādītos datus, ja tie ir pieejami jūsu kontā vai sacensību reģistrācijā, tikai tādēļ, lai organizators varētu pārbaudīt un pārvaldīt jūsu dalību šajās sacensībās:",
+        "fields": {
+            "email": "E-pasta adrese",
+            "name": "Vārds un uzvārds",
+            "grade": "Klase",
+            "institution": "Iestāde"
+        },
+        "publicIdentityNotice": "Jūsu publiskais vārds, lietotājvārds un dalības statuss organizatoram jebkurā gadījumā paliek redzami. Šī izvēle attiecas tikai uz iepriekš minētajiem papildu datiem.",
+        "optionalAndReversible": "Tas nav obligāti un neietekmē pievienošanos. Vēlāk to varat mainīt. Ja izslēgsiet kopīgošanu, MLCompete turpmāk vairs nerādīs šos papildu datus organizatoram, taču jau notikušo piekļuvi nevar atsaukt. Ja vietējie tiesību akti nosaka, ka šai izvēlei nepieciešama vecāka vai aizbildņa atļauja, pirms piekrišanas jautājiet viņiem.",
+        "explicitConsent": "Es skaidri piekrītu, ka MLCompete nodod šos papildu konta un reģistrācijas datus organizatoram {organizer}.",
+        "settings": {
+            "title": "Datu kopīgošana ar organizatoru",
+            "controlLabel": "Kopīgot datus",
+            "shared": "Kopīgošana ieslēgta",
+            "notShared": "Netiek kopīgoti",
+            "saving": "Saglabā…",
+            "error": "Jūsu izvēli neizdevās saglabāt. Tā netika mainīta."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Sacensību rīkošana",
+            "title": "Rīkojiet sacensības savai kopienai",
+            "description": "Pieprasiet bezmaksas rīkošanu, sagatavojiet pārskatītus uzdevumus un pārvaldiet dalībniekus vienā darbvietā.",
+            "newRequest": "Pieprasīt bezmaksas rīkošanu",
+            "participants": "dalībnieki",
+            "noDescription": "Īsa apraksta vēl nav.",
+            "updated": "Atjaunināts {date}",
+            "managed": {
+                "title": "Jūsu pārvaldītās sacensības",
+                "description": "Apstiprinātas sacensības, kurās jūs pārvaldāt informāciju, uzdevumus, ielūgumus un dalībniekus.",
+                "emptyTitle": "Vēl nav pārvaldītu sacensību",
+                "emptyDescription": "Šeit parādīsies apstiprināts rīkošanas pieprasījums."
+            },
+            "requests": {
+                "title": "Rīkošanas pieprasījumi",
+                "description": "Melnraksti un pieprasījumi, ko pašlaik pārskata MLCompete komanda.",
+                "emptyTitle": "Jūs vēl neesat pieprasījis sacensību rīkošanu",
+                "emptyDescription": "Aprakstiet pasākumu un tā grafiku. Sacensību rīkošana MLCompete ir bez maksas."
+            }
+        },
+        "pagination": {
+            "label": "{section}: lapas",
+            "page": "Lapa {page} no {pages}",
+            "previous": "Iepriekšējā",
+            "next": "Nākamā"
+        },
+        "status": {
+            "DRAFT": "Melnraksts",
+            "PENDING": "Pārskatīšanā",
+            "CHANGES_REQUESTED": "Pieprasītas izmaiņas",
+            "APPROVED": "Apstiprināts",
+            "REJECTED": "Nav apstiprināts",
+            "CANCELLED": "Atcelts"
+        },
+        "lifecycle": {
+            "UPCOMING": "Gaidāmās",
+            "ONGOING": "Notiekošas",
+            "ENDED": "Beigušās"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Vispirms sacensības",
+                "short": "Uzdevumi tiek pievienoti pēc apstiprināšanas",
+                "description": "Pieprasiet sacensības tagad. Pēc apstiprināšanas iesniedziet katru uzdevumu pārskatīšanai no organizatora darbvietas."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Sacensības ar uzdevumiem",
+                "short": "Sacensības un uzdevumi kopā",
+                "description": "Pirms pieprasījuma nosūtīšanas sagatavojiet sacensības un vismaz vienu pilnīgu uzdevuma priekšlikumu."
+            }
+        },
+        "requestEditor": {
+            "back": "Atpakaļ uz manām sacensībām",
+            "newEyebrow": "Jauns rīkošanas pieprasījums",
+            "editEyebrow": "Rīkošanas pieprasījums",
+            "untitled": "Sacensības bez nosaukuma",
+            "feedback": "Pārskatītāja atsauksmes",
+            "format": {
+                "title": "Izvēlieties, kā sākt",
+                "description": "Varat pieprasīt tikai sacensības vai jau no sākuma iekļaut pārskatīšanai paredzētus uzdevumu priekšlikumus."
+            },
+            "details": {
+                "title": "Sacensību informācija"
+            },
+            "settings": {
+                "title": "Grafiks un iestatījumi"
+            },
+            "problems": {
+                "title": "Uzdevumi",
+                "withProblems": "Pirms šī rīkošanas pieprasījuma nosūtīšanas pārskatīšanai jāiesniedz vismaz viens piesaistīts uzdevums.",
+                "later": "Kad šis pieprasījums tiks apstiprināts, pievienojiet un iesniedziet uzdevumus no sacensību darbvietas.",
+                "add": "Pievienot uzdevumu",
+                "untitled": "Uzdevums bez nosaukuma",
+                "empty": "Vēl nav piesaistītu uzdevumu priekšlikumu."
+            },
+            "readiness": {
+                "title": "Gatavs pārskatīšanai",
+                "identity": "Nosaukums un kopsavilkums",
+                "schedule": "Nākotnes grafiks, līdz 180 dienām",
+                "details": "Apraksts un noteikumi",
+                "problem": "Viens iesniegts uzdevums"
+            }
+        },
+        "fields": {
+            "name": "Sacensību nosaukums",
+            "shortDescription": "Īss apraksts",
+            "description": "Pilns apraksts",
+            "rules": "Noteikumi",
+            "startTime": "Sākas",
+            "endTime": "Beidzas",
+            "competitionType": "Vērtēšanas režīms",
+            "access": "Piekļuve",
+            "selectionLimit": "Atlasītās iesūtīšanas katram uzdevumam",
+            "commentsEnabled": "Ieslēgt diskusijas",
+            "commentsEnabledHelp": "Dalībnieki var izmantot sacensību diskusiju funkcijas.",
+            "allowPublicQuestions": "Atļaut publiskus jautājumus",
+            "allowPublicQuestionsHelp": "Apstiprinātie jautājumi var būt redzami visiem dalībniekiem."
+        },
+        "competitionType": {
+            "CLASSIC": "Klasisks – gala rezultāti paslēpti līdz beigām",
+            "CASUAL": "Neformāls – gala rezultāti redzami uzreiz"
+        },
+        "access": {
+            "PRIVATE": "Tikai ar ielūgumu",
+            "PUBLIC": "Publiski atrodamas"
+        },
+        "actions": {
+            "save": "Saglabāt melnrakstu",
+            "saveChanges": "Saglabāt izmaiņas",
+            "cancelReview": "Atcelt pārskatīšanu",
+            "manageCompetition": "Pārvaldīt sacensības",
+            "resubmit": "Atkārtoti iesniegt izmaiņas",
+            "submit": "Iesniegt pārskatīšanai",
+            "createDraft": "Izveidot melnrakstu",
+            "delete": "Dzēst melnrakstu"
+        },
+        "deleteDialog": {
+            "title": "Vai dzēst šo rīkošanas pieprasījumu?",
+            "description": "Melnraksts tiks neatgriezeniski noņemts. To nevar atsaukt.",
+            "cancel": "Paturēt melnrakstu",
+            "confirm": "Dzēst"
+        },
+        "validation": {
+            "name": "Ievadiet sacensību nosaukumu ar vismaz 3 rakstzīmēm.",
+            "schedule": "Izvēlieties sacensību sākuma un beigu datumu un laiku.",
+            "problemRequired": "Vispirms iesniedziet vismaz vienu piesaistītu uzdevuma priekšlikumu.",
+            "notReady": "Pirms pārskatīšanas aizpildiet obligāto sacensību informāciju."
+        },
+        "toasts": {
+            "saved": "Rīkošanas pieprasījums saglabāts",
+            "cancelled": "Pārskatīšana atcelta",
+            "submitted": "Rīkošanas pieprasījums iesniegts",
+            "deleted": "Melnraksts dzēsts",
+            "competitionSaved": "Sacensības atjauninātas"
+        },
+        "errors": {
+            "conflict": "Šī lapa ir novecojusi. Pirms veicat citas izmaiņas, ielādējiet to atkārtoti.",
+            "save": "Rīkošanas pieprasījumu neizdevās saglabāt.",
+            "action": "Pārskatīšanas pieprasījumu neizdevās atjaunināt.",
+            "delete": "Melnrakstu neizdevās izdzēst.",
+            "hasLibraryImports": "Šajā kārtā ir no bibliotēkas importēti uzdevumi, un šādai kārtai jāpaliek privātai. Kamēr kārta nav sākusies, varat noņemt importētos uzdevumus lapā „Uzdevumi“ un pēc tam padarīt to publisku."
+        },
+        "clone": {
+            "action": "Klonēt",
+            "dialogTitle": "Vai klonēt „{name}“?",
+            "dialogDescription": "Kopijā tiek pārņemti teksti un iestatījumi. Tajā netiek pārņemti sākuma un beigu datumi, uzdevumi un dalībnieki. Tas ir jauns pieprasījums melnraksta statusā: pirms rīkošanas tas atkal tiek pārskatīts.",
+            "confirm": "Klonēt",
+            "cancel": "Atcelt",
+            "created": "Kopija izveidota kā melnraksts. Izvēlieties kārtas datumus.",
+            "errors": {
+                "limit": "Jūs esat sasniedzis rīkošanas pieprasījumu limitu. Izdzēsiet vairs nevajadzīgu melnrakstu vai mēģiniet vēlreiz vēlāk.",
+                "generic": "Kopiju neizdevās izveidot. Mēģiniet vēlreiz."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: rakstīšana un priekšskatījums",
+            "write": "Rakstīt",
+            "preview": "Priekšskatījums",
+            "hint": "Formatējiet tekstu ar Markdown: virsraksti (#), saraksti (-), **treknraksts**, saites, tabulas, koda bloki un LaTeX formulas starp $…$. Skripti un stili tiek noņemti.",
+            "loading": "Veido priekšskatījumu…",
+            "empty": "Jūs vēl neesat uzrakstījis neko, ko priekšskatīt.",
+            "blank": "No šī teksta nav palicis nekā, ko parādīt.",
+            "tooLong": "Priekšskatījuma maksimālais garums: {max, number} rakstzīmes; šī teksta garums: {count, number}. Tekstu tomēr var saglabāt.",
+            "retry": "Mēģināt vēlreiz",
+            "errors": {
+                "limit": "Īsā laikā pieprasīts pārāk daudz priekšskatījumu. Pagaidiet minūti un mēģiniet vēlreiz.",
+                "generic": "Priekšskatījumu neizdevās izveidot. Mēģiniet vēlreiz."
+            }
+        },
+        "library": {
+            "title": "Uzdevumi no bibliotēkas",
+            "description": "Pievienojiet savai kārtai publiskus treniņa uzdevumus. Katrs imports ir kopija: dalībnieki to risina kārtas ietvaros, bet bibliotēkas uzdevums paliek nemainīgs.",
+            "privateNote": "Kārtai ar importētiem uzdevumiem jāpaliek privātai: kamēr tajā tie ir, to nevar padarīt publisku.",
+            "retry": "Mēģināt vēlreiz",
+            "unavailable": {
+                "title": "Šai kārtai importēšana nav pieejama",
+                "general": "Importēšana no bibliotēkas darbojas tikai privātām kārtām, kas vēl nav sākušās.",
+                "public": "Šī kārta ir publiska.",
+                "started": "Šī kārta jau ir sākusies.",
+                "notApproved": "Šīs kārtas rīkošana vēl nav apstiprināta."
+            },
+            "imported": {
+                "title": "Importēti šajā kārtā",
+                "count": "{count} no {limit}",
+                "empty": "Jūs vēl neesat importējis nevienu uzdevumu no bibliotēkas.",
+                "importedAt": "Importēts {date}",
+                "remove": "Noņemt",
+                "removeLabel": "Noņemt uzdevumu {title}",
+                "loadError": "Importētos uzdevumus neizdevās ielādēt."
+            },
+            "remove": {
+                "title": "Vai noņemt „{title}“ no kārtas?",
+                "description": "Kopija jūsu kārtā tiks dzēsta. Bibliotēkas uzdevums paliek nemainīgs, un jūs varat to importēt atkal, kamēr kārta nav sākusies.",
+                "confirm": "Noņemt",
+                "cancel": "Paturēt uzdevumu"
+            },
+            "search": {
+                "title": "Meklēt bibliotēkā",
+                "label": "Uzdevuma nosaukums",
+                "placeholder": "piemēram: klasifikācija",
+                "submit": "Meklēt",
+                "loading": "Meklē bibliotēkā…",
+                "results": "{count, plural, =0 {Nav atrasts neviens uzdevums} zero {Atrasti # uzdevumi} one {Atrasts # uzdevums} other {Atrasti # uzdevumi}}",
+                "empty": "Neviens publisks uzdevums neatbilst meklēšanai.",
+                "error": "Bibliotēku neizdevās ielādēt.",
+                "import": "Importēt",
+                "importLabel": "Importēt uzdevumu {title}",
+                "alreadyImported": "Importēts",
+                "alreadyImportedLabel": "Importēts: {title}",
+                "opensInNewTab": "(atveras jaunā cilnē)"
+            },
+            "toasts": {
+                "imported": "Uzdevums importēts kārtā",
+                "removed": "Uzdevums noņemts no kārtas"
+            },
+            "errors": {
+                "notAllowed": "Importēšana vairs nav iespējama: kārtai jābūt privātai, apstiprinātai un vēl nesākušai.",
+                "duplicate": "Šis uzdevums šajā kārtā jau ir importēts.",
+                "limit": "Jūs esat sasniedzis limitu – {limit, plural, zero {# importēti uzdevumi} one {# importēts uzdevums} other {# importēti uzdevumi}} vienā kārtā.",
+                "notFound": "Šis uzdevums bibliotēkā vairs nav pieejams.",
+                "import": "Uzdevumu neizdevās importēt. Mēģiniet vēlreiz.",
+                "removeNotAllowed": "Šo uzdevumu vairs nevar noņemt: importētos uzdevumus var noņemt tikai pirms kārtas sākuma.",
+                "remove": "Uzdevumu neizdevās noņemt. Mēģiniet vēlreiz."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Melnraksts",
+            "PENDING": "Pārskatīšanā",
+            "CHANGES_REQUESTED": "Pieprasītas izmaiņas",
+            "APPROVED": "Apstiprināts",
+            "REJECTED": "Nav apstiprināts"
+        },
+        "problemDifficulty": {
+            "EASY": "Viegls",
+            "MEDIUM": "Vidējs",
+            "HARD": "Grūts"
+        },
+        "problemEditor": {
+            "back": "Atpakaļ uz {competition}",
+            "scopeLabel": "Sacensību uzdevums",
+            "scopeDescription": "Šis priekšlikums pieder sacensībām {competition}. Tam tiek piemērota tāda pati tehniskā validācija un pārskatīšana kā jebkuram publiskam uzdevuma priekšlikumam.",
+            "submit": "Iesniegt uzdevumu pārskatīšanai",
+            "approvedTitle": "Uzdevums apstiprināts",
+            "approvedDescription": "Pārskatītais uzdevums ir piesaistīts sacensībām {competition} un būs pieejams saskaņā ar sacensību grafiku."
+        },
+        "publicCta": {
+            "title": "Vēlaties rīkot savas sacensības?",
+            "description": "Rīkošana ir bez maksas. Ierosiniet pasākumu, iesniedziet uzdevumus pārskatīšanai un uzaiciniet dalībniekus no savas organizatora darbvietas.",
+            "action": "Rīkot sacensības bez maksas"
+        },
+        "organizer": {
+            "back": "Atpakaļ uz manām sacensībām",
+            "publicPage": "Atvērt dalībnieku lapu",
+            "eyebrow": "Organizatora darbvieta",
+            "stats": {
+                "status": "Statuss",
+                "problems": "Uzdevumi",
+                "participants": "Dalībnieki"
+            },
+            "tabs": {
+                "label": "Sacensību pārvaldība",
+                "overview": "Pārskats",
+                "details": "Informācija",
+                "problems": "Uzdevumi",
+                "participants": "Dalībnieki"
+            },
+            "overview": {
+                "title": "Sacensību pārskats",
+                "noDescription": "Pievienojiet īsu aprakstu, lai dalībnieki uzreiz saprastu, par ko ir pasākums.",
+                "starts": "Sākas",
+                "ends": "Beidzas",
+                "access": "Formāts",
+                "attention": "Īsumā",
+                "pendingInvites": "Gaidošie ielūgumi",
+                "problemProposals": "Uzdevumu priekšlikumi",
+                "nextTitle": "Nākamās darbības",
+                "actions": {
+                    "inviteTitle": "Uzaicināt dalībniekus",
+                    "inviteDescription": "Atrodiet platformas lietotājus vai nosūtiet drošu ielūgumu pa e-pastu.",
+                    "problemTitle": "Iesniegt uzdevumu",
+                    "problemDescription": "Sagatavojiet datu kopu un vērtētāju, pēc tam nosūtiet uzdevumu pārskatīšanai.",
+                    "detailsTitle": "Pārskatīt sacensību informāciju",
+                    "detailsDescription": "Uzturiet grafiku, noteikumus un redzamību aktuālus."
+                }
+            },
+            "details": {
+                "title": "Sacensību informācija",
+                "description": "Pārvaldiet dalībniekiem redzamo saturu un iestatījumus, kurus pašlaik var droši mainīt.",
+                "permissionTitle": "Organizatora iespējas",
+                "permissionDescription": "Pieejamie lauki atbilst pašreizējai sacensību stadijai. Izmaiņas aizsargā versiju pārbaudes.",
+                "locked": "Šajā sacensību stadijā šos iestatījumus vairs nevar mainīt."
+            },
+            "problems": {
+                "title": "Sacensību uzdevumi",
+                "description": "Katrs uzdevums paliek piesaistīts šīm sacensībām un iziet tehnisko validāciju un redakcionālo pārskatīšanu.",
+                "add": "Pievienot uzdevumu",
+                "emptyTitle": "Vēl nav uzdevumu",
+                "emptyDescription": "Sāciet priekšlikumu ar tā publisko datu kopu, vērtētāju, patiesajām vērtībām un iesūtīšanas paraugu."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Uzaicināt dalībniekus",
+                "description": "Uzaiciniet esošu MLCompete lietotāju, neatklājot privātus konta datus, vai nosūtiet drošu saiti uz e-pasta adresi.",
+                "mode": {
+                    "PLATFORM_USER": "Platformas lietotājs",
+                    "EMAIL": "E-pasta adrese"
+                },
+                "modeLabel": "Ielūguma saņēmējs",
+                "searchLabel": "Atrast lietotāju",
+                "searchPlaceholder": "Meklēt pēc lietotājvārda vai vārda",
+                "clearUser": "Notīrīt atlasīto lietotāju",
+                "noUsers": "Pieejami lietotāji nav atrasti.",
+                "emailLabel": "Dalībnieka e-pasts",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "Pirms ielūguma pieņemšanas saņēmējs var pierakstīties vai izveidot kontu.",
+                "messageLabel": "Ziņojums (neobligāti)",
+                "messagePlaceholder": "Pievienojiet dalībniekam noderīgu kontekstu.",
+                "send": "Nosūtīt ielūgumu",
+                "locked": "Ielūgumi ir pieejami tikai pēc rīkošanas pieprasījuma apstiprināšanas un tikai tik ilgi, kamēr sacensībās ir atļauta dalībnieku pārvaldība."
+            },
+            "pending": {
+                "title": "Ielūgumi",
+                "description": "Pārskatiet visus ielūgumus un pārvaldiet tos, kas vēl gaida atbildi. Drošo saišu derīguma termiņš beidzas pēc septiņām dienām.",
+                "empty": "Ielūgumu vēl nav.",
+                "resend": "Nosūtīt vēlreiz",
+                "retryEmail": "Atkārtot e-pasta sūtīšanu",
+                "revoke": "Atsaukt",
+                "deliveryLabel": "E-pasta piegāde",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "E-pasts rindā",
+                    "SENT": "E-pasts nosūtīts",
+                    "FAILED": "E-pasta piegāde neizdevās"
+                },
+                "status": {
+                    "PENDING": "Gaida",
+                    "ACCEPTED": "Pieņemts",
+                    "REVOKED": "Atsaukts",
+                    "EXPIRED": "Beidzies derīguma termiņš"
+                }
+            },
+            "list": {
+                "title": "Dalībnieki",
+                "count": "{count, plural, zero {# aktīvi dalībnieki} one {# aktīvs dalībnieks} other {# aktīvi dalībnieki}}",
+                "empty": "Neviens dalībnieks vēl nav pievienojies.",
+                "external": "Dalībnieka konts",
+                "active": "Aktīvs",
+                "removed": "Noņemts",
+                "removeLabel": "Noņemt dalībnieku {name}",
+                "profileShared": "Profils kopīgots",
+                "profileNotShared": "Profils nav kopīgots",
+                "personalFields": {
+                    "name": "Vārds",
+                    "email": "E-pasts",
+                    "grade": "Klase",
+                    "institution": "Iestāde"
+                }
+            },
+            "remove": {
+                "title": "Vai noņemt dalībnieku {name}?",
+                "description": "Dalībnieks zaudēs piekļuvi šīm sacensībām.",
+                "withSubmissions": "Dalībnieks zaudēs piekļuvi, taču viņa esošās iesūtīšanas un audita vēsture tiks saglabātas.",
+                "cancel": "Paturēt dalībnieku",
+                "confirm": "Noņemt"
+            },
+            "errors": {
+                "conflict": "Šis dalībnieks vai ielūgums jau ir mainījies. Atsvaidziniet lapu un mēģiniet vēlreiz.",
+                "chooseUser": "Vispirms izvēlieties platformas lietotāju.",
+                "invitesLocked": "Šajā sacensību stadijā ielūgumi nav pieejami.",
+                "email": "Ievadiet derīgu e-pasta adresi.",
+                "emailDeliveryFailed": "Ielūgums tika izveidots, taču tā e-pastu neizdevās piegādāt. Mēģiniet vēlreiz no tālāk redzamā ielūguma.",
+                "invite": "Ielūgumu neizdevās nosūtīt.",
+                "resend": "Ielūgumu neizdevās nosūtīt vēlreiz.",
+                "revoke": "Ielūgumu neizdevās atsaukt.",
+                "remove": "Dalībnieku neizdevās noņemt."
+            },
+            "toasts": {
+                "invited": "Ielūgums nosūtīts",
+                "resent": "Ielūgums nosūtīts vēlreiz",
+                "emailQueued": "Ielūguma e-pasts ievietots rindā",
+                "emailSent": "Ielūguma e-pasts nosūtīts",
+                "emailFailed": "Ielūgums izveidots, bet e-pasta piegāde neizdevās",
+                "revoked": "Ielūgums atsaukts",
+                "removed": "Dalībnieks noņemts"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Ielūgums uz sacensībām",
+            "title": "Jūs esat uzaicināts piedalīties sacensībās",
+            "description": "Pieņemiet ielūgumu, lai pievienotos šīm sacensībām ar savu MLCompete kontu.",
+            "unavailableTitle": "Šis ielūgums nav pieejams",
+            "unavailableDescription": "Iespējams, saitei ir beidzies derīguma termiņš, tā ir atsaukta vai jau izmantota.",
+            "checking": "Droši pārbauda ielūgumu…",
+            "retry": "Mēģināt vēlreiz",
+            "browseCompetitions": "Pārlūkot sacensības",
+            "competition": "Sacensības",
+            "organizer": "Organizators",
+            "recipient": "Saņēmējs",
+            "expires": "Derīgs līdz",
+            "status": "Statuss: {status}",
+            "accept": "Pieņemt un pievienoties",
+            "accepting": "Pievienojas…",
+            "signIn": "Pierakstīties, lai pieņemtu",
+            "errors": {
+                "unavailable": "Šo ielūgumu vairs nevar pieņemt.",
+                "generic": "Šo ielūgumu neizdevās atvērt."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Uzdevumu kopas",
+        "eyebrow": "Trenējieties pa tēmām",
+        "eyebrowSet": "Uzdevumu kopa",
+        "description": "ONIA komandas atlasīti uzdevumi tādā secībā, kādā tos vērts risināt. Josla rāda, cik no tiem esat atrisinājis ar 100 punktiem.",
+        "metaDescription": "Rūpīgi atlasītas mašīnmācīšanās uzdevumu kopas sagatavošanās ONIA: pirmie uzdevumi, ONIA 2026 posmi, datorredze un NLP.",
+        "allProblems": "Visi uzdevumi",
+        "problemCount": "{count, plural, zero {# uzdevumi} one {# uzdevums} other {# uzdevumi}}",
+        "progress": "Atrisināti {solved} no {total}",
+        "improvable": "Uzlabojami: {count}",
+        "progressLabel": "Progress kopā {title}: atrisināti uzdevumi – {solved} no {total}",
+        "open": "Atvērt kopu",
+        "start": "Sākt ar pirmo uzdevumu",
+        "continue": "Turpināt: {title}",
+        "completed": "Jūs atrisinājāt visus šīs kopas uzdevumus. Lieliski!",
+        "signInForProgress": "Pierakstieties, lai redzētu, cik uzdevumu no katras kopas esat atrisinājis.",
+        "empty": "Vēl nav publicēta neviena uzdevumu kopa.",
+        "errorLoading": "Neizdevās ielādēt uzdevumu kopas.",
+        "errorLoadingSet": "Neizdevās ielādēt šo uzdevumu kopu.",
+        "backToSets": "Visas kopas",
+        "problemsInSet": "Šīs kopas uzdevumi",
+        "noProblemsYet": "Šajā kopā vēl nav publisku uzdevumu.",
+        "rowTitle": "Uzdevumu kopas",
+        "rowDescription": "Uzdevumi, sagrupēti pa tēmām un ONIA posmiem, ar jūsu progresu.",
+        "viewAll": "Visas kopas"
+    },
+    "simulation": {
+        "title": "Simulēt šīs sacensības",
+        "description": "Jums ir {duration}, lai atrisinātu uzdevumus – tikpat ilgi, cik ilga kārta. Beigās redzēsiet, kurā vietā jūs būtu ierindojies gala līderu sarakstā, kurā ir {count, plural, zero {# dalībnieki} one {# dalībnieks} other {# dalībnieki}}.",
+        "rules": "Tiek ņemts vērā jūsu labākais rezultāts katrā uzdevumā no simulācijas laikā veiktajām iesūtīšanām. Atšķirībā no kārtas jums nav jāizvēlas, kuras iesūtīšanas tiek ieskaitītas. Simulāciju varat pārtraukt jebkurā brīdī.",
+        "start": "Sākt simulāciju",
+        "starting": "Sāk...",
+        "signIn": "Pierakstīties, lai sāktu simulāciju",
+        "runningElsewhere": "Jums jau notiek simulācija. Pabeidziet to, pirms sākat citu.",
+        "goToRunning": "Doties uz notiekošo simulāciju",
+        "notYet": "Simulācija būs pieejama, kad tiks publicēti gala rezultāti.",
+        "runningTitle": "Notiek simulācija",
+        "timeLeft": "Atlikušais laiks",
+        "problemsTitle": "Simulācijas uzdevumi",
+        "problem": "Uzdevums",
+        "yourScore": "Jūsu rezultāts",
+        "bestOfficial": "Labākais kārtā",
+        "submissions": "Iesūtīšanas",
+        "noScore": "–",
+        "finishNow": "Pabeigt simulāciju tagad",
+        "finishConfirm": "Vai pabeigt tagad? Turpmākās iesūtīšanas netiks ieskaitītas.",
+        "keepGoing": "Turpināt",
+        "finishing": "Pabeidz...",
+        "resultTitle": "Simulācijas rezultāts",
+        "rank": "Jūs būtu ieņēmis {rank}. vietu no {total}",
+        "tied": "{count, plural, =1 {dalot vietu ar vienu dalībnieku} zero {dalot vietu ar # dalībniekiem} one {dalot vietu ar # dalībnieku} other {dalot vietu ar # dalībniekiem}}",
+        "betterThan": "Labāk nekā {percent}% dalībnieku",
+        "totalScore": "Jūsu rezultāts",
+        "topScore": "Labākais",
+        "medianScore": "Mediāna",
+        "pending": "{count, plural, =1 {Viena iesūtīšana vēl tiek vērtēta} zero {# iesūtīšanas vēl tiek vērtētas} one {# iesūtīšana vēl tiek vērtēta} other {# iesūtīšanas vēl tiek vērtētas}}; rezultāts var mainīties.",
+        "tryAgain": "Simulēt vēlreiz",
+        "previousAttempts": "Jūsu iepriekšējās simulācijas",
+        "attemptSummary": "Punkti: {score}, {rank}. vieta no {total}",
+        "banner": "Notiek simulācija",
+        "bannerLink": "Skatīt simulāciju",
+        "timeUp": "Laiks ir beidzies. Aprēķina jūsu rezultātu...",
+        "error": "Neizdevās atjaunināt simulāciju. Lūdzu, mēģiniet vēlreiz.",
+        "durationHours": "{hours, plural, =1 {1 stunda} zero {# stundas} one {# stunda} other {# stundas}}",
+        "durationHoursMinutes": "{hours, plural, =1 {1 stunda} zero {# stundas} one {# stunda} other {# stundas}} {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Prasmes",
+        "groups": {
+            "TASK": "Uzdevuma veids",
+            "DATA": "Dati",
+            "TECHNIQUE": "Metode",
+            "METRIC": "Metrika"
+        },
+        "tags": {
+            "CLASSIFICATION": "Klasifikācija",
+            "REGRESSION": "Regresija",
+            "CLUSTERING": "Klasterizācija",
+            "TABULAR": "Tabulāri dati",
+            "COMPUTER_VISION": "Datorredze",
+            "NLP": "Teksts (NLP)",
+            "AUDIO": "Audiodati",
+            "TIME_SERIES": "Laikrindas",
+            "FEATURE_ENGINEERING": "Pazīmju inženierija",
+            "METRIC_ACCURACY": "Pareizība",
+            "METRIC_F1": "F1, precizitāte, pārklājums",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absolūtā kļūda)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (klasterizācija)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Korelācija (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Uzdevumam specifisks vērtējums"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Mājieni",
+            "progress": "Atvērti {revealed} no {total}",
+            "hintNumber": "Mājiens {number}",
+            "open": "Atvērt mājienu {number}",
+            "tryFirst": "Vispirms mēģiniet paši. Mājieni atveras pa vienam.",
+            "oneAtATime": "Atveriet nākamo tikai tad, ja esat iestrēdzis.",
+            "allOpen": "Jūs atvērāt visus mājienus.",
+            "signInPrompt": "Mājieni atveras pa vienam katram kontam.",
+            "signIn": "Pierakstīties, lai tos atvērtu",
+            "lockedRound": "Mājieni parādās pēc kārtas beigām.",
+            "lockedSimulation": "Kamēr simulējat šo kārtu, mājieni ir paslēpti.",
+            "error": "Mājienu neizdevās atvērt. Mēģiniet vēlreiz."
+        },
+        "editorial": {
+            "title": "Uzdevuma risinājums",
+            "lockedAttempt": "Uzdevuma risinājums kļūst pieejams pēc jūsu pirmās iesūtīšanas šim uzdevumam. Vispirms mēģiniet, tad lasiet.",
+            "lockedSignIn": "Lai atvērtu uzdevuma risinājumu, pierakstieties un iesūtiet savu risinājumu.",
+            "lockedSimulation": "Kamēr simulējat šo kārtu, uzdevuma risinājums ir paslēpts.",
+            "lockedRound": "Uzdevuma risinājums parādās pēc kārtas beigām.",
+            "waitingOfficial": "Jūs gaida kārtas oficiālais redakcijas raksts ar izceltajiem risinājumiem.",
+            "waitingCommunity": "{count, plural, =1 {Jūs gaida viens kopienas uzdevuma risinājums.} zero {Jūs gaida # kopienas uzdevuma risinājumi.} one {Jūs gaida # kopienas uzdevuma risinājums.} other {Jūs gaida # kopienas uzdevuma risinājumi.}}",
+            "signIn": "Pierakstīties",
+            "officialTitle": "Oficiālais redakcijas raksts · {competition}"
+        },
+        "next": {
+            "eyebrow": "Jūs to atrisinājāt",
+            "title": "Nākamais: {title}",
+            "reasonSameTagHarder": "Tā pati tēma, mazliet grūtāk.",
+            "reasonPath": "Nākamais uzdevums jūsu ONIA ceļa modulī: {module}.",
+            "reasonRecommended": "Ieteikts jums no uzdevumiem, kurus vēl neesat atrisinājis.",
+            "open": "Atvērt uzdevumu"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA ceļš",
+        "title": "Jūsu ceļš uz ONIA",
+        "description": "Moduļi, katrs dažu nedēļu garumā: Academia AI nodarbības, platformas uzdevumi un īstas kārtas simulācija. Nedēļas tiek skaitītas no brīža, kad sākat, un jūsu progress tiek saglabāts.",
+        "errorLoading": "Neizdevās ielādēt ONIA ceļu.",
+        "retry": "Mēģināt vēlreiz",
+        "startOption": "{week}. nedēļa · {position}. modulis: {title}",
+        "start": {
+            "title": "Sākt ceļu",
+            "description": "Izvēlieties, no kurienes sākt. Ja jau zināt Python, izlaidiet pirmos moduļus; nedēļas tiek skaitītas no šodienas.",
+            "choose": "Sākt no",
+            "submit": "Sākt",
+            "move": "Pārcelt sākumu",
+            "error": "Neizdevās saglabāt. Mēģiniet vēlreiz.",
+            "change": "Mainīt sākumpunktu",
+            "changeHint": "Ja izvēlaties citu sākuma nedēļu, nedēļas tiek skaitītas no jauna, sākot ar šodienu. Jau paveiktās nodarbības un uzdevumi paliek izpildīti."
+        },
+        "signedOut": {
+            "title": "Saglabājiet savu progresu",
+            "description": "Pierakstieties, lai vienmēr zinātu, kur palikāt: platforma atceras jūsu Academia AI nodarbības, uzdevumus un simulācijas.",
+            "signIn": "Pierakstīties"
+        },
+        "week": "{week}. nedēļa no {total}",
+        "continue": "Turpināt, kur palikāt",
+        "finished": "Jūs esat izgājis visu ceļu. Lieliski!",
+        "scheduled": "Šonedēļ: {position}. modulis, {title}",
+        "modulesTitle": "Moduļi",
+        "modulesDescription": "{total, plural, zero {# nedēļas} one {# nedēļa} other {# nedēļas}} – no pirmās Python programmas līdz valsts posma simulācijai.",
+        "noModules": "Moduļi šeit drīz parādīsies.",
+        "moduleAriaLabel": "{position}. modulis: {title}",
+        "weeks": "{from}.–{to}. nedēļa",
+        "youAreHere": "Jūs esat šeit",
+        "yourWeek": "Jūsu nedēļa",
+        "status": {
+            "NOT_STARTED": "Nav sākts",
+            "IN_PROGRESS": "Procesā",
+            "DONE": "Pabeigts"
+        },
+        "stepsDone": "Soļi: {done} no {total}",
+        "progressLabel": "Progress: {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Academia AI nodarbība",
+                "PROBLEM": "Uzdevums",
+                "CHECKPOINT": "Kontrolsimulācija"
+            },
+            "untitled": "Nākamais solis",
+            "openLesson": "Atvērt nodarbību",
+            "solveProblem": "Risināt uzdevumu",
+            "simulate": "Izvēlēties simulāciju",
+            "opensAcademy": "(atver Academia AI jaunā cilnē)"
+        },
+        "library": {
+            "title": "Bibliotēka",
+            "description": "Iepriekšējā mācību plāna dokumenti: programma, lekciju konspekti, pamācības, uzdevumu risinājumi un nacionālās izlases materiāli. Moduļos uz tiem ir saites tur, kur tie noder."
+        },
+        "module": {
+            "back": "Visi moduļi",
+            "eyebrow": "{position}. modulis · {from}.–{to}. nedēļa",
+            "startPath": "Sāciet ceļu, lai redzētu, kur atrodaties",
+            "signInForProgress": "Pierakstieties, lai redzētu, ko šajā modulī esat pabeidzis.",
+            "lessons": "Academia AI nodarbības",
+            "lessonsHint": "Nodarbība tiek atzīmēta, tiklīdz Academia AI ar to pašu kontu atrisināt tās vingrinājumu. Nodarbības ir rumāņu valodā.",
+            "done": "Pabeigts",
+            "openLesson": "Atvērt nodarbību",
+            "problems": "Uzdevumi",
+            "target": "mērķis: {score, plural, zero {# punkti} one {# punkts} other {# punkti}}",
+            "anyScore": "jebkurš rezultāts virs 0",
+            "best": "jūsu labākais rezultāts: {score}",
+            "openProblem": "Atvērt",
+            "checkpoint": "Kontrolsimulācija",
+            "checkpointHint": "Simulējiet kārtu ar tās laika ierobežojumu, kā sacensībās, un uzziniet, kurā vietā jūs būtu ierindojies.",
+            "checkpointHintChoice": "Izvēlieties savai klasei atbilstošo kārtu un simulējiet to ar tās laika ierobežojumu, kā sacensībās. Ieskaitīta tiek jebkura no tām.",
+            "duration": "{minutes, plural, =0 {{hours} st.} zero {{hours} st. {minutes} min} one {{hours} st. {minutes} min} other {{hours} st. {minutes} min}}",
+            "simulate": "Simulēt",
+            "readings": "No bibliotēkas",
+            "navigation": "Blakus moduļi",
+            "previous": "Iepriekšējais modulis",
+            "next": "Nākamais modulis"
+        }
+    },
+    "today": {
+        "title": "Šodien",
+        "subtitle": "Kur palikāt un ko darīt tālāk.",
+        "continue": {
+            "eyebrow": "Turpiniet savu uzdevumu",
+            "best": "Labākais rezultāts: {score}",
+            "noScore": "Rezultāta vēl nav",
+            "last": "pēdējā iesūtīšana: {score}",
+            "lastEvaluating": "pēdējā iesūtīšana tiek vērtēta",
+            "lastError": "pēdējā iesūtīšanā bija kļūda",
+            "firstEyebrow": "Jūsu pirmais uzdevums",
+            "firstTitle": "Jūsu pirmais modelis",
+            "firstText": "Jūs vēl neko neesat iesūtījis. Sāciet ar 0. uzdevumu: rezultāts 15 minūtēs."
+        },
+        "next": {
+            "eyebrow": "Nākamais uzdevums",
+            "reasonSameTagHarder": "Tā pati tēma, mazliet grūtāk",
+            "reasonPath": "No jūsu ONIA ceļa moduļa",
+            "reasonRecommended": "Ieteikts jums",
+            "allSolved": "Jūs atrisinājāt visus publiskos uzdevumus. Iespaidīgi!"
+        },
+        "path": {
+            "eyebrow": "ONIA ceļš",
+            "week": "ONIA ceļš · {week}. nedēļa no {total}",
+            "module": "{position}. modulis: {title}",
+            "title": "Jūsu ceļš uz ONIA",
+            "nextStep": "Nākamais solis: {title}",
+            "untitled": "turpiniet moduli",
+            "finished": "Jūs esat izgājis visu ceļu.",
+            "startTitle": "Sāciet savu ceļu uz ONIA",
+            "startText": "Iknedēļas moduļi ar nodarbībām, uzdevumiem un sacensību simulācijām."
+        },
+        "streak": {
+            "eyebrow": "Jūsu sērija",
+            "none": "Nav aktīvas sērijas",
+            "days": "{count, plural, zero {# dienas pēc kārtas} one {# diena pēc kārtas} other {# dienas pēc kārtas}}",
+            "doneToday": "Šodiena ir ieskaitīta.",
+            "atRisk": "Iesūtiet risinājumu šodien, lai saglabātu savu sēriju.",
+            "start": "Iesūtiet risinājumu šodien, lai sāktu sēriju.",
+            "longest": "{count, plural, zero {Jūsu rekords: # dienas.} one {Jūsu rekords: # diena.} other {Jūsu rekords: # dienas.}}",
+            "weeks": "{count, plural, zero {# nedēļas pēc kārtas} one {# nedēļa pēc kārtas} other {# nedēļas pēc kārtas}}",
+            "doneThisWeek": "Šī nedēļa ir ieskaitīta.",
+            "atRiskWeek": "Iesūtiet risinājumu līdz svētdienas vakaram, lai saglabātu savu sēriju.",
+            "startWeek": "Iesūtiet risinājumu šonedēļ, lai sāktu sēriju.",
+            "longestWeeks": "{count, plural, zero {Jūsu rekords: # nedēļas.} one {Jūsu rekords: # nedēļa.} other {Jūsu rekords: # nedēļas.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptrons",
+            "NETWORK": "Tīkls",
+            "ENSEMBLE": "Ansamblis",
+            "TRANSFORMER": "Transformers",
+            "SINGULARITY": "Singularitāte"
+        },
+        "title": "Reitings",
+        "description": "Tiek atjaunināts pēc katras reitinga kārtas: tas pieaug, ja jūsu rezultāts pārsniedz gaidīto, un samazinās, ja tas ir zem gaidītā.",
+        "unrated": "Reitinga vēl nav",
+        "unratedHint": "Jūsu reitings parādīsies pēc pirmās reitinga kārtas, kurā piedalīsieties.",
+        "unratedHintOther": "Reitings parādās pēc pirmās reitinga kārtas.",
+        "current": "Pašreizējais reitings",
+        "peak": "Augstākais",
+        "contests": "{count, plural, zero {# kārtas} one {# kārta} other {# kārtas}}",
+        "nextTier": "Līdz līmenim {tier} trūkst punktu: {points}.",
+        "topTier": "Augstākais līmenis.",
+        "chartLabel": "Reitings pēc katras kārtas",
+        "history": "Pēdējās kārtas",
+        "place": "{rank}. vieta no {fieldSize}",
+        "loadError": "Neizdevās ielādēt reitingu.",
+        "start": "Pirms pirmās reitinga kārtas"
+    },
+    "siteSwitcher": {
+        "label": "Olimpiada AI vietnes",
+        "onia": "ONIA vietne",
+        "practice": "Trenēties",
+        "learn": "Mācīties",
+        "oniaTitle": "ONIA vietne",
+        "practiceTitle": "Trenēties MLCompete",
+        "learnTitle": "Mācīties Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Klases",
+        "title": "Manas klases",
+        "description": "Skolotāji seko savu skolēnu progresam un uzdod uzdevumu kopas. Skolēni pievienojas klasei ar skolotāja nosūtīto saiti.",
+        "errorLoading": "Neizdevās ielādēt jūsu klases.",
+        "errorLoadingClass": "Neizdevās ielādēt šo klasi.",
+        "backToClasses": "Manas klases",
+        "teaching": {
+            "title": "Klases, kurās mācāt",
+            "description": "Atveriet klasi, lai redzētu skolēnu progresu, uzdotu darbus un lejupielādētu datus CSV failā.",
+            "withdrawn": "Jūsu konts vairs nav apstiprināts kā skolotāja konts, tāpēc šīs klases nevar atvērt. Klases un to skolēni tiek saglabāti."
+        },
+        "create": {
+            "title": "Jauna klase",
+            "hint": "Pēc izveides ģenerējiet pievienošanās saiti un nosūtiet to saviem skolēniem.",
+            "name": "Klases nosaukums",
+            "namePlaceholder": "Piemēram: 10.B vai MI pulciņš",
+            "description": "Apraksts (neobligāti)",
+            "descriptionPlaceholder": "Ko skolēni šeit atradīs",
+            "submit": "Izveidot klasi",
+            "nameRequired": "Ievadiet klases nosaukumu.",
+            "tooMany": "Jums jau ir 30 klases – maksimālais skaits. Izdzēsiet kādu, lai izveidotu citu.",
+            "notApproved": "Klases var izveidot tikai organizatoru apstiprināti skolotāji.",
+            "error": "Klasi neizdevās izveidot. Mēģiniet vēlreiz."
+        },
+        "learning": {
+            "title": "Klases, kurās mācāties",
+            "description": "Šeit ir jūsu mājasdarbi un klases līderu saraksts.",
+            "empty": "Jūs vēl neesat nevienā klasē",
+            "emptyHint": "Skolotājs jums nosūta saiti. Jūs to atverat, izlasāt, ko skolotājs varēs redzēt, un pievienojaties."
+        },
+        "becomeTeacher": {
+            "title": "Vai esat skolotājs?",
+            "description": "Klases veido skolotāji, kurus apstiprinājuši ONIA organizatori. Rakstiet mums no savas skolas e-pasta adreses, norādot savu platformas lietotājvārdu:"
+        },
+        "card": {
+            "teaching": "Jūs mācāt",
+            "teacher": "Skolotājs: {name}",
+            "studentsLabel": "Skolēni",
+            "students": "{count, plural, zero {# skolēni} one {# skolēns} other {# skolēni}}",
+            "assignmentsLabel": "Aktīvie mājasdarbi",
+            "openAssignments": "{count, plural, =0 {nav aktīvu mājasdarbu} zero {# aktīvi mājasdarbi} one {# aktīvs mājasdarbs} other {# aktīvi mājasdarbi}}",
+            "open": "Atvērt klasi",
+            "openDashboard": "Atvērt klases paneli"
+        },
+        "detail": {
+            "teacherEyebrow": "Jūsu klase"
+        },
+        "notApproved": {
+            "title": "Šo klasi nevar atvērt",
+            "description": "Jūsu konts vairs nav apstiprināts kā skolotāja konts. Klase un tās skolēni tiek saglabāti. Ja tā ir kļūda, rakstiet uz contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Skolēni ({count})",
+            "description": "Viena rinda katram skolēnam: aktivitāte, atrisinātie uzdevumi, ONIA ceļš un mājasdarbi.",
+            "scope": "Tiek ņemti vērā tikai publiski uzdevumi. Notiekošās kārtas un privātas sacensības šeit netiek rādītas. Jūs neredzat skolēnu e-pasta adreses vai viņu risinājumu kodu.",
+            "downloadCsv": "Lejupielādēt CSV",
+            "downloadError": "Failu neizdevās lejupielādēt.",
+            "caption": "Šīs klases skolēnu progress",
+            "empty": "Skolēnu vēl nav. Zemāk ģenerējiet pievienošanās saiti un nosūtiet to savai klasei.",
+            "student": "Skolēns",
+            "lastActivity": "Pēdējā aktivitāte",
+            "never": "Nav aktivitātes",
+            "submissions": "Iesūtīšanas (7 / 30 dienas)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Atrisināti / mēģināti",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Sezonas punkti",
+            "path": "ONIA ceļš",
+            "pathValue": "{week}. nedēļa no {total} · {done}/{steps} soļi",
+            "pathNotStarted": "Nav sākts",
+            "pathNotStartedSteps": "Nav sākts · {done}/{steps} soļi",
+            "assignments": "Pabeigtie mājasdarbi",
+            "assignmentsValue": "{finished} no {total}",
+            "actions": "Darbības",
+            "removeLabel": "Izņemt no klases: {name}",
+            "removeTitle": "Vai izņemt {name} no klases?",
+            "removeDescription": "Jūs vairs neredzēsiet skolēna progresu, un klase pazudīs no viņa saraksta. Viņa konts un risinājumi paliek nemainīgi. Skolēns var atgriezties, izmantojot pievienošanās saiti.",
+            "removeConfirm": "Izņemt no klases",
+            "removeError": "Skolēnu neizdevās izņemt. Mēģiniet vēlreiz."
+        },
+        "joinLink": {
+            "title": "Pievienošanās saite",
+            "description": "Skolēni pievienojas, atverot saiti pēc pierakstīšanās. Pievienoties var ikviens, kam ir saite, tāpēc sūtiet to tikai savai klasei.",
+            "active": "Klasei ir atvērta pievienošanās saite. Saite platformā netiek glabāta: ja to pazaudējāt, ģenerējiet jaunu.",
+            "inactive": "Klasei nav atvērtas saites. Neviens nevar pievienoties, kamēr jūs to neģenerēsiet.",
+            "generate": "Ģenerēt saiti",
+            "replace": "Ģenerēt citu saiti",
+            "revoke": "Slēgt saiti",
+            "newLink": "Pievienošanās saite",
+            "copy": "Kopēt",
+            "copied": "Nokopēts",
+            "shownOnce": "Saite tiek parādīta tikai vienu reizi. Nokopējiet to tagad un nosūtiet saviem skolēniem.",
+            "error": "Neizdevās. Mēģiniet vēlreiz.",
+            "replaceTitle": "Vai ģenerēt citu saiti?",
+            "replaceDescription": "Vecā saite pārstās darboties. Skolēni, kas jau pievienojušies, paliek klasē.",
+            "replaceConfirm": "Ģenerēt citu saiti",
+            "revokeTitle": "Vai slēgt pievienošanās saiti?",
+            "revokeDescription": "Ar pašreizējo saiti neviens vairs nevarēs pievienoties. Skolēni, kas jau pievienojušies, paliek klasē."
+        },
+        "assignments": {
+            "title": "Mājasdarbi",
+            "teacherDescription": "Mājasdarbs ir uzdevumu kopa ar izpildes termiņu. Skolēni saņem paziņojumu, un jūs redzat, kurš to ir pabeidzis.",
+            "studentDescription": "Skolotāja uzdotās uzdevumu kopas – katra ar savu termiņu un jūsu progresu.",
+            "emptyTeacher": "Mājasdarbu vēl nav. Zemāk izvēlieties uzdevumu kopu.",
+            "emptyStudent": "Skolotājs vēl neko nav uzdevis.",
+            "due": "Termiņš:",
+            "dueWas": "Termiņš bija:",
+            "problems": "{count, plural, zero {# uzdevumi} one {# uzdevums} other {# uzdevumi}}",
+            "completion": "Pabeiguši: {finished} no {total} · laikā: {onTime}",
+            "perStudent": "Skatīt katru skolēnu",
+            "studentProgress": "Atrisināti {solved} no {total} · laikā: {onTime}",
+            "remove": "Dzēst mājasdarbu",
+            "removeTitle": "Vai dzēst mājasdarbu?",
+            "removeDescription": "Mājasdarbs „{title}“ tiks izņemts no klases. Uzdevumi un skolēnu risinājumi paliek nemainīgi.",
+            "removeError": "Mājasdarbu neizdevās izdzēst. Mēģiniet vēlreiz.",
+            "addTitle": "Jauns mājasdarbs",
+            "set": "Uzdevumu kopa",
+            "setPlaceholder": "Izvēlieties kopu",
+            "setOption": "{title} ({count, plural, zero {# uzdevumi} one {# uzdevums} other {# uzdevumi}})",
+            "dueDay": "Termiņa diena",
+            "note": "Ziņojums skolēniem (neobligāti)",
+            "notePlaceholder": "Piemēram: sāciet ar pirmajiem diviem uzdevumiem",
+            "addHint": "Mājasdarbs beidzas izvēlētajā dienā plkst. 23:59 pēc Rumānijas laika. Uzdevums tiek uzskatīts par atrisinātu ar 100 punktiem.",
+            "add": "Uzdot",
+            "chooseSet": "Izvēlieties uzdevumu kopu.",
+            "dueInFuture": "Izvēlieties termiņu nākotnē.",
+            "conflict": "Šī kopa klasei jau ir uzdota, vai arī klasei jau ir 40 mājasdarbi – maksimālais skaits.",
+            "invalid": "Mājasdarbu neizdevās saglabāt. Pārbaudiet kopu un termiņu, kas var būt ne vēlāk kā pēc gada.",
+            "error": "Mājasdarbu neizdevās saglabāt. Mēģiniet vēlreiz.",
+            "noSets": "Pašlaik nav publisku uzdevumu kopu.",
+            "allAssigned": "Visas uzdevumu kopas šai klasei jau ir uzdotas.",
+            "ownProgress": "Atrisināti uzdevumi: {solved} no {total}",
+            "openSet": "Atvērt kopu",
+            "status": {
+                "DONE_ON_TIME": "Pabeigts laikā",
+                "DONE_LATE": "Pabeigts ar nokavēšanos",
+                "IN_PROGRESS": "Procesā",
+                "NOT_STARTED": "Nav sākts",
+                "OVERDUE": "Termiņš nokavēts"
+            }
+        },
+        "leaderboard": {
+            "title": "Klases līderu saraksts",
+            "description": "Punkti par publiskajiem uzdevumiem sezonā {season}, tikai starp šīs klases skolēniem.",
+            "caption": "Klases līderu saraksts sezonā {season}",
+            "empty": "Līderu saraksts parādīsies, tiklīdz pievienosies pirmie skolēni.",
+            "rank": "Vieta",
+            "student": "Skolēns",
+            "solved": "Atrisināti",
+            "points": "Punkti",
+            "you": "jūs"
+        },
+        "settings": {
+            "title": "Klases iestatījumi",
+            "name": "Klases nosaukums",
+            "description": "Apraksts (neobligāti)",
+            "nameRequired": "Ievadiet klases nosaukumu.",
+            "saved": "Saglabāts.",
+            "error": "Izmaiņas neizdevās saglabāt. Mēģiniet vēlreiz.",
+            "deleteTitle": "Dzēst klasi",
+            "deleteDescription": "Klase tiks dzēsta kopā ar skolēnu sarakstu un mājasdarbiem. Skolēnu konti, risinājumi un punkti paliek nemainīgi.",
+            "delete": "Dzēst klasi",
+            "deleteConfirmTitle": "Vai dzēst klasi „{name}“?",
+            "deleteConfirmDescription": "To nevar atsaukt. Skolēni vairs neredzēs klasi un tās mājasdarbus.",
+            "deleteError": "Klasi neizdevās izdzēst. Mēģiniet vēlreiz."
+        },
+        "privacy": {
+            "title": "Ko redz jūsu skolotājs",
+            "student": "{teacher} redz jūsu vārdu un lietotājvārdu, kad bijāt aktīvs un cik risinājumu iesūtījāt, kurus publiskos uzdevumus atrisinājāt, jūsu sezonas punktus, progresu ONIA ceļā un mājasdarbus. Skolotājs neredz jūsu e-pasta adresi, jūsu risinājumu kodu un neko no notiekošajām kārtām. Klasi varat pamest jebkurā laikā."
+        },
+        "leave": {
+            "button": "Pamest klasi",
+            "title": "Vai pamest klasi „{name}“?",
+            "description": "Skolotājs vairs neredzēs jūsu progresu, un klases mājasdarbi pazudīs no jūsu saraksta. Jūsu risinājumi un punkti paliek nemainīgi. Varat atgriezties ar pievienošanās saiti.",
+            "error": "Neizdevās jūs izņemt no klases. Mēģiniet vēlreiz."
+        },
+        "join": {
+            "eyebrow": "Klases",
+            "title": "Pievienoties klasei",
+            "description": "Skolotājs jums nosūtīja saiti. Zemāk redzama klase un tas, kam skolotājs varēs sekot; pēc tam jūs izlemjat, vai pievienoties.",
+            "loading": "Pārbauda saiti…",
+            "invitedTo": "Jūs esat uzaicināts pievienoties klasei",
+            "teacher": "Skolotājs: {name}",
+            "students": "{count, plural, zero {# skolēni} one {# skolēns} other {# skolēni}}",
+            "sees": {
+                "title": "Skolotājs redzēs",
+                "name": "jūsu vārdu un lietotājvārdu",
+                "activity": "kad pēdējo reizi bijāt aktīvs un cik risinājumu iesūtījāt pēdējās 7 un 30 dienās",
+                "solved": "cik publisko uzdevumu esat atrisinājis un jūsu sezonas punktus",
+                "path": "kur atrodaties ONIA ceļā",
+                "assignments": "ko esat atrisinājis no klases mājasdarbiem un vai tas bija laikā"
+            },
+            "hidden": {
+                "title": "Skolotājs neredz",
+                "email": "jūsu e-pasta adresi",
+                "code": "jūsu risinājumu kodu un failus",
+                "rounds": "neko no notiekošajām kārtām vai privātām sacensībām"
+            },
+            "join": "Pievienoties klasei",
+            "notNow": "Ne tagad",
+            "leaveAnytime": "Klasi varat pamest jebkurā laikā tās lapā.",
+            "signInPrompt": "Pierakstieties, lai pievienotos klasei. Šajā cilnē saite paliek derīga.",
+            "signIn": "Pierakstīties",
+            "alreadyMember": "Jūs jau esat šajā klasē.",
+            "openClass": "Atvērt klasi",
+            "ownClass": "Šī ir jūsu klase: nosūtiet saiti saviem skolēniem.",
+            "openDashboard": "Atvērt klases paneli",
+            "full": "Klase ir pilna: tajā jau ir 150 skolēni. Pastāstiet to skolotājam.",
+            "profileNeeded": "Vispirms aizpildiet savu platformas profilu, pēc tam atveriet saiti vēlreiz.",
+            "error": "Neizdevās jūs pievienot klasei. Mēģiniet vēlreiz.",
+            "toMyClasses": "Manas klases",
+            "missing": {
+                "title": "Trūkst pievienošanās saites",
+                "description": "Atveriet saiti tieši tādu, kādu to nosūtīja skolotājs. Ja kopējāt to manuāli, pārbaudiet, vai tā ir pilnīga."
+            },
+            "invalid": {
+                "title": "Šī saite vairs nav derīga",
+                "description": "Skolotājs ir slēdzis vai aizstājis šo saiti. Palūdziet jauno saiti."
+            },
+            "failed": {
+                "title": "Neizdevās pārbaudīt saiti",
+                "description": "Pārbaudiet interneta savienojumu un atveriet saiti vēlreiz."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Teorija",
+        "title": "Teorijas trenažieris",
+        "description": "Īsi jautājumi par tēmām, ko IOAI programma paredz teorijā, katrs ar skaidrojumu. Pietiek ar pieciem dienā, lai zināšanas būtu svaigas.",
+        "backToTrainer": "Teorijas trenažieris",
+        "backHome": "Sākumlapa",
+        "topicsTitle": "IOAI programma pa tēmām",
+        "topicsDescription": "Jūsu sniegums katrā tēmā pēc jūsu pēdējās atbildes uz katru jautājumu.",
+        "syllabus": "Oficiālā IOAI programma (PDF)",
+        "syllabusIntro": "Jautājumi atbilst tēmām, kas Starptautiskās mākslīgā intelekta olimpiādes programmā atzīmētas kā „Theory“ (teorija) vai „Both“ (abi).",
+        "opensInNewTab": "(atveras jaunā cilnē)",
+        "answeredOf": "Atbildēti jautājumi: {answered} no {total}",
+        "correctOf": "Pareizi: {correct} no {answered}",
+        "notAnswered": "Vēl nekas",
+        "points": "{count, plural, zero {# punkti} one {# punkts} other {# punkti}}",
+        "signedOut": {
+            "title": "Pierakstieties, lai trenētos",
+            "description": "Platforma atceras jūsu atbildes, atgriež jūsu kļūdas un skaita jūsu dienas pēc kārtas.",
+            "signIn": "Pierakstīties"
+        },
+        "how": {
+            "title": "Kā tas darbojas",
+            "daily": {
+                "title": "Ikdienas viktorīna",
+                "description": "Katru dienu pieci jauni jautājumi no dažādām programmas sadaļām. Pēc katras atbildes jūs redzat skaidrojumu."
+            },
+            "review": {
+                "title": "Jūsu kļūdas",
+                "description": "Jautājumi, uz kuriem atbildējāt nepareizi, atgriežas, līdz atbildat pareizi, tāpēc jūs atkārtojat tieši to, ko vēl nezināt."
+            },
+            "simulation": {
+                "title": "Simulācija",
+                "description": "15 jautājumi 45 minūtēs no visām piecām sadaļām. Pareizās atbildes tiek parādītas beigās, kā īstā darbā."
+            }
+        },
+        "soon": {
+            "title": "Teorijas trenažieris drīz tiks atvērts",
+            "description": "ONIA komanda pašlaik pārbauda jautājumus. Atgriezieties pēc dažām dienām."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klasiskā mašīnmācīšanās",
+            "NEURAL_NETWORKS": "Neironu tīkli un dziļā mācīšanās",
+            "COMPUTER_VISION": "Datorredze",
+            "NLP_AUDIO": "Valodas un skaņas apstrāde",
+            "REINFORCEMENT_LEARNING": "Stimulētā mācīšanās"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Lineārā regresija",
+            "LOGISTIC_REGRESSION": "Loģistiskā regresija",
+            "REGULARIZATION": "L1 un L2 regularizācija",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Lēmumu koki",
+            "SVM": "SVM",
+            "KMEANS": "K-vidējo metode",
+            "PCA": "PCA",
+            "EVALUATION_METRICS": "Novērtēšanas metrikas",
+            "UNDERFITTING_OVERFITTING": "Nepietiekama un pārmērīga pielāgošanās",
+            "CONFUSION_MATRIX_ROC": "Kļūdu matrica un ROC līkne",
+            "PERCEPTRON": "Perceptrons",
+            "GRADIENT_DESCENT": "Gradienta nolaišanās",
+            "BACKPROPAGATION": "Kļūdas atpakaļizplatīšana",
+            "ACTIVATION_FUNCTIONS": "Aktivācijas funkcijas",
+            "LOSS_FUNCTIONS": "Zaudējumu funkcijas",
+            "MLP": "MLP",
+            "EMBEDDINGS": "Iegulumi",
+            "POOLING": "Apvienošana (pooling)",
+            "ATTENTION": "Uzmanības mehānisms",
+            "TRANSFORMERS": "Transformeri",
+            "SGD_MINIBATCH": "SGD un minipaketes",
+            "CONVOLUTIONAL_LAYERS": "Konvolūcijas slāņi",
+            "PRETRAINED_TEXT_ENCODERS": "Iepriekš apmācīti teksta kodētāji",
+            "LANGUAGE_MODELING": "Valodas modelēšana",
+            "AGENT_ENVIRONMENT_LOOP": "Aģenta un vides cikls",
+            "POLICIES_RETURNS_DISCOUNT": "Stratēģijas, atdeve un diskontēšana",
+            "VALUE_FUNCTIONS": "Vērtības funkcijas V un Q"
+        },
+        "kinds": {
+            "DAILY": "Ikdienas viktorīna",
+            "REVIEW": "Kļūdu atkārtošana",
+            "SIMULATION": "Teorijas simulācija"
+        },
+        "daily": {
+            "eyebrow": "Ikdienas viktorīna",
+            "title": "Šodienas jautājumi: {total}",
+            "resumeTitle": "Jūs atbildējāt uz {answered} no {total}",
+            "doneTitle": "Šodienai pabeigts: pareizi {correct} no {total}",
+            "description": "Tas aizņem apmēram piecas minūtes. Pēc katras atbildes jūs redzat skaidrojumu.",
+            "doneDescription": "Rīt jūs gaida vēl pieci jautājumi. Līdz tam varat atkārtot savas kļūdas.",
+            "start": "Sākt viktorīnu",
+            "resume": "Turpināt viktorīnu",
+            "review": "Skatīt šodienas atbildes"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Vēl nav dienu pēc kārtas} =1 {Viena diena pēc kārtas} zero {# dienas pēc kārtas} one {# diena pēc kārtas} other {# dienas pēc kārtas}}",
+            "keep": "Izpildiet šodienas viktorīnu, lai saglabātu savu sēriju.",
+            "longest": "Jūsu garākā sērija: {count, plural, =1 {viena diena} zero {# dienas} one {# diena} other {# dienas}}.",
+            "best": "Šī ir jūsu garākā sērija.",
+            "none": "Jūsu sērija sākas ar pirmo pabeigto viktorīnu."
+        },
+        "mistakes": {
+            "title": "Jūsu kļūdas",
+            "description": "{count, plural, =1 {Viens jautājums, uz kuru jūsu pēdējā atbilde bija nepareiza.} zero {# jautājumi, uz kuriem jūsu pēdējā atbilde bija nepareiza.} one {# jautājums, uz kuru jūsu pēdējā atbilde bija nepareiza.} other {# jautājumi, uz kuriem jūsu pēdējā atbilde bija nepareiza.}} Tos atkārtojat pa pieciem.",
+            "none": "Nav kļūdu, ko atkārtot. Šeit parādās jautājumi, uz kuriem atbildat nepareizi.",
+            "start": "Atkārtot kļūdas"
+        },
+        "simulation": {
+            "title": "Teorijas simulācija",
+            "description": "{questions} jautājumi {minutes} minūtēs no visām programmas sadaļām. Pareizās atbildes tiek parādītas beigās.",
+            "unavailable": "Simulācijas kļūs pieejamas, kad būs publicēti vismaz {questions} jautājumi.",
+            "start": "Sākt simulāciju",
+            "resume": "Turpināt simulāciju",
+            "recent": "Pēdējās simulācijas",
+            "score": "Punkti: {score} no {max}",
+            "timeLeft": "Atlikušais laiks",
+            "answered": "Atbildēti: {answered}/{total}",
+            "handIn": "Iesniegt",
+            "handInTitle": "Vai iesniegt darbu?",
+            "handInDescription": "Jūs atbildējāt uz visiem jautājumiem. Pēc iesniegšanas atbildes vairs nevarēs mainīt.",
+            "handInUnanswered": "{count, plural, =1 {Vienam jautājumam nav atbildes} zero {# jautājumiem nav atbildes} one {# jautājumam nav atbildes} other {# jautājumiem nav atbildes}}. Pēc iesniegšanas atbildes vairs nevarēs mainīt.",
+            "navigator": "Simulācijas jautājumi",
+            "questionAnswered": "Jautājums {number}, atbildēts",
+            "questionOpen": "Jautājums {number}, nav atbildēts",
+            "previous": "Atpakaļ",
+            "next": "Tālāk",
+            "saving": "Saglabā…",
+            "saved": "Atbilde saglabāta. To var mainīt līdz iesniegšanai.",
+            "minutesLeft": "{minutes, plural, =1 {Atlikusi viena minūte} zero {Atlikušas # minūtes} one {Atlikusi # minūte} other {Atlikušas # minūtes}}.",
+            "rules": "Atbildes tiek saglabātas, tiklīdz tās izvēlaties, un tās var mainīt līdz iesniegšanai. Laiks turpina iet arī tad, ja aizverat lapu, un beigās darbs tiek iesniegts automātiski."
+        },
+        "player": {
+            "progress": "Šīs sesijas jautājumi",
+            "questionOf": "Jautājums {number} no {total}",
+            "step": {
+                "current": "Jautājums {number}, notiek",
+                "upcoming": "Jautājums {number}, sekos",
+                "correct": "Jautājums {number}, pareiza atbilde",
+                "wrong": "Jautājums {number}, nepareiza atbilde"
+            },
+            "pick": "Izvēlieties atbildes variantu.",
+            "final": "Pēc pārbaudes atbildi vairs nevar mainīt.",
+            "check": "Pārbaudīt",
+            "correct": "Pareizi!",
+            "wrong": "Nepareizi. Pareizā atbilde ir variants {letter}.",
+            "next": "Nākamais jautājums",
+            "seeResults": "Skatīt rezultātu"
+        },
+        "question": {
+            "optionLetter": "Variants {letter}:",
+            "explanation": "Skaidrojums",
+            "correctAnswer": "Pareizā atbilde",
+            "yourAnswerCorrect": "Jūsu atbilde, pareiza",
+            "yourAnswerWrong": "Jūsu atbilde, nepareiza"
+        },
+        "results": {
+            "title": "Pareizi: {correct} no {total}",
+            "points": "Punkti: {score} no {max}",
+            "time": "{minutes, plural, =1 {iesniegts pēc vienas minūtes} zero {iesniegts pēc # minūtēm} one {iesniegts pēc # minūtes} other {iesniegts pēc # minūtēm}}",
+            "perfect": "Nav nevienas nepareizas atbildes. Lieliski!",
+            "mistakesHint": "Jautājumi, uz kuriem atbildējāt nepareizi, tagad ir sadaļā „Jūsu kļūdas“: tos varat atkārtot trenažierī.",
+            "reviewHint": "Jautājumi, uz kuriem atkal atbildējāt nepareizi, paliek sadaļā „Jūsu kļūdas“.",
+            "skippedHint": "Jautājumi bez atbildes netiek pievienoti sadaļai „Jūsu kļūdas“. Tie var atkal parādīties ikdienas viktorīnās un citās simulācijās.",
+            "back": "Atpakaļ uz trenažieri",
+            "reviewTitle": "Jautājumi pa vienam",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Pareiza atbilde",
+                "wrong": "Nepareiza atbilde",
+                "skipped": "Nav atbildes"
+            }
+        },
+        "errors": {
+            "load": "Neizdevās ielādēt teorijas trenažieri.",
+            "session": "Neizdevās ielādēt šo sesiju.",
+            "start": "Sesiju neizdevās sākt. Mēģiniet vēlreiz.",
+            "notEnough": "Pašlaik tam nav pietiekami daudz publicētu jautājumu.",
+            "answer": "Atbildi neizdevās saglabāt. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
+            "finish": "Darbu neizdevās iesniegt. Mēģiniet vēlreiz.",
+            "closed": "Teorijas trenažieris ir slēgts, līdz beigsies kārta, kas notiek sacensību režīmā. Tas atkal būs pieejams pēc kārtas beigām."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Nodarbības, kuras esat pabeidzis Academia AI. Tās redzat tikai jūs. Tās nedod XP un netiek ieskaitītas reitingos.",
+        "unavailable": "Jūsu Academia AI progresu pašlaik nevar nolasīt. Mēģiniet vēlreiz vēlāk.",
+        "empty": "Jūs vēl neesat pabeidzis nevienu Academia AI nodarbību. Nodarbības izskaidro idejas, kas slēpjas aiz šeit esošajiem uzdevumiem.",
+        "lessons": "Pabeigtās nodarbības",
+        "coursesFinished": "Pabeigtie kursi",
+        "lastLesson": "Pēdējā nodarbība",
+        "courseProgress": "Nodarbības: {done} no {total}",
+        "courseFinished": "{total, plural, =1 {viena nodarbība, kurss pabeigts} zero {# nodarbības, kurss pabeigts} one {# nodarbība, kurss pabeigts} other {# nodarbības, kurss pabeigts}}",
+        "titlesUnavailable": "Kursu sarakstu pašlaik nevar nolasīt no Academia AI. Augstāk norādītais nodarbību skaits ir aktuāls.",
+        "continue": "Turpināt Academia AI",
+        "start": "Sākt Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Pēdējais solis",
+        "title": "Aizpildiet savu profilu",
+        "description": "Izvēlieties atpazīstamu publisko vārdu. Jūs to izmantosiet līderu sarakstos, sacensībās un sarunās.",
+        "step": "Solis 01 / 01",
+        "panelTitle": "Jūsu identitāte platformā",
+        "panelDescription": "Skaidrs vārds ļauj viegli sekot jūsu progresam un ērti kopīgot jūsu profilu.",
+        "benefitOne": "Viegli iegaumējama profila adrese",
+        "benefitTwo": "Viena identitāte visās sacensībās",
+        "fieldTitle": "Izvēlieties savu publisko vārdu",
+        "fieldDescription": "Pirms turpināt, varat to pārskatīt.",
+        "username": "Lietotājvārds",
+        "placeholder": "piemera-lietotajs",
+        "hint": "3–20 rakstzīmes: mazie burti, cipari un defises.",
+        "suggestion": "Ieteicamais variants",
+        "useSuggestion": "Izmantot {username}",
+        "validation": "Izvēlieties 3–20 rakstzīmju garu lietotājvārdu, izmantojot tikai mazos burtus, ciparus un defises.",
+        "taken": "Šis lietotājvārds jau ir aizņemts. Izmēģiniet citu.",
+        "saveError": "Jūsu profilu neizdevās apstiprināt. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+        "submit": "Apstiprināt profilu"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Privātuma politika",
+            "description": "Kā mēs vācam, izmantojam un aizsargājam jūsu datus Nacionālās mākslīgā intelekta olimpiādes platformā.",
+            "eyebrow": "Jūsu dati"
+        },
+        "terms": {
+            "title": "Lietošanas noteikumi",
+            "description": "Skaidri noteikumi, kas nodrošina, ka platforma ir godīga, droša un noderīga visai kopienai.",
+            "eyebrow": "Platformas noteikumi"
+        },
+        "englishNotice": "Šis juridiskais dokuments pašlaik ir pieejams angļu valodā. Lai saņemtu skaidrojumu vai dokumentu piekļūstamā formātā, rakstiet uz <email>contact@olimpiada-ai.ro</email>."
     }
 }

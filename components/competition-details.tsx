@@ -28,6 +28,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
+    CalendarPlus,
     CheckCircle2,
     MoreVertical,
     LogOut,
@@ -70,16 +71,19 @@ import {
 } from '@/lib/api';
 import { toast } from 'sonner';
 import { EditorialTab } from '@/components/editorial';
+import { EditorialReadTracker } from '@/components/editorial/editorial-read-tracker';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { AnalyticsEvents } from '@/lib/analytics';
 import { useLocale } from '@/hooks/use-locale';
 import { getCompetitionContent, TranslatableCompetition } from '@/lib/competition-translations';
-import { renderLatex } from '@/lib/render-latex';
+import { RichHtml } from '@/components/rich-html';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
 import { AppealSection } from '@/components/appeal-section';
 import { PlatformPageShell } from '@/components/platform-page-shell';
 import { platformSans } from '@/lib/platform-fonts';
 import { cn } from '@/lib/utils';
+import { CompetitionSimulationCard } from '@/components/competition-simulation-card';
+import { showsSimulationCard, type SimulationState } from '@/lib/simulation';
 import { scrollActiveTabIntoView } from '@/lib/scroll-active-tab';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
 import { hasLiveFinalScores } from '@/lib/competition-utils';
@@ -92,6 +96,11 @@ const competitionDialogClassName = cn(
 );
 
 /** Re-render exactly when a competition crosses a start/end/post-event boundary. */
+/** Authored HTML shown below the page's own h1: its h1 elements become h2. */
+function prepareAuthoredSection(html: string): string {
+    return normalizeAuthoredHtmlAnchorTargets(html.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>'));
+}
+
 function useCompetitionBoundaryTime(startTime: string, endTime: string): number {
     const [nowMs, setNowMs] = useState(() => Date.now());
 
@@ -275,6 +284,19 @@ function HeaderActionsInner({
                     <Share2 className="h-4 w-4" />
                 </Button>
 
+                {/* Task T-13: the round as a calendar event, before it ends */}
+                {now < end && (
+                    <a
+                        href={`/competition-calendar/${competition.id}`}
+                        download={`competition-${competition.id}.ics`}
+                        className="inline-flex h-11 w-11 items-center justify-center border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)] transition-colors hover:border-[var(--platform-violet)] hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-violet)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-violet)]"
+                        aria-label={t('addToCalendar')}
+                        title={t('addToCalendar')}
+                    >
+                        <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                )}
+
                 {/* Requirements: 1.3, 4.3 - Hide join button for pre-joined participants */}
                 {competition.joined || isPreJoinedParticipant ? (
                     <div className="flex items-center gap-2">
@@ -400,25 +422,14 @@ function TabsInner({
         competition as unknown as TranslatableCompetition,
         locale,
     );
-    const renderedRules = useMemo(
-        () =>
-            normalizeAuthoredHtmlAnchorTargets(
-                renderLatex(
-                    competitionContent.rules.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>'),
-                    tCommon('clickToCopyFormula'),
-                ),
-            ),
-        [competitionContent.rules, tCommon],
+    // Rules and description: the page header owns the single h1, authored HTML starts at h2.
+    const rulesHtml = useMemo(
+        () => prepareAuthoredSection(competitionContent.rules),
+        [competitionContent.rules],
     );
-    const renderedDescription = useMemo(
-        () =>
-            normalizeAuthoredHtmlAnchorTargets(
-                renderLatex(
-                    competitionContent.description.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>'),
-                    tCommon('clickToCopyFormula'),
-                ),
-            ),
-        [competitionContent.description, tCommon],
+    const descriptionHtml = useMemo(
+        () => prepareAuthoredSection(competitionContent.description),
+        [competitionContent.description],
     );
     const onLatexClick = useMemo(() => createLatexClickHandler(tCommon('latexCopied')), [tCommon]);
     const onLatexKeyDown = useMemo(
@@ -994,9 +1005,11 @@ function TabsInner({
                         competitionId={competition.id}
                         className="mb-6"
                     />
-                    <article
+                    <RichHtml
+                        as="article"
                         className="themed-html"
-                        dangerouslySetInnerHTML={{ __html: renderedRules }}
+                        html={rulesHtml}
+                        formulaTooltip={tCommon('clickToCopyFormula')}
                         onClick={onLatexClick}
                         onKeyDown={onLatexKeyDown}
                     />
@@ -1011,9 +1024,11 @@ function TabsInner({
                             disqualifiedAt={competition.disqualifiedAt}
                         />
                     )}
-                    <article
+                    <RichHtml
+                        as="article"
                         className="themed-html"
-                        dangerouslySetInnerHTML={{ __html: renderedDescription }}
+                        html={descriptionHtml}
+                        formulaTooltip={tCommon('clickToCopyFormula')}
                         onClick={onLatexClick}
                         onKeyDown={onLatexKeyDown}
                     />
@@ -1088,7 +1103,11 @@ function TabsInner({
                         </div>
                     )}
                     {editorial && !editorialLoading && !editorialError && (
-                        <EditorialTab editorial={editorial} />
+                        <EditorialReadTracker
+                            target={{ kind: 'competition', competitionId: competition.id }}
+                        >
+                            <EditorialTab editorial={editorial} />
+                        </EditorialReadTracker>
                     )}
                 </TabsContent>
             )}
@@ -1281,6 +1300,9 @@ export interface CompetitionDetailsProps {
     setupNotice?: ReactNode;
     leaderboardUnavailable?: boolean;
     organizerDataConsent?: CompetitionOrganizerDataConsent | null;
+    /** The simulation of a finished competition (task T-07); null when not applicable. */
+    simulationState?: SimulationState | null;
+    signedIn?: boolean;
 }
 
 export function CompetitionDetails({
@@ -1291,6 +1313,8 @@ export function CompetitionDetails({
     setupNotice,
     leaderboardUnavailable = false,
     organizerDataConsent = null,
+    simulationState = null,
+    signedIn = false,
 }: CompetitionDetailsProps) {
     const t = useTranslations('competitions.details');
     const tList = useTranslations('competitions.list');
@@ -1541,6 +1565,10 @@ export function CompetitionDetails({
                             <AppealSection competition={competition} />
                         )}
                 </div>
+
+                {showsSimulationCard(simulationState) ? (
+                    <CompetitionSimulationCard initialState={simulationState} signedIn={signedIn} />
+                ) : null}
 
                 {organizerDataConsent ? (
                     <OrganizerDataConsentSettings

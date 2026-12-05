@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
@@ -196,7 +196,7 @@ function ConfettiCelebration({ count = 18 }: { count?: number }) {
         >
             <div className="absolute left-1/2 top-1/2">
                 {Array.from({ length: count }).map((_, index) => (
-                    <motion.span
+                    <m.span
                         key={index}
                         className={cn('absolute block h-2 w-2', colors[index % colors.length])}
                         initial={{ opacity: 1, scale: 0, x: 0, y: 0, rotate: 0 }}
@@ -235,7 +235,7 @@ function SubmittedAppealRow({
     const detailsId = `appeal-${appeal.id}-details`;
 
     return (
-        <motion.article
+        <m.article
             initial={reducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05, duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
@@ -261,19 +261,19 @@ function SubmittedAppealRow({
                         {t(`status.${config.labelKey}`)}
                     </span>
                 </span>
-                <motion.span
+                <m.span
                     animate={{ rotate: expanded ? 180 : 0 }}
                     transition={{ duration: reducedMotion ? 0 : 0.18 }}
                     className="grid h-11 w-11 place-items-center text-[var(--platform-ink-muted)]"
                     aria-hidden="true"
                 >
                     <ChevronDown className="h-5 w-5" />
-                </motion.span>
+                </m.span>
             </button>
 
             <AnimatePresence initial={false}>
                 {expanded && (
-                    <motion.div
+                    <m.div
                         id={detailsId}
                         role="region"
                         initial={reducedMotion ? false : { opacity: 0, y: -4 }}
@@ -301,10 +301,10 @@ function SubmittedAppealRow({
                                 </p>
                             </div>
                         )}
-                    </motion.div>
+                    </m.div>
                 )}
             </AnimatePresence>
-        </motion.article>
+        </m.article>
     );
 }
 
@@ -335,7 +335,7 @@ function DraftProblemRow({
     const helpId = `${inputId}-help`;
 
     return (
-        <motion.article
+        <m.article
             layout={!reducedMotion}
             initial={reducedMotion ? false : { opacity: 0, scale: 0.985, y: 6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -419,7 +419,7 @@ function DraftProblemRow({
                     )}
                 </div>
             </div>
-        </motion.article>
+        </m.article>
     );
 }
 
@@ -676,13 +676,13 @@ export function AppealSection({ competition }: AppealSectionProps) {
                         'w-[calc(100vw-2rem)] max-w-md p-0',
                     )}
                 >
-                    <motion.div
+                    <m.div
                         initial={reducedMotion ? false : { scale: 0.96, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
                         className="flex flex-col items-center justify-center px-6 py-12 text-center"
                     >
-                        <motion.span
+                        <m.span
                             initial={reducedMotion ? false : { scale: 0.8, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{
@@ -693,14 +693,14 @@ export function AppealSection({ competition }: AppealSectionProps) {
                             className="mb-5 grid h-16 w-16 place-items-center bg-[var(--platform-citron)] text-[var(--platform-on-accent)] shadow-[5px_5px_0_var(--platform-violet)]"
                         >
                             <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
-                        </motion.span>
+                        </m.span>
                         <DialogTitle className="text-xl font-bold tracking-[-0.03em] text-[var(--platform-ink)]">
                             {t('successTitle')}
                         </DialogTitle>
                         <DialogDescription className="mt-2 max-w-sm text-sm leading-6 text-[var(--platform-ink-muted)]">
                             {t('successDescription')}
                         </DialogDescription>
-                    </motion.div>
+                    </m.div>
                 </DialogContent>
             );
         }
@@ -759,7 +759,7 @@ export function AppealSection({ competition }: AppealSectionProps) {
                                 {allProblems.map((problem) => {
                                     const isSelected = draftProblemIds.has(problem.id);
                                     return (
-                                        <motion.button
+                                        <m.button
                                             key={problem.id}
                                             type="button"
                                             whileHover={
@@ -804,7 +804,7 @@ export function AppealSection({ competition }: AppealSectionProps) {
                                                     ({problem.lastAttemptedScore}p)
                                                 </span>
                                             )}
-                                        </motion.button>
+                                        </m.button>
                                     );
                                 })}
                             </div>
@@ -852,7 +852,7 @@ export function AppealSection({ competition }: AppealSectionProps) {
                     )}
 
                     {drafts.length === 0 && addableProblems.length > 0 && (
-                        <motion.div
+                        <m.div
                             initial={reducedMotion ? false : { opacity: 0 }}
                             animate={{ opacity: 1 }}
                             className="flex min-h-36 flex-col items-center justify-center border-y border-[var(--platform-line)] bg-[var(--platform-paper-strong)] px-5 py-8 text-center"
@@ -863,7 +863,7 @@ export function AppealSection({ competition }: AppealSectionProps) {
                             <p className="text-sm leading-6 text-[var(--platform-ink-muted)]">
                                 {t('selectPrompt')}
                             </p>
-                        </motion.div>
+                        </m.div>
                     )}
 
                     {addableProblems.length === 0 && drafts.length === 0 && (

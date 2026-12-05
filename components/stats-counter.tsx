@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { LucideIcon } from 'lucide-react';
 import { fadeUpVariants } from '@/lib/animations';
 import { useLocale } from '@/hooks/use-locale';
@@ -91,7 +91,7 @@ function StatCard({ stat, index }: StatCardProps) {
     const Icon = stat.icon;
 
     return (
-        <motion.div
+        <m.div
             ref={ref}
             variants={fadeUpVariants}
             initial="hidden"
@@ -102,7 +102,7 @@ function StatCard({ stat, index }: StatCardProps) {
             aria-label={`${stat.label}: ${formatInteger(stat.value, locale)}${stat.suffix || ''}`}
         >
             {/* Icon with pulse animation */}
-            <motion.div
+            <m.div
                 animate={
                     isVisible
                         ? {
@@ -119,7 +119,7 @@ function StatCard({ stat, index }: StatCardProps) {
                 aria-hidden="true"
             >
                 <Icon className="h-8 w-8" />
-            </motion.div>
+            </m.div>
 
             {/* Counter */}
             <div
@@ -133,6 +133,6 @@ function StatCard({ stat, index }: StatCardProps) {
 
             {/* Label */}
             <div className="text-sm md:text-base text-muted-foreground">{stat.label}</div>
-        </motion.div>
+        </m.div>
     );
 }

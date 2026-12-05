@@ -15,6 +15,7 @@ import {
 } from '@/lib/articles/invitation-session';
 import { getSession } from '@/lib/auth';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = { params: Promise<{ locale: string; handle: string }> };
 
@@ -35,7 +36,7 @@ function unavailableInvitation(status: ArticleInvitationPreview['status'] = 'UNA
     } satisfies ArticleInvitationPreview;
 }
 
-export default async function ArticleInvitationContinuationPage({ params }: Props) {
+async function ArticleInvitationContinuationPage({ params }: Props) {
     const { locale: localeParam, handle } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -69,3 +70,5 @@ export default async function ArticleInvitationContinuationPage({ params }: Prop
         />
     );
 }
+
+export default withMessages(['writing'], ArticleInvitationContinuationPage);

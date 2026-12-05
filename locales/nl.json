@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Contactadres bevestigen",
+        "verifying": "Adres bevestigen...",
+        "success": "Adres bevestigd. Het wordt nu weergegeven op het profiel van {username}.",
+        "successNoUser": "Adres bevestigd. Het wordt nu weergegeven op het profiel.",
+        "expired": "Deze bevestigingslink is verlopen. De eigenaar van het account kan via de eigen instellingen een nieuwe versturen.",
+        "invalid": "Deze bevestigingslink is ongeldig of is al gebruikt.",
+        "missingToken": "In de link ontbreekt de bevestigingscode.",
+        "error": "Er is iets misgegaan. Probeer het later opnieuw.",
+        "goToSettings": "Naar instellingen",
+        "goHome": "Naar de startpagina"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Platform voor Machine Learning Competities",
-            "description": "Evalueer je machine learning modellen en strijd tegen anderen in spannende uitdagingen. Word lid van onze community van datawetenschappers en ML-enthousiastelingen.",
-            "keywords": "machine learning, ML competitie, datawetenschap, AI uitdagingen, model evaluatie"
+            "title": "Oefenen voor ONIA 2027 | MLCompete, het AI-olympiadeplatform",
+            "description": "Oefen voor de Roemeense Nationale Olympiade Kunstmatige Intelligentie (ONIA) met echte machine learning-problemen die automatisch worden beoordeeld. Gratis.",
+            "keywords": "ONIA, AI-olympiade, Roemeense olympiade, oefenen voor de olympiade, machine learning, ML-problemen, AI voor scholieren"
         },
         "problems": {
             "title": "Problemen - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Prestaties - MLCompete",
             "description": "Verdien prestaties door problemen op te lossen en te competeren. Toon je prestaties en volg je voortgang."
+        },
+        "path": {
+            "title": "ONIA-pad – week voor week voorbereiden op de AI-olympiade",
+            "description": "Bereid je voor op ONIA in wekelijkse modules: lessen van Academia AI, wedstrijdproblemen en simulaties van eerdere rondes. Je voortgang wordt opgeslagen."
+        },
+        "theory": {
+            "title": "AI-theorietrainer – dagelijkse quiz | MLCompete",
+            "description": "Theorievragen over de IOAI-syllabus: een dagelijkse quiz van vijf vragen, een herhaling van je fouten en getimede simulaties, telkens met uitleg."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Jij",
         "selected": "geselecteerd",
         "none": "geen",
+        "latexCopied": "Formule gekopieerd",
+        "clickToCopyFormula": "Klik om de formule te kopiëren",
         "copyCode": "Code kopiëren",
-        "codeCopied": "Code gekopieerd"
+        "codeCopied": "Code gekopieerd",
+        "skipToContent": "Direct naar de hoofdinhoud",
+        "loadingMoreItems": "Meer laden..."
     },
     "navigation": {
         "problems": "Problemen",
@@ -54,16 +78,22 @@
         "institutions": "Instellingen",
         "counties": "Provincies",
         "leaderboard": "Ranglijst",
+        "articles": "Artikelen",
+        "myWriting": "Mijn artikelen",
+        "myProblemProposals": "Mijn probleemvoorstellen",
+        "myCompetitions": "Mijn georganiseerde competities",
         "achievements": "Prestaties",
-        "roadmap": "Leertraject",
+        "roadmap": "ONIA-pad",
         "profile": "Profiel",
         "settings": "Instellingen",
         "myQuestions": "Mijn vragen",
         "myRecentSubmissions": "Mijn recente inzendingen",
         "logout": "Uitloggen",
         "login": "Inloggen",
-        "articles": "Artikelen",
-        "myWriting": "Mijn artikelen"
+        "learn": "Leren",
+        "createAccount": "Account aanmaken",
+        "theory": "Theorie",
+        "myClasses": "Mijn klassen"
     },
     "articles": {
         "metaTitle": "Artikelen en uitwerkingen - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Nieuwste van de community",
             "title": "Leer van hoe anderen denken",
             "description": "Een nieuwe plek voor rigoureuze uitleg, herbruikbare technieken en redactionele artikelen die moeilijke problemen toegankelijk maken.",
-            "viewAll": "Bekijk alle artikelen"
+            "viewAll": "Bekijk alle artikelen",
+            "emptyTitle": "De eerste nuttige uitleg kan bij jou beginnen",
+            "emptyDescription": "Deel een techniek die werkte, ontrafel een moeilijk probleem of leg de les vast die je zelf graag eerder had gevonden.",
+            "contributeEyebrow": "Gemaakt door de community",
+            "contributeTitle": "Een nuttige aanpak gevonden? Deel hem.",
+            "contributeDescription": "Publiceer een artikel of uitwerking, of maak van een sterk machine learning-idee een complete uitdaging voor andere deelnemers.",
+            "writeArticle": "Schrijf een artikel of uitwerking",
+            "reviewNote": "Artikelen en probleemvoorstellen worden pas na beoordeling gepubliceerd."
         },
         "pagination": {
             "label": "Artikelpagina's",
@@ -104,12 +141,75 @@
             "description": "De artikelen zijn tijdelijk niet leverbaar. Probeer het over enkele ogenblikken opnieuw.",
             "retry": "Probeer het opnieuw"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Voor problemen die jij hebt gemaakt",
+            "title": "Maak van je problemen uitleg die blijft",
+            "description": "Bekijk welke van je gepubliceerde problemen nog een uitwerking nodig hebben en lees de uitleg terug die al met de community is gedeeld.",
+            "total": "{count, plural, one {# gepubliceerd probleem} other {# gepubliceerde problemen}}",
+            "loading": "Je gepubliceerde problemen laden",
+            "without": {
+                "title": "Wacht op een uitwerking",
+                "description": "Deze problemen hebben nog geen gepubliceerde uitwerking.",
+                "count": "{count, plural, one {# probleem zonder uitwerking} other {# problemen zonder uitwerking}}",
+                "empty": "Elk gepubliceerd probleem dat aan jou is toegeschreven, heeft al een uitwerking."
+            },
+            "with": {
+                "title": "Uitwerking gepubliceerd",
+                "description": "Je problemen die al minstens één gepubliceerde uitwerking hebben.",
+                "count": "{count, plural, one {# probleem met een uitwerking} other {# problemen met een uitwerking}}",
+                "empty": "Je eerste gepubliceerde uitwerking verschijnt hier."
+            },
+            "writeEditorial": "Uitwerking schrijven",
+            "writeFor": "Schrijf een uitwerking voor {title}",
+            "openProblem": "Probleem {title} openen",
+            "showAll": "Alle {count} tonen",
+            "showLess": "Minder tonen",
+            "empty": {
+                "title": "Er zijn nog geen gepubliceerde problemen aan jou toegeschreven",
+                "description": "Zodra een gepubliceerd probleem je platformaccount als auteur vermeldt, verschijnt het hier automatisch."
+            },
+            "error": {
+                "title": "Je problemen konden niet worden geladen",
+                "description": "Dit gepersonaliseerde gedeelte is tijdelijk niet beschikbaar. De artikelbibliotheek hieronder is nog wel beschikbaar.",
+                "retry": "Probeer het opnieuw"
+            }
+        },
         "detail": {
             "errorTitle": "Dit artikel kon niet worden geladen",
             "errorDescription": "Het artikel is tijdelijk niet leverbaar. Probeer het opnieuw.",
             "backToArticles": "Alle artikelen",
             "relatedProblem": "Breng het in de praktijk",
-            "viewProblem": "Open probleem"
+            "problemAuthor": "Auteur van het probleem",
+            "problemAuthors": "Probleem gemaakt door {names}",
+            "viewProblem": "Probleem openen",
+            "solution": {
+                "eyebrow": "Geëvalueerde inzending van de auteur",
+                "sharedWithConsent": "Gedeeld door de auteur",
+                "title": "Broncode van de oplossing",
+                "submission": "Inzending #{id}",
+                "score": "Score: {value}",
+                "metric": "Metriek: {value}",
+                "fileFallback": "Bronbestand",
+                "viewSource": "Broncode bekijken",
+                "hideSource": "Broncode verbergen",
+                "download": "Downloaden",
+                "downloadOnly": "Dit bestand kan niet veilig in de browser worden weergegeven. Je kunt het origineel wel downloaden.",
+                "previewTitle": "Voorbeeld van de broncode",
+                "copy": "Broncode kopiëren",
+                "copied": "Gekopieerd",
+                "loading": "Broncode laden...",
+                "previewUnavailableTitle": "Het voorbeeld is niet beschikbaar",
+                "errors": {
+                    "binary": "Dit bestand is geen platte UTF-8-tekst. Download het origineel om het lokaal te bekijken.",
+                    "tooLarge": "Dit bestand is groter dan de voorbeeldlimiet van 512 KB. Download het origineel om het lokaal te bekijken.",
+                    "unavailable": "De broncode kon nu niet worden geladen. Het origineel is mogelijk nog wel te downloaden."
+                },
+                "notebook": {
+                    "codeCell": "Codecel {number}",
+                    "markdownCell": "Markdown-cel {number}",
+                    "emptyCell": "Lege cel"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Thuis"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Gepubliceerd werk",
             "title": "Artikelen van deze bijdrager",
-            "viewAll": "Bekijk alle artikelen van deze bijdrager",
             "count": "{count, plural, one {# artikel} other {# artikelen}}",
+            "viewAll": "Bekijk alle artikelen van deze bijdrager",
             "listLabel": "Gepubliceerde artikelen",
             "writeArticle": "Schrijf een artikel",
             "startWriting": "Begin met schrijven",
@@ -194,6 +294,12 @@
             "description": "De werkruimte voor bijdragers is tijdelijk niet beschikbaar. Probeer het opnieuw.",
             "retry": "Probeer het opnieuw"
         },
+        "editorialPreselection": {
+            "title": "Voor dit probleem kan momenteel geen uitwerking worden geschreven",
+            "description": "Het is mogelijk niet meer openbaar, of de gegevens ervan konden niet worden geladen. We hebben je niet naar het algemene artikelformulier gestuurd, zodat je niet aan het verkeerde type concept begint.",
+            "retry": "Opnieuw proberen te laden",
+            "back": "Terug naar artikelen"
+        },
         "editor": {
             "back": "Terug naar mijn schrijven",
             "editEyebrow": "Artikel bewerken",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Artikeltype"
             },
+            "language": {
+                "label": "Taal van het artikel",
+                "help": "Kies de taal van de titel en de tekst van het artikel. Na publicatie wordt die onderdeel van de zoekidentiteit van het artikel."
+            },
             "problem": {
                 "label": "Probleem",
                 "placeholder": "Kies een probleem",
@@ -241,8 +351,39 @@
                 "searchLabel": "Zoekproblemen",
                 "searching": "Zoekproblemen...",
                 "searchError": "Problemen konden niet worden geladen. Probeer het opnieuw.",
+                "retry": "Probeer het opnieuw",
                 "noResults": "Geen overeenkomende problemen gevonden.",
+                "yourProblems": "Jouw problemen",
+                "otherProblems": "Andere problemen",
+                "authoredByYou": "Jij bent auteur",
+                "authorNames": "Auteurs: {names}",
                 "help": "Na publicatie wordt de uitwerking aan deze opgave gekoppeld. Deze koppeling kan later niet meer worden gewijzigd."
+            },
+            "solution": {
+                "title": "Deel een ingediende oplossing (optioneel)",
+                "description": "Kies een van je geëvalueerde inzendingen voor dit probleem. Als het artikel wordt goedgekeurd, kunnen lezers het bronbestand ervan bekijken en downloaden.",
+                "remove": "Oplossing verwijderen",
+                "loading": "Je geëvalueerde inzendingen laden...",
+                "error": "Je inzendingen konden niet worden geladen. Je concept is veilig; probeer het opnieuw wanneer je klaar bent.",
+                "retry": "Probeer het opnieuw",
+                "emptyTitle": "Er is nog geen geëvalueerd bronbestand om te delen",
+                "emptyDescription": "Dien voor dit probleem een oplossing met bronbestand in en laat die evalueren; kom daarna terug om hem toe te voegen. Je kunt de uitwerking ook zonder oplossing publiceren.",
+                "listLabel": "Geëvalueerde inzendingen die je kunt delen",
+                "submission": "Inzending #{id}",
+                "recommended": "Beste resultaat",
+                "evaluated": "Geëvalueerd",
+                "statuses": {
+                    "PROCESSING": "Wordt verwerkt",
+                    "EVALUATED": "Geëvalueerd",
+                    "ERROR": "Evaluatiefout"
+                },
+                "score": "Score: {value}",
+                "metric": "Metriek: {value}",
+                "sourceUnavailable": "Geen bronbestand",
+                "notEvaluated": "Nog niet geëvalueerd",
+                "consent": "Ik ga akkoord met het publiceren van inzending #{id}, inclusief de broncode, de geëvalueerde score en metriek, de inzenddatum en het ID. Iedereen kan deze gegevens bekijken en de broncode bij dit artikel downloaden.",
+                "consentHelp": "Deze gegevens worden alleen openbaar als de redactie deze versie goedkeurt. Het kiezen van een inzending betekent niet automatisch dat je toestemming geeft.",
+                "consentOwnerOnly": "Alleen de eigenaar van de inzending kan de toestemming wijzigen, zolang de oplossing gedeeld mag worden. Andere bewerkers van het artikel kunnen de bijlage behouden of verwijderen."
             },
             "slug": {
                 "label": "Webadres",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Artikeltekst",
                 "placeholder": "Begin met het centrale idee en bouw vervolgens stap voor stap de uitleg op...",
-                "help": "Markdown, codeblokken, links, lijsten en LaTeX-formules worden ondersteund. Het platform genereert en beveiligt de voorbeeldweergave."
+                "help": "Schrijf visueel of schakel over naar Markdown voor nauwkeurige controle. Codeblokken, links, tabellen, afbeeldingen, lijsten en LaTeX-formules worden ondersteund."
             }
+        },
+        "images": {
+            "help": "PNG of JPEG, maximaal {size} MB per afbeelding en {count} afbeeldingen in de bewerkbare versie. Afbeeldingen die alleen voor de gepubliceerde versie worden bewaard, nemen geen plek in.",
+            "quota": "{used}/{total} afbeeldingen",
+            "uploading": "{count} uploaden...",
+            "listLabel": "Afbeeldingen die naar dit artikel zijn geüpload",
+            "item": "Afbeelding {number}",
+            "publishedOnly": "Gepubliceerde versie",
+            "publishedOnlyHelp": "Deze afbeelding wordt bewaard voor het momenteel gepubliceerde artikel en neemt geen plek in voor bewerkbare afbeeldingen.",
+            "delete": "Afbeelding {number} verwijderen",
+            "saveFirst": "Voeg een titel toe, zodat het concept kan worden opgeslagen voordat je een afbeelding uploadt.",
+            "sizeError": "Deze afbeelding is groter dan 1 MB.",
+            "typeError": "Kies een PNG- of JPEG-afbeelding.",
+            "limitError": "Een artikel kan maximaal {count} afbeeldingen bevatten.",
+            "uploadError": "De afbeelding kon niet worden geüpload.",
+            "deleteError": "De afbeelding kon niet worden verwijderd.",
+            "removeFromContentFirst": "Haal deze afbeelding uit het artikel en sla het concept op voordat je het bestand verwijdert."
         },
         "validation": {
             "title": "Voeg een titel toe voordat u deze opslaat.",
             "excerpt": "Voeg een korte introductie toe voordat u het ter beoordeling indient.",
             "markdown": "Voeg de hoofdtekst van het artikel toe voordat u het ter beoordeling indient.",
-            "problem": "Voer een geldig probleem-ID in voor dit redactionele artikel."
+            "problem": "Voer een geldig probleem-ID in voor deze uitwerking.",
+            "sourceConsent": "Bevestig dat je akkoord gaat met het publiceren van de broncode van de geselecteerde inzending voordat je het artikel ter beoordeling indient."
         },
         "errors": {
             "save": "Het concept kon niet worden opgeslagen.",
             "preview": "Het voorbeeld kon niet worden weergegeven.",
+            "editorParse": "De visuele editor kon een deel van deze Markdown niet lezen. Schakel over naar de Markdown-modus om het te corrigeren zonder de brontekst te verliezen.",
             "action": "Het beoordelingsverzoek kan niet worden bijgewerkt.",
+            "pendingLimit": "Je kunt maximaal 3 artikelen tegelijk ter beoordeling hebben staan. Wacht op een besluit of annuleer een aanvraag voordat je een nieuwe indient.",
             "conflict": "Er bestaat een nieuwere versie van dit artikel. Laad het opnieuw voordat u doorgaat, zodat niemands werk wordt overschreven.",
             "forbidden": "U heeft geen toegang meer om dit artikel te bewerken.",
             "reload": "Laad de nieuwste versie opnieuw"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Noot voor de redactie (optioneel)",
             "rationalePlaceholder": "Voeg context toe die de beoordeling helpt...",
+            "sharedSolutionNotice": "Deze beoordeling omvat inzending #{id}. De broncode, de geëvalueerde score en metriek, de inzenddatum en het ID worden openbaar als deze versie wordt goedgekeurd.",
             "keepEditing": "Blijf bewerken"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Nieuw",
         "title": "Nieuw leermateriaal beschikbaar!",
-        "description": "We hebben een uitgebreid leertraject toegevoegd met bronnen, tutorials en handleidingen om je voor te bereiden op machine learning competities.",
-        "feature1Title": "Gestructureerd leerpad",
-        "feature1Description": "Volg duidelijke, progressieve stappen om ML-concepten te beheersen",
+        "description": "Het ONIA-pad: wekelijkse modules met lessen van Academia AI, problemen op het platform en simulaties van echte rondes. Het platform onthoudt waar je gebleven was.",
+        "feature1Title": "Wekelijkse modules",
+        "feature1Description": "Elke module: lessen, twee of drie problemen en een controlesimulatie.",
         "feature2Title": "Geselecteerde bronnen",
         "feature2Description": "Toegang tot kwaliteitsmateriaal voor elk ervaringsniveau",
-        "ctaButton": "Leertraject verkennen",
+        "ctaButton": "Het ONIA-pad openen",
         "secondaryButton": "Problemen bekijken"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Verken en los machine learning uitdagingen op. Test je modellen en klim in de ranglijst.",
         "ctaExplore": "Problemen verkennen",
+        "oniaTitle": "Bereid je voor op ONIA {season}",
+        "oniaSubtitle": "Echte machine learning-problemen, automatisch beoordeeld en uitgelegd in het Roemeens. Gratis, van je eerste model tot het nationale team.",
+        "ctaPractice": "Begin met oefenen",
+        "entryPathsLabel": "Kies je pad",
+        "oniaStages": {
+            "local": "lokale fase",
+            "county": "provinciale fase",
+            "national": "nationale fase"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season}, {stage}: {days, plural, one {morgen} other {over # dagen}}",
+            "month": "ONIA {season}, {stage}: in {month}",
+            "today": "De {stage} van ONIA {season} is vandaag. Veel succes!"
+        },
         "platformTitle": "Jouw Machine Learning Platform",
         "platformSubtitle": "Word lid van onze community en neem deel aan spannende competities"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Alle beschikbare problemen bekijken",
         "difficulty": "Moeilijkheid",
         "author": "Auteur",
+        "authors": "Auteurs",
         "topScore": "Top",
         "lastScore": "Laatste",
         "yourBest": "Jouw beste score",
+        "stats": {
+            "label": "Oplosstatistieken",
+            "attempted": "{count, plural, one {# geprobeerd} other {# geprobeerd}}",
+            "solved": "{count, plural, one {# opgelost} other {# opgelost}}",
+            "noAttempts": "Nog niemand heeft het geprobeerd",
+            "typical": "~{time}",
+            "typicalLabel": "Typische tijd tot 100 punten: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} u",
+            "hoursMinutes": "{hours} u {minutes} min",
+            "attemptedTitle": "Geprobeerd",
+            "solvedTitle": "Opgelost (100 punten)",
+            "typicalTitle": "Typische tijd",
+            "typicalUnknown": "Nog te weinig getimede oplossingen",
+            "typicalHelp": "Mediane tijd tot 100 punten, gerekend vanaf het downloaden van de gegevens, het openen van Colab of de start van de ronde."
+        },
+        "progressStatus": {
+            "SOLVED": "Opgelost",
+            "IMPROVABLE": "Kan beter",
+            "ATTEMPTED": "Geprobeerd",
+            "UNATTEMPTED": "Niet geprobeerd"
+        },
         "submissions": "Inzendingen",
         "solved": "opgelost",
         "average": "gemiddeld",
@@ -430,6 +629,17 @@
         "actions": "Acties",
         "details": "Details",
         "evaluating": "Evalueren...",
+        "queue": {
+            "position": "Plaats {position} in de wachtrij",
+            "positionWithWait": "Plaats {position} in de wachtrij · {wait}",
+            "newSubmission": "Evaluatiewachtrij: {wait}",
+            "newSubmissionWaiting": "Evaluatiewachtrij: {count, plural, one {# inzending wacht} other {# inzendingen wachten}}",
+            "wait": {
+                "seconds": "ongeveer {count, plural, one {# seconde} other {# seconden}}",
+                "minutes": "ongeveer {count, plural, one {# minuut} other {# minuten}}",
+                "overHour": "meer dan een uur"
+            }
+        },
         "files": "Bestanden",
         "downloadFiles": "Probleembestanden downloaden",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Dit probleem koppelen…",
             "creatingNotebook": "Je privénotebook maken…",
             "openingColab": "Google Colab openen…",
-            "googleAccountHint": "Google kan je de eerste keer vragen om een account te kiezen.",
-            "configurationUnavailable": "Starten met één klik is tijdelijk niet beschikbaar; gebruik de handmatige optie hieronder.",
+            "googleAccountHint": "Google kan je vragen een account te kiezen.",
+            "configurationUnavailable": "Openen via Drive is tijdelijk niet beschikbaar. Gebruik de tijdelijke code hieronder.",
             "privacyNote": "MLCompete heeft alleen toegang tot de notebook die het in je Google Drive maakt, niet tot je andere bestanden.",
             "manualTitle": "Opent de notebook niet? Gebruik een tijdelijke code",
             "manualDescription": "Genereer de code hier, open de openbare notebook en voer de code in wanneer de eerste cel erom vraagt.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Oplossing indienen",
         "submitSolutionsRemaining": "Resterende inzendingen {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Inzendingen sluiten om {time}, Roemeense tijd.",
+            "closed": "Inzendingen zijn gesloten om {time}, Roemeense tijd. In de laatste vijf minuten van de ronde worden geen oplossingen meer geaccepteerd."
+        },
         "submitSolutionDesc": "Upload het resultaatbestand handmatig. Je kunt ook de broncode toevoegen.",
         "submitSolutionAndSourceCodeDesc": "Upload het resultaatbestand en de broncode handmatig.",
         "submissionFile": "Inzendingsbestand",
@@ -490,12 +704,38 @@
         "fileSelected": "Bestand geselecteerd!",
         "clickToUpload": "Klik om te uploaden",
         "dragAndDrop": "of sleep en zet neer",
-        "fileTypes": "CSV, ZIP, etc. (MAX. 100MB)",
+        "fileTypes": "CSV, ZIP, enz. (MAX. 100 MB)",
         "sourceFileTypes": "Archief, notebook of codebestand",
         "uploadSizeLimit": "Maximaal 100 MB in totaal",
         "loginToSubmit": "Log in om een inzending te uploaden.",
         "loginForUpload": "Log in om te uploaden",
         "uploadAndEvaluate": "Indienen voor beoordeling",
+        "precheck": {
+            "checking": "Bestand controleren…",
+            "title": "We hebben fouten in het bestand gevonden",
+            "hint": "Corrigeer ze en kies het bestand opnieuw. Weet je zeker dat het in orde is, dan kun je het toch indienen.",
+            "submitAnyway": "Toch indienen",
+            "issues": {
+                "spreadsheet": "Dit lijkt een Excel-bestand. Sla de tabel op als CSV, bijvoorbeeld met df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Het bestand is niet opgeslagen als UTF-8. Sla het op als “CSV UTF-8” of schrijf het weg met pandas.",
+                "notZip": "Het bestand is geen ZIP-archief.",
+                "notNpy": "Het bestand is geen NumPy .npy-bestand. Sla het op met np.save('submission.npy', predictions).",
+                "invalidJson": "Het bestand is geen geldige JSON.",
+                "noRows": "Het bestand bevat geen rijen met voorspellingen.",
+                "semicolonDelimiter": "De kolommen zijn gescheiden door “;” of tabs. Gebruik komma’s, bijvoorbeeld met df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "De eerste rij bevat waarden, geen kolomnamen. Voeg de rij met kolomnamen toe.",
+                "indexColumn": "De eerste kolom ({column}) lijkt de pandas-index te zijn. Schrijf het bestand weg met index=False.",
+                "duplicateColumns": "De kolom “{column}” komt twee keer voor.",
+                "raggedRow": "Rij {row} heeft {actual} waarden in plaats van {expected}.",
+                "missingIdColumn": "De ID-kolom “{column}” ontbreekt.",
+                "duplicateIds": "Het ID {id} komt meer dan eens voor.",
+                "rowCount": "Het bestand heeft {actual, plural, one {# rij met voorspellingen} other {# rijen met voorspellingen}}, maar het probleem verwacht er {expected, number}.",
+                "missingIds": "{count, plural, one {# test-ID ontbreekt} other {# test-ID’s ontbreken}}, bijvoorbeeld {examples}.",
+                "unknownIds": "{count, plural, one {# ID staat} other {# ID’s staan}} niet in de testset, bijvoorbeeld {examples}. Heb je voorspellingen gemaakt voor train.csv?",
+                "emptyValues": "{count, plural, one {# waarde ontbreekt} other {# waarden ontbreken}} (de eerste op rij {row}).",
+                "wrongExtension": "Het probleem verwacht een .{expected}-bestand, maar het gekozen bestand is .{actual}."
+            }
+        },
         "uploading": "Uploaden...",
         "uploadFailed": "Upload mislukt",
         "info": "Info",
@@ -509,6 +749,7 @@
             "reload": "Pagina herladen"
         },
         "selectionDetails": "Selecteer maximaal {selectionLimit} inzendingen voor de finale competitie ranglijst — {selectedSubmissions}/{selectionLimit} geselecteerd",
+        "competitionSubmissionAlert": "Vergeet niet je beste inzendingen te selecteren voor het uiteindelijke klassement van de competitie!",
         "backToCompetition": "Terug naar {competitionName}",
         "competition": "Competitie: {competitionName}",
         "competitionEnded": "Competitie beëindigd",
@@ -517,7 +758,34 @@
         "of": "van",
         "previousPage": "Vorige pagina",
         "nextPage": "Volgende pagina",
-        "competitionSubmissionAlert": "Vergeet niet je beste inzendingen te selecteren voor het uiteindelijke klassement van de competitie!"
+        "contribution": {
+            "headerAction": "Een idee? Stel een probleem voor",
+            "eyebrow": "Draag bij aan de catalogus",
+            "title": "Bouw de uitdaging die je zelf zou willen oplossen",
+            "description": "Breng de probleembeschrijving, de gegevens, de evaluator en het scoremodel samen in een privéconcept. Als het voorstel wordt geaccepteerd, wordt het gepubliceerde probleem aan jou toegeschreven en verschijnt het op je profiel.",
+            "reviewNote": "Je concept en je evaluator blijven privé terwijl het platformteam de veiligheid, duidelijkheid en scoring controleert.",
+            "primaryAction": "Begin een probleemvoorstel",
+            "guideAction": "Lees de evaluatorhandleiding"
+        },
+        "proposeProblem": "Stel een probleem voor",
+        "categoryNames": {
+            "imageClassification": "Beeldclassificatie",
+            "textClassification": "Tekstclassificatie",
+            "structuredData": "ML met gestructureerde gegevens",
+            "imageProcessing": "Beeldverwerking",
+            "unsupervisedLearning": "Ongesuperviseerd leren"
+        },
+        "quickActions": {
+            "label": "Probleemacties",
+            "download": "Downloaden",
+            "submit": "Indienen",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Begin hier",
+            "description": "Makkelijke problemen die geschikt zijn voor een eerste inzending.",
+            "viewAll": "Alle makkelijke problemen"
+        }
     },
     "difficulty": {
         "easy": "Makkelijk",
@@ -575,6 +843,22 @@
             "noDataDescription": "Er zijn nog geen landen met deelnemers",
             "errorTitle": "Laden van ranglijst mislukt",
             "errorMessage": "Kan landenranglijst niet laden. Probeer het opnieuw."
+        },
+        "rating": "Rating",
+        "sortByRating": "Sorteren op rating",
+        "sortByScore": "Sorteren op score",
+        "scope": {
+            "ariaLabel": "Periode van de ranglijst",
+            "all": "Aller tijden",
+            "season": "Seizoen {season}",
+            "seasonHint": "Punten behaald sinds 1 september, volgens dezelfde regels als de ranglijst van alle tijden."
+        },
+        "seasonSection": {
+            "title": "Ranglijst van seizoen {season}",
+            "institutionDescription": "Leerlingen van deze school, op basis van de punten die ze sinds 1 september hebben behaald.",
+            "countyDescription": "Leerlingen uit deze provincie, op basis van de punten die ze sinds 1 september hebben behaald.",
+            "empty": "Nog niemand hier heeft dit seizoen punten.",
+            "error": "We konden de seizoensranglijst niet laden."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Privéprofiel",
         "privateDescription": "Deze gebruiker heeft zijn profiel op privé gezet. Je kunt alleen openbare profielen bekijken.",
         "viewLeaderboardCta": "Ranglijst bekijken",
-        "goHome": "Naar startpagina"
+        "goHome": "Naar startpagina",
+        "publishedProblems": {
+            "eyebrow": "Auteurschap van problemen",
+            "title": "Gepubliceerde problemen",
+            "description": "Openbare problemen die op MLCompete aan deze auteur zijn toegeschreven.",
+            "count": "{count, plural, =0 {Geen gepubliceerde problemen} =1 {# gepubliceerd probleem} other {# gepubliceerde problemen}}",
+            "countUnavailable": "Aantal niet beschikbaar",
+            "listLabel": "Problemen gepubliceerd door deze auteur",
+            "openProblem": "{title} openen",
+            "emptyTitle": "Nog geen gepubliceerde problemen",
+            "emptyDescription": "Problemen die aan deze auteur zijn toegeschreven, verschijnen hier zodra ze openbaar zijn.",
+            "errorTitle": "Gepubliceerde problemen konden niet worden geladen",
+            "errorDescription": "Dit profiel is nog steeds beschikbaar. Probeer de lijst met problemen opnieuw te laden.",
+            "retry": "Probeer het opnieuw"
+        },
+        "metadataFallbackDescription": "Gebruikersprofiel op MLCompete."
     },
     "settings": {
         "title": "Instellingen",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Maak je e-mailadres zichtbaar voor andere gebruikers",
         "publicName": "Publieke naam",
         "publicNameDesc": "Maak je voor- en achternaam zichtbaar voor andere gebruikers",
+        "practice": {
+            "title": "Je oefenritme",
+            "description": "Een wekelijks overzicht per e-mail, de terugblik na elke ronde en de reeks die je volgt in het paneel Vandaag.",
+            "loading": "Laden…",
+            "loadError": "We konden je voorkeuren niet laden. Laad de pagina opnieuw.",
+            "digestLabel": "Wekelijks overzicht per e-mail",
+            "digestDescription": "Op zondagmiddag: nieuwe problemen, de rondes van de komende twee weken en je voortgang. Je kunt het altijd uitzetten, hier of via de link in de e-mail.",
+            "digestUnavailable": "Het wekelijkse overzicht is momenteel niet beschikbaar.",
+            "digestUnder16": "Ben je jonger dan 16, zet het dan alleen aan met toestemming van een ouder.",
+            "recapLabel": "Terugblik per e-mail na elke ronde",
+            "recapDescription": "Zodra de uitslag van een ronde waaraan je hebt deelgenomen definitief is, krijg je een e-mail met je plaats en score, de verandering van je rating en links naar de pagina van de ronde, met de eindranglijst en de problemen. Je kunt dit altijd uitzetten, hier of via de link in de e-mail.",
+            "streakLabel": "Hoe je reeks telt",
+            "streakDescription": "Dagen op rij met minstens één geëvalueerde inzending, of weken op rij, van maandag tot en met zondag, met minstens één.",
+            "streak": {
+                "DAILY": {
+                    "label": "Dagelijks",
+                    "hint": "Elke dag een inzending"
+                },
+                "WEEKLY": {
+                    "label": "Wekelijks",
+                    "hint": "Eén probleem per week"
+                }
+            },
+            "saving": "Opslaan…",
+            "saved": "Opgeslagen.",
+            "saveError": "We konden dit niet opslaan. Probeer het opnieuw."
+        },
+        "emailVisibility": {
+            "title": "E-mailadres op je profiel",
+            "description": "Je e-mailadres is standaard verborgen voor andere gebruikers. Zet dit alleen aan als je wilt dat mensen die je profiel openen een contactadres zien.",
+            "switchLabel": "Een e-mailadres op mijn profiel tonen",
+            "switchDescription": "Standaard uit. Je kunt het op elk moment weer uitzetten.",
+            "chooseLabel": "Welk adres moeten anderen zien?",
+            "accountOption": "Het e-mailadres van mijn account",
+            "accountOptionHint": "Het adres waarmee je inlogt: {email}",
+            "customOption": "Een ander adres",
+            "customLabel": "Contactadres",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "We sturen een bevestigingslink naar dit adres. Het wordt pas getoond nadat het vanuit die inbox is bevestigd.",
+            "invalidAddress": "Voer een geldig e-mailadres in van maximaal 254 tekens.",
+            "save": "Zichtbaarheid van e-mailadres opslaan",
+            "saving": "Opslaan...",
+            "saved": "Opgeslagen",
+            "statusHidden": "Verborgen. Andere gebruikers zien geen e-mailadres op je profiel.",
+            "statusShown": "Zichtbaar op je profiel: {email}",
+            "statusPending": "Wacht op bevestiging. We hebben een link gestuurd naar {email}; er wordt niets getoond totdat het adres is bevestigd.",
+            "enabledSince": "Aan sinds {date}",
+            "resend": "Link opnieuw versturen",
+            "resent": "We hebben een nieuwe bevestigingslink gestuurd.",
+            "tooSoon": "Wacht een minuut voordat je nog een e-mail verstuurt.",
+            "saveError": "Kon de zichtbaarheid van je e-mailadres niet opslaan. Probeer het opnieuw."
+        },
         "consentGeneralAnouncements": "Algemene mededelingen",
         "consentGeneralAnouncementsDesc": "E-mailmeldingen ontvangen voor algemene aankondigingen van het platform",
         "consentOlympiadAnouncements": "Olympiade mededelingen",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Privacy-instellingen bijwerken",
         "appearanceSettings": "Uiterlijk",
         "appearanceSettingsDesc": "Pas het uiterlijk en gedrag van het platform aan.",
+        "appearanceMenuLabel": "Instellingen voor uiterlijk",
+        "interfaceStyleLabel": "Platformstijl",
+        "interfaceStyleDescription": "Kies de visuele stijl die overal in MLCompete wordt gebruikt. Je keuze wordt in je account opgeslagen en gaat mee naar al je apparaten.",
+        "oniaV2Name": "ONIA v2 · Standaard",
+        "oniaV2Description": "De huidige stijl, geïnspireerd op een wedstrijdschrift, met strakke geometrie en uitgesproken violette accenten.",
+        "oniaV1Name": "ONIA v1 · Klassiek",
+        "oniaV1Description": "De vertrouwde stijl van vóór het herontwerp van 2026, met afgeronde vlakken en blauwviolette accenten.",
+        "colorModeLabel": "Kleurmodus",
+        "colorModeDescription": "Kies hoe lichte en donkere kleuren worden toegepast. Huidige modus: {mode}",
+        "appearanceSaving": "Deze keuze wordt in je account opgeslagen…",
+        "appearanceSaved": "Opgeslagen in je account. Dit uiterlijk wordt ook op je andere apparaten gebruikt.",
+        "appearanceSaveError": "We konden deze keuze niet opslaan. Je laatst opgeslagen uiterlijk is hersteld.",
         "themeLabel": "Thema",
         "themeDesc": "Kies je voorkeursthema. Huidig thema: {theme}",
         "themeLight": "Licht",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Suggestie:",
         "usernameInvalid": "De gebruikersnaam mag alleen kleine letters, cijfers en koppeltekens bevatten. Suggestie: {suggestion}",
         "clearCountry": "Land wissen",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Avatar verwijderen?",
+        "removeAvatarDescription": "Je huidige avatar wordt verwijderd. Je kunt op elk moment een andere afbeelding uploaden.",
+        "removeAvatarConfirm": "Avatar verwijderen",
+        "unsavedChangesTitle": "Niet-opgeslagen wijzigingen weggooien?",
+        "unsavedChangesDescription": "De wijzigingen in dit onderdeel van de instellingen zijn niet opgeslagen.",
+        "keepEditing": "Blijf bewerken",
+        "discardChanges": "Wijzigingen weggooien",
+        "avatarZoom": "Zoomen",
+        "avatarPreview": "Voorbeeld van je avatar",
+        "avatarPosition": "Afbeelding positioneren",
+        "avatarMoveUp": "Afbeelding omhoog verplaatsen",
+        "avatarMoveDown": "Afbeelding omlaag verplaatsen",
+        "avatarMoveLeft": "Afbeelding naar links verplaatsen",
+        "avatarMoveRight": "Afbeelding naar rechts verplaatsen",
+        "avatarResetPosition": "Positie herstellen",
+        "avatarInvalidType": "Kies een PNG-, JPG- of WebP-afbeelding.",
+        "avatarTooLarge": "De afbeelding mag maximaal {size} MB groot zijn.",
+        "avatarLoadError": "De afbeelding kon niet worden geladen. Kies een ander bestand."
     },
     "auth": {
         "signingIn": "Bezig met inloggen",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Toegang uitgeschakeld",
         "accessDisabledDesc": "Je toegang tot {competition} is uitgeschakeld.",
         "accessDisabledMessage": "{name}, je account is gemarkeerd als uitgeschakeld voor deze competitie. Als je denkt dat dit een fout is, neem dan contact op met de organisatoren.",
+        "unsubscribe": {
+            "title": "Afmelden",
+            "description": "Bevestig dat je deze e-mails niet meer wilt ontvangen.",
+            "question": "Wil je {topic} niet meer ontvangen?",
+            "questionUnknown": "Wil je deze e-mails niet meer ontvangen?",
+            "topic": {
+                "DIGEST": "het wekelijkse overzicht",
+                "GENERAL": "algemene mededelingen van MLCompete",
+                "OLYMPIAD": "mededelingen over de olympiade",
+                "RECAP": "de terugblikmails na rondes",
+                "ALL": "de nieuwsbrieven van MLCompete"
+            },
+            "serviceNote": "Je blijft wel e-mails ontvangen over je account en herinneringen aan de rondes waarvoor je je hebt aangemeld.",
+            "confirm": "Ja, meld me af",
+            "working": "Afmelden…",
+            "keep": "Nee, blijf ze sturen",
+            "invalid": "Deze link werkt niet meer: hij is mogelijk verlopen of maar gedeeltelijk gekopieerd. Je kunt e-mails uitzetten in je instellingen nadat je bent ingelogd.",
+            "error": "We konden je afmelding niet voltooien. Probeer het over een paar minuten opnieuw.",
+            "settings": "Naar instellingen"
+        },
         "unsubscribeSuccess": {
             "title": "Succesvol afgemeld",
             "description": "U bent succesvol afgemeld voor onze mailinglijst.",
             "message": "Het spijt ons dat u weggaat. U kunt zich op elk moment weer aanmelden via uw profielinstellingen als u zich bedenkt.",
             "goHome": "Naar de startpagina"
+        },
+        "signInPage": {
+            "eyebrow": "Veilige toegang",
+            "title": "Inloggen",
+            "description": "Log veilig in en ga op het platform verder precies waar je gebleven was.",
+            "secureTitle": "Eén keer inloggen. Je hele leerreis.",
+            "secureDescription": "Je problemen, competities en voortgang blijven gekoppeld aan hetzelfde account.",
+            "errorTitle": "Inloggen kon niet worden voltooid",
+            "errorDescription": "De verbinding met de identiteitsprovider is onderbroken. Je kunt het gerust opnieuw proberen.",
+            "deniedDescription": "De toegang is geannuleerd of geweigerd. Probeer het opnieuw wanneer je er klaar voor bent.",
+            "noProviderTitle": "De inlogdienst is niet beschikbaar",
+            "noProviderDescription": "Er is momenteel geen authenticatieprovider ingesteld. Probeer het zo meteen opnieuw.",
+            "destination": "Na het inloggen"
+        },
+        "signOutPage": {
+            "eyebrow": "Sessie",
+            "description": "We sluiten zowel de lokale sessie als de sessie bij de identiteitsprovider af.",
+            "inProgress": "Je wordt uitgelogd",
+            "inProgressDescription": "Je wordt veilig teruggebracht naar de startpagina van het platform.",
+            "errorTitle": "Uitloggen kon niet worden voltooid",
+            "errorDescription": "De sessie is niet volledig afgesloten. Probeer het opnieuw om zeker te weten dat je bent uitgelogd."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Rang {rank}: {username} met {score} punten",
         "currentLanguage": "Huidige taal: {language}",
         "languageOptions": "Taalopties",
-        "highlightedCompetition": "Uitgelichte competitie"
+        "highlightedCompetition": "Uitgelichte competitie",
+        "bestScoreLabel": "Je beste score: {score}",
+        "bestScoreNone": "Je beste score: nog niet geprobeerd"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Er was een probleem met je inzending",
         "uploadSuccess": "Inzending succesvol geüpload.",
         "uploadError": "Fout bij uploaden van inzending.",
+        "sebRequired": "Voor deze competitie is Safe Exam Browser vereist. Download het SEB-configuratiebestand en dien in vanuit SEB.",
+        "sebVerificationFailed": "Verificatie van Safe Exam Browser mislukt. Zorg dat je de juiste SEB-configuratie voor deze competitie gebruikt.",
         "close": "Sluiten",
         "submissionId": "Inzending-ID",
         "submittedAt": "Ingediend op"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Inzending downloaden",
         "downloadSource": "Broncode downloaden",
         "evaluationMessage": "Evaluatiebericht",
+        "hints": {
+            "title": "Wat dit betekent en hoe je het oplost",
+            "indexColumn": "Het bestand bevat de pandas-index (“Unnamed: 0”). Schrijf het weg met index=False.",
+            "missingColumn": "De evaluator kan de kolom “{column}” niet vinden. Controleer de kolomnamen in de probleembeschrijving of in het voorbeeldbestand.",
+            "emptyFile": "De evaluator heeft geen voorspellingen in het bestand gevonden. Controleer of je de voorspellingen hebt opgeslagen voordat je het bestand uploadde.",
+            "encoding": "Het bestand is niet in UTF-8. Sla het op als “CSV UTF-8” of schrijf het weg met pandas.",
+            "tooLarge": "Het bestand is te groot. Dien alleen de kolommen in waar de probleembeschrijving om vraagt.",
+            "zip": "Het ZIP-archief is leeg of beschadigd. Maak het opnieuw aan met de bestanden waar de probleembeschrijving om vraagt.",
+            "csvFormat": "Het bestand kan niet als CSV worden gelezen: sommige rijen hebben een ander aantal kolommen. Controleer het scheidingsteken (komma) en de aanhalingstekens.",
+            "nonNumeric": "Een kolom die getallen moet bevatten, bevat tekst. Controleer of de waarden het vereiste formaat hebben en of er geen ontbreken.",
+            "rowCount": "Het aantal voorspellingen komt niet overeen met de testset. Dien één voorspelling in per rij van het testbestand.",
+            "nan": "Het bestand bevat ontbrekende waarden (NaN). Vul ze in voordat je indient.",
+            "duplicates": "Sommige ID’s komen meer dan eens voor. Houd één rij per ID.",
+            "timeout": "De evaluatie duurde te lang. Probeer het opnieuw; gebeurt het nog eens, stel dan je vraag in het vragengedeelte van het probleem."
+        },
         "stdout": "Standaard uitvoer",
         "stderr": "Standaard fout",
         "noOutput": "Geen uitvoer",
@@ -843,7 +1266,8 @@
         "customize": "Aanpassen",
         "savePreferences": "Voorkeuren opslaan",
         "privacyPolicy": "Privacybeleid",
-        "learnMore": "Meer informatie over hoe we cookies gebruiken"
+        "learnMore": "Meer informatie over hoe we cookies gebruiken",
+        "eyebrow": "MLCompete / Privacy"
     },
     "admin": {
         "userCountry": "Land van gebruiker",
@@ -1038,6 +1462,38 @@
             "starts": "Start",
             "ends": "Eindigt"
         },
+        "hybrid": {
+            "entryCheck": "Toegangsvereisten van de competitie bekijken",
+            "format": "Theorietoets + project",
+            "theory": "Theorietoets",
+            "project": "Project",
+            "theoryReceived": "Je definitieve antwoorden zijn ontvangen.",
+            "theoryMissing": "Er zijn geen antwoorden ingediend.",
+            "theoryInstructions": "Kies één antwoord per vraag. Je kunt de toets één keer indienen. Zodra je indient, zijn je antwoorden definitief.",
+            "points": "{value, plural, one {# punt} other {# punten}}",
+            "evaluationCriteria": "Beoordelingscriteria voor het project",
+            "maximum": "Maximaal aantal punten: {maximum}.",
+            "submitTheory": "Definitieve antwoorden indienen",
+            "submitting": "Indienen…",
+            "score": "Punten: {score} / {maximum}",
+            "projectReceived": "Ingediend bestand: {filename}",
+            "projectMissing": "Er is geen project ingediend.",
+            "fileLabel": "Projectbestand",
+            "fileHelp": "Upload je project als ZIP- of PDF-bestand (maximaal 20 MiB). Je kunt het vervangen totdat de competitie sluit.",
+            "replaceProject": "Ingediend bestand vervangen",
+            "uploadProject": "Project indienen",
+            "uploading": "Uploaden…",
+            "feedback": "Feedback van de jury",
+            "unavailable": "De organisatoren hebben de toets en de projectopdracht nog niet gepubliceerd.",
+            "denied": "Je hebt momenteel geen toegang tot dit materiaal.",
+            "failed": "Het verzoek kon niet worden voltooid. Vernieuw de status van je inzending en probeer het opnieuw.",
+            "fileError": "Kies een niet-leeg ZIP- of PDF-bestand van maximaal 20 MiB.",
+            "conflict": "De status van je inzending is gewijzigd. Vernieuw deze voordat je het opnieuw probeert."
+        },
+        "scoring": {
+            "visible": "Eindscores zichtbaar",
+            "visibleDescription": "Eindscores en eindranglijsten zijn gedurende de hele competitie zichtbaar."
+        },
         "details": {
             "join": "Deelnemen aan competitie",
             "joinedBadge": "Deelgenomen",
@@ -1051,9 +1507,17 @@
             "leaveSuccess": "Je hebt de competitie succesvol verlaten",
             "leaveFailed": "Verlaten van competitie mislukt. Probeer het opnieuw.",
             "shareCompetition": "Competitie delen",
+            "addToCalendar": "Toevoegen aan agenda",
             "linkCopied": "Competitielink gekopieerd naar klembord",
             "copyFailed": "Kopiëren van link mislukt",
+            "dnsBlocking": {
+                "title": "Internetbeperkingen actief",
+                "description": "Deze competitie gebruikt DNS-blokkering om de internettoegang te beperken tot uitsluitend toegestane websites. Je internettoegang is momenteel beperkt.",
+                "recoveryTitle": "⚠️ Belangrijk: internettoegang herstellen",
+                "recoveryDescription": "Heb je na afloop van de competitie problemen met je internetverbinding, open dan gewoon opnieuw de MLCompete Companion App. Daarmee wordt je normale internettoegang automatisch hersteld."
+            },
             "tabs": {
+                "hybrid": "Toets en project",
                 "description": "Beschrijving",
                 "rules": "Regels",
                 "problems": "Problemen",
@@ -1072,7 +1536,10 @@
                 "saveSuccess": "Opnamelink succesvol opgeslagen",
                 "saveError": "Opslaan van opnamelink mislukt"
             },
+            "hybridCountdown": "Er resten minder dan 10 minuten. Controleer of je je toets en je project hebt ingediend.",
             "finishEarly": {
+                "hybridDescription": "Als je voortijdig afrondt, worden je toets, de upload van je project en je praktische inzendingen gesloten. Controleer of je al je werk hebt ingediend.",
+                "hybridConfirm": "Je deelname nu afronden? Je kunt je werk weer bekijken zodra de competitie is afgelopen.",
                 "title": "Competitie voortijdig beëindigen",
                 "description": "Als u alle problemen hebt opgelost en uw sessie wilt voltooien, kunt u dat hier doen. Zodra u klaar bent, kunt u geen oplossingen meer indienen of de problemen bekijken totdat de competitie is afgelopen.",
                 "button": "Competitie voortijdig beëindigen",
@@ -1086,34 +1553,38 @@
             "timerLabel": "Resterende tijd: {days} dagen, {hours} uren, {minutes} minuten, {seconds} seconden",
             "timerDays": "d",
             "timerEndsIn": "Eindigt over",
+            "countdownAlert": "Nog minder dan 10 minuten resterend! Vergeet niet je beste inzendingen te selecteren voor het uiteindelijke klassement van de competitie!",
+            "finishTabAlert": "Vergeet niet je beste inzendingen te selecteren voor het uiteindelijke klassement van de competitie!",
             "problemsRefreshed": "Problemen succesvol vernieuwd",
             "refreshFailed": "Vernieuwen van problemen mislukt",
             "problemsHiddenTitle": "Problemen verborgen",
+            "participantFinishedTitle": "Competitie beëindigd",
             "missingRequiredFieldsMessage": "Je moet alle verplichte velden invullen om de problemen te zien.",
             "anticheatSessionNotOkMessage": "Er is een probleem met je anti-cheat sessie. Zorg ervoor dat deze correct werkt.",
-            "sessionNotOkMessage": "De huidige sessie is niet geautoriseerd voor de competitie. Neem contact op met de technische commissie.",
             "competitionFinishedMessage": "U hebt ervoor gekozen de competitie voortijdig te beëindigen. De opgaven zijn na afloop weer beschikbaar.",
+            "sessionNotOkMessage": "De huidige sessie is niet geautoriseerd voor de competitie. Neem contact op met de technische commissie.",
             "refreshProblems": "Problemen vernieuwen",
             "submissionSelection": {
-                "alert": "Let op: Je moet maximaal {count} inzendingen per probleem selecteren om mee te tellen voor het eindklassement. Deze selectie kan zo vaak als gewenst worden aangepast.",
+                "alert": "Let op: je moet per probleem maximaal {count} inzendingen selecteren die meetellen voor het eindklassement. Deze selectie kun je zo vaak aanpassen als je wilt. Houd er rekening mee dat in de laatste 5 minuten van de competitie geen nieuwe inzendingen meer kunnen worden verstuurd en je alleen nog bestaande inzendingen kunt selecteren.",
                 "acknowledge": "Ik begrijp het",
                 "confirmTitle": "Bevestiging van kennisname",
                 "confirmDescription": "Bevestig je dat je begrijpt dat je handmatig de inzendingen voor elk probleem moet selecteren?",
                 "confirmButton": "Bevestigen",
                 "cancelButton": "Annuleren",
+                "participantId": "Deelnemer-ID",
+                "participantIdPlaceholder": "Voer je deelnemer-ID in",
+                "password": "Wachtwoord voor toegang tot de opgaven",
+                "passwordPlaceholder": "Voer het wachtwoord voor toegang tot de opgaven in",
                 "modalTitle": "Controleer uw inzendingselectie",
                 "modalDescription": "De competitie is beëindigd. Controleer of u de beste inzendingen voor elk probleem heeft geselecteerd. Deze worden gebruikt voor het definitieve klassement.",
                 "noSubmissionsSelected": "Geen inzendingen geselecteerd voor dit probleem!",
                 "reminderToSelect": "U kunt nog {count} extra inzendingen selecteren."
             },
-            "countdownAlert": "Nog minder dan 10 minuten resterend! Vergeet niet je beste inzendingen te selecteren voor het uiteindelijke klassement van de competitie!",
-            "finishTabAlert": "Vergeet niet je beste inzendingen te selecteren voor het uiteindelijke klassement van de competitie!",
             "diplomas": {
                 "title": "Diploma's",
                 "description": "Je participatiediploma staat klaar om te downloaden.",
                 "downloadButton": "Diploma downloaden"
-            },
-            "participantFinishedTitle": "Competitie beëindigd"
+            }
         },
         "home": {
             "title": "Laatste competities",
@@ -1121,9 +1592,78 @@
             "viewAll": "Alle competities bekijken"
         }
     },
+    "competitionMode": {
+        "title": "Je zit in een ronde in competitiemodus",
+        "badge": "Lopend",
+        "description": "Tot het einde van de ronde is oefenen voor jou gesloten, omdat je deelneemt aan een ronde in competitiemodus. Zodra de ronde voorbij is, is alles weer beschikbaar.",
+        "closedLabel": "Tot dan voor jou gesloten",
+        "closed": {
+            "problems": "Problemen",
+            "path": "ONIA-pad",
+            "theory": "Theorie",
+            "editorials": "Uitwerkingen",
+            "articles": "Artikelen"
+        },
+        "open": "Je ronde en de competitiepagina blijven open.",
+        "visitor": {
+            "title": "Het platform staat in competitiemodus",
+            "description": "Er loopt een ronde in competitiemodus en oefenen is gesloten totdat die afloopt. Zodra de ronde voorbij is, is alles weer beschikbaar.",
+            "closedLabel": "Tot dan gesloten",
+            "open": "De competitiepagina blijft open."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Competitiereeks",
+        "metadataDescription": "Volg alle onderdelen en uitslagen van {name}.",
+        "modes": {
+            "multiRound": "Meerdere rondes",
+            "divisions": "Divisies"
+        },
+        "tabs": {
+            "overview": "Overzicht",
+            "children": "Rondes en divisies",
+            "combined": "Gecombineerde ranglijst"
+        },
+        "period": "Totale periode",
+        "periodHint": "Automatisch berekend op basis van de vroegste start en het laatste einde van de onderdelen.",
+        "starts": "Begint",
+        "ends": "Eindigt",
+        "events": "{count, plural, one {# onderdeel} other {# onderdelen}}",
+        "problems": "{count, plural, one {# probleem} other {# problemen}}",
+        "roundLabel": "Ronde {number}",
+        "divisionLabel": "Divisie {number}",
+        "childrenTitle": "Programma van de competitie",
+        "childrenMultiRoundDescription": "Elke ronde heeft een eigen datum en tijd. Open een ronde om deel te nemen, de problemen op te lossen of de eigen ranglijst ervan te bekijken.",
+        "childrenDivisionsDescription": "Kies de divisie die op jou van toepassing is. Elke divisie heeft een eigen competitie en ranglijst.",
+        "viewCompetition": "Competitie openen",
+        "viewLeaderboard": "Ranglijst bekijken",
+        "openSeries": "Competitiereeks {name} openen",
+        "combinedTitle": "Gecombineerde ranglijst",
+        "combinedDescription": "Cumulatieve totalen op basis van de scores die momenteel in elke ronde zichtbaar zijn, uitgesplitst per ronde en per probleem.",
+        "childLeaderboardsTitle": "Ranglijsten per onderdeel",
+        "childLeaderboardsDescription": "Een snel overzicht van elk onderdeel. Open de competitie voor het volledige klassement.",
+        "rank": "Rang",
+        "participant": "Deelnemer",
+        "total": "Totaal",
+        "roundTotals": "Totalen per ronde",
+        "problemScores": "Scores per probleem",
+        "noResults": "Er zijn nog geen resultaten gepubliceerd.",
+        "unavailable": "De gecombineerde ranglijst is nog niet beschikbaar.",
+        "errorTitle": "Deze competitiereeks kon niet worden geladen",
+        "errorDescription": "De reeks is mogelijk tijdelijk niet beschikbaar. Probeer het opnieuw.",
+        "retry": "Probeer het opnieuw",
+        "loading": "Competitiereeks laden",
+        "childBanner": {
+            "round": "Ronde {number}",
+            "division": "Divisie {number}",
+            "backToSeries": "Terug naar {name}"
+        }
+    },
     "roadmap": {
-        "title": "Leertraject",
-        "description": "De stappen die je moet volgen om je voor te bereiden op machine learning competities"
+        "title": "Jouw pad naar ONIA",
+        "description": "Een document uit de bibliotheek van het ONIA-pad: de syllabus, cursussen, tutorials, uitwerkingen en materiaal van het nationale team.",
+        "lessonDescription": "Een les uit het leerplan van MLCompete voor de Olympiade Kunstmatige Intelligentie.",
+        "lessonKeywords": "machine learning, kunstmatige intelligentie, AI-olympiade, leerplan"
     },
     "myQuestions": {
         "title": "Mijn vragen",
@@ -1184,6 +1724,15 @@
                 "lastName": "Achternaam",
                 "bio": "Bio / Over mij",
                 "location": "Locatie"
+            },
+            "validation": {
+                "required": "Vul het veld “{field}” in.",
+                "usernameTooShort": "De gebruikersnaam moet minstens {min, plural, one {# teken} other {# tekens}} lang zijn.",
+                "usernameTooLong": "De gebruikersnaam mag maximaal {max, plural, one {# teken} other {# tekens}} lang zijn.",
+                "firstNameTooLong": "De voornaam mag maximaal {max, plural, one {# teken} other {# tekens}} lang zijn.",
+                "lastNameTooLong": "De achternaam mag maximaal {max, plural, one {# teken} other {# tekens}} lang zijn.",
+                "bioTooLong": "De bio mag maximaal {max, plural, one {# teken} other {# tekens}} lang zijn.",
+                "locationTooLong": "De locatie mag maximaal {max, plural, one {# teken} other {# tekens}} lang zijn."
             }
         },
         "institutionSelection": {
@@ -1220,7 +1769,37 @@
                 "liceu": "Lyceum",
                 "facultate": "Universiteit"
             }
-        }
+        },
+        "completeSubtitle": "Je bent er klaar voor. Los een probleem op om je eerste score te halen.",
+        "solveFirstProblem": "Los je eerste probleem op",
+        "continueWithProblem": "Ga verder met dit probleem",
+        "paths": {
+            "title": "Hoe wil je beginnen?",
+            "subtitle": "Kies het pad dat bij je past. De andere blijven met één klik bereikbaar op de startpagina.",
+            "opensInNewTab": "(wordt geopend in een nieuw tabblad)",
+            "BEGINNER": {
+                "title": "Beginner",
+                "description": "Je hebt nog geen model getraind. Probleem 0 leidt je stap voor stap, in Google Colab, naar je eerste score."
+            },
+            "INTERMEDIATE": {
+                "title": "Halfgevorderd",
+                "description": "Je hebt al eerder machine learning-problemen opgelost. Oefen met de problemen van de lokale fase van ONIA 2026."
+            },
+            "ADVANCED": {
+                "title": "Gevorderd",
+                "description": "Je bereidt je voor op het nationale team of de IOAI. Betreed de arena voor gevorderden en herhaal de theorie uit de syllabus."
+            },
+            "links": {
+                "firstProblem": "Begin met Probleem 0",
+                "easyProblems": "Los een makkelijk probleem op",
+                "academyPython": "Nog nooit Python gebruikt? Begin met Academia AI",
+                "oniaLocalSet": "Problemen van de lokale fase",
+                "learningPlan": "Het leerplan",
+                "advancedArena": "Betreed de arena voor gevorderden",
+                "syllabus": "De ONIA-syllabus"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Instellen"
     },
     "profileCompletion": {
         "incomplete": "Onvolledig",
@@ -1228,6 +1807,7 @@
         "dismissIndicator": "Profielvoltooiing herinnering negeren"
     },
     "join": {
+        "inviteLinkRequired": "Open de uitnodigingslink van de organisator om aan deze competitie deel te nemen.",
         "registerFailedInitialMessage": "Registratie mislukt. Controleer je gegevens en probeer het opnieuw.",
         "registerFailedGenericMessage": "Onverwachte fout. Probeer het later opnieuw.",
         "participantId": "Deelnemer-ID",
@@ -1263,52 +1843,52 @@
         "hasSourceCode": "Bevat broncode"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Bezwaren",
+        "description": "Selecteer de problemen waartegen je bezwaar wilt maken en geef bij elk ervan een uitgebreide toelichting.",
+        "loading": "Bezwaren laden",
+        "loadErrorTitle": "We konden je bezwaren niet laden",
+        "loadErrorDescription": "Probeer het opnieuw om de huidige status van je bezwaren te zien.",
+        "retry": "Opnieuw proberen",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "In behandeling",
+            "accepted": "Geaccepteerd",
+            "rejected": "Afgewezen"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Resterende tijd: {time}",
+        "problemFallback": "Probleem #{id}",
+        "committeeResponse": "Reactie van de commissie",
+        "removeAppealAria": "Bezwaar tegen {problem} verwijderen",
+        "removeProblem": "Probleem verwijderen",
+        "reasonLabel": "Reden van het bezwaar",
+        "reasonPlaceholder": "Leg uit waarom je bezwaar maakt tegen dit probleem...",
+        "explanationAria": "Toelichting bij het bezwaar tegen {problem}",
+        "minimumCharacters": "Minstens {minimum} tekens ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 teken} other {# tekens}}",
+        "completed": "Voltooid",
+        "submitSuccess": "{count, plural, =1 {Bezwaar ingediend} other {# bezwaren ingediend}}",
+        "submitError": "We konden je bezwaren niet indienen. Probeer het opnieuw.",
+        "successTitle": "Bezwaren ingediend",
+        "successDescription": "We laten het je weten zodra de commissie heeft gereageerd.",
+        "problemsTitle": "Problemen",
+        "selectAll": "Alles selecteren ({count})",
+        "draftsTitle": "{count, plural, =1 {1 bezwaar om in te dienen} other {# bezwaren om in te dienen}}",
+        "selectPrompt": "Selecteer hierboven een of meer problemen om te beginnen.",
+        "allAppealed": "Je hebt al bezwaar gemaakt tegen alle beschikbare problemen.",
+        "completedCount": "{completed}/{total} voltooid",
+        "completedProgress": "{completed} van {total} bezwaren voltooid",
+        "cancel": "Annuleren",
+        "submitting": "Bezig met indienen...",
+        "submitCount": "{count, plural, =1 {Bezwaar indienen} other {# bezwaren indienen}}",
+        "yourAppeals": "Je bezwaren",
+        "appealOther": "Bezwaar maken tegen andere problemen",
+        "submitAppeal": "Bezwaar indienen",
+        "registeredTitle": "Bezwaar geregistreerd",
+        "registeredDescription": "Je bezwaar is geregistreerd. De details verschijnen hier zodra het is verwerkt.",
+        "expiredDescription": "De termijn voor het indienen van bezwaren is verstreken.",
+        "discardTitle": "Deze bezwaren weggooien?",
+        "discardDescription": "Je niet-opgeslagen toelichtingen gaan verloren als je dit formulier sluit.",
+        "continueEditing": "Verder bewerken",
+        "discard": "Weggooien"
     },
     "achievements": {
         "title": "Prestaties",
@@ -1404,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Eerste stappen",
+            "FIRST_UPSOLVE": "Tweede adem",
+            "FIRST_EDITORIAL_READ": "Leren van de besten",
+            "FIRST_SIMULATION": "Generale repetitie",
             "SOLVE_10": "Aan de slag",
             "SOLVE_50": "Probleemjager",
             "SOLVE_100": "Eeuwclub",
@@ -1436,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Kennisbouwer",
             "ARTICLE_AUTHOR_25": "Kennisdrager van de community",
             "FIRST_EDITORIAL": "Probleemverhelderaar",
-            "EDITORIAL_AUTHOR_10": "Mentor van uitwerkingen"
+            "EDITORIAL_AUTHOR_10": "Mentor van uitwerkingen",
+            "THEORY_STREAK_7": "Theorieweek"
         },
         "descriptions": {
             "FIRST_SOLVE": "Los je eerste probleem op",
+            "FIRST_UPSOLVE": "Los een probleem van een ronde op nadat de ronde is afgelopen",
+            "FIRST_EDITORIAL_READ": "Lees je eerste uitwerking",
+            "FIRST_SIMULATION": "Voltooi een simulatie van een eerdere ronde met minstens één inzending",
             "SOLVE_10": "Los 10 problemen op",
             "SOLVE_50": "Los 50 problemen op",
             "SOLVE_100": "Los 100 problemen op",
@@ -1472,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Sta als auteur vermeld bij 10 gepubliceerde artikelen",
             "ARTICLE_AUTHOR_25": "Sta als auteur vermeld bij 25 gepubliceerde artikelen",
             "FIRST_EDITORIAL": "Sta als auteur vermeld bij je eerste gepubliceerde probleemuitwerking",
-            "EDITORIAL_AUTHOR_10": "Sta als auteur vermeld bij 10 gepubliceerde probleemuitwerkingen"
+            "EDITORIAL_AUTHOR_10": "Sta als auteur vermeld bij 10 gepubliceerde probleemuitwerkingen",
+            "THEORY_STREAK_7": "Voltooi de dagelijkse theoriequiz 7 dagen op rij"
         },
         "categories": {
             "PROBLEM_SOLVING": "Probleemoplossing",
@@ -1533,7 +2121,13 @@
             "EXPERT": "Niveaus 21-30: De basis beheersen",
             "MASTER": "Niveaus 31-40: Excellentie bereiken",
             "LEGEND": "Niveaus 41-50: Legendarische status"
-        }
+        },
+        "levelTier": "Niveau {level} • {tier}",
+        "totalXpValue": "Totale XP: {xp}",
+        "progressValue": "Voortgang: {current} / {needed} XP",
+        "toNextLevel": "{percent} naar niveau {level}",
+        "totalXpMaxLevel": "{xp} XP • Maximaal niveau",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filters",
@@ -1564,7 +2158,33 @@
         "noResultsDescription": "Probeer je filters of zoekopdracht aan te passen",
         "resultsCount": "{count, plural, =0 {Geen problemen} =1 {1 probleem} other {# problemen}}",
         "problemsCount": "{count, plural, =1 {probleem} other {problemen}}",
-        "applyingFilters": "Filters toepassen..."
+        "applyingFilters": "Filters toepassen...",
+        "status": "Status",
+        "statusOptions": {
+            "all": "Alle problemen",
+            "solved": "Opgelost",
+            "improvable": "Kan beter",
+            "attempted": "Geprobeerd, geen score",
+            "unattempted": "Niet geprobeerd"
+        },
+        "statusHint": "Opgelost betekent 100 punten. Kan beter: je hebt een score onder de 100.",
+        "sources": "Bron",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – lokale fase",
+            "ONIA_COUNTY": "ONIA – provinciale fase",
+            "ONIA_NATIONAL": "ONIA – nationale fase",
+            "LOT": "Nationaal team (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Sorteren",
+        "sortOptions": {
+            "recommended": "Aanbevolen",
+            "easiest": "Makkelijkste eerst",
+            "mostSolved": "Vaakst opgelost",
+            "newest": "Nieuwste eerst",
+            "unattempted": "Niet-geprobeerde eerst"
+        },
+        "skillTags": "Vaardigheden"
     },
     "requiredFields": {
         "title": "Ontbrekende verplichte velden",
@@ -1586,11 +2206,1853 @@
             "schoolTeacher": "Coördinerende docent"
         },
         "selectInstitution": "Selecteer instituut",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Vereiste gegevens controleren...",
+        "loadErrorTitle": "We konden de vereiste gegevens niet controleren",
+        "loadErrorDescription": "Probeer het opnieuw voordat je verdergaat met deze competitie.",
         "success": "Informatie succesvol bijgewerkt",
         "error": "Bijwerken van informatie mislukt",
         "updateValues": "Verplichte velden bijwerken"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Anti-cheat",
+            "ariaLabel": "Voor deze competitie is anti-cheatmonitoring ingeschakeld",
+            "tooltipTitle": "Beveiligd met anti-cheat",
+            "tooltipDescription": "Voor deze competitie is de MLCompete Companion App vereist, die tijdens je deelname de browseractiviteit en actieve processen bewaakt."
+        },
+        "indicator": {
+            "title": "Anti-cheatmonitoring",
+            "description": "Deze competitie gebruikt anti-cheatmonitoring om eerlijk spel te garanderen. Deelnemers moeten de MLCompete Companion App installeren en laten draaien.",
+            "requirements": "Vereisten",
+            "requirementsList": {
+                "companionApp": "Installeer de MLCompete Companion App",
+                "keepRunning": "Laat de app tijdens de competitie draaien",
+                "consent": "Geef toestemming voor het monitoren van je activiteit"
+            },
+            "monitoringScope": "Wat wordt gemonitord",
+            "monitoringScopeList": {
+                "browserUrls": "Actieve browser-URL’s (gecontroleerd aan de hand van een lijst met toegestane websites)",
+                "processes": "Actieve processen (gecontroleerd aan de hand van een lijst met verboden programma’s)",
+                "heartbeat": "Verbindingsstatus (periodiek heartbeatsignaal)"
+            },
+            "privacyNote": "Privacyopmerking: alleen URL’s en procesnamen worden verzameld. Er worden geen pagina-inhoud, toetsaanslagen of schermafbeeldingen vastgelegd."
+        },
+        "rules": {
+            "title": "Anti-cheatregels",
+            "description": "Deze competitie wordt beschermd door het anti-cheatsysteem van MLCompete. Door deel te nemen ga je akkoord met het volgende:",
+            "rule1": "Je moet de MLCompete Companion App installeren en gedurende de hele competitie laten draaien",
+            "rule2": "Je browseractiviteit wordt gecontroleerd aan de hand van een lijst met toegestane websites",
+            "rule3": "Actieve processen worden gecontroleerd aan de hand van een lijst met verboden programma’s",
+            "rule4": "Overtredingen kunnen leiden tot automatische diskwalificatie",
+            "rule5": "Uit- en weer inloggen tijdens de competitie kan tot diskwalificatie leiden"
+        },
+        "installModal": {
+            "title": "Anti-cheat Companion App vereist",
+            "description": "Voor deze competitie is de MLCompete Companion App vereist om eerlijk spel te garanderen. Installeer en start de app voordat je deelneemt.",
+            "downloadSection": {
+                "title": "Companion App downloaden",
+                "description": "Kies je besturingssysteem om het installatieprogramma te downloaden:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64-bits)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel en Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64-bits)",
+                "downloadFor": "Downloaden voor {platform}"
+            },
+            "installSteps": {
+                "title": "Installatiestappen",
+                "step1": "Download het installatieprogramma voor je besturingssysteem",
+                "step2": "Voer het installatieprogramma uit en volg de instructies op het scherm",
+                "step3": "Start de MLCompete Companion App",
+                "step4": "Log in met je MLCompete-inloggegevens",
+                "step5": "Selecteer deze competitie in de lijst"
+            },
+            "dataCollection": {
+                "title": "Kennisgeving over gegevensverzameling",
+                "description": "De companion-app verzamelt tijdens de competitie de volgende gegevens:",
+                "urls": "Actieve browser-URL’s (om toegestane websites te controleren)",
+                "processes": "Namen van actieve processen (om verboden programma’s te detecteren)",
+                "timestamps": "Tijdstempels van activiteit (om overtredingen bij te houden)",
+                "privacyNote": "We verzamelen NIET: pagina-inhoud, toetsaanslagen, schermafbeeldingen of persoonlijke bestanden."
+            },
+            "consent": {
+                "label": "Ik begrijp de hierboven beschreven gegevensverzameling en ga ermee akkoord",
+                "privacyLink": "Privacybeleid bekijken"
+            },
+            "buttons": {
+                "cancel": "Annuleren",
+                "confirm": "Ik heb de app geïnstalleerd en verbonden",
+                "connecting": "Verbinding controleren..."
+            },
+            "errors": {
+                "notConnected": "Companion-app niet gedetecteerd. Zorg dat de app draait en verbonden is.",
+                "consentRequired": "Je moet akkoord gaan met de voorwaarden voor gegevensverzameling om door te gaan."
+            },
+            "status": {
+                "connected": "Companion-app verbonden",
+                "disconnected": "Companion-app niet verbonden",
+                "checking": "Verbindingsstatus controleren..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Je bent gediskwalificeerd",
+            "description": "Je deelname aan deze competitie is beëindigd vanwege een overtreding van de regels.",
+            "competitionLabel": "Competitie",
+            "reasonLabel": "Reden",
+            "timestampLabel": "Gediskwalificeerd op",
+            "warningMessage": "Je hebt geen toegang meer tot de problemen van deze competitie en kunt er geen oplossingen meer voor indienen.",
+            "acknowledgeButton": "Ik begrijp het",
+            "contactSupport": "Denk je dat dit een vergissing is, neem dan contact op met de organisatoren van de competitie."
+        },
+        "disqualification": {
+            "bannerTitle": "Je bent gediskwalificeerd",
+            "bannerDescription": "Je bent gediskwalificeerd voor deze competitie. Je kunt geen oplossingen indienen zolang de competitie loopt.",
+            "reason": "Reden",
+            "disqualifiedAt": "Gediskwalificeerd op",
+            "submissionBlocked": "Inzendingen zijn geblokkeerd omdat je bent gediskwalificeerd voor deze competitie."
+        },
+        "statusIndicator": {
+            "connected": "Verbonden",
+            "monitoring": "Monitoring actief",
+            "interrupted": "Onderbroken",
+            "disconnected": "Verbinding verbroken",
+            "connectedTooltip": "De companion-app is verbonden en klaar om te monitoren.",
+            "monitoringTooltip": "De companion-app monitort tijdens de competitie actief je activiteit.",
+            "interruptedTooltip": "De verbinding met de companion-app is onderbroken. Zorg dat de app draait.",
+            "disconnectedTooltip": "De companion-app is niet verbonden. Start de app en log in."
+        },
+        "companionStatus": {
+            "checking": "Verbindingsstatus controleren...",
+            "connected": "Companion-app verbonden",
+            "connectedWithMode": "Companion-app verbonden ({mode})",
+            "disconnected": "Companion-app niet verbonden",
+            "modeLabel": "Modus",
+            "modes": {
+                "PreJoin": "Vóór deelname",
+                "Active": "Actieve monitoring",
+                "Inactive": "Inactief"
+            },
+            "instructions": {
+                "title": "Verbinding maken:",
+                "step1": "Download de MLCompete Companion App",
+                "step2": "Start de app en log in",
+                "step3": "Selecteer deze competitie in de app",
+                "refresh": "Verbinding controleren",
+                "checking": "Controleren...",
+                "download": "App downloaden"
+            }
+        },
+        "connectionGate": {
+            "checking": "Verbinding met de companion-app controleren...",
+            "retry": "Opnieuw proberen",
+            "connected": "Companion-app verbonden",
+            "notConnected": {
+                "title": "Companion App vereist",
+                "description": "Voor deze competitie moet de MLCompete Companion App actief zijn. Start de app en log in om toegang te krijgen tot de inhoud van de competitie.",
+                "steps": {
+                    "title": "Om door te gaan:",
+                    "step1": "Download en installeer de MLCompete Companion App",
+                    "step2": "Start de app en log in met je account",
+                    "step3": "Selecteer deze competitie in de app"
+                },
+                "checkAgain": "Verbinding controleren",
+                "download": "App downloaden",
+                "startSetup": "Configuratie starten"
+            },
+            "interrupted": {
+                "title": "Verbinding onderbroken",
+                "description": "De verbinding met je companion-app is verbroken. Zorg dat de app draait om diskwalificatie te voorkomen.",
+                "lastSeen": "Laatste signaal: {seconds} seconden geleden",
+                "checkNow": "Nu controleren"
+            }
+        },
+        "onboardingGate": {
+            "title": "Configuratie van beveiligde browser vereist",
+            "sebTitle": "Configuratie van Safe Exam Browser",
+            "description": "Voltooi de volgende stappen om deel te nemen aan {competitionName}.",
+            "sebDescription": "Voor deze competitie is Safe Exam Browser (SEB) vereist — een beveiligde browser die tijdens het examen de toegang tot andere programma’s blokkeert. Volg de onderstaande stappen om te beginnen.",
+            "setupOnlyTitle": "Configuratie van beveiligde browser voltooien",
+            "setupOnlyDescription": "Je bent toegevoegd aan {competitionName}. Voltooi de volgende stappen om Safe Exam Browser in te stellen en toegang te krijgen tot de problemen van de competitie.",
+            "cancelButton": "Annuleren",
+            "loading": "Configuratiestatus controleren...",
+            "errorLoading": "Kan je configuratiestatus niet controleren. Probeer het opnieuw.",
+            "retry": "Opnieuw proberen",
+            "stepIndicator": {
+                "ariaLabel": "Voortgang van de configuratie",
+                "stepComplete": "{step} - Voltooid",
+                "stepActive": "{step} - Huidige stap",
+                "stepPending": "{step} - In afwachting"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Safe Exam Browser downloaden",
+                    "description": "Safe Exam Browser (SEB) is een gratis, beveiligde browser voor online examens. Download en installeer hem voor je apparaat.",
+                    "downloadFor": "Downloaden voor {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64-bits)",
+                        "macos": "macOS 11 Big Sur of nieuwer",
+                        "ios": "iOS/iPadOS 12 of nieuwer"
+                    },
+                    "noLinux": "Safe Exam Browser is niet beschikbaar voor Linux. Gebruik een apparaat met Windows, macOS of iOS om deel te nemen.",
+                    "confirmButton": "Ik heb SEB geïnstalleerd",
+                    "learnMore": "Meer informatie over Safe Exam Browser"
+                },
+                "install": {
+                    "title": "Installeren en starten",
+                    "description": "Installeer Safe Exam Browser op je apparaat en controleer of het programma correct opstart.",
+                    "confirmButton": "Ik heb SEB geïnstalleerd en gestart",
+                    "step1": "Open het gedownloade installatiebestand",
+                    "step2": "Volg de instructies op het scherm om de installatie te voltooien",
+                    "step3": "Start Safe Exam Browser één keer om te controleren of het werkt"
+                },
+                "sebConfig": {
+                    "title": "Competitieconfiguratie downloaden",
+                    "description": "Download het configuratiebestand dat Safe Exam Browser met deze competitie verbindt.",
+                    "downloadButton": "SEB-configuratiebestand downloaden",
+                    "instructions": "Dubbelklik na het downloaden op het .seb-bestand. Safe Exam Browser wordt dan automatisch geopend met de juiste instellingen voor deze competitie.",
+                    "confirmButton": "Ik heb het configuratiebestand geopend"
+                },
+                "consent": {
+                    "title": "Akkoord gaan en deelnemen",
+                    "description": "Bekijk de examenvoorwaarden en bevestig om deel te nemen aan de competitie.",
+                    "sebWarningTitle": "Belangrijk — lees dit aandachtig",
+                    "sebWarning1": "Zodra je begint, vergrendelt Safe Exam Browser je scherm op de competitiepagina. Je kunt dan niet naar andere programma’s overschakelen.",
+                    "sebWarning2": "Het sluiten of afsluiten van Safe Exam Browser tijdens de competitie leidt tot automatische diskwalificatie.",
+                    "sebWarning3": "Zorg voor een stabiele internetverbinding voordat je begint.",
+                    "sebCheckboxLabel": "Ik begrijp dat ik word gediskwalificeerd als ik Safe Exam Browser tijdens de competitie afsluit, en ik ga akkoord met deelname onder deze voorwaarden",
+                    "privacyLink": "Privacybeleid bekijken",
+                    "joinButton": "Deelnemen aan competitie",
+                    "joining": "Deelnemen...",
+                    "completeSetupButton": "Configuratie voltooien",
+                    "completing": "Voltooien..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Je moet akkoord gaan met de examenvoorwaarden om door te gaan.",
+                "joinFailed": "Deelnemen aan de competitie is mislukt. Probeer het opnieuw."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Anti-cheatstatus controleren...",
+            "onboardingRequired": {
+                "title": "Anti-cheatconfiguratie vereist",
+                "description": "Je moet de anti-cheatconfiguratie voltooien voordat je toegang krijgt tot de problemen in {competitionName}.",
+                "startButton": "Configuratie starten"
+            },
+            "connectionLost": {
+                "title": "Verbinding verbroken",
+                "description": "De verbinding met je companion-app is verbroken. Zorg dat de app draait om diskwalificatie te voorkomen.",
+                "lastSeen": "Laatste signaal: {seconds} seconden geleden",
+                "reconnect": "Verbinding controleren"
+            }
+        },
+        "setupRequired": {
+            "title": "Configuratie vereist",
+            "description": "Je bent aan deze competitie toegevoegd, maar je moet de anti-cheatconfiguratie voltooien voordat je toegang krijgt tot de problemen.",
+            "completeSetup": "Configuratie voltooien"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "SEB vereist",
+            "ariaLabel": "Voor deze competitie is Safe Exam Browser vereist",
+            "tooltipTitle": "Safe Exam Browser vereist",
+            "tooltipDescription": "Je moet Safe Exam Browser gebruiken om aan deze competitie deel te nemen."
+        },
+        "download": {
+            "title": "Safe Exam Browser vereist",
+            "description": "Voor veilige deelname aan deze competitie is Safe Exam Browser (SEB) vereist.",
+            "whatIsSeb": "SEB is een beveiligde browser die tijdens de competitie de toegang tot andere programma’s blokkeert.",
+            "downloadConfig": "SEB-configuratie downloaden",
+            "downloadConfigDescription": "Download dit bestand en open het met SEB om de competitie te starten.",
+            "installers": {
+                "title": "Safe Exam Browser installeren",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Zo neem je deel",
+                "step1": "Installeer Safe Exam Browser voor je platform",
+                "step2": "Download hieronder het configuratiebestand van de competitie",
+                "step3": "Open het .seb-bestand om SEB in kioskmodus te starten",
+                "step4": "Log in en voltooi de competitie"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Internetbeperkingen",
+        "description": "Als je deelneemt aan {competitionName}, worden er internetbeperkingen op je apparaat ingeschakeld:",
+        "restrictions": {
+            "title": "Beperkte internettoegang",
+            "description": "Je internettoegang wordt beperkt tot uitsluitend toegestane websites. Zo blijft de competitie eerlijk, omdat niet-toegestane bronnen worden geblokkeerd."
+        },
+        "blockedCategories": {
+            "title": "Geblokkeerde categorieën websites",
+            "item1": "Sociale media en berichtenplatforms",
+            "item2": "AI-assistenten en tools voor codegeneratie",
+            "item3": "Alle andere websites die niet op de lijst met toegestane websites staan"
+        },
+        "automaticRemoval": {
+            "title": "Automatisch opgeheven",
+            "description": "Deze beperkingen worden automatisch opgeheven wanneer de competitie eindigt of wanneer je de competitie verlaat. Je normale internettoegang wordt dan hersteld."
+        },
+        "cancel": "Annuleren",
+        "acceptAndJoin": "Accepteren en deelnemen"
+    },
+    "problemProposals": {
+        "eyebrow": "Probleemlab",
+        "title": "Maak van een sterk idee de volgende uitdaging",
+        "description": "Stel een volledig probleemvoorstel samen, test de evaluator in een geïsoleerde validatierun en stuur één gecontroleerd pakket naar het platformteam.",
+        "newProposal": "Nieuw probleemvoorstel",
+        "evaluatorGuide": "Evaluatorhandleiding",
+        "untitled": "Probleem zonder titel",
+        "noSummary": "Voeg een korte samenvatting toe om de uitdaging uit te leggen.",
+        "updated": "Bijgewerkt op {date}",
+        "stats": {
+            "total": "Totaal",
+            "inReview": "Wordt beoordeeld",
+            "needsWork": "Wijzigingen nodig"
+        },
+        "safety": {
+            "title": "Privé totdat een beheerder het goedkeurt",
+            "description": "De ground truth, de evaluatorcode en de validatie-inzendingen zijn alleen toegankelijk voor beoordelaars. Bij goedkeuring wordt een probleemconcept in het beheerpaneel geïmporteerd; het wordt nooit automatisch gepubliceerd."
+        },
+        "library": {
+            "title": "Jouw voorstellen",
+            "description": "Werk verder aan een concept, voer een validatie uit of reageer op feedback van beoordelaars."
+        },
+        "empty": {
+            "title": "Je eerste probleem kan hier beginnen",
+            "description": "Breng het idee, de probleembeschrijving, de bestanden, de evaluator en het scoremodel samen. Je kunt een privéconcept opslaan voordat alles klaar is.",
+            "action": "Begin een voorstel"
+        },
+        "readiness": {
+            "label": "Gereedheid van het voorstel"
+        },
+        "difficulty": {
+            "EASY": "Makkelijk",
+            "MEDIUM": "Gemiddeld",
+            "HARD": "Moeilijk"
+        },
+        "status": {
+            "DRAFT": "Concept",
+            "PENDING": "Wordt beoordeeld",
+            "CHANGES_REQUESTED": "Wijzigingen gevraagd",
+            "APPROVED": "Geaccepteerd · publicatie in afwachting",
+            "REJECTED": "Niet goedgekeurd"
+        },
+        "pagination": {
+            "label": "Pagina’s met probleemvoorstellen",
+            "previous": "Vorige pagina",
+            "next": "Volgende pagina",
+            "page": "Pagina {page} van {pages}"
+        },
+        "access": {
+            "title": "Probleemvoorstellen zijn niet beschikbaar voor dit account",
+            "description": "Je account heeft nog geen toegang tot de werkruimte voor probleemvoorstellen."
+        },
+        "error": {
+            "title": "Je probleemvoorstellen konden niet worden geladen",
+            "description": "De werkruimte voor voorstellen is tijdelijk niet beschikbaar. Probeer het opnieuw.",
+            "retry": "Probeer het opnieuw"
+        },
+        "steps": {
+            "label": "Stappen van het probleemvoorstel",
+            "idea": {
+                "short": "Idee",
+                "title": "Definieer de uitdaging",
+                "description": "Geef beoordelaars een zo kort mogelijk maar nauwkeurig beeld van wat deelnemers leren en maken."
+            },
+            "statement": {
+                "short": "Beschrijving",
+                "title": "Schrijf de probleembeschrijving voor deelnemers",
+                "description": "Leg de taak, de gegevens, de verwachte uitvoer, de beperkingen en voorbeelden uit. Markdown, tabellen, formules en codeblokken worden ondersteund."
+            },
+            "files": {
+                "short": "Bestanden",
+                "title": "Stel het beoordelingspakket samen",
+                "description": "Elk bestand heeft een vaste rol en zichtbaarheid. Privébestanden voor de evaluatie worden nooit aan deelnemers getoond."
+            },
+            "evaluator": {
+                "short": "Evaluator",
+                "title": "Valideer het evaluatorcontract",
+                "description": "Voer de evaluator uit op je voorbeeld en de ground truth voordat je een beheerder om een beoordeling vraagt."
+            },
+            "scoring": {
+                "short": "Puntentelling",
+                "title": "Maak de puntentelling begrijpelijk",
+                "description": "Geef elke subtaak en metriek precies de naam die deelnemers in de evaluatieresultaten moeten zien."
+            },
+            "review": {
+                "short": "Beoordeling",
+                "title": "Stuur één compleet, veilig pakket",
+                "description": "Los elke gereedheidscontrole op, voeg nuttige context toe voor beoordelaars en dien daarna de huidige versie in."
+            }
+        },
+        "editor": {
+            "back": "Terug naar mijn voorstellen",
+            "newEyebrow": "Nieuw probleemconcept",
+            "editEyebrow": "Probleemvoorstel bewerken",
+            "saving": "Opslaan...",
+            "autosavePending": "Automatisch opslaan in afwachting",
+            "savedLocally": "Lokaal hersteld",
+            "saved": "Alle wijzigingen opgeslagen",
+            "save": "Concept opslaan",
+            "previous": "Vorige",
+            "next": "Opslaan en doorgaan",
+            "submit": "Ter beoordeling indienen",
+            "resubmit": "Wijzigingen opnieuw indienen",
+            "cancelReview": "Beoordeling annuleren",
+            "inReview": "Beoordeling bezig",
+            "approved": "Geaccepteerd · publicatie in afwachting",
+            "reviewLockedTitle": "Beoordelaars controleren deze versie.",
+            "reviewLockedDescription": "Het voorstel is alleen-lezen zolang het in de wachtrij staat. Annuleer de beoordeling als je het opnieuw wilt bewerken."
+        },
+        "fields": {
+            "title": {
+                "label": "Titel van het probleem",
+                "placeholder": "Een pakkende, precieze titel voor de uitdaging"
+            },
+            "summary": {
+                "label": "Korte samenvatting",
+                "placeholder": "Wat moeten deelnemers bouwen, en wat maakt de uitdaging nuttig?",
+                "help": "Dit wordt de beknopte beschrijving in de probleemcatalogus."
+            },
+            "difficulty": {
+                "label": "Verwachte moeilijkheid"
+            },
+            "evaluationType": {
+                "label": "Inzendingsformaat",
+                "help": "Kies het formaat dat de evaluator van deelnemers ontvangt."
+            },
+            "statement": {
+                "label": "Probleembeschrijving",
+                "placeholder": "Begin met het doel en beschrijf daarna de gegevens, de uitvoer, de beperkingen en voorbeelden...",
+                "help": "Zorg dat de probleembeschrijving op zichzelf staat. Optionele downloadbare bijlagen beheer je onder Bestanden; plak hier nooit tijdelijke upload- of download-URL’s.",
+                "characters": "{count} tekens"
+            },
+            "author": {
+                "title": "Openbare auteursvermelding",
+                "help": "Als het voorstel wordt goedgekeurd, worden de voor- en achternaam precies zo getoond. Je mag de oorspronkelijke auteur van het probleem vermelden.",
+                "firstName": "Voornaam",
+                "lastName": "Achternaam",
+                "noEmail": "De naam van de auteur is openbaar. Gebruik een naam, geen e-mailadres."
+            },
+            "categories": {
+                "label": "Categorieën",
+                "help": "Kies de onderwerpen waarmee deelnemers het probleem kunnen vinden. Je kunt er maximaal 20 selecteren."
+            },
+            "metricPreference": {
+                "label": "Rangschikkingsvoorkeur",
+                "help": "Dit bepaalt hoe gelijke of concurrerende metriekwaarden op ranglijsten worden gerangschikt."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Hogere metriek is beter",
+            "SMALLER_IS_BETTER": "Lagere metriek is beter",
+            "FASTER_SUBMISSION_IS_BETTER": "Eerdere inzending beslist bij gelijke stand"
+        },
+        "files": {
+            "privacyNotice": "Bestanden die alleen voor beoordelaars zijn, worden gedeeld via privétoegang die na verloop van tijd vervalt. Neem in geen enkele upload wachtwoorden, toegangstokens, persoonsgegevens of geheimen van derden op.",
+            "reviewersOnly": "Alleen beoordelaars",
+            "publicAfterApproval": "Openbaar na goedkeuring",
+            "maxSize": "Maximaal {size}",
+            "choose": "Bestand kiezen",
+            "uploading": "Beveiligde upload voorbereiden...",
+            "hashing": "Bestand controleren {percent}%",
+            "missing": "Nog geen bestand geüpload.",
+            "tooLarge": "Dit bestand overschrijdt de limiet van {size}.",
+            "open": "{name} openen",
+            "delete": "{name} verwijderen",
+            "statementImages": "Ondersteunende bestanden zijn alleen downloadbare bijlagen. Plak hun tijdelijke upload- of download-URL’s nooit in de probleembeschrijving.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Dataset voor deelnemers",
+                    "description": "De dataset of het startarchief dat deelnemers krijgen wanneer het probleem wordt gepubliceerd."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Ground truth",
+                    "description": "De private verwachte waarden die de evaluator gebruikt. Upload CSV, TXT, JSON of ZIP, ongeacht het inzendingsformaat van de deelnemers."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Aangepaste evaluator",
+                    "description": "Een Python-bestand dat het huidige evaluatorcontract implementeert."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Voorbeeldinzending",
+                    "description": "Een privévoorbeeld voor de validatie dat moet overeenkomen met het gekozen inzendingsformaat. Het wordt na de beoordeling automatisch verwijderd en nooit gepubliceerd."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Colab-baseline",
+                    "description": "Een Python-bestand solution.py met een functie main(dataset_path, output_path) die een eenvoudig model traint en het inzendingsbestand wegschrijft (bijvoorbeeld submission.csv). Na goedkeuring wordt dit de startcode in de Colab-notebook van elke deelnemer."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Referentie-inzending (optioneel)",
+                    "description": "Een optionele, private uitvoer waarvan bekend is dat die correct is, zodat beoordelaars scores en het gedrag van de evaluator op een andere manier kunnen controleren."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Ondersteunend bestand",
+                    "description": "Optionele downloadbare diagrammen, documentatie, licenties of andere bijlagen. Ze worden niet automatisch in de probleembeschrijving opgenomen."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Het huidige contract draait in een geïsoleerde werkruimte met een limiet van {seconds} seconden totale looptijd.",
+            "openGuide": "Volledige handleiding openen",
+            "validationTitle": "Validatie van de evaluator",
+            "validationDescription": "Het platform controleert imports, bestandscompatibiliteit, retourwaarden, subtaken, tijdslimieten en een referentierun, zonder iets te publiceren.",
+            "run": "Validatie uitvoeren",
+            "retry": "Validatie opnieuw uitvoeren",
+            "running": "Validatie bezig",
+            "staleGuidance": "Dit verzoek heeft de tijdslimiet voor validatie overschreden of komt niet meer overeen met de opgeslagen bestanden. Start een nieuwe validatierun.",
+            "requiredFiles": "Vereist voor een run",
+            "addFiles": "Naar bestanden"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Nog niet gevalideerd",
+            "QUEUED": "In de wachtrij",
+            "RUNNING": "Bezig",
+            "PASSED": "Validatie geslaagd",
+            "FAILED": "Validatie mislukt",
+            "STALE": "Validatie is verouderd"
+        },
+        "scoring": {
+            "subtasksTitle": "Subtaken en metrieken",
+            "subtasksDescription": "De functienamen blijven subtask1, subtask2 enzovoort. Deze labels lichten de resultaten ervan toe.",
+            "addSubtask": "Subtaak toevoegen",
+            "defaultSubtask": "Subtaak {number}",
+            "name": "Naam van de subtaak",
+            "metric": "Label van de metriek",
+            "metricPlaceholder": "Nauwkeurigheid, MAE, F1...",
+            "removeSubtask": "Subtaak {number} verwijderen"
+        },
+        "review": {
+            "feedbackTitle": "Feedback van beoordelaars",
+            "cancelChangesTitle": "Dit beoordelingsverzoek sluiten?",
+            "cancelChangesDescription": "Je voorstel en bestanden blijven behouden; het voorstel wordt weer een gewoon concept en verdwijnt uit de actieve beoordelingswachtrij.",
+            "cancelChangesAction": "Beoordelingsverzoek annuleren",
+            "checklistTitle": "Checklist voor gereedheid",
+            "complete": "Voltooid",
+            "incomplete": "Onvolledig",
+            "status": "Huidige gereedheid",
+            "ready": "Deze versie kan worden ingediend.",
+            "notReady": "Voltooi de resterende stappen voordat je indient.",
+            "noteLabel": "Notitie voor beoordelaars (optioneel)",
+            "notePlaceholder": "Licht ongebruikelijke bestandsformaten, keuzes in de evaluator of iets anders toe dat beoordelaars zorgvuldig moeten testen...",
+            "noteHelp": "Plak geen inloggegevens of privélinks. Beoordelaars krijgen al gecontroleerde toegang tot privébestanden.",
+            "deleteDraftTitle": "Dit ongebruikte concept verwijderen",
+            "deleteDraftDescription": "Alleen mogelijk zolang het voorstel nog nooit is ingediend. Het concept en de geüploade bestanden kunnen niet worden hersteld.",
+            "deleteDraftAction": "Concept verwijderen",
+            "deleteConfirmTitle": "Dit probleemconcept definitief verwijderen?",
+            "deleteConfirmDescription": "Hiermee wordt het voorstel verwijderd en wordt elk geüpload bestand ingepland voor veilige verwijdering. Deze actie kan niet ongedaan worden gemaakt.",
+            "deleteConfirmCancel": "Concept behouden",
+            "deleteConfirmAction": "Definitief verwijderen",
+            "acceptedTitle": "Geaccepteerd voor de probleemcatalogus",
+            "publicationPending": "Een beheerder bereidt nu een verborgen probleemconcept voor. Het wordt pas na een aparte publicatiestap beschikbaar voor deelnemers; je hoeft zelf niets te doen.",
+            "checks": {
+                "idea": {
+                    "title": "Duidelijk idee",
+                    "description": "De titel en de samenvatting leggen de taak voor deelnemers uit."
+                },
+                "statement": {
+                    "title": "Volledige probleembeschrijving",
+                    "description": "De beschrijving voor deelnemers bevat genoeg details om de taak op te lossen."
+                },
+                "files": {
+                    "title": "Vereiste bestanden",
+                    "description": "Dataset, ground truth, evaluator en voorbeeldinzending zijn aanwezig. Een referentie-inzending is optioneel."
+                },
+                "evaluator": {
+                    "title": "Actuele validatie",
+                    "description": "De laatst opgeslagen versie is geslaagd voor de geïsoleerde validatie van de evaluator."
+                },
+                "scoring": {
+                    "title": "Labels voor de puntentelling",
+                    "description": "Elke subtaak heeft een zichtbare naam en metriek."
+                }
+            }
+        },
+        "validation": {
+            "title": "Voeg een titel toe van minstens 3 tekens.",
+            "summary": "Voeg een korte samenvatting toe van minstens 20 tekens.",
+            "statement": "Schrijf minstens 80 tekens in de probleembeschrijving.",
+            "authorFirstName": "Voeg de voornaam van de auteur toe.",
+            "authorLastName": "Voeg de achternaam van de auteur toe.",
+            "notReady": "Voltooi alle gereedheidscontroles voordat je deze versie indient."
+        },
+        "errors": {
+            "save": "Het probleemconcept kon niet worden opgeslagen.",
+            "upload": "Het bestand kon niet worden geüpload.",
+            "deleteAsset": "Het bestand kon niet worden verwijderd.",
+            "deleteProposal": "Het probleemconcept kon niet worden verwijderd.",
+            "validation": "De validatie van de evaluator kon niet worden gestart.",
+            "action": "Het beoordelingsverzoek kon niet worden bijgewerkt.",
+            "editorParse": "De visuele editor kon een deel van deze Markdown niet lezen. Schakel over naar de Markdown-modus om het te corrigeren zonder de brontekst te verliezen.",
+            "conflict": "Er bestaat een nieuwere versie van het voorstel. Laad deze opnieuw voordat je verdergaat, zodat er geen werk wordt overschreven.",
+            "forbidden": "Je hebt geen toegang meer om dit voorstel te bewerken.",
+            "pendingLimit": "Je hebt al het maximale aantal voorstellen dat op beoordeling wacht. Wacht op een besluit of annuleer een verzoek.",
+            "reload": "Nieuwste versie opnieuw laden"
+        },
+        "toasts": {
+            "saved": "Probleemconcept opgeslagen",
+            "fileUploaded": "Bestand veilig geüpload",
+            "validationStarted": "Validatie van de evaluator gestart",
+            "submitted": "Voorstel ter beoordeling verzonden",
+            "cancelled": "Beoordelingsverzoek geannuleerd",
+            "deleted": "Probleemconcept verwijderd"
+        },
+        "guide": {
+            "back": "Terug naar probleemvoorstellen",
+            "eyebrow": "Evaluatorcontract v{version}",
+            "title": "Schrijf een evaluator die beoordelaars kunnen vertrouwen",
+            "description": "Gebruik het gepubliceerde functiecontract en een minimale, deterministische implementatie. De validatierun controleert de compatibiliteit in dezelfde beperkte omgeving die bij de beoordeling wordt gebruikt.",
+            "contract": {
+                "title": "Vereist Python-contract",
+                "hash": "Vingerafdruk van het contract",
+                "entrypoint": "Hoofdingangspunt",
+                "returns": "Retourwaarde",
+                "subtasks": "Optionele subtaken",
+                "routing": "Vlag voor handmatige routering",
+                "signatures": "Alle ondersteunde invoercombinaties",
+                "signatureCase": "{number}. Inzending: {submission}; ground truth: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "dataframe uit CSV, TXT, JSON, NPY of NPZ",
+                    "ZIP": "uitgepakte ZIP-map"
+                }
+            },
+            "template": {
+                "title": "Startsjabloon",
+                "copy": "Sjabloon kopiëren",
+                "copied": "Gekopieerd"
+            },
+            "files": {
+                "title": "Stel een reproduceerbaar testpakket samen",
+                "optional": "Optioneel",
+                "localTest": "Commando voor lokaal testen",
+                "dataset": {
+                    "title": "Dataset voor deelnemers",
+                    "description": "Upload precies de openbare dataset of het startarchief dat deelnemers nodig hebben om de taak op te lossen."
+                },
+                "evaluator": {
+                    "title": "Evaluatorscript",
+                    "description": "Lever evaluator.py aan met een van de vier ondersteunde signaturen en de vereiste retourvorm met vier waarden."
+                },
+                "groundTruth": {
+                    "title": "Ground truth",
+                    "description": "Gebruik representatieve private rijen met precies de kolommen en typen die de evaluator verwacht."
+                },
+                "sample": {
+                    "title": "Voorbeeldinzending",
+                    "description": "Lever voor de validatie een private testinzending aan waarvan bekend is dat die correct is. Deze wordt na de beoordeling automatisch verwijderd en nooit gepubliceerd."
+                },
+                "reference": {
+                    "title": "Referentie-inzending",
+                    "description": "Voeg eventueel nog een private, correcte uitvoer toe waarvan je de score kunt verklaren. Deze wordt na de beoordeling automatisch verwijderd."
+                }
+            },
+            "security": {
+                "title": "De evaluator is code, geen plek voor geheimen",
+                "description": "De validatie draait zonder uitgaande netwerktoegang en met strikte limieten voor systeembronnen. Houd de evaluatie deterministisch en beperkt tot de aangeleverde dataframes en de werkruimte."
+            },
+            "limits": {
+                "title": "Limieten tijdens uitvoering",
+                "timeout": "Totale looptijd",
+                "seconds": "{count} seconden",
+                "script": "Evaluatorbestand"
+            },
+            "libraries": {
+                "title": "Beschikbare bibliotheken"
+            },
+            "formats": {
+                "title": "Ondersteunde gegevensformaten"
+            },
+            "start": "Begin een probleemvoorstel"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Aanvullende account- en inschrijvingsgegevens delen met {organizer}",
+        "thirdPartyExplanation": "{organizer} is de onafhankelijke externe organisator van deze competitie. Als je hiervoor kiest, verstrekt MLCompete de volgende gegevens, voor zover ze in je account of je inschrijving voor de competitie beschikbaar zijn, uitsluitend zodat de organisator je deelname aan deze competitie kan controleren en beheren:",
+        "fields": {
+            "email": "E-mailadres",
+            "name": "Voor- en achternaam",
+            "grade": "Leerjaar",
+            "institution": "Instelling"
+        },
+        "publicIdentityNotice": "Je openbare weergavenaam, gebruikersnaam en deelnamestatus blijven in beide gevallen zichtbaar voor de organisator. Deze keuze bepaalt alleen de hierboven genoemde aanvullende gegevens.",
+        "optionalAndReversible": "Dit is optioneel en heeft geen invloed op je deelname. Je kunt het later wijzigen. Als je het delen uitzet, toont MLCompete deze aanvullende gegevens voortaan niet meer aan de organisator, maar toegang die al heeft plaatsgevonden, kan niet ongedaan worden gemaakt. Als de lokale wetgeving vereist dat een ouder of voogd deze keuze goedkeurt, vraag het hun dan voordat je ermee instemt.",
+        "explicitConsent": "Ik geef uitdrukkelijk toestemming dat MLCompete deze aanvullende account- en inschrijvingsgegevens aan {organizer} verstrekt.",
+        "settings": {
+            "title": "Gegevens delen met de organisator",
+            "controlLabel": "Gegevens delen",
+            "shared": "Delen staat aan",
+            "notShared": "Niet gedeeld",
+            "saving": "Opslaan…",
+            "error": "Je keuze kon niet worden opgeslagen. Er is niets gewijzigd."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Competities organiseren",
+            "title": "Organiseer een competitie met je community",
+            "description": "Vraag gratis hosting aan, bereid beoordeelde problemen voor en beheer deelnemers vanuit één werkruimte.",
+            "newRequest": "Gratis hosting aanvragen",
+            "participants": "deelnemers",
+            "noDescription": "Nog geen korte beschrijving.",
+            "updated": "Bijgewerkt op {date}",
+            "managed": {
+                "title": "Competities die je beheert",
+                "description": "Goedgekeurde competities waarvan jij de details, problemen, uitnodigingen en deelnemers beheert.",
+                "emptyTitle": "Nog geen beheerde competities",
+                "emptyDescription": "Een goedgekeurde hostingaanvraag verschijnt hier."
+            },
+            "requests": {
+                "title": "Hostingaanvragen",
+                "description": "Concepten en aanvragen die momenteel door het MLCompete-team worden beoordeeld.",
+                "emptyTitle": "Je hebt nog geen competitie aangevraagd",
+                "emptyDescription": "Beschrijf het evenement en de planning ervan. Hosting op MLCompete is gratis."
+            }
+        },
+        "pagination": {
+            "label": "Pagina’s van {section}",
+            "page": "Pagina {page} van {pages}",
+            "previous": "Vorige",
+            "next": "Volgende"
+        },
+        "status": {
+            "DRAFT": "Concept",
+            "PENDING": "Wordt beoordeeld",
+            "CHANGES_REQUESTED": "Wijzigingen gevraagd",
+            "APPROVED": "Goedgekeurd",
+            "REJECTED": "Niet goedgekeurd",
+            "CANCELLED": "Geannuleerd"
+        },
+        "lifecycle": {
+            "UPCOMING": "Aankomend",
+            "ONGOING": "Lopend",
+            "ENDED": "Beëindigd"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Eerst de competitie",
+                "short": "Problemen worden na goedkeuring toegevoegd",
+                "description": "Vraag de competitie nu aan. Dien na goedkeuring elk probleem ter beoordeling in vanuit de organisatorwerkruimte."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Competitie met problemen",
+                "short": "Competitie en problemen samen",
+                "description": "Bereid de competitie en minstens één volledig probleemvoorstel voor voordat je de aanvraag verstuurt."
+            }
+        },
+        "requestEditor": {
+            "back": "Terug naar mijn competities",
+            "newEyebrow": "Nieuwe hostingaanvraag",
+            "editEyebrow": "Hostingaanvraag",
+            "untitled": "Competitie zonder titel",
+            "feedback": "Feedback van de beoordelaar",
+            "format": {
+                "title": "Kies hoe je wilt beginnen",
+                "description": "Je kunt alleen de competitie aanvragen of meteen ook probleemvoorstellen ter beoordeling toevoegen."
+            },
+            "details": {
+                "title": "Details van de competitie"
+            },
+            "settings": {
+                "title": "Planning en instellingen"
+            },
+            "problems": {
+                "title": "Problemen",
+                "withProblems": "Er moet minstens één gekoppeld probleem ter beoordeling zijn ingediend voordat deze hostingaanvraag kan worden verstuurd.",
+                "later": "Zodra deze aanvraag is goedgekeurd, voeg je problemen toe en dien je ze in vanuit de werkruimte van de competitie.",
+                "add": "Een probleem toevoegen",
+                "untitled": "Probleem zonder titel",
+                "empty": "Er zijn nog geen probleemvoorstellen gekoppeld."
+            },
+            "readiness": {
+                "title": "Klaar voor beoordeling",
+                "identity": "Naam en samenvatting",
+                "schedule": "Planning in de toekomst, maximaal 180 dagen",
+                "details": "Beschrijving en regels",
+                "problem": "Eén ingediend probleem"
+            }
+        },
+        "fields": {
+            "name": "Naam van de competitie",
+            "shortDescription": "Korte beschrijving",
+            "description": "Volledige beschrijving",
+            "rules": "Regels",
+            "startTime": "Begint",
+            "endTime": "Eindigt",
+            "competitionType": "Scoremodus",
+            "access": "Toegang",
+            "selectionLimit": "Geselecteerde inzendingen per probleem",
+            "commentsEnabled": "Discussie inschakelen",
+            "commentsEnabledHelp": "Deelnemers kunnen de discussiefuncties van de competitie gebruiken.",
+            "allowPublicQuestions": "Openbare vragen toestaan",
+            "allowPublicQuestionsHelp": "Goedgekeurde vragen kunnen zichtbaar zijn voor alle deelnemers."
+        },
+        "competitionType": {
+            "CLASSIC": "Klassiek, eindscores verborgen tot het einde",
+            "CASUAL": "Informeel, eindscores direct zichtbaar"
+        },
+        "access": {
+            "PRIVATE": "Alleen op uitnodiging",
+            "PUBLIC": "Openbaar vindbaar"
+        },
+        "actions": {
+            "save": "Concept opslaan",
+            "saveChanges": "Wijzigingen opslaan",
+            "cancelReview": "Beoordeling annuleren",
+            "manageCompetition": "Competitie beheren",
+            "resubmit": "Wijzigingen opnieuw indienen",
+            "submit": "Ter beoordeling indienen",
+            "createDraft": "Concept aanmaken",
+            "delete": "Concept verwijderen"
+        },
+        "deleteDialog": {
+            "title": "Deze hostingaanvraag verwijderen?",
+            "description": "Het concept wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+            "cancel": "Concept behouden",
+            "confirm": "Verwijderen"
+        },
+        "validation": {
+            "name": "Voer een naam voor de competitie in van minstens 3 tekens.",
+            "schedule": "Kies de datum en tijd waarop de competitie begint en eindigt.",
+            "problemRequired": "Dien eerst minstens één gekoppeld probleemvoorstel in.",
+            "notReady": "Vul de vereiste gegevens van de competitie in voordat je om beoordeling vraagt."
+        },
+        "toasts": {
+            "saved": "Hostingaanvraag opgeslagen",
+            "cancelled": "Beoordeling geannuleerd",
+            "submitted": "Hostingaanvraag ingediend",
+            "deleted": "Concept verwijderd",
+            "competitionSaved": "Competitie bijgewerkt"
+        },
+        "errors": {
+            "conflict": "Deze pagina is verouderd. Laad de pagina opnieuw voordat je nog iets wijzigt.",
+            "save": "De hostingaanvraag kon niet worden opgeslagen.",
+            "action": "Het beoordelingsverzoek kon niet worden bijgewerkt.",
+            "delete": "Het concept kon niet worden verwijderd.",
+            "hasLibraryImports": "Deze ronde bevat problemen die uit de bibliotheek zijn geïmporteerd, en zo’n ronde moet privé blijven. Zolang de ronde nog niet is begonnen, kun je de geïmporteerde problemen verwijderen op de pagina Problemen en de ronde daarna openbaar maken."
+        },
+        "clone": {
+            "action": "Klonen",
+            "dialogTitle": "“{name}” klonen?",
+            "dialogDescription": "De kopie neemt de teksten en instellingen over, maar niet de begin- en einddatum, de problemen of de deelnemers. Het is een nieuwe aanvraag, als concept: die wordt opnieuw beoordeeld voordat de competitie wordt gehost.",
+            "confirm": "Klonen",
+            "cancel": "Annuleren",
+            "created": "De kopie is als concept aangemaakt. Kies de datums van de ronde.",
+            "errors": {
+                "limit": "Je hebt de limiet voor hostingaanvragen bereikt. Verwijder een concept dat je niet meer nodig hebt, of probeer het later opnieuw.",
+                "generic": "De kopie kon niet worden gemaakt. Probeer het opnieuw."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: schrijven en voorbeeld",
+            "write": "Schrijven",
+            "preview": "Voorbeeld",
+            "hint": "Maak de tekst op met Markdown: koppen (#), lijsten (-), **vetgedrukte tekst**, links, tabellen, codeblokken en LaTeX-formules tussen $…$. Scripts en stijlen worden verwijderd.",
+            "loading": "Voorbeeld genereren…",
+            "empty": "Je hebt nog niets geschreven om te bekijken.",
+            "blank": "Van deze tekst blijft niets over om te tonen.",
+            "tooLong": "Het voorbeeld werkt voor maximaal {max, number} tekens, en de tekst heeft er {count, number}. De tekst kan nog wel worden opgeslagen.",
+            "retry": "Probeer het opnieuw",
+            "errors": {
+                "limit": "Je hebt in korte tijd te veel voorbeelden opgevraagd. Wacht een minuut en probeer het dan opnieuw.",
+                "generic": "Het voorbeeld kon niet worden gegenereerd. Probeer het opnieuw."
+            }
+        },
+        "library": {
+            "title": "Problemen uit de bibliotheek",
+            "description": "Voeg openbare oefenproblemen toe aan je ronde. Elke import is een kopie: deelnemers lossen die op binnen de ronde en het probleem in de bibliotheek blijft ongewijzigd.",
+            "privateNote": "Een ronde met geïmporteerde problemen moet privé blijven: zolang ze erin staan, kan de ronde niet openbaar worden gemaakt.",
+            "retry": "Probeer het opnieuw",
+            "unavailable": {
+                "title": "Importeren is niet beschikbaar voor deze ronde",
+                "general": "Importeren uit de bibliotheek werkt alleen voor privérondes die nog niet zijn begonnen.",
+                "public": "Deze ronde is openbaar.",
+                "started": "Deze ronde is al begonnen.",
+                "notApproved": "De hosting van deze ronde is nog niet goedgekeurd."
+            },
+            "imported": {
+                "title": "Geïmporteerd in deze ronde",
+                "count": "{count} van {limit}",
+                "empty": "Je hebt nog geen probleem uit de bibliotheek geïmporteerd.",
+                "importedAt": "Geïmporteerd op {date}",
+                "remove": "Verwijderen",
+                "removeLabel": "Het probleem {title} verwijderen",
+                "loadError": "De geïmporteerde problemen konden niet worden geladen."
+            },
+            "remove": {
+                "title": "“{title}” uit de ronde verwijderen?",
+                "description": "De kopie in je ronde wordt verwijderd. Het probleem in de bibliotheek blijft ongewijzigd en je kunt het opnieuw importeren zolang de ronde nog niet is begonnen.",
+                "confirm": "Verwijderen",
+                "cancel": "Probleem behouden"
+            },
+            "search": {
+                "title": "Zoeken in de bibliotheek",
+                "label": "Titel van het probleem",
+                "placeholder": "bijvoorbeeld: classificatie",
+                "submit": "Zoeken",
+                "loading": "Zoeken in de bibliotheek…",
+                "results": "{count, plural, =0 {Geen problemen gevonden} one {# probleem gevonden} other {# problemen gevonden}}",
+                "empty": "Geen enkel openbaar probleem komt overeen met de zoekopdracht.",
+                "error": "De bibliotheek kon niet worden geladen.",
+                "import": "Importeren",
+                "importLabel": "Het probleem {title} importeren",
+                "alreadyImported": "Geïmporteerd",
+                "alreadyImportedLabel": "Geïmporteerd: {title}",
+                "opensInNewTab": "(wordt geopend in een nieuw tabblad)"
+            },
+            "toasts": {
+                "imported": "Het probleem is in de ronde geïmporteerd",
+                "removed": "Het probleem is uit de ronde verwijderd"
+            },
+            "errors": {
+                "notAllowed": "Importeren is niet meer mogelijk: de ronde moet privé, goedgekeurd en nog niet begonnen zijn.",
+                "duplicate": "Dit probleem is al in deze ronde geïmporteerd.",
+                "limit": "Je hebt de limiet van {limit, plural, one {# geïmporteerd probleem} other {# geïmporteerde problemen}} per ronde bereikt.",
+                "notFound": "Dit probleem is niet meer beschikbaar in de bibliotheek.",
+                "import": "Het probleem kon niet worden geïmporteerd. Probeer het opnieuw.",
+                "removeNotAllowed": "Dit probleem kan niet meer worden verwijderd: geïmporteerde problemen kunnen alleen vóór de start van de ronde worden verwijderd.",
+                "remove": "Het probleem kon niet worden verwijderd. Probeer het opnieuw."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Concept",
+            "PENDING": "Wordt beoordeeld",
+            "CHANGES_REQUESTED": "Wijzigingen gevraagd",
+            "APPROVED": "Goedgekeurd",
+            "REJECTED": "Niet goedgekeurd"
+        },
+        "problemDifficulty": {
+            "EASY": "Makkelijk",
+            "MEDIUM": "Gemiddeld",
+            "HARD": "Moeilijk"
+        },
+        "problemEditor": {
+            "back": "Terug naar {competition}",
+            "scopeLabel": "Competitieprobleem",
+            "scopeDescription": "Dit voorstel hoort bij {competition}. Het doorloopt dezelfde technische validatie en beoordeling als elk openbaar probleemvoorstel.",
+            "submit": "Probleem ter beoordeling indienen",
+            "approvedTitle": "Probleem goedgekeurd",
+            "approvedDescription": "Het beoordeelde probleem is gekoppeld aan {competition} en wordt beschikbaar volgens de planning van de competitie."
+        },
+        "publicCta": {
+            "title": "Wil je je eigen competitie organiseren?",
+            "description": "Hosting is gratis. Stel het evenement voor, dien problemen ter beoordeling in en nodig deelnemers uit vanuit je organisatorwerkruimte.",
+            "action": "Organiseer gratis een competitie"
+        },
+        "organizer": {
+            "back": "Terug naar mijn competities",
+            "publicPage": "Deelnemerspagina openen",
+            "eyebrow": "Organisatorwerkruimte",
+            "stats": {
+                "status": "Status",
+                "problems": "Problemen",
+                "participants": "Deelnemers"
+            },
+            "tabs": {
+                "label": "Competitiebeheer",
+                "overview": "Overzicht",
+                "details": "Details",
+                "problems": "Problemen",
+                "participants": "Deelnemers"
+            },
+            "overview": {
+                "title": "Overzicht van de competitie",
+                "noDescription": "Voeg een korte beschrijving toe zodat deelnemers het evenement in één oogopslag begrijpen.",
+                "starts": "Begint",
+                "ends": "Eindigt",
+                "access": "Formaat",
+                "attention": "In één oogopslag",
+                "pendingInvites": "Openstaande uitnodigingen",
+                "problemProposals": "Probleemvoorstellen",
+                "nextTitle": "Volgende stappen",
+                "actions": {
+                    "inviteTitle": "Deelnemers uitnodigen",
+                    "inviteDescription": "Zoek gebruikers van het platform of stuur een beveiligde uitnodiging per e-mail.",
+                    "problemTitle": "Een probleem indienen",
+                    "problemDescription": "Maak de dataset en de evaluator en laat het probleem daarna beoordelen.",
+                    "detailsTitle": "Details van de competitie controleren",
+                    "detailsDescription": "Houd de planning, de regels en de zichtbaarheid actueel."
+                }
+            },
+            "details": {
+                "title": "Details van de competitie",
+                "description": "Beheer de inhoud voor deelnemers en de instellingen die je op dit moment veilig kunt wijzigen.",
+                "permissionTitle": "Organisatorinstellingen",
+                "permissionDescription": "De beschikbare velden hangen af van de huidige fase van de competitie. Wijzigingen worden beschermd door versiecontroles.",
+                "locked": "Deze instellingen kunnen in deze fase van de competitie niet meer worden gewijzigd."
+            },
+            "problems": {
+                "title": "Problemen van de competitie",
+                "description": "Elk probleem blijft aan deze competitie gekoppeld en doorloopt een technische validatie en een redactionele beoordeling.",
+                "add": "Een probleem toevoegen",
+                "emptyTitle": "Nog geen problemen",
+                "emptyDescription": "Begin een voorstel met de openbare dataset, de evaluator, de ground truth en een voorbeeldinzending."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Deelnemers uitnodigen",
+                "description": "Nodig een bestaande MLCompete-gebruiker uit zonder privé-accountgegevens prijs te geven, of stuur een beveiligde link naar een e-mailadres.",
+                "mode": {
+                    "PLATFORM_USER": "Gebruiker van het platform",
+                    "EMAIL": "E-mailadres"
+                },
+                "modeLabel": "Ontvanger van de uitnodiging",
+                "searchLabel": "Een gebruiker zoeken",
+                "searchPlaceholder": "Zoeken op gebruikersnaam of naam",
+                "clearUser": "Geselecteerde gebruiker wissen",
+                "noUsers": "Geen beschikbare gebruikers gevonden.",
+                "emailLabel": "E-mailadres van de deelnemer",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "De ontvanger kan inloggen of een account aanmaken voordat de uitnodiging wordt geaccepteerd.",
+                "messageLabel": "Bericht (optioneel)",
+                "messagePlaceholder": "Voeg nuttige context toe voor de deelnemer.",
+                "send": "Uitnodiging versturen",
+                "locked": "Uitnodigingen zijn pas beschikbaar nadat de hostingaanvraag is goedgekeurd, en alleen zolang de deelnemers van de competitie nog kunnen worden beheerd."
+            },
+            "pending": {
+                "title": "Uitnodigingen",
+                "description": "Bekijk alle uitnodigingen en beheer de uitnodigingen die nog openstaan. Beveiligde links verlopen na zeven dagen.",
+                "empty": "Er zijn nog geen uitnodigingen.",
+                "resend": "Opnieuw versturen",
+                "retryEmail": "E-mail opnieuw proberen",
+                "revoke": "Intrekken",
+                "deliveryLabel": "Bezorging van de e-mail",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "E-mail in de wachtrij",
+                    "SENT": "E-mail verzonden",
+                    "FAILED": "Bezorging van e-mail mislukt"
+                },
+                "status": {
+                    "PENDING": "Openstaand",
+                    "ACCEPTED": "Geaccepteerd",
+                    "REVOKED": "Ingetrokken",
+                    "EXPIRED": "Verlopen"
+                }
+            },
+            "list": {
+                "title": "Deelnemers",
+                "count": "{count, plural, one {# actieve deelnemer} other {# actieve deelnemers}}",
+                "empty": "Er heeft zich nog geen deelnemer aangemeld.",
+                "external": "Deelnemersaccount",
+                "active": "Actief",
+                "removed": "Verwijderd",
+                "removeLabel": "{name} verwijderen",
+                "profileShared": "Profiel gedeeld",
+                "profileNotShared": "Profiel niet gedeeld",
+                "personalFields": {
+                    "name": "Naam",
+                    "email": "E-mail",
+                    "grade": "Leerjaar",
+                    "institution": "Instelling"
+                }
+            },
+            "remove": {
+                "title": "{name} verwijderen?",
+                "description": "Deze deelnemer verliest de toegang tot deze competitie.",
+                "withSubmissions": "Deze deelnemer verliest de toegang, maar de bestaande inzendingen en de auditgeschiedenis blijven bewaard.",
+                "cancel": "Deelnemer behouden",
+                "confirm": "Verwijderen"
+            },
+            "errors": {
+                "conflict": "Deze deelnemer of uitnodiging is al gewijzigd. Vernieuw de pagina en probeer het opnieuw.",
+                "chooseUser": "Kies eerst een gebruiker van het platform.",
+                "invitesLocked": "Uitnodigingen zijn in deze fase van de competitie niet beschikbaar.",
+                "email": "Voer een geldig e-mailadres in.",
+                "emailDeliveryFailed": "De uitnodiging is aangemaakt, maar de e-mail kon niet worden bezorgd. Probeer het opnieuw via de uitnodiging hieronder.",
+                "invite": "De uitnodiging kon niet worden verstuurd.",
+                "resend": "De uitnodiging kon niet opnieuw worden verstuurd.",
+                "revoke": "De uitnodiging kon niet worden ingetrokken.",
+                "remove": "De deelnemer kon niet worden verwijderd."
+            },
+            "toasts": {
+                "invited": "Uitnodiging verstuurd",
+                "resent": "Uitnodiging opnieuw verstuurd",
+                "emailQueued": "Uitnodigingsmail in de wachtrij geplaatst",
+                "emailSent": "Uitnodigingsmail verzonden",
+                "emailFailed": "Uitnodiging aangemaakt, maar de e-mail kon niet worden bezorgd",
+                "revoked": "Uitnodiging ingetrokken",
+                "removed": "Deelnemer verwijderd"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Uitnodiging voor een competitie",
+            "title": "Je bent uitgenodigd om mee te doen",
+            "description": "Accepteer de uitnodiging om met je MLCompete-account aan deze competitie deel te nemen.",
+            "unavailableTitle": "Deze uitnodiging is niet beschikbaar",
+            "unavailableDescription": "De link is mogelijk verlopen, ingetrokken of al gebruikt.",
+            "checking": "Uitnodiging veilig controleren…",
+            "retry": "Probeer het opnieuw",
+            "browseCompetitions": "Competities bekijken",
+            "competition": "Competitie",
+            "organizer": "Organisator",
+            "recipient": "Ontvanger",
+            "expires": "Verloopt",
+            "status": "Status: {status}",
+            "accept": "Accepteren en deelnemen",
+            "accepting": "Deelnemen…",
+            "signIn": "Log in om te accepteren",
+            "errors": {
+                "unavailable": "Deze uitnodiging kan niet meer worden geaccepteerd.",
+                "generic": "We konden deze uitnodiging niet openen."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Probleemsets",
+        "eyebrow": "Oefenen per onderwerp",
+        "eyebrowSet": "Probleemset",
+        "description": "Problemen geselecteerd door het ONIA-team, in de volgorde waarin je ze het best kunt oplossen. De balk toont hoeveel je er met 100 punten hebt opgelost.",
+        "metaDescription": "Zorgvuldig samengestelde machine learning-probleemsets ter voorbereiding op ONIA: eerste problemen, de fasen van ONIA 2026, computervisie en NLP.",
+        "allProblems": "Alle problemen",
+        "problemCount": "{count, plural, one {# probleem} other {# problemen}}",
+        "progress": "{solved} van {total} opgelost",
+        "improvable": "{count} te verbeteren",
+        "progressLabel": "Voortgang in {title}: {solved} van {total} problemen opgelost",
+        "open": "Set openen",
+        "start": "Begin met het eerste probleem",
+        "continue": "Ga verder: {title}",
+        "completed": "Je hebt alle problemen in deze set opgelost. Goed gedaan!",
+        "signInForProgress": "Log in om te zien hoeveel problemen van elke set je hebt opgelost.",
+        "empty": "Er zijn nog geen probleemsets gepubliceerd.",
+        "errorLoading": "We konden de probleemsets niet laden.",
+        "errorLoadingSet": "We konden deze probleemset niet laden.",
+        "backToSets": "Alle sets",
+        "problemsInSet": "Problemen in deze set",
+        "noProblemsYet": "Deze set heeft nog geen openbare problemen.",
+        "rowTitle": "Probleemsets",
+        "rowDescription": "Problemen gegroepeerd per onderwerp en per ONIA-fase, met je voortgang.",
+        "viewAll": "Alle sets"
+    },
+    "simulation": {
+        "title": "Simuleer deze competitie",
+        "description": "Los de problemen op in {duration}, net zo lang als de ronde duurde. Aan het einde zie je waar je zou zijn geëindigd op de eindranglijst van {count, plural, one {# deelnemer} other {# deelnemers}}.",
+        "rules": "Je beste score per probleem telt, op basis van de inzendingen die je tijdens de simulatie doet. Anders dan in de ronde kies je niet zelf welke inzendingen meetellen. Je kunt de simulatie op elk moment stoppen.",
+        "start": "Start de simulatie",
+        "starting": "Starten...",
+        "signIn": "Log in om een simulatie te starten",
+        "runningElsewhere": "Er loopt al een simulatie van je. Rond die af voordat je een nieuwe start.",
+        "goToRunning": "Naar de lopende simulatie",
+        "notYet": "De simulatie is beschikbaar zodra de eindresultaten zijn gepubliceerd.",
+        "runningTitle": "Simulatie bezig",
+        "timeLeft": "Resterende tijd",
+        "problemsTitle": "Problemen van de simulatie",
+        "problem": "Probleem",
+        "yourScore": "Je score",
+        "bestOfficial": "Beste in de ronde",
+        "submissions": "Inzendingen",
+        "noScore": "–",
+        "finishNow": "Simulatie nu beëindigen",
+        "finishConfirm": "Nu beëindigen? Inzendingen hierna tellen niet mee.",
+        "keepGoing": "Doorgaan",
+        "finishing": "Beëindigen...",
+        "resultTitle": "Resultaat van de simulatie",
+        "rank": "Je zou op plaats {rank} van {total} zijn geëindigd",
+        "tied": "{count, plural, one {gelijk met één deelnemer} other {gelijk met # deelnemers}}",
+        "betterThan": "Beter dan {percent}% van de deelnemers",
+        "totalScore": "Je score",
+        "topScore": "Beste",
+        "medianScore": "Mediaan",
+        "pending": "{count, plural, one {Er wordt nog één inzending geëvalueerd} other {Er worden nog # inzendingen geëvalueerd}}; het resultaat kan nog veranderen.",
+        "tryAgain": "Opnieuw simuleren",
+        "previousAttempts": "Je eerdere simulaties",
+        "attemptSummary": "{score} punten, plaats {rank} van {total}",
+        "banner": "Simulatie bezig",
+        "bannerLink": "Simulatie bekijken",
+        "timeUp": "De tijd is om. Je resultaat wordt berekend...",
+        "error": "We konden de simulatie niet bijwerken. Probeer het opnieuw.",
+        "durationHours": "{hours, plural, one {1 uur} other {# uur}}",
+        "durationHoursMinutes": "{hours, plural, one {1 uur} other {# uur}} {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Vaardigheden",
+        "groups": {
+            "TASK": "Taak",
+            "DATA": "Gegevens",
+            "TECHNIQUE": "Techniek",
+            "METRIC": "Metriek"
+        },
+        "tags": {
+            "CLASSIFICATION": "Classificatie",
+            "REGRESSION": "Regressie",
+            "CLUSTERING": "Clustering",
+            "TABULAR": "Tabelgegevens",
+            "COMPUTER_VISION": "Computervisie",
+            "NLP": "Tekst (NLP)",
+            "AUDIO": "Audio",
+            "TIME_SERIES": "Tijdreeksen",
+            "FEATURE_ENGINEERING": "Feature engineering",
+            "METRIC_ACCURACY": "Nauwkeurigheid",
+            "METRIC_F1": "F1, precisie, recall",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absolute fout)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (clustering)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Correlatie (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Probleemspecifieke score"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Aanwijzingen",
+            "progress": "{revealed} van {total} geopend",
+            "hintNumber": "Aanwijzing {number}",
+            "open": "Aanwijzing {number} openen",
+            "tryFirst": "Probeer het eerst zelf. Aanwijzingen gaan één voor één open.",
+            "oneAtATime": "Open de volgende alleen als je vastzit.",
+            "allOpen": "Je hebt alle aanwijzingen geopend.",
+            "signInPrompt": "Aanwijzingen gaan één voor één open, per account.",
+            "signIn": "Log in om ze te openen",
+            "lockedRound": "Aanwijzingen verschijnen zodra de ronde voorbij is.",
+            "lockedSimulation": "Aanwijzingen zijn verborgen terwijl je deze ronde simuleert.",
+            "error": "We konden de aanwijzing niet openen. Probeer het opnieuw."
+        },
+        "editorial": {
+            "title": "Uitwerking",
+            "lockedAttempt": "De uitwerking gaat open na je eerste inzending voor dit probleem. Eerst proberen, dan lezen.",
+            "lockedSignIn": "Log in en dien een oplossing in om de uitwerking te openen.",
+            "lockedSimulation": "De uitwerking is verborgen terwijl je deze ronde simuleert.",
+            "lockedRound": "De uitwerking verschijnt zodra de ronde voorbij is.",
+            "waitingOfficial": "De officiële uitwerking van de ronde, met de uitgelichte oplossingen, ligt voor je klaar.",
+            "waitingCommunity": "{count, plural, one {Er ligt één uitwerking van de community voor je klaar.} other {Er liggen # uitwerkingen van de community voor je klaar.}}",
+            "signIn": "Inloggen",
+            "officialTitle": "Officiële uitwerking · {competition}"
+        },
+        "next": {
+            "eyebrow": "Je hebt het opgelost",
+            "title": "Volgende: {title}",
+            "reasonSameTagHarder": "Hetzelfde onderwerp, een stapje moeilijker.",
+            "reasonPath": "Het volgende probleem uit je module van het ONIA-pad: {module}.",
+            "reasonRecommended": "Aanbevolen voor jou, uit de problemen die je nog niet hebt opgelost.",
+            "open": "Probleem openen"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA-pad",
+        "title": "Jouw pad naar ONIA",
+        "description": "Modules van elk een paar weken: lessen van Academia AI, problemen op het platform en een simulatie van een echte ronde. De weken tellen vanaf het moment dat je begint, en je voortgang wordt opgeslagen.",
+        "errorLoading": "We konden het ONIA-pad niet laden.",
+        "retry": "Probeer het opnieuw",
+        "startOption": "Week {week} · module {position}: {title}",
+        "start": {
+            "title": "Begin aan het pad",
+            "description": "Kies waar je begint. Ken je Python al, sla dan de eerste modules over; de weken tellen vanaf vandaag.",
+            "choose": "Beginnen bij",
+            "submit": "Beginnen",
+            "move": "Startpunt verplaatsen",
+            "error": "We konden dit niet opslaan. Probeer het opnieuw.",
+            "change": "Wijzig waar je bent begonnen",
+            "changeHint": "Met een andere startweek begint de telling opnieuw vanaf vandaag. Lessen en problemen die je al hebt gedaan, blijven afgerond."
+        },
+        "signedOut": {
+            "title": "Sla je voortgang op",
+            "description": "Log in om altijd te weten waar je gebleven was: het platform onthoudt je lessen van Academia AI, je problemen en je simulaties.",
+            "signIn": "Inloggen"
+        },
+        "week": "Week {week} van {total}",
+        "continue": "Ga verder waar je gebleven was",
+        "finished": "Je hebt het hele pad voltooid. Goed gedaan!",
+        "scheduled": "Deze week: module {position}, {title}",
+        "modulesTitle": "De modules",
+        "modulesDescription": "{total, plural, one {# week} other {# weken}}, van je eerste Python-programma tot een simulatie van de nationale fase.",
+        "noModules": "Modules verschijnen hier binnenkort.",
+        "moduleAriaLabel": "Module {position}: {title}",
+        "weeks": "Weken {from}–{to}",
+        "youAreHere": "Je bent hier",
+        "yourWeek": "Jouw week",
+        "status": {
+            "NOT_STARTED": "Niet begonnen",
+            "IN_PROGRESS": "Bezig",
+            "DONE": "Klaar"
+        },
+        "stepsDone": "{done} van {total} stappen",
+        "progressLabel": "Voortgang in {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Les van Academia AI",
+                "PROBLEM": "Probleem",
+                "CHECKPOINT": "Controlesimulatie"
+            },
+            "untitled": "Volgende stap",
+            "openLesson": "Les openen",
+            "solveProblem": "Probleem oplossen",
+            "simulate": "Simulatie kiezen",
+            "opensAcademy": "(opent Academia AI in een nieuw tabblad)"
+        },
+        "library": {
+            "title": "Bibliotheek",
+            "description": "De documenten van het vroegere leerplan: de syllabus, cursusaantekeningen, tutorials, uitwerkingen en materiaal van het nationale team. Modules verwijzen ernaar waar dat helpt."
+        },
+        "module": {
+            "back": "Alle modules",
+            "eyebrow": "Module {position} · weken {from}–{to}",
+            "startPath": "Begin aan het pad om te zien waar je bent",
+            "signInForProgress": "Log in om te zien wat je in deze module hebt afgerond.",
+            "lessons": "Lessen van Academia AI",
+            "lessonsHint": "Een les wordt afgevinkt zodra je de oefening ervan op Academia AI met hetzelfde account oplost. De lessen zijn in het Roemeens.",
+            "done": "Klaar",
+            "openLesson": "Les openen",
+            "problems": "Problemen",
+            "target": "doel: {score, plural, one {# punt} other {# punten}}",
+            "anyScore": "elke score boven 0",
+            "best": "je beste score: {score}",
+            "openProblem": "Openen",
+            "checkpoint": "Controlesimulatie",
+            "checkpointHint": "Simuleer de ronde met de eigen tijdslimiet, net als in de wedstrijd, en zie waar je zou zijn geëindigd.",
+            "checkpointHintChoice": "Kies de ronde voor jouw leerjaar en simuleer die met de eigen tijdslimiet, net als in de wedstrijd. Beide tellen mee.",
+            "duration": "{minutes, plural, =0 {{hours} u} other {{hours} u {minutes} min}}",
+            "simulate": "Simuleren",
+            "readings": "Uit de bibliotheek",
+            "navigation": "Aangrenzende modules",
+            "previous": "Vorige module",
+            "next": "Volgende module"
+        }
+    },
+    "today": {
+        "title": "Vandaag",
+        "subtitle": "Waar je gebleven was en wat je nu kunt doen.",
+        "continue": {
+            "eyebrow": "Ga verder met je probleem",
+            "best": "Beste score: {score}",
+            "noScore": "Nog geen score",
+            "last": "laatste inzending: {score}",
+            "lastEvaluating": "laatste inzending wordt geëvalueerd",
+            "lastError": "laatste inzending gaf een fout",
+            "firstEyebrow": "Je eerste probleem",
+            "firstTitle": "Je eerste model",
+            "firstText": "Je hebt nog niets ingediend. Begin met Probleem 0: een score in 15 minuten."
+        },
+        "next": {
+            "eyebrow": "Volgend probleem",
+            "reasonSameTagHarder": "Hetzelfde onderwerp, een stapje moeilijker",
+            "reasonPath": "Uit je module van het ONIA-pad",
+            "reasonRecommended": "Aanbevolen voor jou",
+            "allSolved": "Je hebt alle openbare problemen opgelost. Indrukwekkend!"
+        },
+        "path": {
+            "eyebrow": "ONIA-pad",
+            "week": "ONIA-pad · week {week} van {total}",
+            "module": "Module {position}: {title}",
+            "title": "Jouw pad naar ONIA",
+            "nextStep": "Volgende stap: {title}",
+            "untitled": "ga verder met de module",
+            "finished": "Je hebt het hele pad voltooid.",
+            "startTitle": "Begin aan je pad naar ONIA",
+            "startText": "Wekelijkse modules met lessen, problemen en wedstrijdsimulaties."
+        },
+        "streak": {
+            "eyebrow": "Je reeks",
+            "none": "Geen lopende reeks",
+            "days": "{count, plural, one {# dag op rij} other {# dagen op rij}}",
+            "doneToday": "Vandaag is afgevinkt.",
+            "atRisk": "Dien vandaag een oplossing in om je reeks te behouden.",
+            "start": "Dien vandaag een oplossing in om een reeks te beginnen.",
+            "longest": "{count, plural, one {Je record: # dag.} other {Je record: # dagen.}}",
+            "weeks": "{count, plural, one {# week op rij} other {# weken op rij}}",
+            "doneThisWeek": "Deze week is afgevinkt.",
+            "atRiskWeek": "Dien uiterlijk zondagavond een oplossing in om je reeks te behouden.",
+            "startWeek": "Dien deze week een oplossing in om een reeks te beginnen.",
+            "longestWeeks": "{count, plural, one {Je record: # week.} other {Je record: # weken.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptron",
+            "NETWORK": "Netwerk",
+            "ENSEMBLE": "Ensemble",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "Singulariteit"
+        },
+        "title": "Rating",
+        "description": "Wordt bijgewerkt na elke ratingronde: hij stijgt als je beter eindigt dan verwacht en daalt als je slechter eindigt dan verwacht.",
+        "unrated": "Nog geen rating",
+        "unratedHint": "Je rating verschijnt na de eerste ratingronde waaraan je deelneemt.",
+        "unratedHintOther": "De rating verschijnt na de eerste ratingronde.",
+        "current": "Huidige rating",
+        "peak": "Hoogste",
+        "contests": "{count, plural, one {# ronde} other {# rondes}}",
+        "nextTier": "Nog {points} punten tot {tier}.",
+        "topTier": "Het hoogste niveau.",
+        "chartLabel": "Rating na elke ronde",
+        "history": "Laatste rondes",
+        "place": "{rank} van {fieldSize}",
+        "loadError": "We konden de rating niet laden.",
+        "start": "Vóór de eerste ratingronde"
+    },
+    "siteSwitcher": {
+        "label": "Websites van de AI-olympiade",
+        "onia": "ONIA-website",
+        "practice": "Oefenen",
+        "learn": "Leren",
+        "oniaTitle": "De ONIA-website",
+        "practiceTitle": "Oefenen op MLCompete",
+        "learnTitle": "Leren bij Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Klassen",
+        "title": "Mijn klassen",
+        "description": "Docenten volgen hun leerlingen en geven probleemsets op. Leerlingen worden lid van een klas via de link die hun docent stuurt.",
+        "errorLoading": "We konden je klassen niet laden.",
+        "errorLoadingClass": "We konden deze klas niet laden.",
+        "backToClasses": "Mijn klassen",
+        "teaching": {
+            "title": "Klassen waaraan je lesgeeft",
+            "description": "Open een klas om de voortgang van je leerlingen te zien, opdrachten te geven en de gegevens als CSV-bestand te downloaden.",
+            "withdrawn": "Je account is niet langer goedgekeurd als docent, dus deze klassen kunnen niet worden geopend. De klassen en hun leerlingen blijven bewaard."
+        },
+        "create": {
+            "title": "Nieuwe klas",
+            "hint": "Genereer na het aanmaken een deelnamelink en stuur die naar je leerlingen.",
+            "name": "Naam van de klas",
+            "namePlaceholder": "Bijvoorbeeld: 10 B of AI-club",
+            "description": "Beschrijving (optioneel)",
+            "descriptionPlaceholder": "Wat leerlingen hier vinden",
+            "submit": "Klas aanmaken",
+            "nameRequired": "Geef de klas een naam.",
+            "tooMany": "Je hebt al 30 klassen, het maximum. Verwijder er een om een nieuwe aan te maken.",
+            "notApproved": "Alleen docenten die door de organisatoren zijn goedgekeurd, kunnen klassen aanmaken.",
+            "error": "De klas kon niet worden aangemaakt. Probeer het opnieuw."
+        },
+        "learning": {
+            "title": "Klassen waarin je leerling bent",
+            "description": "Hier vind je je opdrachten en de ranglijst van de klas.",
+            "empty": "Je zit nog niet in een klas",
+            "emptyHint": "Je docent stuurt je een link. Je opent die, leest wat de docent kan zien en wordt lid."
+        },
+        "becomeTeacher": {
+            "title": "Ben je docent?",
+            "description": "Klassen worden aangemaakt door docenten die de organisatoren van ONIA hebben goedgekeurd. Schrijf ons vanaf je schooladres, met je gebruikersnaam op het platform:"
+        },
+        "card": {
+            "teaching": "Je geeft les",
+            "teacher": "Docent: {name}",
+            "studentsLabel": "Leerlingen",
+            "students": "{count, plural, one {# leerling} other {# leerlingen}}",
+            "assignmentsLabel": "Openstaande opdrachten",
+            "openAssignments": "{count, plural, =0 {geen openstaande opdrachten} one {# openstaande opdracht} other {# openstaande opdrachten}}",
+            "open": "Klas openen",
+            "openDashboard": "Dashboard van de klas openen"
+        },
+        "detail": {
+            "teacherEyebrow": "Jouw klas"
+        },
+        "notApproved": {
+            "title": "Deze klas kan niet worden geopend",
+            "description": "Je account is niet langer goedgekeurd als docent. De klas en de leerlingen blijven bewaard. Is dit een vergissing, schrijf dan naar contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Leerlingen ({count})",
+            "description": "Eén rij per leerling: activiteit, opgeloste problemen, het ONIA-pad en opdrachten.",
+            "scope": "Alleen openbare problemen tellen mee. Lopende rondes en privécompetities verschijnen hier niet. Je ziet de e-mailadressen van leerlingen en de code van hun oplossingen niet.",
+            "downloadCsv": "CSV downloaden",
+            "downloadError": "Het bestand kon niet worden gedownload.",
+            "caption": "Voortgang van de leerlingen in deze klas",
+            "empty": "Nog geen leerlingen. Genereer hieronder een deelnamelink en stuur die naar je klas.",
+            "student": "Leerling",
+            "lastActivity": "Laatste activiteit",
+            "never": "Geen activiteit",
+            "submissions": "Inzendingen (7 / 30 dagen)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Opgelost / geprobeerd",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Seizoenspunten",
+            "path": "ONIA-pad",
+            "pathValue": "Week {week} van {total} · {done}/{steps} stappen",
+            "pathNotStarted": "Niet begonnen",
+            "pathNotStartedSteps": "Niet begonnen · {done}/{steps} stappen",
+            "assignments": "Opdrachten afgerond",
+            "assignmentsValue": "{finished} van {total}",
+            "actions": "Acties",
+            "removeLabel": "Uit de klas verwijderen: {name}",
+            "removeTitle": "{name} uit de klas verwijderen?",
+            "removeDescription": "Je ziet de voortgang van deze leerling niet meer en de klas verdwijnt uit het overzicht van de leerling. Account en oplossingen blijven ongewijzigd. De leerling kan terugkomen via de deelnamelink.",
+            "removeConfirm": "Uit de klas verwijderen",
+            "removeError": "De leerling kon niet uit de klas worden verwijderd. Probeer het opnieuw."
+        },
+        "joinLink": {
+            "title": "Deelnamelink",
+            "description": "Leerlingen worden lid door de link te openen nadat ze zijn ingelogd. Iedereen met de link kan lid worden, dus stuur hem alleen naar je klas.",
+            "active": "De klas heeft een actieve deelnamelink. De link wordt niet op het platform bewaard: ben je hem kwijt, genereer dan een nieuwe.",
+            "inactive": "De klas heeft geen actieve link. Niemand kan lid worden totdat je er een genereert.",
+            "generate": "Link genereren",
+            "replace": "Nieuwe link genereren",
+            "revoke": "Link sluiten",
+            "newLink": "Deelnamelink",
+            "copy": "Kopiëren",
+            "copied": "Gekopieerd",
+            "shownOnce": "De link wordt maar één keer getoond. Kopieer hem nu en stuur hem naar je leerlingen.",
+            "error": "Dat is niet gelukt. Probeer het opnieuw.",
+            "replaceTitle": "Een nieuwe link genereren?",
+            "replaceDescription": "De oude link werkt dan niet meer. Leerlingen die al lid zijn, blijven in de klas.",
+            "replaceConfirm": "Nieuwe link genereren",
+            "revokeTitle": "De deelnamelink sluiten?",
+            "revokeDescription": "Niemand kan dan nog lid worden met de huidige link. Leerlingen die al lid zijn, blijven in de klas."
+        },
+        "assignments": {
+            "title": "Opdrachten",
+            "teacherDescription": "Een opdracht is een probleemset met een inleverdatum. Leerlingen krijgen een melding en jij ziet wie klaar is.",
+            "studentDescription": "De probleemsets die je docent heeft opgegeven, elk met de inleverdatum en je voortgang.",
+            "emptyTeacher": "Nog geen opdrachten. Kies hieronder een probleemset.",
+            "emptyStudent": "Je docent heeft nog niets opgegeven.",
+            "due": "Inleverdatum:",
+            "dueWas": "Inleverdatum was:",
+            "problems": "{count, plural, one {# probleem} other {# problemen}}",
+            "completion": "Afgerond: {finished} van {total} · op tijd: {onTime}",
+            "perStudent": "Per leerling bekijken",
+            "studentProgress": "{solved} van {total} opgelost · op tijd: {onTime}",
+            "remove": "Opdracht verwijderen",
+            "removeTitle": "De opdracht verwijderen?",
+            "removeDescription": "De opdracht “{title}” verdwijnt uit de klas. De problemen en de oplossingen van de leerlingen blijven ongewijzigd.",
+            "removeError": "De opdracht kon niet worden verwijderd. Probeer het opnieuw.",
+            "addTitle": "Nieuwe opdracht",
+            "set": "Probleemset",
+            "setPlaceholder": "Kies een set",
+            "setOption": "{title} ({count, plural, one {# probleem} other {# problemen}})",
+            "dueDay": "Inleverdatum",
+            "note": "Bericht aan leerlingen (optioneel)",
+            "notePlaceholder": "Bijvoorbeeld: begin met de eerste twee problemen",
+            "addHint": "De opdracht eindigt op de gekozen dag om 23:59, Roemeense tijd. Een probleem telt als opgelost bij 100 punten.",
+            "add": "Toewijzen",
+            "chooseSet": "Kies een probleemset.",
+            "dueInFuture": "Kies een inleverdatum in de toekomst.",
+            "conflict": "Deze set is al aan de klas toegewezen, of de klas heeft al 40 opdrachten, het maximum.",
+            "invalid": "De opdracht kon niet worden opgeslagen. Controleer de set en de inleverdatum; die mag maximaal een jaar in de toekomst liggen.",
+            "error": "De opdracht kon niet worden opgeslagen. Probeer het opnieuw.",
+            "noSets": "Er zijn momenteel geen openbare probleemsets.",
+            "allAssigned": "Alle probleemsets zijn al aan deze klas toegewezen.",
+            "ownProgress": "{solved} van {total} problemen opgelost",
+            "openSet": "Set openen",
+            "status": {
+                "DONE_ON_TIME": "Op tijd afgerond",
+                "DONE_LATE": "Te laat afgerond",
+                "IN_PROGRESS": "Bezig",
+                "NOT_STARTED": "Niet begonnen",
+                "OVERDUE": "Inleverdatum verstreken"
+            }
+        },
+        "leaderboard": {
+            "title": "Ranglijst van de klas",
+            "description": "Punten in seizoen {season} op openbare problemen, alleen tussen de leerlingen van deze klas.",
+            "caption": "Ranglijst van de klas in seizoen {season}",
+            "empty": "De ranglijst verschijnt zodra de eerste leerlingen lid zijn.",
+            "rank": "Rang",
+            "student": "Leerling",
+            "solved": "Opgelost",
+            "points": "Punten",
+            "you": "jij"
+        },
+        "settings": {
+            "title": "Klasinstellingen",
+            "name": "Naam van de klas",
+            "description": "Beschrijving (optioneel)",
+            "nameRequired": "Geef de klas een naam.",
+            "saved": "Opgeslagen.",
+            "error": "De wijzigingen konden niet worden opgeslagen. Probeer het opnieuw.",
+            "deleteTitle": "Klas verwijderen",
+            "deleteDescription": "De klas verdwijnt, samen met de lijst met leerlingen en de opdrachten. De accounts, oplossingen en punten van de leerlingen blijven ongewijzigd.",
+            "delete": "Klas verwijderen",
+            "deleteConfirmTitle": "De klas “{name}” verwijderen?",
+            "deleteConfirmDescription": "Dit kan niet ongedaan worden gemaakt. Leerlingen zien de klas en de opdrachten dan niet meer.",
+            "deleteError": "De klas kon niet worden verwijderd. Probeer het opnieuw."
+        },
+        "privacy": {
+            "title": "Wat je docent ziet",
+            "student": "{teacher} ziet je naam en gebruikersnaam, wanneer je actief was en hoeveel oplossingen je hebt ingediend, de openbare problemen die je hebt opgelost, je seizoenspunten, je voortgang op het ONIA-pad en je opdrachten. Je e-mailadres, de code van je oplossingen en alles uit lopende rondes blijven voor je docent onzichtbaar. Je kunt de klas op elk moment verlaten."
+        },
+        "leave": {
+            "button": "Klas verlaten",
+            "title": "De klas “{name}” verlaten?",
+            "description": "Je docent ziet je voortgang dan niet meer en de opdrachten van de klas verdwijnen uit je lijst. Je oplossingen en punten blijven ongewijzigd. Je kunt terugkomen via de deelnamelink.",
+            "error": "We konden je niet uit de klas halen. Probeer het opnieuw."
+        },
+        "join": {
+            "eyebrow": "Klassen",
+            "title": "Lid worden van een klas",
+            "description": "Je docent heeft je een link gestuurd. Hieronder zie je de klas en wat de docent kan volgen; daarna beslis je of je lid wordt.",
+            "loading": "Link controleren…",
+            "invitedTo": "Je bent uitgenodigd voor de klas",
+            "teacher": "Docent: {name}",
+            "students": "{count, plural, one {# leerling} other {# leerlingen}}",
+            "sees": {
+                "title": "Je docent ziet",
+                "name": "je naam en gebruikersnaam",
+                "activity": "wanneer je voor het laatst actief was en hoeveel oplossingen je in de afgelopen 7 en 30 dagen hebt ingediend",
+                "solved": "hoeveel openbare problemen je hebt opgelost en je seizoenspunten",
+                "path": "waar je bent op het ONIA-pad",
+                "assignments": "wat je van de opdrachten van de klas hebt opgelost, en of dat op tijd was"
+            },
+            "hidden": {
+                "title": "Je docent ziet niet",
+                "email": "je e-mailadres",
+                "code": "de code en bestanden van je oplossingen",
+                "rounds": "wat je doet in lopende rondes of privécompetities"
+            },
+            "join": "Lid worden van de klas",
+            "notNow": "Niet nu",
+            "leaveAnytime": "Je kunt de klas op elk moment verlaten via de pagina van de klas.",
+            "signInPrompt": "Log in om lid te worden van de klas. De link blijft geldig in dit tabblad.",
+            "signIn": "Inloggen",
+            "alreadyMember": "Je zit al in deze klas.",
+            "openClass": "Klas openen",
+            "ownClass": "Dit is je eigen klas: stuur de link naar je leerlingen.",
+            "openDashboard": "Dashboard van de klas openen",
+            "full": "De klas is vol: er zitten al 150 leerlingen in. Laat het je docent weten.",
+            "profileNeeded": "Vul eerst je profiel op het platform aan en open de link daarna opnieuw.",
+            "error": "We konden je niet aan de klas toevoegen. Probeer het opnieuw.",
+            "toMyClasses": "Mijn klassen",
+            "missing": {
+                "title": "De deelnamelink ontbreekt",
+                "description": "Open de link precies zoals je docent hem heeft gestuurd. Heb je hem met de hand overgenomen, controleer dan of hij volledig is."
+            },
+            "invalid": {
+                "title": "Deze link is niet meer geldig",
+                "description": "Je docent heeft deze link gesloten of vervangen. Vraag je docent om de nieuwe link."
+            },
+            "failed": {
+                "title": "We konden de link niet controleren",
+                "description": "Controleer je internetverbinding en open de link opnieuw."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Theorie",
+        "title": "Theorietrainer",
+        "description": "Korte vragen over de onderwerpen die de IOAI-syllabus voor theorie vraagt, elk met uitleg. Vijf per dag is genoeg om ze vers in het geheugen te houden.",
+        "backToTrainer": "Theorietrainer",
+        "backHome": "Startpagina",
+        "topicsTitle": "De IOAI-syllabus per onderwerp",
+        "topicsDescription": "Hoe je ervoor staat per onderwerp, op basis van je laatste antwoord op elke vraag.",
+        "syllabus": "Officiële IOAI-syllabus (PDF)",
+        "syllabusIntro": "De vragen volgen de onderwerpen die in de syllabus van de Internationale Olympiade in Kunstmatige Intelligentie zijn gemarkeerd als “Theorie” of “Beide”.",
+        "opensInNewTab": "(wordt geopend in een nieuw tabblad)",
+        "answeredOf": "{answered} van {total} vragen",
+        "correctOf": "{correct} van {answered} goed",
+        "notAnswered": "Nog niets",
+        "points": "{count, plural, one {# punt} other {# punten}}",
+        "signedOut": {
+            "title": "Log in om te oefenen",
+            "description": "Het platform onthoudt je antwoorden, laat je fouten terugkomen en telt je dagen op rij.",
+            "signIn": "Inloggen"
+        },
+        "how": {
+            "title": "Zo werkt het",
+            "daily": {
+                "title": "Dagelijkse quiz",
+                "description": "Elke dag vijf nieuwe vragen uit verschillende onderdelen van de syllabus. Na elk antwoord zie je de uitleg."
+            },
+            "review": {
+                "title": "Je fouten",
+                "description": "Vragen die je fout had, komen terug totdat je ze goed hebt, zodat je precies herhaalt wat je nog niet weet."
+            },
+            "simulation": {
+                "title": "Simulatie",
+                "description": "15 vragen in 45 minuten, uit alle vijf onderdelen. De juiste antwoorden zie je aan het einde, net als bij een echt examen."
+            }
+        },
+        "soon": {
+            "title": "De theorietrainer gaat binnenkort open",
+            "description": "Het ONIA-team controleert nu de vragen. Kom over een paar dagen terug."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klassieke machine learning",
+            "NEURAL_NETWORKS": "Neurale netwerken en deep learning",
+            "COMPUTER_VISION": "Computervisie",
+            "NLP_AUDIO": "Taalverwerking en audio",
+            "REINFORCEMENT_LEARNING": "Reinforcement learning"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Lineaire regressie",
+            "LOGISTIC_REGRESSION": "Logistische regressie",
+            "REGULARIZATION": "L1- en L2-regularisatie",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Beslissingsbomen",
+            "SVM": "SVM",
+            "KMEANS": "K-means",
+            "PCA": "PCA",
+            "EVALUATION_METRICS": "Evaluatiemetrieken",
+            "UNDERFITTING_OVERFITTING": "Underfitting en overfitting",
+            "CONFUSION_MATRIX_ROC": "Verwarringsmatrix en ROC-curve",
+            "PERCEPTRON": "Perceptron",
+            "GRADIENT_DESCENT": "Gradiëntafdaling",
+            "BACKPROPAGATION": "Backpropagation",
+            "ACTIVATION_FUNCTIONS": "Activatiefuncties",
+            "LOSS_FUNCTIONS": "Verliesfuncties",
+            "MLP": "MLP",
+            "EMBEDDINGS": "Embeddings",
+            "POOLING": "Pooling",
+            "ATTENTION": "Het aandachtsmechanisme",
+            "TRANSFORMERS": "Transformers",
+            "SGD_MINIBATCH": "SGD en minibatches",
+            "CONVOLUTIONAL_LAYERS": "Convolutionele lagen",
+            "PRETRAINED_TEXT_ENCODERS": "Voorgetrainde tekstencoders",
+            "LANGUAGE_MODELING": "Taalmodellering",
+            "AGENT_ENVIRONMENT_LOOP": "De lus tussen agent en omgeving",
+            "POLICIES_RETURNS_DISCOUNT": "Beleid, opbrengst en discontering",
+            "VALUE_FUNCTIONS": "De waardefuncties V en Q"
+        },
+        "kinds": {
+            "DAILY": "Dagelijkse quiz",
+            "REVIEW": "Herhaling van fouten",
+            "SIMULATION": "Theoriesimulatie"
+        },
+        "daily": {
+            "eyebrow": "Dagelijkse quiz",
+            "title": "{total} vragen voor vandaag",
+            "resumeTitle": "Je hebt {answered} van de {total} beantwoord",
+            "doneTitle": "Klaar voor vandaag: {correct} van {total} goed",
+            "description": "Het duurt ongeveer vijf minuten. Na elk antwoord zie je de uitleg.",
+            "doneDescription": "Morgen wachten er vijf nieuwe vragen op je. Tot die tijd kun je je fouten doornemen.",
+            "start": "Start de quiz",
+            "resume": "Ga verder met de quiz",
+            "review": "Antwoorden van vandaag bekijken"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Nog geen dagen op rij} one {Eén dag op rij} other {# dagen op rij}}",
+            "keep": "Doe de quiz van vandaag om je reeks te behouden.",
+            "longest": "Je langste reeks: {count, plural, one {één dag} other {# dagen}}.",
+            "best": "Dit is je langste reeks.",
+            "none": "Je reeks begint met de eerste quiz die je afrondt."
+        },
+        "mistakes": {
+            "title": "Je fouten",
+            "description": "{count, plural, one {Eén vraag waarop je laatste antwoord fout was.} other {# vragen waarop je laatste antwoord fout was.}} Je neemt ze door in groepjes van vijf.",
+            "none": "Geen fouten om door te nemen. Vragen die je fout beantwoordt, verschijnen hier.",
+            "start": "Neem je fouten door"
+        },
+        "simulation": {
+            "title": "Theoriesimulatie",
+            "description": "{questions} vragen in {minutes} minuten, uit alle onderdelen van de syllabus. De juiste antwoorden zie je aan het einde.",
+            "unavailable": "Simulaties gaan open zodra er minstens {questions} vragen zijn gepubliceerd.",
+            "start": "Start een simulatie",
+            "resume": "Ga verder met de simulatie",
+            "recent": "Laatste simulaties",
+            "score": "{score} van {max} punten",
+            "timeLeft": "Resterende tijd",
+            "answered": "{answered}/{total} beantwoord",
+            "handIn": "Inleveren",
+            "handInTitle": "Je werk inleveren?",
+            "handInDescription": "Je hebt alle vragen beantwoord. Na het inleveren kun je je antwoorden niet meer wijzigen.",
+            "handInUnanswered": "{count, plural, one {Eén vraag heeft geen antwoord} other {# vragen hebben geen antwoord}}. Na het inleveren kun je je antwoorden niet meer wijzigen.",
+            "navigator": "De vragen van de simulatie",
+            "questionAnswered": "Vraag {number}, beantwoord",
+            "questionOpen": "Vraag {number}, niet beantwoord",
+            "previous": "Terug",
+            "next": "Volgende",
+            "saving": "Opslaan…",
+            "saved": "Antwoord opgeslagen. Je kunt het wijzigen totdat je inlevert.",
+            "minutesLeft": "{minutes, plural, one {Nog één minuut} other {Nog # minuten}}.",
+            "rules": "Antwoorden worden opgeslagen zodra je ze kiest en kunnen worden gewijzigd totdat je inlevert. De klok loopt door als je de pagina sluit, en aan het einde wordt je werk automatisch ingeleverd."
+        },
+        "player": {
+            "progress": "De vragen van deze sessie",
+            "questionOf": "Vraag {number} van {total}",
+            "step": {
+                "current": "Vraag {number}, bezig",
+                "upcoming": "Vraag {number}, nog te komen",
+                "correct": "Vraag {number}, goed antwoord",
+                "wrong": "Vraag {number}, fout antwoord"
+            },
+            "pick": "Kies een optie.",
+            "final": "Het antwoord kan niet meer worden gewijzigd nadat je het hebt gecontroleerd.",
+            "check": "Controleren",
+            "correct": "Goed!",
+            "wrong": "Fout. Het juiste antwoord is optie {letter}.",
+            "next": "Volgende vraag",
+            "seeResults": "Resultaat bekijken"
+        },
+        "question": {
+            "optionLetter": "Optie {letter}:",
+            "explanation": "Uitleg",
+            "correctAnswer": "Het juiste antwoord",
+            "yourAnswerCorrect": "Jouw antwoord, goed",
+            "yourAnswerWrong": "Jouw antwoord, fout"
+        },
+        "results": {
+            "title": "{correct} van {total} goed",
+            "points": "{score} van {max} punten",
+            "time": "{minutes, plural, one {ingeleverd na één minuut} other {ingeleverd na # minuten}}",
+            "perfect": "Geen foute antwoorden. Goed gedaan!",
+            "mistakesHint": "De vragen die je fout had, staan nu onder “Je fouten”: je kunt ze doornemen vanuit de trainer.",
+            "reviewHint": "Vragen die je opnieuw fout had, blijven onder “Je fouten” staan.",
+            "skippedHint": "Vragen zonder antwoord komen niet onder “Je fouten”. Je kunt ze opnieuw tegenkomen in dagelijkse quizzen en andere simulaties.",
+            "back": "Terug naar de trainer",
+            "reviewTitle": "De vragen, een voor een",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Goed antwoord",
+                "wrong": "Fout antwoord",
+                "skipped": "Geen antwoord"
+            }
+        },
+        "errors": {
+            "load": "We konden de theorietrainer niet laden.",
+            "session": "We konden deze sessie niet laden.",
+            "start": "De sessie kon niet worden gestart. Probeer het opnieuw.",
+            "notEnough": "Er zijn hiervoor momenteel niet genoeg gepubliceerde vragen.",
+            "answer": "Het antwoord kon niet worden opgeslagen. Controleer je internetverbinding en probeer het opnieuw.",
+            "finish": "Je werk kon niet worden ingeleverd. Probeer het opnieuw.",
+            "closed": "De theorietrainer is gesloten totdat de ronde in competitiemodus is afgelopen. Hij komt terug zodra de ronde voorbij is."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "De lessen die je bij Academia AI hebt afgerond. Alleen jij ziet ze. Ze leveren geen XP op en tellen niet mee voor ranglijsten.",
+        "unavailable": "Je voortgang bij Academia AI kan momenteel niet worden gelezen. Probeer het later opnieuw.",
+        "empty": "Je hebt nog geen les bij Academia AI afgerond. De lessen leggen de ideeën achter de problemen hier uit.",
+        "lessons": "Afgeronde lessen",
+        "coursesFinished": "Afgeronde cursussen",
+        "lastLesson": "Laatste les",
+        "courseProgress": "{done} van {total} lessen",
+        "courseFinished": "{total, plural, one {één les, cursus afgerond} other {# lessen, cursus afgerond}}",
+        "titlesUnavailable": "De lijst met cursussen kan momenteel niet bij Academia AI worden opgehaald. Het aantal lessen hierboven is wel actueel.",
+        "continue": "Ga verder bij Academia AI",
+        "start": "Begin bij Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Laatste stap",
+        "title": "Rond je profiel af",
+        "description": "Kies een herkenbare openbare naam. Je gebruikt die in ranglijsten, competities en gesprekken.",
+        "step": "Stap 01 / 01",
+        "panelTitle": "Je identiteit op het platform",
+        "panelDescription": "Met een duidelijke naam is je voortgang makkelijk te volgen en je profiel makkelijk te delen.",
+        "benefitOne": "Een profieladres dat makkelijk te onthouden is",
+        "benefitTwo": "Eén identiteit in elke competitie",
+        "fieldTitle": "Kies je openbare naam",
+        "fieldDescription": "Je kunt hem controleren voordat je verdergaat.",
+        "username": "Gebruikersnaam",
+        "placeholder": "voorbeeld-gebruiker",
+        "hint": "3–20 tekens: kleine letters, cijfers en koppeltekens.",
+        "suggestion": "Aanbevolen versie",
+        "useSuggestion": "{username} gebruiken",
+        "validation": "Kies een gebruikersnaam van 3–20 tekens met alleen kleine letters, cijfers en koppeltekens.",
+        "taken": "Deze gebruikersnaam is al in gebruik. Probeer een andere.",
+        "saveError": "Je profiel kon niet worden bevestigd. Controleer je verbinding en probeer het opnieuw.",
+        "submit": "Profiel bevestigen"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Privacybeleid",
+            "description": "Hoe we je gegevens verzamelen, gebruiken en beschermen op het platform van de Nationale Olympiade Kunstmatige Intelligentie.",
+            "eyebrow": "Je gegevens"
+        },
+        "terms": {
+            "title": "Algemene voorwaarden",
+            "description": "De duidelijke regels die het platform eerlijk, veilig en nuttig houden voor de hele community.",
+            "eyebrow": "Platformregels"
+        },
+        "englishNotice": "Dit juridische document is momenteel in het Engels beschikbaar. Voor uitleg of een toegankelijke versie kun je contact opnemen via <email>contact@olimpiada-ai.ro</email>."
     }
 }

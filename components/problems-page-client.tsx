@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
+import { ArrowDownUp, ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/routing';
@@ -17,8 +17,24 @@ import {
 } from '@/components/problem-filter-panel';
 import { ActiveFilters } from '@/components/active-filters';
 import { ProblemsEmptyState } from '@/components/problems-empty-state';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 import { useProblemFilters, type Difficulty } from '@/hooks/use-problem-filters';
-import type { Problem, CompetitionFilterOption } from '@/lib/types';
+import { parseProblemSort } from '@/lib/problem-catalog';
+import { skillTagSlug, type SkillTag } from '@/lib/skill-tags';
+import {
+    PROBLEM_SORTS,
+    type CompetitionFilterOption,
+    type Problem,
+    type ProblemFilterType,
+    type ProblemSort,
+    type ProblemSource,
+} from '@/lib/types';
 
 export type ProblemsPageClientProps = {
     initialProblems: Problem[];
@@ -31,6 +47,11 @@ export type ProblemsPageClientProps = {
     difficultyCounts: Record<Difficulty, number>;
     categoryCounts: Record<number, number>;
     competitionCounts: Record<number, number>;
+    sourceCounts?: Partial<Record<ProblemSource, number>>;
+    /** Public problems per skill tag (task T-28). */
+    skillTagCounts?: Partial<Record<SkillTag, number>>;
+    /** The order the backend used; without one chosen in the URL it depends on the student. */
+    appliedSort?: ProblemSort | null;
     isLoading?: boolean;
     isCategoriesLoading?: boolean;
     isCompetitionsLoading?: boolean;
@@ -48,6 +69,9 @@ export function ProblemsPageClient({
     difficultyCounts,
     categoryCounts,
     competitionCounts,
+    sourceCounts = {},
+    skillTagCounts = {},
+    appliedSort = null,
     isLoading = false,
     isCategoriesLoading = false,
     isCompetitionsLoading = false,
@@ -59,16 +83,22 @@ export function ProblemsPageClient({
 
     const {
         filters,
+        sort,
         setSearch,
         toggleDifficulty,
         toggleCategory,
         toggleCompetition,
-        setAttemptedStatus,
+        toggleSource,
+        toggleTag,
+        setStatus,
+        setSort,
         clearFilters,
         removeFilter,
         hasActiveFilters,
         isPending,
     } = useProblemFilters();
+    const shownSort = sort ?? appliedSort ?? 'newest';
+    const sortLabelId = React.useId();
 
     const [searchInput, setSearchInput] = React.useState(filters.search);
     const debounceRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -91,10 +121,7 @@ export function ProblemsPageClient({
     }, [clearFilters]);
 
     const handleRemoveFilter = React.useCallback(
-        (
-            type: 'search' | 'difficulty' | 'category' | 'competition' | 'attemptedStatus',
-            value?: string | number,
-        ) => {
+        (type: ProblemFilterType, value?: string | number) => {
             if (type === 'search') {
                 setSearchInput('');
                 clearTimeout(debounceRef.current);
@@ -127,8 +154,13 @@ export function ProblemsPageClient({
         filters.difficulty.forEach((difficulty) => params.append('difficulty', difficulty));
         filters.categoryIds.forEach((id) => params.append('categoryIds', id.toString()));
         filters.competitionIds.forEach((id) => params.append('competitionIds', id.toString()));
-        if (filters.attemptedStatus) {
-            params.set('attemptedStatus', filters.attemptedStatus);
+        filters.sources.forEach((source) => params.append('source', source));
+        filters.tags.forEach((tag) => params.append('tag', skillTagSlug(tag)));
+        if (filters.status) {
+            params.set('status', filters.status);
+        }
+        if (sort) {
+            params.set('sort', sort);
         }
 
         return params.toString();
@@ -141,11 +173,15 @@ export function ProblemsPageClient({
         difficultyCounts,
         categoryCounts,
         competitionCounts,
+        sourceCounts,
+        skillTagCounts,
         onSearchChange: setSearch,
         onDifficultyToggle: toggleDifficulty,
         onCategoryToggle: toggleCategory,
         onCompetitionToggle: toggleCompetition,
-        onAttemptedStatusChange: setAttemptedStatus,
+        onSourceToggle: toggleSource,
+        onTagToggle: toggleTag,
+        onStatusChange: setStatus,
         onClearAll: handleClearFilters,
         isLoading,
         isCategoriesLoading,
@@ -187,12 +223,39 @@ export function ProblemsPageClient({
                         >
                             {tFilters('resultsCount', { count: totalElements })}
                         </p>
-                        {isPending && (
-                            <span className="flex items-center gap-2 text-xs font-semibold text-[var(--platform-violet)]">
-                                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                                {tFilters('applyingFilters')}
+                        <div className="flex flex-wrap items-center gap-3">
+                            {isPending && (
+                                <span className="flex items-center gap-2 text-xs font-semibold text-[var(--platform-violet)]">
+                                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                                    {tFilters('applyingFilters')}
+                                </span>
+                            )}
+                            <span
+                                id={sortLabelId}
+                                className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]"
+                            >
+                                <ArrowDownUp className="h-3.5 w-3.5" aria-hidden="true" />
+                                {tFilters('sort')}
                             </span>
-                        )}
+                            <Select
+                                value={shownSort}
+                                onValueChange={(value) => setSort(parseProblemSort(value))}
+                            >
+                                <SelectTrigger
+                                    aria-labelledby={sortLabelId}
+                                    className="h-11 w-auto min-w-[12rem] rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-sm font-semibold text-[var(--platform-ink)] focus:ring-[var(--platform-violet)]"
+                                >
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {PROBLEM_SORTS.map((option) => (
+                                        <SelectItem key={option} value={option}>
+                                            {tFilters(`sortOptions.${option}`)}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
                     </div>
 
                     <ActiveFilters

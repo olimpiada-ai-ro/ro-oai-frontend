@@ -2,29 +2,44 @@
 
 import { useCallback, useMemo, useTransition } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
-import type { Difficulty, ProblemFilters, AttemptedStatus } from '@/lib/types';
+import {
+    parseProblemSort,
+    parseProblemSources,
+    parseProblemStatusFilter,
+} from '@/lib/problem-catalog';
+import { parseSkillTags, skillTagSlug, type SkillTag } from '@/lib/skill-tags';
+import type {
+    Difficulty,
+    ProblemFilters,
+    ProblemFilterType,
+    ProblemSort,
+    ProblemSource,
+    ProblemStatusFilter,
+} from '@/lib/types';
 
 // Re-export types for backward compatibility
-export type { Difficulty, ProblemFilters, AttemptedStatus } from '@/lib/types';
+export type { Difficulty, ProblemFilters, ProblemStatusFilter } from '@/lib/types';
 
 /**
  * Return type for the useProblemFilters hook
  */
 export type UseProblemFiltersReturn = {
     filters: ProblemFilters;
+    /** The order chosen in the URL; null leaves it to the backend's default. */
+    sort: ProblemSort | null;
     setSearch: (search: string) => void;
     toggleDifficulty: (difficulty: Difficulty) => void;
     toggleCategory: (categoryId: number) => void;
     toggleCompetition: (competitionId: number) => void;
-    setAttemptedStatus: (status: AttemptedStatus) => void;
+    toggleSource: (source: ProblemSource) => void;
+    toggleTag: (tag: SkillTag) => void;
+    setStatus: (status: ProblemStatusFilter) => void;
+    setSort: (sort: ProblemSort | null) => void;
     setDifficulties: (difficulties: Difficulty[]) => void;
     setCategoryIds: (categoryIds: number[]) => void;
     setCompetitionIds: (competitionIds: number[]) => void;
     clearFilters: () => void;
-    removeFilter: (
-        type: 'search' | 'difficulty' | 'category' | 'competition' | 'attemptedStatus',
-        value?: string | number,
-    ) => void;
+    removeFilter: (type: ProblemFilterType, value?: string | number) => void;
     hasActiveFilters: boolean;
     activeFilterCount: number;
     isPending: boolean;
@@ -38,16 +53,20 @@ export const DEFAULT_FILTERS: ProblemFilters = {
     difficulty: [],
     categoryIds: [],
     competitionIds: [],
-    attemptedStatus: null,
+    sources: [],
+    tags: [],
+    status: null,
 };
 
 /**
  * Hook for managing problem filter state with URL synchronization.
  *
  * Features:
- * - Manages filter state (search, difficulty[], categoryIds[], competitionIds[], attemptedStatus)
+ * - Manages filter state (search, difficulty[], categoryIds[], competitionIds[], sources[], tags[],
+ *   status)
+ *   and the catalog order (sort)
  * - Provides setters for each filter type
- * - Implements clearFilters and removeFilter functions
+ * - Implements clearFilters and removeFilter functions; neither changes the chosen order
  * - Syncs state with URL query parameters for shareable links
  *
  * @returns Filter state and manipulation functions
@@ -80,19 +99,18 @@ export function useProblemFilters(): UseProblemFiltersReturn {
             .map((id) => parseInt(id, 10))
             .filter((id) => !isNaN(id) && id > 0);
 
-        // Parse attemptedStatus from URL
-        const attemptedStatusParam = searchParams.get('attemptedStatus');
-        const attemptedStatus: AttemptedStatus =
-            attemptedStatusParam === 'attempted' || attemptedStatusParam === 'unattempted'
-                ? attemptedStatusParam
-                : null;
+        const sources = parseProblemSources(searchParams.getAll('source'));
+        const tags = parseSkillTags(searchParams.getAll('tag'));
+        const status = parseProblemStatusFilter(searchParams.get('status'));
 
-        return { search, difficulty, categoryIds, competitionIds, attemptedStatus };
+        return { search, difficulty, categoryIds, competitionIds, sources, tags, status };
     }, [searchParams]);
 
-    // Update URL with new filter state
+    const sort = useMemo(() => parseProblemSort(searchParams.get('sort')), [searchParams]);
+
+    // Update URL with new filter state and order
     const updateUrl = useCallback(
-        (newFilters: ProblemFilters) => {
+        (newFilters: ProblemFilters, newSort: ProblemSort | null = sort) => {
             const params = new URLSearchParams();
 
             // Add search parameter if not empty
@@ -115,9 +133,20 @@ export function useProblemFilters(): UseProblemFiltersReturn {
                 params.append('competitionIds', id.toString());
             });
 
-            // Add attemptedStatus parameter if set
-            if (newFilters.attemptedStatus) {
-                params.set('attemptedStatus', newFilters.attemptedStatus);
+            newFilters.sources.forEach((source) => {
+                params.append('source', source);
+            });
+
+            newFilters.tags.forEach((tag) => {
+                params.append('tag', skillTagSlug(tag));
+            });
+
+            if (newFilters.status) {
+                params.set('status', newFilters.status);
+            }
+
+            if (newSort) {
+                params.set('sort', newSort);
             }
 
             // Reset to page 0 when filters change
@@ -130,7 +159,7 @@ export function useProblemFilters(): UseProblemFiltersReturn {
                 router.replace(newUrl, { scroll: false });
             });
         },
-        [pathname, router],
+        [pathname, router, sort],
     );
 
     // Set search term
@@ -174,10 +203,40 @@ export function useProblemFilters(): UseProblemFiltersReturn {
         [filters, updateUrl],
     );
 
-    // Set attempted status filter
-    const setAttemptedStatus = useCallback(
-        (status: AttemptedStatus) => {
-            updateUrl({ ...filters, attemptedStatus: status });
+    // Toggle a source filter on/off
+    const toggleSource = useCallback(
+        (source: ProblemSource) => {
+            const newSources = filters.sources.includes(source)
+                ? filters.sources.filter((s) => s !== source)
+                : [...filters.sources, source];
+            updateUrl({ ...filters, sources: newSources });
+        },
+        [filters, updateUrl],
+    );
+
+    // Toggle a skill tag on/off (task T-28); the URL keeps them in the taxonomy's order
+    const toggleTag = useCallback(
+        (tag: SkillTag) => {
+            const chosen = filters.tags.includes(tag)
+                ? filters.tags.filter((t) => t !== tag)
+                : [...filters.tags, tag];
+            updateUrl({ ...filters, tags: parseSkillTags(chosen) });
+        },
+        [filters, updateUrl],
+    );
+
+    // Set the status filter
+    const setStatus = useCallback(
+        (status: ProblemStatusFilter) => {
+            updateUrl({ ...filters, status });
+        },
+        [filters, updateUrl],
+    );
+
+    // Set the order; filters stay as they are
+    const setSort = useCallback(
+        (newSort: ProblemSort | null) => {
+            updateUrl(filters, newSort);
         },
         [filters, updateUrl],
     );
@@ -213,10 +272,7 @@ export function useProblemFilters(): UseProblemFiltersReturn {
 
     // Remove a specific filter
     const removeFilter = useCallback(
-        (
-            type: 'search' | 'difficulty' | 'category' | 'competition' | 'attemptedStatus',
-            value?: string | number,
-        ) => {
+        (type: ProblemFilterType, value?: string | number) => {
             switch (type) {
                 case 'search':
                     updateUrl({ ...filters, search: '' });
@@ -241,8 +297,24 @@ export function useProblemFilters(): UseProblemFiltersReturn {
                         updateUrl({ ...filters, competitionIds: newCompetitionIds });
                     }
                     break;
-                case 'attemptedStatus':
-                    updateUrl({ ...filters, attemptedStatus: null });
+                case 'source':
+                    if (typeof value === 'string') {
+                        updateUrl({
+                            ...filters,
+                            sources: filters.sources.filter((source) => source !== value),
+                        });
+                    }
+                    break;
+                case 'tag':
+                    if (typeof value === 'string') {
+                        updateUrl({
+                            ...filters,
+                            tags: filters.tags.filter((tag) => tag !== value),
+                        });
+                    }
+                    break;
+                case 'status':
+                    updateUrl({ ...filters, status: null });
                     break;
             }
         },
@@ -256,7 +328,9 @@ export function useProblemFilters(): UseProblemFiltersReturn {
             filters.difficulty.length > 0 ||
             filters.categoryIds.length > 0 ||
             filters.competitionIds.length > 0 ||
-            filters.attemptedStatus !== null,
+            filters.sources.length > 0 ||
+            filters.tags.length > 0 ||
+            filters.status !== null,
         [filters],
     );
 
@@ -267,17 +341,23 @@ export function useProblemFilters(): UseProblemFiltersReturn {
         count += filters.difficulty.length;
         count += filters.categoryIds.length;
         count += filters.competitionIds.length;
-        if (filters.attemptedStatus) count += 1;
+        count += filters.sources.length;
+        count += filters.tags.length;
+        if (filters.status) count += 1;
         return count;
     }, [filters]);
 
     return {
         filters,
+        sort,
         setSearch,
         toggleDifficulty,
         toggleCategory,
         toggleCompetition,
-        setAttemptedStatus,
+        toggleSource,
+        toggleTag,
+        setStatus,
+        setSort,
         setDifficulties,
         setCategoryIds,
         setCompetitionIds,

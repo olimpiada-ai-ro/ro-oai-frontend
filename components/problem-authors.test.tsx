@@ -64,4 +64,52 @@ describe('ProblemAuthors', () => {
         expect(screen.getByText('IOAI 2026 Champion')).toBeInTheDocument();
         expect(screen.queryByText('Legacy Author')).not.toBeInTheDocument();
     });
+
+    it('never renders an email as an author name or puts one in a profile link', () => {
+        const { container } = render(
+            <ProblemAuthors
+                label="Autor"
+                problem={{
+                    author: 'ana.pop@example.com Pop',
+                    authors: [
+                        {
+                            userId: 'user-1',
+                            username: 'ana.pop@example.com',
+                            firstName: 'ana.pop@example.com',
+                            lastName: 'MLCompete',
+                            displayName: 'ana.pop@example.com MLCompete',
+                        },
+                        {
+                            userId: 'user-2',
+                            username: 'ion-ionescu',
+                            firstName: 'ion@example.com',
+                            lastName: 'Ionescu',
+                            displayName: 'ion@example.com Ionescu',
+                        },
+                    ],
+                }}
+            />,
+        );
+
+        expect(container.textContent).not.toContain('@');
+        expect(screen.getByRole('link', { name: 'Participant' })).toHaveAttribute(
+            'href',
+            '/profile/user-1',
+        );
+        expect(screen.getByRole('link', { name: 'ion-ionescu' })).toHaveAttribute(
+            'href',
+            '/profile/ion-ionescu',
+        );
+    });
+
+    it('drops emails from a legacy one-line author', () => {
+        const { container } = render(
+            <ProblemAuthors
+                label="Autor"
+                problem={{ author: 'Ana Pop <ana.pop@example.com>', authors: [] }}
+            />,
+        );
+
+        expect(container.textContent).toBe('Autor:Ana Pop');
+    });
 });

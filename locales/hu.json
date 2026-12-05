@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Kapcsolattartási cím megerősítése",
+        "verifying": "A cím megerősítése...",
+        "success": "A cím megerősítve. Mostantól megjelenik {username} profilján.",
+        "successNoUser": "A cím megerősítve. Mostantól megjelenik a profilon.",
+        "expired": "Ez a megerősítő link lejárt. A fiók tulajdonosa a beállításaiban újat küldhet.",
+        "invalid": "Ez a megerősítő link érvénytelen, vagy már felhasználták.",
+        "missingToken": "A linkből hiányzik a megerősítő kód.",
+        "error": "Valami hiba történt. Próbálja újra később.",
+        "goToSettings": "Ugrás a beállításokhoz",
+        "goHome": "Ugrás a főoldalra"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Gépi tanulási versenyek platformja",
-            "description": "Értékeld gépi tanulási modelljeidet és versenyezz másokkal izgalmas kihívásokban. Csatlakozz adattudósok és ML rajongók közösségéhez.",
-            "keywords": "gépi tanulás, ML verseny, adattudomány, AI kihívások, modell értékelés"
+            "title": "Felkészülés az ONIA 2027-re | MLCompete MI-olimpiai platform",
+            "description": "Készüljön fel a romániai Országos Mesterséges Intelligencia Olimpiára (ONIA) valódi, automatikusan értékelt gépi tanulási feladatokon. Ingyenesen használható.",
+            "keywords": "ONIA, MI-olimpia, romániai olimpia, olimpiai felkészülés, gépi tanulás, ML-feladatok, MI diákoknak"
         },
         "problems": {
             "title": "Feladatok - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Eredmények - MLCompete",
             "description": "Szerezz eredményeket feladatok megoldásával és versenyezéssel. Mutasd be eredményeidet és kövesd fejlődésedet."
+        },
+        "path": {
+            "title": "ONIA-útvonal – hétről hétre felkészülés az MI-olimpiára",
+            "description": "Készüljön fel az ONIA-ra heti modulokban: Academia AI-leckék, versenyfeladatok és korábbi fordulók szimulációi. Előrehaladását elmentjük."
+        },
+        "theory": {
+            "title": "MI-elméleti gyakorló – napi kvíz | MLCompete",
+            "description": "Elméleti kérdések az IOAI tanterve alapján: napi ötkérdéses kvíz, a hibák átismétlése és időre szóló szimulációk, mindegyik magyarázattal."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Ön",
         "selected": "kiválasztva",
         "none": "nincs",
+        "latexCopied": "Képlet kimásolva",
+        "clickToCopyFormula": "Kattintson a képlet másolásához",
         "copyCode": "Kód másolása",
-        "codeCopied": "Kód másolva"
+        "codeCopied": "Kód másolva",
+        "skipToContent": "Ugrás a fő tartalomra",
+        "loadingMoreItems": "Továbbiak betöltése..."
     },
     "navigation": {
         "problems": "Feladatok",
@@ -54,16 +78,22 @@
         "institutions": "Intézmények",
         "counties": "Megyék",
         "leaderboard": "Ranglista",
+        "articles": "Cikkek",
+        "myWriting": "Cikkeim",
+        "myProblemProposals": "Feladatjavaslataim",
+        "myCompetitions": "Szervezett versenyeim",
         "achievements": "Eredmények",
-        "roadmap": "Tanulási útvonal",
+        "roadmap": "ONIA-útvonal",
         "profile": "Profil",
         "settings": "Beállítások",
         "myQuestions": "Kérdéseim",
         "myRecentSubmissions": "Legutóbbi beadásaim",
         "logout": "Kijelentkezés",
         "login": "Bejelentkezés",
-        "articles": "Cikkek",
-        "myWriting": "Cikkeim"
+        "learn": "Tanulás",
+        "createAccount": "Fiók létrehozása",
+        "theory": "Elmélet",
+        "myClasses": "Osztályaim"
     },
     "articles": {
         "metaTitle": "Cikkek és feladatmegoldások - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Legfrissebb a közösségtől",
             "title": "Tanuljon mások gondolkodásából",
             "description": "Új hely a szigorú magyarázatoknak, az újrafelhasználható technikáknak és a szerkesztőségnek, amelyek a nehéz problémákat megközelíthetővé teszik.",
-            "viewAll": "Fedezze fel az összes cikket"
+            "viewAll": "Fedezze fel az összes cikket",
+            "emptyTitle": "Az első hasznos magyarázat Önnel kezdődhet",
+            "emptyDescription": "Osszon meg egy bevált technikát, bontson ki egy nehéz feladatot, vagy írja le azt a tanulságot, amelyre bárcsak korábban rátalált volna.",
+            "contributeEyebrow": "A közösség építi",
+            "contributeTitle": "Talált egy hasznos megközelítést? Ossza meg.",
+            "contributeDescription": "Tegyen közzé egy cikket vagy feladatmegoldást, vagy alakítson egy jó gépi tanulási ötletet teljes kihívássá a többi résztvevő számára.",
+            "writeArticle": "Cikk vagy feladatmegoldás írása",
+            "reviewNote": "A cikkek és a feladatjavaslatok csak felülvizsgálat után jelennek meg."
         },
         "pagination": {
             "label": "Cikkoldalak",
@@ -104,12 +141,75 @@
             "description": "A cikkek átmenetileg nem érhetők el. Kérjük, próbálja újra egy pillanat múlva.",
             "retry": "Próbálja újra"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Az Ön által készített feladatokhoz",
+            "title": "Alakítsa feladatait maradandó magyarázatokká",
+            "description": "Nézze meg, mely közzétett feladataihoz hiányzik még a feladatmegoldás, és térjen vissza a közösséggel már megosztott magyarázatokhoz.",
+            "total": "{count, plural, one {# közzétett feladat} other {# közzétett feladat}}",
+            "loading": "Közzétett feladatainak betöltése",
+            "without": {
+                "title": "Feladatmegoldásra vár",
+                "description": "Ezekhez a feladatokhoz még nincs közzétett feladatmegoldás.",
+                "count": "{count, plural, one {# feladat feladatmegoldás nélkül} other {# feladat feladatmegoldás nélkül}}",
+                "empty": "Minden Önnek tulajdonított közzétett feladathoz van már feladatmegoldás."
+            },
+            "with": {
+                "title": "Feladatmegoldás közzétéve",
+                "description": "Azok a feladatai, amelyekhez már van legalább egy közzétett feladatmegoldás.",
+                "count": "{count, plural, one {# feladat feladatmegoldással} other {# feladat feladatmegoldással}}",
+                "empty": "Első közzétett feladatmegoldása itt fog megjelenni."
+            },
+            "writeEditorial": "Feladatmegoldás írása",
+            "writeFor": "Feladatmegoldás írása ehhez: {title}",
+            "openProblem": "Feladat megnyitása: {title}",
+            "showAll": "Összes ({count}) megjelenítése",
+            "showLess": "Kevesebb megjelenítése",
+            "empty": {
+                "title": "Még nincs Önnek tulajdonított közzétett feladat",
+                "description": "Ha egy közzétett feladat az Ön platformfiókját tünteti fel szerzőként, automatikusan itt jelenik meg."
+            },
+            "error": {
+                "title": "Feladatait nem sikerült betölteni",
+                "description": "Ez a személyre szabott rész átmenetileg nem érhető el. A cikkgyűjtemény lent továbbra is elérhető.",
+                "retry": "Próbálja újra"
+            }
+        },
         "detail": {
             "errorTitle": "Ezt a cikket nem sikerült betölteni",
             "errorDescription": "A cikk átmenetileg nem érhető el. Kérjük, próbálja újra.",
             "backToArticles": "Minden cikk",
             "relatedProblem": "Alkalmazza a gyakorlatba",
-            "viewProblem": "Probléma megnyitása"
+            "problemAuthor": "A feladat szerzője",
+            "problemAuthors": "A feladatot készítette: {names}",
+            "viewProblem": "Probléma megnyitása",
+            "solution": {
+                "eyebrow": "A szerző értékelt beadása",
+                "sharedWithConsent": "A szerző hozzájárulásával megosztva",
+                "title": "A megoldás forráskódja",
+                "submission": "Beadás #{id}",
+                "score": "Pontszám: {value}",
+                "metric": "Metrika: {value}",
+                "fileFallback": "Forrásfájl",
+                "viewSource": "Forráskód megtekintése",
+                "hideSource": "Forráskód elrejtése",
+                "download": "Letöltés",
+                "downloadOnly": "Ez a fájl nem tekinthető meg biztonságosan a böngészőben. Az eredetit így is letöltheti.",
+                "previewTitle": "Forráskód előnézete",
+                "copy": "Forráskód másolása",
+                "copied": "Kimásolva",
+                "loading": "A forráskód betöltése...",
+                "previewUnavailableTitle": "Az előnézet nem érhető el",
+                "errors": {
+                    "binary": "Ez a fájl nem egyszerű UTF-8 szöveg. Töltse le az eredetit, és vizsgálja meg a saját gépén.",
+                    "tooLarge": "Ez a fájl meghaladja az 512 KB-os előnézeti korlátot. Töltse le az eredetit, és vizsgálja meg a saját gépén.",
+                    "unavailable": "A forráskódot most nem sikerült betölteni. Az eredeti fájl letöltése talán még elérhető."
+                },
+                "notebook": {
+                    "codeCell": "{number}. kódcella",
+                    "markdownCell": "{number}. Markdown-cella",
+                    "emptyCell": "Üres cella"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Kezdőlap"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Megjelent munka",
             "title": "Ennek a közreműködőnek a cikkei",
-            "viewAll": "A közreműködő összes cikkének megtekintése",
             "count": "{count, plural, one {# cikk} other {# cikk}}",
+            "viewAll": "A közreműködő összes cikkének megtekintése",
             "listLabel": "Megjelent cikkek",
             "writeArticle": "Cikk írása",
             "startWriting": "Kezdj írni",
@@ -194,6 +294,12 @@
             "description": "A közreműködői munkaterület átmenetileg nem érhető el. Kérjük, próbálja újra.",
             "retry": "Próbálja újra"
         },
+        "editorialPreselection": {
+            "title": "Ehhez a feladathoz jelenleg nem írható feladatmegoldás",
+            "description": "Lehet, hogy már nem nyilvános, vagy az adatait nem sikerült betölteni. Nem nyitottuk meg az általános cikk űrlapját, nehogy rossz típusú piszkozatot kezdjen.",
+            "retry": "Próbálja újra betölteni",
+            "back": "Vissza a cikkekhez"
+        },
         "editor": {
             "back": "Vissza az írásomhoz",
             "editEyebrow": "Cikk szerkesztése",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Cikk típusa"
             },
+            "language": {
+                "label": "A cikk nyelve",
+                "help": "Válassza ki a cím és a cikk törzsének nyelvét. Közzététel után ez a cikk keresőkben megjelenő azonosításának része lesz."
+            },
             "problem": {
                 "label": "Probléma",
                 "placeholder": "Válasszon ki egy problémát",
@@ -241,8 +351,39 @@
                 "searchLabel": "Keresési problémák",
                 "searching": "Keresési problémák...",
                 "searchError": "A problémákat nem sikerült betölteni. Próbáld újra.",
+                "retry": "Próbálja újra",
                 "noResults": "Nem található megfelelő probléma.",
+                "yourProblems": "Saját feladatai",
+                "otherProblems": "Egyéb feladatok",
+                "authoredByYou": "Szerzőként szerepel",
+                "authorNames": "Szerzők: {names}",
                 "help": "Közzététel után a megoldás ehhez a feladathoz kapcsolódik. A kapcsolat később nem módosítható."
+            },
+            "solution": {
+                "title": "Beküldött megoldás megosztása (nem kötelező)",
+                "description": "Válasszon egyet a feladathoz tartozó értékelt beadásai közül. Ha a cikket jóváhagyják, az olvasók megtekinthetik és letölthetik a forrásfájlját.",
+                "remove": "Megoldás eltávolítása",
+                "loading": "Értékelt beadásai betöltése...",
+                "error": "Beadásait nem sikerült betölteni. A piszkozata biztonságban van; próbálja újra, amikor készen áll.",
+                "retry": "Próbálja újra",
+                "emptyTitle": "Még nincs megosztható, értékelt forrásfájl",
+                "emptyDescription": "Küldjön be ehhez a feladathoz egy forrásfájlt is tartalmazó megoldást, várja meg az értékelését, majd térjen vissza, hogy csatolja. A feladatmegoldást enélkül is közzéteheti.",
+                "listLabel": "Megosztható értékelt beadások",
+                "submission": "Beadás #{id}",
+                "recommended": "Legjobb eredmény",
+                "evaluated": "Értékelve",
+                "statuses": {
+                    "PROCESSING": "Feldolgozás alatt",
+                    "EVALUATED": "Értékelve",
+                    "ERROR": "Értékelési hiba"
+                },
+                "score": "Pontszám: {value}",
+                "metric": "Metrika: {value}",
+                "sourceUnavailable": "Nincs forrásfájl",
+                "notEvaluated": "Még nincs értékelve",
+                "consent": "Hozzájárulok a(z) #{id} beadás közzétételéhez, beleértve a forráskódját, az értékelt pontszámát és metrikáját, a beadás dátumát és ID-jét. Ezeket az adatokat bárki megtekintheti, és a forrást a cikkel együtt letöltheti.",
+                "consentHelp": "Ezek az adatok csak akkor válnak nyilvánossá, ha a szerkesztőség jóváhagyja ezt a verziót. Egy beadás kiválasztása nem jelent automatikusan hozzájárulást.",
+                "consentOwnerOnly": "A hozzájárulást csak a beadás tulajdonosa módosíthatja, amíg a megoldás megosztható. A cikk többi szerkesztője megtarthatja vagy eltávolíthatja a mellékletet."
             },
             "slug": {
                 "label": "Webcím",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Cikk törzse",
                 "placeholder": "Kezdje a központi ötlettel, majd építse fel a magyarázatot lépésről lépésre...",
-                "help": "A Markdown, a kódblokkok, a hivatkozások, a listák és a LaTeX-képletek támogatottak. A platform rendereli és biztonságosan megtisztítja az előnézetet."
+                "help": "Szerkesszen vizuálisan, vagy váltson Markdown módra a pontosabb irányításhoz. Támogatottak a kódblokkok, hivatkozások, táblázatok, képek, listák és LaTeX-képletek."
             }
+        },
+        "images": {
+            "help": "PNG vagy JPEG, egyenként legfeljebb {size} MB, a szerkeszthető verzióban legfeljebb {count} kép. A csak a közzétett verzióhoz megőrzött képek nem foglalnak helyet.",
+            "quota": "{used}/{total} kép",
+            "uploading": "{count} kép feltöltése...",
+            "listLabel": "A cikkhez feltöltött képek",
+            "item": "{number}. kép",
+            "publishedOnly": "Közzétett verzió",
+            "publishedOnlyHelp": "Ez a kép a jelenleg közzétett cikkhez van megőrizve, és nem foglal szerkeszthető képhelyet.",
+            "delete": "{number}. kép törlése",
+            "saveFirst": "Adjon meg egy címet, hogy a piszkozat menthető legyen a képfeltöltés előtt.",
+            "sizeError": "Ez a kép nagyobb 1 MB-nál.",
+            "typeError": "Válasszon PNG vagy JPEG képet.",
+            "limitError": "Egy cikk legfeljebb {count} képet tartalmazhat.",
+            "uploadError": "A képet nem sikerült feltölteni.",
+            "deleteError": "A képet nem sikerült törölni.",
+            "removeFromContentFirst": "A fájl törlése előtt távolítsa el a képet a cikkből, és mentse a piszkozatot."
         },
         "validation": {
             "title": "Mentés előtt adjon hozzá egy címet.",
             "excerpt": "Adjon hozzá egy rövid bemutatkozást, mielőtt elküldi felülvizsgálatra.",
             "markdown": "Adja hozzá a cikk törzsét, mielőtt elküldi felülvizsgálatra.",
-            "problem": "Adjon meg egy érvényes problémaazonosítót ehhez a szerkesztőséghez."
+            "problem": "Adjon meg érvényes feladatazonosítót ehhez a feladatmegoldáshoz.",
+            "sourceConsent": "A felülvizsgálatra küldés előtt erősítse meg, hogy hozzájárul a kiválasztott beadás forráskódjának közzétételéhez."
         },
         "errors": {
             "save": "A piszkozatot nem sikerült elmenteni.",
             "preview": "Az előnézet nem jeleníthető meg.",
+            "editorParse": "A vizuális szerkesztő nem tudta beolvasni ennek a Markdown-tartalomnak egy részét. Váltson Markdown módra, és javítsa ki a forrás elvesztése nélkül.",
             "action": "A felülvizsgálati kérelem nem frissíthető.",
+            "pendingLimit": "Egyszerre legfeljebb 3 cikke várhat felülvizsgálatra. Várjon egy döntésre, vagy vonjon vissza egy kérelmet, mielőtt újabbat küld be.",
             "conflict": "A cikk újabb verziója létezik. A folytatás előtt töltse be újra, hogy senki munkája ne kerüljön felülírásra.",
             "forbidden": "Már nincs hozzáférése a cikk szerkesztéséhez.",
             "reload": "A legújabb verzió újratöltése"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Megjegyzés a szerkesztőknek (opcionális)",
             "rationalePlaceholder": "Adjon hozzá kontextust, amely segíti az áttekintést...",
+            "sharedSolutionNotice": "Ez a felülvizsgálat tartalmazza a(z) #{id} beadást. Ha ezt a verziót jóváhagyják, a beadás forráskódja, értékelt pontszáma és metrikája, beadási dátuma és ID-je nyilvánossá válik.",
             "keepEditing": "Folytassa a szerkesztést"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Új",
         "title": "Új tananyagok elérhetők!",
-        "description": "Átfogó tanulási útvonalat adtunk hozzá forrásokkal, útmutatókkal és segédletekkel, hogy felkészülhessen a gépi tanulási versenyekre.",
-        "feature1Title": "Strukturált tanulási útvonal",
-        "feature1Description": "Kövesse a világos, fokozatos lépéseket az ML fogalmak elsajátításához",
+        "description": "Az ONIA-útvonal: heti modulok Academia AI-leckékkel, platformfeladatokkal és valódi fordulók szimulációival. A platform megjegyzi, hol tartott.",
+        "feature1Title": "Heti modulok",
+        "feature1Description": "Minden modulban: leckék, két-három feladat és egy ellenőrző szimuláció.",
         "feature2Title": "Válogatott források",
         "feature2Description": "Hozzáférés minőségi anyagokhoz minden tapasztalati szinten",
-        "ctaButton": "Tanulási útvonal felfedezése",
+        "ctaButton": "Az ONIA-útvonal megnyitása",
         "secondaryButton": "Feladatok megtekintése"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Fedezze fel és oldja meg a gépi tanulási kihívásokat. Tesztelje modelljeit és másszon fel a ranglistán.",
         "ctaExplore": "Feladatok felfedezése",
+        "oniaTitle": "Készüljön fel az ONIA {season} versenyre",
+        "oniaSubtitle": "Valódi gépi tanulási feladatok automatikus értékeléssel és román nyelvű magyarázatokkal. Ingyenesen, az első modelltől a válogatottig.",
+        "ctaPractice": "Kezdje el a gyakorlást",
+        "entryPathsLabel": "Válassza ki az útját",
+        "oniaStages": {
+            "local": "helyi szakasz",
+            "county": "megyei szakasz",
+            "national": "országos szakasz"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season}, {stage}: {days, plural, one {holnap} other {# nap múlva}}",
+            "month": "ONIA {season}, {stage}: {month} hónapban",
+            "today": "Ma zajlik: ONIA {season}, {stage}. Sok sikert!"
+        },
         "platformTitle": "Az Ön gépi tanulási platformja",
         "platformSubtitle": "Csatlakozzon közösségünkhöz és vegyen részt izgalmas versenyeken"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Összes elérhető feladat megtekintése",
         "difficulty": "Nehézség",
         "author": "Szerző",
+        "authors": "Szerzők",
         "topScore": "Legjobb",
         "lastScore": "Utolsó",
         "yourBest": "Az Ön legjobb eredménye",
+        "stats": {
+            "label": "Megoldási statisztikák",
+            "attempted": "{count, plural, one {# próbálkozó} other {# próbálkozó}}",
+            "solved": "{count, plural, one {# megoldó} other {# megoldó}}",
+            "noAttempts": "Még senki sem próbálkozott vele",
+            "typical": "~{time}",
+            "typicalLabel": "Jellemző idő a 100 pontig: {time}",
+            "minutes": "{minutes} perc",
+            "hours": "{hours} óra",
+            "hoursMinutes": "{hours} óra {minutes} perc",
+            "attemptedTitle": "Próbálkozók",
+            "solvedTitle": "Megoldók (100 pont)",
+            "typicalTitle": "Jellemző idő",
+            "typicalUnknown": "Még túl kevés az időmért megoldás",
+            "typicalHelp": "A 100 pont eléréséig eltelt idő mediánja, az adatok letöltésétől, a Colab megnyitásától vagy a forduló kezdetétől számítva."
+        },
+        "progressStatus": {
+            "SOLVED": "Megoldott",
+            "IMPROVABLE": "Javítható",
+            "ATTEMPTED": "Megpróbált",
+            "UNATTEMPTED": "Nem próbált"
+        },
         "submissions": "Beadások",
         "solved": "megoldva",
         "average": "átlag",
@@ -430,6 +629,17 @@
         "actions": "Műveletek",
         "details": "Részletek",
         "evaluating": "Értékelés...",
+        "queue": {
+            "position": "{position}. hely a sorban",
+            "positionWithWait": "{position}. hely a sorban · {wait}",
+            "newSubmission": "Értékelési sor: {wait}",
+            "newSubmissionWaiting": "Értékelési sor: {count, plural, one {# beadás vár} other {# beadás vár}}",
+            "wait": {
+                "seconds": "körülbelül {count, plural, one {# másodperc} other {# másodperc}}",
+                "minutes": "körülbelül {count, plural, one {# perc} other {# perc}}",
+                "overHour": "több mint egy óra"
+            }
+        },
         "files": "Fájlok",
         "downloadFiles": "Feladatfájlok letöltése",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Kapcsolódás ehhez a feladathoz…",
             "creatingNotebook": "Saját privát jegyzetfüzet létrehozása…",
             "openingColab": "A Google Colab megnyitása…",
-            "googleAccountHint": "Első alkalommal a Google megkérheti, hogy válasszon fiókot.",
-            "configurationUnavailable": "Az egykattintásos indítás átmenetileg nem érhető el; használja az alábbi kézi lehetőséget.",
+            "googleAccountHint": "A Google megkérheti, hogy válasszon fiókot.",
+            "configurationUnavailable": "A Drive-on keresztüli megnyitás átmenetileg nem érhető el. Használja az alábbi ideiglenes kódot.",
             "privacyNote": "Az MLCompete csak a Google Drive-jában általa létrehozott jegyzetfüzethez fér hozzá, más fájljaihoz nem.",
             "manualTitle": "Nem nyílik meg? Használjon ideiglenes kódot",
             "manualDescription": "Hozza létre itt a kódot, nyissa meg a nyilvános jegyzetfüzetet, és írja be, amikor az első cella kéri.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Megoldás beadása",
         "submitSolutionsRemaining": "Hátralévő beadások {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Beadási határidő: {time}, romániai idő szerint.",
+            "closed": "A beadás lezárult ({time}, romániai idő szerint). A forduló utolsó öt percében már nem fogadunk el megoldást."
+        },
         "submitSolutionDesc": "Töltse fel manuálisan az eredményfájlt. A forráskódot is csatolhatja.",
         "submitSolutionAndSourceCodeDesc": "Töltse fel manuálisan az eredményfájlt és a forráskódot.",
         "submissionFile": "Beadási fájl",
@@ -496,10 +710,36 @@
         "loginToSubmit": "Jelentkezzen be a beadás feltöltéséhez.",
         "loginForUpload": "Jelentkezzen be a feltöltéshez",
         "uploadAndEvaluate": "Beküldés értékelésre",
+        "precheck": {
+            "checking": "A fájl ellenőrzése…",
+            "title": "Hibákat találtunk a fájlban",
+            "hint": "Javítsa ki őket, és válassza ki újra a fájlt. Ha biztos benne, hogy rendben van, így is beküldheti.",
+            "submitAnyway": "Beküldés így is",
+            "issues": {
+                "spreadsheet": "Ez Excel-fájlnak tűnik. Mentse a táblázatot CSV formátumban, például így: df.to_csv('submission.csv', index=False).",
+                "notUtf8": "A fájl nem UTF-8 kódolással van mentve. Mentse „CSV UTF-8” formátumban, vagy írja ki pandasszal.",
+                "notZip": "A fájl nem ZIP-archívum.",
+                "notNpy": "A fájl nem NumPy .npy fájl. Mentse így: np.save('submission.npy', predictions).",
+                "invalidJson": "A fájl nem érvényes JSON.",
+                "noRows": "A fájlban nincsenek előrejelzéseket tartalmazó sorok.",
+                "semicolonDelimiter": "Az oszlopokat „;” vagy tabulátor választja el. Használjon vesszőt, például így: df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Az első sor értékeket tartalmaz, nem oszlopneveket. Adja hozzá a fejlécsort.",
+                "indexColumn": "Az első oszlop ({column}) a pandas indexének tűnik. Írja ki a fájlt index=False beállítással.",
+                "duplicateColumns": "A(z) „{column}” oszlop kétszer szerepel.",
+                "raggedRow": "A(z) {row}. sorban {actual} érték szerepel {expected} helyett.",
+                "missingIdColumn": "Hiányzik a(z) „{column}” ID-oszlop.",
+                "duplicateIds": "A(z) {id} ID többször is szerepel.",
+                "rowCount": "A fájlban {actual, plural, one {# előrejelzési sor van} other {# előrejelzési sor van}}, de a feladat {expected, number} sort vár.",
+                "missingIds": "{count, plural, one {Hiányzik # teszt-ID} other {Hiányzik # teszt-ID}}, például: {examples}.",
+                "unknownIds": "{count, plural, one {# ID nem szerepel} other {# ID nem szerepel}} a tesztkészletben, például: {examples}. Nem a train.csv-re készített előrejelzést?",
+                "emptyValues": "{count, plural, one {# érték hiányzik} other {# érték hiányzik}} (az első a(z) {row}. sorban).",
+                "wrongExtension": "A feladat .{expected} fájlt vár, a kiválasztott fájl pedig .{actual}."
+            }
+        },
         "uploading": "Feltöltés...",
         "uploadFailed": "Feltöltés sikertelen",
         "info": "Információ",
-        "top": "Top",
+        "top": "Toplista",
         "saveSelection": "Kiválasztás mentése",
         "savingSelection": "Mentés...",
         "savedSelection": "Kiválasztás mentve",
@@ -509,6 +749,7 @@
             "reload": "Oldal frissítése"
         },
         "selectionDetails": "Válasszon ki legfeljebb {selectionLimit} beadást a végső verseny ranglistához — {selectedSubmissions}/{selectionLimit} kiválasztva",
+        "competitionSubmissionAlert": "Ne felejtse el kiválasztani a legjobb megoldásait a verseny végső rangsorához!",
         "backToCompetition": "Vissza: {competitionName}",
         "competition": "Verseny: {competitionName}",
         "competitionEnded": "Verseny véget ért",
@@ -517,7 +758,34 @@
         "of": "/",
         "previousPage": "Előző oldal",
         "nextPage": "Következő oldal",
-        "competitionSubmissionAlert": "Ne felejtse el kiválasztani a legjobb megoldásait a verseny végső rangsorához!"
+        "contribution": {
+            "headerAction": "Van ötlete? Javasoljon feladatot",
+            "eyebrow": "Bővítse a feladatkatalógust",
+            "title": "Alkossa meg azt a kihívást, amelyet Ön is szívesen megoldana",
+            "description": "Gyűjtse össze a feladatleírást, az adatokat, az értékelőt és a pontozási modellt egy privát piszkozatban. Ha a javaslatot elfogadják, a közzétett feladatot Önnek tulajdonítjuk, és megjelenik a profilján.",
+            "reviewNote": "Piszkozata és értékelője privát marad, amíg a platform csapata ellenőrzi a biztonságot, az érthetőséget és a pontozást.",
+            "primaryAction": "Feladatjavaslat elkezdése",
+            "guideAction": "Olvassa el az értékelői útmutatót"
+        },
+        "proposeProblem": "Feladat javaslása",
+        "categoryNames": {
+            "imageClassification": "Képosztályozás",
+            "textClassification": "Szövegosztályozás",
+            "structuredData": "ML strukturált adatokon",
+            "imageProcessing": "Képfeldolgozás",
+            "unsupervisedLearning": "Felügyelet nélküli tanulás"
+        },
+        "quickActions": {
+            "label": "Feladatműveletek",
+            "download": "Letöltés",
+            "submit": "Beküldés",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Kezdje itt",
+            "description": "Könnyű feladatok, amelyek jók az első beadáshoz.",
+            "viewAll": "Összes könnyű feladat"
+        }
     },
     "difficulty": {
         "easy": "Könnyű",
@@ -575,6 +843,22 @@
             "noDataDescription": "Még nincsenek országok résztvevőkkel",
             "errorTitle": "Nem sikerült betölteni a rangsort",
             "errorMessage": "Nem sikerült betölteni az országos rangsort. Próbálja újra."
+        },
+        "rating": "Értékszám",
+        "sortByRating": "Rendezés értékszám szerint",
+        "sortByScore": "Rendezés pontszám szerint",
+        "scope": {
+            "ariaLabel": "A ranglista időszaka",
+            "all": "Minden idők",
+            "season": "{season} szezon",
+            "seasonHint": "Szeptember 1. óta szerzett pontok, az összesített ranglistával azonos szabályok szerint."
+        },
+        "seasonSection": {
+            "title": "A {season} szezon ranglistája",
+            "institutionDescription": "Az iskola diákjai a szeptember 1. óta szerzett pontjaik szerint.",
+            "countyDescription": "A megye diákjai a szeptember 1. óta szerzett pontjaik szerint.",
+            "empty": "Itt még senkinek sincs pontja ebben a szezonban.",
+            "error": "Nem sikerült betölteni a szezon ranglistáját."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Privát profil",
         "privateDescription": "Ez a felhasználó privátra állította profilját. Csak nyilvános profilokat tekinthet meg.",
         "viewLeaderboardCta": "Ranglista megtekintése",
-        "goHome": "Főoldalra"
+        "goHome": "Főoldalra",
+        "publishedProblems": {
+            "eyebrow": "Feladatszerző",
+            "title": "Közzétett feladatok",
+            "description": "Nyilvános feladatok, amelyek szerzőjeként ez a felhasználó szerepel az MLCompete-en.",
+            "count": "{count, plural, =0 {Nincs közzétett feladat} =1 {# közzétett feladat} other {# közzétett feladat}}",
+            "countUnavailable": "A szám nem érhető el",
+            "listLabel": "A szerző által közzétett feladatok",
+            "openProblem": "Feladat megnyitása: {title}",
+            "emptyTitle": "Még nincsenek közzétett feladatok",
+            "emptyDescription": "A szerzőnek tulajdonított feladatok itt jelennek meg, amint nyilvánossá válnak.",
+            "errorTitle": "A közzétett feladatokat nem sikerült betölteni",
+            "errorDescription": "A profil továbbra is elérhető. Próbálja újra betölteni a feladatlistát.",
+            "retry": "Próbálja újra"
+        },
+        "metadataFallbackDescription": "Felhasználói profil az MLCompete-en."
     },
     "settings": {
         "title": "Beállítások",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "E-mail cím láthatóvá tétele más felhasználók számára",
         "publicName": "Nyilvános név",
         "publicNameDesc": "Tegye láthatóvá keresztnevét és vezetéknevét más felhasználók számára",
+        "practice": {
+            "title": "Gyakorlási ritmusa",
+            "description": "Heti összefoglaló e-mailben, összefoglaló minden forduló után, és a sorozat, amelyet a „Ma” panelen követ.",
+            "loading": "Betöltés…",
+            "loadError": "Nem sikerült betölteni a beállításait. Töltse újra az oldalt.",
+            "digestLabel": "Heti összefoglaló e-mail",
+            "digestDescription": "Vasárnap délutánonként: új feladatok, a következő két hét fordulói és az Ön előrehaladása. Bármikor kikapcsolhatja itt vagy az e-mailben található linkkel.",
+            "digestUnavailable": "A heti összefoglaló jelenleg nem érhető el.",
+            "digestUnder16": "Ha 16 évesnél fiatalabb, csak szülői hozzájárulással kapcsolja be.",
+            "recapLabel": "Összefoglaló e-mail minden forduló után",
+            "recapDescription": "Amikor egy olyan forduló eredményei véglegessé válnak, amelyen részt vett, e-mailt kap a helyezésével és pontszámával, értékszáma változásával, valamint a forduló oldalára mutató linkekkel, a végső ranglistával és a feladatokkal. Bármikor kikapcsolhatja itt vagy az e-mailben található linkkel.",
+            "streakLabel": "Hogyan számít a sorozat",
+            "streakDescription": "Egymást követő napok legalább egy értékelt beadással, vagy egymást követő hetek (hétfőtől vasárnapig) legalább eggyel.",
+            "streak": {
+                "DAILY": {
+                    "label": "Napi",
+                    "hint": "Minden nap egy beadás"
+                },
+                "WEEKLY": {
+                    "label": "Heti",
+                    "hint": "Hetente egy feladat"
+                }
+            },
+            "saving": "Mentés…",
+            "saved": "Mentve.",
+            "saveError": "Nem sikerült menteni. Próbálja újra."
+        },
+        "emailVisibility": {
+            "title": "E-mail-cím a profilján",
+            "description": "E-mail-címe alapértelmezés szerint rejtve van a többi felhasználó elől. Csak akkor kapcsolja be, ha szeretné, hogy a profilját megnyitók lássanak egy kapcsolattartási címet.",
+            "switchLabel": "E-mail-cím megjelenítése a profilomon",
+            "switchDescription": "Alapértelmezés szerint ki van kapcsolva. Bármikor kikapcsolhatja.",
+            "chooseLabel": "Melyik címet lássák mások?",
+            "accountOption": "A fiókom e-mail-címe",
+            "accountOptionHint": "A cím, amellyel bejelentkezik: {email}",
+            "customOption": "Másik cím",
+            "customLabel": "Kapcsolattartási cím",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "Erre a címre megerősítő linket küldünk. A cím csak azután jelenik meg, hogy az adott postafiókból megerősítették.",
+            "invalidAddress": "Adjon meg egy érvényes, legfeljebb 254 karakteres e-mail-címet.",
+            "save": "E-mail láthatóságának mentése",
+            "saving": "Mentés...",
+            "saved": "Mentve",
+            "statusHidden": "Rejtett. A többi felhasználó nem lát e-mail-címet a profilján.",
+            "statusShown": "Látható a profilján: {email}",
+            "statusPending": "Megerősítésre vár. Linket küldtünk ide: {email}; a megerősítésig semmi sem jelenik meg.",
+            "enabledSince": "{date} óta bekapcsolva",
+            "resend": "Link újraküldése",
+            "resent": "Új megerősítő linket küldtünk.",
+            "tooSoon": "Várjon egy percet, mielőtt újabb e-mailt küld.",
+            "saveError": "Nem sikerült menteni az e-mail láthatóságát. Próbálja újra."
+        },
         "consentGeneralAnouncements": "Általános bejelentések",
         "consentGeneralAnouncementsDesc": "E-mail értesítések fogadása az általános platformhírekről",
         "consentOlympiadAnouncements": "Olimpiai bejelentések",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Adatvédelmi beállítások frissítése",
         "appearanceSettings": "Megjelenés",
         "appearanceSettingsDesc": "A platform megjelenésének és viselkedésének testreszabása.",
+        "appearanceMenuLabel": "Megjelenési beállítások",
+        "interfaceStyleLabel": "Platformstílus",
+        "interfaceStyleDescription": "Válassza ki az MLCompete-ben használt vizuális stílust. Választását a fiókjába mentjük, és minden eszközén érvényes lesz.",
+        "oniaV2Name": "ONIA v2 · Alapértelmezett",
+        "oniaV2Description": "A jelenlegi, versenyfüzet-ihlette stílus, éles formákkal és erőteljes ibolyaszínű hangsúlyokkal.",
+        "oniaV1Name": "ONIA v1 · Klasszikus",
+        "oniaV1Description": "A 2026-os újratervezés előtti megszokott stílus, lekerekített felületekkel és kékes-ibolya hangsúlyokkal.",
+        "colorModeLabel": "Színmód",
+        "colorModeDescription": "Válassza ki, hogyan legyenek alkalmazva a világos és a sötét színek. Jelenlegi mód: {mode}",
+        "appearanceSaving": "A választás mentése a fiókjába…",
+        "appearanceSaved": "Mentve a fiókjába. Ez a megjelenés a többi eszközén is érvényes lesz.",
+        "appearanceSaveError": "Nem sikerült menteni ezt a választást. Visszaállítottuk a legutóbb mentett megjelenést.",
         "themeLabel": "Téma",
         "themeDesc": "Válassza ki a kívánt témát. Jelenlegi téma: {theme}",
         "themeLight": "Világos",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Javaslat:",
         "usernameInvalid": "A felhasználónév csak kisbetűket, számokat és kötőjeleket tartalmazhat. Javaslat: {suggestion}",
         "clearCountry": "Ország törlése",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Eltávolítja az avatart?",
+        "removeAvatarDescription": "Jelenlegi avatarját eltávolítjuk. Bármikor feltölthet egy másik képet.",
+        "removeAvatarConfirm": "Avatar eltávolítása",
+        "unsavedChangesTitle": "Elveti a nem mentett módosításokat?",
+        "unsavedChangesDescription": "A beállítások ezen szakaszában végzett módosítások nincsenek mentve.",
+        "keepEditing": "Folytassa a szerkesztést",
+        "discardChanges": "Módosítások elvetése",
+        "avatarZoom": "Nagyítás",
+        "avatarPreview": "Avatar előnézete",
+        "avatarPosition": "Kép elhelyezése",
+        "avatarMoveUp": "Kép mozgatása felfelé",
+        "avatarMoveDown": "Kép mozgatása lefelé",
+        "avatarMoveLeft": "Kép mozgatása balra",
+        "avatarMoveRight": "Kép mozgatása jobbra",
+        "avatarResetPosition": "Helyzet visszaállítása",
+        "avatarInvalidType": "Válasszon PNG, JPG vagy WebP képet.",
+        "avatarTooLarge": "A kép legfeljebb {size} MB méretű lehet.",
+        "avatarLoadError": "A képet nem sikerült betölteni. Válasszon másik fájlt."
     },
     "auth": {
         "signingIn": "Bejelentkezés",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Hozzáférés letiltva",
         "accessDisabledDesc": "A(z) {competition} versenyhez való hozzáférése le van tiltva.",
         "accessDisabledMessage": "{name}, fiókja le van tiltva ehhez a versenyhez. Ha úgy gondolja, hogy ez hiba, kérjük, lépjen kapcsolatba a szervezőkkel.",
+        "unsubscribe": {
+            "title": "Leiratkozás",
+            "description": "Erősítse meg, hogy nem szeretne több ilyen e-mailt kapni.",
+            "question": "Nem kéri többé {topic}?",
+            "questionUnknown": "Nem kéri többé ezeket az e-maileket?",
+            "topic": {
+                "DIGEST": "a heti összefoglalót",
+                "GENERAL": "az MLCompete általános közleményeit",
+                "OLYMPIAD": "az olimpiai közleményeket",
+                "RECAP": "a fordulók utáni összefoglaló e-maileket",
+                "ALL": "az MLCompete hírleveleit"
+            },
+            "serviceNote": "A fiókjával kapcsolatos e-maileket és azoknak a fordulóknak az emlékeztetőit, amelyekre jelentkezett, továbbra is megkapja.",
+            "confirm": "Igen, leiratkozom",
+            "working": "Leiratkozás…",
+            "keep": "Nem, továbbra is kérem",
+            "invalid": "Ez a link már nem működik: lehet, hogy lejárt, vagy csak részben másolták ki. Bejelentkezés után a beállításokban kikapcsolhatja az e-maileket.",
+            "error": "Nem sikerült befejezni a leiratkozást. Próbálja újra néhány perc múlva.",
+            "settings": "Ugrás a beállításokhoz"
+        },
         "unsubscribeSuccess": {
             "title": "Sikeres leiratkozás",
             "description": "Sikeresen leiratkozott a levelezőlistánkról.",
             "message": "Sajnáljuk, hogy elmész. Bármikor újra feliratkozhatsz a profilbeállításaidban, ha meggondolnád magad.",
             "goHome": "Ugrás a főoldalra"
+        },
+        "signInPage": {
+            "eyebrow": "Biztonságos hozzáférés",
+            "title": "Bejelentkezés",
+            "description": "Jelentkezzen be biztonságosan, és folytassa pontosan ott, ahol a platformon abbahagyta.",
+            "secureTitle": "Egyetlen bejelentkezés. A teljes tanulási útja.",
+            "secureDescription": "Feladatai, versenyei és előrehaladása ugyanahhoz a fiókhoz kapcsolódnak.",
+            "errorTitle": "A bejelentkezést nem sikerült befejezni",
+            "errorDescription": "Megszakadt a kapcsolat az identitásszolgáltatóval. Nyugodtan próbálkozhat újra.",
+            "deniedDescription": "A hozzáférést megszakították vagy megtagadták. Próbálja újra, amikor készen áll.",
+            "noProviderTitle": "A bejelentkezési szolgáltatás nem érhető el",
+            "noProviderDescription": "Jelenleg nincs beállítva hitelesítési szolgáltató. Kérjük, próbálja újra egy kis idő múlva.",
+            "destination": "Bejelentkezés után"
+        },
+        "signOutPage": {
+            "eyebrow": "Munkamenet",
+            "description": "Lezárjuk a helyi munkamenetet és az identitásszolgáltatónál lévő munkamenetet is.",
+            "inProgress": "Kijelentkezés folyamatban",
+            "inProgressDescription": "Biztonságosan visszairányítjuk a platform főoldalára.",
+            "errorTitle": "A kijelentkezést nem sikerült befejezni",
+            "errorDescription": "A munkamenet nem zárult le teljesen. Próbálja újra, hogy biztosan kijelentkezzen."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "{rank}. helyezés: {username} {score} ponttal",
         "currentLanguage": "Jelenlegi nyelv: {language}",
         "languageOptions": "Nyelvi lehetőségek",
-        "highlightedCompetition": "Kiemelt verseny"
+        "highlightedCompetition": "Kiemelt verseny",
+        "bestScoreLabel": "Az Ön legjobb eredménye: {score}",
+        "bestScoreNone": "Az Ön legjobb eredménye: még nem próbálkozott"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Probléma történt a beadással",
         "uploadSuccess": "Beadás sikeresen feltöltve.",
         "uploadError": "Hiba a beadás feltöltésekor.",
+        "sebRequired": "Ehhez a versenyhez Safe Exam Browser szükséges. Töltse le a SEB konfigurációs fájlt, és a SEB-ből küldje be a megoldást.",
+        "sebVerificationFailed": "A Safe Exam Browser ellenőrzése sikertelen. Győződjön meg róla, hogy a versenyhez tartozó helyes SEB-konfigurációt használja.",
         "close": "Bezárás",
         "submissionId": "Beadás ID",
         "submittedAt": "Beadva"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Beadás letöltése",
         "downloadSource": "Forráskód letöltése",
         "evaluationMessage": "Értékelési üzenet",
+        "hints": {
+            "title": "Mit jelent ez, és hogyan javíthatja",
+            "indexColumn": "A fájl tartalmazza a pandas indexet („Unnamed: 0”). Írja ki index=False beállítással.",
+            "missingColumn": "Az értékelő nem találja a(z) „{column}” oszlopot. Ellenőrizze az oszlopneveket a feladatleírásban vagy a mintafájlban.",
+            "emptyFile": "Az értékelő nem talált előrejelzést a fájlban. Ellenőrizze, hogy feltöltés előtt elmentette-e az előrejelzéseket.",
+            "encoding": "A fájl nem UTF-8 kódolású. Mentse „CSV UTF-8” formátumban, vagy írja ki pandasszal.",
+            "tooLarge": "A fájl túl nagy. Csak a feladatleírásban kért oszlopokat küldje be.",
+            "zip": "A ZIP-archívum üres vagy sérült. Hozza létre újra a feladatleírásban kért fájlokkal.",
+            "csvFormat": "A fájl nem olvasható CSV-ként: egyes sorokban eltér az oszlopok száma. Ellenőrizze az elválasztót (vessző) és az idézőjeleket.",
+            "nonNumeric": "Egy számokat váró oszlop szöveget tartalmaz. Ellenőrizze, hogy az értékek a kért formátumúak-e, és nem hiányzik-e egy sem.",
+            "rowCount": "Az előrejelzések száma nem egyezik a tesztkészlettel. A tesztfájl minden sorához egy előrejelzést küldjön be.",
+            "nan": "A fájl hiányzó értékeket (NaN) tartalmaz. Töltse ki őket beküldés előtt.",
+            "duplicates": "Egyes ID-k többször is szerepelnek. ID-nként csak egy sort hagyjon meg.",
+            "timeout": "Az értékelés túl sokáig tartott. Próbálja újra, és ha ismét előfordul, kérdezzen a feladat kérdések rovatában."
+        },
         "stdout": "Standard kimenet",
         "stderr": "Standard hiba",
         "noOutput": "Nincs kimenet",
@@ -843,7 +1266,8 @@
         "customize": "Testreszabás",
         "savePreferences": "Beállítások mentése",
         "privacyPolicy": "Adatvédelmi irányelvek",
-        "learnMore": "Tudjon meg többet a cookie-k használatáról"
+        "learnMore": "Tudjon meg többet a cookie-k használatáról",
+        "eyebrow": "MLCompete / Adatvédelem"
     },
     "admin": {
         "userCountry": "Felhasználó országa",
@@ -1038,6 +1462,38 @@
             "starts": "Kezdés",
             "ends": "Befejezés"
         },
+        "hybrid": {
+            "entryCheck": "A versenyre való belépés feltételeinek áttekintése",
+            "format": "Elméleti teszt + projekt",
+            "theory": "Elméleti teszt",
+            "project": "Projekt",
+            "theoryReceived": "Végső válaszait megkaptuk.",
+            "theoryMissing": "Nem küldött be válaszokat.",
+            "theoryInstructions": "Minden kérdésre egy választ jelöljön meg. A tesztet egyszer küldheti be. Beküldéskor a válaszai véglegessé válnak.",
+            "points": "{value, plural, one {# pont} other {# pont}}",
+            "evaluationCriteria": "A projekt értékelési szempontjai",
+            "maximum": "Maximális pontszám: {maximum}.",
+            "submitTheory": "Végső válaszok beküldése",
+            "submitting": "Beküldés…",
+            "score": "Pontszám: {score} / {maximum}",
+            "projectReceived": "Beküldött fájl: {filename}",
+            "projectMissing": "Nem küldött be projektet.",
+            "fileLabel": "Projektfájl",
+            "fileHelp": "Töltse fel projektjét ZIP vagy PDF fájlként (legfeljebb 20 MiB). A verseny lezárásáig lecserélheti.",
+            "replaceProject": "Beküldött fájl cseréje",
+            "uploadProject": "Projekt beküldése",
+            "uploading": "Feltöltés…",
+            "feedback": "A zsűri visszajelzése",
+            "unavailable": "A szervezők még nem tették közzé a tesztet és a projektfeladatot.",
+            "denied": "Jelenleg nincs hozzáférése ezekhez az anyagokhoz.",
+            "failed": "A kérést nem sikerült teljesíteni. Frissítse beadásai állapotát, és próbálja újra.",
+            "fileError": "Válasszon egy nem üres, legfeljebb 20 MiB méretű ZIP vagy PDF fájlt.",
+            "conflict": "Beadásának állapota megváltozott. Frissítse, mielőtt újra próbálkozik."
+        },
+        "scoring": {
+            "visible": "Végső pontszámok láthatók",
+            "visibleDescription": "A végső pontszámok és a végső ranglisták a verseny teljes ideje alatt láthatók."
+        },
         "details": {
             "join": "Csatlakozás a versenyhez",
             "joinedBadge": "Csatlakozott",
@@ -1051,21 +1507,41 @@
             "leaveSuccess": "Sikeresen elhagyta a versenyt",
             "leaveFailed": "Nem sikerült elhagyni a versenyt. Próbálja újra.",
             "shareCompetition": "Verseny megosztása",
+            "addToCalendar": "Hozzáadás a naptárhoz",
             "linkCopied": "Verseny link vágólapra másolva",
             "copyFailed": "Nem sikerült másolni a linket",
+            "dnsBlocking": {
+                "title": "Internetkorlátozás aktív",
+                "description": "Ez a verseny DNS-blokkolással csak az engedélyezett webhelyekre korlátozza az internet-hozzáférést. Internet-hozzáférése jelenleg korlátozott.",
+                "recoveryTitle": "⚠️ Fontos: az internetkapcsolat helyreállítása",
+                "recoveryDescription": "Ha a verseny vége után problémái vannak az internetkapcsolattal, egyszerűen nyissa meg újra az MLCompete Companion alkalmazást. Ez automatikusan helyreállítja a szokásos internet-hozzáférését."
+            },
             "tabs": {
+                "hybrid": "Teszt és projekt",
                 "description": "Leírás",
                 "rules": "Szabályok",
                 "problems": "Feladatok",
                 "partial": "Részleges ranglista",
                 "final": "Végső ranglista",
                 "editorial": "Megoldás",
+                "recording": "Felvétel",
                 "finish": "Befejezés",
                 "diplomas": "Diplomák"
             },
+            "recording": {
+                "title": "Felvétel linkje",
+                "description": "Ehhez a versenyhez meg kell adnia egy linket a munkamenetéről készült felvételhez.",
+                "linkLabel": "Felvétel linkje (pl. Google Drive, YouTube stb.)",
+                "saveButton": "Link mentése",
+                "saveSuccess": "A felvétel linkje sikeresen mentve",
+                "saveError": "Nem sikerült menteni a felvétel linkjét"
+            },
+            "hybridCountdown": "Kevesebb mint 10 perc van hátra. Ellenőrizze, hogy beküldte-e a tesztet és a projektet.",
             "finishEarly": {
+                "hybridDescription": "A korai befejezéssel lezárul a teszt, a projektfeltöltés és a gyakorlati feladatok beadása. Ellenőrizze, hogy minden munkáját beküldte-e.",
+                "hybridConfirm": "Befejezi most a részvételt? A verseny vége után újra megtekintheti a munkáit.",
                 "title": "Verseny befejezése idő előtt",
-                "description": "Ha végzett az összes feladattal, és szeretné lezárni az munkamenetet, itt megteheti. Miután befejezte, a verseny végéig nem tud több megoldást beküldeni, és nem láthatja a feladatokat.",
+                "description": "Ha végzett az összes feladattal, és szeretné lezárni a munkamenetet, itt megteheti. Miután befejezte, a verseny végéig nem tud több megoldást beküldeni, és nem láthatja a feladatokat.",
                 "button": "Verseny befejezése idő előtt",
                 "confirmTitle": "Befejezi a versenyt idő előtt?",
                 "confirmDescription": "Biztosan be akarja fejezni a versenyt idő előtt? A verseny végéig nem küldhet be több megoldást, és nem láthatja a feladatokat.",
@@ -1077,34 +1553,38 @@
             "timerLabel": "Hátralévő idő: {days} nap, {hours} óra, {minutes} perc, {seconds} másodperc",
             "timerDays": "n",
             "timerEndsIn": "Véget ér",
+            "countdownAlert": "Kevesebb mint 10 perc van hátra! Ne felejtse el kiválasztani a legjobb megoldásait a verseny végső rangsorához!",
+            "finishTabAlert": "Ne felejtse el kiválasztani a legjobb megoldásait a verseny végső rangsorához!",
             "problemsRefreshed": "Problémák sikeresen frissítve",
             "refreshFailed": "A problémák frissítése sikertelen",
             "problemsHiddenTitle": "Rejtett problémák",
+            "participantFinishedTitle": "Verseny befejeződött",
             "missingRequiredFieldsMessage": "A problémák megtekintéséhez ki kell töltenie az összes kötelező mezőt.",
             "anticheatSessionNotOkMessage": "Probléma van az anti-cheat munkamenettel. Kérjük, győződjön meg arról, hogy megfelelően fut.",
-            "sessionNotOkMessage": "A jelenlegi munkamenet nem jogosult a versenyre. Kérjük, vegye fel a kapcsolatot a technikai bizottsággal.",
             "competitionFinishedMessage": "Úgy döntöttél, hogy idő előtt befejezed a versenyt. A feladatok a verseny lezárása után lesznek újra elérhetőek.",
+            "sessionNotOkMessage": "A jelenlegi munkamenet nem jogosult a versenyre. Kérjük, vegye fel a kapcsolatot a technikai bizottsággal.",
             "refreshProblems": "Problémák frissítése",
             "submissionSelection": {
-                "alert": "Figyelem: Feladatonként legfeljebb {count} beküldést kell kiválasztania ahhoz, hogy figyelembe vegyék a végső rangsorban. Ez a kiválasztás tetszőleges alkalommal elvégezhető.",
+                "alert": "Figyelem: Feladatonként legfeljebb {count} beküldést kell kiválasztania ahhoz, hogy figyelembe vegyék a végső rangsorban. Ez a kiválasztás tetszőleges alkalommal elvégezhető. Felhívjuk figyelmét, hogy a verseny utolsó 5 percében új beküldés már nem lehetséges, és csak a már meglévő beküldések közül lehet választani.",
                 "acknowledge": "Megértettem",
                 "confirmTitle": "Tudomásulvétel megerősítése",
                 "confirmDescription": "Megerősíti, hogy megértette, hogy minden feladathoz manuálisan kell kiválasztania a beküldéseket?",
                 "confirmButton": "Megerősít",
                 "cancelButton": "Mégse",
+                "participantId": "Résztvevő ID",
+                "participantIdPlaceholder": "Adja meg résztvevő ID-jét",
+                "password": "A feladatsor hozzáférési jelszava",
+                "passwordPlaceholder": "Adja meg a feladatsor hozzáférési jelszavát",
                 "modalTitle": "Ellenőrizze a beküldések kiválasztását",
                 "modalDescription": "A verseny véget ért. Kérjük, ellenőrizze, hogy minden feladathoz a legjobb beküldéseket választotta-e ki. Ezek kerülnek felhasználásra a végső ranglistához.",
                 "noSubmissionsSelected": "Nincs kiválasztott beküldés ehhez a feladathoz!",
                 "reminderToSelect": "Még {count} beküldést választhat ki."
             },
-            "countdownAlert": "Kevesebb mint 10 perc van hátra! Ne felejtse el kiválasztani a legjobb megoldásait a verseny végső rangsorához!",
-            "finishTabAlert": "Ne felejtse el kiválasztani a legjobb megoldásait a verseny végső rangsorához!",
             "diplomas": {
                 "title": "Diplomák",
                 "description": "A résvételi diplomád készen áll a letöltésre.",
                 "downloadButton": "Diploma letöltése"
-            },
-            "participantFinishedTitle": "Verseny befejeződött"
+            }
         },
         "home": {
             "title": "Legújabb versenyek",
@@ -1112,9 +1592,78 @@
             "viewAll": "Összes verseny megtekintése"
         }
     },
+    "competitionMode": {
+        "title": "Ön egy versenymódban zajló fordulóban vesz részt",
+        "badge": "Élő",
+        "description": "A forduló végéig a gyakorlás le van zárva az Ön számára, mert versenymódban zajló fordulón vesz részt. A forduló vége után ismét minden elérhető lesz.",
+        "closedLabel": "Addig az Ön számára zárva",
+        "closed": {
+            "problems": "Feladatok",
+            "path": "ONIA-útvonal",
+            "theory": "Elmélet",
+            "editorials": "Feladatmegoldások",
+            "articles": "Cikkek"
+        },
+        "open": "Az Ön fordulója és a versenyek oldala továbbra is elérhető.",
+        "visitor": {
+            "title": "A platform versenymódban van",
+            "description": "Egy forduló versenymódban zajlik, ezért a gyakorlás a végéig le van zárva. A forduló vége után ismét minden elérhető lesz.",
+            "closedLabel": "Addig zárva",
+            "open": "A versenyek oldala továbbra is elérhető."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Versenysorozat",
+        "metadataDescription": "Kövesse a(z) {name} összes eseményét és eredményét.",
+        "modes": {
+            "multiRound": "Többfordulós",
+            "divisions": "Divíziók"
+        },
+        "tabs": {
+            "overview": "Áttekintés",
+            "children": "Fordulók és divíziók",
+            "combined": "Összesített ranglista"
+        },
+        "period": "Teljes időtartam",
+        "periodHint": "Automatikusan számítva a legkorábbi esemény kezdetétől a legkésőbbi esemény végéig.",
+        "starts": "Kezdés",
+        "ends": "Befejezés",
+        "events": "{count, plural, one {# esemény} other {# esemény}}",
+        "problems": "{count, plural, one {# feladat} other {# feladat}}",
+        "roundLabel": "{number}. forduló",
+        "divisionLabel": "{number}. divízió",
+        "childrenTitle": "A verseny menetrendje",
+        "childrenMultiRoundDescription": "Minden fordulónak saját dátuma és időpontja van. Nyissa meg a jelentkezéshez, a feladatai megoldásához vagy az egyéni ranglistája megtekintéséhez.",
+        "childrenDivisionsDescription": "Válassza ki az Önre vonatkozó divíziót. Minden divíziónak saját versenye és ranglistája van.",
+        "viewCompetition": "Verseny megnyitása",
+        "viewLeaderboard": "Ranglista megtekintése",
+        "openSeries": "A(z) {name} versenysorozat megnyitása",
+        "combinedTitle": "Összesített ranglista",
+        "combinedDescription": "Halmozott összesítés az egyes fordulókban jelenleg látható pontszámok alapján, fordulónkénti és feladatonkénti bontással.",
+        "childLeaderboardsTitle": "Az események ranglistái",
+        "childLeaderboardsDescription": "Gyors áttekintés az egyes eseményekről. A teljes állásért nyissa meg a versenyt.",
+        "rank": "Helyezés",
+        "participant": "Résztvevő",
+        "total": "Összesen",
+        "roundTotals": "Fordulónkénti összesítés",
+        "problemScores": "Feladatonkénti pontszámok",
+        "noResults": "Még nem tettek közzé eredményeket.",
+        "unavailable": "Az összesített ranglista még nem érhető el.",
+        "errorTitle": "A versenysorozatot nem sikerült betölteni",
+        "errorDescription": "Lehet, hogy a sorozat átmenetileg nem érhető el. Próbálja újra.",
+        "retry": "Próbálja újra",
+        "loading": "Versenysorozat betöltése",
+        "childBanner": {
+            "round": "{number}. forduló",
+            "division": "{number}. divízió",
+            "backToSeries": "Vissza: {name}"
+        }
+    },
     "roadmap": {
-        "title": "Tanulási útvonal",
-        "description": "A gépi tanulási versenyekre való felkészülés lépései"
+        "title": "Az Ön útja az ONIA-ig",
+        "description": "Dokumentum az ONIA-útvonal könyvtárából: a tanterv, kurzusok, oktatóanyagok, feladatmegoldások és a válogatott felkészítő anyagai.",
+        "lessonDescription": "Lecke az MLCompete Mesterséges Intelligencia Olimpiára felkészítő tanulási tervéből.",
+        "lessonKeywords": "gépi tanulás, mesterséges intelligencia, MI-olimpia, tanulási terv"
     },
     "myQuestions": {
         "title": "Kérdéseim",
@@ -1175,6 +1724,15 @@
                 "lastName": "Vezetéknév",
                 "bio": "Bemutatkozás / Rólam",
                 "location": "Helyszín"
+            },
+            "validation": {
+                "required": "Töltse ki a következő mezőt: „{field}”.",
+                "usernameTooShort": "A felhasználónévnek legalább {min, plural, one {# karakterből} other {# karakterből}} kell állnia.",
+                "usernameTooLong": "A felhasználónév legfeljebb {max, plural, one {# karakterből} other {# karakterből}} állhat.",
+                "firstNameTooLong": "A keresztnév legfeljebb {max, plural, one {# karakterből} other {# karakterből}} állhat.",
+                "lastNameTooLong": "A vezetéknév legfeljebb {max, plural, one {# karakterből} other {# karakterből}} állhat.",
+                "bioTooLong": "A bemutatkozás legfeljebb {max, plural, one {# karakterből} other {# karakterből}} állhat.",
+                "locationTooLong": "A helyszín legfeljebb {max, plural, one {# karakterből} other {# karakterből}} állhat."
             }
         },
         "institutionSelection": {
@@ -1211,7 +1769,37 @@
                 "liceu": "Középiskola",
                 "facultate": "Egyetem"
             }
-        }
+        },
+        "completeSubtitle": "Minden készen áll. Oldjon meg egy feladatot, hogy megszerezze első pontszámát.",
+        "solveFirstProblem": "Oldja meg első feladatát",
+        "continueWithProblem": "Folytatás ezzel a feladattal",
+        "paths": {
+            "title": "Hogyan szeretne kezdeni?",
+            "subtitle": "Válassza az Önnek megfelelő utat. A többi egy kattintásnyira marad, a főoldalon.",
+            "opensInNewTab": "(új lapon nyílik meg)",
+            "BEGINNER": {
+                "title": "Kezdő",
+                "description": "Még nem tanított be modellt. A 0. feladat lépésről lépésre végigvezeti a Google Colabban az első pontszámáig."
+            },
+            "INTERMEDIATE": {
+                "title": "Középhaladó",
+                "description": "Oldott már meg gépi tanulási feladatokat. Gyakoroljon az ONIA 2026 helyi szakaszának feladataival."
+            },
+            "ADVANCED": {
+                "title": "Haladó",
+                "description": "A válogatottra vagy az IOAI-ra készül. Lépjen be a haladó arénába, és ismételje át a tanterv elméleti anyagát."
+            },
+            "links": {
+                "firstProblem": "Kezdje a 0. feladattal",
+                "easyProblems": "Oldjon meg egy könnyű feladatot",
+                "academyPython": "Még nem programozott Pythonban? Kezdje az Academia AI kurzusaival",
+                "oniaLocalSet": "A helyi szakasz feladatai",
+                "learningPlan": "A tanulási terv",
+                "advancedArena": "Belépés a haladó arénába",
+                "syllabus": "Az ONIA tanterve"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Beállítás"
     },
     "profileCompletion": {
         "incomplete": "Hiányos",
@@ -1219,6 +1807,7 @@
         "dismissIndicator": "Profil kitöltési emlékeztető elrejtése"
     },
     "join": {
+        "inviteLinkRequired": "A versenyhez való csatlakozáshoz nyissa meg a szervezőtől kapott meghívó linket.",
         "registerFailedInitialMessage": "Regisztráció sikertelen. Ellenőrizze adatait és próbálja újra.",
         "registerFailedGenericMessage": "Váratlan hiba. Próbálja újra később.",
         "participantId": "Résztvevő ID",
@@ -1254,52 +1843,52 @@
         "hasSourceCode": "Forráskódot tartalmaz"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Óvások",
+        "description": "Válassza ki azokat a feladatokat, amelyekkel kapcsolatban óvást szeretne benyújtani, és mindegyikhez adjon részletes indoklást.",
+        "loading": "Óvások betöltése",
+        "loadErrorTitle": "Nem sikerült betölteni az óvásait",
+        "loadErrorDescription": "Próbálja újra, hogy lássa óvásai aktuális állapotát.",
+        "retry": "Próbálja újra",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "Függőben",
+            "accepted": "Elfogadva",
+            "rejected": "Elutasítva"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Hátralévő idő: {time}",
+        "problemFallback": "Feladat #{id}",
+        "committeeResponse": "A bizottság válasza",
+        "removeAppealAria": "Óvás eltávolítása: {problem}",
+        "removeProblem": "Feladat eltávolítása",
+        "reasonLabel": "Az óvás indoka",
+        "reasonPlaceholder": "Fejtse ki, miért nyújt be óvást ezzel a feladattal kapcsolatban...",
+        "explanationAria": "Óvás indoklása: {problem}",
+        "minimumCharacters": "Legalább {minimum} karakter ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 karakter} other {# karakter}}",
+        "completed": "Kész",
+        "submitSuccess": "{count, plural, =1 {Óvás sikeresen benyújtva} other {# óvás sikeresen benyújtva}}",
+        "submitError": "Nem sikerült benyújtani az óvásait. Kérjük, próbálja újra.",
+        "successTitle": "Óvások benyújtva",
+        "successDescription": "Értesítjük, amikor a bizottság válaszol.",
+        "problemsTitle": "Feladatok",
+        "selectAll": "Összes kijelölése ({count})",
+        "draftsTitle": "{count, plural, =1 {1 benyújtandó óvás} other {# benyújtandó óvás}}",
+        "selectPrompt": "A kezdéshez jelöljön ki fent egy vagy több feladatot.",
+        "allAppealed": "Már minden elérhető feladattal kapcsolatban benyújtott óvást.",
+        "completedCount": "{completed}/{total} kész",
+        "completedProgress": "{total} óvásból {completed} kész",
+        "cancel": "Mégse",
+        "submitting": "Benyújtás...",
+        "submitCount": "{count, plural, =1 {Óvás benyújtása} other {# óvás benyújtása}}",
+        "yourAppeals": "Az Ön óvásai",
+        "appealOther": "Óvás további feladatokkal kapcsolatban",
+        "submitAppeal": "Óvás benyújtása",
+        "registeredTitle": "Óvás rögzítve",
+        "registeredDescription": "Óvását rögzítettük. Részletei a feldolgozás után itt jelennek meg.",
+        "expiredDescription": "Az óvások benyújtási időszaka lejárt.",
+        "discardTitle": "Elveti ezeket az óvásokat?",
+        "discardDescription": "Ha bezárja az űrlapot, a nem mentett indoklások elvesznek.",
+        "continueEditing": "Folytassa a szerkesztést",
+        "discard": "Elvetés"
     },
     "achievements": {
         "title": "Eredmények",
@@ -1395,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Első lépések",
+            "FIRST_UPSOLVE": "Második nekifutás",
+            "FIRST_EDITORIAL_READ": "Tanulás a legjobbaktól",
+            "FIRST_SIMULATION": "Főpróba",
             "SOLVE_10": "Kezdő",
             "SOLVE_50": "Feladatvadász",
             "SOLVE_100": "Százas klub",
@@ -1427,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Tudásépítő",
             "ARTICLE_AUTHOR_25": "A közösség tudósa",
             "FIRST_EDITORIAL": "Feladatmagyarázó",
-            "EDITORIAL_AUTHOR_10": "Megoldási mentor"
+            "EDITORIAL_AUTHOR_10": "Megoldási mentor",
+            "THEORY_STREAK_7": "Elméleti hét"
         },
         "descriptions": {
             "FIRST_SOLVE": "Oldja meg első feladatát",
+            "FIRST_UPSOLVE": "Oldja meg egy forduló egyik feladatát a forduló vége után",
+            "FIRST_EDITORIAL_READ": "Olvassa el első feladatmegoldását",
+            "FIRST_SIMULATION": "Fejezze be egy korábbi forduló szimulációját legalább egy beadással",
             "SOLVE_10": "Oldjon meg 10 feladatot",
             "SOLVE_50": "Oldjon meg 50 feladatot",
             "SOLVE_100": "Oldjon meg 100 feladatot",
@@ -1463,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Szerepeljen szerzőként 10 megjelent cikken",
             "ARTICLE_AUTHOR_25": "Szerepeljen szerzőként 25 megjelent cikken",
             "FIRST_EDITORIAL": "Szerepeljen szerzőként az első megjelent feladatmegoldásán",
-            "EDITORIAL_AUTHOR_10": "Szerepeljen szerzőként 10 megjelent feladatmegoldáson"
+            "EDITORIAL_AUTHOR_10": "Szerepeljen szerzőként 10 megjelent feladatmegoldáson",
+            "THEORY_STREAK_7": "Töltse ki a napi elméleti kvízt 7 egymást követő napon"
         },
         "categories": {
             "PROBLEM_SOLVING": "Feladatmegoldás",
@@ -1524,7 +2121,13 @@
             "EXPERT": "21-30. szint: Az alapok elsajátítása",
             "MASTER": "31-40. szint: Kiválóság elérése",
             "LEGEND": "41-50. szint: Legendás státusz"
-        }
+        },
+        "levelTier": "{level}. szint • {tier}",
+        "totalXpValue": "Összes XP: {xp}",
+        "progressValue": "Előrehaladás: {current} / {needed} XP",
+        "toNextLevel": "{level}. szintig: {percent}",
+        "totalXpMaxLevel": "{xp} XP • Maximális szint",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Szűrők",
@@ -1555,7 +2158,33 @@
         "noResultsDescription": "Próbálja módosítani a szűrőket vagy a keresést",
         "resultsCount": "{count, plural, =0 {Nincs feladat} =1 {1 feladat} other {# feladat}}",
         "problemsCount": "{count, plural, =1 {feladat} other {feladat}}",
-        "applyingFilters": "Szűrők alkalmazása..."
+        "applyingFilters": "Szűrők alkalmazása...",
+        "status": "Állapot",
+        "statusOptions": {
+            "all": "Összes feladat",
+            "solved": "Megoldott",
+            "improvable": "Javítható",
+            "attempted": "Megpróbált, pontszám nélkül",
+            "unattempted": "Nem próbált"
+        },
+        "statusHint": "A megoldott 100 pontot jelent. Javítható: 100 alatti pontszáma van.",
+        "sources": "Forrás",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – helyi szakasz",
+            "ONIA_COUNTY": "ONIA – megyei szakasz",
+            "ONIA_NATIONAL": "ONIA – országos szakasz",
+            "LOT": "Válogatott (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Rendezés",
+        "sortOptions": {
+            "recommended": "Ajánlott",
+            "easiest": "Legkönnyebb",
+            "mostSolved": "Legtöbbször megoldott",
+            "newest": "Legújabb",
+            "unattempted": "Nem próbált feladatok elöl"
+        },
+        "skillTags": "Készségek"
     },
     "requiredFields": {
         "title": "Hiányzó kötelező mezők",
@@ -1577,11 +2206,1853 @@
             "schoolTeacher": "Koordináló tanár"
         },
         "selectInstitution": "Intézmény kiválasztása",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Kötelező adatok ellenőrzése...",
+        "loadErrorTitle": "Nem sikerült ellenőrizni a kötelező adatokat",
+        "loadErrorDescription": "Próbálja újra, mielőtt folytatja ezt a versenyt.",
         "success": "Az adatok sikeresen frissítve",
         "error": "Nem sikerült frissíteni az adatokat",
         "updateValues": "Kötelező mezők frissítése"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Csalásgátló",
+            "ariaLabel": "Ennél a versenynél csalásgátló megfigyelés van bekapcsolva",
+            "tooltipTitle": "Csalásgátlóval védett",
+            "tooltipDescription": "Ehhez a versenyhez szükség van az MLCompete Companion alkalmazásra, amely a részvétel alatt figyeli a böngésző tevékenységét és a futó folyamatokat."
+        },
+        "indicator": {
+            "title": "Csalásgátló megfigyelés",
+            "description": "Ez a verseny csalásgátló megfigyelést használ a tisztességes verseny érdekében. A résztvevőknek telepíteniük és futtatniuk kell az MLCompete Companion alkalmazást.",
+            "requirements": "Követelmények",
+            "requirementsList": {
+                "companionApp": "Telepítse az MLCompete Companion alkalmazást",
+                "keepRunning": "A verseny alatt tartsa futva az alkalmazást",
+                "consent": "Adja meg hozzájárulását a tevékenység megfigyeléséhez"
+            },
+            "monitoringScope": "A megfigyelés köre",
+            "monitoringScopeList": {
+                "browserUrls": "Aktív böngésző-URL-ek (az engedélyezett webhelyek listája alapján ellenőrizve)",
+                "processes": "Futó folyamatok (a tiltólista alapján ellenőrizve)",
+                "heartbeat": "Kapcsolat állapota (rendszeres életjel)"
+            },
+            "privacyNote": "Adatvédelmi megjegyzés: csak URL-eket és folyamatneveket gyűjtünk. Az oldalak tartalmát, a billentyűleütéseket és a képernyőképeket nem rögzítjük."
+        },
+        "rules": {
+            "title": "Csalásgátló szabályok",
+            "description": "Ezt a versenyt az MLCompete csalásgátló rendszere védi. A részvétellel Ön elfogadja a következőket:",
+            "rule1": "Az MLCompete Companion alkalmazást telepítenie kell, és a verseny teljes ideje alatt futtatnia kell",
+            "rule2": "Böngészőtevékenységét az engedélyezett webhelyek listája alapján figyeljük",
+            "rule3": "A futó folyamatokat a tiltott alkalmazások listája alapján ellenőrizzük",
+            "rule4": "A szabálysértések automatikus kizárást vonhatnak maguk után",
+            "rule5": "A verseny alatti ki- és visszajelentkezés kizárást válthat ki"
+        },
+        "installModal": {
+            "title": "Csalásgátló Companion alkalmazás szükséges",
+            "description": "Ehhez a versenyhez a tisztességes verseny érdekében szükség van az MLCompete Companion alkalmazásra. Csatlakozás előtt telepítse és indítsa el az alkalmazást.",
+            "downloadSection": {
+                "title": "Companion alkalmazás letöltése",
+                "description": "Válassza ki operációs rendszerét a telepítő letöltéséhez:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64 bites)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel és Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64 bites)",
+                "downloadFor": "Letöltés ehhez: {platform}"
+            },
+            "installSteps": {
+                "title": "A telepítés lépései",
+                "step1": "Töltse le az operációs rendszerének megfelelő telepítőt",
+                "step2": "Futtassa a telepítőt, és kövesse a képernyőn megjelenő utasításokat",
+                "step3": "Indítsa el az MLCompete Companion alkalmazást",
+                "step4": "Jelentkezzen be MLCompete-fiókja adataival",
+                "step5": "Válassza ki ezt a versenyt a listából"
+            },
+            "dataCollection": {
+                "title": "Tájékoztatás az adatgyűjtésről",
+                "description": "A Companion alkalmazás a verseny alatt a következő adatokat gyűjti:",
+                "urls": "Aktív böngésző-URL-ek (az engedélyezett webhelyek ellenőrzéséhez)",
+                "processes": "Futó folyamatok nevei (a tiltott alkalmazások észleléséhez)",
+                "timestamps": "A tevékenység időbélyegei (a szabálysértések nyomon követéséhez)",
+                "privacyNote": "NEM gyűjtjük: az oldalak tartalmát, a billentyűleütéseket, a képernyőképeket és a személyes fájlokat."
+            },
+            "consent": {
+                "label": "Megértettem, és hozzájárulok a fent leírt adatgyűjtéshez",
+                "privacyLink": "Adatvédelmi irányelvek megtekintése"
+            },
+            "buttons": {
+                "cancel": "Mégse",
+                "confirm": "Telepítettem és csatlakoztam",
+                "connecting": "Kapcsolat ellenőrzése..."
+            },
+            "errors": {
+                "notConnected": "A Companion alkalmazás nem észlelhető. Győződjön meg róla, hogy az alkalmazás fut és csatlakozott.",
+                "consentRequired": "A folytatáshoz el kell fogadnia az adatgyűjtési feltételeket."
+            },
+            "status": {
+                "connected": "Companion alkalmazás csatlakoztatva",
+                "disconnected": "Companion alkalmazás nincs csatlakoztatva",
+                "checking": "Kapcsolat állapotának ellenőrzése..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Önt kizárták",
+            "description": "Részvételét ebben a versenyben szabálysértés miatt megszüntették.",
+            "competitionLabel": "Verseny",
+            "reasonLabel": "Indok",
+            "timestampLabel": "Kizárás időpontja",
+            "warningMessage": "A továbbiakban nem férhet hozzá a verseny feladataihoz, és nem küldhet be megoldásokat ehhez a versenyhez.",
+            "acknowledgeButton": "Megértettem",
+            "contactSupport": "Ha úgy gondolja, hogy ez tévedés, vegye fel a kapcsolatot a verseny szervezőivel."
+        },
+        "disqualification": {
+            "bannerTitle": "Önt kizárták",
+            "bannerDescription": "Önt kizárták ebből a versenyből. Amíg a verseny tart, nem küldhet be megoldásokat.",
+            "reason": "Indok",
+            "disqualifiedAt": "Kizárás időpontja",
+            "submissionBlocked": "A beadás le van tiltva, mert Önt kizárták ebből a versenyből."
+        },
+        "statusIndicator": {
+            "connected": "Csatlakoztatva",
+            "monitoring": "Megfigyelés",
+            "interrupted": "Megszakadt",
+            "disconnected": "Nincs kapcsolat",
+            "connectedTooltip": "A Companion alkalmazás csatlakozott, és készen áll a megfigyelésre.",
+            "monitoringTooltip": "A Companion alkalmazás a verseny alatt aktívan figyeli az Ön tevékenységét.",
+            "interruptedTooltip": "A kapcsolat a Companion alkalmazással megszakadt. Győződjön meg róla, hogy az alkalmazás fut.",
+            "disconnectedTooltip": "A Companion alkalmazás nincs csatlakoztatva. Indítsa el az alkalmazást, és jelentkezzen be."
+        },
+        "companionStatus": {
+            "checking": "Kapcsolat állapotának ellenőrzése...",
+            "connected": "Companion alkalmazás csatlakoztatva",
+            "connectedWithMode": "Companion alkalmazás csatlakoztatva ({mode})",
+            "disconnected": "Companion alkalmazás nincs csatlakoztatva",
+            "modeLabel": "Mód",
+            "modes": {
+                "PreJoin": "Csatlakozás előtt",
+                "Active": "Aktív megfigyelés",
+                "Inactive": "Inaktív"
+            },
+            "instructions": {
+                "title": "A csatlakozáshoz:",
+                "step1": "Töltse le az MLCompete Companion alkalmazást",
+                "step2": "Indítsa el az alkalmazást, és jelentkezzen be",
+                "step3": "Válassza ki ezt a versenyt az alkalmazásban",
+                "refresh": "Kapcsolat ellenőrzése",
+                "checking": "Ellenőrzés...",
+                "download": "Alkalmazás letöltése"
+            }
+        },
+        "connectionGate": {
+            "checking": "A Companion alkalmazás kapcsolatának ellenőrzése...",
+            "retry": "Próbálja újra",
+            "connected": "Companion alkalmazás csatlakoztatva",
+            "notConnected": {
+                "title": "Companion alkalmazás szükséges",
+                "description": "Ehhez a versenyhez futnia kell az MLCompete Companion alkalmazásnak. A verseny tartalmának eléréséhez indítsa el az alkalmazást, és jelentkezzen be.",
+                "steps": {
+                    "title": "A folytatáshoz:",
+                    "step1": "Töltse le és telepítse az MLCompete Companion alkalmazást",
+                    "step2": "Indítsa el az alkalmazást, és jelentkezzen be a fiókjával",
+                    "step3": "Válassza ki ezt a versenyt az alkalmazásban"
+                },
+                "checkAgain": "Kapcsolat ellenőrzése",
+                "download": "Alkalmazás letöltése",
+                "startSetup": "Beállítás indítása"
+            },
+            "interrupted": {
+                "title": "A kapcsolat megszakadt",
+                "description": "A kapcsolat a Companion alkalmazással megszakadt. A kizárás elkerülése érdekében győződjön meg róla, hogy az alkalmazás fut.",
+                "lastSeen": "Utolsó életjel: {seconds} másodperce",
+                "checkNow": "Ellenőrzés most"
+            }
+        },
+        "onboardingGate": {
+            "title": "Biztonságos böngésző beállítása szükséges",
+            "sebTitle": "A Safe Exam Browser beállítása",
+            "description": "A(z) {competitionName} versenyhez való csatlakozáshoz végezze el a következő lépéseket.",
+            "sebDescription": "Ehhez a versenyhez Safe Exam Browser (SEB) szükséges – egy biztonságos böngésző, amely a vizsga alatt megakadályozza más alkalmazások elérését. A kezdéshez kövesse az alábbi lépéseket.",
+            "setupOnlyTitle": "Fejezze be a biztonságos böngésző beállítását",
+            "setupOnlyDescription": "Önt hozzáadták a(z) {competitionName} versenyhez. Végezze el a következő lépéseket a Safe Exam Browser beállításához és a verseny feladatainak eléréséhez.",
+            "cancelButton": "Mégse",
+            "loading": "A beállítás állapotának ellenőrzése...",
+            "errorLoading": "Nem sikerült ellenőrizni a beállítás állapotát. Próbálja újra.",
+            "retry": "Próbálja újra",
+            "stepIndicator": {
+                "ariaLabel": "A beállítás előrehaladása",
+                "stepComplete": "{step} - Befejezve",
+                "stepActive": "{step} - Jelenlegi lépés",
+                "stepPending": "{step} - Függőben"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Safe Exam Browser letöltése",
+                    "description": "A Safe Exam Browser (SEB) ingyenes, biztonságos böngésző online vizsgákhoz. Töltse le és telepítse az eszközére.",
+                    "downloadFor": "Letöltés ehhez: {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64 bites)",
+                        "macos": "macOS 11 Big Sur vagy újabb",
+                        "ios": "iOS/iPadOS 12 vagy újabb"
+                    },
+                    "noLinux": "A Safe Exam Browser Linuxra nem érhető el. A részvételhez Windows, macOS vagy iOS rendszerű eszközt használjon.",
+                    "confirmButton": "Telepítettem a SEB-et",
+                    "learnMore": "További információ a Safe Exam Browserről"
+                },
+                "install": {
+                    "title": "Telepítés és indítás",
+                    "description": "Telepítse a Safe Exam Browsert az eszközére, és győződjön meg róla, hogy megfelelően elindul.",
+                    "confirmButton": "Telepítettem és elindítottam a SEB-et",
+                    "step1": "Nyissa meg a letöltött telepítőfájlt",
+                    "step2": "A telepítés befejezéséhez kövesse a képernyőn megjelenő utasításokat",
+                    "step3": "Indítsa el egyszer a Safe Exam Browsert, hogy ellenőrizze a működését"
+                },
+                "sebConfig": {
+                    "title": "Versenykonfiguráció letöltése",
+                    "description": "Töltse le a konfigurációs fájlt, amely a Safe Exam Browsert ehhez a versenyhez kapcsolja.",
+                    "downloadButton": "SEB konfigurációs fájl letöltése",
+                    "instructions": "Letöltés után kattintson duplán a .seb fájlra. Ez automatikusan megnyitja a Safe Exam Browsert a versenyhez szükséges beállításokkal.",
+                    "confirmButton": "Megnyitottam a konfigurációs fájlt"
+                },
+                "consent": {
+                    "title": "Elfogadás és csatlakozás",
+                    "description": "Tekintse át a vizsga feltételeit, és erősítse meg a versenyhez való csatlakozást.",
+                    "sebWarningTitle": "Fontos – olvassa el figyelmesen",
+                    "sebWarning1": "Indítás után a Safe Exam Browser a verseny oldalára zárolja a képernyőt. Nem tud majd más alkalmazásokra váltani.",
+                    "sebWarning2": "Ha a verseny alatt bezárja a Safe Exam Browsert vagy kilép belőle, automatikusan kizárják.",
+                    "sebWarning3": "Kezdés előtt győződjön meg róla, hogy stabil az internetkapcsolata.",
+                    "sebCheckboxLabel": "Tudomásul veszem, hogy ha a verseny alatt kilépek a Safe Exam Browserből, kizárnak, és ezekkel a feltételekkel vállalom a részvételt",
+                    "privacyLink": "Adatvédelmi irányelvek megtekintése",
+                    "joinButton": "Csatlakozás a versenyhez",
+                    "joining": "Csatlakozás...",
+                    "completeSetupButton": "Beállítás befejezése",
+                    "completing": "Befejezés..."
+                }
+            },
+            "errors": {
+                "consentRequired": "A folytatáshoz el kell fogadnia a vizsga feltételeit.",
+                "joinFailed": "Nem sikerült csatlakozni a versenyhez. Próbálja újra."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "A csalásgátló állapotának ellenőrzése...",
+            "onboardingRequired": {
+                "title": "A csalásgátló beállítása szükséges",
+                "description": "A(z) {competitionName} feladatainak elérése előtt el kell végeznie a csalásgátló beállítását.",
+                "startButton": "Beállítás indítása"
+            },
+            "connectionLost": {
+                "title": "A kapcsolat megszakadt",
+                "description": "A kapcsolat a Companion alkalmazással megszakadt. A kizárás elkerülése érdekében győződjön meg róla, hogy az alkalmazás fut.",
+                "lastSeen": "Utolsó életjel: {seconds} másodperce",
+                "reconnect": "Kapcsolat ellenőrzése"
+            }
+        },
+        "setupRequired": {
+            "title": "Beállítás szükséges",
+            "description": "Önt hozzáadták ehhez a versenyhez, de a feladatok elérése előtt el kell végeznie a csalásgátló beállítását.",
+            "completeSetup": "Beállítás befejezése"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "SEB szükséges",
+            "ariaLabel": "Ehhez a versenyhez Safe Exam Browser szükséges",
+            "tooltipTitle": "Safe Exam Browser szükséges",
+            "tooltipDescription": "A versenyen való részvételhez Safe Exam Browsert kell használnia."
+        },
+        "download": {
+            "title": "Safe Exam Browser szükséges",
+            "description": "A biztonságos részvételhez ehhez a versenyhez Safe Exam Browser (SEB) szükséges.",
+            "whatIsSeb": "A SEB egy biztonságos böngésző, amely a verseny alatt megakadályozza más alkalmazások elérését.",
+            "downloadConfig": "SEB konfiguráció letöltése",
+            "downloadConfigDescription": "Töltse le ezt a fájlt, és nyissa meg a SEB-bel a verseny megkezdéséhez.",
+            "installers": {
+                "title": "A Safe Exam Browser telepítése",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Hogyan vehet részt",
+                "step1": "Telepítse a platformjának megfelelő Safe Exam Browsert",
+                "step2": "Töltse le az alábbi versenykonfigurációs fájlt",
+                "step3": "Nyissa meg a .seb fájlt, hogy a SEB kioszk módban induljon el",
+                "step4": "Jelentkezzen be, és teljesítse a versenyt"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Internetkorlátozások",
+        "description": "A(z) {competitionName} versenyhez való csatlakozás internetkorlátozásokat kapcsol be az eszközén:",
+        "restrictions": {
+            "title": "Korlátozott internet-hozzáférés",
+            "description": "Internet-hozzáférése csak az engedélyezett webhelyekre korlátozódik. Ez a jogosulatlan források elérésének megakadályozásával biztosítja a tisztességes versenyt."
+        },
+        "blockedCategories": {
+            "title": "Letiltott webhelykategóriák",
+            "item1": "Közösségi média és üzenetküldő platformok",
+            "item2": "MI-asszisztensek és kódgeneráló eszközök",
+            "item3": "Minden egyéb, nem engedélyezett webhely"
+        },
+        "automaticRemoval": {
+            "title": "Automatikus feloldás",
+            "description": "Ezek a korlátozások automatikusan megszűnnek, amikor a verseny véget ér, vagy amikor kilép a versenyből. Szokásos internet-hozzáférése helyreáll."
+        },
+        "cancel": "Mégse",
+        "acceptAndJoin": "Elfogadás és csatlakozás"
+    },
+    "problemProposals": {
+        "eyebrow": "Feladatlabor",
+        "title": "Alakítson egy jó ötletet a következő kihívássá",
+        "description": "Állítson össze egy teljes feladatjavaslatot, tesztelje az értékelőjét egy elkülönített validációs futtatásban, és küldjön egyetlen ellenőrzött csomagot a platform csapatának.",
+        "newProposal": "Új feladatjavaslat",
+        "evaluatorGuide": "Értékelői útmutató",
+        "untitled": "Cím nélküli feladat",
+        "noSummary": "Adjon meg egy rövid összefoglalót a kihívás bemutatásához.",
+        "updated": "Frissítve: {date}",
+        "stats": {
+            "total": "Összesen",
+            "inReview": "Felülvizsgálat alatt",
+            "needsWork": "Módosítás szükséges"
+        },
+        "safety": {
+            "title": "Privát, amíg egy adminisztrátor jóvá nem hagyja",
+            "description": "A referenciaadatokhoz (ground truth), az értékelő kódjához és a validációs beadásokhoz csak a bírálók férnek hozzá. A jóváhagyás egy feladatpiszkozatot importál az adminisztrációs felületre, és soha nem teszi közzé automatikusan."
+        },
+        "library": {
+            "title": "Az Ön javaslatai",
+            "description": "Folytasson egy piszkozatot, futtasson validációt, vagy válaszoljon a bírálói visszajelzésekre."
+        },
+        "empty": {
+            "title": "Első feladata itt kezdődhet",
+            "description": "Hozza össze az ötletet, a feladatleírást, a fájlokat, az értékelőt és a pontozási modellt. Privát piszkozatot is menthet, mielőtt minden elkészülne.",
+            "action": "Javaslat elkezdése"
+        },
+        "readiness": {
+            "label": "A javaslat készültsége"
+        },
+        "difficulty": {
+            "EASY": "Könnyű",
+            "MEDIUM": "Közepes",
+            "HARD": "Nehéz"
+        },
+        "status": {
+            "DRAFT": "Piszkozat",
+            "PENDING": "Felülvizsgálat alatt",
+            "CHANGES_REQUESTED": "Módosítást kértek",
+            "APPROVED": "Elfogadva · közzétételre vár",
+            "REJECTED": "Nincs jóváhagyva"
+        },
+        "pagination": {
+            "label": "Feladatjavaslatok oldalai",
+            "previous": "Előző oldal",
+            "next": "Következő oldal",
+            "page": "{page}. oldal / {pages}"
+        },
+        "access": {
+            "title": "A feladatjavaslatok nem érhetők el ehhez a fiókhoz",
+            "description": "Fiókja még nem fér hozzá a résztvevői javaslati munkaterülethez."
+        },
+        "error": {
+            "title": "Feladatjavaslatait nem sikerült betölteni",
+            "description": "A javaslati munkaterület átmenetileg nem érhető el. Próbálja újra.",
+            "retry": "Próbálja újra"
+        },
+        "steps": {
+            "label": "A feladatjavaslat lépései",
+            "idea": {
+                "short": "Ötlet",
+                "title": "Határozza meg a kihívást",
+                "description": "Adja meg a bírálóknak a legrövidebb pontos képet arról, mit fognak megtanulni és előállítani a résztvevők."
+            },
+            "statement": {
+                "short": "Feladatleírás",
+                "title": "Írja meg a résztvevőknek szóló feladatleírást",
+                "description": "Ismertesse a feladatot, az adatokat, az elvárt kimenetet, a megkötéseket és a példákat. A Markdown, a táblázatok, a képletek és a kódblokkok támogatottak."
+            },
+            "files": {
+                "short": "Fájlok",
+                "title": "Állítsa össze a felülvizsgálati csomagot",
+                "description": "Minden fájlnak rögzített szerepe és láthatósága van. A privát értékelési anyagok soha nem válnak elérhetővé a résztvevők számára."
+            },
+            "evaluator": {
+                "short": "Értékelő",
+                "title": "Validálja az értékelő interfészét",
+                "description": "Futtassa az értékelőt a mintán és a referenciaadatokon, mielőtt adminisztrátori felülvizsgálatot kér."
+            },
+            "scoring": {
+                "short": "Pontozás",
+                "title": "Tegye érthetővé a pontozást",
+                "description": "Nevezzen el minden részfeladatot és metrikát pontosan úgy, ahogyan a résztvevőknek az értékelési eredményekben látniuk kell."
+            },
+            "review": {
+                "short": "Felülvizsgálat",
+                "title": "Küldjön egyetlen teljes, biztonságos csomagot",
+                "description": "Teljesítse az összes készültségi ellenőrzést, adjon hasznos háttérinformációt a bírálóknak, majd küldje be a jelenlegi verziót."
+            }
+        },
+        "editor": {
+            "back": "Vissza a javaslataimhoz",
+            "newEyebrow": "Új feladatpiszkozat",
+            "editEyebrow": "Feladatjavaslat szerkesztése",
+            "saving": "Mentés...",
+            "autosavePending": "Automatikus mentés függőben",
+            "savedLocally": "Helyben helyreállítva",
+            "saved": "Minden módosítás mentve",
+            "save": "Piszkozat mentése",
+            "previous": "Előző",
+            "next": "Mentés és tovább",
+            "submit": "Beküldés felülvizsgálatra",
+            "resubmit": "Módosítások újraküldése",
+            "cancelReview": "Felülvizsgálat visszavonása",
+            "inReview": "Felülvizsgálat folyamatban",
+            "approved": "Elfogadva · közzétételre vár",
+            "reviewLockedTitle": "A bírálók ezt a verziót ellenőrzik.",
+            "reviewLockedDescription": "A javaslat csak olvasható, amíg a sorban van. Ha újra szerkesztenie kell, vonja vissza a felülvizsgálatot."
+        },
+        "fields": {
+            "title": {
+                "label": "A feladat címe",
+                "placeholder": "Emlékezetes, pontos cím a kihívásnak"
+            },
+            "summary": {
+                "label": "Rövid összefoglaló",
+                "placeholder": "Mit kell elkészíteniük a résztvevőknek, és mitől hasznos a kihívás?",
+                "help": "Ebből lesz a feladatkatalógusban a könnyen átfutható leírás."
+            },
+            "difficulty": {
+                "label": "Várható nehézség"
+            },
+            "evaluationType": {
+                "label": "Beadási formátum",
+                "help": "Válassza ki, milyen formátumot kap az értékelő a résztvevőktől."
+            },
+            "statement": {
+                "label": "Feladatleírás",
+                "placeholder": "Kezdje a céllal, majd írja le az adatokat, a kimenetet, a megkötéseket és a példákat...",
+                "help": "A feladatleírás legyen önmagában teljes. Az opcionális letölthető mellékleteket a Fájlok részben kezelheti; ide soha ne illesszen be ideiglenes feltöltési vagy letöltési URL-eket.",
+                "characters": "{count} karakter"
+            },
+            "author": {
+                "title": "Nyilvános szerzői feltüntetés",
+                "help": "Ha a javaslatot jóváhagyják, pontosan ez a keresztnév- és vezetéknév-formátum jelenik meg. Feltüntetheti a feladat eredeti szerzőjét is.",
+                "firstName": "Keresztnév",
+                "lastName": "Vezetéknév",
+                "noEmail": "A szerző neve nyilvános. Nevet adjon meg, ne e-mail-címet."
+            },
+            "categories": {
+                "label": "Kategóriák",
+                "help": "Válassza ki azokat a témákat, amelyek segítenek a résztvevőknek megtalálni a feladatot. Legfeljebb 20-at jelölhet ki."
+            },
+            "metricPreference": {
+                "label": "Rangsorolási preferencia",
+                "help": "Ez határozza meg, hogyan rendeződnek az egyenlő vagy versengő metrikaértékek a ranglistákon."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "A nagyobb metrika a jobb",
+            "SMALLER_IS_BETTER": "A kisebb metrika a jobb",
+            "FASTER_SUBMISSION_IS_BETTER": "Holtversenyben a korábbi beadás nyer"
+        },
+        "files": {
+            "privacyNotice": "A csak bírálóknak szóló fájlokat privát, lejáró hozzáféréssel továbbítjuk. Egyetlen feltöltésbe se tegyen jelszót, hozzáférési tokent, személyes adatot vagy harmadik fél titkait.",
+            "reviewersOnly": "Csak bírálóknak",
+            "publicAfterApproval": "Jóváhagyás után nyilvános",
+            "maxSize": "Legfeljebb {size}",
+            "choose": "Fájl kiválasztása",
+            "uploading": "Biztonságos feltöltés előkészítése...",
+            "hashing": "Fájl ellenőrzése: {percent}%",
+            "missing": "Még nincs feltöltött fájl.",
+            "tooLarge": "Ez a fájl túllépi a méretkorlátot ({size}).",
+            "open": "{name} megnyitása",
+            "delete": "{name} törlése",
+            "statementImages": "A kiegészítő fájlok csak letölthető mellékletek. Ideiglenes feltöltési vagy letöltési URL-jüket soha ne illessze be a feladatleírásba.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Résztvevői adathalmaz",
+                    "description": "Az adathalmaz vagy kezdőcsomag, amelyet a résztvevők a feladat közzétételekor megkapnak."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Referenciaadatok (ground truth)",
+                    "description": "Az értékelő által használt privát elvárt értékek. CSV, TXT, JSON vagy ZIP formátumban töltheti fel, a résztvevői beadás formátumától függetlenül."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Egyéni értékelő",
+                    "description": "Egy Python-fájl, amely a jelenlegi értékelői interfészt valósítja meg."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Mintabeadás",
+                    "description": "Privát validációs példa, amelynek meg kell felelnie a kiválasztott beadási formátumnak. Felülvizsgálat után automatikusan törlődik, és soha nem kerül nyilvánosságra."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Colab alapmegoldás (baseline)",
+                    "description": "Egy Python solution.py fájl main(dataset_path, output_path) függvénnyel, amely betanít egy egyszerű modellt, és kiírja a beadási fájlt (például submission.csv). Jóváhagyás után ez lesz a kezdőkód minden résztvevő Colab-jegyzetfüzetében."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Referenciabeadás (nem kötelező)",
+                    "description": "Opcionális, privát, bizonyítottan helyes kimenet, amely további módot ad a bírálóknak a pontszámok és az értékelő működésének ellenőrzésére."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Kiegészítő fájl",
+                    "description": "Opcionális letölthető ábrák, dokumentáció, licencek vagy egyéb mellékletek. Ezek nem kerülnek automatikusan a feladatleírásba."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "A jelenlegi interfész elkülönített munkaterületen fut, {seconds} másodperces valós időkorláttal.",
+            "openGuide": "Teljes útmutató megnyitása",
+            "validationTitle": "Az értékelő validálása",
+            "validationDescription": "A platform ellenőrzi az importokat, a fájlok kompatibilitását, a visszatérési értékeket, a részfeladatokat, az időkorlátokat és egy referenciafuttatást, anélkül hogy bármit közzétenne.",
+            "run": "Validáció futtatása",
+            "retry": "Validáció újrafuttatása",
+            "running": "Validáció folyamatban",
+            "staleGuidance": "Ez a kérés túllépte a validáció időkorlátját, vagy már nem egyezik a mentett fájlokkal. Indítson új validációs futtatást.",
+            "requiredFiles": "Futtatáshoz szükséges",
+            "addFiles": "Ugrás a fájlokhoz"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Még nincs validálva",
+            "QUEUED": "Sorban áll",
+            "RUNNING": "Fut",
+            "PASSED": "Sikeres validáció",
+            "FAILED": "Sikertelen validáció",
+            "STALE": "A validáció elavult"
+        },
+        "scoring": {
+            "subtasksTitle": "Részfeladatok és metrikák",
+            "subtasksDescription": "A függvénynevek subtask1, subtask2 és így tovább maradnak. Ezek a címkék magyarázzák az eredményeiket.",
+            "addSubtask": "Részfeladat hozzáadása",
+            "defaultSubtask": "{number}. részfeladat",
+            "name": "A részfeladat neve",
+            "metric": "Metrika címkéje",
+            "metricPlaceholder": "Pontosság, MAE, F1...",
+            "removeSubtask": "{number}. részfeladat eltávolítása"
+        },
+        "review": {
+            "feedbackTitle": "Bírálói visszajelzés",
+            "cancelChangesTitle": "Lezárja ezt a felülvizsgálati kérelmet?",
+            "cancelChangesDescription": "A javaslat és a fájlok megmaradnak, a javaslat visszakerül normál piszkozat állapotba, és kikerül az aktív felülvizsgálati sorból.",
+            "cancelChangesAction": "Felülvizsgálati kérelem visszavonása",
+            "checklistTitle": "Készültségi ellenőrzőlista",
+            "complete": "Kész",
+            "incomplete": "Hiányos",
+            "status": "Jelenlegi készültség",
+            "ready": "Ez a verzió beküldhető.",
+            "notReady": "Beküldés előtt végezze el a hátralévő lépéseket.",
+            "noteLabel": "Megjegyzés a bírálóknak (nem kötelező)",
+            "notePlaceholder": "Magyarázza el a szokatlan fájlformátumokat, az értékelővel kapcsolatos döntéseket, vagy bármit, amit a bírálóknak alaposan tesztelniük kell...",
+            "noteHelp": "Ne illesszen be hozzáférési adatokat vagy privát linkeket. A bírálók már ellenőrzött hozzáférést kapnak a privát anyagokhoz.",
+            "deleteDraftTitle": "A fel nem használt piszkozat törlése",
+            "deleteDraftDescription": "Csak addig érhető el, amíg a javaslatot egyszer sem küldték be. A piszkozat és a feltöltött fájljai nem állíthatók helyre.",
+            "deleteDraftAction": "Piszkozat törlése",
+            "deleteConfirmTitle": "Véglegesen törli ezt a feladatpiszkozatot?",
+            "deleteConfirmDescription": "Ez eltávolítja a javaslatot, és minden feltöltött fájlt biztonságos törlésre ütemez. Ez a művelet nem vonható vissza.",
+            "deleteConfirmCancel": "Piszkozat megtartása",
+            "deleteConfirmAction": "Végleges törlés",
+            "acceptedTitle": "Elfogadva a feladatkatalógusba",
+            "publicationPending": "Egy adminisztrátor most egy rejtett feladatpiszkozatot készít elő. A résztvevők számára csak egy külön közzétételi lépés után válik elérhetővé; Önnek nincs teendője.",
+            "checks": {
+                "idea": {
+                    "title": "Világos ötlet",
+                    "description": "A cím és az összefoglaló elmagyarázza a résztvevő feladatát."
+                },
+                "statement": {
+                    "title": "Teljes feladatleírás",
+                    "description": "A résztvevőknek szóló leírás elég részletes a feladat megoldásához."
+                },
+                "files": {
+                    "title": "Kötelező fájlok",
+                    "description": "Az adathalmaz, a referenciaadatok, az értékelő és a mintabeadás megvan. A referenciabeadás nem kötelező."
+                },
+                "evaluator": {
+                    "title": "Érvényes validáció",
+                    "description": "A legutóbb mentett verzió átment az elkülönített értékelő-validáción."
+                },
+                "scoring": {
+                    "title": "Pontozási címkék",
+                    "description": "Minden részfeladatnak van látható neve és metrikája."
+                }
+            }
+        },
+        "validation": {
+            "title": "Adjon meg legalább 3 karakteres címet.",
+            "summary": "Adjon meg legalább 20 karakteres rövid összefoglalót.",
+            "statement": "Írjon legalább 80 karaktert a feladatleírásba.",
+            "authorFirstName": "Adja meg a szerző keresztnevét.",
+            "authorLastName": "Adja meg a szerző vezetéknevét.",
+            "notReady": "A verzió beküldése előtt teljesítse az összes készültségi ellenőrzést."
+        },
+        "errors": {
+            "save": "A feladatpiszkozatot nem sikerült menteni.",
+            "upload": "A fájlt nem sikerült feltölteni.",
+            "deleteAsset": "A fájlt nem sikerült eltávolítani.",
+            "deleteProposal": "A feladatpiszkozatot nem sikerült törölni.",
+            "validation": "Az értékelő validálását nem sikerült elindítani.",
+            "action": "A felülvizsgálati kérelmet nem sikerült frissíteni.",
+            "editorParse": "A vizuális szerkesztő nem tudta beolvasni ennek a Markdown-tartalomnak egy részét. Váltson Markdown módra, és javítsa ki a forrás elvesztése nélkül.",
+            "conflict": "A javaslatnak létezik újabb verziója. A folytatás előtt töltse be újra, hogy semmilyen munka ne íródjon felül.",
+            "forbidden": "Már nincs jogosultsága a javaslat szerkesztéséhez.",
+            "pendingLimit": "Már elérte a felülvizsgálatra váró javaslatok maximális számát. Várjon egy döntésre, vagy vonjon vissza egy kérelmet.",
+            "reload": "A legújabb verzió újratöltése"
+        },
+        "toasts": {
+            "saved": "Feladatpiszkozat mentve",
+            "fileUploaded": "Fájl biztonságosan feltöltve",
+            "validationStarted": "Az értékelő validálása elindult",
+            "submitted": "Javaslat elküldve felülvizsgálatra",
+            "cancelled": "Felülvizsgálati kérelem visszavonva",
+            "deleted": "Feladatpiszkozat törölve"
+        },
+        "guide": {
+            "back": "Vissza a feladatjavaslatokhoz",
+            "eyebrow": "Értékelői interfész v{version}",
+            "title": "Írjon olyan értékelőt, amelyben a bírálók megbízhatnak",
+            "description": "Használja a közzétett függvényinterfészt és egy minimális, determinisztikus megvalósítást. A validációs futtatás ugyanabban a korlátozott környezetben ellenőrzi a kompatibilitást, amelyet a felülvizsgálat során használunk.",
+            "contract": {
+                "title": "Kötelező Python-interfész",
+                "hash": "Az interfész ujjlenyomata",
+                "entrypoint": "Fő belépési pont",
+                "returns": "Visszatérési érték",
+                "subtasks": "Opcionális részfeladatok",
+                "routing": "Kézi útválasztási jelző",
+                "signatures": "Az összes támogatott bemeneti kombináció",
+                "signatureCase": "{number}. Beadás: {submission}; referenciaadatok: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "CSV, TXT, JSON, NPY vagy NPZ adatkeret (dataframe)",
+                    "ZIP": "kicsomagolt ZIP-könyvtár"
+                }
+            },
+            "template": {
+                "title": "Kezdősablon",
+                "copy": "Sablon másolása",
+                "copied": "Kimásolva"
+            },
+            "files": {
+                "title": "Állítson össze reprodukálható tesztcsomagot",
+                "optional": "Nem kötelező",
+                "localTest": "Helyi tesztparancs",
+                "dataset": {
+                    "title": "Résztvevői adathalmaz",
+                    "description": "Töltse fel pontosan azt a nyilvános adathalmazt vagy kezdőcsomagot, amelyre a résztvevőknek a feladat megoldásához szükségük van."
+                },
+                "evaluator": {
+                    "title": "Értékelő szkript",
+                    "description": "Adjon meg egy evaluator.py fájlt a négy támogatott szignatúra egyikével és a kötelező, négy értékből álló visszatérési formával."
+                },
+                "groundTruth": {
+                    "title": "Referenciaadatok (ground truth)",
+                    "description": "Használjon reprezentatív privát sorokat pontosan azokkal az oszlopokkal és típusokkal, amelyeket az értékelő vár."
+                },
+                "sample": {
+                    "title": "Mintabeadás",
+                    "description": "Adjon meg egy privát, bizonyítottan helyes tesztbeadást a validációhoz. Felülvizsgálat után automatikusan törlődik, és soha nem kerül nyilvánosságra."
+                },
+                "reference": {
+                    "title": "Referenciabeadás",
+                    "description": "Opcionálisan mellékelhet egy további privát, bizonyítottan helyes kimenetet, amelynek a pontszámát meg tudja magyarázni. Felülvizsgálat után automatikusan törlődik."
+                }
+            },
+            "security": {
+                "title": "Az értékelő kód, nem a titkok helye",
+                "description": "A validáció kimenő hálózati hozzáférés nélkül és szigorú erőforráskorlátokkal fut. Az értékelés legyen determinisztikus, és csak a megadott adatkeretekre és munkaterületre korlátozódjon."
+            },
+            "limits": {
+                "title": "Futási korlátok",
+                "timeout": "Valós futási idő",
+                "seconds": "{count} másodperc",
+                "script": "Értékelőfájl"
+            },
+            "libraries": {
+                "title": "Elérhető könyvtárak"
+            },
+            "formats": {
+                "title": "Támogatott adatformátumok"
+            },
+            "start": "Feladatjavaslat elkezdése"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "További fiók- és jelentkezési adatok megosztása a szervezővel ({organizer})",
+        "thirdPartyExplanation": "{organizer} a verseny független, harmadik fél szervezője. Ha hozzájárul, az MLCompete kizárólag azért adja át a következő adatokat – amennyiben azok szerepelnek a fiókjában vagy a versenyre való jelentkezésében –, hogy a szervező ellenőrizhesse és kezelhesse az Ön részvételét ezen a versenyen:",
+        "fields": {
+            "email": "E-mail-cím",
+            "name": "Vezeték- és keresztnév",
+            "grade": "Évfolyam",
+            "institution": "Intézmény"
+        },
+        "publicIdentityNotice": "Nyilvános megjelenített neve, felhasználóneve és részvételi állapota mindenképpen látható marad a szervező számára. Ez a választás csak a fent felsorolt további adatokra vonatkozik.",
+        "optionalAndReversible": "Ez nem kötelező, és nem befolyásolja a csatlakozást. Később módosíthatja. A megosztás kikapcsolásával az MLCompete a jövőben nem mutatja meg ezeket a további adatokat a szervezőnek, de a már megtörtént hozzáférést nem tudja visszavonni. Ha a helyi jogszabályok szerint ehhez a választáshoz szülő vagy gondviselő engedélye szükséges, kérje ki a hozzájárulását, mielőtt bekapcsolja.",
+        "explicitConsent": "Kifejezetten hozzájárulok, hogy az MLCompete átadja ezeket a további fiók- és jelentkezési adatokat a szervezőnek ({organizer}).",
+        "settings": {
+            "title": "Adatmegosztás a szervezővel",
+            "controlLabel": "Adatok megosztása",
+            "shared": "Megosztás bekapcsolva",
+            "notShared": "Nincs megosztva",
+            "saving": "Mentés…",
+            "error": "A választását nem sikerült menteni. Nem változott semmi."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Versenyszervezés",
+            "title": "Rendezzen versenyt a közösségével",
+            "description": "Kérjen ingyenes versenyrendezést, készítsen elő ellenőrzött feladatokat, és kezelje a résztvevőket egyetlen munkaterületen.",
+            "newRequest": "Ingyenes versenyrendezés kérése",
+            "participants": "résztvevő",
+            "noDescription": "Még nincs rövid leírás.",
+            "updated": "Frissítve: {date}",
+            "managed": {
+                "title": "Az Ön által kezelt versenyek",
+                "description": "Jóváhagyott versenyek, amelyeknél Ön kezeli a részleteket, a feladatokat, a meghívókat és a résztvevőket.",
+                "emptyTitle": "Még nincs kezelt versenye",
+                "emptyDescription": "A jóváhagyott rendezési kérelmek itt jelennek meg."
+            },
+            "requests": {
+                "title": "Rendezési kérelmek",
+                "description": "Piszkozatok és kérelmek, amelyeket az MLCompete csapata jelenleg vizsgál.",
+                "emptyTitle": "Még nem kért versenyt",
+                "emptyDescription": "Írja le az eseményt és az ütemezését. A versenyrendezés az MLCompete-en ingyenes."
+            }
+        },
+        "pagination": {
+            "label": "{section} – oldalak",
+            "page": "{page}. oldal / {pages}",
+            "previous": "Előző",
+            "next": "Következő"
+        },
+        "status": {
+            "DRAFT": "Piszkozat",
+            "PENDING": "Felülvizsgálat alatt",
+            "CHANGES_REQUESTED": "Módosítást kértek",
+            "APPROVED": "Jóváhagyva",
+            "REJECTED": "Nincs jóváhagyva",
+            "CANCELLED": "Visszavonva"
+        },
+        "lifecycle": {
+            "UPCOMING": "Közelgő",
+            "ONGOING": "Folyamatban",
+            "ENDED": "Véget ért"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Először a verseny",
+                "short": "A feladatok jóváhagyás után kerülnek hozzá",
+                "description": "Kérje most a versenyt. Jóváhagyás után minden feladatot a szervezői munkaterületről küldjön be felülvizsgálatra."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Verseny feladatokkal",
+                "short": "A verseny és a feladatok együtt",
+                "description": "A kérelem elküldése előtt készítse elő a versenyt és legalább egy teljes feladatjavaslatot."
+            }
+        },
+        "requestEditor": {
+            "back": "Vissza a versenyeimhez",
+            "newEyebrow": "Új rendezési kérelem",
+            "editEyebrow": "Rendezési kérelem",
+            "untitled": "Cím nélküli verseny",
+            "feedback": "Bírálói visszajelzés",
+            "format": {
+                "title": "Válassza ki, hogyan kezdi",
+                "description": "Kérheti csak a versenyt, vagy már az elejétől csatolhat felülvizsgálandó feladatjavaslatokat."
+            },
+            "details": {
+                "title": "A verseny adatai"
+            },
+            "settings": {
+                "title": "Ütemezés és beállítások"
+            },
+            "problems": {
+                "title": "Feladatok",
+                "withProblems": "A rendezési kérelem elküldése előtt legalább egy kapcsolódó feladatot be kell küldeni felülvizsgálatra.",
+                "later": "A kérelem jóváhagyása után a verseny munkaterületéről adhat hozzá és küldhet be feladatokat.",
+                "add": "Feladat hozzáadása",
+                "untitled": "Cím nélküli feladat",
+                "empty": "Még nincs kapcsolódó feladatjavaslat."
+            },
+            "readiness": {
+                "title": "Felülvizsgálatra kész",
+                "identity": "Név és összefoglaló",
+                "schedule": "Jövőbeli ütemezés, legfeljebb 180 nap",
+                "details": "Leírás és szabályok",
+                "problem": "Egy beküldött feladat"
+            }
+        },
+        "fields": {
+            "name": "A verseny neve",
+            "shortDescription": "Rövid leírás",
+            "description": "Teljes leírás",
+            "rules": "Szabályok",
+            "startTime": "Kezdés",
+            "endTime": "Befejezés",
+            "competitionType": "Pontozási mód",
+            "access": "Hozzáférés",
+            "selectionLimit": "Feladatonként kiválasztott beadások",
+            "commentsEnabled": "Hozzászólások engedélyezése",
+            "commentsEnabledHelp": "A résztvevők használhatják a verseny hozzászólási funkcióit.",
+            "allowPublicQuestions": "Nyilvános kérdések engedélyezése",
+            "allowPublicQuestionsHelp": "A jóváhagyott kérdéseket minden résztvevő láthatja."
+        },
+        "competitionType": {
+            "CLASSIC": "Klasszikus, a végső pontszámok a végéig rejtve maradnak",
+            "CASUAL": "Kötetlen, a végső pontszámok azonnal láthatók"
+        },
+        "access": {
+            "PRIVATE": "Csak meghívással",
+            "PUBLIC": "Nyilvánosan megtalálható"
+        },
+        "actions": {
+            "save": "Piszkozat mentése",
+            "saveChanges": "Változtatások mentése",
+            "cancelReview": "Felülvizsgálat visszavonása",
+            "manageCompetition": "Verseny kezelése",
+            "resubmit": "Módosítások újraküldése",
+            "submit": "Beküldés felülvizsgálatra",
+            "createDraft": "Piszkozat létrehozása",
+            "delete": "Piszkozat törlése"
+        },
+        "deleteDialog": {
+            "title": "Törli ezt a rendezési kérelmet?",
+            "description": "A piszkozat véglegesen törlődik. Ez nem vonható vissza.",
+            "cancel": "Piszkozat megtartása",
+            "confirm": "Törlés"
+        },
+        "validation": {
+            "name": "Adjon meg legalább 3 karakteres versenynevet.",
+            "schedule": "Válassza ki a verseny kezdési és befejezési dátumát és időpontját.",
+            "problemRequired": "Előbb küldjön be legalább egy kapcsolódó feladatjavaslatot.",
+            "notReady": "Felülvizsgálat előtt töltse ki a verseny kötelező adatait."
+        },
+        "toasts": {
+            "saved": "Rendezési kérelem mentve",
+            "cancelled": "Felülvizsgálat visszavonva",
+            "submitted": "Rendezési kérelem beküldve",
+            "deleted": "Piszkozat törölve",
+            "competitionSaved": "Verseny frissítve"
+        },
+        "errors": {
+            "conflict": "Ez az oldal elavult. Újabb módosítás előtt töltse be újra.",
+            "save": "A rendezési kérelmet nem sikerült menteni.",
+            "action": "A felülvizsgálati kérelmet nem sikerült frissíteni.",
+            "delete": "A piszkozatot nem sikerült törölni.",
+            "hasLibraryImports": "Ebben a fordulóban a feladattárból importált feladatok vannak, és az ilyen fordulónak privátnak kell maradnia. Amíg a forduló nem kezdődött el, a Feladatok oldalon eltávolíthatja az importált feladatokat, majd nyilvánossá teheti."
+        },
+        "clone": {
+            "action": "Klónozás",
+            "dialogTitle": "Klónozza a(z) „{name}” versenyt?",
+            "dialogDescription": "A másolat átveszi a szövegeket és a beállításokat. A kezdési és befejezési dátumokat, a feladatokat és a résztvevőket nem veszi át. Ez egy új kérelem, piszkozatként: a rendezés előtt ismét felülvizsgálaton megy át.",
+            "confirm": "Klónozás",
+            "cancel": "Mégse",
+            "created": "A másolat piszkozatként létrejött. Válassza ki a forduló dátumait.",
+            "errors": {
+                "limit": "Elérte a rendezési kérelmek korlátját. Töröljön egy már nem szükséges piszkozatot, vagy próbálja újra később.",
+                "generic": "A másolatot nem sikerült létrehozni. Próbálja újra."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: írás és előnézet",
+            "write": "Írás",
+            "preview": "Előnézet",
+            "hint": "Formázza a szöveget Markdownnal: címsorok (#), listák (-), **félkövér szöveg**, linkek, táblázatok, kódblokkok és LaTeX-képletek $…$ között. A szkripteket és a stílusokat eltávolítjuk.",
+            "loading": "Előnézet készítése…",
+            "empty": "Még nem írt semmit, amit meg lehetne jeleníteni.",
+            "blank": "Ebből a szövegből semmi sem marad megjeleníthető.",
+            "tooLong": "Az előnézet legfeljebb {max, number} karakterig működik, a szöveg pedig {count, number} karakteres. A szöveg ettől még menthető.",
+            "retry": "Próbálja újra",
+            "errors": {
+                "limit": "Rövid idő alatt túl sok előnézetet kért. Várjon egy percet, majd próbálja újra.",
+                "generic": "Az előnézetet nem sikerült elkészíteni. Próbálja újra."
+            }
+        },
+        "library": {
+            "title": "Feladatok a feladattárból",
+            "description": "Adjon nyilvános gyakorlófeladatokat a fordulójához. Minden importálás egy másolat: a résztvevők a fordulón belül oldják meg, a feladattárban lévő feladat pedig változatlan marad.",
+            "privateNote": "Az importált feladatokat tartalmazó fordulónak privátnak kell maradnia: amíg ilyen feladatai vannak, nem tehető nyilvánossá.",
+            "retry": "Próbálja újra",
+            "unavailable": {
+                "title": "Ennél a fordulónál az importálás nem érhető el",
+                "general": "A feladattárból importálni csak még el nem kezdődött privát fordulókba lehet.",
+                "public": "Ez a forduló nyilvános.",
+                "started": "Ez a forduló már elkezdődött.",
+                "notApproved": "Ennek a fordulónak a rendezését még nem hagyták jóvá."
+            },
+            "imported": {
+                "title": "Ebbe a fordulóba importálva",
+                "count": "{count} / {limit}",
+                "empty": "Még nem importált feladatot a feladattárból.",
+                "importedAt": "Importálva: {date}",
+                "remove": "Eltávolítás",
+                "removeLabel": "Feladat eltávolítása: {title}",
+                "loadError": "Az importált feladatokat nem sikerült betölteni."
+            },
+            "remove": {
+                "title": "Eltávolítja a(z) „{title}” feladatot a fordulóból?",
+                "description": "A fordulójában lévő másolat törlődik. A feladattárban lévő feladat változatlan marad, és amíg a forduló el nem kezdődik, újra importálhatja.",
+                "confirm": "Eltávolítás",
+                "cancel": "Feladat megtartása"
+            },
+            "search": {
+                "title": "Keresés a feladattárban",
+                "label": "Feladat címe",
+                "placeholder": "például: osztályozás",
+                "submit": "Keresés",
+                "loading": "Keresés a feladattárban…",
+                "results": "{count, plural, =0 {Nem található feladat} one {# feladat található} other {# feladat található}}",
+                "empty": "Egyetlen nyilvános feladat sem felel meg a keresésnek.",
+                "error": "A feladattárat nem sikerült betölteni.",
+                "import": "Importálás",
+                "importLabel": "Feladat importálása: {title}",
+                "alreadyImported": "Importálva",
+                "alreadyImportedLabel": "Importálva: {title}",
+                "opensInNewTab": "(új lapon nyílik meg)"
+            },
+            "toasts": {
+                "imported": "A feladat importálva a fordulóba",
+                "removed": "A feladat eltávolítva a fordulóból"
+            },
+            "errors": {
+                "notAllowed": "Az importálás már nem lehetséges: a fordulónak privátnak, jóváhagyottnak és még el nem kezdettnek kell lennie.",
+                "duplicate": "Ez a feladat már importálva van ebbe a fordulóba.",
+                "limit": "Elérte a fordulónkénti korlátot: {limit, plural, one {# importált feladat} other {# importált feladat}}.",
+                "notFound": "Ez a feladat már nem érhető el a feladattárban.",
+                "import": "A feladatot nem sikerült importálni. Próbálja újra.",
+                "removeNotAllowed": "Ez a feladat már nem távolítható el: az importált feladatok csak a forduló kezdete előtt távolíthatók el.",
+                "remove": "A feladatot nem sikerült eltávolítani. Próbálja újra."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Piszkozat",
+            "PENDING": "Felülvizsgálat alatt",
+            "CHANGES_REQUESTED": "Módosítást kértek",
+            "APPROVED": "Jóváhagyva",
+            "REJECTED": "Nincs jóváhagyva"
+        },
+        "problemDifficulty": {
+            "EASY": "Könnyű",
+            "MEDIUM": "Közepes",
+            "HARD": "Nehéz"
+        },
+        "problemEditor": {
+            "back": "Vissza: {competition}",
+            "scopeLabel": "Versenyfeladat",
+            "scopeDescription": "Ez a javaslat a(z) {competition} versenyhez tartozik. Ugyanazon a technikai validáción és felülvizsgálaton megy át, mint bármely nyilvános feladatjavaslat.",
+            "submit": "Feladat beküldése felülvizsgálatra",
+            "approvedTitle": "Feladat jóváhagyva",
+            "approvedDescription": "Az ellenőrzött feladat a(z) {competition} versenyhez kapcsolódik, és a verseny ütemezése szerint lesz elérhető."
+        },
+        "publicCta": {
+            "title": "Saját versenyt rendezne?",
+            "description": "A versenyrendezés ingyenes. Javasolja az eseményt, küldjön be ellenőrzött feladatokat, és hívjon meg résztvevőket a szervezői munkaterületről.",
+            "action": "Rendezzen ingyen versenyt"
+        },
+        "organizer": {
+            "back": "Vissza a versenyeimhez",
+            "publicPage": "Résztvevői oldal megnyitása",
+            "eyebrow": "Szervezői munkaterület",
+            "stats": {
+                "status": "Állapot",
+                "problems": "Feladatok",
+                "participants": "Résztvevők"
+            },
+            "tabs": {
+                "label": "Versenykezelés",
+                "overview": "Áttekintés",
+                "details": "Részletek",
+                "problems": "Feladatok",
+                "participants": "Résztvevők"
+            },
+            "overview": {
+                "title": "A verseny áttekintése",
+                "noDescription": "Adjon meg egy rövid leírást, hogy a résztvevők első pillantásra megértsék, miről szól az esemény.",
+                "starts": "Kezdés",
+                "ends": "Befejezés",
+                "access": "Formátum",
+                "attention": "Röviden",
+                "pendingInvites": "Függőben lévő meghívók",
+                "problemProposals": "Feladatjavaslatok",
+                "nextTitle": "Következő teendők",
+                "actions": {
+                    "inviteTitle": "Résztvevők meghívása",
+                    "inviteDescription": "Keressen platformfelhasználókat, vagy küldjön biztonságos meghívót e-mailben.",
+                    "problemTitle": "Feladat beküldése",
+                    "problemDescription": "Készítse el az adathalmazt és az értékelőt, majd küldje be a feladatot felülvizsgálatra.",
+                    "detailsTitle": "A verseny adatainak áttekintése",
+                    "detailsDescription": "Tartsa naprakészen az ütemezést, a szabályokat és a láthatóságot."
+                }
+            },
+            "details": {
+                "title": "A verseny adatai",
+                "description": "Kezelje a résztvevőknek szóló tartalmat és azokat a beállításokat, amelyek jelenleg biztonságosan módosíthatók.",
+                "permissionTitle": "Szervezői jogosultságok",
+                "permissionDescription": "Az elérhető mezők a verseny aktuális fázisától függenek. A módosításokat verzióellenőrzés védi.",
+                "locked": "Ezek a beállítások a verseny jelenlegi fázisában már nem módosíthatók."
+            },
+            "problems": {
+                "title": "A verseny feladatai",
+                "description": "Minden feladat ehhez a versenyhez kapcsolódik, és átmegy a technikai validáción és a szerkesztői felülvizsgálaton.",
+                "add": "Feladat hozzáadása",
+                "emptyTitle": "Még nincsenek feladatok",
+                "emptyDescription": "Kezdjen egy javaslatot a nyilvános adathalmazzal, az értékelővel, a referenciaadatokkal és a mintabeadással."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Résztvevők meghívása",
+                "description": "Hívjon meg egy meglévő MLCompete-felhasználót anélkül, hogy a fiókja privát adatai láthatóvá válnának, vagy küldjön biztonságos linket egy e-mail-címre.",
+                "mode": {
+                    "PLATFORM_USER": "Platformfelhasználó",
+                    "EMAIL": "E-mail-cím"
+                },
+                "modeLabel": "A meghívó címzettje",
+                "searchLabel": "Felhasználó keresése",
+                "searchPlaceholder": "Keresés felhasználónév vagy név alapján",
+                "clearUser": "Kiválasztott felhasználó törlése",
+                "noUsers": "Nem található elérhető felhasználó.",
+                "emailLabel": "A résztvevő e-mail-címe",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "A címzett a meghívó elfogadása előtt bejelentkezhet vagy fiókot hozhat létre.",
+                "messageLabel": "Üzenet (nem kötelező)",
+                "messagePlaceholder": "Adjon hasznos tájékoztatást a résztvevőnek.",
+                "send": "Meghívó küldése",
+                "locked": "Meghívók csak a rendezési kérelem jóváhagyása után küldhetők, és csak addig, amíg a verseny lehetővé teszi a résztvevők kezelését."
+            },
+            "pending": {
+                "title": "Meghívók",
+                "description": "Tekintse át az összes meghívót, és kezelje a még függőben lévőket. A biztonságos linkek hét nap után lejárnak.",
+                "empty": "Még nincsenek meghívók.",
+                "resend": "Újraküldés",
+                "retryEmail": "E-mail újraküldése",
+                "revoke": "Visszavonás",
+                "deliveryLabel": "E-mail kézbesítése",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "E-mail sorban áll",
+                    "SENT": "E-mail elküldve",
+                    "FAILED": "Az e-mail kézbesítése sikertelen"
+                },
+                "status": {
+                    "PENDING": "Függőben",
+                    "ACCEPTED": "Elfogadva",
+                    "REVOKED": "Visszavonva",
+                    "EXPIRED": "Lejárt"
+                }
+            },
+            "list": {
+                "title": "Résztvevők",
+                "count": "{count, plural, one {# aktív résztvevő} other {# aktív résztvevő}}",
+                "empty": "Még egy résztvevő sem csatlakozott.",
+                "external": "Résztvevői fiók",
+                "active": "Aktív",
+                "removed": "Eltávolítva",
+                "removeLabel": "{name} eltávolítása",
+                "profileShared": "Profil megosztva",
+                "profileNotShared": "Profil nincs megosztva",
+                "personalFields": {
+                    "name": "Név",
+                    "email": "E-mail",
+                    "grade": "Évfolyam",
+                    "institution": "Intézmény"
+                }
+            },
+            "remove": {
+                "title": "Eltávolítja a résztvevőt: {name}?",
+                "description": "A résztvevő elveszíti a hozzáférését ehhez a versenyhez.",
+                "withSubmissions": "A résztvevő elveszíti a hozzáférését, de a meglévő beadásai és az auditnaplója megmarad.",
+                "cancel": "Résztvevő megtartása",
+                "confirm": "Eltávolítás"
+            },
+            "errors": {
+                "conflict": "Ez a résztvevő vagy meghívó időközben megváltozott. Frissítse az oldalt, és próbálja újra.",
+                "chooseUser": "Előbb válasszon ki egy platformfelhasználót.",
+                "invitesLocked": "A verseny ezen fázisában nem küldhetők meghívók.",
+                "email": "Adjon meg érvényes e-mail-címet.",
+                "emailDeliveryFailed": "A meghívó létrejött, de az e-mailt nem sikerült kézbesíteni. Próbálja újra az alábbi meghívónál.",
+                "invite": "A meghívót nem sikerült elküldeni.",
+                "resend": "A meghívót nem sikerült újraküldeni.",
+                "revoke": "A meghívót nem sikerült visszavonni.",
+                "remove": "A résztvevőt nem sikerült eltávolítani."
+            },
+            "toasts": {
+                "invited": "Meghívó elküldve",
+                "resent": "Meghívó újraküldve",
+                "emailQueued": "A meghívó e-mail sorba állítva",
+                "emailSent": "A meghívó e-mail elküldve",
+                "emailFailed": "A meghívó létrejött, de az e-mail kézbesítése sikertelen",
+                "revoked": "Meghívó visszavonva",
+                "removed": "Résztvevő eltávolítva"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Versenymeghívó",
+            "title": "Meghívást kapott egy versenyre",
+            "description": "Fogadja el a meghívót, hogy MLCompete-fiókjával csatlakozzon ehhez a versenyhez.",
+            "unavailableTitle": "Ez a meghívó nem érhető el",
+            "unavailableDescription": "Lehet, hogy a link lejárt, visszavonták, vagy már felhasználták.",
+            "checking": "A meghívó biztonságos ellenőrzése…",
+            "retry": "Próbálja újra",
+            "browseCompetitions": "Versenyek böngészése",
+            "competition": "Verseny",
+            "organizer": "Szervező",
+            "recipient": "Címzett",
+            "expires": "Lejár",
+            "status": "Állapot: {status}",
+            "accept": "Elfogadás és csatlakozás",
+            "accepting": "Csatlakozás…",
+            "signIn": "Az elfogadáshoz jelentkezzen be",
+            "errors": {
+                "unavailable": "Ez a meghívó már nem fogadható el.",
+                "generic": "Nem sikerült megnyitni ezt a meghívót."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Feladatsorok",
+        "eyebrow": "Gyakorlás témák szerint",
+        "eyebrowSet": "Feladatsor",
+        "description": "Az ONIA csapata által válogatott feladatok, abban a sorrendben, ahogyan érdemes megoldani őket. A sáv azt mutatja, hányat oldott meg 100 ponttal.",
+        "metaDescription": "Válogatott gépi tanulási feladatsorok az ONIA-ra való felkészüléshez: első feladatok, az ONIA 2026 szakaszai, számítógépes látás és NLP.",
+        "allProblems": "Összes feladat",
+        "problemCount": "{count, plural, one {# feladat} other {# feladat}}",
+        "progress": "{solved} / {total} megoldva",
+        "improvable": "{count} javítható",
+        "progressLabel": "Előrehaladás – {title}: {total} feladatból {solved} megoldva",
+        "open": "Feladatsor megnyitása",
+        "start": "Kezdés az első feladattal",
+        "continue": "Folytatás: {title}",
+        "completed": "A feladatsor minden feladatát megoldotta. Szép munka!",
+        "signInForProgress": "Jelentkezzen be, hogy lássa, hány feladatot oldott meg az egyes feladatsorokból.",
+        "empty": "Még nincsenek közzétett feladatsorok.",
+        "errorLoading": "Nem sikerült betölteni a feladatsorokat.",
+        "errorLoadingSet": "Nem sikerült betölteni ezt a feladatsort.",
+        "backToSets": "Összes feladatsor",
+        "problemsInSet": "A feladatsor feladatai",
+        "noProblemsYet": "Ebben a feladatsorban még nincsenek nyilvános feladatok.",
+        "rowTitle": "Feladatsorok",
+        "rowDescription": "Témák és ONIA-szakaszok szerint csoportosított feladatok, az Ön előrehaladásával.",
+        "viewAll": "Összes feladatsor"
+    },
+    "simulation": {
+        "title": "A verseny szimulálása",
+        "description": "Oldja meg a feladatokat {duration} alatt, ameddig a forduló tartott. A végén megtudja, hányadik lett volna a végső ranglistán {count, plural, one {# résztvevő} other {# résztvevő}} között.",
+        "rules": "Minden feladatnál a szimuláció alatt beküldött beadásai közül a legjobb pontszám számít. A fordulóval ellentétben nem Ön választja ki, mely beadások számítanak. A szimulációt bármikor leállíthatja.",
+        "start": "Szimuláció indítása",
+        "starting": "Indítás...",
+        "signIn": "Jelentkezzen be a szimuláció indításához",
+        "runningElsewhere": "Már fut egy szimulációja. Fejezze be, mielőtt újat indít.",
+        "goToRunning": "Ugrás a futó szimulációhoz",
+        "notYet": "A szimuláció a végeredmények közzététele után lesz elérhető.",
+        "runningTitle": "Szimuláció folyamatban",
+        "timeLeft": "Hátralévő idő",
+        "problemsTitle": "A szimuláció feladatai",
+        "problem": "Feladat",
+        "yourScore": "Az Ön pontszáma",
+        "bestOfficial": "Legjobb a fordulóban",
+        "submissions": "Beadások",
+        "noScore": "–",
+        "finishNow": "Szimuláció befejezése most",
+        "finishConfirm": "Befejezi most? Az ezután beküldött beadások nem számítanak.",
+        "keepGoing": "Szimuláció folytatása",
+        "finishing": "Befejezés...",
+        "resultTitle": "A szimuláció eredménye",
+        "rank": "{total} résztvevő közül a(z) {rank}. helyen végzett volna",
+        "tied": "{count, plural, one {holtversenyben egy résztvevővel} other {holtversenyben # résztvevővel}}",
+        "betterThan": "Jobb, mint a résztvevők {percent}%-a",
+        "totalScore": "Az Ön pontszáma",
+        "topScore": "Legjobb",
+        "medianScore": "Medián",
+        "pending": "{count, plural, one {Egy beadás értékelése még folyamatban van} other {# beadás értékelése még folyamatban van}}; az eredmény változhat.",
+        "tryAgain": "Újbóli szimuláció",
+        "previousAttempts": "Korábbi szimulációi",
+        "attemptSummary": "{score} pont, {rank}. hely ({total} résztvevő közül)",
+        "banner": "Szimuláció folyamatban",
+        "bannerLink": "Szimuláció megtekintése",
+        "timeUp": "Lejárt az idő. Az eredmény kiszámítása...",
+        "error": "Nem sikerült frissíteni a szimulációt. Próbálja újra.",
+        "durationHours": "{hours, plural, one {1 óra} other {# óra}}",
+        "durationHoursMinutes": "{hours, plural, one {1 óra} other {# óra}} {minutes} perc",
+        "durationMinutes": "{minutes} perc"
+    },
+    "skillTags": {
+        "label": "Készségek",
+        "groups": {
+            "TASK": "Feladattípus",
+            "DATA": "Adatok",
+            "TECHNIQUE": "Technika",
+            "METRIC": "Metrika"
+        },
+        "tags": {
+            "CLASSIFICATION": "Osztályozás",
+            "REGRESSION": "Regresszió",
+            "CLUSTERING": "Klaszterezés",
+            "TABULAR": "Táblázatos adatok",
+            "COMPUTER_VISION": "Számítógépes látás",
+            "NLP": "Szöveg (NLP)",
+            "AUDIO": "Hang",
+            "TIME_SERIES": "Idősorok",
+            "FEATURE_ENGINEERING": "Jellemzőképzés",
+            "METRIC_ACCURACY": "Pontosság (accuracy)",
+            "METRIC_F1": "F1, precizitás, felidézés",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (abszolút hiba)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (klaszterezés)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Korreláció (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Feladatspecifikus pontszám"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Tippek",
+            "progress": "{revealed} / {total} megnyitva",
+            "hintNumber": "{number}. tipp",
+            "open": "{number}. tipp megnyitása",
+            "tryFirst": "Először próbálkozzon egyedül. A tippek egyenként nyílnak meg.",
+            "oneAtATime": "A következőt csak akkor nyissa meg, ha elakadt.",
+            "allOpen": "Az összes tippet megnyitotta.",
+            "signInPrompt": "A tippek egyenként nyílnak meg, fiókonként.",
+            "signIn": "Jelentkezzen be a megnyitásukhoz",
+            "lockedRound": "A tippek a forduló vége után jelennek meg.",
+            "lockedSimulation": "A tippek rejtve vannak, amíg ezt a fordulót szimulálja.",
+            "error": "Nem sikerült megnyitni a tippet. Próbálja újra."
+        },
+        "editorial": {
+            "title": "Feladatmegoldás",
+            "lockedAttempt": "A feladatmegoldás a feladathoz beküldött első beadása után nyílik meg. Először próbálkozzon, aztán olvasson.",
+            "lockedSignIn": "A feladatmegoldás megnyitásához jelentkezzen be, és küldjön be egy megoldást.",
+            "lockedSimulation": "A feladatmegoldás rejtve van, amíg ezt a fordulót szimulálja.",
+            "lockedRound": "A feladatmegoldás a forduló vége után jelenik meg.",
+            "waitingOfficial": "A forduló hivatalos feladatmegoldása a kiemelt megoldásokkal már várja Önt.",
+            "waitingCommunity": "{count, plural, one {Egy közösségi feladatmegoldás várja Önt.} other {# közösségi feladatmegoldás várja Önt.}}",
+            "signIn": "Bejelentkezés",
+            "officialTitle": "Hivatalos feladatmegoldás · {competition}"
+        },
+        "next": {
+            "eyebrow": "Megoldotta",
+            "title": "Következő: {title}",
+            "reasonSameTagHarder": "Ugyanaz a téma, egy fokkal nehezebb.",
+            "reasonPath": "Az ONIA-útvonal moduljának következő feladata: {module}.",
+            "reasonRecommended": "Önnek ajánlott a még meg nem oldott feladatok közül.",
+            "open": "Feladat megnyitása"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA-útvonal",
+        "title": "Az Ön útja az ONIA-ig",
+        "description": "Néhány hetes modulok: Academia AI-leckék, platformfeladatok és egy valódi forduló szimulációja. A hetek az Ön kezdésétől számítanak, és előrehaladását elmentjük.",
+        "errorLoading": "Nem sikerült betölteni az ONIA-útvonalat.",
+        "retry": "Próbálja újra",
+        "startOption": "{week}. hét · {position}. modul: {title}",
+        "start": {
+            "title": "Indulás az útvonalon",
+            "description": "Válassza ki, honnan indul. Ha már tud Pythonban programozni, hagyja ki az első modulokat; a hetek mától számítanak.",
+            "choose": "Kezdés innen",
+            "submit": "Kezdés",
+            "move": "A kezdés áthelyezése",
+            "error": "Nem sikerült menteni. Próbálja újra.",
+            "change": "A kiindulópont módosítása",
+            "changeHint": "Más kezdőhét választásakor a számlálás mától újraindul. Az elvégzett leckék és feladatok teljesítettek maradnak."
+        },
+        "signedOut": {
+            "title": "Mentse az előrehaladását",
+            "description": "Jelentkezzen be, hogy mindig tudja, hol tartott: a platform megjegyzi az Academia AI-leckéit, a feladatait és a szimulációit.",
+            "signIn": "Bejelentkezés"
+        },
+        "week": "{week}. hét / {total}",
+        "continue": "Folytatás ott, ahol abbahagyta",
+        "finished": "Végigjárta a teljes útvonalat. Szép munka!",
+        "scheduled": "Ezen a héten: {position}. modul, {title}",
+        "modulesTitle": "Modulok",
+        "modulesDescription": "{total, plural, one {# hét} other {# hét}}, az első Python-programjától az országos szakasz szimulációjáig.",
+        "noModules": "A modulok hamarosan itt jelennek meg.",
+        "moduleAriaLabel": "{position}. modul: {title}",
+        "weeks": "{from}–{to}. hét",
+        "youAreHere": "Itt tart",
+        "yourWeek": "Az Ön hete",
+        "status": {
+            "NOT_STARTED": "Nincs elkezdve",
+            "IN_PROGRESS": "Folyamatban",
+            "DONE": "Kész"
+        },
+        "stepsDone": "{done} / {total} lépés",
+        "progressLabel": "Előrehaladás – {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Academia AI-lecke",
+                "PROBLEM": "Feladat",
+                "CHECKPOINT": "Ellenőrző szimuláció"
+            },
+            "untitled": "Következő lépés",
+            "openLesson": "Lecke megnyitása",
+            "solveProblem": "Feladat megoldása",
+            "simulate": "Szimuláció kiválasztása",
+            "opensAcademy": "(az Academia AI új lapon nyílik meg)"
+        },
+        "library": {
+            "title": "Könyvtár",
+            "description": "A korábbi tanulási terv dokumentumai: a tanterv, jegyzetek, oktatóanyagok, feladatmegoldások és a válogatott felkészítő anyagai. A modulok ott hivatkoznak rájuk, ahol hasznosak."
+        },
+        "module": {
+            "back": "Összes modul",
+            "eyebrow": "{position}. modul · {from}–{to}. hét",
+            "startPath": "Kezdje el az útvonalat, hogy lássa, hol tart",
+            "signInForProgress": "Jelentkezzen be, hogy lássa, mit végzett el ebből a modulból.",
+            "lessons": "Academia AI-leckék",
+            "lessonsHint": "Egy lecke akkor kap pipát, ha ugyanazzal a fiókkal megoldja a gyakorlatát az Academia AI-on. A leckék román nyelvűek.",
+            "done": "Kész",
+            "openLesson": "Lecke megnyitása",
+            "problems": "Feladatok",
+            "target": "cél: {score, plural, one {# pont} other {# pont}}",
+            "anyScore": "bármilyen 0-nál nagyobb pontszám",
+            "best": "legjobb pontszáma: {score}",
+            "openProblem": "Megnyitás",
+            "checkpoint": "Ellenőrző szimuláció",
+            "checkpointHint": "Szimulálja a fordulót a saját időkorlátjával, mint a versenyen, és nézze meg, hányadik lett volna.",
+            "checkpointHintChoice": "Válassza ki az évfolyamának megfelelő fordulót, és szimulálja a saját időkorlátjával, mint a versenyen. Bármelyik elfogadható.",
+            "duration": "{minutes, plural, =0 {{hours} óra} other {{hours} óra {minutes} perc}}",
+            "simulate": "Szimulálás",
+            "readings": "A könyvtárból",
+            "navigation": "Szomszédos modulok",
+            "previous": "Előző modul",
+            "next": "Következő modul"
+        }
+    },
+    "today": {
+        "title": "Ma",
+        "subtitle": "Hol tartott, és mi a következő lépés.",
+        "continue": {
+            "eyebrow": "Folytassa a feladatát",
+            "best": "Legjobb pontszám: {score}",
+            "noScore": "Még nincs pontszám",
+            "last": "utolsó beadás: {score}",
+            "lastEvaluating": "az utolsó beadás értékelése folyamatban",
+            "lastError": "az utolsó beadásnál hiba történt",
+            "firstEyebrow": "Az első feladata",
+            "firstTitle": "Az első modellje",
+            "firstText": "Még nem küldött be semmit. Kezdje a 0. feladattal: pontszám 15 perc alatt."
+        },
+        "next": {
+            "eyebrow": "Következő feladat",
+            "reasonSameTagHarder": "Ugyanaz a téma, egy fokkal nehezebb",
+            "reasonPath": "Az ONIA-útvonal moduljából",
+            "reasonRecommended": "Önnek ajánlott",
+            "allSolved": "Minden nyilvános feladatot megoldott. Lenyűgöző!"
+        },
+        "path": {
+            "eyebrow": "ONIA-útvonal",
+            "week": "ONIA-útvonal · {week}. hét / {total}",
+            "module": "{position}. modul: {title}",
+            "title": "Az Ön útja az ONIA-ig",
+            "nextStep": "Következő lépés: {title}",
+            "untitled": "folytassa a modult",
+            "finished": "Végigjárta a teljes útvonalat.",
+            "startTitle": "Induljon el az ONIA felé vezető úton",
+            "startText": "Heti modulok leckékkel, feladatokkal és versenyszimulációkkal."
+        },
+        "streak": {
+            "eyebrow": "Az Ön sorozata",
+            "none": "Nincs futó sorozat",
+            "days": "{count, plural, one {# nap egymás után} other {# nap egymás után}}",
+            "doneToday": "A mai nap teljesítve.",
+            "atRisk": "Küldjön be ma egy megoldást, hogy megtartsa a sorozatát.",
+            "start": "Küldjön be ma egy megoldást, hogy elindítson egy sorozatot.",
+            "longest": "{count, plural, one {Rekordja: # nap.} other {Rekordja: # nap.}}",
+            "weeks": "{count, plural, one {# hét egymás után} other {# hét egymás után}}",
+            "doneThisWeek": "Ez a hét teljesítve.",
+            "atRiskWeek": "Küldjön be egy megoldást vasárnap estig, hogy megtartsa a sorozatát.",
+            "startWeek": "Küldjön be ezen a héten egy megoldást, hogy elindítson egy sorozatot.",
+            "longestWeeks": "{count, plural, one {Rekordja: # hét.} other {Rekordja: # hét.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptron",
+            "NETWORK": "Hálózat",
+            "ENSEMBLE": "Együttes",
+            "TRANSFORMER": "Transzformer",
+            "SINGULARITY": "Szingularitás"
+        },
+        "title": "Értékszám",
+        "description": "Minden értékszámba beszámító forduló után frissül: nő, ha a vártnál jobban végez, és csökken, ha gyengébben.",
+        "unrated": "Még nincs értékszáma",
+        "unratedHint": "Értékszáma az első olyan értékszámba beszámító forduló után jelenik meg, amelyen részt vesz.",
+        "unratedHintOther": "Az értékszám az első értékszámba beszámító forduló után jelenik meg.",
+        "current": "Jelenlegi értékszám",
+        "peak": "Csúcs",
+        "contests": "{count, plural, one {# forduló} other {# forduló}}",
+        "nextTier": "Még {points} pont a(z) {tier} szintig.",
+        "topTier": "A legmagasabb szint.",
+        "chartLabel": "Értékszám fordulóról fordulóra",
+        "history": "Legutóbbi fordulók",
+        "place": "{rank}. hely ({fieldSize} közül)",
+        "loadError": "Nem sikerült betölteni az értékszámot.",
+        "start": "Az első értékszámba beszámító forduló előtt"
+    },
+    "siteSwitcher": {
+        "label": "Az Olimpiada AI webhelyei",
+        "onia": "ONIA-webhely",
+        "practice": "Gyakorlás",
+        "learn": "Tanulás",
+        "oniaTitle": "Az ONIA webhelye",
+        "practiceTitle": "Gyakorlás az MLCompete-en",
+        "learnTitle": "Tanulás az Academia AI-on"
+    },
+    "classes": {
+        "eyebrow": "Osztályok",
+        "title": "Osztályaim",
+        "description": "A tanárok követik diákjaikat, és feladatsorokat adnak ki nekik. A diákok a tanáruk által küldött linkkel csatlakoznak egy osztályhoz.",
+        "errorLoading": "Nem sikerült betölteni az osztályait.",
+        "errorLoadingClass": "Nem sikerült betölteni ezt az osztályt.",
+        "backToClasses": "Osztályaim",
+        "teaching": {
+            "title": "Osztályok, amelyeket tanít",
+            "description": "Nyisson meg egy osztályt, hogy lássa diákjai előrehaladását, házi feladatot adjon ki, és CSV-fájlként letöltse az adatokat.",
+            "withdrawn": "Fiókja már nincs tanárként jóváhagyva, ezért ezek az osztályok nem nyithatók meg. Az osztályok és diákjaik megmaradnak."
+        },
+        "create": {
+            "title": "Új osztály",
+            "hint": "Létrehozás után generáljon egy csatlakozási linket, és küldje el a diákjainak.",
+            "name": "Az osztály neve",
+            "namePlaceholder": "Például: 10. B vagy MI-szakkör",
+            "description": "Leírás (nem kötelező)",
+            "descriptionPlaceholder": "Mit találnak itt a diákok",
+            "submit": "Osztály létrehozása",
+            "nameRequired": "Adjon nevet az osztálynak.",
+            "tooMany": "Már 30 osztálya van, ez a maximum. Töröljön egyet, ha újat szeretne létrehozni.",
+            "notApproved": "Osztályt csak a szervezők által jóváhagyott tanárok hozhatnak létre.",
+            "error": "Az osztályt nem sikerült létrehozni. Próbálja újra."
+        },
+        "learning": {
+            "title": "Osztályok, amelyekben diák",
+            "description": "Itt találja a házi feladatait és az osztály ranglistáját.",
+            "empty": "Még nincs osztályban",
+            "emptyHint": "A tanára küld Önnek egy linket. Megnyitja, elolvassa, mit láthat majd a tanár, és csatlakozik."
+        },
+        "becomeTeacher": {
+            "title": "Ön tanár?",
+            "description": "Osztályt az ONIA szervezői által jóváhagyott tanárok hozhatnak létre. Írjon nekünk iskolai e-mail-címéről, megadva platformfelhasználónevét:"
+        },
+        "card": {
+            "teaching": "Ön tanítja",
+            "teacher": "Tanár: {name}",
+            "studentsLabel": "Diákok",
+            "students": "{count, plural, one {# diák} other {# diák}}",
+            "assignmentsLabel": "Nyitott házi feladatok",
+            "openAssignments": "{count, plural, =0 {nincs nyitott házi feladat} one {# nyitott házi feladat} other {# nyitott házi feladat}}",
+            "open": "Osztály megnyitása",
+            "openDashboard": "Az osztály irányítópultjának megnyitása"
+        },
+        "detail": {
+            "teacherEyebrow": "Az Ön osztálya"
+        },
+        "notApproved": {
+            "title": "Ez az osztály nem nyitható meg",
+            "description": "Fiókja már nincs tanárként jóváhagyva. Az osztály és a diákjai megmaradnak. Ha ez tévedés, írjon a contact@olimpiada-ai.ro címre."
+        },
+        "students": {
+            "title": "Diákok ({count})",
+            "description": "Diákonként egy sor: aktivitás, megoldott feladatok, az ONIA-útvonal és a házi feladatok.",
+            "scope": "Csak a nyilvános feladatok számítanak. A folyamatban lévő fordulók és a privát versenyek itt nem jelennek meg. A diákok e-mail-címét és a megoldásaik kódját nem látja.",
+            "downloadCsv": "CSV letöltése",
+            "downloadError": "A fájlt nem sikerült letölteni.",
+            "caption": "Az osztály diákjainak előrehaladása",
+            "empty": "Még nincsenek diákok. Lent generáljon egy csatlakozási linket, és küldje el az osztálynak.",
+            "student": "Diák",
+            "lastActivity": "Utolsó aktivitás",
+            "never": "Nincs aktivitás",
+            "submissions": "Beadások (7 / 30 nap)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Megoldott / megpróbált",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Szezonpontok",
+            "path": "ONIA-útvonal",
+            "pathValue": "{week}. hét / {total} · {done}/{steps} lépés",
+            "pathNotStarted": "Nincs elkezdve",
+            "pathNotStartedSteps": "Nincs elkezdve · {done}/{steps} lépés",
+            "assignments": "Befejezett házi feladatok",
+            "assignmentsValue": "{finished} / {total}",
+            "actions": "Műveletek",
+            "removeLabel": "Eltávolítás az osztályból: {name}",
+            "removeTitle": "Eltávolítja az osztályból: {name}?",
+            "removeDescription": "Többé nem látja az előrehaladását, és az osztály eltűnik a diák listájáról. A fiókja és a megoldásai változatlanok maradnak. A csatlakozási linkkel visszatérhet.",
+            "removeConfirm": "Eltávolítás az osztályból",
+            "removeError": "A diákot nem sikerült eltávolítani. Próbálja újra."
+        },
+        "joinLink": {
+            "title": "Csatlakozási link",
+            "description": "A diákok bejelentkezés után a link megnyitásával csatlakoznak. Bárki csatlakozhat, akinél a link van, ezért csak az osztályának küldje el.",
+            "active": "Az osztálynak van nyitott csatlakozási linkje. A linket a platform nem tárolja: ha elvesztette, generáljon újat.",
+            "inactive": "Az osztálynak nincs nyitott linkje. Senki sem csatlakozhat, amíg nem generál egyet.",
+            "generate": "Link generálása",
+            "replace": "Új link generálása",
+            "revoke": "Link lezárása",
+            "newLink": "Csatlakozási link",
+            "copy": "Másolás",
+            "copied": "Kimásolva",
+            "shownOnce": "A link csak egyszer jelenik meg. Másolja ki most, és küldje el a diákjainak.",
+            "error": "Ez nem sikerült. Próbálja újra.",
+            "replaceTitle": "Új linket generál?",
+            "replaceDescription": "A régi link nem fog tovább működni. A már csatlakozott diákok az osztályban maradnak.",
+            "replaceConfirm": "Új link generálása",
+            "revokeTitle": "Lezárja a csatlakozási linket?",
+            "revokeDescription": "A jelenlegi linkkel senki sem tud majd csatlakozni. A már csatlakozott diákok az osztályban maradnak."
+        },
+        "assignments": {
+            "title": "Házi feladatok",
+            "teacherDescription": "A házi feladat egy határidős feladatsor. A diákok értesítést kapnak, Ön pedig látja, ki végzett vele.",
+            "studentDescription": "A tanára által kiadott feladatsorok, mindegyik a határidejével és az Ön előrehaladásával.",
+            "emptyTeacher": "Még nincs házi feladat. Válasszon lent egy feladatsort.",
+            "emptyStudent": "A tanára még nem adott ki semmit.",
+            "due": "Határidő:",
+            "dueWas": "Határidő volt:",
+            "problems": "{count, plural, one {# feladat} other {# feladat}}",
+            "completion": "Befejezte: {finished} / {total} · határidőre: {onTime}",
+            "perStudent": "Diákonkénti bontás",
+            "studentProgress": "{solved} / {total} megoldva · határidőre: {onTime}",
+            "remove": "Házi feladat törlése",
+            "removeTitle": "Törli a házi feladatot?",
+            "removeDescription": "A(z) „{title}” házi feladat kikerül az osztályból. A feladatok és a diákok megoldásai változatlanok maradnak.",
+            "removeError": "A házi feladatot nem sikerült törölni. Próbálja újra.",
+            "addTitle": "Új házi feladat",
+            "set": "Feladatsor",
+            "setPlaceholder": "Válasszon feladatsort",
+            "setOption": "{title} ({count, plural, one {# feladat} other {# feladat}})",
+            "dueDay": "Határidő napja",
+            "note": "Üzenet a diákoknak (nem kötelező)",
+            "notePlaceholder": "Például: kezdjétek az első két feladattal",
+            "addHint": "A házi feladat a kiválasztott napon 23:59-kor zárul, romániai idő szerint. Egy feladat 100 pontnál számít megoldottnak.",
+            "add": "Kiadás",
+            "chooseSet": "Válasszon feladatsort.",
+            "dueInFuture": "Jövőbeli határidőt válasszon.",
+            "conflict": "Ez a feladatsor már ki van adva az osztálynak, vagy az osztálynak már megvan a maximális 40 házi feladata.",
+            "invalid": "A házi feladatot nem sikerült menteni. Ellenőrizze a feladatsort és a határidőt, amely legfeljebb egy év múlva lehet.",
+            "error": "A házi feladatot nem sikerült menteni. Próbálja újra.",
+            "noSets": "Jelenleg nincsenek nyilvános feladatsorok.",
+            "allAssigned": "Minden feladatsor ki van már adva ennek az osztálynak.",
+            "ownProgress": "{total} feladatból {solved} megoldva",
+            "openSet": "Feladatsor megnyitása",
+            "status": {
+                "DONE_ON_TIME": "Határidőre kész",
+                "DONE_LATE": "Késve kész",
+                "IN_PROGRESS": "Folyamatban",
+                "NOT_STARTED": "Nincs elkezdve",
+                "OVERDUE": "Lejárt határidő"
+            }
+        },
+        "leaderboard": {
+            "title": "Osztályranglista",
+            "description": "A {season} szezonban nyilvános feladatokon szerzett pontok, csak az osztály diákjai között.",
+            "caption": "Az osztály ranglistája a {season} szezonban",
+            "empty": "A ranglista az első diákok csatlakozása után jelenik meg.",
+            "rank": "Helyezés",
+            "student": "Diák",
+            "solved": "Megoldott",
+            "points": "Pontok",
+            "you": "Ön"
+        },
+        "settings": {
+            "title": "Osztálybeállítások",
+            "name": "Az osztály neve",
+            "description": "Leírás (nem kötelező)",
+            "nameRequired": "Adjon nevet az osztálynak.",
+            "saved": "Mentve.",
+            "error": "A módosításokat nem sikerült menteni. Próbálja újra.",
+            "deleteTitle": "Az osztály törlése",
+            "deleteDescription": "Az osztály a diáklistájával és a házi feladataival együtt megszűnik. A diákok fiókjai, megoldásai és pontjai változatlanok maradnak.",
+            "delete": "Osztály törlése",
+            "deleteConfirmTitle": "Törli a(z) „{name}” osztályt?",
+            "deleteConfirmDescription": "Ez nem vonható vissza. A diákok többé nem látják az osztályt és a házi feladatait.",
+            "deleteError": "Az osztályt nem sikerült törölni. Próbálja újra."
+        },
+        "privacy": {
+            "title": "Mit lát a tanára",
+            "student": "{teacher} látja az Ön nevét és felhasználónevét, azt, hogy mikor volt aktív és hány megoldást küldött be, a megoldott nyilvános feladatait, a szezonban szerzett pontjait, az ONIA-útvonalon elért előrehaladását és a házi feladatait. Nem látja az e-mail-címét, a megoldásai kódját, és semmit a folyamatban lévő fordulókból. Bármikor kiléphet az osztályból."
+        },
+        "leave": {
+            "button": "Kilépés az osztályból",
+            "title": "Kilép a(z) „{name}” osztályból?",
+            "description": "A tanára többé nem látja az előrehaladását, és az osztály házi feladatai eltűnnek a listájáról. A megoldásai és pontjai változatlanok maradnak. A csatlakozási linkkel visszatérhet.",
+            "error": "Nem sikerült kiléptetni az osztályból. Próbálja újra."
+        },
+        "join": {
+            "eyebrow": "Osztályok",
+            "title": "Csatlakozás egy osztályhoz",
+            "description": "A tanára küldött Önnek egy linket. Lent látja az osztályt és azt, hogy mit követhet majd a tanár; utána eldöntheti, hogy csatlakozik-e.",
+            "loading": "A link ellenőrzése…",
+            "invitedTo": "Meghívást kapott az alábbi osztályba",
+            "teacher": "Tanár: {name}",
+            "students": "{count, plural, one {# diák} other {# diák}}",
+            "sees": {
+                "title": "A tanára látni fogja",
+                "name": "a nevét és a felhasználónevét",
+                "activity": "mikor volt utoljára aktív, és hány megoldást küldött be az elmúlt 7 és 30 napban",
+                "solved": "hány nyilvános feladatot oldott meg, és a szezonban szerzett pontjait",
+                "path": "hol tart az ONIA-útvonalon",
+                "assignments": "mit oldott meg az osztály házi feladataiból, és hogy határidőre-e"
+            },
+            "hidden": {
+                "title": "A tanára nem látja",
+                "email": "az e-mail-címét",
+                "code": "a megoldásai kódját és fájljait",
+                "rounds": "semmit a folyamatban lévő fordulókból vagy a privát versenyekből"
+            },
+            "join": "Csatlakozás az osztályhoz",
+            "notNow": "Most nem",
+            "leaveAnytime": "Bármikor kiléphet az osztályból az osztály oldaláról.",
+            "signInPrompt": "Jelentkezzen be az osztályhoz való csatlakozáshoz. A link ebben a lapon érvényes marad.",
+            "signIn": "Bejelentkezés",
+            "alreadyMember": "Már tagja ennek az osztálynak.",
+            "openClass": "Osztály megnyitása",
+            "ownClass": "Ez az Ön saját osztálya: küldje el a linket a diákjainak.",
+            "openDashboard": "Az osztály irányítópultjának megnyitása",
+            "full": "Az osztály megtelt: már 150 diákja van. Szóljon a tanárának.",
+            "profileNeeded": "Előbb töltse ki platformprofilját, majd nyissa meg újra a linket.",
+            "error": "Nem sikerült felvenni az osztályba. Próbálja újra.",
+            "toMyClasses": "Osztályaim",
+            "missing": {
+                "title": "Hiányzik a csatlakozási link",
+                "description": "Nyissa meg a linket pontosan úgy, ahogy a tanára elküldte. Ha kézzel másolta, ellenőrizze, hogy teljes-e."
+            },
+            "invalid": {
+                "title": "Ez a link már nem érvényes",
+                "description": "A tanára lezárta vagy lecserélte ezt a linket. Kérje el tőle az újat."
+            },
+            "failed": {
+                "title": "Nem sikerült ellenőrizni a linket",
+                "description": "Ellenőrizze az internetkapcsolatát, és nyissa meg újra a linket."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Elmélet",
+        "title": "Elméleti gyakorló",
+        "description": "Rövid kérdések azokból a témákból, amelyeket az IOAI tanterve elméletként is előír, mindegyik magyarázattal. Napi öt elég ahhoz, hogy frissen tartsa őket.",
+        "backToTrainer": "Elméleti gyakorló",
+        "backHome": "Főoldal",
+        "topicsTitle": "Az IOAI tanterve témák szerint",
+        "topicsDescription": "Hogyan áll az egyes témákban, az egyes kérdésekre adott legutóbbi válasza alapján.",
+        "syllabus": "Hivatalos IOAI-tanterv (PDF)",
+        "syllabusIntro": "A kérdések a Nemzetközi Mesterséges Intelligencia Olimpia tantervében „Elmélet” vagy „Mindkettő” jelölésű témákat követik.",
+        "opensInNewTab": "(új lapon nyílik meg)",
+        "answeredOf": "{answered} / {total} kérdés",
+        "correctOf": "{answered} válaszból {correct} helyes",
+        "notAnswered": "Még semmi",
+        "points": "{count, plural, one {# pont} other {# pont}}",
+        "signedOut": {
+            "title": "Jelentkezzen be a gyakorláshoz",
+            "description": "A platform megjegyzi a válaszait, visszahozza a hibáit, és számolja az egymást követő napokat.",
+            "signIn": "Bejelentkezés"
+        },
+        "how": {
+            "title": "Hogyan működik",
+            "daily": {
+                "title": "Napi kvíz",
+                "description": "Minden nap öt új kérdés a tanterv különböző részeiből. Minden válasz után megjelenik a magyarázat."
+            },
+            "review": {
+                "title": "Az Ön hibái",
+                "description": "A rosszul megválaszolt kérdések addig térnek vissza, amíg el nem találja őket, így pontosan azt ismétli, amit még nem tud."
+            },
+            "simulation": {
+                "title": "Szimuláció",
+                "description": "15 kérdés 45 perc alatt, mind az öt részből. A helyes válaszok a végén jelennek meg, mint egy igazi dolgozatnál."
+            }
+        },
+        "soon": {
+            "title": "Az elméleti gyakorló hamarosan megnyílik",
+            "description": "Az ONIA csapata most ellenőrzi a kérdéseket. Térjen vissza néhány nap múlva."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klasszikus gépi tanulás",
+            "NEURAL_NETWORKS": "Neurális hálózatok és mélytanulás",
+            "COMPUTER_VISION": "Számítógépes látás",
+            "NLP_AUDIO": "Nyelvfeldolgozás és hang",
+            "REINFORCEMENT_LEARNING": "Megerősítéses tanulás"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Lineáris regresszió",
+            "LOGISTIC_REGRESSION": "Logisztikus regresszió",
+            "REGULARIZATION": "L1- és L2-regularizáció",
+            "KNN": "K-NN",
+            "DECISION_TREES": "Döntési fák",
+            "SVM": "SVM",
+            "KMEANS": "K-közép (K-Means)",
+            "PCA": "PCA",
+            "EVALUATION_METRICS": "Értékelési metrikák",
+            "UNDERFITTING_OVERFITTING": "Alul- és túlillesztés",
+            "CONFUSION_MATRIX_ROC": "Tévesztési mátrix és ROC-görbe",
+            "PERCEPTRON": "Perceptron",
+            "GRADIENT_DESCENT": "Gradiensmódszer (gradient descent)",
+            "BACKPROPAGATION": "Hibavisszaterjesztés (backpropagation)",
+            "ACTIVATION_FUNCTIONS": "Aktivációs függvények",
+            "LOSS_FUNCTIONS": "Veszteségfüggvények",
+            "MLP": "MLP",
+            "EMBEDDINGS": "Beágyazások (embeddingek)",
+            "POOLING": "Összevonás (pooling)",
+            "ATTENTION": "A figyelemmechanizmus",
+            "TRANSFORMERS": "Transzformerek",
+            "SGD_MINIBATCH": "SGD és minikötegek (mini-batch)",
+            "CONVOLUTIONAL_LAYERS": "Konvolúciós rétegek",
+            "PRETRAINED_TEXT_ENCODERS": "Előtanított szövegkódolók",
+            "LANGUAGE_MODELING": "Nyelvmodellezés",
+            "AGENT_ENVIRONMENT_LOOP": "Az ágens–környezet ciklus",
+            "POLICIES_RETURNS_DISCOUNT": "Stratégiák, hozamok és diszkontálás",
+            "VALUE_FUNCTIONS": "A V és Q értékfüggvények"
+        },
+        "kinds": {
+            "DAILY": "Napi kvíz",
+            "REVIEW": "A hibák átismétlése",
+            "SIMULATION": "Elméleti szimuláció"
+        },
+        "daily": {
+            "eyebrow": "Napi kvíz",
+            "title": "{total} kérdés mára",
+            "resumeTitle": "{answered} / {total} kérdésre válaszolt",
+            "doneTitle": "Mára kész: {total} kérdésből {correct} helyes",
+            "description": "Körülbelül öt percig tart. Minden válasz után megjelenik a magyarázat.",
+            "doneDescription": "Holnap újabb öt kérdés várja. Addig átnézheti a hibáit.",
+            "start": "Kvíz indítása",
+            "resume": "Kvíz folytatása",
+            "review": "A mai válaszok megtekintése"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Még nincs egymást követő nap} one {Egy nap egymás után} other {# nap egymás után}}",
+            "keep": "Töltse ki a mai kvízt, hogy megtartsa a sorozatát.",
+            "longest": "Leghosszabb sorozata: {count, plural, one {egy nap} other {# nap}}.",
+            "best": "Ez az eddigi leghosszabb sorozata.",
+            "none": "A sorozata az első befejezett kvízzel kezdődik."
+        },
+        "mistakes": {
+            "title": "Az Ön hibái",
+            "description": "{count, plural, one {Egy kérdés, amelyre a legutóbbi válasza hibás volt.} other {# kérdés, amelyre a legutóbbi válasza hibás volt.}} Ötösével ismételheti át őket.",
+            "none": "Nincs átismétlendő hiba. A rosszul megválaszolt kérdések itt jelennek meg.",
+            "start": "Hibák átismétlése"
+        },
+        "simulation": {
+            "title": "Elméleti szimuláció",
+            "description": "{questions} kérdés {minutes} perc alatt, a tanterv minden részéből. A helyes válaszok a végén jelennek meg.",
+            "unavailable": "A szimulációk akkor nyílnak meg, ha legalább {questions} kérdés közzé van téve.",
+            "start": "Szimuláció indítása",
+            "resume": "Szimuláció folytatása",
+            "recent": "Legutóbbi szimulációk",
+            "score": "{score} / {max} pont",
+            "timeLeft": "Hátralévő idő",
+            "answered": "{answered}/{total} megválaszolva",
+            "handIn": "Leadás",
+            "handInTitle": "Leadja a dolgozatát?",
+            "handInDescription": "Minden kérdésre válaszolt. A leadás után már nem módosíthatja a válaszait.",
+            "handInUnanswered": "{count, plural, one {Egy kérdés megválaszolatlan} other {# kérdés megválaszolatlan}}. A leadás után már nem módosíthatja a válaszait.",
+            "navigator": "A szimuláció kérdései",
+            "questionAnswered": "{number}. kérdés, megválaszolva",
+            "questionOpen": "{number}. kérdés, nincs megválaszolva",
+            "previous": "Vissza",
+            "next": "Tovább",
+            "saving": "Mentés…",
+            "saved": "Válasz mentve. A leadásig módosíthatja.",
+            "minutesLeft": "{minutes, plural, one {Egy perc van hátra} other {# perc van hátra}}.",
+            "rules": "A válaszok kiválasztáskor mentődnek, és a leadásig módosíthatók. Az óra akkor is jár, ha bezárja az oldalt, és a dolgozat a végén automatikusan leadásra kerül."
+        },
+        "player": {
+            "progress": "A munkamenet kérdései",
+            "questionOf": "{number}. kérdés / {total}",
+            "step": {
+                "current": "{number}. kérdés, folyamatban",
+                "upcoming": "{number}. kérdés, következik",
+                "correct": "{number}. kérdés, helyes válasz",
+                "wrong": "{number}. kérdés, rossz válasz"
+            },
+            "pick": "Válasszon egy lehetőséget.",
+            "final": "Az ellenőrzés után a válasz már nem módosítható.",
+            "check": "Ellenőrzés",
+            "correct": "Helyes!",
+            "wrong": "Hibás. A helyes válasz: {letter}.",
+            "next": "Következő kérdés",
+            "seeResults": "Eredmény megtekintése"
+        },
+        "question": {
+            "optionLetter": "{letter} lehetőség:",
+            "explanation": "Magyarázat",
+            "correctAnswer": "A helyes válasz",
+            "yourAnswerCorrect": "Az Ön válasza, helyes",
+            "yourAnswerWrong": "Az Ön válasza, hibás"
+        },
+        "results": {
+            "title": "{total} kérdésből {correct} helyes",
+            "points": "{score} / {max} pont",
+            "time": "{minutes, plural, one {leadva egy perc után} other {leadva # perc után}}",
+            "perfect": "Egyetlen hibás válasz sincs. Szép munka!",
+            "mistakesHint": "A rosszul megválaszolt kérdések most „Az Ön hibái” között vannak: a gyakorlóból átismételheti őket.",
+            "reviewHint": "Az ismét rosszul megválaszolt kérdések „Az Ön hibái” között maradnak.",
+            "skippedHint": "A megválaszolatlan kérdések nem kerülnek „Az Ön hibái” közé. A napi kvízekben és más szimulációkban újra találkozhat velük.",
+            "back": "Vissza a gyakorlóhoz",
+            "reviewTitle": "A kérdések egyenként",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Helyes válasz",
+                "wrong": "Hibás válasz",
+                "skipped": "Nincs válasz"
+            }
+        },
+        "errors": {
+            "load": "Nem sikerült betölteni az elméleti gyakorlót.",
+            "session": "Nem sikerült betölteni ezt a munkamenetet.",
+            "start": "A munkamenetet nem sikerült elindítani. Próbálja újra.",
+            "notEnough": "Jelenleg nincs ehhez elég közzétett kérdés.",
+            "answer": "A választ nem sikerült menteni. Ellenőrizze az internetkapcsolatát, és próbálja újra.",
+            "finish": "A dolgozatot nem sikerült leadni. Próbálja újra.",
+            "closed": "Az elméleti gyakorló zárva van, amíg a versenymódban zajló forduló véget nem ér. A forduló után újra elérhető lesz."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Az Academia AI-on befejezett leckéi. Csak Ön látja őket. Nem adnak XP-t, és nem számítanak bele a rangsorokba.",
+        "unavailable": "Az Academia AI-on elért előrehaladását most nem lehet lekérni. Próbálja újra később.",
+        "empty": "Még nem fejezett be leckét az Academia AI-on. A leckék az itteni feladatok mögötti ötleteket magyarázzák el.",
+        "lessons": "Befejezett leckék",
+        "coursesFinished": "Befejezett kurzusok",
+        "lastLesson": "Legutóbbi lecke",
+        "courseProgress": "{done} / {total} lecke",
+        "courseFinished": "{total, plural, one {egy lecke, kurzus befejezve} other {# lecke, kurzus befejezve}}",
+        "titlesUnavailable": "A kurzusok listáját most nem lehet lekérni az Academia AI-tól. A fenti leckeszám naprakész.",
+        "continue": "Folytatás az Academia AI-on",
+        "start": "Kezdés az Academia AI-on"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Utolsó lépés",
+        "title": "Töltse ki profilját",
+        "description": "Válasszon könnyen felismerhető nyilvános nevet. Ezt fogja használni a ranglistákon, a versenyeken és a beszélgetésekben.",
+        "step": "01 / 01. lépés",
+        "panelTitle": "Az Ön identitása a platformon",
+        "panelDescription": "Egy egyértelmű név megkönnyíti az előrehaladása követését és a profilja megosztását.",
+        "benefitOne": "Könnyen megjegyezhető profilcím",
+        "benefitTwo": "Egyetlen identitás minden versenyen",
+        "fieldTitle": "Válassza ki nyilvános nevét",
+        "fieldDescription": "A folytatás előtt átnézheti.",
+        "username": "Felhasználónév",
+        "placeholder": "pelda-felhasznalo",
+        "hint": "3–20 karakter: kisbetűk, számok és kötőjelek.",
+        "suggestion": "Javasolt változat",
+        "useSuggestion": "{username} használata",
+        "validation": "Válasszon 3–20 karakteres felhasználónevet, amely csak kisbetűket, számokat és kötőjeleket tartalmaz.",
+        "taken": "Ez a felhasználónév már foglalt. Próbálkozzon másikkal.",
+        "saveError": "Nem sikerült megerősíteni a profilját. Ellenőrizze a kapcsolatot, és próbálja újra.",
+        "submit": "Profil megerősítése"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Adatvédelmi irányelvek",
+            "description": "Hogyan gyűjtjük, használjuk és védjük az adatait az Országos Mesterséges Intelligencia Olimpia platformján.",
+            "eyebrow": "Az Ön adatai"
+        },
+        "terms": {
+            "title": "Felhasználási feltételek",
+            "description": "Világos szabályok, amelyek a platformot tisztességessé, biztonságossá és hasznossá teszik az egész közösség számára.",
+            "eyebrow": "A platform szabályai"
+        },
+        "englishNotice": "Ez a jogi dokumentum jelenleg csak angol nyelven érhető el. Pontosításért vagy akadálymentes példányért írjon a <email>contact@olimpiada-ai.ro</email> címre."
     }
 }

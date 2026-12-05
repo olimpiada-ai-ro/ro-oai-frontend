@@ -5,17 +5,14 @@ import { CountyRankingsView } from '@/components/county-rankings-view';
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
 import { generateCountyRankingsMetadata } from '@/lib/seo/page-metadata';
 import { getServerLocale } from '@/lib/i18n-server';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata() {
     const locale = await getServerLocale();
     return generateCountyRankingsMetadata(locale);
 }
 
-export default async function CountyRankingsPage({
-    params,
-}: {
-    params: Promise<{ locale: string }>;
-}) {
+async function CountyRankingsPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations();
@@ -32,3 +29,5 @@ export default async function CountyRankingsPage({
         </PlatformPageShell>
     );
 }
+
+export default withMessages(['accessibility', 'rankings'], CountyRankingsPage);

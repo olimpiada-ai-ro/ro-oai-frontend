@@ -5,12 +5,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { HostingRequestEditor } from '@/components/competition-hosting/hosting-request-editor';
 import { getSession } from '@/lib/auth';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-export default async function NewCompetitionHostingRequestPage({ params }: Props) {
+async function NewCompetitionHostingRequestPage({ params }: Props) {
     const { locale: localeParam } = await params;
     const locale = localeParam as Locale;
     setRequestLocale(locale);
@@ -21,3 +22,5 @@ export default async function NewCompetitionHostingRequestPage({ params }: Props
     }
     return <HostingRequestEditor initialRequest={null} problems={[]} problemPage={1} />;
 }
+
+export default withMessages(['competitionHosting'], NewCompetitionHostingRequestPage);

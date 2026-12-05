@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Potvrdenie kontaktnej adresy",
+        "verifying": "Potvrdzuje sa adresa...",
+        "success": "Adresa bola potvrdená. Teraz sa zobrazuje v profile {username}.",
+        "successNoUser": "Adresa bola potvrdená. Teraz sa zobrazuje v profile.",
+        "expired": "Platnosť tohto potvrdzovacieho odkazu vypršala. Majiteľ účtu môže v nastaveniach poslať nový.",
+        "invalid": "Tento potvrdzovací odkaz je neplatný alebo už bol použitý.",
+        "missingToken": "V odkaze chýba potvrdzovací kód.",
+        "error": "Niečo sa pokazilo. Skúste to znova neskôr.",
+        "goToSettings": "Prejsť do nastavení",
+        "goHome": "Prejsť na domovskú stránku"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Platforma pre súťaže v strojovom učení",
-            "description": "Vyhodnoťte svoje modely strojového učenia a súťažte s ostatnými vo vzrušujúcich výzvach. Pripojte sa k našej komunite dátových vedcov a nadšencov ML.",
-            "keywords": "strojové učenie, ML súťaž, dátová veda, AI výzvy, hodnotenie modelov"
+            "title": "Príprava na ONIA 2027 | MLCompete, platforma olympiády v AI",
+            "description": "Pripravte sa na rumunskú Národnú olympiádu v umelej inteligencii (ONIA) na skutočných úlohách zo strojového učenia s automatickým hodnotením. Zadarmo.",
+            "keywords": "ONIA, olympiáda v AI, rumunská olympiáda, príprava na olympiádu, strojové učenie, úlohy z ML, AI pre študentov"
         },
         "problems": {
             "title": "Úlohy - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Úspechy - MLCompete",
             "description": "Získavajte úspechy riešením úloh a súťažením. Prezentujte svoje úspechy a sledujte svoj pokrok."
+        },
+        "path": {
+            "title": "Cesta ONIA – príprava na olympiádu v AI týždeň po týždni",
+            "description": "Pripravte sa na ONIA v týždenných moduloch: lekcie v Academia AI, súťažné úlohy a simulácie minulých kôl. Váš pokrok sa ukladá."
+        },
+        "theory": {
+            "title": "Tréner teórie AI – denný kvíz | MLCompete",
+            "description": "Teoretické otázky podľa sylabu IOAI: denný kvíz s piatimi otázkami, prehľad vašich chýb a simulácie na čas, všetko s vysvetlením."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Vy",
         "selected": "vybrané",
         "none": "žiadne",
+        "latexCopied": "Vzorec skopírovaný",
+        "clickToCopyFormula": "Kliknutím skopírujete vzorec",
         "copyCode": "Kopírovať kód",
-        "codeCopied": "Kód skopírovaný"
+        "codeCopied": "Kód skopírovaný",
+        "skipToContent": "Preskočiť na hlavný obsah",
+        "loadingMoreItems": "Načítavajú sa ďalšie položky..."
     },
     "navigation": {
         "problems": "Úlohy",
@@ -54,16 +78,22 @@
         "institutions": "Inštitúcie",
         "counties": "Kraje",
         "leaderboard": "Rebríček",
+        "articles": "Články",
+        "myWriting": "Moje články",
+        "myProblemProposals": "Moje návrhy úloh",
+        "myCompetitions": "Moje organizované súťaže",
         "achievements": "Úspechy",
-        "roadmap": "Plán učenia",
+        "roadmap": "Cesta ONIA",
         "profile": "Profil",
         "settings": "Nastavenia",
         "myQuestions": "Moje otázky",
         "myRecentSubmissions": "Moje nedávne odovzdania",
         "logout": "Odhlásiť sa",
         "login": "Prihlásiť sa",
-        "articles": "Články",
-        "myWriting": "Moje články"
+        "learn": "Učenie",
+        "createAccount": "Vytvoriť účet",
+        "theory": "Teória",
+        "myClasses": "Moje triedy"
     },
     "articles": {
         "metaTitle": "Články a riešenia úloh - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Najnovšie z komunity",
             "title": "Učte sa z myslenia ostatných",
             "description": "Nové miesto pre dôsledné vysvetlenia, opakovane použiteľné techniky a úvodníky, vďaka ktorým sú zložité problémy prístupné.",
-            "viewAll": "Preskúmať všetky články"
+            "viewAll": "Preskúmať všetky články",
+            "emptyTitle": "Prvé užitočné vysvetlenie môže začať práve od vás",
+            "emptyDescription": "Podeľte sa o techniku, ktorá zafungovala, rozoberte náročnú úlohu alebo spíšte lekciu, ktorú by ste boli radi našli skôr.",
+            "contributeEyebrow": "Tvorené komunitou",
+            "contributeTitle": "Našli ste užitočný prístup? Podeľte sa oň.",
+            "contributeDescription": "Zverejnite článok alebo riešenie úlohy, prípadne premeňte silný nápad zo strojového učenia na kompletnú výzvu pre ostatných účastníkov.",
+            "writeArticle": "Napísať článok alebo riešenie úlohy",
+            "reviewNote": "Články a návrhy úloh sa zverejňujú až po kontrole."
         },
         "pagination": {
             "label": "Stránky článkov",
@@ -104,12 +141,75 @@
             "description": "Články sú dočasne nedostupné. Skúste to znova o chvíľu.",
             "retry": "Skúste to znova"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Pre úlohy, ktorých ste autorom",
+            "title": "Premeňte svoje úlohy na trvalé vysvetlenia",
+            "description": "Pozrite si, ktorým z vašich zverejnených úloh ešte chýba riešenie, a vráťte sa k vysvetleniam, ktoré ste už zdieľali s komunitou.",
+            "total": "{count, plural, one {# zverejnená úloha} few {# zverejnené úlohy} many {# zverejnenej úlohy} other {# zverejnených úloh}}",
+            "loading": "Načítavajú sa vaše zverejnené úlohy",
+            "without": {
+                "title": "Čakajú na riešenie",
+                "description": "Tieto úlohy zatiaľ nemajú zverejnené riešenie.",
+                "count": "{count, plural, one {# úloha bez riešenia} few {# úlohy bez riešenia} many {# úlohy bez riešenia} other {# úloh bez riešenia}}",
+                "empty": "Každá zverejnená úloha, ktorej ste autorom, už má riešenie."
+            },
+            "with": {
+                "title": "Riešenie zverejnené",
+                "description": "Vaše úlohy, ktoré už majú aspoň jedno zverejnené riešenie.",
+                "count": "{count, plural, one {# úloha s riešením} few {# úlohy s riešením} many {# úlohy s riešením} other {# úloh s riešením}}",
+                "empty": "Tu sa zobrazí vaše prvé zverejnené riešenie úlohy."
+            },
+            "writeEditorial": "Napísať riešenie",
+            "writeFor": "Napísať riešenie úlohy {title}",
+            "openProblem": "Otvoriť úlohu {title}",
+            "showAll": "Zobraziť všetky ({count})",
+            "showLess": "Zobraziť menej",
+            "empty": {
+                "title": "Zatiaľ nie ste uvedení ako autor žiadnej zverejnenej úlohy",
+                "description": "Keď zverejnená úloha uvedie váš účet na platforme ako autora, automaticky sa tu zobrazí."
+            },
+            "error": {
+                "title": "Vaše úlohy sa nepodarilo načítať",
+                "description": "Táto personalizovaná sekcia je dočasne nedostupná. Knižnica článkov je naďalej dostupná nižšie.",
+                "retry": "Skúsiť znova"
+            }
+        },
         "detail": {
             "errorTitle": "Tento článok sa nepodarilo načítať",
             "errorDescription": "Článok je dočasne nedostupný. Skúste to znova.",
             "backToArticles": "Všetky články",
             "relatedProblem": "Uveďte to do praxe",
-            "viewProblem": "Otvorený problém"
+            "problemAuthor": "Autor úlohy",
+            "problemAuthors": "Autori úlohy: {names}",
+            "viewProblem": "Otvoriť úlohu",
+            "solution": {
+                "eyebrow": "Vyhodnotené odovzdanie autora",
+                "sharedWithConsent": "Zdieľané autorom",
+                "title": "Zdrojový kód riešenia",
+                "submission": "Odovzdanie #{id}",
+                "score": "Skóre: {value}",
+                "metric": "Metrika: {value}",
+                "fileFallback": "Zdrojový súbor",
+                "viewSource": "Zobraziť zdrojový kód",
+                "hideSource": "Skryť zdrojový kód",
+                "download": "Stiahnuť",
+                "downloadOnly": "Tento súbor nemožno bezpečne zobraziť v prehliadači. Originál si však môžete stiahnuť.",
+                "previewTitle": "Náhľad zdrojového kódu",
+                "copy": "Kopírovať zdrojový kód",
+                "copied": "Skopírované",
+                "loading": "Načítava sa zdrojový kód...",
+                "previewUnavailableTitle": "Náhľad nie je k dispozícii",
+                "errors": {
+                    "binary": "Tento súbor nie je obyčajný text v kódovaní UTF-8. Stiahnite si originál a preskúmajte ho lokálne.",
+                    "tooLarge": "Tento súbor presahuje limit 512 KB pre náhľad. Stiahnite si originál a preskúmajte ho lokálne.",
+                    "unavailable": "Zdrojový kód sa momentálne nepodarilo načítať. Originál môže byť stále k dispozícii na stiahnutie."
+                },
+                "notebook": {
+                    "codeCell": "Bunka s kódom {number}",
+                    "markdownCell": "Bunka Markdown {number}",
+                    "emptyCell": "Prázdna bunka"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Domov"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Publikované dielo",
             "title": "Články tohto prispievateľa",
-            "viewAll": "Zobraziť všetky články tohto prispievateľa",
             "count": "{count, plural, one {# článok} few {# články} many {# článku} other {# článkov}}",
+            "viewAll": "Zobraziť všetky články tohto prispievateľa",
             "listLabel": "Publikované články",
             "writeArticle": "Napísať článok",
             "startWriting": "Začať písať",
@@ -194,6 +294,12 @@
             "description": "Pracovný priestor prispievateľa je dočasne nedostupný. Skúste to znova.",
             "retry": "Skúste to znova"
         },
+        "editorialPreselection": {
+            "title": "K tejto úlohe momentálne nemožno písať riešenie",
+            "description": "Možno už nie je verejná alebo sa nepodarilo načítať jej podrobnosti. Formulár všeobecného článku sme neotvorili, aby ste omylom nezačali nesprávny typ konceptu.",
+            "retry": "Skúsiť ju načítať znova",
+            "back": "Späť na články"
+        },
         "editor": {
             "back": "Späť k môjmu písaniu",
             "editEyebrow": "Úprava článku",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Typ článku"
             },
+            "language": {
+                "label": "Jazyk článku",
+                "help": "Vyberte jazyk, v ktorom je napísaný názov a telo článku. Po zverejnení sa stane súčasťou identity článku vo vyhľadávaní."
+            },
             "problem": {
                 "label": "Problém",
                 "placeholder": "Vyberte problém",
@@ -241,8 +351,39 @@
                 "searchLabel": "Problémy s vyhľadávaním",
                 "searching": "Problémy s vyhľadávaním...",
                 "searchError": "Problémy sa nepodarilo načítať. Skúste to znova.",
+                "retry": "Skúsiť znova",
                 "noResults": "Nenašli sa žiadne zodpovedajúce problémy.",
+                "yourProblems": "Vaše úlohy",
+                "otherProblems": "Ostatné úlohy",
+                "authoredByYou": "Ste autorom",
+                "authorNames": "Autori: {names}",
                 "help": "Po zverejnení sa riešenie prepojí s touto úlohou. Toto prepojenie neskôr nebude možné zmeniť."
+            },
+            "solution": {
+                "title": "Zdieľať odovzdané riešenie (voliteľné)",
+                "description": "Vyberte jedno zo svojich vyhodnotených odovzdaní pre túto úlohu. Ak bude článok schválený, čitatelia si budú môcť zobraziť a stiahnuť jeho zdrojový súbor.",
+                "remove": "Odstrániť riešenie",
+                "loading": "Načítavajú sa vaše vyhodnotené odovzdania...",
+                "error": "Vaše odovzdania sa nepodarilo načítať. Váš koncept je v bezpečí; skúste to znova, keď budete pripravení.",
+                "retry": "Skúsiť znova",
+                "emptyTitle": "Nemáte žiadny vyhodnotený zdrojový súbor, ktorý by sa dal zdieľať",
+                "emptyDescription": "Odovzdajte k tejto úlohe riešenie so zdrojovým súborom, nechajte ho vyhodnotiť a potom sa vráťte a priložte ho. Riešenie úlohy môžete zverejniť aj bez neho.",
+                "listLabel": "Vyhodnotené odovzdania dostupné na zdieľanie",
+                "submission": "Odovzdanie #{id}",
+                "recommended": "Najlepší výsledok",
+                "evaluated": "Vyhodnotené",
+                "statuses": {
+                    "PROCESSING": "Spracováva sa",
+                    "EVALUATED": "Vyhodnotené",
+                    "ERROR": "Chyba vyhodnotenia"
+                },
+                "score": "Skóre: {value}",
+                "metric": "Metrika: {value}",
+                "sourceUnavailable": "Bez zdrojového súboru",
+                "notEvaluated": "Zatiaľ nevyhodnotené",
+                "consent": "Súhlasím so zverejnením odovzdania #{id} vrátane jeho zdrojového kódu, vyhodnoteného skóre a metriky, dátumu odovzdania a ID. Tieto údaje si bude môcť ktokoľvek zobraziť a spolu s týmto článkom si stiahnuť zdrojový kód.",
+                "consentHelp": "Tieto údaje sa zverejnia, iba ak redakčný tím schváli túto verziu. Výber odovzdania automaticky neznamená súhlas.",
+                "consentOwnerOnly": "Súhlas môže zmeniť iba vlastník odovzdania, kým je riešenie možné zdieľať. Ostatní editori článku môžu prílohu ponechať alebo odstrániť."
             },
             "slug": {
                 "label": "Webová adresa",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Telo článku",
                 "placeholder": "Začnite s hlavnou myšlienkou, potom vytvorte vysvetlenie krok za krokom...",
-                "help": "Podporujeme Markdown, bloky kódu, odkazy, zoznamy a vzorce LaTeX. Ukážku vykresľuje a zabezpečuje platforma."
+                "help": "Píšte vizuálne alebo sa pre presnú kontrolu prepnite na Markdown. Podporované sú bloky kódu, odkazy, tabuľky, obrázky, zoznamy a vzorce LaTeX."
             }
+        },
+        "images": {
+            "help": "PNG alebo JPEG, každý najviac {size} MB a najviac {count} obrázkov v upraviteľnej verzii. Obrázky ponechané iba pre zverejnenú verziu sa do limitu nezapočítavajú.",
+            "quota": "{used}/{total} obrázkov",
+            "uploading": "Nahráva sa {count}...",
+            "listLabel": "Obrázky nahrané do tohto článku",
+            "item": "Obrázok {number}",
+            "publishedOnly": "Zverejnená verzia",
+            "publishedOnlyHelp": "Tento obrázok sa uchováva pre aktuálne zverejnený článok a nezapočítava sa do limitu obrázkov upraviteľnej verzie.",
+            "delete": "Odstrániť obrázok {number}",
+            "saveFirst": "Pridajte názov, aby sa koncept mohol uložiť ešte pred nahratím obrázka.",
+            "sizeError": "Tento obrázok je väčší ako 1 MB.",
+            "typeError": "Vyberte obrázok PNG alebo JPEG.",
+            "limitError": "Článok môže obsahovať najviac {count} obrázkov.",
+            "uploadError": "Obrázok sa nepodarilo nahrať.",
+            "deleteError": "Obrázok sa nepodarilo odstrániť.",
+            "removeFromContentFirst": "Najprv odstráňte tento obrázok z článku a uložte koncept, až potom vymažte súbor."
         },
         "validation": {
             "title": "Pred uložením pridajte názov.",
             "excerpt": "Pred odoslaním na kontrolu pridajte krátky úvod.",
             "markdown": "Pred odoslaním na kontrolu pridajte telo článku.",
-            "problem": "Zadajte platné ID problému pre tento úvodník."
+            "problem": "Zadajte platné ID úlohy, ku ktorej patrí toto riešenie.",
+            "sourceConsent": "Pred odoslaním na kontrolu potvrďte, že súhlasíte so zverejnením zdrojového kódu vybraného odovzdania."
         },
         "errors": {
             "save": "Koncept sa nepodarilo uložiť.",
             "preview": "Ukážku nebolo možné vykresliť.",
+            "editorParse": "Vizuálny editor nedokázal prečítať časť tohto Markdownu. Prepnite do režimu Markdown a opravte ju bez straty zdrojového textu.",
             "action": "Požiadavku na kontrolu nebolo možné aktualizovať.",
+            "pendingLimit": "Na kontrole môžete mať naraz najviac 3 články. Počkajte na rozhodnutie alebo zrušte jednu žiadosť, až potom odošlite ďalšiu.",
             "conflict": "Existuje novšia verzia tohto článku. Pred pokračovaním ho znova načítajte, aby sa neprepísala práca nikoho.",
             "forbidden": "Už nemáte prístup na úpravu tohto článku.",
             "reload": "Znova načítajte najnovšiu verziu"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Poznámka pre redaktorov (voliteľné)",
             "rationalePlaceholder": "Pridajte kontext, ktorý pomôže recenzii...",
+            "sharedSolutionNotice": "Táto kontrola zahŕňa odovzdanie #{id}. Ak bude táto verzia schválená, jeho zdrojový kód, vyhodnotené skóre a metrika, dátum odovzdania a ID sa stanú verejnými.",
             "keepEditing": "Pokračujte v úpravách"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Nové",
         "title": "Nové učebné materiály k dispozícii!",
-        "description": "Pridali sme komplexný plán učenia so zdrojmi, tutoriálmi a príručkami, ktoré vám pomôžu pripraviť sa na súťaže v strojovom učení.",
-        "feature1Title": "Štruktúrovaná cesta učenia",
-        "feature1Description": "Sledujte jasné, progresívne kroky na zvládnutie konceptov ML",
+        "description": "Cesta ONIA: týždenné moduly s lekciami v Academia AI, úlohami na platforme a simuláciami skutočných kôl. Platforma si pamätá, kde ste skončili.",
+        "feature1Title": "Týždenné moduly",
+        "feature1Description": "Každý modul: lekcie, dve alebo tri úlohy a kontrolná simulácia.",
         "feature2Title": "Vybrané zdroje",
         "feature2Description": "Prístup ku kvalitným materiálom pre všetky úrovne skúseností",
-        "ctaButton": "Preskúmať plán učenia",
+        "ctaButton": "Otvoriť Cestu ONIA",
         "secondaryButton": "Zobraziť úlohy"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Objavujte a riešte výzvy strojového učenia. Testujte svoje modely a stúpajte v rebríčku.",
         "ctaExplore": "Preskúmať úlohy",
+        "oniaTitle": "Pripravte sa na ONIA {season}",
+        "oniaSubtitle": "Skutočné úlohy zo strojového učenia, automaticky hodnotené a vysvetlené v rumunčine. Zadarmo, od vášho prvého modelu až po národný tím.",
+        "ctaPractice": "Začať trénovať",
+        "entryPathsLabel": "Vyberte si svoju cestu",
+        "oniaStages": {
+            "local": "Miestne kolo",
+            "county": "Krajské kolo",
+            "national": "Celoštátne kolo"
+        },
+        "oniaCountdown": {
+            "days": "{stage} ONIA {season}: {days, plural, one {zajtra} few {o # dni} many {o # dňa} other {o # dní}}",
+            "month": "{stage} ONIA {season}: v mesiaci {month}",
+            "today": "{stage} ONIA {season} je dnes. Veľa šťastia!"
+        },
         "platformTitle": "Vaša platforma pre strojové učenie",
         "platformSubtitle": "Pridajte sa k našej komunite a zúčastnite sa vzrušujúcich súťaží"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Zobraziť všetky dostupné úlohy",
         "difficulty": "Obtiažnosť",
         "author": "Autor",
+        "authors": "Autori",
         "topScore": "Najlepšie",
         "lastScore": "Posledné",
         "yourBest": "Vaše najlepšie skóre",
+        "stats": {
+            "label": "Štatistiky riešení",
+            "attempted": "{count, plural, one {# skúsil} few {# skúsili} many {# skúsilo} other {# skúsilo}}",
+            "solved": "{count, plural, one {# vyriešil} few {# vyriešili} many {# vyriešilo} other {# vyriešilo}}",
+            "noAttempts": "Zatiaľ to nikto neskúsil",
+            "typical": "~{time}",
+            "typicalLabel": "Typický čas do 100 bodov: {time}",
+            "minutes": "{minutes} min",
+            "hours": "{hours} h",
+            "hoursMinutes": "{hours} h {minutes} min",
+            "attemptedTitle": "Skúsili",
+            "solvedTitle": "Vyriešili (100 bodov)",
+            "typicalTitle": "Typický čas",
+            "typicalUnknown": "Zatiaľ príliš málo meraných riešení",
+            "typicalHelp": "Medián času do dosiahnutia 100 bodov, meraný od stiahnutia údajov, otvorenia Colabu alebo začiatku kola."
+        },
+        "progressStatus": {
+            "SOLVED": "Vyriešená",
+            "IMPROVABLE": "Dá sa zlepšiť",
+            "ATTEMPTED": "Rozpracovaná",
+            "UNATTEMPTED": "Neriešená"
+        },
         "submissions": "Odovzdania",
         "solved": "vyriešené",
         "average": "priemer",
@@ -430,6 +629,17 @@
         "actions": "Akcie",
         "details": "Detaily",
         "evaluating": "Vyhodnocuje sa...",
+        "queue": {
+            "position": "Poradie vo fronte: {position}",
+            "positionWithWait": "Poradie vo fronte: {position} · {wait}",
+            "newSubmission": "Front na vyhodnotenie: {wait}",
+            "newSubmissionWaiting": "Front na vyhodnotenie: {count, plural, one {# odovzdanie čaká} few {# odovzdania čakajú} many {# odovzdania čaká} other {# odovzdaní čaká}}",
+            "wait": {
+                "seconds": "približne {count, plural, one {# sekunda} few {# sekundy} many {# sekundy} other {# sekúnd}}",
+                "minutes": "približne {count, plural, one {# minúta} few {# minúty} many {# minúty} other {# minút}}",
+                "overHour": "viac ako hodina"
+            }
+        },
         "files": "Súbory",
         "downloadFiles": "Stiahnuť súbory úlohy",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Pripája sa táto úloha…",
             "creatingNotebook": "Vytvára sa váš súkromný notebook…",
             "openingColab": "Otvára sa Google Colab…",
-            "googleAccountHint": "Pri prvom použití vás môže Google požiadať o výber účtu.",
-            "configurationUnavailable": "Spustenie jedným kliknutím je dočasne nedostupné; použite manuálnu možnosť nižšie.",
+            "googleAccountHint": "Google vás môže požiadať o výber účtu.",
+            "configurationUnavailable": "Otvorenie cez Google Drive je dočasne nedostupné. Použite dočasný kód nižšie.",
             "privacyNote": "MLCompete má prístup iba k notebooku, ktorý vytvorí vo vašom Google Drive, nie k ostatným súborom.",
             "manualTitle": "Neotvára sa? Použite dočasný kód",
             "manualDescription": "Vygenerujte tu kód, otvorte verejný notebook a zadajte ho, keď si ho prvá bunka vyžiada.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Odovzdať riešenie",
         "submitSolutionsRemaining": "Zostávajúce odovzdania {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Odovzdávanie riešení sa končí o {time} rumunského času.",
+            "closed": "Odovzdávanie riešení sa skončilo o {time} rumunského času. Počas posledných piatich minút kola sa riešenia neprijímajú."
+        },
         "submitSolutionDesc": "Ručne nahrajte súbor s výsledkami. Môžete priložiť aj zdrojový kód.",
         "submitSolutionAndSourceCodeDesc": "Ručne nahrajte súbor s výsledkami a zdrojový kód.",
         "submissionFile": "Súbor odovzdania",
@@ -496,9 +710,35 @@
         "loginToSubmit": "Prihláste sa pre nahratie odovzdania.",
         "loginForUpload": "Prihláste sa pre nahratie",
         "uploadAndEvaluate": "Odoslať na vyhodnotenie",
+        "precheck": {
+            "checking": "Kontroluje sa súbor…",
+            "title": "V súbore sme našli chyby",
+            "hint": "Opravte ich a vyberte súbor znova. Ak ste si istí, že je v poriadku, môžete ho odovzdať aj tak.",
+            "submitAnyway": "Odovzdať aj tak",
+            "issues": {
+                "spreadsheet": "Vyzerá to ako súbor Excel. Uložte tabuľku ako CSV, napríklad pomocou df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Súbor nie je uložený v kódovaní UTF-8. Uložte ho ako „CSV UTF-8“ alebo ho zapíšte pomocou pandas.",
+                "notZip": "Súbor nie je archív ZIP.",
+                "notNpy": "Nejde o súbor NumPy .npy. Uložte ho pomocou np.save('submission.npy', predictions).",
+                "invalidJson": "Súbor nie je platný JSON.",
+                "noRows": "Súbor neobsahuje žiadne riadky s predikciami.",
+                "semicolonDelimiter": "Stĺpce sú oddelené znakom „;“ alebo tabulátormi. Použite čiarky, napríklad pomocou df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Prvý riadok obsahuje hodnoty, nie názvy stĺpcov. Pridajte riadok s hlavičkou.",
+                "indexColumn": "Prvý stĺpec ({column}) vyzerá ako index z pandas. Zapíšte súbor s index=False.",
+                "duplicateColumns": "Stĺpec „{column}“ sa vyskytuje dvakrát.",
+                "raggedRow": "Počet hodnôt v riadku {row} je {actual} namiesto {expected}.",
+                "missingIdColumn": "Chýba stĺpec s ID „{column}“.",
+                "duplicateIds": "ID {id} sa vyskytuje viackrát.",
+                "rowCount": "Súbor obsahuje {actual, plural, one {# riadok s predikciou} few {# riadky s predikciami} many {# riadka s predikciami} other {# riadkov s predikciami}}, ale úloha očakáva {expected, number}.",
+                "missingIds": "{count, plural, one {Chýba # testovacie ID} few {Chýbajú # testovacie ID} many {Chýba # testovacieho ID} other {Chýba # testovacích ID}}, napríklad {examples}.",
+                "unknownIds": "{count, plural, one {# ID nie je} few {# ID nie sú} many {# ID nie je} other {# ID nie je}} v testovacej sade, napríklad {examples}. Nerobili ste predikcie pre train.csv?",
+                "emptyValues": "{count, plural, one {Chýba # hodnota} few {Chýbajú # hodnoty} many {Chýba # hodnoty} other {Chýba # hodnôt}} (prvá v riadku {row}).",
+                "wrongExtension": "Úloha očakáva súbor .{expected}, ale vybraný súbor je .{actual}."
+            }
+        },
         "uploading": "Nahráva sa...",
         "uploadFailed": "Nahrávanie zlyhalo",
-        "info": "Info",
+        "info": "Informácie",
         "top": "Najlepšie",
         "saveSelection": "Uložiť výber",
         "savingSelection": "Ukladá sa...",
@@ -509,6 +749,7 @@
             "reload": "Obnoviť stránku"
         },
         "selectionDetails": "Vyberte až {selectionLimit} odovzdaní pre konečný rebríček súťaže — {selectedSubmissions}/{selectionLimit} vybraných",
+        "competitionSubmissionAlert": "Nezabudnite vybrať svoje najlepšie odovzdané riešenia pre finálnu výsledkovú listinu súťaže!",
         "backToCompetition": "Späť na {competitionName}",
         "competition": "Súťaž: {competitionName}",
         "competitionEnded": "Súťaž skončila",
@@ -517,7 +758,34 @@
         "of": "z",
         "previousPage": "Predchádzajúca strana",
         "nextPage": "Nasledujúca strana",
-        "competitionSubmissionAlert": "Nezabudnite vybrať svoje najlepšie odovzdané riešenia pre finálnu výsledkovú listinu súťaže!"
+        "contribution": {
+            "headerAction": "Máte nápad? Navrhnite úlohu",
+            "eyebrow": "Prispejte do katalógu",
+            "title": "Vytvorte výzvu, ktorú by ste sami chceli riešiť",
+            "description": "Spojte zadanie, údaje, hodnotiaci skript a model bodovania v súkromnom koncepte. Ak bude návrh prijatý, zverejnená úloha sa pripíše vám a zobrazí sa vo vašom profile.",
+            "reviewNote": "Váš koncept a hodnotiaci skript zostávajú súkromné, kým tím platformy overuje bezpečnosť, zrozumiteľnosť a bodovanie.",
+            "primaryAction": "Začať návrh úlohy",
+            "guideAction": "Prečítať príručku k hodnotiacemu skriptu"
+        },
+        "proposeProblem": "Navrhnúť úlohu",
+        "categoryNames": {
+            "imageClassification": "Klasifikácia obrázkov",
+            "textClassification": "Klasifikácia textu",
+            "structuredData": "ML so štruktúrovanými údajmi",
+            "imageProcessing": "Spracovanie obrazu",
+            "unsupervisedLearning": "Učenie bez učiteľa"
+        },
+        "quickActions": {
+            "label": "Akcie úlohy",
+            "download": "Stiahnuť",
+            "submit": "Odovzdať",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Začnite tu",
+            "description": "Ľahké úlohy vhodné na prvé odovzdanie.",
+            "viewAll": "Všetky ľahké úlohy"
+        }
     },
     "difficulty": {
         "easy": "Ľahké",
@@ -575,6 +843,22 @@
             "noDataDescription": "Zatiaľ nie sú žiadne krajiny s účastníkmi",
             "errorTitle": "Nepodarilo sa načítať hodnotenie",
             "errorMessage": "Nepodarilo sa načítať hodnotenie krajín. Skúste to prosím znova."
+        },
+        "rating": "Rating",
+        "sortByRating": "Zoradiť podľa ratingu",
+        "sortByScore": "Zoradiť podľa skóre",
+        "scope": {
+            "ariaLabel": "Obdobie rebríčka",
+            "all": "Celkovo",
+            "season": "Sezóna {season}",
+            "seasonHint": "Body získané od 1. septembra podľa rovnakých pravidiel ako v celkovom rebríčku."
+        },
+        "seasonSection": {
+            "title": "Rebríček sezóny {season}",
+            "institutionDescription": "Žiaci tejto školy podľa bodov získaných od 1. septembra.",
+            "countyDescription": "Žiaci z tohto kraja podľa bodov získaných od 1. septembra.",
+            "empty": "V tejto sezóne tu zatiaľ nikto nemá body.",
+            "error": "Rebríček sezóny sa nepodarilo načítať."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Súkromný profil",
         "privateDescription": "Tento používateľ nastavil svoj profil ako súkromný. Môžete zobraziť iba verejné profily.",
         "viewLeaderboardCta": "Zobraziť rebríček",
-        "goHome": "Prejsť na domovskú stránku"
+        "goHome": "Prejsť na domovskú stránku",
+        "publishedProblems": {
+            "eyebrow": "Autorstvo úloh",
+            "title": "Zverejnené úlohy",
+            "description": "Verejné úlohy na MLCompete, pri ktorých je uvedený tento autor.",
+            "count": "{count, plural, =0 {Žiadne zverejnené úlohy} =1 {# zverejnená úloha} few {# zverejnené úlohy} many {# zverejnenej úlohy} other {# zverejnených úloh}}",
+            "countUnavailable": "Počet nie je k dispozícii",
+            "listLabel": "Úlohy zverejnené týmto autorom",
+            "openProblem": "Otvoriť {title}",
+            "emptyTitle": "Zatiaľ žiadne zverejnené úlohy",
+            "emptyDescription": "Úlohy pripísané tomuto autorovi sa tu zobrazia, keď budú verejné.",
+            "errorTitle": "Zverejnené úlohy sa nepodarilo načítať",
+            "errorDescription": "Tento profil je naďalej dostupný. Skúste znova načítať zoznam jeho úloh.",
+            "retry": "Skúsiť znova"
+        },
+        "metadataFallbackDescription": "Profil používateľa na platforme MLCompete."
     },
     "settings": {
         "title": "Nastavenia",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Sprístupnite svoj e-mail ostatným používateľom",
         "publicName": "Verejné meno",
         "publicNameDesc": "Zviditeľnite svoje meno a priezvisko ostatným používateľom",
+        "practice": {
+            "title": "Váš tréningový rytmus",
+            "description": "Týždenný e-mailový súhrn, rekapitulácia po každom kole a séria, ktorú sledujete na paneli Dnes.",
+            "loading": "Načítava sa…",
+            "loadError": "Vaše preferencie sa nepodarilo načítať. Obnovte stránku.",
+            "digestLabel": "Týždenný súhrn e-mailom",
+            "digestDescription": "V nedeľu popoludní: nové úlohy, kolá nasledujúcich dvoch týždňov a váš pokrok. Môžete ho kedykoľvek vypnúť tu alebo cez odkaz v e-maile.",
+            "digestUnavailable": "Týždenný súhrn momentálne nie je k dispozícii.",
+            "digestUnder16": "Ak máte menej ako 16 rokov, zapnite ho iba so súhlasom rodiča.",
+            "recapLabel": "Rekapitulácia e-mailom po každom kole",
+            "recapDescription": "Keď sú výsledky kola, ktorého ste sa zúčastnili, konečné, dostanete e-mail so svojím umiestnením a skóre, so zmenou ratingu a s odkazmi na stránku kola s konečným rebríčkom a úlohami. Môžete ho kedykoľvek vypnúť tu alebo cez odkaz v e-maile.",
+            "streakLabel": "Ako sa počíta vaša séria",
+            "streakDescription": "Dni po sebe, v ktorých máte aspoň jedno vyhodnotené odovzdanie, alebo týždne po sebe (od pondelka do nedele) s aspoň jedným.",
+            "streak": {
+                "DAILY": {
+                    "label": "Denná",
+                    "hint": "Odovzdanie každý deň"
+                },
+                "WEEKLY": {
+                    "label": "Týždenná",
+                    "hint": "Jedna úloha týždenne"
+                }
+            },
+            "saving": "Ukladá sa…",
+            "saved": "Uložené.",
+            "saveError": "Nepodarilo sa to uložiť. Skúste to znova."
+        },
+        "emailVisibility": {
+            "title": "E-mail vo vašom profile",
+            "description": "Váš e-mail je predvolene skrytý pred ostatnými používateľmi. Zapnite túto možnosť, iba ak chcete, aby ľudia, ktorí otvoria váš profil, videli kontaktnú adresu.",
+            "switchLabel": "Zobraziť e-mailovú adresu v mojom profile",
+            "switchDescription": "Predvolene vypnuté. Môžete to kedykoľvek vypnúť.",
+            "chooseLabel": "Ktorú adresu majú ľudia vidieť?",
+            "accountOption": "E-mail môjho účtu",
+            "accountOptionHint": "Adresa, ktorou sa prihlasujete: {email}",
+            "customOption": "Iná adresa",
+            "customLabel": "Kontaktná adresa",
+            "customPlaceholder": "kontakt@example.com",
+            "customOptionHint": "Na túto adresu pošleme potvrdzovací odkaz. Zobrazí sa až po potvrdení z danej e-mailovej schránky.",
+            "invalidAddress": "Zadajte platnú e-mailovú adresu s najviac 254 znakmi.",
+            "save": "Uložiť viditeľnosť e-mailu",
+            "saving": "Ukladá sa...",
+            "saved": "Uložené",
+            "statusHidden": "Skrytý. Ostatní používatelia vo vašom profile nevidia žiadny e-mail.",
+            "statusShown": "Viditeľný vo vašom profile: {email}",
+            "statusPending": "Čaká sa na potvrdenie. Poslali sme odkaz na {email}; kým nebude potvrdený, nič sa nezobrazí.",
+            "enabledSince": "Zapnuté od {date}",
+            "resend": "Poslať odkaz znova",
+            "resent": "Poslali sme nový potvrdzovací odkaz.",
+            "tooSoon": "Pred odoslaním ďalšieho e-mailu počkajte minútu.",
+            "saveError": "Viditeľnosť e-mailu sa nepodarilo uložiť. Skúste to znova."
+        },
         "consentGeneralAnouncements": "Všeobecné oznámenia",
         "consentGeneralAnouncementsDesc": "Dostávať e-mailové upozornenia na všeobecné oznámenia platformy",
         "consentOlympiadAnouncements": "Oznámenia o olympiáde",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Aktualizovať nastavenia súkromia",
         "appearanceSettings": "Vzhľad",
         "appearanceSettingsDesc": "Prispôsobte vzhľad a správanie platformy.",
+        "appearanceMenuLabel": "Nastavenia vzhľadu",
+        "interfaceStyleLabel": "Štýl platformy",
+        "interfaceStyleDescription": "Vyberte vizuálny štýl používaný v celom MLCompete. Vaša voľba sa uloží do účtu a bude platiť na všetkých vašich zariadeniach.",
+        "oniaV2Name": "ONIA v2 · Predvolený",
+        "oniaV2Description": "Aktuálny štýl inšpirovaný súťažným zošitom s ostrou geometriou a výraznými fialovými akcentmi.",
+        "oniaV1Name": "ONIA v1 · Klasický",
+        "oniaV1Description": "Známy štýl spred redizajnu v roku 2026 so zaoblenými plochami a modrofialovými akcentmi.",
+        "colorModeLabel": "Farebný režim",
+        "colorModeDescription": "Vyberte, ako sa použijú svetlé a tmavé farby. Aktuálny režim: {mode}",
+        "appearanceSaving": "Táto voľba sa ukladá do vášho účtu…",
+        "appearanceSaved": "Uložené do vášho účtu. Tento vzhľad sa použije aj na vašich ďalších zariadeniach.",
+        "appearanceSaveError": "Túto voľbu sa nepodarilo uložiť. Obnovili sme váš naposledy uložený vzhľad.",
         "themeLabel": "Téma",
         "themeDesc": "Vyberte si preferovanú tému. Aktuálna téma: {theme}",
         "themeLight": "Svetlá",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Návrh:",
         "usernameInvalid": "Používateľské meno môže obsahovať iba malé písmená, čísla a spojovníky. Návrh: {suggestion}",
         "clearCountry": "Vymazať krajinu",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Odstrániť avatar?",
+        "removeAvatarDescription": "Váš aktuálny avatar bude odstránený. Kedykoľvek môžete nahrať iný obrázok.",
+        "removeAvatarConfirm": "Odstrániť avatar",
+        "unsavedChangesTitle": "Zahodiť neuložené zmeny?",
+        "unsavedChangesDescription": "Zmeny v tejto časti nastavení neboli uložené.",
+        "keepEditing": "Pokračovať v úpravách",
+        "discardChanges": "Zahodiť zmeny",
+        "avatarZoom": "Priblíženie",
+        "avatarPreview": "Náhľad avatara",
+        "avatarPosition": "Poloha obrázka",
+        "avatarMoveUp": "Posunúť obrázok nahor",
+        "avatarMoveDown": "Posunúť obrázok nadol",
+        "avatarMoveLeft": "Posunúť obrázok doľava",
+        "avatarMoveRight": "Posunúť obrázok doprava",
+        "avatarResetPosition": "Obnoviť polohu",
+        "avatarInvalidType": "Vyberte obrázok vo formáte PNG, JPG alebo WebP.",
+        "avatarTooLarge": "Obrázok môže mať najviac {size} MB.",
+        "avatarLoadError": "Obrázok sa nepodarilo načítať. Vyberte iný súbor."
     },
     "auth": {
         "signingIn": "Prihlasuje sa",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Prístup zakázaný",
         "accessDisabledDesc": "Váš prístup k súťaži {competition} bol zakázaný.",
         "accessDisabledMessage": "{name}, váš účet je označený ako zakázaný pre túto súťaž. Ak si myslíte, že ide o chybu, kontaktujte organizátorov.",
+        "unsubscribe": {
+            "title": "Odhlásenie z odberu",
+            "description": "Potvrďte, že už nechcete dostávať tieto e-maily.",
+            "question": "Prestať dostávať {topic}?",
+            "questionUnknown": "Prestať dostávať tieto e-maily?",
+            "topic": {
+                "DIGEST": "týždenný súhrn",
+                "GENERAL": "všeobecné oznámenia MLCompete",
+                "OLYMPIAD": "oznámenia o olympiáde",
+                "RECAP": "rekapitulačné e-maily po kolách",
+                "ALL": "informačné e-maily MLCompete"
+            },
+            "serviceNote": "Naďalej budete dostávať e-maily týkajúce sa vášho účtu a pripomienky kôl, do ktorých ste sa prihlásili.",
+            "confirm": "Áno, odhlásiť ma",
+            "working": "Odhlasuje sa…",
+            "keep": "Nie, ponechať ich",
+            "invalid": "Tento odkaz už nefunguje: možno vypršala jeho platnosť alebo bol skopírovaný len čiastočne. Po prihlásení môžete e-maily vypnúť v nastaveniach.",
+            "error": "Odhlásenie z odberu sa nepodarilo dokončiť. Skúste to znova o niekoľko minút.",
+            "settings": "Prejsť do nastavení"
+        },
         "unsubscribeSuccess": {
             "title": "Odhlásenie prebehlo úspešne",
             "description": "Boli ste úspešne odhlásení z nášho zoznamu adresátov.",
             "message": "Mrzí nás, že odchádzate. Ak si to rozmyslíte, v nastaveniach profilu sa môžete kedykoľvek znova prihlásiť.",
             "goHome": "Prejsť na domovskú stránku"
+        },
+        "signInPage": {
+            "eyebrow": "Bezpečný prístup",
+            "title": "Prihlásenie",
+            "description": "Bezpečne sa prihláste a pokračujte presne tam, kde ste na platforme skončili.",
+            "secureTitle": "Jedno prihlásenie. Celé vaše vzdelávanie.",
+            "secureDescription": "Vaše úlohy, súťaže a pokrok zostávajú prepojené s tým istým účtom.",
+            "errorTitle": "Prihlásenie sa nepodarilo dokončiť",
+            "errorDescription": "Spojenie s poskytovateľom identity sa prerušilo. Môžete to bezpečne skúsiť znova.",
+            "deniedDescription": "Prístup bol zrušený alebo zamietnutý. Skúste to znova, keď budete pripravení.",
+            "noProviderTitle": "Prihlasovacia služba nie je dostupná",
+            "noProviderDescription": "Momentálne nie je nastavený žiadny poskytovateľ autentifikácie. Skúste to, prosím, znova o chvíľu.",
+            "destination": "Po prihlásení"
+        },
+        "signOutPage": {
+            "eyebrow": "Relácia",
+            "description": "Ukončujeme lokálnu reláciu aj reláciu u poskytovateľa identity.",
+            "inProgress": "Odhlasuje sa",
+            "inProgressDescription": "Bezpečne vás vrátime na domovskú stránku platformy.",
+            "errorTitle": "Odhlásenie sa nepodarilo dokončiť",
+            "errorDescription": "Relácia sa neukončila úplne. Skúste to znova, aby ste mali istotu, že ste odhlásení."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Poradie {rank}: {username} s {score} bodmi",
         "currentLanguage": "Aktuálny jazyk: {language}",
         "languageOptions": "Možnosti jazyka",
-        "highlightedCompetition": "Zvýraznená súťaž"
+        "highlightedCompetition": "Zvýraznená súťaž",
+        "bestScoreLabel": "Vaše najlepšie skóre: {score}",
+        "bestScoreNone": "Vaše najlepšie skóre: zatiaľ neriešené"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Vyskytol sa problém s vaším odovzdaním",
         "uploadSuccess": "Odovzdanie úspešne nahrané.",
         "uploadError": "Chyba pri nahrávaní odovzdania.",
+        "sebRequired": "Táto súťaž vyžaduje Safe Exam Browser. Stiahnite si konfiguračný súbor SEB a odovzdávajte priamo zo SEB.",
+        "sebVerificationFailed": "Overenie Safe Exam Browser zlyhalo. Uistite sa, že používate správnu konfiguráciu SEB pre túto súťaž.",
         "close": "Zavrieť",
         "submissionId": "ID odovzdania",
         "submittedAt": "Odovzdané"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Stiahnuť odovzdanie",
         "downloadSource": "Stiahnuť zdrojový kód",
         "evaluationMessage": "Správa vyhodnotenia",
+        "hints": {
+            "title": "Čo to znamená a ako to opraviť",
+            "indexColumn": "Súbor obsahuje index z pandas („Unnamed: 0“). Zapíšte ho s index=False.",
+            "missingColumn": "Hodnotiaci skript nenašiel stĺpec „{column}“. Skontrolujte názvy stĺpcov v zadaní alebo vo vzorovom súbore.",
+            "emptyFile": "Hodnotiaci skript v súbore nenašiel žiadne predikcie. Skontrolujte, či ste predikcie pred nahratím uložili.",
+            "encoding": "Súbor nie je v kódovaní UTF-8. Uložte ho ako „CSV UTF-8“ alebo ho zapíšte pomocou pandas.",
+            "tooLarge": "Súbor je príliš veľký. Odovzdajte iba stĺpce, ktoré vyžaduje zadanie.",
+            "zip": "Archív ZIP je prázdny alebo poškodený. Vytvorte ho znova so súbormi, ktoré vyžaduje zadanie.",
+            "csvFormat": "Súbor nemožno prečítať ako CSV: niektoré riadky majú iný počet stĺpcov. Skontrolujte oddeľovač (čiarku) a úvodzovky.",
+            "nonNumeric": "Stĺpec, ktorý má obsahovať čísla, obsahuje text. Skontrolujte, či hodnoty majú požadovaný formát a či žiadne nechýbajú.",
+            "rowCount": "Počet predikcií nezodpovedá testovacej sade. Odovzdajte jednu predikciu na každý riadok testovacieho súboru.",
+            "nan": "Súbor obsahuje chýbajúce hodnoty (NaN). Pred odovzdaním ich doplňte.",
+            "duplicates": "Niektoré ID sa vyskytujú viackrát. Ponechajte jeden riadok na každé ID.",
+            "timeout": "Vyhodnotenie trvalo príliš dlho. Skúste to znova a ak sa to zopakuje, opýtajte sa v sekcii otázok k úlohe."
+        },
         "stdout": "Štandardný výstup",
         "stderr": "Štandardná chyba",
         "noOutput": "Žiadny výstup",
@@ -843,7 +1266,8 @@
         "customize": "Prispôsobiť",
         "savePreferences": "Uložiť preferencie",
         "privacyPolicy": "Zásady ochrany osobných údajov",
-        "learnMore": "Zistite viac o tom, ako používame cookies"
+        "learnMore": "Zistite viac o tom, ako používame cookies",
+        "eyebrow": "MLCompete / Súkromie"
     },
     "admin": {
         "userCountry": "Krajina používateľa",
@@ -1038,6 +1462,38 @@
             "starts": "Začína",
             "ends": "Končí"
         },
+        "hybrid": {
+            "entryCheck": "Skontrolovať podmienky účasti v súťaži",
+            "format": "Teoretický test + projekt",
+            "theory": "Teoretický test",
+            "project": "Projekt",
+            "theoryReceived": "Vaše konečné odpovede boli prijaté.",
+            "theoryMissing": "Neboli odoslané žiadne odpovede.",
+            "theoryInstructions": "Na každú otázku vyberte jednu odpoveď. Test môžete odoslať iba raz. Po odoslaní sú vaše odpovede konečné.",
+            "points": "{value, plural, one {# bod} few {# body} many {# bodu} other {# bodov}}",
+            "evaluationCriteria": "Kritériá hodnotenia projektu",
+            "maximum": "Maximálne skóre: {maximum}.",
+            "submitTheory": "Odoslať konečné odpovede",
+            "submitting": "Odosiela sa…",
+            "score": "Skóre: {score} / {maximum}",
+            "projectReceived": "Odovzdaný súbor: {filename}",
+            "projectMissing": "Nebol odovzdaný žiadny projekt.",
+            "fileLabel": "Súbor projektu",
+            "fileHelp": "Nahrajte projekt ako súbor ZIP alebo PDF (najviac 20 MiB). Až do skončenia súťaže ho môžete nahradiť.",
+            "replaceProject": "Nahradiť odovzdaný súbor",
+            "uploadProject": "Odovzdať projekt",
+            "uploading": "Nahráva sa…",
+            "feedback": "Spätná väzba poroty",
+            "unavailable": "Organizátori zatiaľ nezverejnili test ani zadanie projektu.",
+            "denied": "Momentálne nemáte prístup k týmto materiálom.",
+            "failed": "Požiadavku sa nepodarilo dokončiť. Obnovte stav svojho odovzdania a skúste to znova.",
+            "fileError": "Vyberte neprázdny súbor ZIP alebo PDF s veľkosťou najviac 20 MiB.",
+            "conflict": "Stav vášho odovzdania sa zmenil. Pred ďalším pokusom ho obnovte."
+        },
+        "scoring": {
+            "visible": "Konečné skóre je viditeľné",
+            "visibleDescription": "Konečné skóre a konečné rebríčky sú viditeľné počas celej súťaže."
+        },
         "details": {
             "join": "Pripojiť sa k súťaži",
             "joinedBadge": "Pripojený",
@@ -1051,19 +1507,39 @@
             "leaveSuccess": "Úspešne ste opustili súťaž",
             "leaveFailed": "Nepodarilo sa opustiť súťaž. Skúste to prosím znova.",
             "shareCompetition": "Zdieľať súťaž",
+            "addToCalendar": "Pridať do kalendára",
             "linkCopied": "Odkaz na súťaž skopírovaný do schránky",
             "copyFailed": "Nepodarilo sa skopírovať odkaz",
+            "dnsBlocking": {
+                "title": "Obmedzenia internetu sú aktívne",
+                "description": "Táto súťaž používa blokovanie DNS, ktoré obmedzuje prístup na internet iba na povolené webové stránky. Váš prístup na internet je momentálne obmedzený.",
+                "recoveryTitle": "⚠️ Dôležité: obnovenie internetu",
+                "recoveryDescription": "Ak budete mať po skončení súťaže problémy s pripojením na internet, jednoducho znova otvorte sprievodnú aplikáciu MLCompete Companion. Automaticky sa tým obnoví váš bežný prístup na internet."
+            },
             "tabs": {
+                "hybrid": "Test a projekt",
                 "description": "Popis",
                 "rules": "Pravidlá",
                 "problems": "Úlohy",
                 "partial": "Čiastočný rebríček",
                 "final": "Konečný rebríček",
                 "editorial": "Riešenia",
+                "recording": "Nahrávka",
                 "finish": "Dokončiť",
                 "diplomas": "Diplomy"
             },
+            "recording": {
+                "title": "Odkaz na nahrávku",
+                "description": "Táto súťaž vyžaduje, aby ste poskytli odkaz na nahrávku svojej pracovnej relácie.",
+                "linkLabel": "Odkaz na nahrávku (napr. Google Drive, YouTube atď.)",
+                "saveButton": "Uložiť odkaz",
+                "saveSuccess": "Odkaz na nahrávku bol úspešne uložený",
+                "saveError": "Odkaz na nahrávku sa nepodarilo uložiť"
+            },
+            "hybridCountdown": "Zostáva menej ako 10 minút. Skontrolujte, či ste odovzdali test aj projekt.",
             "finishEarly": {
+                "hybridDescription": "Predčasným ukončením sa uzavrie váš test, nahrávanie projektu aj odovzdávanie praktických riešení. Skontrolujte, či ste odovzdali všetku svoju prácu.",
+                "hybridConfirm": "Ukončiť svoju účasť teraz? Svoju prácu si budete môcť znova pozrieť po skončení súťaže.",
                 "title": "Ukončiť súťaž skôr",
                 "description": "Ak ste vyriešili všetky úlohy a chcete ukončiť reláciu, môžete tak urobiť tu. Po ukončení už nebudete môcť odosielať riešenia ani prezerať úlohy až do skončenia súťaže.",
                 "button": "Ukončiť súťaž skôr",
@@ -1077,34 +1553,38 @@
             "timerLabel": "Zostávajúci čas: {days} dní, {hours} hodín, {minutes} minút, {seconds} sekúnd",
             "timerDays": "d",
             "timerEndsIn": "Končí za",
+            "countdownAlert": "Zostáva menej ako 10 minút! Nezabudnite vybrať svoje najlepšie odovzdané riešenia pre finálnu výsledkovú listinu súťaže!",
+            "finishTabAlert": "Nezabudnite vybrať svoje najlepšie odovzdané riešenia pre finálnu výsledkovú listinu súťaže!",
             "problemsRefreshed": "Problémy boli úspešne aktualizované",
             "refreshFailed": "Aktualizácia problémov zlyhala",
             "problemsHiddenTitle": "Problémy sú skryté",
+            "participantFinishedTitle": "Súťaž skončila",
             "missingRequiredFieldsMessage": "Na zobrazenie problémov musíte vyplniť všetky povinné polia.",
             "anticheatSessionNotOkMessage": "Vyskytol sa problém s vašou anti-cheat reláciou. Uistite sa, že beží správne.",
-            "sessionNotOkMessage": "Aktuálna relácia nie je autorizovaná na súťaž. Kontaktujte prosím technickú komisiu.",
             "competitionFinishedMessage": "Rozhodli ste sa ukončiť súťaž predčasne. Úlohy budú znovu k dispozícii po jej skončení.",
-            "refreshProblems": "Aktualizovať problémy",
+            "sessionNotOkMessage": "Aktuálna relácia nie je autorizovaná na súťaž. Kontaktujte prosím technickú komisiu.",
+            "refreshProblems": "Aktualizovať úlohy",
             "submissionSelection": {
-                "alert": "Upozornenie: Musíte vybrať maximálne {count} odovzdaných riešení pre každú úlohu, aby boli započítané do konečného rebríčka. Tento výber môžete vykonať toľkokrát, koľko si želáte.",
+                "alert": "Upozornenie: Musíte vybrať maximálne {count} odovzdaných riešení pre každú úlohu, aby boli započítané do konečného rebríčka. Tento výber môžete vykonať toľkokrát, koľko si želáte. Upozorňujeme, že počas posledných 5 minút súťaže už nie je možné odovzdávať nové riešenia a vyberať môžete iba z už odovzdaných riešení.",
                 "acknowledge": "Rozumiem",
                 "confirmTitle": "Potvrdenie o oboznámení",
                 "confirmDescription": "Potvrdzujete, že rozumiete tomu, že musíte ručne vybrať odovzdané riešenia pre každú úlohu?",
                 "confirmButton": "Potvrdiť",
                 "cancelButton": "Zrušiť",
+                "participantId": "ID účastníka",
+                "participantIdPlaceholder": "Zadajte svoje ID účastníka",
+                "password": "Heslo na prístup k zadaniam",
+                "passwordPlaceholder": "Zadajte heslo na prístup k zadaniam",
                 "modalTitle": "Overte výber svojich odovzdaní",
                 "modalDescription": "Súťaž skončila. Overte prosím, či ste vybrali najlepšie odovzdania pre každý problém. Tieto odovzdania budú použité pre konečný rebríček.",
                 "noSubmissionsSelected": "Pre tento problém neboli vybrané žiadne odovzdania!",
                 "reminderToSelect": "Môžete vybrať ešte {count} odovzdaní."
             },
-            "countdownAlert": "Zostáva menej ako 10 minút! Nezabudnite vybrať svoje najlepšie odovzdané riešenia pre finálnu výsledkovú listinu súťaže!",
-            "finishTabAlert": "Nezabudnite vybrať svoje najlepšie odovzdané riešenia pre finálnu výsledkovú listinu súťaže!",
             "diplomas": {
                 "title": "Diplomy",
                 "description": "Váš diplom za účasť je pripravený na stiahnutie.",
                 "downloadButton": "Stiahnuť diplom"
-            },
-            "participantFinishedTitle": "Súťaž skončila"
+            }
         },
         "home": {
             "title": "Najnovšie súťaže",
@@ -1112,9 +1592,78 @@
             "viewAll": "Zobraziť všetky súťaže"
         }
     },
+    "competitionMode": {
+        "title": "Ste v kole, ktoré prebieha v súťažnom režime",
+        "badge": "Prebieha",
+        "description": "Do konca kola máte precvičovanie uzavreté, pretože sa zúčastňujete kola, ktoré prebieha v súťažnom režime. Po skončení kola bude všetko opäť dostupné.",
+        "closedLabel": "Dovtedy pre vás uzavreté",
+        "closed": {
+            "problems": "Úlohy",
+            "path": "Cesta ONIA",
+            "theory": "Teória",
+            "editorials": "Riešenia úloh",
+            "articles": "Články"
+        },
+        "open": "Vaše kolo a stránka súťaží zostávajú otvorené.",
+        "visitor": {
+            "title": "Platforma je v súťažnom režime",
+            "description": "Prebieha kolo v súťažnom režime a precvičovanie je až do jeho skončenia uzavreté. Po skončení kola bude všetko opäť dostupné.",
+            "closedLabel": "Dovtedy uzavreté",
+            "open": "Stránka súťaží zostáva otvorená."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Séria súťaží",
+        "metadataDescription": "Sledujte všetky podujatia a výsledky v rámci {name}.",
+        "modes": {
+            "multiRound": "Viac kôl",
+            "divisions": "Divízie"
+        },
+        "tabs": {
+            "overview": "Prehľad",
+            "children": "Kolá a divízie",
+            "combined": "Súhrnný rebríček"
+        },
+        "period": "Celkové obdobie",
+        "periodHint": "Vypočítané automaticky od najskoršieho začiatku po najneskorší koniec podujatí.",
+        "starts": "Začína",
+        "ends": "Končí",
+        "events": "{count, plural, one {# podujatie} few {# podujatia} many {# podujatia} other {# podujatí}}",
+        "problems": "{count, plural, one {# úloha} few {# úlohy} many {# úlohy} other {# úloh}}",
+        "roundLabel": "Kolo {number}",
+        "divisionLabel": "Divízia {number}",
+        "childrenTitle": "Harmonogram súťaže",
+        "childrenMultiRoundDescription": "Každé kolo má vlastný dátum a čas. Otvorte ho, ak sa chcete prihlásiť, riešiť jeho úlohy alebo si pozrieť jeho samostatný rebríček.",
+        "childrenDivisionsDescription": "Vyberte divíziu, ktorá sa vás týka. Každá divízia má vlastnú súťaž a rebríček.",
+        "viewCompetition": "Otvoriť súťaž",
+        "viewLeaderboard": "Zobraziť rebríček",
+        "openSeries": "Otvoriť sériu súťaží {name}",
+        "combinedTitle": "Súhrnný rebríček",
+        "combinedDescription": "Kumulatívne súčty založené na skóre, ktoré je momentálne viditeľné v jednotlivých kolách, s rozpisom podľa kôl a úloh.",
+        "childLeaderboardsTitle": "Rebríčky podujatí",
+        "childLeaderboardsDescription": "Rýchly prehľad každého podujatia. Úplné poradie nájdete po otvorení súťaže.",
+        "rank": "Poradie",
+        "participant": "Účastník",
+        "total": "Spolu",
+        "roundTotals": "Súčty za kolá",
+        "problemScores": "Skóre za úlohy",
+        "noResults": "Zatiaľ neboli zverejnené žiadne výsledky.",
+        "unavailable": "Súhrnný rebríček zatiaľ nie je k dispozícii.",
+        "errorTitle": "Túto sériu súťaží sa nepodarilo načítať",
+        "errorDescription": "Séria môže byť dočasne nedostupná. Skúste to znova.",
+        "retry": "Skúsiť znova",
+        "loading": "Načítava sa séria súťaží",
+        "childBanner": {
+            "round": "Kolo {number}",
+            "division": "Divízia {number}",
+            "backToSeries": "Späť na {name}"
+        }
+    },
     "roadmap": {
-        "title": "Plán učenia",
-        "description": "Kroky, ktoré by ste mali nasledovať na prípravu na súťaže v strojovom učení"
+        "title": "Vaša cesta k ONIA",
+        "description": "Dokument z knižnice Cesty ONIA: sylabus, kurzy, tutoriály, riešenia úloh a materiály národného tímu.",
+        "lessonDescription": "Lekcia z plánu učenia MLCompete pre Olympiádu v umelej inteligencii.",
+        "lessonKeywords": "strojové učenie, umelá inteligencia, olympiáda v AI, plán učenia"
     },
     "myQuestions": {
         "title": "Moje otázky",
@@ -1175,6 +1724,15 @@
                 "lastName": "Priezvisko",
                 "bio": "Bio / O mne",
                 "location": "Lokalita"
+            },
+            "validation": {
+                "required": "Vyplňte pole „{field}“.",
+                "usernameTooShort": "Používateľské meno musí mať aspoň {min, plural, one {# znak} few {# znaky} many {# znaku} other {# znakov}}.",
+                "usernameTooLong": "Používateľské meno môže mať najviac {max, plural, one {# znak} few {# znaky} many {# znaku} other {# znakov}}.",
+                "firstNameTooLong": "Meno môže mať najviac {max, plural, one {# znak} few {# znaky} many {# znaku} other {# znakov}}.",
+                "lastNameTooLong": "Priezvisko môže mať najviac {max, plural, one {# znak} few {# znaky} many {# znaku} other {# znakov}}.",
+                "bioTooLong": "Text „O mne“ môže mať najviac {max, plural, one {# znak} few {# znaky} many {# znaku} other {# znakov}}.",
+                "locationTooLong": "Lokalita môže mať najviac {max, plural, one {# znak} few {# znaky} many {# znaku} other {# znakov}}."
             }
         },
         "institutionSelection": {
@@ -1211,7 +1769,37 @@
                 "liceu": "Stredná škola",
                 "facultate": "Univerzita"
             }
-        }
+        },
+        "completeSubtitle": "Všetko je pripravené. Vyriešte úlohu a získajte svoje prvé skóre.",
+        "solveFirstProblem": "Vyriešiť prvú úlohu",
+        "continueWithProblem": "Pokračovať v tejto úlohe",
+        "paths": {
+            "title": "Ako chcete začať?",
+            "subtitle": "Vyberte si cestu, ktorá vám vyhovuje. Ostatné zostanú na domovskej stránke na jedno kliknutie.",
+            "opensInNewTab": "(otvorí sa na novej karte)",
+            "BEGINNER": {
+                "title": "Začiatočník",
+                "description": "Ešte ste netrénovali žiadny model. Úloha 0 vás krok za krokom v Google Colab prevedie až k vášmu prvému skóre."
+            },
+            "INTERMEDIATE": {
+                "title": "Mierne pokročilý",
+                "description": "Úlohy zo strojového učenia ste už riešili. Precvičujte na úlohách z miestneho kola ONIA 2026."
+            },
+            "ADVANCED": {
+                "title": "Pokročilý",
+                "description": "Pripravujete sa do národného tímu alebo na IOAI. Vstúpte do arény pre pokročilých a zopakujte si teóriu zo sylabu."
+            },
+            "links": {
+                "firstProblem": "Začať úlohou 0",
+                "easyProblems": "Vyriešiť ľahkú úlohu",
+                "academyPython": "S Pythonom začínate? Začnite v Academia AI",
+                "oniaLocalSet": "Úlohy z miestneho kola",
+                "learningPlan": "Plán učenia",
+                "advancedArena": "Vstúpiť do arény pre pokročilých",
+                "syllabus": "Sylabus ONIA"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Nastavenie"
     },
     "profileCompletion": {
         "incomplete": "Nedokončené",
@@ -1219,6 +1807,7 @@
         "dismissIndicator": "Zavrieť pripomienku dokončenia profilu"
     },
     "join": {
+        "inviteLinkRequired": "Ak sa chcete pripojiť k tejto súťaži, otvorte odkaz na pozvánku od organizátora.",
         "registerFailedInitialMessage": "Registrácia zlyhala. Skontrolujte svoje údaje a skúste to znova.",
         "registerFailedGenericMessage": "Neočakávaná chyba. Skúste to prosím neskôr.",
         "participantId": "ID účastníka",
@@ -1254,52 +1843,52 @@
         "hasSourceCode": "Obsahuje zdrojový kód"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Námietky",
+        "description": "Vyberte úlohy, ku ktorým chcete podať námietku, a ku každej uveďte podrobné vysvetlenie.",
+        "loading": "Načítavajú sa námietky",
+        "loadErrorTitle": "Vaše námietky sa nepodarilo načítať",
+        "loadErrorDescription": "Skúste to znova, aby ste videli aktuálny stav svojich námietok.",
+        "retry": "Skúsiť znova",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "Čaká na posúdenie",
+            "accepted": "Uznaná",
+            "rejected": "Zamietnutá"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Zostávajúci čas: {time}",
+        "problemFallback": "Úloha #{id}",
+        "committeeResponse": "Odpoveď komisie",
+        "removeAppealAria": "Odstrániť námietku k úlohe {problem}",
+        "removeProblem": "Odstrániť úlohu",
+        "reasonLabel": "Dôvod námietky",
+        "reasonPlaceholder": "Vysvetlite, prečo podávate námietku k tejto úlohe...",
+        "explanationAria": "Zdôvodnenie námietky k úlohe {problem}",
+        "minimumCharacters": "Minimálny počet znakov: {minimum} ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 znak} one {# znak} few {# znaky} many {# znaku} other {# znakov}}",
+        "completed": "Vyplnené",
+        "submitSuccess": "{count, plural, =1 {Námietka bola úspešne odoslaná} one {# námietka bola úspešne odoslaná} few {# námietky boli úspešne odoslané} many {# námietky bolo úspešne odoslaných} other {# námietok bolo úspešne odoslaných}}",
+        "submitError": "Námietky sa nepodarilo odoslať. Skúste to znova.",
+        "successTitle": "Námietky boli odoslané",
+        "successDescription": "Keď komisia odpovie, dáme vám vedieť.",
+        "problemsTitle": "Úlohy",
+        "selectAll": "Vybrať všetky ({count})",
+        "draftsTitle": "{count, plural, =1 {1 námietka na odoslanie} one {# námietka na odoslanie} few {# námietky na odoslanie} many {# námietky na odoslanie} other {# námietok na odoslanie}}",
+        "selectPrompt": "Začnite výberom jednej alebo viacerých úloh vyššie.",
+        "allAppealed": "Námietky ste už podali ku všetkým dostupným úlohám.",
+        "completedCount": "Vyplnené: {completed}/{total}",
+        "completedProgress": "Vyplnené námietky: {completed} z {total}",
+        "cancel": "Zrušiť",
+        "submitting": "Odosiela sa...",
+        "submitCount": "{count, plural, =1 {Odoslať námietku} one {Odoslať # námietku} few {Odoslať # námietky} many {Odoslať # námietky} other {Odoslať # námietok}}",
+        "yourAppeals": "Vaše námietky",
+        "appealOther": "Podať námietky k ďalším úlohám",
+        "submitAppeal": "Podať námietku",
+        "registeredTitle": "Námietka bola zaregistrovaná",
+        "registeredDescription": "Vaša námietka bola zaregistrovaná. Podrobnosti sa tu zobrazia po jej spracovaní.",
+        "expiredDescription": "Lehota na podávanie námietok uplynula.",
+        "discardTitle": "Zahodiť tieto námietky?",
+        "discardDescription": "Ak zatvoríte tento formulár, neuložené vysvetlenia sa stratia.",
+        "continueEditing": "Pokračovať v úpravách",
+        "discard": "Zahodiť"
     },
     "achievements": {
         "title": "Úspechy",
@@ -1395,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Prvé kroky",
+            "FIRST_UPSOLVE": "Druhý dych",
+            "FIRST_EDITORIAL_READ": "Učím sa od najlepších",
+            "FIRST_SIMULATION": "Generálna skúška",
             "SOLVE_10": "Začíname",
             "SOLVE_50": "Lovec úloh",
             "SOLVE_100": "Klub stovky",
@@ -1427,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Tvorca vedomostí",
             "ARTICLE_AUTHOR_25": "Učenec komunity",
             "FIRST_EDITORIAL": "Objasňovateľ úloh",
-            "EDITORIAL_AUTHOR_10": "Mentor riešení úloh"
+            "EDITORIAL_AUTHOR_10": "Mentor riešení úloh",
+            "THEORY_STREAK_7": "Týždeň teórie"
         },
         "descriptions": {
             "FIRST_SOLVE": "Vyriešte svoju prvú úlohu",
+            "FIRST_UPSOLVE": "Vyriešte úlohu z kola po jeho skončení",
+            "FIRST_EDITORIAL_READ": "Prečítajte si svoje prvé riešenie úlohy",
+            "FIRST_SIMULATION": "Dokončite simuláciu minulého kola aspoň s jedným odovzdaním",
             "SOLVE_10": "Vyriešte 10 úloh",
             "SOLVE_50": "Vyriešte 50 úloh",
             "SOLVE_100": "Vyriešte 100 úloh",
@@ -1463,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Buďte uvedení ako autor 10 publikovaných článkov",
             "ARTICLE_AUTHOR_25": "Buďte uvedení ako autor 25 publikovaných článkov",
             "FIRST_EDITORIAL": "Buďte uvedení ako autor svojho prvého publikovaného riešenia úlohy",
-            "EDITORIAL_AUTHOR_10": "Buďte uvedení ako autor 10 publikovaných riešení úloh"
+            "EDITORIAL_AUTHOR_10": "Buďte uvedení ako autor 10 publikovaných riešení úloh",
+            "THEORY_STREAK_7": "Dokončite denný teoretický kvíz 7 dní po sebe"
         },
         "categories": {
             "PROBLEM_SOLVING": "Riešenie úloh",
@@ -1524,7 +2121,13 @@
             "EXPERT": "Úrovne 21-30: Zvládnutie základov",
             "MASTER": "Úrovne 31-40: Dosahovanie excelentnosti",
             "LEGEND": "Úrovne 41-50: Legendárny status"
-        }
+        },
+        "levelTier": "Úroveň {level} • {tier}",
+        "totalXpValue": "Celkové XP: {xp}",
+        "progressValue": "Pokrok: {current} / {needed} XP",
+        "toNextLevel": "{percent} do úrovne {level}",
+        "totalXpMaxLevel": "{xp} XP • Maximálna úroveň",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filtre",
@@ -1555,7 +2158,33 @@
         "noResultsDescription": "Skúste upraviť filtre alebo vyhľadávací dotaz",
         "resultsCount": "{count, plural, =0 {Žiadne úlohy} =1 {1 úloha} other {# úloh}}",
         "problemsCount": "{count, plural, =1 {úloha} other {úloh}}",
-        "applyingFilters": "Aplikujú sa filtre..."
+        "applyingFilters": "Aplikujú sa filtre...",
+        "status": "Stav",
+        "statusOptions": {
+            "all": "Všetky úlohy",
+            "solved": "Vyriešené",
+            "improvable": "Dá sa zlepšiť",
+            "attempted": "Rozpracované, bez skóre",
+            "unattempted": "Neriešené"
+        },
+        "statusHint": "Vyriešená znamená 100 bodov. Dá sa zlepšiť: máte skóre pod 100.",
+        "sources": "Zdroj",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – miestne kolo",
+            "ONIA_COUNTY": "ONIA – krajské kolo",
+            "ONIA_NATIONAL": "ONIA – celoštátne kolo",
+            "LOT": "Národný tím (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Zoradenie",
+        "sortOptions": {
+            "recommended": "Odporúčané",
+            "easiest": "Najľahšie",
+            "mostSolved": "Najčastejšie vyriešené",
+            "newest": "Najnovšie",
+            "unattempted": "Najprv neriešené"
+        },
+        "skillTags": "Zručnosti"
     },
     "requiredFields": {
         "title": "Chýbajúce povinné polia",
@@ -1577,11 +2206,1853 @@
             "schoolTeacher": "Koordinujúci učiteľ"
         },
         "selectInstitution": "Vybrať inštitúciu",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Kontrolujú sa povinné údaje...",
+        "loadErrorTitle": "Povinné údaje sa nepodarilo skontrolovať",
+        "loadErrorDescription": "Skúste to znova predtým, ako budete v tejto súťaži pokračovať.",
         "success": "Informácie boli úspešne aktualizované",
         "error": "Nepodarilo sa aktualizovať informácie",
         "updateValues": "Aktualizovať povinné polia"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Anti-cheat",
+            "ariaLabel": "Táto súťaž má zapnuté monitorovanie proti podvádzaniu",
+            "tooltipTitle": "Chránené proti podvádzaniu",
+            "tooltipDescription": "Táto súťaž vyžaduje aplikáciu MLCompete Companion, ktorá počas účasti monitoruje aktivitu prehliadača a spustené procesy."
+        },
+        "indicator": {
+            "title": "Monitorovanie proti podvádzaniu",
+            "description": "Táto súťaž používa monitorovanie proti podvádzaniu na zabezpečenie férovej hry. Účastníci musia nainštalovať a spustiť aplikáciu MLCompete Companion.",
+            "requirements": "Požiadavky",
+            "requirementsList": {
+                "companionApp": "Nainštalujte aplikáciu MLCompete Companion",
+                "keepRunning": "Nechajte aplikáciu spustenú počas celej súťaže",
+                "consent": "Udeľte súhlas s monitorovaním aktivity"
+            },
+            "monitoringScope": "Rozsah monitorovania",
+            "monitoringScopeList": {
+                "browserUrls": "Aktívne URL v prehliadači (kontrolované podľa zoznamu povolených stránok)",
+                "processes": "Spustené procesy (kontrolované podľa zoznamu zakázaných aplikácií)",
+                "heartbeat": "Stav pripojenia (pravidelný kontrolný signál)"
+            },
+            "privacyNote": "Poznámka o súkromí: Zhromažďujú sa iba URL a názvy procesov. Nezaznamenáva sa obsah stránok, stlačené klávesy ani snímky obrazovky."
+        },
+        "rules": {
+            "title": "Pravidlá ochrany proti podvádzaniu",
+            "description": "Táto súťaž je chránená systémom MLCompete Anti-Cheat. Účasťou súhlasíte s nasledujúcim:",
+            "rule1": "Počas celej súťaže musíte mať nainštalovanú a spustenú aplikáciu MLCompete Companion",
+            "rule2": "Aktivita vášho prehliadača bude kontrolovaná podľa zoznamu povolených webových stránok",
+            "rule3": "Spustené procesy budú kontrolované podľa zoznamu zakázaných aplikácií",
+            "rule4": "Porušenia môžu viesť k automatickej diskvalifikácii",
+            "rule5": "Odhlásenie a opätovné prihlásenie počas súťaže môže viesť k diskvalifikácii"
+        },
+        "installModal": {
+            "title": "Vyžaduje sa aplikácia MLCompete Companion",
+            "description": "Táto súťaž vyžaduje aplikáciu MLCompete Companion na zabezpečenie férovej hry. Pred pripojením si aplikáciu nainštalujte a spustite.",
+            "downloadSection": {
+                "title": "Stiahnuť aplikáciu Companion",
+                "description": "Vyberte svoj operačný systém a stiahnite inštalátor:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64-bitový)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel a Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64-bitové)",
+                "downloadFor": "Stiahnuť pre {platform}"
+            },
+            "installSteps": {
+                "title": "Postup inštalácie",
+                "step1": "Stiahnite inštalátor pre váš operačný systém",
+                "step2": "Spustite inštalátor a postupujte podľa pokynov na obrazovke",
+                "step3": "Spustite aplikáciu MLCompete Companion",
+                "step4": "Prihláste sa svojimi prihlasovacími údajmi MLCompete",
+                "step5": "Vyberte túto súťaž zo zoznamu"
+            },
+            "dataCollection": {
+                "title": "Upozornenie o zhromažďovaní údajov",
+                "description": "Sprievodná aplikácia počas súťaže zhromažďuje tieto údaje:",
+                "urls": "Aktívne URL v prehliadači (na overenie povolených webových stránok)",
+                "processes": "Názvy spustených procesov (na odhalenie zakázaných aplikácií)",
+                "timestamps": "Časové značky aktivity (na sledovanie porušení)",
+                "privacyNote": "NEZHROMAŽĎUJEME: obsah stránok, stlačené klávesy, snímky obrazovky ani osobné súbory."
+            },
+            "consent": {
+                "label": "Rozumiem a súhlasím so zhromažďovaním údajov opísaným vyššie",
+                "privacyLink": "Zobraziť zásady ochrany osobných údajov"
+            },
+            "buttons": {
+                "cancel": "Zrušiť",
+                "confirm": "Aplikácia je nainštalovaná a pripojená",
+                "connecting": "Kontroluje sa pripojenie..."
+            },
+            "errors": {
+                "notConnected": "Sprievodná aplikácia sa nenašla. Uistite sa, že je aplikácia spustená a pripojená.",
+                "consentRequired": "Ak chcete pokračovať, musíte súhlasiť s podmienkami zhromažďovania údajov."
+            },
+            "status": {
+                "connected": "Sprievodná aplikácia je pripojená",
+                "disconnected": "Sprievodná aplikácia nie je pripojená",
+                "checking": "Kontroluje sa stav pripojenia..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Boli ste diskvalifikovaní",
+            "description": "Vaša účasť v tejto súťaži bola ukončená pre porušenie pravidiel.",
+            "competitionLabel": "Súťaž",
+            "reasonLabel": "Dôvod",
+            "timestampLabel": "Čas diskvalifikácie",
+            "warningMessage": "K úlohám tejto súťaže už nemáte prístup a nemôžete do nej odovzdávať riešenia.",
+            "acknowledgeButton": "Rozumiem",
+            "contactSupport": "Ak si myslíte, že ide o chybu, kontaktujte organizátorov súťaže."
+        },
+        "disqualification": {
+            "bannerTitle": "Ste diskvalifikovaní",
+            "bannerDescription": "Boli ste diskvalifikovaní z tejto súťaže. Kým súťaž prebieha, nemôžete odovzdávať riešenia.",
+            "reason": "Dôvod",
+            "disqualifiedAt": "Čas diskvalifikácie",
+            "submissionBlocked": "Odovzdávanie je zablokované, pretože ste z tejto súťaže diskvalifikovaní."
+        },
+        "statusIndicator": {
+            "connected": "Pripojené",
+            "monitoring": "Monitorovanie",
+            "interrupted": "Prerušené",
+            "disconnected": "Odpojené",
+            "connectedTooltip": "Sprievodná aplikácia je pripojená a pripravená na monitorovanie.",
+            "monitoringTooltip": "Sprievodná aplikácia počas súťaže aktívne monitoruje vašu aktivitu.",
+            "interruptedTooltip": "Pripojenie k sprievodnej aplikácii sa prerušilo. Uistite sa, že je aplikácia spustená.",
+            "disconnectedTooltip": "Sprievodná aplikácia nie je pripojená. Spustite aplikáciu a prihláste sa."
+        },
+        "companionStatus": {
+            "checking": "Kontroluje sa stav pripojenia...",
+            "connected": "Sprievodná aplikácia je pripojená",
+            "connectedWithMode": "Sprievodná aplikácia je pripojená ({mode})",
+            "disconnected": "Sprievodná aplikácia nie je pripojená",
+            "modeLabel": "Režim",
+            "modes": {
+                "PreJoin": "Pred pripojením",
+                "Active": "Aktívne monitorovanie",
+                "Inactive": "Neaktívny"
+            },
+            "instructions": {
+                "title": "Ako sa pripojiť:",
+                "step1": "Stiahnite aplikáciu MLCompete Companion",
+                "step2": "Spustite aplikáciu a prihláste sa",
+                "step3": "Vyberte v aplikácii túto súťaž",
+                "refresh": "Skontrolovať pripojenie",
+                "checking": "Kontroluje sa...",
+                "download": "Stiahnuť aplikáciu"
+            }
+        },
+        "connectionGate": {
+            "checking": "Kontroluje sa pripojenie k sprievodnej aplikácii...",
+            "retry": "Skúsiť znova",
+            "connected": "Sprievodná aplikácia je pripojená",
+            "notConnected": {
+                "title": "Vyžaduje sa sprievodná aplikácia",
+                "description": "Táto súťaž vyžaduje spustenú aplikáciu MLCompete Companion. Ak chcete získať prístup k obsahu súťaže, spustite aplikáciu a prihláste sa.",
+                "steps": {
+                    "title": "Ak chcete pokračovať:",
+                    "step1": "Stiahnite a nainštalujte aplikáciu MLCompete Companion",
+                    "step2": "Spustite aplikáciu a prihláste sa svojím účtom",
+                    "step3": "Vyberte v aplikácii túto súťaž"
+                },
+                "checkAgain": "Skontrolovať pripojenie",
+                "download": "Stiahnuť aplikáciu",
+                "startSetup": "Spustiť nastavenie"
+            },
+            "interrupted": {
+                "title": "Pripojenie prerušené",
+                "description": "Pripojenie k vašej sprievodnej aplikácii sa stratilo. Uistite sa, že je aplikácia spustená, aby ste sa vyhli diskvalifikácii.",
+                "lastSeen": "Posledný signál: pred {seconds} s",
+                "checkNow": "Skontrolovať teraz"
+            }
+        },
+        "onboardingGate": {
+            "title": "Vyžaduje sa nastavenie zabezpečeného prehliadača",
+            "sebTitle": "Nastavenie Safe Exam Browser",
+            "description": "Ak sa chcete pripojiť k súťaži {competitionName}, dokončite nasledujúce kroky.",
+            "sebDescription": "Táto súťaž vyžaduje Safe Exam Browser (SEB) — zabezpečený prehliadač, ktorý počas skúšky zabraňuje prístupu k iným aplikáciám. Začnite podľa krokov nižšie.",
+            "setupOnlyTitle": "Dokončite nastavenie zabezpečeného prehliadača",
+            "setupOnlyDescription": "Boli ste pridaní do súťaže {competitionName}. Dokončite nasledujúce kroky, nastavte Safe Exam Browser a získajte prístup k úlohám súťaže.",
+            "cancelButton": "Zrušiť",
+            "loading": "Kontroluje sa stav nastavenia...",
+            "errorLoading": "Stav vášho nastavenia sa nepodarilo skontrolovať. Skúste to znova.",
+            "retry": "Skúsiť znova",
+            "stepIndicator": {
+                "ariaLabel": "Priebeh nastavenia",
+                "stepComplete": "{step} - Dokončené",
+                "stepActive": "{step} - Aktuálny krok",
+                "stepPending": "{step} - Čaká sa"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Stiahnuť Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) je bezplatný zabezpečený prehliadač používaný na online skúšky. Stiahnite si ho a nainštalujte do svojho zariadenia.",
+                    "downloadFor": "Stiahnuť pre {platform}",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64-bitový)",
+                        "macos": "macOS 11 Big Sur alebo novší",
+                        "ios": "iOS/iPadOS 12 alebo novší"
+                    },
+                    "noLinux": "Safe Exam Browser nie je dostupný pre Linux. Na účasť použite zariadenie so systémom Windows, macOS alebo iOS.",
+                    "confirmButton": "SEB mám nainštalovaný",
+                    "learnMore": "Viac o Safe Exam Browser"
+                },
+                "install": {
+                    "title": "Inštalácia a spustenie",
+                    "description": "Nainštalujte Safe Exam Browser do svojho zariadenia a uistite sa, že sa správne spúšťa.",
+                    "confirmButton": "SEB mám nainštalovaný a spustený",
+                    "step1": "Otvorte stiahnutý inštalačný súbor",
+                    "step2": "Dokončite inštaláciu podľa pokynov na obrazovke",
+                    "step3": "Raz spustite Safe Exam Browser a overte, že funguje"
+                },
+                "sebConfig": {
+                    "title": "Stiahnuť konfiguráciu súťaže",
+                    "description": "Stiahnite konfiguračný súbor, ktorý prepojí Safe Exam Browser s touto súťažou.",
+                    "downloadButton": "Stiahnuť konfiguračný súbor SEB",
+                    "instructions": "Po stiahnutí dvakrát kliknite na súbor .seb. Automaticky sa otvorí Safe Exam Browser so správnymi nastaveniami pre túto súťaž.",
+                    "confirmButton": "Konfiguračný súbor je otvorený"
+                },
+                "consent": {
+                    "title": "Súhlas a pripojenie",
+                    "description": "Prečítajte si podmienky skúšky a potvrďte pripojenie k súťaži.",
+                    "sebWarningTitle": "Dôležité — čítajte pozorne",
+                    "sebWarning1": "Po spustení Safe Exam Browser uzamkne vašu obrazovku na stránke súťaže. Nebudete môcť prepnúť do iných aplikácií.",
+                    "sebWarning2": "Zatvorenie alebo ukončenie Safe Exam Browser počas súťaže bude mať za následok automatickú diskvalifikáciu.",
+                    "sebWarning3": "Pred začiatkom sa uistite, že máte stabilné pripojenie na internet.",
+                    "sebCheckboxLabel": "Rozumiem, že ukončenie Safe Exam Browser počas súťaže povedie k mojej diskvalifikácii, a súhlasím s účasťou za týchto podmienok",
+                    "privacyLink": "Zobraziť zásady ochrany osobných údajov",
+                    "joinButton": "Pripojiť sa k súťaži",
+                    "joining": "Pripája sa...",
+                    "completeSetupButton": "Dokončiť nastavenie",
+                    "completing": "Dokončuje sa..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Ak chcete pokračovať, musíte súhlasiť s podmienkami skúšky.",
+                "joinFailed": "Pripojenie k súťaži zlyhalo. Skúste to znova."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Kontroluje sa stav ochrany proti podvádzaniu...",
+            "onboardingRequired": {
+                "title": "Vyžaduje sa nastavenie ochrany proti podvádzaniu",
+                "description": "Pred prístupom k úlohám v súťaži {competitionName} musíte dokončiť nastavenie ochrany proti podvádzaniu.",
+                "startButton": "Spustiť nastavenie"
+            },
+            "connectionLost": {
+                "title": "Pripojenie stratené",
+                "description": "Pripojenie k vašej sprievodnej aplikácii sa stratilo. Uistite sa, že je aplikácia spustená, aby ste sa vyhli diskvalifikácii.",
+                "lastSeen": "Posledný signál: pred {seconds} s",
+                "reconnect": "Skontrolovať pripojenie"
+            }
+        },
+        "setupRequired": {
+            "title": "Vyžaduje sa nastavenie",
+            "description": "Boli ste pridaní do tejto súťaže, ale pred prístupom k úlohám musíte dokončiť nastavenie ochrany proti podvádzaniu.",
+            "completeSetup": "Dokončiť nastavenie"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "Vyžaduje SEB",
+            "ariaLabel": "Táto súťaž vyžaduje Safe Exam Browser",
+            "tooltipTitle": "Vyžaduje sa Safe Exam Browser",
+            "tooltipDescription": "Na účasť v tejto súťaži musíte použiť Safe Exam Browser."
+        },
+        "download": {
+            "title": "Vyžaduje sa Safe Exam Browser",
+            "description": "Táto súťaž vyžaduje na zabezpečenú účasť Safe Exam Browser (SEB).",
+            "whatIsSeb": "SEB je zabezpečený prehliadač, ktorý počas súťaže zabraňuje prístupu k iným aplikáciám.",
+            "downloadConfig": "Stiahnuť konfiguráciu SEB",
+            "downloadConfigDescription": "Stiahnite tento súbor a otvorte ho v SEB, čím spustíte súťaž.",
+            "installers": {
+                "title": "Nainštalujte Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Ako sa zúčastniť",
+                "step1": "Nainštalujte Safe Exam Browser pre svoju platformu",
+                "step2": "Stiahnite konfiguračný súbor súťaže nižšie",
+                "step3": "Otvorte súbor .seb, čím spustíte SEB v režime kiosku",
+                "step4": "Prihláste sa a absolvujte súťaž"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Obmedzenia internetu",
+        "description": "Pripojením k súťaži {competitionName} sa vo vašom zariadení zapnú obmedzenia internetu:",
+        "restrictions": {
+            "title": "Obmedzený prístup na internet",
+            "description": "Váš prístup na internet bude obmedzený iba na povolené webové stránky. Zabráni sa tým prístupu k nepovoleným zdrojom a zabezpečí sa férová súťaž."
+        },
+        "blockedCategories": {
+            "title": "Blokované kategórie webových stránok",
+            "item1": "Sociálne siete a komunikačné platformy",
+            "item2": "AI asistenti a nástroje na generovanie kódu",
+            "item3": "Všetky ostatné nepovolené webové stránky"
+        },
+        "automaticRemoval": {
+            "title": "Automatické odstránenie",
+            "description": "Tieto obmedzenia sa automaticky odstránia po skončení súťaže alebo keď súťaž opustíte. Váš bežný prístup na internet sa obnoví."
+        },
+        "cancel": "Zrušiť",
+        "acceptAndJoin": "Prijať a pripojiť sa"
+    },
+    "problemProposals": {
+        "eyebrow": "Laboratórium úloh",
+        "title": "Premeňte silný nápad na ďalšiu výzvu",
+        "description": "Pripravte kompletný návrh úlohy, otestujte jej hodnotiaci skript v izolovanom overovacom behu a pošlite tímu platformy jeden balík na kontrolu.",
+        "newProposal": "Nový návrh úlohy",
+        "evaluatorGuide": "Príručka k hodnotiacemu skriptu",
+        "untitled": "Úloha bez názvu",
+        "noSummary": "Pridajte krátke zhrnutie, ktoré vysvetlí výzvu.",
+        "updated": "Aktualizované {date}",
+        "stats": {
+            "total": "Celkom",
+            "inReview": "Prebieha kontrola",
+            "needsWork": "Vyžaduje zmeny"
+        },
+        "safety": {
+            "title": "Súkromný, kým ho neschváli administrátor",
+            "description": "Referenčné hodnoty, kód hodnotiaceho skriptu a overovacie odovzdania sú prístupné iba recenzentom. Schválením sa koncept úlohy naimportuje do administrátorského panela a nikdy sa automaticky nezverejní."
+        },
+        "library": {
+            "title": "Vaše návrhy",
+            "description": "Pokračujte v koncepte, spustite overenie alebo reagujte na spätnú väzbu recenzenta."
+        },
+        "empty": {
+            "title": "Vaša prvá úloha môže vzniknúť práve tu",
+            "description": "Spojte nápad, zadanie, súbory, hodnotiaci skript a model bodovania. Súkromný koncept môžete uložiť skôr, ako bude všetko pripravené.",
+            "action": "Začať návrh"
+        },
+        "readiness": {
+            "label": "Pripravenosť návrhu"
+        },
+        "difficulty": {
+            "EASY": "Ľahké",
+            "MEDIUM": "Stredné",
+            "HARD": "Ťažké"
+        },
+        "status": {
+            "DRAFT": "Koncept",
+            "PENDING": "Prebieha kontrola",
+            "CHANGES_REQUESTED": "Požadované zmeny",
+            "APPROVED": "Prijatý · čaká na zverejnenie",
+            "REJECTED": "Neschválený"
+        },
+        "pagination": {
+            "label": "Stránky návrhov úloh",
+            "previous": "Predchádzajúca strana",
+            "next": "Ďalšia strana",
+            "page": "Strana {page} z {pages}"
+        },
+        "access": {
+            "title": "Návrhy úloh nie sú pre tento účet dostupné",
+            "description": "Váš účet zatiaľ nemá prístup k pracovnému priestoru pre návrhy účastníkov."
+        },
+        "error": {
+            "title": "Vaše návrhy úloh sa nepodarilo načítať",
+            "description": "Pracovný priestor návrhov je dočasne nedostupný. Skúste to znova.",
+            "retry": "Skúsiť znova"
+        },
+        "steps": {
+            "label": "Kroky návrhu úlohy",
+            "idea": {
+                "short": "Nápad",
+                "title": "Definujte výzvu",
+                "description": "Poskytnite recenzentom čo najstručnejší a presný obraz toho, čo sa účastníci naučia a čo vytvoria."
+            },
+            "statement": {
+                "short": "Zadanie",
+                "title": "Napíšte zadanie pre účastníkov",
+                "description": "Vysvetlite úlohu, údaje, očakávaný výstup, obmedzenia a príklady. Podporované sú Markdown, tabuľky, vzorce a bloky kódu."
+            },
+            "files": {
+                "short": "Súbory",
+                "title": "Zostavte balík na kontrolu",
+                "description": "Každý súbor má pevne danú rolu a viditeľnosť. Súkromné hodnotiace súbory sa účastníkom nikdy nesprístupnia."
+            },
+            "evaluator": {
+                "short": "Hodnotiaci skript",
+                "title": "Overte rozhranie hodnotiaceho skriptu",
+                "description": "Pred žiadosťou o kontrolu administrátorom spustite hodnotiaci skript na svojom vzorovom odovzdaní a referenčných hodnotách."
+            },
+            "scoring": {
+                "short": "Bodovanie",
+                "title": "Urobte bodovanie zrozumiteľným",
+                "description": "Pomenujte každú podúlohu a metriku presne tak, ako ich majú účastníci vidieť vo výsledkoch vyhodnotenia."
+            },
+            "review": {
+                "short": "Kontrola",
+                "title": "Pošlite jeden kompletný a bezpečný balík",
+                "description": "Vyriešte všetky kontroly pripravenosti, pridajte užitočný kontext pre recenzentov a potom odošlite aktuálnu verziu."
+            }
+        },
+        "editor": {
+            "back": "Späť na moje návrhy",
+            "newEyebrow": "Nový koncept úlohy",
+            "editEyebrow": "Úprava návrhu úlohy",
+            "saving": "Ukladá sa...",
+            "autosavePending": "Čaká sa na automatické uloženie",
+            "savedLocally": "Obnovené lokálne",
+            "saved": "Všetky zmeny boli uložené",
+            "save": "Uložiť koncept",
+            "previous": "Späť",
+            "next": "Uložiť a pokračovať",
+            "submit": "Odoslať na kontrolu",
+            "resubmit": "Znova odoslať zmeny",
+            "cancelReview": "Zrušiť kontrolu",
+            "inReview": "Prebieha kontrola",
+            "approved": "Prijatý · čaká na zverejnenie",
+            "reviewLockedTitle": "Recenzenti kontrolujú túto verziu.",
+            "reviewLockedDescription": "Kým je návrh vo fronte, je len na čítanie. Ak ho potrebujete znova upraviť, zrušte kontrolu."
+        },
+        "fields": {
+            "title": {
+                "label": "Názov úlohy",
+                "placeholder": "Výstižný a presný názov výzvy"
+            },
+            "summary": {
+                "label": "Krátke zhrnutie",
+                "placeholder": "Čo musia účastníci vytvoriť a prečo je výzva užitočná?",
+                "help": "Z tohto textu bude prehľadný popis v katalógu úloh."
+            },
+            "difficulty": {
+                "label": "Očakávaná obtiažnosť"
+            },
+            "evaluationType": {
+                "label": "Formát odovzdania",
+                "help": "Vyberte formát, v ktorom hodnotiaci skript dostane odovzdania účastníkov."
+            },
+            "statement": {
+                "label": "Zadanie úlohy",
+                "placeholder": "Začnite cieľom, potom popíšte údaje, výstup, obmedzenia a príklady...",
+                "help": "Zadanie musí byť zrozumiteľné samo osebe. Voliteľné prílohy na stiahnutie sa spravujú v časti Súbory; nikdy sem nevkladajte dočasné URL na nahrávanie alebo sťahovanie.",
+                "characters": "Počet znakov: {count}"
+            },
+            "author": {
+                "title": "Verejné uvedenie autora",
+                "help": "Ak bude návrh schválený, meno a priezvisko sa zobrazia presne v tomto tvare. Ako autora môžete uviesť pôvodného autora úlohy.",
+                "firstName": "Meno",
+                "lastName": "Priezvisko",
+                "noEmail": "Meno autora je verejné. Použite meno, nie e-mailovú adresu."
+            },
+            "categories": {
+                "label": "Kategórie",
+                "help": "Vyberte témy, ktoré účastníkom pomôžu úlohu nájsť. Môžete vybrať najviac 20."
+            },
+            "metricPreference": {
+                "label": "Preferencia poradia",
+                "help": "Určuje, ako sa v rebríčkoch zoradia rovnaké alebo konkurenčné hodnoty metriky."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Vyššia hodnota metriky je lepšia",
+            "SMALLER_IS_BETTER": "Nižšia hodnota metriky je lepšia",
+            "FASTER_SUBMISSION_IS_BETTER": "Pri rovnosti rozhoduje skoršie odovzdanie"
+        },
+        "files": {
+            "privacyNotice": "Súbory označené iba pre recenzentov sa sprístupňujú cez súkromný prístup s obmedzenou platnosťou. Do žiadneho nahrávaného súboru nevkladajte heslá, prístupové tokeny, osobné údaje ani tajomstvá tretích strán.",
+            "reviewersOnly": "Iba pre recenzentov",
+            "publicAfterApproval": "Verejné po schválení",
+            "maxSize": "Najviac {size}",
+            "choose": "Vybrať súbor",
+            "uploading": "Pripravuje sa zabezpečené nahrávanie...",
+            "hashing": "Kontroluje sa súbor: {percent} %",
+            "missing": "Zatiaľ nebol nahratý žiadny súbor.",
+            "tooLarge": "Tento súbor presahuje limit {size}.",
+            "open": "Otvoriť {name}",
+            "delete": "Odstrániť {name}",
+            "statementImages": "Podporné súbory sú iba prílohy na stiahnutie. Nikdy nevkladajte ich dočasné URL na nahrávanie alebo sťahovanie do zadania.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Dátová sada pre účastníkov",
+                    "description": "Dátová sada alebo úvodný archív, ktorý účastníci dostanú po zverejnení úlohy."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Referenčné hodnoty (ground truth)",
+                    "description": "Súkromné očakávané hodnoty, ktoré používa hodnotiaci skript. Nahrajte CSV, TXT, JSON alebo ZIP bez ohľadu na formát odovzdania účastníkov."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Vlastný hodnotiaci skript",
+                    "description": "Súbor Python, ktorý implementuje aktuálne rozhranie hodnotiaceho skriptu."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Vzorové odovzdanie",
+                    "description": "Súkromný overovací príklad, ktorý musí zodpovedať vybranému formátu odovzdania. Po kontrole sa automaticky vymaže a nikdy sa nezverejní."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Základné riešenie pre Colab",
+                    "description": "Súbor Python solution.py s funkciou main(dataset_path, output_path), ktorá natrénuje jednoduchý model a zapíše súbor odovzdania (napríklad submission.csv). Po schválení sa stane úvodným kódom v notebooku Colab každého účastníka."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Referenčné odovzdanie (voliteľné)",
+                    "description": "Voliteľný súkromný výstup, o ktorom viete, že je správny, a ktorý recenzentom poskytne ďalší spôsob, ako overiť skóre a správanie hodnotiaceho skriptu."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Podporný súbor",
+                    "description": "Voliteľné diagramy na stiahnutie, dokumentácia, licencie alebo iné prílohy. Do zadania sa automaticky nevkladajú."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Podľa aktuálneho rozhrania sa hodnotiaci skript spúšťa v izolovanom prostredí s časovým limitom {seconds} s (reálny čas).",
+            "openGuide": "Otvoriť celú príručku",
+            "validationTitle": "Overenie hodnotiaceho skriptu",
+            "validationDescription": "Platforma skontroluje importy, kompatibilitu súborov, návratové hodnoty, podúlohy, časové limity a referenčný beh bez zverejnenia akéhokoľvek súboru.",
+            "run": "Spustiť overenie",
+            "retry": "Spustiť overenie znova",
+            "running": "Overenie prebieha",
+            "staleGuidance": "Táto požiadavka prekročila časový limit overenia alebo už nezodpovedá uloženým súborom. Spustite nové overenie.",
+            "requiredFiles": "Potrebné na spustenie",
+            "addFiles": "Prejsť na súbory"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Zatiaľ neoverené",
+            "QUEUED": "Vo fronte",
+            "RUNNING": "Prebieha",
+            "PASSED": "Overenie úspešné",
+            "FAILED": "Overenie zlyhalo",
+            "STALE": "Overenie je zastarané"
+        },
+        "scoring": {
+            "subtasksTitle": "Podúlohy a metriky",
+            "subtasksDescription": "Názvy funkcií zostávajú subtask1, subtask2 atď. Tieto označenia vysvetľujú ich výsledky.",
+            "addSubtask": "Pridať podúlohu",
+            "defaultSubtask": "Podúloha {number}",
+            "name": "Názov podúlohy",
+            "metric": "Označenie metriky",
+            "metricPlaceholder": "Správnosť, MAE, F1...",
+            "removeSubtask": "Odstrániť podúlohu {number}"
+        },
+        "review": {
+            "feedbackTitle": "Spätná väzba recenzenta",
+            "cancelChangesTitle": "Uzavrieť túto žiadosť o kontrolu?",
+            "cancelChangesDescription": "Návrh aj súbory sa zachovajú, návrh sa vráti medzi bežné koncepty a odstráni sa z aktívneho frontu na kontrolu.",
+            "cancelChangesAction": "Zrušiť žiadosť o kontrolu",
+            "checklistTitle": "Kontrolný zoznam pripravenosti",
+            "complete": "Dokončené",
+            "incomplete": "Nedokončené",
+            "status": "Aktuálna pripravenosť",
+            "ready": "Túto verziu možno odoslať.",
+            "notReady": "Pred odoslaním dokončite zostávajúce kroky.",
+            "noteLabel": "Poznámka pre recenzentov (voliteľné)",
+            "notePlaceholder": "Vysvetlite nezvyčajné formáty súborov, rozhodnutia v hodnotiacom skripte alebo čokoľvek, čo by recenzenti mali dôkladne otestovať...",
+            "noteHelp": "Nevkladajte prihlasovacie údaje ani súkromné odkazy. Recenzenti už majú kontrolovaný prístup k súkromným súborom.",
+            "deleteDraftTitle": "Odstrániť tento nepoužitý koncept",
+            "deleteDraftDescription": "Dostupné iba dovtedy, kým návrh ešte nikdy nebol odoslaný. Koncept a jeho nahraté súbory nemožno obnoviť.",
+            "deleteDraftAction": "Odstrániť koncept",
+            "deleteConfirmTitle": "Natrvalo odstrániť tento koncept úlohy?",
+            "deleteConfirmDescription": "Návrh sa odstráni a všetky nahraté súbory sa naplánujú na bezpečné vymazanie. Túto akciu nemožno vrátiť späť.",
+            "deleteConfirmCancel": "Ponechať koncept",
+            "deleteConfirmAction": "Odstrániť natrvalo",
+            "acceptedTitle": "Prijaté do katalógu úloh",
+            "publicationPending": "Administrátor má teraz na prípravu skrytý koncept úlohy. Úloha bude účastníkom dostupná až po samostatnom kroku zverejnenia; od vás sa nevyžaduje žiadna akcia.",
+            "checks": {
+                "idea": {
+                    "title": "Jasný nápad",
+                    "description": "Názov a zhrnutie vysvetľujú, čo má účastník urobiť."
+                },
+                "statement": {
+                    "title": "Úplné zadanie",
+                    "description": "Špecifikácia pre účastníkov obsahuje dostatok podrobností na vyriešenie úlohy."
+                },
+                "files": {
+                    "title": "Povinné súbory",
+                    "description": "Dátová sada, referenčné hodnoty, hodnotiaci skript a vzorové odovzdanie sú k dispozícii. Referenčné odovzdanie je voliteľné."
+                },
+                "evaluator": {
+                    "title": "Aktuálne overenie",
+                    "description": "Posledná uložená verzia prešla izolovaným overením hodnotiaceho skriptu."
+                },
+                "scoring": {
+                    "title": "Označenia bodovania",
+                    "description": "Každá podúloha má viditeľný názov a metriku."
+                }
+            }
+        },
+        "validation": {
+            "title": "Pridajte názov s aspoň 3 znakmi.",
+            "summary": "Pridajte krátke zhrnutie s aspoň 20 znakmi.",
+            "statement": "Napíšte do zadania úlohy aspoň 80 znakov.",
+            "authorFirstName": "Pridajte meno autora.",
+            "authorLastName": "Pridajte priezvisko autora.",
+            "notReady": "Pred odoslaním tejto verzie splňte všetky kontroly pripravenosti."
+        },
+        "errors": {
+            "save": "Koncept úlohy sa nepodarilo uložiť.",
+            "upload": "Súbor sa nepodarilo nahrať.",
+            "deleteAsset": "Súbor sa nepodarilo odstrániť.",
+            "deleteProposal": "Koncept úlohy sa nepodarilo odstrániť.",
+            "validation": "Overenie hodnotiaceho skriptu sa nepodarilo spustiť.",
+            "action": "Žiadosť o kontrolu sa nepodarilo aktualizovať.",
+            "editorParse": "Vizuálny editor nedokázal prečítať časť tohto Markdownu. Prepnite do režimu Markdown a opravte ju bez straty zdrojového textu.",
+            "conflict": "Existuje novšia verzia návrhu. Pred pokračovaním ju znova načítajte, aby sa neprepísala žiadna práca.",
+            "forbidden": "Už nemáte prístup na úpravu tohto návrhu.",
+            "pendingLimit": "Už máte maximálny počet návrhov čakajúcich na kontrolu. Počkajte na rozhodnutie alebo jednu žiadosť zrušte.",
+            "reload": "Znova načítať najnovšiu verziu"
+        },
+        "toasts": {
+            "saved": "Koncept úlohy bol uložený",
+            "fileUploaded": "Súbor bol bezpečne nahratý",
+            "validationStarted": "Overenie hodnotiaceho skriptu sa spustilo",
+            "submitted": "Návrh bol odoslaný na kontrolu",
+            "cancelled": "Žiadosť o kontrolu bola zrušená",
+            "deleted": "Koncept úlohy bol odstránený"
+        },
+        "guide": {
+            "back": "Späť na návrhy úloh",
+            "eyebrow": "Rozhranie hodnotiaceho skriptu v{version}",
+            "title": "Napíšte hodnotiaci skript, ktorému môžu recenzenti dôverovať",
+            "description": "Použite zverejnené rozhranie funkcií a minimálnu deterministickú implementáciu. Overovací beh skontroluje kompatibilitu v rovnakom obmedzenom prostredí, aké sa používa pri kontrole.",
+            "contract": {
+                "title": "Povinné rozhranie v Pythone",
+                "hash": "Odtlačok rozhrania",
+                "entrypoint": "Hlavný vstupný bod",
+                "returns": "Návratová hodnota",
+                "subtasks": "Voliteľné podúlohy",
+                "routing": "Príznak manuálneho smerovania",
+                "signatures": "Všetky podporované kombinácie vstupov",
+                "signatureCase": "{number}. Odovzdanie: {submission}; referenčné hodnoty: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "dataframe z CSV, TXT, JSON, NPY alebo NPZ",
+                    "ZIP": "rozbalený adresár ZIP"
+                }
+            },
+            "template": {
+                "title": "Úvodná šablóna",
+                "copy": "Kopírovať šablónu",
+                "copied": "Skopírované"
+            },
+            "files": {
+                "title": "Zostavte reprodukovateľný testovací balík",
+                "optional": "Voliteľné",
+                "localTest": "Príkaz na lokálne testovanie",
+                "dataset": {
+                    "title": "Dátová sada pre účastníkov",
+                    "description": "Nahrajte presne tú verejnú dátovú sadu alebo úvodný archív, ktoré účastníci potrebujú na vyriešenie úlohy."
+                },
+                "evaluator": {
+                    "title": "Hodnotiaci skript",
+                    "description": "Dodajte evaluator.py s jednou zo štyroch podporovaných signatúr a s povinnou návratovou hodnotou zloženou zo štyroch hodnôt."
+                },
+                "groundTruth": {
+                    "title": "Referenčné hodnoty (ground truth)",
+                    "description": "Použite reprezentatívne súkromné riadky s presne takými stĺpcami a typmi, aké očakáva hodnotiaci skript."
+                },
+                "sample": {
+                    "title": "Vzorové odovzdanie",
+                    "description": "Na overenie dodajte súkromné testovacie odovzdanie, o ktorom viete, že je správne. Po kontrole sa automaticky vymaže a nikdy sa nezverejní."
+                },
+                "reference": {
+                    "title": "Referenčné odovzdanie",
+                    "description": "Voliteľne pridajte ďalší súkromný správny výstup, ktorého skóre viete vysvetliť. Po kontrole sa automaticky vymaže."
+                }
+            },
+            "security": {
+                "title": "Hodnotiaci skript je kód, nie miesto na tajomstvá",
+                "description": "Overenie prebieha bez prístupu k externej sieti a s prísnymi limitmi prostriedkov. Hodnotenie musí byť deterministické a obmedzené na poskytnuté dataframy a pracovný priestor."
+            },
+            "limits": {
+                "title": "Limity behu",
+                "timeout": "Reálny čas behu",
+                "seconds": "{count} s",
+                "script": "Súbor hodnotiaceho skriptu"
+            },
+            "libraries": {
+                "title": "Dostupné knižnice"
+            },
+            "formats": {
+                "title": "Podporované formáty údajov"
+            },
+            "start": "Začať návrh úlohy"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Zdieľať ďalšie údaje z účtu a registrácie s organizátorom {organizer}",
+        "thirdPartyExplanation": "{organizer} je nezávislý organizátor tejto súťaže (tretia strana). Ak s tým súhlasíte, MLCompete mu poskytne nasledujúce údaje, pokiaľ sú k dispozícii vo vašom účte alebo v registrácii do súťaže, a to výlučne na overenie a správu vašej účasti v tejto súťaži:",
+        "fields": {
+            "email": "E-mailová adresa",
+            "name": "Meno a priezvisko",
+            "grade": "Ročník",
+            "institution": "Inštitúcia"
+        },
+        "publicIdentityNotice": "Vaše verejné zobrazované meno, používateľské meno a stav účasti zostávajú organizátorovi viditeľné v každom prípade. Táto voľba ovplyvňuje iba ďalšie údaje uvedené vyššie.",
+        "optionalAndReversible": "Je to voliteľné a nemá to vplyv na pripojenie k súťaži. Neskôr to môžete zmeniť. Vypnutím zdieľania MLCompete prestane organizátorovi tieto ďalšie údaje zobrazovať, no prístup, ku ktorému už došlo, nemožno vrátiť späť. Ak miestne právne predpisy vyžadujú, aby túto voľbu schválil rodič alebo zákonný zástupca, požiadajte ho o to ešte pred udelením súhlasu.",
+        "explicitConsent": "Výslovne súhlasím s tým, aby MLCompete poskytol tieto ďalšie údaje z účtu a registrácie organizátorovi {organizer}.",
+        "settings": {
+            "title": "Zdieľanie údajov s organizátorom",
+            "controlLabel": "Zdieľať údaje",
+            "shared": "Zdieľanie zapnuté",
+            "notShared": "Nezdieľané",
+            "saving": "Ukladá sa…",
+            "error": "Vašu voľbu sa nepodarilo uložiť. Zostala nezmenená."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Organizovanie súťaží",
+            "title": "Usporiadajte súťaž pre svoju komunitu",
+            "description": "Požiadajte o bezplatné hosťovanie, pripravte skontrolované úlohy a spravujte účastníkov z jedného pracovného priestoru.",
+            "newRequest": "Požiadať o bezplatné hosťovanie",
+            "participants": "účastníkov",
+            "noDescription": "Zatiaľ bez krátkeho popisu.",
+            "updated": "Aktualizované {date}",
+            "managed": {
+                "title": "Súťaže, ktoré spravujete",
+                "description": "Schválené súťaže, v ktorých spravujete podrobnosti, úlohy, pozvánky a účastníkov.",
+                "emptyTitle": "Zatiaľ nespravujete žiadne súťaže",
+                "emptyDescription": "Tu sa zobrazí schválená žiadosť o hosťovanie."
+            },
+            "requests": {
+                "title": "Žiadosti o hosťovanie",
+                "description": "Koncepty a žiadosti, ktoré práve kontroluje tím MLCompete.",
+                "emptyTitle": "Zatiaľ ste nepožiadali o žiadnu súťaž",
+                "emptyDescription": "Opíšte podujatie a jeho harmonogram. Hosťovanie na MLCompete je bezplatné."
+            }
+        },
+        "pagination": {
+            "label": "Stránky sekcie {section}",
+            "page": "Strana {page} z {pages}",
+            "previous": "Predchádzajúca",
+            "next": "Nasledujúca"
+        },
+        "status": {
+            "DRAFT": "Koncept",
+            "PENDING": "Prebieha kontrola",
+            "CHANGES_REQUESTED": "Požadované zmeny",
+            "APPROVED": "Schválená",
+            "REJECTED": "Neschválená",
+            "CANCELLED": "Zrušená"
+        },
+        "lifecycle": {
+            "UPCOMING": "Nadchádzajúca",
+            "ONGOING": "Prebieha",
+            "ENDED": "Ukončená"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Najprv súťaž",
+                "short": "Úlohy sa pridajú po schválení",
+                "description": "Požiadajte o súťaž teraz. Po schválení odošlite každú úlohu na kontrolu z jej pracovného priestoru organizátora."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Súťaž s úlohami",
+                "short": "Súťaž a úlohy spolu",
+                "description": "Pred odoslaním žiadosti pripravte súťaž a aspoň jeden kompletný návrh úlohy."
+            }
+        },
+        "requestEditor": {
+            "back": "Späť na moje súťaže",
+            "newEyebrow": "Nová žiadosť o hosťovanie",
+            "editEyebrow": "Žiadosť o hosťovanie",
+            "untitled": "Súťaž bez názvu",
+            "feedback": "Spätná väzba recenzenta",
+            "format": {
+                "title": "Vyberte, ako začať",
+                "description": "Môžete požiadať iba o súťaž alebo hneď od začiatku zahrnúť návrhy úloh na kontrolu."
+            },
+            "details": {
+                "title": "Podrobnosti súťaže"
+            },
+            "settings": {
+                "title": "Harmonogram a nastavenia"
+            },
+            "problems": {
+                "title": "Úlohy",
+                "withProblems": "Pred odoslaním tejto žiadosti o hosťovanie musí byť na kontrolu odoslaná aspoň jedna prepojená úloha.",
+                "later": "Po schválení tejto žiadosti budete úlohy pridávať a odosielať z pracovného priestoru súťaže.",
+                "add": "Pridať úlohu",
+                "untitled": "Úloha bez názvu",
+                "empty": "Zatiaľ nie sú prepojené žiadne návrhy úloh."
+            },
+            "readiness": {
+                "title": "Pripravené na kontrolu",
+                "identity": "Názov a zhrnutie",
+                "schedule": "Termín v budúcnosti, najviac 180 dní",
+                "details": "Popis a pravidlá",
+                "problem": "Jedna odoslaná úloha"
+            }
+        },
+        "fields": {
+            "name": "Názov súťaže",
+            "shortDescription": "Krátky popis",
+            "description": "Úplný popis",
+            "rules": "Pravidlá",
+            "startTime": "Začiatok",
+            "endTime": "Koniec",
+            "competitionType": "Režim bodovania",
+            "access": "Prístup",
+            "selectionLimit": "Vybrané odovzdania na úlohu",
+            "commentsEnabled": "Povoliť diskusiu",
+            "commentsEnabledHelp": "Účastníci môžu používať diskusné funkcie súťaže.",
+            "allowPublicQuestions": "Povoliť verejné otázky",
+            "allowPublicQuestionsHelp": "Schválené otázky môžu byť viditeľné pre všetkých účastníkov."
+        },
+        "competitionType": {
+            "CLASSIC": "Klasický, konečné skóre skryté až do konca",
+            "CASUAL": "Neformálny, konečné skóre viditeľné okamžite"
+        },
+        "access": {
+            "PRIVATE": "Iba na pozvánku",
+            "PUBLIC": "Verejne vyhľadateľná"
+        },
+        "actions": {
+            "save": "Uložiť koncept",
+            "saveChanges": "Uložiť zmeny",
+            "cancelReview": "Zrušiť kontrolu",
+            "manageCompetition": "Spravovať súťaž",
+            "resubmit": "Znova odoslať zmeny",
+            "submit": "Odoslať na kontrolu",
+            "createDraft": "Vytvoriť koncept",
+            "delete": "Odstrániť koncept"
+        },
+        "deleteDialog": {
+            "title": "Odstrániť túto žiadosť o hosťovanie?",
+            "description": "Koncept bude natrvalo odstránený. Túto akciu nemožno vrátiť späť.",
+            "cancel": "Ponechať koncept",
+            "confirm": "Odstrániť"
+        },
+        "validation": {
+            "name": "Zadajte názov súťaže s aspoň 3 znakmi.",
+            "schedule": "Vyberte dátum a čas začiatku a konca súťaže.",
+            "problemRequired": "Najprv odošlite aspoň jeden prepojený návrh úlohy.",
+            "notReady": "Pred kontrolou vyplňte povinné podrobnosti súťaže."
+        },
+        "toasts": {
+            "saved": "Žiadosť o hosťovanie bola uložená",
+            "cancelled": "Kontrola bola zrušená",
+            "submitted": "Žiadosť o hosťovanie bola odoslaná",
+            "deleted": "Koncept bol odstránený",
+            "competitionSaved": "Súťaž bola aktualizovaná"
+        },
+        "errors": {
+            "conflict": "Táto stránka je zastaraná. Pred ďalšou zmenou ju znova načítajte.",
+            "save": "Žiadosť o hosťovanie sa nepodarilo uložiť.",
+            "action": "Žiadosť o kontrolu sa nepodarilo aktualizovať.",
+            "delete": "Koncept sa nepodarilo odstrániť.",
+            "hasLibraryImports": "Toto kolo obsahuje úlohy importované z knižnice a takéto kolo musí zostať súkromné. Kým sa kolo nezačne, môžete importované úlohy odstrániť na stránke Úlohy a potom ho zverejniť."
+        },
+        "clone": {
+            "action": "Klonovať",
+            "dialogTitle": "Klonovať „{name}“?",
+            "dialogDescription": "Kópia prevezme texty a nastavenia. Neprevezme dátumy začiatku a konca, úlohy ani účastníkov. Ide o novú žiadosť v stave konceptu: pred hosťovaním opäť prejde kontrolou.",
+            "confirm": "Klonovať",
+            "cancel": "Zrušiť",
+            "created": "Kópia bola vytvorená ako koncept. Vyberte dátumy kola.",
+            "errors": {
+                "limit": "Dosiahli ste limit žiadostí o hosťovanie. Odstráňte koncept, ktorý už nepotrebujete, alebo to skúste znova neskôr.",
+                "generic": "Kópiu sa nepodarilo vytvoriť. Skúste to znova."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: písanie a náhľad",
+            "write": "Písať",
+            "preview": "Náhľad",
+            "hint": "Formátujte text pomocou Markdownu: nadpisy (#), zoznamy (-), **tučný text**, odkazy, tabuľky, bloky kódu a vzorce LaTeX medzi $…$. Skripty a štýly sa odstraňujú.",
+            "loading": "Vykresľuje sa náhľad…",
+            "empty": "Zatiaľ ste nenapísali nič, čo by sa dalo zobraziť v náhľade.",
+            "blank": "Z tohto textu nezostalo nič na zobrazenie.",
+            "tooLong": "Náhľad funguje pre najviac {max, number} znakov a text ich má {count, number}. Text možno aj tak uložiť.",
+            "retry": "Skúsiť znova",
+            "errors": {
+                "limit": "V krátkom čase ste si vyžiadali príliš veľa náhľadov. Počkajte minútu a skúste to znova.",
+                "generic": "Náhľad sa nepodarilo vykresliť. Skúste to znova."
+            }
+        },
+        "library": {
+            "title": "Úlohy z knižnice",
+            "description": "Pridajte do svojho kola verejné tréningové úlohy. Každý import je kópia: účastníci ju riešia v rámci kola a úloha v knižnici zostáva nezmenená.",
+            "privateNote": "Kolo s importovanými úlohami musí zostať súkromné: kým ich obsahuje, nemožno ho zverejniť.",
+            "retry": "Skúsiť znova",
+            "unavailable": {
+                "title": "Import nie je pre toto kolo dostupný",
+                "general": "Import z knižnice funguje iba pre súkromné kolá, ktoré sa ešte nezačali.",
+                "public": "Toto kolo je verejné.",
+                "started": "Toto kolo sa už začalo.",
+                "notApproved": "Hosťovanie tohto kola ešte nebolo schválené."
+            },
+            "imported": {
+                "title": "Importované do tohto kola",
+                "count": "{count} z {limit}",
+                "empty": "Zatiaľ ste z knižnice neimportovali žiadnu úlohu.",
+                "importedAt": "Importované {date}",
+                "remove": "Odstrániť",
+                "removeLabel": "Odstrániť úlohu {title}",
+                "loadError": "Importované úlohy sa nepodarilo načítať."
+            },
+            "remove": {
+                "title": "Odstrániť „{title}“ z kola?",
+                "description": "Kópia vo vašom kole bude odstránená. Úloha v knižnici zostane nezmenená a kým sa kolo nezačne, môžete ju importovať znova.",
+                "confirm": "Odstrániť",
+                "cancel": "Ponechať úlohu"
+            },
+            "search": {
+                "title": "Hľadať v knižnici",
+                "label": "Názov úlohy",
+                "placeholder": "napríklad: klasifikácia",
+                "submit": "Hľadať",
+                "loading": "Prehľadáva sa knižnica…",
+                "results": "{count, plural, =0 {Nenašli sa žiadne úlohy} one {Našla sa # úloha} few {Našli sa # úlohy} many {Našlo sa # úlohy} other {Našlo sa # úloh}}",
+                "empty": "Vyhľadávaniu nezodpovedá žiadna verejná úloha.",
+                "error": "Knižnicu sa nepodarilo načítať.",
+                "import": "Importovať",
+                "importLabel": "Importovať úlohu {title}",
+                "alreadyImported": "Importovaná",
+                "alreadyImportedLabel": "Importovaná: {title}",
+                "opensInNewTab": "(otvorí sa na novej karte)"
+            },
+            "toasts": {
+                "imported": "Úloha bola importovaná do kola",
+                "removed": "Úloha bola z kola odstránená"
+            },
+            "errors": {
+                "notAllowed": "Import už nie je možný: kolo musí byť súkromné, schválené a ešte nezačaté.",
+                "duplicate": "Táto úloha je už do tohto kola importovaná.",
+                "limit": "Dosiahli ste limit {limit, plural, one {# importovanej úlohy} few {# importovaných úloh} many {# importovanej úlohy} other {# importovaných úloh}} na jedno kolo.",
+                "notFound": "Táto úloha už nie je v knižnici dostupná.",
+                "import": "Úlohu sa nepodarilo importovať. Skúste to znova.",
+                "removeNotAllowed": "Túto úlohu už nemožno odstrániť: importované úlohy možno odstrániť iba pred začiatkom kola.",
+                "remove": "Úlohu sa nepodarilo odstrániť. Skúste to znova."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Koncept",
+            "PENDING": "Prebieha kontrola",
+            "CHANGES_REQUESTED": "Požadované zmeny",
+            "APPROVED": "Schválená",
+            "REJECTED": "Neschválená"
+        },
+        "problemDifficulty": {
+            "EASY": "Ľahké",
+            "MEDIUM": "Stredné",
+            "HARD": "Ťažké"
+        },
+        "problemEditor": {
+            "back": "Späť na {competition}",
+            "scopeLabel": "Súťažná úloha",
+            "scopeDescription": "Tento návrh patrí do súťaže {competition}. Prechádza rovnakým technickým overením a kontrolou ako každý verejný návrh úlohy.",
+            "submit": "Odoslať úlohu na kontrolu",
+            "approvedTitle": "Úloha schválená",
+            "approvedDescription": "Skontrolovaná úloha je prepojená so súťažou {competition} a bude dostupná podľa harmonogramu súťaže."
+        },
+        "publicCta": {
+            "title": "Chcete usporiadať vlastnú súťaž?",
+            "description": "Hosťovanie je bezplatné. Navrhnite podujatie, odošlite úlohy na kontrolu a pozývajte účastníkov zo svojho pracovného priestoru organizátora.",
+            "action": "Usporiadať súťaž zadarmo"
+        },
+        "organizer": {
+            "back": "Späť na moje súťaže",
+            "publicPage": "Otvoriť stránku pre účastníkov",
+            "eyebrow": "Pracovný priestor organizátora",
+            "stats": {
+                "status": "Stav",
+                "problems": "Úlohy",
+                "participants": "Účastníci"
+            },
+            "tabs": {
+                "label": "Správa súťaže",
+                "overview": "Prehľad",
+                "details": "Podrobnosti",
+                "problems": "Úlohy",
+                "participants": "Účastníci"
+            },
+            "overview": {
+                "title": "Prehľad súťaže",
+                "noDescription": "Pridajte krátky popis, aby účastníci na prvý pohľad pochopili, o aké podujatie ide.",
+                "starts": "Začína",
+                "ends": "Končí",
+                "access": "Formát",
+                "attention": "Na prvý pohľad",
+                "pendingInvites": "Čakajúce pozvánky",
+                "problemProposals": "Návrhy úloh",
+                "nextTitle": "Ďalšie kroky",
+                "actions": {
+                    "inviteTitle": "Pozvať účastníkov",
+                    "inviteDescription": "Nájdite používateľov platformy alebo pošlite zabezpečenú pozvánku e-mailom.",
+                    "problemTitle": "Odoslať úlohu",
+                    "problemDescription": "Pripravte dátovú sadu a hodnotiaci skript a potom pošlite úlohu na kontrolu.",
+                    "detailsTitle": "Skontrolovať podrobnosti súťaže",
+                    "detailsDescription": "Udržiavajte harmonogram, pravidlá a viditeľnosť aktuálne."
+                }
+            },
+            "details": {
+                "title": "Podrobnosti súťaže",
+                "description": "Spravujte obsah pre účastníkov a nastavenia, ktoré je momentálne bezpečné meniť.",
+                "permissionTitle": "Ovládanie pre organizátora",
+                "permissionDescription": "Dostupné polia zodpovedajú aktuálnej fáze súťaže. Zmeny sú chránené kontrolou verzií.",
+                "locked": "Tieto nastavenia už v tejto fáze súťaže nemožno meniť."
+            },
+            "problems": {
+                "title": "Úlohy súťaže",
+                "description": "Každá úloha zostáva prepojená s touto súťažou a prechádza technickým overením a redakčnou kontrolou.",
+                "add": "Pridať úlohu",
+                "emptyTitle": "Zatiaľ žiadne úlohy",
+                "emptyDescription": "Začnite návrh s verejnou dátovou sadou, hodnotiacim skriptom, referenčnými hodnotami a vzorovým odovzdaním."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Pozvať účastníkov",
+                "description": "Pozvite existujúceho používateľa MLCompete bez odhalenia súkromných údajov účtu alebo pošlite zabezpečený odkaz na e-mailovú adresu.",
+                "mode": {
+                    "PLATFORM_USER": "Používateľ platformy",
+                    "EMAIL": "E-mailová adresa"
+                },
+                "modeLabel": "Príjemca pozvánky",
+                "searchLabel": "Nájsť používateľa",
+                "searchPlaceholder": "Hľadať podľa používateľského mena alebo mena",
+                "clearUser": "Zrušiť výber používateľa",
+                "noUsers": "Nenašli sa žiadni dostupní používatelia.",
+                "emailLabel": "E-mail účastníka",
+                "emailPlaceholder": "ucastnik@example.org",
+                "emailHelp": "Príjemca sa môže pred prijatím pozvánky prihlásiť alebo si vytvoriť účet.",
+                "messageLabel": "Správa (voliteľné)",
+                "messagePlaceholder": "Pridajte pre účastníka užitočné informácie.",
+                "send": "Odoslať pozvánku",
+                "locked": "Pozvánky sú dostupné až po schválení žiadosti o hosťovanie a iba dovtedy, kým súťaž umožňuje spravovať účastníkov."
+            },
+            "pending": {
+                "title": "Pozvánky",
+                "description": "Skontrolujte všetky pozvánky a spravujte tie, ktoré ešte čakajú. Platnosť zabezpečených odkazov vyprší po siedmich dňoch.",
+                "empty": "Zatiaľ nie sú žiadne pozvánky.",
+                "resend": "Poslať znova",
+                "retryEmail": "Znova odoslať e-mail",
+                "revoke": "Odvolať",
+                "deliveryLabel": "Doručenie e-mailu",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "E-mail čaká na odoslanie",
+                    "SENT": "E-mail odoslaný",
+                    "FAILED": "Doručenie e-mailu zlyhalo"
+                },
+                "status": {
+                    "PENDING": "Čaká",
+                    "ACCEPTED": "Prijatá",
+                    "REVOKED": "Odvolaná",
+                    "EXPIRED": "Platnosť uplynula"
+                }
+            },
+            "list": {
+                "title": "Účastníci",
+                "count": "{count, plural, one {# aktívny účastník} few {# aktívni účastníci} many {# aktívneho účastníka} other {# aktívnych účastníkov}}",
+                "empty": "Zatiaľ sa nepripojil žiadny účastník.",
+                "external": "Účet účastníka",
+                "active": "Aktívny",
+                "removed": "Odstránený",
+                "removeLabel": "Odstrániť {name}",
+                "profileShared": "Profil zdieľaný",
+                "profileNotShared": "Profil nezdieľaný",
+                "personalFields": {
+                    "name": "Meno",
+                    "email": "E-mail",
+                    "grade": "Ročník",
+                    "institution": "Inštitúcia"
+                }
+            },
+            "remove": {
+                "title": "Odstrániť {name}?",
+                "description": "Účastník stratí prístup k tejto súťaži.",
+                "withSubmissions": "Účastník stratí prístup, ale jeho existujúce odovzdania a história auditu sa zachovajú.",
+                "cancel": "Ponechať účastníka",
+                "confirm": "Odstrániť"
+            },
+            "errors": {
+                "conflict": "Tento účastník alebo pozvánka sa už zmenili. Obnovte stránku a skúste to znova.",
+                "chooseUser": "Najprv vyberte používateľa platformy.",
+                "invitesLocked": "Pozvánky nie sú v tejto fáze súťaže dostupné.",
+                "email": "Zadajte platnú e-mailovú adresu.",
+                "emailDeliveryFailed": "Pozvánka bola vytvorená, ale jej e-mail sa nepodarilo doručiť. Skúste ho odoslať znova z pozvánky nižšie.",
+                "invite": "Pozvánku sa nepodarilo odoslať.",
+                "resend": "Pozvánku sa nepodarilo odoslať znova.",
+                "revoke": "Pozvánku sa nepodarilo odvolať.",
+                "remove": "Účastníka sa nepodarilo odstrániť."
+            },
+            "toasts": {
+                "invited": "Pozvánka bola odoslaná",
+                "resent": "Pozvánka bola odoslaná znova",
+                "emailQueued": "E-mail s pozvánkou čaká na odoslanie",
+                "emailSent": "E-mail s pozvánkou bol odoslaný",
+                "emailFailed": "Pozvánka bola vytvorená, ale doručenie e-mailu zlyhalo",
+                "revoked": "Pozvánka bola odvolaná",
+                "removed": "Účastník bol odstránený"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Pozvánka do súťaže",
+            "title": "Boli ste pozvaní súťažiť",
+            "description": "Prijmite pozvánku a pripojte sa k tejto súťaži so svojím účtom MLCompete.",
+            "unavailableTitle": "Táto pozvánka nie je k dispozícii",
+            "unavailableDescription": "Platnosť odkazu mohla vypršať, mohol byť odvolaný alebo už použitý.",
+            "checking": "Pozvánka sa bezpečne overuje…",
+            "retry": "Skúsiť znova",
+            "browseCompetitions": "Prehliadať súťaže",
+            "competition": "Súťaž",
+            "organizer": "Organizátor",
+            "recipient": "Príjemca",
+            "expires": "Platnosť vyprší",
+            "status": "Stav: {status}",
+            "accept": "Prijať a pripojiť sa",
+            "accepting": "Pripája sa…",
+            "signIn": "Ak chcete prijať, prihláste sa",
+            "errors": {
+                "unavailable": "Túto pozvánku už nemožno prijať.",
+                "generic": "Túto pozvánku sa nepodarilo otvoriť."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Sady úloh",
+        "eyebrow": "Precvičujte podľa tém",
+        "eyebrowSet": "Sada úloh",
+        "description": "Úlohy vybrané tímom ONIA v poradí, v akom sa oplatí ich riešiť. Pruh ukazuje, koľko z nich ste vyriešili so 100 bodmi.",
+        "metaDescription": "Vybrané sady úloh zo strojového učenia na prípravu na ONIA: prvé úlohy, kolá ONIA 2026, počítačové videnie a NLP.",
+        "allProblems": "Všetky úlohy",
+        "problemCount": "{count, plural, one {# úloha} few {# úlohy} many {# úlohy} other {# úloh}}",
+        "progress": "Vyriešené: {solved} z {total}",
+        "improvable": "Na zlepšenie: {count}",
+        "progressLabel": "Pokrok v sade {title}: vyriešené {solved} z {total} úloh",
+        "open": "Otvoriť sadu",
+        "start": "Začať prvou úlohou",
+        "continue": "Pokračovať: {title}",
+        "completed": "Vyriešili ste všetky úlohy v tejto sade. Výborne!",
+        "signInForProgress": "Prihláste sa a uvidíte, koľko úloh z každej sady ste vyriešili.",
+        "empty": "Zatiaľ neboli zverejnené žiadne sady úloh.",
+        "errorLoading": "Sady úloh sa nepodarilo načítať.",
+        "errorLoadingSet": "Túto sadu úloh sa nepodarilo načítať.",
+        "backToSets": "Všetky sady",
+        "problemsInSet": "Úlohy v tejto sade",
+        "noProblemsYet": "Táto sada zatiaľ nemá žiadne verejné úlohy.",
+        "rowTitle": "Sady úloh",
+        "rowDescription": "Úlohy zoskupené podľa tém a kôl ONIA, s vaším pokrokom.",
+        "viewAll": "Všetky sady"
+    },
+    "simulation": {
+        "title": "Simulovať túto súťaž",
+        "description": "Vyriešte úlohy za {duration}, teda za rovnaký čas, aký trvalo kolo. Na konci uvidíte, na ktorom mieste konečného rebríčka by ste sa umiestnili spomedzi {count, plural, one {# účastníka} few {# účastníkov} many {# účastníka} other {# účastníkov}}.",
+        "rules": "Počíta sa vaše najlepšie skóre v každej úlohe z odovzdaní, ktoré urobíte počas simulácie. Na rozdiel od kola si nevyberáte, ktoré odovzdania sa počítajú. Simuláciu môžete kedykoľvek ukončiť.",
+        "start": "Spustiť simuláciu",
+        "starting": "Spúšťa sa...",
+        "signIn": "Ak chcete spustiť simuláciu, prihláste sa",
+        "runningElsewhere": "Už máte spustenú simuláciu. Pred spustením ďalšej ju dokončite.",
+        "goToRunning": "Prejsť na prebiehajúcu simuláciu",
+        "notYet": "Simulácia bude dostupná po zverejnení konečných výsledkov.",
+        "runningTitle": "Simulácia prebieha",
+        "timeLeft": "Zostávajúci čas",
+        "problemsTitle": "Úlohy simulácie",
+        "problem": "Úloha",
+        "yourScore": "Vaše skóre",
+        "bestOfficial": "Najlepšie v kole",
+        "submissions": "Odovzdania",
+        "noScore": "–",
+        "finishNow": "Ukončiť simuláciu teraz",
+        "finishConfirm": "Ukončiť teraz? Odovzdania po tomto okamihu sa nezapočítajú.",
+        "keepGoing": "Pokračovať v simulácii",
+        "finishing": "Ukončuje sa...",
+        "resultTitle": "Výsledok simulácie",
+        "rank": "Umiestnili by ste sa na {rank}. mieste z {total}",
+        "tied": "{count, plural, one {delené miesto s jedným účastníkom} few {delené miesto s # účastníkmi} many {delené miesto s # účastníka} other {delené miesto s # účastníkmi}}",
+        "betterThan": "Lepšie ako {percent} % účastníkov",
+        "totalScore": "Vaše skóre",
+        "topScore": "Najlepšie",
+        "medianScore": "Medián",
+        "pending": "{count, plural, one {Jedno odovzdanie sa ešte vyhodnocuje} few {# odovzdania sa ešte vyhodnocujú} many {# odovzdania sa ešte vyhodnocuje} other {# odovzdaní sa ešte vyhodnocuje}}; výsledok sa môže zmeniť.",
+        "tryAgain": "Simulovať znova",
+        "previousAttempts": "Vaše predchádzajúce simulácie",
+        "attemptSummary": "Skóre {score}, {rank}. miesto z {total}",
+        "banner": "Simulácia prebieha",
+        "bannerLink": "Zobraziť simuláciu",
+        "timeUp": "Čas vypršal. Počíta sa váš výsledok...",
+        "error": "Simuláciu sa nepodarilo aktualizovať. Skúste to znova.",
+        "durationHours": "{hours, plural, one {1 hodinu} few {# hodiny} many {# hodiny} other {# hodín}}",
+        "durationHoursMinutes": "{hours, plural, one {1 hodinu} few {# hodiny} many {# hodiny} other {# hodín}} a {minutes} min",
+        "durationMinutes": "{minutes} min"
+    },
+    "skillTags": {
+        "label": "Zručnosti",
+        "groups": {
+            "TASK": "Typ úlohy",
+            "DATA": "Údaje",
+            "TECHNIQUE": "Technika",
+            "METRIC": "Metrika"
+        },
+        "tags": {
+            "CLASSIFICATION": "Klasifikácia",
+            "REGRESSION": "Regresia",
+            "CLUSTERING": "Zhlukovanie",
+            "TABULAR": "Tabuľkové údaje",
+            "COMPUTER_VISION": "Počítačové videnie",
+            "NLP": "Spracovanie textu (NLP)",
+            "AUDIO": "Zvuk",
+            "TIME_SERIES": "Časové rady",
+            "FEATURE_ENGINEERING": "Tvorba príznakov",
+            "METRIC_ACCURACY": "Správnosť (accuracy)",
+            "METRIC_F1": "F1, presnosť, úplnosť",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absolútna chyba)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (zhlukovanie)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Korelácia (Spearman, Pearson, MCC)",
+            "METRIC_CUSTOM": "Skóre špecifické pre úlohu"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Nápovedy",
+            "progress": "Otvorené: {revealed} z {total}",
+            "hintNumber": "Nápoveda {number}",
+            "open": "Otvoriť nápovedu {number}",
+            "tryFirst": "Najprv to skúste sami. Nápovedy sa otvárajú postupne.",
+            "oneAtATime": "Ďalšiu otvorte, iba ak ste uviazli.",
+            "allOpen": "Otvorili ste všetky nápovedy.",
+            "signInPrompt": "Nápovedy sa otvárajú postupne, pre každý účet zvlášť.",
+            "signIn": "Prihláste sa a otvorte ich",
+            "lockedRound": "Nápovedy sa zobrazia po skončení kola.",
+            "lockedSimulation": "Kým simulujete toto kolo, nápovedy sú skryté.",
+            "error": "Nápovedu sa nepodarilo otvoriť. Skúste to znova."
+        },
+        "editorial": {
+            "title": "Riešenie úlohy",
+            "lockedAttempt": "Riešenie úlohy sa odomkne po vašom prvom odovzdaní k tejto úlohe. Najprv skúšajte, potom čítajte.",
+            "lockedSignIn": "Prihláste sa a odovzdajte vlastný pokus, potom sa riešenie úlohy odomkne.",
+            "lockedSimulation": "Kým simulujete toto kolo, riešenie úlohy je skryté.",
+            "lockedRound": "Riešenie úlohy sa zobrazí po skončení kola.",
+            "waitingOfficial": "Čaká na vás oficiálne riešenie z kola spolu s odporúčanými riešeniami.",
+            "waitingCommunity": "{count, plural, one {Čaká na vás jedno riešenie od komunity.} few {Čakajú na vás # riešenia od komunity.} many {Čaká na vás # riešenia od komunity.} other {Čaká na vás # riešení od komunity.}}",
+            "signIn": "Prihlásiť sa",
+            "officialTitle": "Oficiálne riešenie · {competition}"
+        },
+        "next": {
+            "eyebrow": "Vyriešili ste ju",
+            "title": "Ďalej: {title}",
+            "reasonSameTagHarder": "Rovnaká téma, o stupeň ťažšia.",
+            "reasonPath": "Ďalšia úloha z vášho modulu Cesty ONIA: {module}.",
+            "reasonRecommended": "Odporúčaná pre vás spomedzi úloh, ktoré ste ešte nevyriešili.",
+            "open": "Otvoriť úlohu"
+        }
+    },
+    "path": {
+        "eyebrow": "Cesta ONIA",
+        "title": "Vaša cesta k ONIA",
+        "description": "Moduly po niekoľkých týždňoch: lekcie v Academia AI, úlohy na platforme a simulácia skutočného kola. Týždne sa počítajú od vášho začiatku a váš pokrok sa ukladá.",
+        "errorLoading": "Cestu ONIA sa nepodarilo načítať.",
+        "retry": "Skúsiť znova",
+        "startOption": "Týždeň {week} · Modul {position}: {title}",
+        "start": {
+            "title": "Začať Cestu",
+            "description": "Vyberte, kde začnete. Ak už ovládate Python, preskočte prvé moduly; týždne sa počítajú odo dneška.",
+            "choose": "Začať od",
+            "submit": "Začať",
+            "move": "Presunúť začiatok",
+            "error": "Nepodarilo sa to uložiť. Skúste to znova.",
+            "change": "Zmeniť, kde ste začali",
+            "changeHint": "Iný začiatočný týždeň spustí počítanie odznova odo dneška. Lekcie a úlohy, ktoré ste urobili, zostanú splnené."
+        },
+        "signedOut": {
+            "title": "Uložte si svoj pokrok",
+            "description": "Prihláste sa a vždy budete vedieť, kde ste skončili: platforma si pamätá vaše lekcie v Academia AI, úlohy aj simulácie.",
+            "signIn": "Prihlásiť sa"
+        },
+        "week": "Týždeň {week} z {total}",
+        "continue": "Pokračovať tam, kde ste skončili",
+        "finished": "Prešli ste celou Cestou. Výborne!",
+        "scheduled": "Tento týždeň: modul {position}, {title}",
+        "modulesTitle": "Moduly",
+        "modulesDescription": "{total, plural, one {# týždeň} few {# týždne} many {# týždňa} other {# týždňov}}, od vášho prvého programu v Pythone po simuláciu celoštátneho kola.",
+        "noModules": "Moduly sa tu čoskoro zobrazia.",
+        "moduleAriaLabel": "Modul {position}: {title}",
+        "weeks": "Týždne {from}–{to}",
+        "youAreHere": "Tu sa nachádzate",
+        "yourWeek": "Váš týždeň",
+        "status": {
+            "NOT_STARTED": "Nezačatý",
+            "IN_PROGRESS": "Prebieha",
+            "DONE": "Dokončený"
+        },
+        "stepsDone": "{done} z {total} krokov",
+        "progressLabel": "Pokrok v module {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Lekcia v Academia AI",
+                "PROBLEM": "Úloha",
+                "CHECKPOINT": "Kontrolná simulácia"
+            },
+            "untitled": "Ďalší krok",
+            "openLesson": "Otvoriť lekciu",
+            "solveProblem": "Vyriešiť úlohu",
+            "simulate": "Vybrať simuláciu",
+            "opensAcademy": "(otvorí Academia AI na novej karte)"
+        },
+        "library": {
+            "title": "Knižnica",
+            "description": "Dokumenty z bývalého plánu učenia: sylabus, študijné materiály, tutoriály, riešenia úloh a materiály národného tímu. Moduly na ne odkazujú tam, kde pomôžu."
+        },
+        "module": {
+            "back": "Všetky moduly",
+            "eyebrow": "Modul {position} · týždne {from}–{to}",
+            "startPath": "Začnite Cestu a uvidíte, kde sa nachádzate",
+            "signInForProgress": "Prihláste sa a uvidíte, čo ste v tomto module dokončili.",
+            "lessons": "Lekcie v Academia AI",
+            "lessonsHint": "Lekcia sa označí ako splnená, keď vyriešite jej cvičenie v Academia AI s tým istým účtom. Lekcie sú v rumunčine.",
+            "done": "Hotovo",
+            "openLesson": "Otvoriť lekciu",
+            "problems": "Úlohy",
+            "target": "cieľ: {score, plural, one {# bod} few {# body} many {# bodu} other {# bodov}}",
+            "anyScore": "akékoľvek skóre nad 0",
+            "best": "vaše najlepšie skóre: {score}",
+            "openProblem": "Otvoriť",
+            "checkpoint": "Kontrolná simulácia",
+            "checkpointHint": "Simulujte kolo s jeho vlastným časovým limitom ako v súťaži a uvidíte, kde by ste sa umiestnili.",
+            "checkpointHintChoice": "Vyberte kolo pre svoj ročník a simulujte ho s jeho vlastným časovým limitom ako v súťaži. Platí ktorékoľvek z nich.",
+            "duration": "{minutes, plural, =0 {{hours} h} other {{hours} h {minutes} min}}",
+            "simulate": "Simulovať",
+            "readings": "Z knižnice",
+            "navigation": "Susedné moduly",
+            "previous": "Predchádzajúci modul",
+            "next": "Ďalší modul"
+        }
+    },
+    "today": {
+        "title": "Dnes",
+        "subtitle": "Kde ste skončili a čo robiť ďalej.",
+        "continue": {
+            "eyebrow": "Pokračujte vo svojej úlohe",
+            "best": "Najlepšie skóre: {score}",
+            "noScore": "Zatiaľ bez skóre",
+            "last": "posledné odovzdanie: {score}",
+            "lastEvaluating": "posledné odovzdanie sa vyhodnocuje",
+            "lastError": "pri poslednom odovzdaní nastala chyba",
+            "firstEyebrow": "Vaša prvá úloha",
+            "firstTitle": "Váš prvý model",
+            "firstText": "Zatiaľ ste nič neodovzdali. Začnite úlohou 0: skóre za 15 minút."
+        },
+        "next": {
+            "eyebrow": "Ďalšia úloha",
+            "reasonSameTagHarder": "Rovnaká téma, o stupeň ťažšia",
+            "reasonPath": "Z vášho modulu Cesty ONIA",
+            "reasonRecommended": "Odporúčaná pre vás",
+            "allSolved": "Vyriešili ste všetky verejné úlohy. Pôsobivé!"
+        },
+        "path": {
+            "eyebrow": "Cesta ONIA",
+            "week": "Cesta ONIA · týždeň {week} z {total}",
+            "module": "Modul {position}: {title}",
+            "title": "Vaša cesta k ONIA",
+            "nextStep": "Ďalší krok: {title}",
+            "untitled": "pokračujte v module",
+            "finished": "Prešli ste celou Cestou.",
+            "startTitle": "Začnite svoju cestu k ONIA",
+            "startText": "Týždenné moduly s lekciami, úlohami a simuláciami súťaže."
+        },
+        "streak": {
+            "eyebrow": "Vaša séria",
+            "none": "Žiadna prebiehajúca séria",
+            "days": "{count, plural, one {# deň po sebe} few {# dni po sebe} many {# dňa po sebe} other {# dní po sebe}}",
+            "doneToday": "Dnešok je splnený.",
+            "atRisk": "Odovzdajte dnes riešenie, aby ste neprišli o sériu.",
+            "start": "Odovzdajte dnes riešenie a začnite sériu.",
+            "longest": "{count, plural, one {Váš rekord: # deň.} few {Váš rekord: # dni.} many {Váš rekord: # dňa.} other {Váš rekord: # dní.}}",
+            "weeks": "{count, plural, one {# týždeň po sebe} few {# týždne po sebe} many {# týždňa po sebe} other {# týždňov po sebe}}",
+            "doneThisWeek": "Tento týždeň je splnený.",
+            "atRiskWeek": "Odovzdajte riešenie do nedele večera, aby ste neprišli o sériu.",
+            "startWeek": "Odovzdajte riešenie tento týždeň a začnite sériu.",
+            "longestWeeks": "{count, plural, one {Váš rekord: # týždeň.} few {Váš rekord: # týždne.} many {Váš rekord: # týždňa.} other {Váš rekord: # týždňov.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptrón",
+            "NETWORK": "Sieť",
+            "ENSEMBLE": "Ansámbel",
+            "TRANSFORMER": "Transformer",
+            "SINGULARITY": "Singularita"
+        },
+        "title": "Rating",
+        "description": "Aktualizuje sa po každom kole s ratingom: stúpa, keď skončíte nad očakávania, a klesá, keď skončíte pod nimi.",
+        "unrated": "Zatiaľ bez ratingu",
+        "unratedHint": "Váš rating sa zobrazí po prvom kole s ratingom, ktorého sa zúčastníte.",
+        "unratedHintOther": "Rating sa zobrazí po prvom kole s ratingom.",
+        "current": "Aktuálny rating",
+        "peak": "Maximum",
+        "contests": "{count, plural, one {# kolo} few {# kolá} many {# kola} other {# kôl}}",
+        "nextTier": "Do kategórie {tier} vám chýba {points} b.",
+        "topTier": "Najvyššia kategória.",
+        "chartLabel": "Rating po každom kole",
+        "history": "Posledné kolá",
+        "place": "{rank}. miesto z {fieldSize}",
+        "loadError": "Rating sa nepodarilo načítať.",
+        "start": "Pred prvým kolom s ratingom"
+    },
+    "siteSwitcher": {
+        "label": "Stránky olympiády AI",
+        "onia": "Stránka ONIA",
+        "practice": "Precvičovanie",
+        "learn": "Učenie",
+        "oniaTitle": "Stránka ONIA",
+        "practiceTitle": "Precvičujte na MLCompete",
+        "learnTitle": "Učte sa v Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Triedy",
+        "title": "Moje triedy",
+        "description": "Učitelia sledujú svojich žiakov a zadávajú im sady úloh. Žiaci sa pripájajú do triedy cez odkaz, ktorý im pošle učiteľ.",
+        "errorLoading": "Vaše triedy sa nepodarilo načítať.",
+        "errorLoadingClass": "Túto triedu sa nepodarilo načítať.",
+        "backToClasses": "Moje triedy",
+        "teaching": {
+            "title": "Triedy, ktoré učíte",
+            "description": "Otvorte triedu, pozrite si pokrok svojich žiakov, zadávajte im prácu a stiahnite si údaje ako súbor CSV.",
+            "withdrawn": "Váš účet už nie je schválený ako učiteľský, preto tieto triedy nemožno otvoriť. Triedy a ich žiaci zostávajú zachovaní."
+        },
+        "create": {
+            "title": "Nová trieda",
+            "hint": "Po jej vytvorení vygenerujte odkaz na pripojenie a pošlite ho žiakom.",
+            "name": "Názov triedy",
+            "namePlaceholder": "Napríklad: II. B alebo krúžok AI",
+            "description": "Popis (voliteľné)",
+            "descriptionPlaceholder": "Čo tu žiaci nájdu",
+            "submit": "Vytvoriť triedu",
+            "nameRequired": "Zadajte názov triedy.",
+            "tooMany": "Už máte 30 tried, čo je maximum. Ak chcete vytvoriť ďalšiu, jednu odstráňte.",
+            "notApproved": "Triedy môžu vytvárať iba učitelia schválení organizátormi.",
+            "error": "Triedu sa nepodarilo vytvoriť. Skúste to znova."
+        },
+        "learning": {
+            "title": "Triedy, v ktorých ste žiakom",
+            "description": "Nájdete tu svoje zadania a rebríček triedy.",
+            "empty": "Zatiaľ nie ste v žiadnej triede",
+            "emptyHint": "Učiteľ vám pošle odkaz. Otvoríte ho, prečítate si, čo bude učiteľ vidieť, a pripojíte sa."
+        },
+        "becomeTeacher": {
+            "title": "Ste učiteľ?",
+            "description": "Triedy vytvárajú učitelia schválení organizátormi ONIA. Napíšte nám zo školskej adresy a uveďte svoje používateľské meno na platforme:"
+        },
+        "card": {
+            "teaching": "Učíte",
+            "teacher": "Učiteľ: {name}",
+            "studentsLabel": "Žiaci",
+            "students": "{count, plural, one {# žiak} few {# žiaci} many {# žiaka} other {# žiakov}}",
+            "assignmentsLabel": "Otvorené zadania",
+            "openAssignments": "{count, plural, =0 {žiadne otvorené zadania} one {# otvorené zadanie} few {# otvorené zadania} many {# otvoreného zadania} other {# otvorených zadaní}}",
+            "open": "Otvoriť triedu",
+            "openDashboard": "Otvoriť prehľad triedy"
+        },
+        "detail": {
+            "teacherEyebrow": "Vaša trieda"
+        },
+        "notApproved": {
+            "title": "Túto triedu nemožno otvoriť",
+            "description": "Váš účet už nie je schválený ako učiteľský. Trieda a jej žiaci zostávajú zachovaní. Ak ide o chybu, napíšte na contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Žiaci ({count})",
+            "description": "Jeden riadok na žiaka: aktivita, vyriešené úlohy, Cesta ONIA a zadania.",
+            "scope": "Započítavajú sa iba verejné úlohy. Prebiehajúce kolá a súkromné súťaže sa tu nezobrazujú. Nevidíte e-mailové adresy žiakov ani kód ich riešení.",
+            "downloadCsv": "Stiahnuť CSV",
+            "downloadError": "Súbor sa nepodarilo stiahnuť.",
+            "caption": "Pokrok žiakov v tejto triede",
+            "empty": "Zatiaľ žiadni žiaci. Nižšie vygenerujte odkaz na pripojenie a pošlite ho svojej triede.",
+            "student": "Žiak",
+            "lastActivity": "Posledná aktivita",
+            "never": "Bez aktivity",
+            "submissions": "Odovzdania (7 / 30 dní)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Vyriešené / skúsené",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Body v sezóne",
+            "path": "Cesta ONIA",
+            "pathValue": "Týždeň {week} z {total} · {done}/{steps} krokov",
+            "pathNotStarted": "Nezačatá",
+            "pathNotStartedSteps": "Nezačatá · {done}/{steps} krokov",
+            "assignments": "Dokončené zadania",
+            "assignmentsValue": "{finished} z {total}",
+            "actions": "Akcie",
+            "removeLabel": "Odstrániť z triedy: {name}",
+            "removeTitle": "Odstrániť {name} z triedy?",
+            "removeDescription": "Pokrok žiaka už neuvidíte a trieda zmizne z jeho zoznamu. Účet a riešenia žiaka zostanú nezmenené. Do triedy sa môže vrátiť pomocou odkazu na pripojenie.",
+            "removeConfirm": "Odstrániť z triedy",
+            "removeError": "Žiaka sa nepodarilo odstrániť. Skúste to znova."
+        },
+        "joinLink": {
+            "title": "Odkaz na pripojenie",
+            "description": "Žiaci sa pripoja otvorením odkazu po prihlásení. Pripojiť sa môže ktokoľvek, kto má odkaz, preto ho posielajte iba svojej triede.",
+            "active": "Trieda má otvorený odkaz na pripojenie. Odkaz sa na platforme neuchováva: ak ste ho stratili, vygenerujte nový.",
+            "inactive": "Trieda nemá otvorený odkaz. Kým ho nevygenerujete, nikto sa nemôže pripojiť.",
+            "generate": "Vygenerovať odkaz",
+            "replace": "Vygenerovať nový odkaz",
+            "revoke": "Zrušiť odkaz",
+            "newLink": "Odkaz na pripojenie",
+            "copy": "Kopírovať",
+            "copied": "Skopírované",
+            "shownOnce": "Odkaz sa zobrazí iba raz. Skopírujte si ho teraz a pošlite ho žiakom.",
+            "error": "Nepodarilo sa to. Skúste to znova.",
+            "replaceTitle": "Vygenerovať nový odkaz?",
+            "replaceDescription": "Starý odkaz prestane fungovať. Žiaci, ktorí sa už pripojili, zostanú v triede.",
+            "replaceConfirm": "Vygenerovať nový odkaz",
+            "revokeTitle": "Zrušiť odkaz na pripojenie?",
+            "revokeDescription": "S aktuálnym odkazom sa už nikto nebude môcť pripojiť. Žiaci, ktorí sa už pripojili, zostanú v triede."
+        },
+        "assignments": {
+            "title": "Zadania",
+            "teacherDescription": "Zadanie je sada úloh s termínom. Žiaci dostanú upozornenie a vy vidíte, kto ho dokončil.",
+            "studentDescription": "Sady úloh, ktoré vám zadal učiteľ, každá s termínom a vaším pokrokom.",
+            "emptyTeacher": "Zatiaľ žiadne zadania. Nižšie vyberte sadu úloh.",
+            "emptyStudent": "Učiteľ vám zatiaľ nič nezadal.",
+            "due": "Termín:",
+            "dueWas": "Termín bol:",
+            "problems": "{count, plural, one {# úloha} few {# úlohy} many {# úlohy} other {# úloh}}",
+            "completion": "Dokončili: {finished} z {total} · načas: {onTime}",
+            "perStudent": "Zobraziť jednotlivých žiakov",
+            "studentProgress": "Vyriešené: {solved} z {total} · načas: {onTime}",
+            "remove": "Odstrániť zadanie",
+            "removeTitle": "Odstrániť zadanie?",
+            "removeDescription": "Zadanie „{title}“ zmizne z triedy. Úlohy a riešenia žiakov zostanú nezmenené.",
+            "removeError": "Zadanie sa nepodarilo odstrániť. Skúste to znova.",
+            "addTitle": "Nové zadanie",
+            "set": "Sada úloh",
+            "setPlaceholder": "Vyberte sadu",
+            "setOption": "{title} ({count, plural, one {# úloha} few {# úlohy} many {# úlohy} other {# úloh}})",
+            "dueDay": "Termín (deň)",
+            "note": "Správa pre žiakov (voliteľné)",
+            "notePlaceholder": "Napríklad: začnite prvými dvoma úlohami",
+            "addHint": "Zadanie sa končí vo vybraný deň o 23:59 rumunského času. Úloha sa počíta ako vyriešená pri 100 bodoch.",
+            "add": "Zadať",
+            "chooseSet": "Vyberte sadu úloh.",
+            "dueInFuture": "Vyberte termín v budúcnosti.",
+            "conflict": "Táto sada je už triede zadaná alebo trieda už má 40 zadaní, čo je maximum.",
+            "invalid": "Zadanie sa nepodarilo uložiť. Skontrolujte sadu a termín, ktorý môže byť najviac o rok.",
+            "error": "Zadanie sa nepodarilo uložiť. Skúste to znova.",
+            "noSets": "Momentálne nie sú k dispozícii žiadne verejné sady úloh.",
+            "allAssigned": "Všetky sady úloh sú už tejto triede zadané.",
+            "ownProgress": "Vyriešené {solved} z {total} úloh",
+            "openSet": "Otvoriť sadu",
+            "status": {
+                "DONE_ON_TIME": "Dokončené načas",
+                "DONE_LATE": "Dokončené po termíne",
+                "IN_PROGRESS": "Prebieha",
+                "NOT_STARTED": "Nezačaté",
+                "OVERDUE": "Po termíne"
+            }
+        },
+        "leaderboard": {
+            "title": "Rebríček triedy",
+            "description": "Body v sezóne {season} za verejné úlohy, iba medzi žiakmi tejto triedy.",
+            "caption": "Rebríček triedy za sezónu {season}",
+            "empty": "Rebríček sa zobrazí, keď sa pripoja prví žiaci.",
+            "rank": "Poradie",
+            "student": "Žiak",
+            "solved": "Vyriešené",
+            "points": "Body",
+            "you": "vy"
+        },
+        "settings": {
+            "title": "Nastavenia triedy",
+            "name": "Názov triedy",
+            "description": "Popis (voliteľné)",
+            "nameRequired": "Zadajte názov triedy.",
+            "saved": "Uložené.",
+            "error": "Zmeny sa nepodarilo uložiť. Skúste to znova.",
+            "deleteTitle": "Odstrániť triedu",
+            "deleteDescription": "Trieda zmizne aj so zoznamom žiakov a zadaniami. Účty žiakov, ich riešenia a body zostanú nezmenené.",
+            "delete": "Odstrániť triedu",
+            "deleteConfirmTitle": "Odstrániť triedu „{name}“?",
+            "deleteConfirmDescription": "Túto akciu nemožno vrátiť späť. Žiaci už triedu ani jej zadania neuvidia.",
+            "deleteError": "Triedu sa nepodarilo odstrániť. Skúste to znova."
+        },
+        "privacy": {
+            "title": "Čo vidí váš učiteľ",
+            "student": "{teacher} vidí vaše meno a používateľské meno, kedy ste boli aktívni a koľko riešení ste odoslali, verejné úlohy, ktoré ste vyriešili, vaše body v sezóne, váš pokrok na Ceste ONIA a vaše zadania. Nevidí vašu e-mailovú adresu, kód vašich riešení ani nič z prebiehajúcich kôl. Triedu môžete kedykoľvek opustiť."
+        },
+        "leave": {
+            "button": "Opustiť triedu",
+            "title": "Opustiť triedu „{name}“?",
+            "description": "Učiteľ už neuvidí váš pokrok a zadania triedy zmiznú z vášho zoznamu. Vaše riešenia a body zostanú nezmenené. Vrátiť sa môžete pomocou odkazu na pripojenie.",
+            "error": "Nepodarilo sa vás odstrániť z triedy. Skúste to znova."
+        },
+        "join": {
+            "eyebrow": "Triedy",
+            "title": "Pripojiť sa k triede",
+            "description": "Učiteľ vám poslal odkaz. Nižšie vidíte triedu a to, čo bude učiteľ môcť sledovať; potom sa rozhodnete, či sa pripojíte.",
+            "loading": "Kontroluje sa odkaz…",
+            "invitedTo": "Ste pozvaní do triedy",
+            "teacher": "Učiteľ: {name}",
+            "students": "{count, plural, one {# žiak} few {# žiaci} many {# žiaka} other {# žiakov}}",
+            "sees": {
+                "title": "Váš učiteľ uvidí",
+                "name": "vaše meno a používateľské meno",
+                "activity": "kedy ste boli naposledy aktívni a koľko riešení ste odoslali za posledných 7 a 30 dní",
+                "solved": "koľko verejných úloh ste vyriešili a vaše body v sezóne",
+                "path": "kde sa nachádzate na Ceste ONIA",
+                "assignments": "čo ste vyriešili zo zadaní triedy a či to bolo načas"
+            },
+            "hidden": {
+                "title": "Váš učiteľ neuvidí",
+                "email": "vašu e-mailovú adresu",
+                "code": "kód a súbory vašich riešení",
+                "rounds": "nič z prebiehajúcich kôl ani súkromných súťaží"
+            },
+            "join": "Pripojiť sa k triede",
+            "notNow": "Teraz nie",
+            "leaveAnytime": "Triedu môžete kedykoľvek opustiť na jej stránke.",
+            "signInPrompt": "Ak sa chcete pripojiť k triede, prihláste sa. Odkaz na tejto karte zostáva platný.",
+            "signIn": "Prihlásiť sa",
+            "alreadyMember": "V tejto triede už ste.",
+            "openClass": "Otvoriť triedu",
+            "ownClass": "Toto je vaša vlastná trieda: pošlite odkaz svojim žiakom.",
+            "openDashboard": "Otvoriť prehľad triedy",
+            "full": "Trieda je plná: už má 150 žiakov. Povedzte to svojmu učiteľovi.",
+            "profileNeeded": "Najprv doplňte svoj profil na platforme a potom znova otvorte odkaz.",
+            "error": "Nepodarilo sa vás pridať do triedy. Skúste to znova.",
+            "toMyClasses": "Moje triedy",
+            "missing": {
+                "title": "Chýba odkaz na pripojenie",
+                "description": "Otvorte odkaz presne tak, ako vám ho poslal učiteľ. Ak ste ho kopírovali ručne, skontrolujte, či je úplný."
+            },
+            "invalid": {
+                "title": "Tento odkaz už nie je platný",
+                "description": "Váš učiteľ tento odkaz zrušil alebo nahradil. Požiadajte ho o nový."
+            },
+            "failed": {
+                "title": "Odkaz sa nepodarilo overiť",
+                "description": "Skontrolujte pripojenie na internet a znova otvorte odkaz."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Teória",
+        "title": "Tréner teórie",
+        "description": "Krátke otázky k témam, ktoré sylabus IOAI vyžaduje z teórie, každá s vysvetlením. Päť denne stačí na to, aby ste ich mali stále v pamäti.",
+        "backToTrainer": "Tréner teórie",
+        "backHome": "Domovská stránka",
+        "topicsTitle": "Sylabus IOAI podľa tém",
+        "topicsDescription": "Ako ste na tom v jednotlivých témach podľa vašej poslednej odpovede na každú otázku.",
+        "syllabus": "Oficiálny sylabus IOAI (PDF)",
+        "syllabusIntro": "Otázky sledujú témy, ktoré sú v sylabe Medzinárodnej olympiády v umelej inteligencii označené ako „Theory“ (teória) alebo „Both“ (oboje).",
+        "opensInNewTab": "(otvorí sa na novej karte)",
+        "answeredOf": "{answered} z {total} otázok",
+        "correctOf": "Správne: {correct} z {answered}",
+        "notAnswered": "Zatiaľ nič",
+        "points": "{count, plural, one {# bod} few {# body} many {# bodu} other {# bodov}}",
+        "signedOut": {
+            "title": "Prihláste sa a precvičujte",
+            "description": "Platforma si pamätá vaše odpovede, vracia vám chyby na zopakovanie a počíta vaše dni po sebe.",
+            "signIn": "Prihlásiť sa"
+        },
+        "how": {
+            "title": "Ako to funguje",
+            "daily": {
+                "title": "Denný kvíz",
+                "description": "Päť nových otázok každý deň z rôznych častí sylabu. Po každej odpovedi uvidíte vysvetlenie."
+            },
+            "review": {
+                "title": "Vaše chyby",
+                "description": "Otázky, na ktoré ste odpovedali nesprávne, sa vracajú, kým na ne neodpoviete správne, takže opakujete presne to, čo ešte neviete."
+            },
+            "simulation": {
+                "title": "Simulácia",
+                "description": "15 otázok za 45 minút zo všetkých piatich častí. Správne odpovede sa zobrazia na konci, ako pri skutočnom teste."
+            }
+        },
+        "soon": {
+            "title": "Tréner teórie sa čoskoro otvorí",
+            "description": "Tím ONIA práve kontroluje otázky. Vráťte sa o pár dní."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klasické strojové učenie",
+            "NEURAL_NETWORKS": "Neurónové siete a hlboké učenie",
+            "COMPUTER_VISION": "Počítačové videnie",
+            "NLP_AUDIO": "Spracovanie jazyka a zvuku",
+            "REINFORCEMENT_LEARNING": "Učenie posilňovaním"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Lineárna regresia",
+            "LOGISTIC_REGRESSION": "Logistická regresia",
+            "REGULARIZATION": "Regularizácia L1 a L2",
+            "KNN": "K-NN (k najbližších susedov)",
+            "DECISION_TREES": "Rozhodovacie stromy",
+            "SVM": "SVM (metóda podporných vektorov)",
+            "KMEANS": "K-Means (k-priemerov)",
+            "PCA": "PCA (analýza hlavných komponentov)",
+            "EVALUATION_METRICS": "Metriky hodnotenia",
+            "UNDERFITTING_OVERFITTING": "Podučenie a preučenie",
+            "CONFUSION_MATRIX_ROC": "Matica zámen a krivka ROC",
+            "PERCEPTRON": "Perceptrón",
+            "GRADIENT_DESCENT": "Gradientný zostup",
+            "BACKPROPAGATION": "Spätné šírenie chyby",
+            "ACTIVATION_FUNCTIONS": "Aktivačné funkcie",
+            "LOSS_FUNCTIONS": "Stratové funkcie",
+            "MLP": "MLP (viacvrstvový perceptrón)",
+            "EMBEDDINGS": "Vektorové reprezentácie (embeddingy)",
+            "POOLING": "Združovanie (pooling)",
+            "ATTENTION": "Mechanizmus pozornosti",
+            "TRANSFORMERS": "Transformery",
+            "SGD_MINIBATCH": "SGD a minidávky",
+            "CONVOLUTIONAL_LAYERS": "Konvolučné vrstvy",
+            "PRETRAINED_TEXT_ENCODERS": "Predtrénované textové enkodéry",
+            "LANGUAGE_MODELING": "Modelovanie jazyka",
+            "AGENT_ENVIRONMENT_LOOP": "Slučka agent–prostredie",
+            "POLICIES_RETURNS_DISCOUNT": "Stratégie, výnosy a diskontovanie",
+            "VALUE_FUNCTIONS": "Hodnotové funkcie V a Q"
+        },
+        "kinds": {
+            "DAILY": "Denný kvíz",
+            "REVIEW": "Opakovanie chýb",
+            "SIMULATION": "Simulácia z teórie"
+        },
+        "daily": {
+            "eyebrow": "Denný kvíz",
+            "title": "Otázky na dnes: {total}",
+            "resumeTitle": "Odpovedali ste na {answered} z {total}",
+            "doneTitle": "Na dnes hotovo: správne {correct} z {total}",
+            "description": "Trvá to asi päť minút. Po každej odpovedi uvidíte vysvetlenie.",
+            "doneDescription": "Zajtra na vás čaká ďalších päť otázok. Dovtedy si môžete prejsť svoje chyby.",
+            "start": "Spustiť kvíz",
+            "resume": "Pokračovať v kvíze",
+            "review": "Zobraziť dnešné odpovede"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Zatiaľ žiadne dni po sebe} one {Jeden deň po sebe} few {# dni po sebe} many {# dňa po sebe} other {# dní po sebe}}",
+            "keep": "Urobte dnešný kvíz, aby ste neprišli o sériu.",
+            "longest": "Vaša najdlhšia séria: {count, plural, one {jeden deň} few {# dni} many {# dňa} other {# dní}}.",
+            "best": "Toto je vaša najdlhšia séria.",
+            "none": "Vaša séria sa začne prvým dokončeným kvízom."
+        },
+        "mistakes": {
+            "title": "Vaše chyby",
+            "description": "{count, plural, one {Jedna otázka, na ktorú ste naposledy odpovedali nesprávne.} few {# otázky, na ktoré ste naposledy odpovedali nesprávne.} many {# otázky, na ktoré ste naposledy odpovedali nesprávne.} other {# otázok, na ktoré ste naposledy odpovedali nesprávne.}} Prechádzate ich po piatich.",
+            "none": "Žiadne chyby na zopakovanie. Otázky, na ktoré odpoviete nesprávne, sa zobrazia tu.",
+            "start": "Prejsť si chyby"
+        },
+        "simulation": {
+            "title": "Simulácia z teórie",
+            "description": "Počet otázok: {questions}, čas: {minutes} min, zo všetkých častí sylabu. Správne odpovede sa zobrazia na konci.",
+            "unavailable": "Simulácie sa otvoria, keď bude zverejnených aspoň {questions} otázok.",
+            "start": "Spustiť simuláciu",
+            "resume": "Pokračovať v simulácii",
+            "recent": "Posledné simulácie",
+            "score": "{score} z {max} bodov",
+            "timeLeft": "Zostávajúci čas",
+            "answered": "Zodpovedané: {answered}/{total}",
+            "handIn": "Odovzdať",
+            "handInTitle": "Odovzdať test?",
+            "handInDescription": "Odpovedali ste na všetky otázky. Po odovzdaní už odpovede nemôžete zmeniť.",
+            "handInUnanswered": "{count, plural, one {Jedna otázka nemá odpoveď} few {# otázky nemajú odpoveď} many {# otázky nemá odpoveď} other {# otázok nemá odpoveď}}. Po odovzdaní už odpovede nemôžete zmeniť.",
+            "navigator": "Otázky simulácie",
+            "questionAnswered": "Otázka {number}, zodpovedaná",
+            "questionOpen": "Otázka {number}, nezodpovedaná",
+            "previous": "Späť",
+            "next": "Ďalej",
+            "saving": "Ukladá sa…",
+            "saved": "Odpoveď uložená. Môžete ju zmeniť až do odovzdania.",
+            "minutesLeft": "{minutes, plural, one {Zostáva jedna minúta} few {Zostávajú # minúty} many {Zostáva # minúty} other {Zostáva # minút}}.",
+            "rules": "Odpovede sa ukladajú hneď pri výbere a môžete ich meniť až do odovzdania. Čas plynie, aj keď stránku zatvoríte, a na konci sa test odovzdá automaticky."
+        },
+        "player": {
+            "progress": "Otázky v tomto cvičení",
+            "questionOf": "Otázka {number} z {total}",
+            "step": {
+                "current": "Otázka {number}, prebieha",
+                "upcoming": "Otázka {number}, nasleduje",
+                "correct": "Otázka {number}, správna odpoveď",
+                "wrong": "Otázka {number}, nesprávna odpoveď"
+            },
+            "pick": "Vyberte možnosť.",
+            "final": "Po kontrole už odpoveď nemožno zmeniť.",
+            "check": "Skontrolovať",
+            "correct": "Správne!",
+            "wrong": "Nesprávne. Správna odpoveď je možnosť {letter}.",
+            "next": "Ďalšia otázka",
+            "seeResults": "Zobraziť výsledok"
+        },
+        "question": {
+            "optionLetter": "Možnosť {letter}:",
+            "explanation": "Vysvetlenie",
+            "correctAnswer": "Správna odpoveď",
+            "yourAnswerCorrect": "Vaša odpoveď, správna",
+            "yourAnswerWrong": "Vaša odpoveď, nesprávna"
+        },
+        "results": {
+            "title": "Správne: {correct} z {total}",
+            "points": "{score} z {max} bodov",
+            "time": "{minutes, plural, one {odovzdané po jednej minúte} few {odovzdané po # minútach} many {odovzdané po # minúty} other {odovzdané po # minútach}}",
+            "perfect": "Žiadna nesprávna odpoveď. Výborne!",
+            "mistakesHint": "Otázky, na ktoré ste odpovedali nesprávne, sú teraz v časti „Vaše chyby“: môžete si ich prejsť v trénerovi.",
+            "reviewHint": "Otázky, na ktoré ste znova odpovedali nesprávne, zostávajú v časti „Vaše chyby“.",
+            "skippedHint": "Otázky bez odpovede sa do časti „Vaše chyby“ nedostanú. Môžete sa s nimi znova stretnúť v denných kvízoch a ďalších simuláciách.",
+            "back": "Späť k trénerovi",
+            "reviewTitle": "Otázky jedna po druhej",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Správna odpoveď",
+                "wrong": "Nesprávna odpoveď",
+                "skipped": "Bez odpovede"
+            }
+        },
+        "errors": {
+            "load": "Tréner teórie sa nepodarilo načítať.",
+            "session": "Toto cvičenie sa nepodarilo načítať.",
+            "start": "Cvičenie sa nepodarilo spustiť. Skúste to znova.",
+            "notEnough": "Momentálne na to nie je zverejnených dosť otázok.",
+            "answer": "Odpoveď sa nepodarilo uložiť. Skontrolujte pripojenie na internet a skúste to znova.",
+            "finish": "Test sa nepodarilo odovzdať. Skúste to znova.",
+            "closed": "Tréner teórie je zatvorený, kým sa neskončí kolo prebiehajúce v súťažnom režime. Po skončení kola bude opäť dostupný."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Lekcie, ktoré ste dokončili v Academia AI. Vidíte ich iba vy. Neprinášajú XP a nezapočítavajú sa do rebríčkov.",
+        "unavailable": "Váš pokrok v Academia AI sa momentálne nedá načítať. Skúste to neskôr.",
+        "empty": "V Academia AI ste zatiaľ nedokončili žiadnu lekciu. Lekcie vysvetľujú myšlienky, na ktorých sú postavené tunajšie úlohy.",
+        "lessons": "Dokončené lekcie",
+        "coursesFinished": "Dokončené kurzy",
+        "lastLesson": "Posledná lekcia",
+        "courseProgress": "{done} z {total} lekcií",
+        "courseFinished": "{total, plural, one {jedna lekcia, kurz dokončený} few {# lekcie, kurz dokončený} many {# lekcie, kurz dokončený} other {# lekcií, kurz dokončený}}",
+        "titlesUnavailable": "Zoznam kurzov sa momentálne nedá načítať z Academia AI. Počet lekcií vyššie je aktuálny.",
+        "continue": "Pokračovať v Academia AI",
+        "start": "Začať v Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Posledný krok",
+        "title": "Dokončite svoj profil",
+        "description": "Vyberte si ľahko rozpoznateľné verejné meno. Budete ho používať v rebríčkoch, súťažiach a konverzáciách.",
+        "step": "Krok 01 / 01",
+        "panelTitle": "Vaša identita na platforme",
+        "panelDescription": "Vďaka jasnému menu sa dá váš pokrok ľahko sledovať a váš profil ľahko zdieľať.",
+        "benefitOne": "Zapamätateľná adresa profilu",
+        "benefitTwo": "Jedna identita vo všetkých súťažiach",
+        "fieldTitle": "Vyberte si verejné meno",
+        "fieldDescription": "Pred pokračovaním si ho môžete skontrolovať.",
+        "username": "Používateľské meno",
+        "placeholder": "jan-novak",
+        "hint": "3–20 znakov: malé písmená, číslice a spojovníky.",
+        "suggestion": "Odporúčaný variant",
+        "useSuggestion": "Použiť {username}",
+        "validation": "Vyberte si používateľské meno s dĺžkou 3–20 znakov, ktoré obsahuje iba malé písmená, číslice a spojovníky.",
+        "taken": "Toto používateľské meno sa už používa. Skúste iné.",
+        "saveError": "Profil sa nepodarilo potvrdiť. Skontrolujte pripojenie a skúste to znova.",
+        "submit": "Potvrdiť profil"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Zásady ochrany osobných údajov",
+            "description": "Ako zhromažďujeme, používame a chránime vaše údaje na platforme Národnej olympiády v umelej inteligencii.",
+            "eyebrow": "Vaše údaje"
+        },
+        "terms": {
+            "title": "Podmienky používania",
+            "description": "Jasné pravidlá, vďaka ktorým je platforma spravodlivá, bezpečná a užitočná pre celú komunitu.",
+            "eyebrow": "Pravidlá platformy"
+        },
+        "englishNotice": "Tento právny dokument je momentálne dostupný iba v angličtine. Ak potrebujete vysvetlenie alebo prístupnú kópiu, napíšte na <email>contact@olimpiada-ai.ro</email>."
     }
 }

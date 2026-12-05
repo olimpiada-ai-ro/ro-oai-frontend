@@ -7,17 +7,14 @@ import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-pag
 import { Skeleton } from '@/components/ui/skeleton';
 import { generateInstitutionsMetadata } from '@/lib/seo/page-metadata';
 import { getServerLocale } from '@/lib/i18n-server';
+import { withMessages } from '@/lib/page-messages';
 
 export async function generateMetadata() {
     const locale = await getServerLocale();
     return generateInstitutionsMetadata(locale);
 }
 
-export default async function InstitutionsPage({
-    params,
-}: {
-    params: Promise<{ locale: string }>;
-}) {
+async function InstitutionsPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations();
@@ -70,3 +67,5 @@ function InstitutionListSkeleton({ loadingLabel }: { loadingLabel: string }) {
         </div>
     );
 }
+
+export default withMessages(['accessibility', 'filters', 'rankings'], InstitutionsPage);

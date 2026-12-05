@@ -2387,8 +2387,10 @@ body:has(.platform-page-shell) {
 }
 
 .platform-page-shell .themed-html :where(ul, ol) {
-    padding-inline-start: 1.4rem;
+    /* The physical padding of the rule above is dropped first: declared after the logical
+       one it would win and leave lists with no indent, their markers outside the text. */
     padding-left: unset;
+    padding-inline-start: 1.4rem;
 }
 
 .platform-page-shell .themed-html :where(li)::marker {

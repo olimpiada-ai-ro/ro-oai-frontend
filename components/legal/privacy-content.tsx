@@ -1,6 +1,7 @@
 import { ShieldCheck } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 
-import { LegalDocumentShell } from './legal-document-shell';
+import { LegalDocumentShell, noticeEmail } from './legal-document-shell';
 import { Locale } from '@/lib/types';
 import { PrivacyRO } from './privacy-ro';
 import { PrivacyEN } from './privacy-en';
@@ -9,22 +10,21 @@ interface PrivacyContentProps {
     locale: Locale;
 }
 
-export default function PrivacyContent({ locale }: PrivacyContentProps) {
+export default async function PrivacyContent({ locale }: PrivacyContentProps) {
     const isRomanian = locale === 'ro';
     const isEnglish = locale === 'en';
+    const t = await getTranslations({ locale, namespace: 'legal' });
 
     return (
         <LegalDocumentShell
-            title={isRomanian ? 'Politica de confidențialitate' : 'Privacy policy'}
-            description={
-                isRomanian
-                    ? 'Cum colectăm, folosim și protejăm datele tale pe platforma Olimpiadei Naționale de Inteligență Artificială.'
-                    : 'How we collect, use, and protect your data across the National AI Olympiad platform.'
-            }
-            eyebrow={isRomanian ? 'Datele tale' : 'Your data'}
+            title={t('privacy.title')}
+            description={t('privacy.description')}
+            eyebrow={t('privacy.eyebrow')}
             icon={ShieldCheck}
             contentLanguage={isRomanian ? 'ro' : 'en'}
-            showEnglishNotice={!isRomanian && !isEnglish}
+            englishNotice={
+                isRomanian || isEnglish ? null : t.rich('englishNotice', { email: noticeEmail })
+            }
         >
             {isRomanian ? <PrivacyRO /> : <PrivacyEN />}
         </LegalDocumentShell>

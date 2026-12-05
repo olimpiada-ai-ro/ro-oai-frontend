@@ -169,7 +169,9 @@ export function AntiCheatInstallModal({
                                         'bg-muted/50 hover:bg-muted transition-colors',
                                         'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
                                     )}
-                                    aria-label={`Download for ${t(`downloadSection.${link.platform}`)}`}
+                                    aria-label={t('downloadSection.downloadFor', {
+                                        platform: t(`downloadSection.${link.platform}`),
+                                    })}
                                 >
                                     {link.icon}
                                     <span className="font-medium">

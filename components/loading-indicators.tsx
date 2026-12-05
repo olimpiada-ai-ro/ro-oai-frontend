@@ -1,4 +1,5 @@
 import { Loader2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 
 /**
@@ -6,12 +7,14 @@ import { cn } from '@/lib/utils';
  * Full-page centered loading spinner with optional message
  */
 export function PageLoadingIndicator({
-    message = 'Se încarcă...',
+    message,
     className,
 }: {
     message?: string;
     className?: string;
 }) {
+    const t = useTranslations('common');
+    message ??= t('loading');
     return (
         <div
             className={cn(
@@ -59,11 +62,13 @@ export function InlineLoadingIndicator({
  * Loading indicator for bottom of lists with infinite scroll
  */
 export function InfiniteScrollLoadingIndicator({ className }: { className?: string }) {
+    const t = useTranslations('common');
+
     return (
         <div className={cn('flex justify-center py-8', className)}>
             <div className="flex flex-col items-center gap-3">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                <p className="text-sm text-muted-foreground">Se încarcă mai multe...</p>
+                <p className="text-sm text-muted-foreground">{t('loadingMoreItems')}</p>
             </div>
         </div>
     );

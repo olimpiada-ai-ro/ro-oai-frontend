@@ -49,6 +49,27 @@ describe('protected route parsing', () => {
         expect(isCompetitionRestrictedRoute(context.routePath)).toBe(true);
     });
 
+    it.each(['/problem-sets', '/problem-sets/primele-10'])(
+        'restricts the practice route %s during competition mode',
+        (routePath) => {
+            expect(isCompetitionRestrictedRoute(routePath)).toBe(true);
+        },
+    );
+
+    it.each(['/articles', '/articles/cum-citesc-un-csv'])(
+        'restricts %s, where the tutorials and editorials are (Q-07)',
+        (routePath) => {
+            expect(isCompetitionRestrictedRoute(routePath)).toBe(true);
+        },
+    );
+
+    it.each(['/competitions', '/competitions/17', '/problems/203', '/writing', '/articles-2026'])(
+        'leaves %s open for a restricted participant',
+        (routePath) => {
+            expect(isCompetitionRestrictedRoute(routePath)).toBe(false);
+        },
+    );
+
     it('does not mistake a query value for the profile confirmation route', () => {
         const { routePath } = getProtectedRouteContext(
             'https://platform.example/en/profile/alex?next=/profile/confirm',

@@ -15,6 +15,7 @@ import {
 import { getServerLocale } from '@/lib/i18n-server';
 import { generateCompetitionsListMetadata } from '@/lib/seo/page-metadata';
 import { Link } from '@/i18n/routing';
+import { withMessages } from '@/lib/page-messages';
 
 const ScrollReveal = dynamic(
     () => import('@/components/scroll-reveal').then((mod) => ({ default: mod.ScrollReveal })),
@@ -62,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-export default async function CompetitionsPage({ searchParams }: PageProps) {
+async function CompetitionsPage({ searchParams }: PageProps) {
     const [t, tHosting] = await Promise.all([
         getTranslations('competitions.list'),
         getTranslations('competitionHosting.publicCta'),
@@ -158,3 +159,8 @@ export default async function CompetitionsPage({ searchParams }: PageProps) {
         </PageTransition>
     );
 }
+
+export default withMessages(
+    ['accessibility', 'competitionMode', 'competitions', 'pagination'],
+    CompetitionsPage,
+);

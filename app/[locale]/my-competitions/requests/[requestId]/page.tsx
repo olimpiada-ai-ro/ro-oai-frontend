@@ -10,6 +10,7 @@ import {
     getMyCompetitionHostingRequest,
 } from '@/lib/competition-hosting';
 import type { Locale } from '@/lib/types';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string; requestId: string }>;
@@ -24,7 +25,7 @@ function parsePage(value: string | string[] | undefined): number {
     return Number.isSafeInteger(parsed) && parsed > 0 ? Math.min(parsed, 100_000) : 1;
 }
 
-export default async function CompetitionHostingRequestPage({ params, searchParams }: Props) {
+async function CompetitionHostingRequestPage({ params, searchParams }: Props) {
     const [{ locale: localeParam, requestId }, query] = await Promise.all([params, searchParams]);
     const locale = localeParam as Locale;
     const problemPage = parsePage(query.problemPage);
@@ -60,3 +61,5 @@ export default async function CompetitionHostingRequestPage({ params, searchPara
         throw error;
     }
 }
+
+export default withMessages(['competitionHosting'], CompetitionHostingRequestPage);

@@ -6,10 +6,14 @@ import { AlertTriangle, Home, Mail, RefreshCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/routing';
-import { consentManager } from '@/lib/analytics';
-import { AnalyticsEvents, sanitizeEventProperties } from '@/lib/analytics/events';
-import { useGTMTracker } from '@/hooks/use-gtm-tracker';
+import dynamic from 'next/dynamic';
 import { PlatformPageShell } from '@/components/platform-page-shell';
+
+// Loaded only when this page is shown; every page preloads it (Q-11).
+const ErrorPageTracker = dynamic(
+    () => import('@/components/error-page-tracker').then((m) => m.ErrorPageTracker),
+    { ssr: false },
+);
 
 const primaryActionClassName =
     'inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm border border-[var(--platform-violet)] bg-[var(--platform-violet)] px-4 py-2.5 text-sm font-bold text-white shadow-[4px_4px_0_var(--platform-citron)] transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none active:translate-y-px sm:w-auto dark:text-[var(--platform-on-accent)]';
@@ -25,7 +29,6 @@ export default function Error({
     reset: () => void;
 }) {
     const t = useTranslations('errors.serverError');
-    const { trackEvent } = useGTMTracker();
 
     useEffect(() => {
         Sentry.captureException(error);
@@ -35,28 +38,11 @@ export default function Error({
         if (process.env.NODE_ENV === 'development') {
             console.error('[Error Page]', error);
         }
-
-        if (consentManager.hasConsent('analytics')) {
-            try {
-                const errorData = {
-                    event: AnalyticsEvents.ERROR_OCCURRED,
-                    category: 'error',
-                    errorType: error.name || 'RuntimeError',
-                    errorMessage: error.message || 'Unknown error',
-                    errorStack: error.stack?.substring(0, 500),
-                    errorDigest: error.digest,
-                    severity: 'critical',
-                };
-
-                trackEvent(sanitizeEventProperties(errorData));
-            } catch (trackingError) {
-                console.error('[Error Page] Failed to track error:', trackingError);
-            }
-        }
-    }, [error, trackEvent]);
+    }, [error]);
 
     return (
         <PlatformPageShell contentClassName="flex min-h-[calc(100dvh-9rem)] items-center">
+            <ErrorPageTracker error={error} />
             <section className="grid w-full items-center gap-10 py-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
                 <div className="min-w-0">
                     <p className="platform-page-eyebrow">

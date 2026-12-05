@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { AlertCircle, ArrowRight, Building2, Clock, RefreshCw, Search } from 'lucide-react';
@@ -52,7 +52,7 @@ export function InstitutionSelectionStep({
     // Show loading state while fetching membership requests
     if (isLoading) {
         return (
-            <motion.div
+            <m.div
                 initial={shouldReduceMotion ? undefined : 'hidden'}
                 animate={shouldReduceMotion ? undefined : 'visible'}
                 exit={shouldReduceMotion ? undefined : 'exit'}
@@ -73,13 +73,13 @@ export function InstitutionSelectionStep({
                         </div>
                     </CardContent>
                 </Card>
-            </motion.div>
+            </m.div>
         );
     }
 
     if (error) {
         return (
-            <motion.div
+            <m.div
                 initial={shouldReduceMotion ? undefined : 'hidden'}
                 animate={shouldReduceMotion ? undefined : 'visible'}
                 exit={shouldReduceMotion ? undefined : 'exit'}
@@ -115,14 +115,14 @@ export function InstitutionSelectionStep({
                         ) : null}
                     </CardContent>
                 </Card>
-            </motion.div>
+            </m.div>
         );
     }
 
     // State 1: User has an approved institution - show completion message or search
     if (currentInstitution) {
         return (
-            <motion.div
+            <m.div
                 initial={shouldReduceMotion ? undefined : 'hidden'}
                 animate={shouldReduceMotion ? undefined : 'visible'}
                 exit={shouldReduceMotion ? undefined : 'exit'}
@@ -219,14 +219,14 @@ export function InstitutionSelectionStep({
                         )}
                     </CardContent>
                 </Card>
-            </motion.div>
+            </m.div>
         );
     }
 
     // State 2: User has a pending request
     if (pendingRequest) {
         return (
-            <motion.div
+            <m.div
                 initial={shouldReduceMotion ? undefined : 'hidden'}
                 animate={shouldReduceMotion ? undefined : 'visible'}
                 exit={shouldReduceMotion ? undefined : 'exit'}
@@ -286,13 +286,13 @@ export function InstitutionSelectionStep({
                         </div>
                     </CardContent>
                 </Card>
-            </motion.div>
+            </m.div>
         );
     }
 
     // State 3: User has no institution and no pending request
     return (
-        <motion.div
+        <m.div
             initial={shouldReduceMotion ? undefined : 'hidden'}
             animate={shouldReduceMotion ? undefined : 'visible'}
             exit={shouldReduceMotion ? undefined : 'exit'}
@@ -373,6 +373,6 @@ export function InstitutionSelectionStep({
                     )}
                 </CardContent>
             </Card>
-        </motion.div>
+        </m.div>
     );
 }

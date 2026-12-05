@@ -126,7 +126,7 @@ export function ConsentBanner({ onAccept, onDecline, onCustomize, className }: C
                             </span>
                             <div className="min-w-0">
                                 <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[oklch(0.43_0.235_291)] dark:text-[oklch(0.72_0.19_292)]">
-                                    MLCompete / Privacy
+                                    {t('eyebrow')}
                                 </p>
                                 <DialogTitle className="font-[family-name:var(--font-home-display)] text-xl font-bold leading-tight tracking-[-0.035em] sm:text-2xl">
                                     {t('title')}

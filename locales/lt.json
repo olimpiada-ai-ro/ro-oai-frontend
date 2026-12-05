@@ -1,9 +1,21 @@
 {
+    "publicEmailVerify": {
+        "title": "Kontaktinio adreso patvirtinimas",
+        "verifying": "Tvirtinamas adresas...",
+        "success": "Adresas patvirtintas. Dabar jis rodomas profilyje {username}.",
+        "successNoUser": "Adresas patvirtintas. Dabar jis rodomas profilyje.",
+        "expired": "Šios patvirtinimo nuorodos galiojimas baigėsi. Paskyros savininkas gali išsiųsti naują savo nustatymuose.",
+        "invalid": "Ši patvirtinimo nuoroda negalioja arba jau buvo panaudota.",
+        "missingToken": "Nuorodoje trūksta patvirtinimo kodo.",
+        "error": "Kažkas nepavyko. Bandykite vėliau.",
+        "goToSettings": "Eiti į nustatymus",
+        "goHome": "Eiti į pagrindinį puslapį"
+    },
     "seo": {
         "home": {
-            "title": "MLCompete - Mašininio mokymosi varžybų platforma",
-            "description": "Įvertinkite savo mašininio mokymosi modelius ir varžykitės su kitais įdomiuose iššūkiuose. Prisijunkite prie mūsų duomenų mokslininkų ir ML entuziastų bendruomenės.",
-            "keywords": "mašininis mokymasis, ML varžybos, duomenų mokslas, AI iššūkiai, modelio vertinimas"
+            "title": "Pasiruošimas ONIA 2027 | MLCompete, DI olimpiados platforma",
+            "description": "Ruoškitės Rumunijos nacionalinei dirbtinio intelekto olimpiadai (ONIA) spręsdami tikras mašininio mokymosi užduotis su automatiniu vertinimu. Nemokama.",
+            "keywords": "ONIA, DI olimpiada, Rumunijos olimpiada, pasiruošimas olimpiadai, mašininis mokymasis, ML užduotys, DI mokiniams"
         },
         "problems": {
             "title": "Užduotys - MLCompete",
@@ -20,6 +32,14 @@
         "achievements": {
             "title": "Pasiekimai - MLCompete",
             "description": "Uždirbkite pasiekimus spręsdami užduotis ir varžydamiesi. Parodykite savo pasiekimus ir sekite pažangą."
+        },
+        "path": {
+            "title": "ONIA kelias – pasiruošimas DI olimpiadai savaitė po savaitės",
+            "description": "Ruoškitės ONIA savaitiniais moduliais: Academia AI pamokos, varžybų užduotys ir ankstesnių turų simuliacijos. Jūsų pažanga išsaugoma."
+        },
+        "theory": {
+            "title": "DI teorijos treniruoklis – dienos testas | MLCompete",
+            "description": "Teorijos klausimai pagal IOAI programą: kasdienis penkių klausimų testas, klaidų kartojimas ir laiko ribojamos simuliacijos – visi su paaiškinimais."
         }
     },
     "common": {
@@ -45,8 +65,12 @@
         "you": "Jūs",
         "selected": "pasirinkta",
         "none": "nėra",
+        "latexCopied": "Formulė nukopijuota",
+        "clickToCopyFormula": "Spustelėkite, kad nukopijuotumėte formulę",
         "copyCode": "Kopijuoti kodą",
-        "codeCopied": "Kodas nukopijuotas"
+        "codeCopied": "Kodas nukopijuotas",
+        "skipToContent": "Pereiti prie pagrindinio turinio",
+        "loadingMoreItems": "Kraunama daugiau..."
     },
     "navigation": {
         "problems": "Užduotys",
@@ -54,16 +78,22 @@
         "institutions": "Institucijos",
         "counties": "Apskritys",
         "leaderboard": "Lyderių lentelė",
+        "articles": "Straipsniai",
+        "myWriting": "Mano straipsniai",
+        "myProblemProposals": "Mano užduočių pasiūlymai",
+        "myCompetitions": "Mano organizuojamos varžybos",
         "achievements": "Pasiekimai",
-        "roadmap": "Mokymosi kelias",
+        "roadmap": "ONIA kelias",
         "profile": "Profilis",
         "settings": "Nustatymai",
         "myQuestions": "Mano klausimai",
         "myRecentSubmissions": "Mano paskutiniai pateikimai",
         "logout": "Atsijungti",
         "login": "Prisijungti",
-        "articles": "Straipsniai",
-        "myWriting": "Mano straipsniai"
+        "learn": "Mokytis",
+        "createAccount": "Sukurti paskyrą",
+        "theory": "Teorija",
+        "myClasses": "Mano klasės"
     },
     "articles": {
         "metaTitle": "Straipsniai ir užduočių sprendimai - MLCompete",
@@ -87,7 +117,14 @@
             "eyebrow": "Naujausia iš bendruomenės",
             "title": "Mokykitės iš kitų mąstymo",
             "description": "Nauja vieta griežtiems paaiškinimams, daugkartinio naudojimo technikoms ir redakcijoms, dėl kurių sudėtingos problemos atrodo prieinamos.",
-            "viewAll": "Naršykite visus straipsnius"
+            "viewAll": "Naršykite visus straipsnius",
+            "emptyTitle": "Pirmasis naudingas paaiškinimas gali prasidėti nuo jūsų",
+            "emptyDescription": "Pasidalykite pasiteisinusia technika, išnagrinėkite sudėtingą užduotį arba aprašykite pamoką, kurią norėtumėte būti radę anksčiau.",
+            "contributeEyebrow": "Kuria bendruomenė",
+            "contributeTitle": "Radote naudingą metodą? Pasidalykite juo.",
+            "contributeDescription": "Paskelbkite bendrąjį ar redakcinį straipsnį arba paverskite stiprią mašininio mokymosi idėją išbaigtu iššūkiu kitiems dalyviams.",
+            "writeArticle": "Parašyti bendrąjį ar redakcinį straipsnį",
+            "reviewNote": "Straipsniai ir užduočių pasiūlymai skelbiami tik po peržiūros."
         },
         "pagination": {
             "label": "Straipsnių puslapiai",
@@ -104,12 +141,75 @@
             "description": "Straipsniai laikinai nepasiekiami. Po akimirkos bandykite dar kartą.",
             "retry": "Bandykite dar kartą"
         },
+        "editorialOpportunities": {
+            "eyebrow": "Jūsų sukurtoms užduotims",
+            "title": "Paverskite savo užduotis ilgalaikiais paaiškinimais",
+            "description": "Sužinokite, kurioms jūsų paskelbtoms užduotims dar reikia redakcinio straipsnio, ir peržiūrėkite bendruomenei jau pateiktus paaiškinimus.",
+            "total": "{count, plural, one {# paskelbta užduotis} few {# paskelbtos užduotys} many {# paskelbtos užduoties} other {# paskelbtų užduočių}}",
+            "loading": "Kraunamos jūsų paskelbtos užduotys",
+            "without": {
+                "title": "Laukia redakcinio straipsnio",
+                "description": "Šios užduotys dar neturi paskelbto redakcinio straipsnio.",
+                "count": "{count, plural, one {# užduotis be redakcinio straipsnio} few {# užduotys be redakcinio straipsnio} many {# užduoties be redakcinio straipsnio} other {# užduočių be redakcinio straipsnio}}",
+                "empty": "Visos jums priskirtos paskelbtos užduotys jau turi redakcinį straipsnį."
+            },
+            "with": {
+                "title": "Redakcinis straipsnis paskelbtas",
+                "description": "Jūsų užduotys, kurios jau turi bent vieną paskelbtą redakcinį straipsnį.",
+                "count": "{count, plural, one {# užduotis su redakciniu straipsniu} few {# užduotys su redakciniu straipsniu} many {# užduoties su redakciniu straipsniu} other {# užduočių su redakciniu straipsniu}}",
+                "empty": "Čia bus rodomas jūsų pirmasis paskelbtas redakcinis straipsnis."
+            },
+            "writeEditorial": "Parašyti redakcinį straipsnį",
+            "writeFor": "Parašyti redakcinį straipsnį užduočiai {title}",
+            "openProblem": "Atidaryti užduotį {title}",
+            "showAll": "Rodyti visas ({count})",
+            "showLess": "Rodyti mažiau",
+            "empty": {
+                "title": "Jums dar nepriskirta nė viena paskelbta užduotis",
+                "description": "Kai paskelbtoje užduotyje jūsų platformos paskyra bus nurodyta kaip autorius, užduotis automatiškai atsiras čia."
+            },
+            "error": {
+                "title": "Nepavyko įkelti jūsų užduočių",
+                "description": "Ši asmeninė skiltis laikinai nepasiekiama. Straipsnių biblioteka vis tiek pasiekiama žemiau.",
+                "retry": "Bandyti dar kartą"
+            }
+        },
         "detail": {
             "errorTitle": "Šio straipsnio įkelti nepavyko",
             "errorDescription": "Straipsnis laikinai nepasiekiamas. Bandykite dar kartą.",
             "backToArticles": "Visi straipsniai",
             "relatedProblem": "Pritaikykite tai praktiškai",
-            "viewProblem": "Atidarykite problemą"
+            "problemAuthor": "Užduoties autorius",
+            "problemAuthors": "Užduotį sukūrė {names}",
+            "viewProblem": "Atidaryti užduotį",
+            "solution": {
+                "eyebrow": "Įvertintas autoriaus pateikimas",
+                "sharedWithConsent": "Paskelbta autoriaus sutikimu",
+                "title": "Sprendimo šaltinio kodas",
+                "submission": "Pateikimas #{id}",
+                "score": "Rezultatas: {value}",
+                "metric": "Metrika: {value}",
+                "fileFallback": "Šaltinio failas",
+                "viewSource": "Rodyti kodą",
+                "hideSource": "Slėpti kodą",
+                "download": "Atsisiųsti",
+                "downloadOnly": "Šio failo negalima saugiai peržiūrėti naršyklėje. Originalą vis tiek galite atsisiųsti.",
+                "previewTitle": "Kodo peržiūra",
+                "copy": "Kopijuoti kodą",
+                "copied": "Nukopijuota",
+                "loading": "Kraunamas šaltinio kodas...",
+                "previewUnavailableTitle": "Peržiūra nepasiekiama",
+                "errors": {
+                    "binary": "Šis failas nėra paprastas UTF-8 tekstas. Atsisiųskite originalą ir peržiūrėkite jį savo kompiuteryje.",
+                    "tooLarge": "Šis failas viršija 512 KB peržiūros ribą. Atsisiųskite originalą ir peržiūrėkite jį savo kompiuteryje.",
+                    "unavailable": "Šiuo metu nepavyko įkelti šaltinio kodo. Originalą galbūt vis tiek galima atsisiųsti."
+                },
+                "notebook": {
+                    "codeCell": "Kodo langelis {number}",
+                    "markdownCell": "Markdown langelis {number}",
+                    "emptyCell": "Tuščias langelis"
+                }
+            }
         },
         "breadcrumbs": {
             "home": "Pagrindinis puslapis"
@@ -117,8 +217,8 @@
         "profile": {
             "eyebrow": "Paskelbtas darbas",
             "title": "Šio bendraautorio straipsniai",
-            "viewAll": "Peržiūrėkite visus šio bendraautorio straipsnius",
             "count": "{count, plural, one {# straipsnis} few {# straipsniai} other {# straipsnių}}",
+            "viewAll": "Peržiūrėkite visus šio bendraautorio straipsnius",
             "listLabel": "Paskelbti straipsniai",
             "writeArticle": "Parašyti straipsnį",
             "startWriting": "Pradėti rašyti",
@@ -194,6 +294,12 @@
             "description": "Bendraautorio darbo sritis laikinai nepasiekiama. Bandykite dar kartą.",
             "retry": "Bandykite dar kartą"
         },
+        "editorialPreselection": {
+            "title": "Šiuo metu šiai užduočiai negalima rašyti redakcinio straipsnio",
+            "description": "Galbūt ji nebėra vieša arba nepavyko įkelti jos duomenų. Neatidarėme bendrojo straipsnio formos, kad nepradėtumėte netinkamo tipo juodraščio.",
+            "retry": "Bandyti įkelti dar kartą",
+            "back": "Grįžti į straipsnius"
+        },
         "editor": {
             "back": "Grįžti į mano rašymą",
             "editEyebrow": "Straipsnio redagavimas",
@@ -234,6 +340,10 @@
             "kind": {
                 "label": "Straipsnio tipas"
             },
+            "language": {
+                "label": "Straipsnio kalba",
+                "help": "Pasirinkite pavadinimo ir straipsnio teksto kalbą. Paskelbus straipsnį, kalba tampa jo tapatybės paieškos sistemose dalimi."
+            },
             "problem": {
                 "label": "Problema",
                 "placeholder": "Pasirinkite problemą",
@@ -241,8 +351,39 @@
                 "searchLabel": "Paieškos problemos",
                 "searching": "Ieškoma problemų...",
                 "searchError": "Nepavyko įkelti problemų. Bandykite dar kartą.",
+                "retry": "Bandyti dar kartą",
                 "noResults": "Atitinkamų problemų nerasta.",
+                "yourProblems": "Jūsų užduotys",
+                "otherProblems": "Kitos užduotys",
+                "authoredByYou": "Jūs esate autorius",
+                "authorNames": "Autoriai: {names}",
                 "help": "Paskelbus sprendimas bus susietas su šia užduotimi. Vėliau šio susiejimo pakeisti negalima."
+            },
+            "solution": {
+                "title": "Pasidalyti pateiktu sprendimu (neprivaloma)",
+                "description": "Pasirinkite vieną iš savo įvertintų šios užduoties pateikimų. Jei straipsnis bus patvirtintas, skaitytojai galės peržiūrėti ir atsisiųsti jo šaltinio failą.",
+                "remove": "Pašalinti sprendimą",
+                "loading": "Kraunami jūsų įvertinti pateikimai...",
+                "error": "Nepavyko įkelti jūsų pateikimų. Juodraštis saugus; bandykite dar kartą, kai būsite pasiruošę.",
+                "retry": "Bandyti dar kartą",
+                "emptyTitle": "Nėra įvertinto šaltinio failo, kuriuo būtų galima pasidalyti",
+                "emptyDescription": "Pateikite šios užduoties sprendimą su šaltinio failu, palaukite, kol jis bus įvertintas, ir grįžkite jo prisegti. Redakcinį straipsnį galite paskelbti ir be jo.",
+                "listLabel": "Įvertinti pateikimai, kuriais galima pasidalyti",
+                "submission": "Pateikimas #{id}",
+                "recommended": "Geriausias rezultatas",
+                "evaluated": "Įvertinta",
+                "statuses": {
+                    "PROCESSING": "Apdorojama",
+                    "EVALUATED": "Įvertinta",
+                    "ERROR": "Vertinimo klaida"
+                },
+                "score": "Rezultatas: {value}",
+                "metric": "Metrika: {value}",
+                "sourceUnavailable": "Nėra šaltinio failo",
+                "notEvaluated": "Dar neįvertinta",
+                "consent": "Sutinku, kad būtų paskelbtas pateikimas #{id}, įskaitant jo šaltinio kodą, įvertintą rezultatą ir metriką, pateikimo datą ir ID. Bet kas galės matyti šiuos duomenis ir kartu su šiuo straipsniu atsisiųsti šaltinio kodą.",
+                "consentHelp": "Šie duomenys tampa vieši tik tada, kai redakcinė komanda patvirtina šią versiją. Vien pasirinkus pateikimą sutikimas automatiškai nesuteikiamas.",
+                "consentOwnerOnly": "Sutikimą gali pakeisti tik pateikimo savininkas, kol sprendimu galima dalytis. Kiti straipsnio redaktoriai gali priedą palikti arba pašalinti."
             },
             "slug": {
                 "label": "Interneto adresas",
@@ -252,19 +393,39 @@
             "markdown": {
                 "label": "Straipsnio turinys",
                 "placeholder": "Pradėkite nuo pagrindinės idėjos, tada žingsnis po žingsnio kurkite paaiškinimą...",
-                "help": "Palaikomi Markdown, kodo blokai, nuorodos, sąrašai ir LaTeX formulės. Platforma sugeneruoja ir saugiai išvalo peržiūrą."
+                "help": "Rašykite vizualiai arba, norėdami tiksliau valdyti tekstą, pereikite prie Markdown. Palaikomi kodo blokai, nuorodos, lentelės, paveikslėliai, sąrašai ir LaTeX formulės."
             }
+        },
+        "images": {
+            "help": "PNG arba JPEG, kiekvienas ne didesnis nei {size} MB; didžiausias paveikslėlių skaičius redaguojamoje versijoje – {count}. Paveikslėliai, saugomi tik paskelbtai versijai, į šį limitą neįskaičiuojami.",
+            "quota": "Paveikslėliai: {used}/{total}",
+            "uploading": "Įkeliama: {count}...",
+            "listLabel": "Į šį straipsnį įkelti paveikslėliai",
+            "item": "Paveikslėlis {number}",
+            "publishedOnly": "Paskelbta versija",
+            "publishedOnlyHelp": "Šis paveikslėlis saugomas šiuo metu paskelbtam straipsniui ir neužima redaguojamos versijos paveikslėlių vietos.",
+            "delete": "Ištrinti paveikslėlį {number}",
+            "saveFirst": "Pridėkite pavadinimą, kad prieš įkeliant paveikslėlį juodraštį būtų galima išsaugoti.",
+            "sizeError": "Šis paveikslėlis didesnis nei 1 MB.",
+            "typeError": "Pasirinkite PNG arba JPEG paveikslėlį.",
+            "limitError": "Didžiausias paveikslėlių skaičius straipsnyje – {count}.",
+            "uploadError": "Nepavyko įkelti paveikslėlio.",
+            "deleteError": "Nepavyko ištrinti paveikslėlio.",
+            "removeFromContentFirst": "Prieš ištrindami failą, pašalinkite šį paveikslėlį iš straipsnio ir išsaugokite juodraštį."
         },
         "validation": {
             "title": "Prieš išsaugodami pridėkite pavadinimą.",
             "excerpt": "Prieš pateikdami peržiūrėti, pridėkite trumpą įvadą.",
             "markdown": "Prieš pateikdami peržiūrėti, pridėkite straipsnio turinį.",
-            "problem": "Įveskite galiojantį šios redakcijos problemos ID."
+            "problem": "Įveskite galiojantį užduoties ID šiam redakciniam straipsniui.",
+            "sourceConsent": "Prieš pateikdami peržiūrėti, patvirtinkite, kad sutinkate paskelbti pasirinkto pateikimo šaltinio kodą."
         },
         "errors": {
             "save": "Juodraščio išsaugoti nepavyko.",
             "preview": "Nepavyko pateikti peržiūros.",
+            "editorParse": "Vizualinis redaktorius negalėjo perskaityti dalies šio Markdown teksto. Persijunkite į Markdown režimą ir pataisykite jį neprarasdami šaltinio.",
             "action": "Peržiūros užklausos atnaujinti nepavyko.",
+            "pendingLimit": "Peržiūros vienu metu gali laukti ne daugiau kaip 3 jūsų straipsniai. Prieš pateikdami kitą, palaukite sprendimo arba atšaukite vieną užklausą.",
             "conflict": "Yra naujesnė šio straipsnio versija. Prieš tęsdami įkelkite jį iš naujo, kad niekas nebūtų perrašytas.",
             "forbidden": "Nebeturite prieigos redaguoti šį straipsnį.",
             "reload": "Iš naujo įkelti naujausią versiją"
@@ -304,6 +465,7 @@
             },
             "rationaleLabel": "Pastaba redaktoriams (neprivaloma)",
             "rationalePlaceholder": "Pridėkite kontekstą, kuris padėtų peržiūrėti...",
+            "sharedSolutionNotice": "Į šią peržiūrą įtrauktas pateikimas #{id}. Jei ši versija bus patvirtinta, jo šaltinio kodas, įvertintas rezultatas ir metrika, pateikimo data ir ID taps vieši.",
             "keepEditing": "Redaguokite toliau"
         },
         "pagination": {
@@ -352,12 +514,12 @@
     "learningMaterials": {
         "badge": "Naujas",
         "title": "Prieinami nauji mokymosi medžiagos!",
-        "description": "Pridėjome išsamų mokymosi kelią su ištekliais, vadovėliais ir gidais, padėsiančiais pasiruošti mašininio mokymosi varžyboms.",
-        "feature1Title": "Struktūrizuotas mokymosi kelias",
-        "feature1Description": "Sekite aiškius, progresyvius žingsnius ML konceptams įsisavinti",
+        "description": "ONIA kelias: savaitiniai moduliai su Academia AI pamokomis, platformos užduotimis ir tikrų turų simuliacijomis. Platforma prisimena, kur sustojote.",
+        "feature1Title": "Savaitiniai moduliai",
+        "feature1Description": "Kiekviename modulyje: pamokos, dvi ar trys užduotys ir kontrolinė simuliacija.",
         "feature2Title": "Atrinkti ištekliai",
         "feature2Description": "Prieiga prie kokybiškų medžiagų visiems patirties lygiams",
-        "ctaButton": "Tyrinėti mokymosi kelią",
+        "ctaButton": "Atidaryti ONIA kelią",
         "secondaryButton": "Peržiūrėti užduotis"
     },
     "notifications": {
@@ -377,6 +539,20 @@
         "title": "MLCompete",
         "subtitle": "Tyrinėkite ir spręskite mašininio mokymosi iššūkius. Testuokite savo modelius ir kopkite lyderių lentelėje.",
         "ctaExplore": "Tyrinėti užduotis",
+        "oniaTitle": "Pasiruoškite ONIA {season}",
+        "oniaSubtitle": "Tikros mašininio mokymosi užduotys, vertinamos automatiškai ir paaiškintos rumunų kalba. Nemokamai – nuo pirmojo modelio iki nacionalinės komandos.",
+        "ctaPractice": "Pradėti praktikuotis",
+        "entryPathsLabel": "Pasirinkite savo kelią",
+        "oniaStages": {
+            "local": "vietinis etapas",
+            "county": "apskrities etapas",
+            "national": "nacionalinis etapas"
+        },
+        "oniaCountdown": {
+            "days": "ONIA {season} {stage}: {days, plural, =1 {rytoj} one {po # dienos} few {po # dienų} many {po # dienos} other {po # dienų}}",
+            "month": "ONIA {season} {stage}: {month}",
+            "today": "ONIA {season} {stage} vyksta šiandien. Sėkmės!"
+        },
         "platformTitle": "Jūsų mašininio mokymosi platforma",
         "platformSubtitle": "Prisijunkite prie mūsų bendruomenės ir dalyvaukite įdomiose varžybose"
     },
@@ -396,9 +572,32 @@
         "viewAllAria": "Peržiūrėti visas prieinamas užduotis",
         "difficulty": "Sudėtingumas",
         "author": "Autorius",
+        "authors": "Autoriai",
         "topScore": "Geriausias",
         "lastScore": "Paskutinis",
         "yourBest": "Jūsų geriausias rezultatas",
+        "stats": {
+            "label": "Sprendimų statistika",
+            "attempted": "{count, plural, one {# bandė} few {# bandė} many {# bandė} other {# bandė}}",
+            "solved": "{count, plural, one {# išsprendė} few {# išsprendė} many {# išsprendė} other {# išsprendė}}",
+            "noAttempts": "Dar niekas nebandė",
+            "typical": "~{time}",
+            "typicalLabel": "Įprastas laikas iki 100 taškų: {time}",
+            "minutes": "{minutes} min.",
+            "hours": "{hours} val.",
+            "hoursMinutes": "{hours} val. {minutes} min.",
+            "attemptedTitle": "Bandė",
+            "solvedTitle": "Išsprendė (100 taškų)",
+            "typicalTitle": "Įprastas laikas",
+            "typicalUnknown": "Kol kas per mažai sprendimų su išmatuotu laiku",
+            "typicalHelp": "Laiko iki 100 taškų mediana, skaičiuojant nuo duomenų atsisiuntimo, Colab atidarymo arba turo pradžios."
+        },
+        "progressStatus": {
+            "SOLVED": "Išspręsta",
+            "IMPROVABLE": "Galima pagerinti",
+            "ATTEMPTED": "Bandyta",
+            "UNATTEMPTED": "Nebandyta"
+        },
         "submissions": "Pateikimai",
         "solved": "išspręsta",
         "average": "vidurkis",
@@ -430,6 +629,17 @@
         "actions": "Veiksmai",
         "details": "Detalės",
         "evaluating": "Vertinama...",
+        "queue": {
+            "position": "Vieta eilėje: {position}",
+            "positionWithWait": "Vieta eilėje: {position} · {wait}",
+            "newSubmission": "Vertinimo eilė: {wait}",
+            "newSubmissionWaiting": "Vertinimo eilė: {count, plural, one {laukia # pateikimas} few {laukia # pateikimai} many {laukia # pateikimo} other {laukia # pateikimų}}",
+            "wait": {
+                "seconds": "apie {count, plural, one {# sekundę} few {# sekundes} many {# sekundės} other {# sekundžių}}",
+                "minutes": "apie {count, plural, one {# minutę} few {# minutes} many {# minutės} other {# minučių}}",
+                "overHour": "daugiau nei valanda"
+            }
+        },
         "files": "Failai",
         "downloadFiles": "Atsisiųsti užduoties failus",
         "colab": {
@@ -448,8 +658,8 @@
             "connectingProblem": "Jungiama ši užduotis…",
             "creatingNotebook": "Kuriamas jūsų privatus bloknotas…",
             "openingColab": "Atveriamas Google Colab…",
-            "googleAccountHint": "Pirmą kartą Google gali paprašyti pasirinkti paskyrą.",
-            "configurationUnavailable": "Paleidimas vienu spustelėjimu laikinai nepasiekiamas; naudokite toliau pateiktą rankinę parinktį.",
+            "googleAccountHint": "Google gali paprašyti pasirinkti paskyrą.",
+            "configurationUnavailable": "Atidarymas per Google Drive laikinai nepasiekiamas. Naudokite toliau pateiktą laikiną kodą.",
             "privacyNote": "MLCompete gali pasiekti tik jūsų Google Drive sukurtą bloknotą, bet ne kitus failus.",
             "manualTitle": "Neatsiveria? Naudokite laikiną kodą",
             "manualDescription": "Sugeneruokite kodą čia, atverkite viešą bloknotą ir įveskite jį, kai pirmasis langelis paprašys.",
@@ -482,6 +692,10 @@
         },
         "submitSolution": "Pateikti sprendimą",
         "submitSolutionsRemaining": "Likusių pateikimų {submissionsRemaining}/{submissionsMax}",
+        "submissionsClose": {
+            "at": "Pateikimai priimami iki {time} Rumunijos laiku.",
+            "closed": "Pateikimų priėmimas baigėsi {time} Rumunijos laiku. Paskutines penkias turo minutes sprendimai nepriimami."
+        },
         "submitSolutionDesc": "Įkelkite rezultatų failą rankiniu būdu. Taip pat galite pridėti pirminį kodą.",
         "submitSolutionAndSourceCodeDesc": "Įkelkite rezultatų failą ir pirminį kodą rankiniu būdu.",
         "submissionFile": "Pateikimo failas",
@@ -496,6 +710,32 @@
         "loginToSubmit": "Prisijunkite, kad įkeltumėte pateikimą.",
         "loginForUpload": "Prisijunkite įkėlimui",
         "uploadAndEvaluate": "Pateikti vertinti",
+        "precheck": {
+            "checking": "Tikrinamas failas…",
+            "title": "Faile radome klaidų",
+            "hint": "Ištaisykite jas ir pasirinkite failą iš naujo. Jei esate tikri, kad failas tinkamas, vis tiek galite jį pateikti.",
+            "submitAnyway": "Vis tiek pateikti",
+            "issues": {
+                "spreadsheet": "Panašu, kad tai Excel failas. Išsaugokite lentelę CSV formatu, pavyzdžiui, su df.to_csv('submission.csv', index=False).",
+                "notUtf8": "Failas neišsaugotas UTF-8 koduote. Išsaugokite jį kaip „CSV UTF-8“ arba įrašykite su pandas.",
+                "notZip": "Failas nėra ZIP archyvas.",
+                "notNpy": "Failas nėra NumPy .npy failas. Išsaugokite jį su np.save('submission.npy', predictions).",
+                "invalidJson": "Failas nėra tinkamas JSON.",
+                "noRows": "Faile nėra prognozių eilučių.",
+                "semicolonDelimiter": "Stulpeliai atskirti „;“ arba tabuliacijos simboliais. Naudokite kablelius, pavyzdžiui, su df.to_csv('submission.csv', index=False).",
+                "headerLooksLikeData": "Pirmoje eilutėje yra reikšmės, o ne stulpelių pavadinimai. Pridėkite antraštės eilutę.",
+                "indexColumn": "Pirmasis stulpelis ({column}) panašus į pandas indeksą. Įrašykite failą su index=False.",
+                "duplicateColumns": "Stulpelis „{column}“ pasikartoja du kartus.",
+                "raggedRow": "Eilutėje {row} reikšmių skaičius yra {actual}, o turėtų būti {expected}.",
+                "missingIdColumn": "Trūksta ID stulpelio „{column}“.",
+                "duplicateIds": "ID {id} pasitaiko daugiau nei vieną kartą.",
+                "rowCount": "Faile yra {actual, plural, one {# prognozių eilutė} few {# prognozių eilutės} many {# prognozių eilutės} other {# prognozių eilučių}}, tačiau užduočiai reikia {expected, number}.",
+                "missingIds": "Trūksta {count, plural, one {# testo ID} few {# testo ID} many {# testo ID} other {# testo ID}}, pavyzdžiui, {examples}.",
+                "unknownIds": "{count, plural, one {# ID nėra} few {# ID nėra} many {# ID nėra} other {# ID nėra}} testo rinkinyje, pavyzdžiui, {examples}. Ar neprognozavote train.csv failui?",
+                "emptyValues": "Trūksta {count, plural, one {# reikšmės} few {# reikšmių} many {# reikšmės} other {# reikšmių}} (pirmoji – eilutėje {row}).",
+                "wrongExtension": "Užduočiai reikia .{expected} failo, o pasirinktas failas yra .{actual}."
+            }
+        },
         "uploading": "Įkeliama...",
         "uploadFailed": "Įkėlimas nepavyko",
         "info": "Informacija",
@@ -509,6 +749,7 @@
             "reload": "Perkrauti puslapį"
         },
         "selectionDetails": "Pasirinkite iki {selectionLimit} pateikimų galutinei varžybų lyderių lentelei — {selectedSubmissions}/{selectionLimit} pasirinkta",
+        "competitionSubmissionAlert": "Nepamirškite pasirinkti geriausių savo pateiktų darbų galutinei konkurso lentelei!",
         "backToCompetition": "Grįžti į {competitionName}",
         "competition": "Varžybos: {competitionName}",
         "competitionEnded": "Varžybos baigėsi",
@@ -517,7 +758,34 @@
         "of": "iš",
         "previousPage": "Ankstesnis puslapis",
         "nextPage": "Kitas puslapis",
-        "competitionSubmissionAlert": "Nepamirškite pasirinkti geriausių savo pateiktų darbų galutinei konkurso lentelei!"
+        "contribution": {
+            "headerAction": "Turite idėją? Pasiūlykite užduotį",
+            "eyebrow": "Prisidėkite prie katalogo",
+            "title": "Sukurkite iššūkį, kurį patys norėtumėte išspręsti",
+            "description": "Sudėkite sąlygą, duomenis, vertinimo programą ir taškų skaičiavimo schemą į privatų juodraštį. Jei pasiūlymas bus priimtas, paskelbta užduotis bus priskirta jums ir atsiras jūsų profilyje.",
+            "reviewNote": "Jūsų juodraštis ir vertinimo programa lieka privatūs, kol platformos komanda tikrina saugumą, aiškumą ir taškų skaičiavimą.",
+            "primaryAction": "Pradėti užduoties pasiūlymą",
+            "guideAction": "Skaityti vertinimo programos vadovą"
+        },
+        "proposeProblem": "Pasiūlyti užduotį",
+        "categoryNames": {
+            "imageClassification": "Vaizdų klasifikavimas",
+            "textClassification": "Tekstų klasifikavimas",
+            "structuredData": "ML su struktūrizuotais duomenimis",
+            "imageProcessing": "Vaizdų apdorojimas",
+            "unsupervisedLearning": "Mokymasis be mokytojo"
+        },
+        "quickActions": {
+            "label": "Užduoties veiksmai",
+            "download": "Atsisiųsti",
+            "submit": "Pateikti",
+            "colab": "Colab"
+        },
+        "starter": {
+            "title": "Pradėkite čia",
+            "description": "Lengvos užduotys, tinkamos pirmajam pateikimui.",
+            "viewAll": "Visos lengvos užduotys"
+        }
     },
     "difficulty": {
         "easy": "Lengvas",
@@ -575,6 +843,22 @@
             "noDataDescription": "Dar nėra šalių su dalyviais",
             "errorTitle": "Nepavyko įkelti reitingų",
             "errorMessage": "Nepavyko įkelti šalių reitingų. Bandykite dar kartą."
+        },
+        "rating": "Reitingas",
+        "sortByRating": "Rikiuoti pagal reitingą",
+        "sortByScore": "Rikiuoti pagal rezultatą",
+        "scope": {
+            "ariaLabel": "Lyderių lentelės laikotarpis",
+            "all": "Visų laikų",
+            "season": "{season} sezonas",
+            "seasonHint": "Taškai, surinkti nuo rugsėjo 1 d., pagal tas pačias taisykles kaip ir visų laikų lyderių lentelėje."
+        },
+        "seasonSection": {
+            "title": "{season} sezono lyderių lentelė",
+            "institutionDescription": "Šios mokyklos mokiniai pagal nuo rugsėjo 1 d. surinktus taškus.",
+            "countyDescription": "Šios apskrities mokiniai pagal nuo rugsėjo 1 d. surinktus taškus.",
+            "empty": "Šį sezoną čia dar niekas neturi taškų.",
+            "error": "Nepavyko įkelti sezono lyderių lentelės."
         }
     },
     "profile": {
@@ -608,7 +892,22 @@
         "privateTitle": "Privatus profilis",
         "privateDescription": "Šis vartotojas nustatė savo profilį kaip privatų. Galite peržiūrėti tik viešus profilius.",
         "viewLeaderboardCta": "Peržiūrėti lyderių lentelę",
-        "goHome": "Eiti į pagrindinį puslapį"
+        "goHome": "Eiti į pagrindinį puslapį",
+        "publishedProblems": {
+            "eyebrow": "Užduočių autorystė",
+            "title": "Paskelbtos užduotys",
+            "description": "Viešos MLCompete užduotys, kurių autorius yra šis asmuo.",
+            "count": "{count, plural, =0 {Nėra paskelbtų užduočių} =1 {# paskelbta užduotis} one {# paskelbta užduotis} few {# paskelbtos užduotys} many {# paskelbtos užduoties} other {# paskelbtų užduočių}}",
+            "countUnavailable": "Skaičius nepasiekiamas",
+            "listLabel": "Šio autoriaus paskelbtos užduotys",
+            "openProblem": "Atidaryti {title}",
+            "emptyTitle": "Dar nėra paskelbtų užduočių",
+            "emptyDescription": "Šiam autoriui priskirtos užduotys bus išvardytos čia, kai tik taps viešos.",
+            "errorTitle": "Nepavyko įkelti paskelbtų užduočių",
+            "errorDescription": "Profilis vis tiek pasiekiamas. Pabandykite dar kartą įkelti jo užduočių sąrašą.",
+            "retry": "Bandyti dar kartą"
+        },
+        "metadataFallbackDescription": "Vartotojo profilis platformoje MLCompete."
     },
     "settings": {
         "title": "Nustatymai",
@@ -647,6 +946,58 @@
         "publicEmailDesc": "Padaryti jūsų el. paštą matomą kitiems vartotojams",
         "publicName": "Viešas vardas",
         "publicNameDesc": "Padarykite savo vardą ir pavardę matomus kitiems vartotojams",
+        "practice": {
+            "title": "Jūsų praktikos ritmas",
+            "description": "Savaitinė santrauka el. paštu, apžvalga po kiekvieno turo ir serija, kurią stebite skydelyje „Šiandien“.",
+            "loading": "Kraunama…",
+            "loadError": "Nepavyko įkelti jūsų nuostatų. Perkraukite puslapį.",
+            "digestLabel": "Savaitinė santrauka el. paštu",
+            "digestDescription": "Sekmadienio popietėmis: naujos užduotys, artimiausių dviejų savaičių turai ir jūsų pažanga. Išjungti galite bet kada – čia arba paspaudę nuorodą laiške.",
+            "digestUnavailable": "Savaitinė santrauka šiuo metu nepasiekiama.",
+            "digestUnder16": "Jei jums dar nėra 16 metų, įjunkite ją tik su tėvų sutikimu.",
+            "recapLabel": "Apžvalga el. paštu po kiekvieno turo",
+            "recapDescription": "Kai turo, kuriame dalyvavote, rezultatai tampa galutiniai, gaunate laišką su savo vieta ir rezultatu, reitingo pokyčiu ir nuorodomis į turo puslapį su galutine lyderių lentele ir užduotimis. Išjungti galite bet kada – čia arba paspaudę nuorodą laiške.",
+            "streakLabel": "Kaip skaičiuojama jūsų serija",
+            "streakDescription": "Dienos iš eilės su bent vienu įvertintu pateikimu arba savaitės iš eilės (nuo pirmadienio iki sekmadienio) su bent vienu pateikimu.",
+            "streak": {
+                "DAILY": {
+                    "label": "Kasdienė",
+                    "hint": "Pateikimas kiekvieną dieną"
+                },
+                "WEEKLY": {
+                    "label": "Savaitinė",
+                    "hint": "Viena užduotis per savaitę"
+                }
+            },
+            "saving": "Išsaugoma…",
+            "saved": "Išsaugota.",
+            "saveError": "Nepavyko išsaugoti. Bandykite dar kartą."
+        },
+        "emailVisibility": {
+            "title": "El. paštas jūsų profilyje",
+            "description": "Pagal numatytuosius nustatymus jūsų el. paštas nuo kitų vartotojų paslėptas. Įjunkite šią parinktį tik tada, jei norite, kad jūsų profilį atidarę žmonės matytų kontaktinį adresą.",
+            "switchLabel": "Rodyti el. pašto adresą mano profilyje",
+            "switchDescription": "Pagal numatytuosius nustatymus išjungta. Galite ją bet kada išjungti.",
+            "chooseLabel": "Kurį adresą turėtų matyti kiti?",
+            "accountOption": "Mano paskyros el. paštas",
+            "accountOptionHint": "Adresas, kuriuo prisijungiate: {email}",
+            "customOption": "Kitas adresas",
+            "customLabel": "Kontaktinis adresas",
+            "customPlaceholder": "contact@example.com",
+            "customOptionHint": "Šiuo adresu išsiųsime patvirtinimo nuorodą. Adresas bus rodomas tik tada, kai bus patvirtintas iš tos pašto dėžutės.",
+            "invalidAddress": "Įveskite galiojantį el. pašto adresą (daugiausia 254 simboliai).",
+            "save": "Išsaugoti el. pašto matomumą",
+            "saving": "Išsaugoma...",
+            "saved": "Išsaugota",
+            "statusHidden": "Paslėptas. Kiti vartotojai jūsų profilyje nemato jokio el. pašto adreso.",
+            "statusShown": "Rodomas jūsų profilyje: {email}",
+            "statusPending": "Laukiama patvirtinimo. Nuorodą išsiuntėme adresu {email}; kol adresas nepatvirtintas, niekas nerodoma.",
+            "enabledSince": "Įjungta nuo {date}",
+            "resend": "Siųsti nuorodą dar kartą",
+            "resent": "Išsiuntėme naują patvirtinimo nuorodą.",
+            "tooSoon": "Prieš siųsdami kitą laišką, palaukite minutę.",
+            "saveError": "Nepavyko išsaugoti el. pašto matomumo. Bandykite dar kartą."
+        },
         "consentGeneralAnouncements": "Bendrieji pranešimai",
         "consentGeneralAnouncementsDesc": "Gauti el. pašto pranešimus apie bendruosius platformos pranešimus",
         "consentOlympiadAnouncements": "Olimpiados pranešimai",
@@ -654,6 +1005,18 @@
         "updatePrivacySettings": "Atnaujinti privatumo nustatymus",
         "appearanceSettings": "Išvaizda",
         "appearanceSettingsDesc": "Pritaikykite platformos išvaizdą ir elgseną.",
+        "appearanceMenuLabel": "Išvaizdos nustatymai",
+        "interfaceStyleLabel": "Platformos stilius",
+        "interfaceStyleDescription": "Pasirinkite vizualinį stilių, naudojamą visoje MLCompete. Jūsų pasirinkimas išsaugomas paskyroje ir taikomas visuose jūsų įrenginiuose.",
+        "oniaV2Name": "ONIA v2 · Numatytasis",
+        "oniaV2Description": "Dabartinis varžybų sąsiuvinio stilius su aiškiomis geometrinėmis formomis ir ryškiais violetiniais akcentais.",
+        "oniaV1Name": "ONIA v1 · Klasikinis",
+        "oniaV1Description": "Pažįstamas stilius, naudotas iki 2026 m. dizaino atnaujinimo, su suapvalintais paviršiais ir mėlynai violetiniais akcentais.",
+        "colorModeLabel": "Spalvų režimas",
+        "colorModeDescription": "Pasirinkite, kaip taikomos šviesios ir tamsios spalvos. Dabartinis režimas: {mode}",
+        "appearanceSaving": "Šis pasirinkimas išsaugomas jūsų paskyroje…",
+        "appearanceSaved": "Išsaugota jūsų paskyroje. Ši išvaizda bus naudojama ir kituose jūsų įrenginiuose.",
+        "appearanceSaveError": "Nepavyko išsaugoti šio pasirinkimo. Atkurta paskutinė išsaugota išvaizda.",
         "themeLabel": "Tema",
         "themeDesc": "Pasirinkite pageidaujamą temą. Dabartinė tema: {theme}",
         "themeLight": "Šviesi",
@@ -680,24 +1043,24 @@
         "usernameSuggestion": "Pasiūlymas:",
         "usernameInvalid": "Naudotojo vardą gali sudaryti tik mažosios raidės, skaičiai ir brūkšneliai. Pasiūlymas: {suggestion}",
         "clearCountry": "Išvalyti šalį",
-        "removeAvatarTitle": "Remove avatar?",
-        "removeAvatarDescription": "Your current avatar will be removed. You can upload another image at any time.",
-        "removeAvatarConfirm": "Remove avatar",
-        "unsavedChangesTitle": "Discard unsaved changes?",
-        "unsavedChangesDescription": "Changes in this settings section have not been saved.",
-        "keepEditing": "Keep editing",
-        "discardChanges": "Discard changes",
-        "avatarZoom": "Zoom",
-        "avatarPreview": "Avatar preview",
-        "avatarPosition": "Position image",
-        "avatarMoveUp": "Move image up",
-        "avatarMoveDown": "Move image down",
-        "avatarMoveLeft": "Move image left",
-        "avatarMoveRight": "Move image right",
-        "avatarResetPosition": "Reset position",
-        "avatarInvalidType": "Choose a PNG, JPG, or WebP image.",
-        "avatarTooLarge": "The image must be {size} MB or smaller.",
-        "avatarLoadError": "The image could not be loaded. Choose another file."
+        "removeAvatarTitle": "Pašalinti avatarą?",
+        "removeAvatarDescription": "Dabartinis jūsų avataras bus pašalintas. Kitą paveikslėlį galėsite įkelti bet kada.",
+        "removeAvatarConfirm": "Pašalinti avatarą",
+        "unsavedChangesTitle": "Atmesti neišsaugotus pakeitimus?",
+        "unsavedChangesDescription": "Šios nustatymų skilties pakeitimai neišsaugoti.",
+        "keepEditing": "Tęsti redagavimą",
+        "discardChanges": "Atmesti pakeitimus",
+        "avatarZoom": "Mastelis",
+        "avatarPreview": "Avataro peržiūra",
+        "avatarPosition": "Nustatyti paveikslėlio padėtį",
+        "avatarMoveUp": "Perkelti paveikslėlį aukštyn",
+        "avatarMoveDown": "Perkelti paveikslėlį žemyn",
+        "avatarMoveLeft": "Perkelti paveikslėlį kairėn",
+        "avatarMoveRight": "Perkelti paveikslėlį dešinėn",
+        "avatarResetPosition": "Atkurti pradinę padėtį",
+        "avatarInvalidType": "Pasirinkite PNG, JPG arba WebP paveikslėlį.",
+        "avatarTooLarge": "Paveikslėlis turi būti ne didesnis nei {size} MB.",
+        "avatarLoadError": "Nepavyko įkelti paveikslėlio. Pasirinkite kitą failą."
     },
     "auth": {
         "signingIn": "Prisijungiama",
@@ -708,11 +1071,52 @@
         "accessDisabled": "Prieiga išjungta",
         "accessDisabledDesc": "Jūsų prieiga prie {competition} yra išjungta.",
         "accessDisabledMessage": "{name}, jūsų paskyra pažymėta kaip išjungta šioms varžyboms. Jei manote, kad tai klaida, susisiekite su organizatoriais.",
+        "unsubscribe": {
+            "title": "Prenumeratos atsisakymas",
+            "description": "Patvirtinkite, kad nebenorite gauti šių laiškų.",
+            "question": "Nebenorite gauti {topic}?",
+            "questionUnknown": "Nebenorite gauti šių laiškų?",
+            "topic": {
+                "DIGEST": "savaitinės santraukos",
+                "GENERAL": "bendrųjų MLCompete pranešimų",
+                "OLYMPIAD": "pranešimų apie olimpiadą",
+                "RECAP": "apžvalgos laiškų po turų",
+                "ALL": "MLCompete naujienlaiškių"
+            },
+            "serviceNote": "Ir toliau gausite laiškus apie savo paskyrą ir priminimus apie turus, į kuriuos užsiregistravote.",
+            "confirm": "Taip, atsisakyti prenumeratos",
+            "working": "Atsisakoma prenumeratos…",
+            "keep": "Ne, toliau gauti",
+            "invalid": "Ši nuoroda nebeveikia: galbūt baigėsi jos galiojimas arba ji nukopijuota ne visa. Prisijungę laiškus galite išjungti savo nustatymuose.",
+            "error": "Nepavyko užbaigti prenumeratos atsisakymo. Bandykite dar kartą po kelių minučių.",
+            "settings": "Eiti į nustatymus"
+        },
         "unsubscribeSuccess": {
             "title": "Sėkmingai atsisakyta prenumeratos",
             "description": "Sėkmingai atsisakėte mūsų naujienlaiškio prenumeratos.",
             "message": "Gaila, kad išeinate. Jei persigalvosite, bet kada galėsite vėl užsiprenumeruoti naujienas savo profilio nustatymuose.",
             "goHome": "Grįžti į pagrindinį"
+        },
+        "signInPage": {
+            "eyebrow": "Saugi prieiga",
+            "title": "Prisijungti",
+            "description": "Saugiai prisijunkite ir tęskite platformoje lygiai ten, kur sustojote.",
+            "secureTitle": "Vienas prisijungimas. Visas jūsų mokymosi kelias.",
+            "secureDescription": "Jūsų užduotys, varžybos ir pažanga lieka susietos su ta pačia paskyra.",
+            "errorTitle": "Prisijungimo užbaigti nepavyko",
+            "errorDescription": "Ryšys su autentifikavimo paslauga nutrūko. Galite saugiai bandyti dar kartą.",
+            "deniedDescription": "Prisijungimas atšauktas arba prieiga nesuteikta. Bandykite dar kartą, kai būsite pasiruošę.",
+            "noProviderTitle": "Prisijungimo paslauga nepasiekiama",
+            "noProviderDescription": "Šiuo metu nesukonfigūruota jokia autentifikavimo paslauga. Bandykite dar kartą po akimirkos.",
+            "destination": "Po prisijungimo"
+        },
+        "signOutPage": {
+            "eyebrow": "Sesija",
+            "description": "Uždarome ir vietinę sesiją, ir autentifikavimo paslaugos sesiją.",
+            "inProgress": "Atsijungiama",
+            "inProgressDescription": "Būsite saugiai grąžinti į pagrindinį platformos puslapį.",
+            "errorTitle": "Atsijungimo užbaigti nepavyko",
+            "errorDescription": "Sesija nebuvo visiškai uždaryta. Bandykite dar kartą, kad įsitikintumėte, jog esate atsijungę."
         }
     },
     "pagination": {
@@ -738,7 +1142,9 @@
         "rankLabel": "Vieta {rank}: {username} su {score} taškų",
         "currentLanguage": "Dabartinė kalba: {language}",
         "languageOptions": "Kalbų parinktys",
-        "highlightedCompetition": "Išskirtos varžybos"
+        "highlightedCompetition": "Išskirtos varžybos",
+        "bestScoreLabel": "Jūsų geriausias rezultatas: {score}",
+        "bestScoreNone": "Jūsų geriausias rezultatas: dar nebandyta"
     },
     "languages": {
         "en": "English",
@@ -779,6 +1185,8 @@
         "failedMessage": "Kilo problema su jūsų pateikimu",
         "uploadSuccess": "Pateikimas sėkmingai įkeltas.",
         "uploadError": "Klaida įkeliant pateikimą.",
+        "sebRequired": "Šioms varžyboms reikalinga Safe Exam Browser. Atsisiųskite SEB konfigūracijos failą ir pateikite sprendimą per SEB.",
+        "sebVerificationFailed": "Safe Exam Browser patikra nepavyko. Įsitikinkite, kad naudojate tinkamą šių varžybų SEB konfigūraciją.",
         "close": "Uždaryti",
         "submissionId": "Pateikimo ID",
         "submittedAt": "Pateikta"
@@ -795,6 +1203,21 @@
         "downloadSubmission": "Atsisiųsti pateikimą",
         "downloadSource": "Atsisiųsti šaltinį",
         "evaluationMessage": "Vertinimo pranešimas",
+        "hints": {
+            "title": "Ką tai reiškia ir kaip tai ištaisyti",
+            "indexColumn": "Faile yra pandas indeksas („Unnamed: 0“). Įrašykite failą su index=False.",
+            "missingColumn": "Vertinimo programa neranda stulpelio „{column}“. Patikrinkite stulpelių pavadinimus sąlygoje arba pavyzdiniame faile.",
+            "emptyFile": "Vertinimo programa faile nerado jokių prognozių. Prieš įkeldami patikrinkite, ar išsaugojote prognozes.",
+            "encoding": "Failas nėra UTF-8 koduotės. Išsaugokite jį kaip „CSV UTF-8“ arba įrašykite su pandas.",
+            "tooLarge": "Failas per didelis. Pateikite tik tuos stulpelius, kurių reikalaujama sąlygoje.",
+            "zip": "ZIP archyvas tuščias arba sugadintas. Sukurkite jį iš naujo su sąlygoje nurodytais failais.",
+            "csvFormat": "Failo nepavyksta perskaityti kaip CSV: kai kuriose eilutėse yra kitoks stulpelių skaičius. Patikrinkite skirtuką (kablelį) ir kabutes.",
+            "nonNumeric": "Stulpelyje, kuriame turi būti skaičiai, yra teksto. Patikrinkite, ar reikšmės yra reikiamo formato ir ar nė vienos netrūksta.",
+            "rowCount": "Prognozių skaičius nesutampa su testo rinkiniu. Pateikite po vieną prognozę kiekvienai testo failo eilutei.",
+            "nan": "Faile yra trūkstamų reikšmių (NaN). Prieš pateikdami jas užpildykite.",
+            "duplicates": "Kai kurie ID pasikartoja. Palikite po vieną eilutę kiekvienam ID.",
+            "timeout": "Vertinimas truko per ilgai. Bandykite dar kartą, o jei tai pasikartos, paklauskite užduoties klausimų skiltyje."
+        },
         "stdout": "Standartinė išvestis",
         "stderr": "Standartinė klaida",
         "noOutput": "Nėra išvesties",
@@ -843,7 +1266,8 @@
         "customize": "Pritaikyti",
         "savePreferences": "Išsaugoti nuostatas",
         "privacyPolicy": "Privatumo politika",
-        "learnMore": "Sužinokite daugiau apie tai, kaip naudojame slapukus"
+        "learnMore": "Sužinokite daugiau apie tai, kaip naudojame slapukus",
+        "eyebrow": "MLCompete / Privatumas"
     },
     "admin": {
         "userCountry": "Vartotojo šalis",
@@ -1038,6 +1462,38 @@
             "starts": "Prasideda",
             "ends": "Baigiasi"
         },
+        "hybrid": {
+            "entryCheck": "Peržiūrėti dalyvavimo varžybose reikalavimus",
+            "format": "Teorijos testas + projektas",
+            "theory": "Teorijos testas",
+            "project": "Projektas",
+            "theoryReceived": "Jūsų galutiniai atsakymai gauti.",
+            "theoryMissing": "Atsakymai nebuvo pateikti.",
+            "theoryInstructions": "Kiekvienam klausimui pasirinkite vieną atsakymą. Testą galite pateikti tik vieną kartą. Pateikti atsakymai yra galutiniai.",
+            "points": "{value, plural, one {# taškas} few {# taškai} many {# taško} other {# taškų}}",
+            "evaluationCriteria": "Projekto vertinimo kriterijai",
+            "maximum": "Maksimalus rezultatas: {maximum}.",
+            "submitTheory": "Pateikti galutinius atsakymus",
+            "submitting": "Pateikiama…",
+            "score": "Rezultatas: {score} / {maximum}",
+            "projectReceived": "Pateiktas failas: {filename}",
+            "projectMissing": "Projektas nebuvo pateiktas.",
+            "fileLabel": "Projekto failas",
+            "fileHelp": "Įkelkite projektą ZIP arba PDF failu (iki 20 MiB). Failą galite pakeisti iki varžybų pabaigos.",
+            "replaceProject": "Pakeisti pateiktą failą",
+            "uploadProject": "Pateikti projektą",
+            "uploading": "Įkeliama…",
+            "feedback": "Vertinimo komisijos atsiliepimas",
+            "unavailable": "Organizatoriai dar nepaskelbė testo ir projekto aprašo.",
+            "denied": "Šiuo metu neturite prieigos prie šios medžiagos.",
+            "failed": "Užklausos įvykdyti nepavyko. Atnaujinkite pateikimų būseną ir bandykite dar kartą.",
+            "fileError": "Pasirinkite netuščią ZIP arba PDF failą (iki 20 MiB).",
+            "conflict": "Jūsų pateikimo būsena pasikeitė. Prieš bandydami dar kartą, ją atnaujinkite."
+        },
+        "scoring": {
+            "visible": "Galutiniai rezultatai matomi",
+            "visibleDescription": "Galutiniai rezultatai ir galutinės lyderių lentelės matomi visą šių varžybų laiką."
+        },
         "details": {
             "join": "Prisijungti prie varžybų",
             "joinedBadge": "Prisijungta",
@@ -1051,19 +1507,39 @@
             "leaveSuccess": "Sėkmingai palikote varžybas",
             "leaveFailed": "Nepavyko palikti varžybų. Bandykite dar kartą.",
             "shareCompetition": "Dalintis varžybomis",
+            "addToCalendar": "Pridėti į kalendorių",
             "linkCopied": "Varžybų nuoroda nukopijuota į iškarpinę",
             "copyFailed": "Nepavyko nukopijuoti nuorodos",
+            "dnsBlocking": {
+                "title": "Taikomi interneto apribojimai",
+                "description": "Šiose varžybose naudojamas DNS blokavimas, todėl pasiekti galima tik leidžiamų svetainių sąraše esančias svetaines. Jūsų prieiga prie interneto šiuo metu apribota.",
+                "recoveryTitle": "⚠️ Svarbu: interneto prieigos atkūrimas",
+                "recoveryDescription": "Jei pasibaigus varžyboms kyla interneto ryšio problemų, tiesiog iš naujo atidarykite programėlę MLCompete Companion. Ji automatiškai atkurs įprastą prieigą prie interneto."
+            },
             "tabs": {
+                "hybrid": "Testas ir projektas",
                 "description": "Aprašymas",
                 "rules": "Taisyklės",
                 "problems": "Užduotys",
                 "partial": "Dalinė lyderių lentelė",
                 "final": "Galutinė lyderių lentelė",
                 "editorial": "Redakcinis straipsnis",
+                "recording": "Įrašas",
                 "finish": "Baigti",
                 "diplomas": "Diplomai"
             },
+            "recording": {
+                "title": "Įrašo nuoroda",
+                "description": "Šiose varžybose turite pateikti nuorodą į savo darbo sesijos įrašą.",
+                "linkLabel": "Įrašo nuoroda (pvz., Google Drive, YouTube ir kt.)",
+                "saveButton": "Išsaugoti nuorodą",
+                "saveSuccess": "Įrašo nuoroda sėkmingai išsaugota",
+                "saveError": "Nepavyko išsaugoti įrašo nuorodos"
+            },
+            "hybridCountdown": "Liko mažiau nei 10 minučių. Patikrinkite, ar pateikėte testą ir projektą.",
             "finishEarly": {
+                "hybridDescription": "Baigus anksčiau laiko, uždaromas jūsų testas, projekto įkėlimas ir praktinių užduočių pateikimas. Patikrinkite, ar pateikėte visus savo darbus.",
+                "hybridConfirm": "Baigti dalyvavimą dabar? Savo darbus vėl galėsite peržiūrėti pasibaigus varžyboms.",
                 "title": "Baigti varžybas anksčiau laiko",
                 "description": "Jei išsprendėte visas užduotis ir norite baigti sesiją, galite tai padaryti čia. Kai baigsite, nebegalėsite pateikti sprendimų ar peržiūrėti užduočių iki varžybų pabaigos.",
                 "button": "Baigti varžybas anksčiau laiko",
@@ -1077,34 +1553,38 @@
             "timerLabel": "Likęs laikas: {days} dienų, {hours} valandų, {minutes} minučių, {seconds} sekundžių",
             "timerDays": "d",
             "timerEndsIn": "Baigiasi po",
+            "countdownAlert": "Liko mažiau nei 10 minučių! Nepamirškite pasirinkti geriausių savo pateiktų darbų galutinei konkurso lentelei!",
+            "finishTabAlert": "Nepamirškite pasirinkti geriausių savo pateiktų darbų galutinei konkurso lentelei!",
             "problemsRefreshed": "Užduotys sėkmingai atnaujintos",
             "refreshFailed": "Nepavyko atnaujinti užduočių",
             "problemsHiddenTitle": "Užduotys paslėptos",
+            "participantFinishedTitle": "Konkursas baigtas",
             "missingRequiredFieldsMessage": "Norėdami peržiūrėti užduotis, turite užpildyti visus privalomus laukus.",
             "anticheatSessionNotOkMessage": "Iškilo problema su jūsų anti-cheat sesija. Įsitikinkite, kad ji veikia teisingai.",
-            "sessionNotOkMessage": "Dabartinė sesija nėra autorizuota dalyvauti konkurse. Susisiekite su technine komisija.",
             "competitionFinishedMessage": "Pasirinkote baigti konkursą anksčiau laiko. Užduotys vėl bus pasiekiamos jam pasibaigus.",
+            "sessionNotOkMessage": "Dabartinė sesija nėra autorizuota dalyvauti konkurse. Susisiekite su technine komisija.",
             "refreshProblems": "Atnaujinti užduotis",
             "submissionSelection": {
-                "alert": "Dėmesio: Turite pasirinkti ne daugiau kaip {count} pateikimus kiekvienai užduočiai, kad jie būtų įtraukti į galutinę lyderių lentelę. Šį pasirinkimą galite atlikti tiek kartų, kiek norite.",
+                "alert": "Dėmesio: kad pateikimai būtų įtraukti į galutinę lyderių lentelę, kiekvienai užduočiai turite pasirinkti pateikimus (ne daugiau kaip {count}). Šį pasirinkimą galite keisti tiek kartų, kiek norite. Atminkite, kad per paskutines 5 varžybų minutes naujų pateikimų siųsti nebegalima – galima tik pasirinkti jau esamus.",
                 "acknowledge": "Supratau",
                 "confirmTitle": "Susipažinimo patvirtinimas",
                 "confirmDescription": "Ar patvirtinate, kad suprantate, jog turite rankiniu būdu pasirinkti pateikimus kiekvienai užduočiai?",
                 "confirmButton": "Patvirtinti",
                 "cancelButton": "Atšaukti",
+                "participantId": "Dalyvio ID",
+                "participantIdPlaceholder": "Įveskite savo dalyvio ID",
+                "password": "Užduočių prieigos slaptažodis",
+                "passwordPlaceholder": "Įveskite užduočių prieigos slaptažodį",
                 "modalTitle": "Patikrinkite savo pateiktų darbų pasirinkimą",
                 "modalDescription": "Konkursas baigėsi. Patikrinkite, ar pasirinkote geriausius pateiktus darbus kiekvienai užduočiai. Jie bus naudojami galutinėje lyderių lentelėje.",
                 "noSubmissionsSelected": "Šiai užduočiai nepasirinkta jokių pateiktų darbų!",
                 "reminderToSelect": "Dar galite pasirinkti {count} pateiktus darbus."
             },
-            "countdownAlert": "Liko mažiau nei 10 minučių! Nepamirškite pasirinkti geriausių savo pateiktų darbų galutinei konkurso lentelei!",
-            "finishTabAlert": "Nepamirškite pasirinkti geriausių savo pateiktų darbų galutinei konkurso lentelei!",
             "diplomas": {
                 "title": "Diplomai",
                 "description": "Jūsų dalyvavimo diplomas paruoštas atsisiųsti.",
                 "downloadButton": "Atsisiųsti diplomą"
-            },
-            "participantFinishedTitle": "Konkursas baigtas"
+            }
         },
         "home": {
             "title": "Naujausios varžybos",
@@ -1112,9 +1592,78 @@
             "viewAll": "Peržiūrėti visas varžybas"
         }
     },
+    "competitionMode": {
+        "title": "Dalyvaujate ture, vykstančiame varžybų režimu",
+        "badge": "Vyksta",
+        "description": "Kol turas nesibaigė, praktika jums uždaryta, nes dalyvaujate ture, vykstančiame varžybų režimu. Turui pasibaigus, viskas vėl bus pasiekiama.",
+        "closedLabel": "Iki tol jums uždaryta",
+        "closed": {
+            "problems": "Užduotys",
+            "path": "ONIA kelias",
+            "theory": "Teorija",
+            "editorials": "Redakciniai straipsniai",
+            "articles": "Straipsniai"
+        },
+        "open": "Jūsų turas ir varžybų puslapis lieka atviri.",
+        "visitor": {
+            "title": "Platforma veikia varžybų režimu",
+            "description": "Vyksta turas varžybų režimu, todėl praktika uždaryta, kol jis pasibaigs. Turui pasibaigus, viskas vėl bus pasiekiama.",
+            "closedLabel": "Iki tol uždaryta",
+            "open": "Varžybų puslapis lieka atviras."
+        }
+    },
+    "competitionSeries": {
+        "eyebrow": "Varžybų serija",
+        "metadataDescription": "Sekite visus serijos „{name}“ etapus ir rezultatus.",
+        "modes": {
+            "multiRound": "Keli turai",
+            "divisions": "Divizionai"
+        },
+        "tabs": {
+            "overview": "Apžvalga",
+            "children": "Turai ir divizionai",
+            "combined": "Bendra lyderių lentelė"
+        },
+        "period": "Bendras laikotarpis",
+        "periodHint": "Apskaičiuojamas automatiškai nuo anksčiausios etapo pradžios iki vėliausios etapo pabaigos.",
+        "starts": "Prasideda",
+        "ends": "Baigiasi",
+        "events": "{count, plural, one {# etapas} few {# etapai} many {# etapo} other {# etapų}}",
+        "problems": "{count, plural, one {# užduotis} few {# užduotys} many {# užduoties} other {# užduočių}}",
+        "roundLabel": "{number} turas",
+        "divisionLabel": "{number} divizionas",
+        "childrenTitle": "Varžybų tvarkaraštis",
+        "childrenMultiRoundDescription": "Kiekvienas turas turi savo datą ir laiką. Atidarykite jį, kad užsiregistruotumėte, spręstumėte jo užduotis ar peržiūrėtumėte jo atskirą lyderių lentelę.",
+        "childrenDivisionsDescription": "Pasirinkite jums tinkantį divizioną. Kiekvienas divizionas turi savo varžybas ir lyderių lentelę.",
+        "viewCompetition": "Atidaryti varžybas",
+        "viewLeaderboard": "Peržiūrėti lyderių lentelę",
+        "openSeries": "Atidaryti varžybų seriją {name}",
+        "combinedTitle": "Bendra lyderių lentelė",
+        "combinedDescription": "Suminiai rezultatai pagal šiuo metu kiekviename ture matomus rezultatus, išskaidyti pagal turus ir užduotis.",
+        "childLeaderboardsTitle": "Etapų lyderių lentelės",
+        "childLeaderboardsDescription": "Trumpa kiekvieno etapo apžvalga. Visą rezultatų lentelę rasite atidarę varžybas.",
+        "rank": "Vieta",
+        "participant": "Dalyvis",
+        "total": "Iš viso",
+        "roundTotals": "Rezultatai pagal turus",
+        "problemScores": "Rezultatai pagal užduotis",
+        "noResults": "Rezultatai dar nepaskelbti.",
+        "unavailable": "Bendra lyderių lentelė dar nepasiekiama.",
+        "errorTitle": "Nepavyko įkelti šios varžybų serijos",
+        "errorDescription": "Serija gali būti laikinai nepasiekiama. Bandykite dar kartą.",
+        "retry": "Bandyti dar kartą",
+        "loading": "Kraunama varžybų serija",
+        "childBanner": {
+            "round": "{number} turas",
+            "division": "{number} divizionas",
+            "backToSeries": "Grįžti į {name}"
+        }
+    },
     "roadmap": {
-        "title": "Kelias",
-        "description": "Žingsniai, kuriuos turėtumėte sekti, kad pasiruoštumėte mašininio mokymosi varžyboms"
+        "title": "Jūsų kelias į ONIA",
+        "description": "ONIA kelio bibliotekos dokumentas: programa, kursai, vadovėliai, redakciniai straipsniai ir nacionalinės komandos medžiaga.",
+        "lessonDescription": "MLCompete mokymosi plano pamoka, skirta dirbtinio intelekto olimpiadai.",
+        "lessonKeywords": "mašininis mokymasis, dirbtinis intelektas, DI olimpiada, mokymosi planas"
     },
     "myQuestions": {
         "title": "Mano klausimai",
@@ -1175,6 +1724,15 @@
                 "lastName": "Pavardė",
                 "bio": "Biografija / Apie mane",
                 "location": "Vieta"
+            },
+            "validation": {
+                "required": "Užpildykite lauką „{field}“.",
+                "usernameTooShort": "Vartotojo varde turi būti bent {min, plural, one {# simbolis} few {# simboliai} many {# simbolio} other {# simbolių}}.",
+                "usernameTooLong": "Vartotojo varde gali būti ne daugiau kaip {max, plural, one {# simbolis} few {# simboliai} many {# simbolio} other {# simbolių}}.",
+                "firstNameTooLong": "Varde gali būti ne daugiau kaip {max, plural, one {# simbolis} few {# simboliai} many {# simbolio} other {# simbolių}}.",
+                "lastNameTooLong": "Pavardėje gali būti ne daugiau kaip {max, plural, one {# simbolis} few {# simboliai} many {# simbolio} other {# simbolių}}.",
+                "bioTooLong": "Biografijoje gali būti ne daugiau kaip {max, plural, one {# simbolis} few {# simboliai} many {# simbolio} other {# simbolių}}.",
+                "locationTooLong": "Vietos pavadinime gali būti ne daugiau kaip {max, plural, one {# simbolis} few {# simboliai} many {# simbolio} other {# simbolių}}."
             }
         },
         "institutionSelection": {
@@ -1211,7 +1769,37 @@
                 "liceu": "Vidurinė mokykla",
                 "facultate": "Universitetas"
             }
-        }
+        },
+        "completeSubtitle": "Viskas paruošta. Išspręskite užduotį ir gaukite pirmąjį rezultatą.",
+        "solveFirstProblem": "Išspręsti pirmąją užduotį",
+        "continueWithProblem": "Tęsti su šia užduotimi",
+        "paths": {
+            "title": "Kaip norite pradėti?",
+            "subtitle": "Pasirinkite jums tinkantį kelią. Kiti liks pasiekiami vienu spustelėjimu pagrindiniame puslapyje.",
+            "opensInNewTab": "(atsidaro naujame skirtuke)",
+            "BEGINNER": {
+                "title": "Pradedantysis",
+                "description": "Dar nesate apmokę modelio. Užduotis 0 žingsnis po žingsnio Google Colab aplinkoje nuves jus iki pirmojo rezultato."
+            },
+            "INTERMEDIATE": {
+                "title": "Vidutinio lygio",
+                "description": "Jau esate sprendę mašininio mokymosi užduočių. Praktikuokitės su ONIA 2026 vietinio etapo užduotimis."
+            },
+            "ADVANCED": {
+                "title": "Pažengęs",
+                "description": "Ruošiatės patekti į nacionalinę komandą arba IOAI. Įženkite į pažengusiųjų areną ir pakartokite programoje numatytą teoriją."
+            },
+            "links": {
+                "firstProblem": "Pradėti nuo užduoties 0",
+                "easyProblems": "Išspręsti lengvą užduotį",
+                "academyPython": "Python jums naujiena? Pradėkite nuo Academia AI",
+                "oniaLocalSet": "Vietinio etapo užduotys",
+                "learningPlan": "Mokymosi planas",
+                "advancedArena": "Įeiti į pažengusiųjų areną",
+                "syllabus": "ONIA programa"
+            }
+        },
+        "wizardEyebrow": "MLCompete / Sąranka"
     },
     "profileCompletion": {
         "incomplete": "Neužbaigta",
@@ -1219,6 +1807,7 @@
         "dismissIndicator": "Atmesti profilio užpildymo priminimą"
     },
     "join": {
+        "inviteLinkRequired": "Norėdami prisijungti prie šių varžybų, atidarykite organizatoriaus atsiųstą kvietimo nuorodą.",
         "registerFailedInitialMessage": "Registracija nepavyko. Patikrinkite savo duomenis ir bandykite dar kartą.",
         "registerFailedGenericMessage": "Netikėta klaida. Bandykite vėliau.",
         "participantId": "Dalyvio ID",
@@ -1254,52 +1843,52 @@
         "hasSourceCode": "Apima šaltinio kodą"
     },
     "appeals": {
-        "title": "Appeals",
-        "description": "Select the problems you want to appeal and provide a detailed explanation for each one.",
-        "loading": "Loading appeals",
-        "loadErrorTitle": "We couldn't load your appeals",
-        "loadErrorDescription": "Try again to see the current status of your appeals.",
-        "retry": "Try again",
+        "title": "Apeliacijos",
+        "description": "Pasirinkite užduotis, dėl kurių norite pateikti apeliaciją, ir kiekvienai pateikite išsamų paaiškinimą.",
+        "loading": "Įkeliamos apeliacijos",
+        "loadErrorTitle": "Nepavyko įkelti jūsų apeliacijų",
+        "loadErrorDescription": "Bandykite dar kartą, kad pamatytumėte dabartinę savo apeliacijų būseną.",
+        "retry": "Bandyti dar kartą",
         "status": {
-            "pending": "Pending",
-            "accepted": "Accepted",
-            "rejected": "Rejected"
+            "pending": "Laukiama",
+            "accepted": "Patenkinta",
+            "rejected": "Atmesta"
         },
-        "countdownLabel": "Time remaining: {time}",
-        "problemFallback": "Problem #{id}",
-        "committeeResponse": "Committee response",
-        "removeAppealAria": "Remove the appeal for {problem}",
-        "removeProblem": "Remove problem",
-        "reasonLabel": "Reason for the appeal",
-        "reasonPlaceholder": "Explain why you are appealing this problem...",
-        "explanationAria": "Appeal explanation for {problem}",
-        "minimumCharacters": "At least {minimum} characters ({count}/{minimum})",
-        "characterCount": "{count, plural, =1 {1 character} other {# characters}}",
-        "completed": "Completed",
-        "submitSuccess": "{count, plural, =1 {Appeal submitted successfully} other {# appeals submitted successfully}}",
-        "submitError": "We couldn't submit your appeals. Please try again.",
-        "successTitle": "Appeals submitted",
-        "successDescription": "We'll notify you when the committee responds.",
-        "problemsTitle": "Problems",
-        "selectAll": "Select all ({count})",
-        "draftsTitle": "{count, plural, =1 {1 appeal to submit} other {# appeals to submit}}",
-        "selectPrompt": "Select one or more problems above to begin.",
-        "allAppealed": "You have already appealed every available problem.",
-        "completedCount": "{completed}/{total} completed",
-        "completedProgress": "{completed} of {total} appeals completed",
-        "cancel": "Cancel",
-        "submitting": "Submitting...",
-        "submitCount": "{count, plural, =1 {Submit appeal} other {Submit # appeals}}",
-        "yourAppeals": "Your appeals",
-        "appealOther": "Appeal other problems",
-        "submitAppeal": "Submit an appeal",
-        "registeredTitle": "Appeal registered",
-        "registeredDescription": "Your appeal has been registered. Its details will appear here after processing.",
-        "expiredDescription": "The appeal submission period has ended.",
-        "discardTitle": "Discard these appeals?",
-        "discardDescription": "Your unsaved explanations will be lost if you close this form.",
-        "continueEditing": "Continue editing",
-        "discard": "Discard"
+        "countdownLabel": "Liko laiko: {time}",
+        "problemFallback": "Užduotis #{id}",
+        "committeeResponse": "Komisijos atsakymas",
+        "removeAppealAria": "Pašalinti apeliaciją dėl užduoties „{problem}“",
+        "removeProblem": "Pašalinti užduotį",
+        "reasonLabel": "Apeliacijos priežastis",
+        "reasonPlaceholder": "Paaiškinkite, kodėl teikiate apeliaciją dėl šios užduoties...",
+        "explanationAria": "Apeliacijos paaiškinimas dėl užduoties „{problem}“",
+        "minimumCharacters": "Reikia bent {minimum} simbolių ({count}/{minimum})",
+        "characterCount": "{count, plural, =1 {1 simbolis} one {# simbolis} few {# simboliai} many {# simbolio} other {# simbolių}}",
+        "completed": "Užpildyta",
+        "submitSuccess": "{count, plural, =1 {Apeliacija sėkmingai pateikta} one {# apeliacija sėkmingai pateikta} few {# apeliacijos sėkmingai pateiktos} many {# apeliacijos sėkmingai pateikta} other {# apeliacijų sėkmingai pateikta}}",
+        "submitError": "Nepavyko pateikti jūsų apeliacijų. Bandykite dar kartą.",
+        "successTitle": "Apeliacijos pateiktos",
+        "successDescription": "Pranešime jums, kai komisija atsakys.",
+        "problemsTitle": "Užduotys",
+        "selectAll": "Pasirinkti visas ({count})",
+        "draftsTitle": "{count, plural, =1 {1 apeliacija laukia pateikimo} one {# apeliacija laukia pateikimo} few {# apeliacijos laukia pateikimo} many {# apeliacijos laukia pateikimo} other {# apeliacijų laukia pateikimo}}",
+        "selectPrompt": "Norėdami pradėti, aukščiau pasirinkite vieną ar kelias užduotis.",
+        "allAppealed": "Jau pateikėte apeliacijas dėl visų galimų užduočių.",
+        "completedCount": "Užpildyta: {completed}/{total}",
+        "completedProgress": "Užpildyta apeliacijų: {completed} iš {total}",
+        "cancel": "Atšaukti",
+        "submitting": "Pateikiama...",
+        "submitCount": "{count, plural, =1 {Pateikti apeliaciją} one {Pateikti # apeliaciją} few {Pateikti # apeliacijas} many {Pateikti # apeliacijos} other {Pateikti # apeliacijų}}",
+        "yourAppeals": "Jūsų apeliacijos",
+        "appealOther": "Teikti apeliaciją dėl kitų užduočių",
+        "submitAppeal": "Pateikti apeliaciją",
+        "registeredTitle": "Apeliacija užregistruota",
+        "registeredDescription": "Jūsų apeliacija užregistruota. Išsami informacija čia bus rodoma, kai ji bus apdorota.",
+        "expiredDescription": "Apeliacijų teikimo laikotarpis baigėsi.",
+        "discardTitle": "Atmesti šias apeliacijas?",
+        "discardDescription": "Uždarius šią formą, neišsaugoti paaiškinimai bus prarasti.",
+        "continueEditing": "Tęsti redagavimą",
+        "discard": "Atmesti"
     },
     "achievements": {
         "title": "Pasiekimai",
@@ -1395,6 +1984,9 @@
         },
         "names": {
             "FIRST_SOLVE": "Pirmieji žingsniai",
+            "FIRST_UPSOLVE": "Antrasis kvėpavimas",
+            "FIRST_EDITORIAL_READ": "Mokausi iš geriausių",
+            "FIRST_SIMULATION": "Generalinė repeticija",
             "SOLVE_10": "Pradžia",
             "SOLVE_50": "Užduočių medžiotojas",
             "SOLVE_100": "Šimtuko klubas",
@@ -1427,10 +2019,14 @@
             "ARTICLE_AUTHOR_10": "Žinių kūrėjas",
             "ARTICLE_AUTHOR_25": "Bendruomenės žinovas",
             "FIRST_EDITORIAL": "Uždavinio aiškintojas",
-            "EDITORIAL_AUTHOR_10": "Uždavinių sprendimų mentorius"
+            "EDITORIAL_AUTHOR_10": "Uždavinių sprendimų mentorius",
+            "THEORY_STREAK_7": "Teorijos savaitė"
         },
         "descriptions": {
             "FIRST_SOLVE": "Išspręskite savo pirmą užduotį",
+            "FIRST_UPSOLVE": "Išspręskite turo užduotį jam pasibaigus",
+            "FIRST_EDITORIAL_READ": "Perskaitykite savo pirmąjį redakcinį straipsnį",
+            "FIRST_SIMULATION": "Užbaikite ankstesnio turo simuliaciją pateikę bent vieną sprendimą",
             "SOLVE_10": "Išspręskite 10 užduočių",
             "SOLVE_50": "Išspręskite 50 užduočių",
             "SOLVE_100": "Išspręskite 100 užduočių",
@@ -1463,7 +2059,8 @@
             "ARTICLE_AUTHOR_10": "Būkite nurodyti kaip 10 paskelbtų straipsnių autoriai",
             "ARTICLE_AUTHOR_25": "Būkite nurodyti kaip 25 paskelbtų straipsnių autoriai",
             "FIRST_EDITORIAL": "Būkite nurodyti kaip pirmojo paskelbto uždavinio sprendimo autoriai",
-            "EDITORIAL_AUTHOR_10": "Būkite nurodyti kaip 10 paskelbtų uždavinių sprendimų autoriai"
+            "EDITORIAL_AUTHOR_10": "Būkite nurodyti kaip 10 paskelbtų uždavinių sprendimų autoriai",
+            "THEORY_STREAK_7": "Atlikite dienos teorijos testą 7 dienas iš eilės"
         },
         "categories": {
             "PROBLEM_SOLVING": "Užduočių sprendimas",
@@ -1524,7 +2121,13 @@
             "EXPERT": "21-30 lygiai: Įvaldote pagrindus",
             "MASTER": "31-40 lygiai: Pasiekiate meistriškumą",
             "LEGEND": "41-50 lygiai: Legendinis statusas"
-        }
+        },
+        "levelTier": "{level} lygis • {tier}",
+        "totalXpValue": "Iš viso XP: {xp}",
+        "progressValue": "Pažanga: {current} / {needed} XP",
+        "toNextLevel": "{percent} iki {level} lygio",
+        "totalXpMaxLevel": "{xp} XP • Maksimalus lygis",
+        "xpProgressPercent": "{current} / {needed} XP ({percent})"
     },
     "filters": {
         "title": "Filtrai",
@@ -1555,7 +2158,33 @@
         "noResultsDescription": "Pabandykite pakoreguoti filtrus arba paieškos užklausą",
         "resultsCount": "{count, plural, =0 {Nėra užduočių} =1 {1 užduotis} other {# užduotys}}",
         "problemsCount": "{count, plural, =1 {užduotis} other {užduotys}}",
-        "applyingFilters": "Taikomi filtrai..."
+        "applyingFilters": "Taikomi filtrai...",
+        "status": "Būsena",
+        "statusOptions": {
+            "all": "Visos užduotys",
+            "solved": "Išspręstos",
+            "improvable": "Galima pagerinti",
+            "attempted": "Bandytos, be taškų",
+            "unattempted": "Nebandytos"
+        },
+        "statusHint": "Išspręsta reiškia 100 taškų. Galima pagerinti: jūsų rezultatas mažesnis nei 100.",
+        "sources": "Šaltinis",
+        "sourceOptions": {
+            "ONIA_LOCAL": "ONIA – vietinis etapas",
+            "ONIA_COUNTY": "ONIA – apskrities etapas",
+            "ONIA_NATIONAL": "ONIA – nacionalinis etapas",
+            "LOT": "Nacionalinė komanda (Lot)",
+            "IOAI": "IOAI"
+        },
+        "sort": "Rikiavimas",
+        "sortOptions": {
+            "recommended": "Rekomenduojamos",
+            "easiest": "Lengviausios",
+            "mostSolved": "Dažniausiai išspręstos",
+            "newest": "Naujausios",
+            "unattempted": "Pirmiausia nebandytos"
+        },
+        "skillTags": "Įgūdžiai"
     },
     "requiredFields": {
         "title": "Trūkstami privalomi laukai",
@@ -1577,11 +2206,1853 @@
             "schoolTeacher": "Mokytojas koordinatorius"
         },
         "selectInstitution": "Pasirinkti instituciją",
-        "loading": "Checking required information...",
-        "loadErrorTitle": "We couldn't check the required information",
-        "loadErrorDescription": "Try again before continuing with this competition.",
+        "loading": "Tikrinama privaloma informacija...",
+        "loadErrorTitle": "Nepavyko patikrinti privalomos informacijos",
+        "loadErrorDescription": "Prieš tęsdami šias varžybas, bandykite dar kartą.",
         "success": "Informacija sėkmingai atnaujinta",
         "error": "Nepavyko atnaujinti informacijos",
         "updateValues": "Atnaujinti privalomus laukus"
+    },
+    "antiCheat": {
+        "badge": {
+            "label": "Apsauga nuo sukčiavimo",
+            "ariaLabel": "Šiose varžybose įjungta apsaugos nuo sukčiavimo stebėsena",
+            "tooltipTitle": "Apsaugota nuo sukčiavimo",
+            "tooltipDescription": "Šiose varžybose reikalinga programėlė MLCompete Companion, kuri dalyvavimo metu stebi naršyklės veiklą ir veikiančius procesus."
+        },
+        "indicator": {
+            "title": "Apsaugos nuo sukčiavimo stebėsena",
+            "description": "Šiose varžybose taikoma apsaugos nuo sukčiavimo stebėsena, užtikrinanti sąžiningą varžymąsi. Dalyviai turi įdiegti ir paleisti programėlę MLCompete Companion.",
+            "requirements": "Reikalavimai",
+            "requirementsList": {
+                "companionApp": "Įdiekite programėlę MLCompete Companion",
+                "keepRunning": "Varžybų metu laikykite programėlę įjungtą",
+                "consent": "Duokite sutikimą stebėti veiklą"
+            },
+            "monitoringScope": "Stebėsenos apimtis",
+            "monitoringScopeList": {
+                "browserUrls": "Aktyvūs naršyklės URL (tikrinami pagal leidžiamų svetainių sąrašą)",
+                "processes": "Veikiantys procesai (tikrinami pagal draudžiamų programų sąrašą)",
+                "heartbeat": "Ryšio būsena (periodinis ryšio signalas)"
+            },
+            "privacyNote": "Privatumo pastaba: renkami tik URL ir procesų pavadinimai. Puslapių turinys, klavišų paspaudimai ir ekrano vaizdai neįrašomi."
+        },
+        "rules": {
+            "title": "Apsaugos nuo sukčiavimo taisyklės",
+            "description": "Šias varžybas saugo MLCompete apsaugos nuo sukčiavimo sistema. Dalyvaudami sutinkate su šiomis sąlygomis:",
+            "rule1": "Visą varžybų laiką turite būti įdiegę ir paleidę programėlę MLCompete Companion",
+            "rule2": "Jūsų naršyklės veikla bus tikrinama pagal leidžiamų svetainių sąrašą",
+            "rule3": "Veikiantys procesai bus tikrinami pagal draudžiamų programų sąrašą",
+            "rule4": "Pažeidimai gali lemti automatinį diskvalifikavimą",
+            "rule5": "Atsijungimas ir prisijungimas iš naujo varžybų metu gali lemti diskvalifikavimą"
+        },
+        "installModal": {
+            "title": "Reikalinga apsaugos nuo sukčiavimo programėlė Companion",
+            "description": "Šiose varžybose sąžiningam varžymuisi užtikrinti reikalinga programėlė MLCompete Companion. Prieš prisijungdami įdiekite ir paleiskite programėlę.",
+            "downloadSection": {
+                "title": "Atsisiųsti programėlę Companion",
+                "description": "Pasirinkite savo operacinę sistemą ir atsisiųskite diegimo programą:",
+                "windows": "Windows",
+                "windowsDesc": "Windows 10/11 (64 bitų)",
+                "macos": "macOS",
+                "macosDesc": "macOS 11+ (Intel ir Apple Silicon)",
+                "linux": "Linux",
+                "linuxDesc": "Ubuntu, Debian, Fedora (64 bitų)",
+                "downloadFor": "Atsisiųsti {platform} versiją"
+            },
+            "installSteps": {
+                "title": "Diegimo žingsniai",
+                "step1": "Atsisiųskite diegimo programą savo operacinei sistemai",
+                "step2": "Paleiskite diegimo programą ir vykdykite ekrane pateikiamus nurodymus",
+                "step3": "Paleiskite programėlę MLCompete Companion",
+                "step4": "Prisijunkite su savo MLCompete prisijungimo duomenimis",
+                "step5": "Sąraše pasirinkite šias varžybas"
+            },
+            "dataCollection": {
+                "title": "Pranešimas apie duomenų rinkimą",
+                "description": "Varžybų metu programėlė Companion renka šiuos duomenis:",
+                "urls": "Aktyvūs naršyklės URL (leidžiamoms svetainėms patikrinti)",
+                "processes": "Veikiančių procesų pavadinimai (draudžiamoms programoms aptikti)",
+                "timestamps": "Veiklos laiko žymos (pažeidimams sekti)",
+                "privacyNote": "Mes NERENKAME: puslapių turinio, klavišų paspaudimų, ekrano vaizdų ar asmeninių failų."
+            },
+            "consent": {
+                "label": "Suprantu ir sutinku su aukščiau aprašytu duomenų rinkimu",
+                "privacyLink": "Peržiūrėti privatumo politiką"
+            },
+            "buttons": {
+                "cancel": "Atšaukti",
+                "confirm": "Įdiegiau ir prisijungiau",
+                "connecting": "Tikrinamas ryšys..."
+            },
+            "errors": {
+                "notConnected": "Programėlė Companion neaptikta. Įsitikinkite, kad programėlė veikia ir yra prijungta.",
+                "consentRequired": "Norėdami tęsti, turite sutikti su duomenų rinkimo sąlygomis."
+            },
+            "status": {
+                "connected": "Programėlė Companion prijungta",
+                "disconnected": "Programėlė Companion neprijungta",
+                "checking": "Tikrinama ryšio būsena..."
+            }
+        },
+        "disqualificationModal": {
+            "title": "Jūs buvote diskvalifikuoti",
+            "description": "Jūsų dalyvavimas šiose varžybose nutrauktas dėl taisyklių pažeidimo.",
+            "competitionLabel": "Varžybos",
+            "reasonLabel": "Priežastis",
+            "timestampLabel": "Diskvalifikavimo laikas",
+            "warningMessage": "Nebegalite pasiekti šių varžybų užduočių ir pateikti joms sprendimų.",
+            "acknowledgeButton": "Supratau",
+            "contactSupport": "Jei manote, kad tai klaida, susisiekite su varžybų organizatoriais."
+        },
+        "disqualification": {
+            "bannerTitle": "Jūs esate diskvalifikuoti",
+            "bannerDescription": "Jūs buvote diskvalifikuoti iš šių varžybų. Kol varžybos vyksta, negalite pateikti sprendimų.",
+            "reason": "Priežastis",
+            "disqualifiedAt": "Diskvalifikavimo laikas",
+            "submissionBlocked": "Pateikimai užblokuoti, nes esate diskvalifikuoti iš šių varžybų."
+        },
+        "statusIndicator": {
+            "connected": "Prijungta",
+            "monitoring": "Stebima",
+            "interrupted": "Nutrūko",
+            "disconnected": "Atjungta",
+            "connectedTooltip": "Programėlė Companion prijungta ir pasirengusi stebėti.",
+            "monitoringTooltip": "Programėlė Companion varžybų metu aktyviai stebi jūsų veiklą.",
+            "interruptedTooltip": "Ryšys su programėle Companion nutrūko. Įsitikinkite, kad programėlė veikia.",
+            "disconnectedTooltip": "Programėlė Companion neprijungta. Paleiskite programėlę ir prisijunkite."
+        },
+        "companionStatus": {
+            "checking": "Tikrinama ryšio būsena...",
+            "connected": "Programėlė Companion prijungta",
+            "connectedWithMode": "Programėlė Companion prijungta ({mode})",
+            "disconnected": "Programėlė Companion neprijungta",
+            "modeLabel": "Režimas",
+            "modes": {
+                "PreJoin": "Prieš prisijungiant",
+                "Active": "Aktyvi stebėsena",
+                "Inactive": "Neaktyvus"
+            },
+            "instructions": {
+                "title": "Norėdami prisijungti:",
+                "step1": "Atsisiųskite programėlę MLCompete Companion",
+                "step2": "Paleiskite programėlę ir prisijunkite",
+                "step3": "Programėlėje pasirinkite šias varžybas",
+                "refresh": "Tikrinti ryšį",
+                "checking": "Tikrinama...",
+                "download": "Atsisiųsti programėlę"
+            }
+        },
+        "connectionGate": {
+            "checking": "Tikrinamas ryšys su programėle Companion...",
+            "retry": "Bandyti dar kartą",
+            "connected": "Programėlė Companion prijungta",
+            "notConnected": {
+                "title": "Reikalinga programėlė Companion",
+                "description": "Šiose varžybose turi veikti programėlė MLCompete Companion. Norėdami pasiekti varžybų turinį, paleiskite programėlę ir prisijunkite.",
+                "steps": {
+                    "title": "Norėdami tęsti:",
+                    "step1": "Atsisiųskite ir įdiekite programėlę MLCompete Companion",
+                    "step2": "Paleiskite programėlę ir prisijunkite prie savo paskyros",
+                    "step3": "Programėlėje pasirinkite šias varžybas"
+                },
+                "checkAgain": "Tikrinti ryšį",
+                "download": "Atsisiųsti programėlę",
+                "startSetup": "Pradėti sąranką"
+            },
+            "interrupted": {
+                "title": "Ryšys nutrūko",
+                "description": "Ryšys su jūsų programėle Companion prarastas. Kad nebūtumėte diskvalifikuoti, įsitikinkite, kad programėlė veikia.",
+                "lastSeen": "Paskutinis ryšio signalas prieš {seconds} s",
+                "checkNow": "Tikrinti dabar"
+            }
+        },
+        "onboardingGate": {
+            "title": "Reikalinga saugios naršyklės sąranka",
+            "sebTitle": "Safe Exam Browser sąranka",
+            "description": "Atlikite šiuos veiksmus, kad prisijungtumėte prie varžybų {competitionName}.",
+            "sebDescription": "Šiose varžybose reikalinga Safe Exam Browser (SEB) – saugi naršyklė, kuri egzamino metu neleidžia naudotis kitomis programomis. Norėdami pradėti, atlikite toliau nurodytus veiksmus.",
+            "setupOnlyTitle": "Užbaikite saugios naršyklės sąranką",
+            "setupOnlyDescription": "Jūs įtraukti į varžybas {competitionName}. Atlikite šiuos veiksmus, kad nustatytumėte Safe Exam Browser ir pasiektumėte varžybų užduotis.",
+            "cancelButton": "Atšaukti",
+            "loading": "Tikrinama sąrankos būsena...",
+            "errorLoading": "Nepavyko patikrinti jūsų sąrankos būsenos. Bandykite dar kartą.",
+            "retry": "Bandyti dar kartą",
+            "stepIndicator": {
+                "ariaLabel": "Sąrankos eiga",
+                "stepComplete": "{step} - Atlikta",
+                "stepActive": "{step} - Dabartinis žingsnis",
+                "stepPending": "{step} - Laukiama"
+            },
+            "steps": {
+                "sebDownload": {
+                    "title": "Atsisiųsti Safe Exam Browser",
+                    "description": "Safe Exam Browser (SEB) – nemokama saugi naršyklė, naudojama internetiniams egzaminams. Atsisiųskite ir įdiekite ją savo įrenginyje.",
+                    "downloadFor": "Atsisiųsti ({platform})",
+                    "platforms": {
+                        "windows": "Windows",
+                        "macos": "macOS",
+                        "ios": "iOS/iPadOS"
+                    },
+                    "platformDesc": {
+                        "windows": "Windows 10/11 (64 bitų)",
+                        "macos": "macOS 11 Big Sur arba naujesnė",
+                        "ios": "iOS/iPadOS 12 arba naujesnė"
+                    },
+                    "noLinux": "Safe Exam Browser nėra skirta Linux sistemai. Dalyvaukite naudodami Windows, macOS arba iOS įrenginį.",
+                    "confirmButton": "Įdiegiau SEB",
+                    "learnMore": "Sužinokite daugiau apie Safe Exam Browser"
+                },
+                "install": {
+                    "title": "Įdiegti ir paleisti",
+                    "description": "Įdiekite Safe Exam Browser savo įrenginyje ir įsitikinkite, kad ji tinkamai paleidžiama.",
+                    "confirmButton": "Įdiegiau ir paleidau SEB",
+                    "step1": "Atidarykite atsisiųstą diegimo failą",
+                    "step2": "Vykdykite ekrane pateikiamus nurodymus, kad užbaigtumėte diegimą",
+                    "step3": "Vieną kartą paleiskite Safe Exam Browser ir patikrinkite, ar ji veikia"
+                },
+                "sebConfig": {
+                    "title": "Atsisiųsti varžybų konfigūraciją",
+                    "description": "Atsisiųskite konfigūracijos failą, kuris susieja Safe Exam Browser su šiomis varžybomis.",
+                    "downloadButton": "Atsisiųsti SEB konfigūracijos failą",
+                    "instructions": "Atsisiuntę dukart spustelėkite .seb failą. Safe Exam Browser automatiškai atsidarys su tinkamais šių varžybų nustatymais.",
+                    "confirmButton": "Atidariau konfigūracijos failą"
+                },
+                "consent": {
+                    "title": "Sutikti ir prisijungti",
+                    "description": "Peržiūrėkite egzamino sąlygas ir patvirtinkite, kad prisijungtumėte prie varžybų.",
+                    "sebWarningTitle": "Svarbu – atidžiai perskaitykite",
+                    "sebWarning1": "Kai pradėsite, Safe Exam Browser užrakins jūsų ekraną varžybų puslapyje. Negalėsite persijungti į kitas programas.",
+                    "sebWarning2": "Uždarius arba išjungus Safe Exam Browser varžybų metu, būsite automatiškai diskvalifikuoti.",
+                    "sebWarning3": "Prieš pradėdami įsitikinkite, kad turite stabilų interneto ryšį.",
+                    "sebCheckboxLabel": "Suprantu, kad Safe Exam Browser išjungimas varžybų metu reiškia diskvalifikavimą, ir sutinku dalyvauti šiomis sąlygomis",
+                    "privacyLink": "Peržiūrėti privatumo politiką",
+                    "joinButton": "Prisijungti prie varžybų",
+                    "joining": "Prisijungiama...",
+                    "completeSetupButton": "Užbaigti sąranką",
+                    "completing": "Užbaigiama..."
+                }
+            },
+            "errors": {
+                "consentRequired": "Norėdami tęsti, turite sutikti su egzamino sąlygomis.",
+                "joinFailed": "Nepavyko prisijungti prie varžybų. Bandykite dar kartą."
+            }
+        },
+        "problemAccessGate": {
+            "checking": "Tikrinama apsaugos nuo sukčiavimo būsena...",
+            "onboardingRequired": {
+                "title": "Reikalinga apsaugos nuo sukčiavimo sąranka",
+                "description": "Prieš pasiekdami varžybų {competitionName} užduotis, turite užbaigti apsaugos nuo sukčiavimo sąranką.",
+                "startButton": "Pradėti sąranką"
+            },
+            "connectionLost": {
+                "title": "Ryšys prarastas",
+                "description": "Ryšys su jūsų programėle Companion prarastas. Kad nebūtumėte diskvalifikuoti, įsitikinkite, kad programėlė veikia.",
+                "lastSeen": "Paskutinis ryšio signalas prieš {seconds} s",
+                "reconnect": "Tikrinti ryšį"
+            }
+        },
+        "setupRequired": {
+            "title": "Reikalinga sąranka",
+            "description": "Jūs įtraukti į šias varžybas, tačiau prieš pasiekdami užduotis turite užbaigti apsaugos nuo sukčiavimo sąranką.",
+            "completeSetup": "Užbaigti sąranką"
+        }
+    },
+    "seb": {
+        "badge": {
+            "label": "Reikalinga SEB",
+            "ariaLabel": "Šiose varžybose reikalinga Safe Exam Browser",
+            "tooltipTitle": "Reikalinga Safe Exam Browser",
+            "tooltipDescription": "Norėdami dalyvauti šiose varžybose, turite naudoti Safe Exam Browser."
+        },
+        "download": {
+            "title": "Reikalinga Safe Exam Browser",
+            "description": "Saugiam dalyvavimui šiose varžybose reikalinga Safe Exam Browser (SEB).",
+            "whatIsSeb": "SEB – saugi naršyklė, kuri varžybų metu neleidžia naudotis kitomis programomis.",
+            "downloadConfig": "Atsisiųsti SEB konfigūraciją",
+            "downloadConfigDescription": "Atsisiųskite šį failą ir atidarykite jį su SEB, kad pradėtumėte varžybas.",
+            "installers": {
+                "title": "Įdiegti Safe Exam Browser",
+                "windows": "Windows",
+                "macos": "macOS",
+                "ios": "iOS/iPadOS"
+            },
+            "steps": {
+                "title": "Kaip dalyvauti",
+                "step1": "Įdiekite Safe Exam Browser savo platformai",
+                "step2": "Atsisiųskite toliau pateiktą varžybų konfigūracijos failą",
+                "step3": "Atidarykite .seb failą, kad SEB būtų paleista kiosko režimu",
+                "step4": "Prisijunkite ir atlikite varžybų užduotis"
+            }
+        }
+    },
+    "joinConfirmation": {
+        "title": "Interneto apribojimai",
+        "description": "Prisijungus prie varžybų {competitionName}, jūsų įrenginyje bus įjungti interneto apribojimai:",
+        "restrictions": {
+            "title": "Ribota prieiga prie interneto",
+            "description": "Galėsite lankytis tik leidžiamų svetainių sąraše esančiose svetainėse. Tai užtikrina sąžiningas varžybas, nes užkertamas kelias naudotis neleistinais ištekliais."
+        },
+        "blockedCategories": {
+            "title": "Blokuojamų svetainių kategorijos",
+            "item1": "Socialiniai tinklai ir pokalbių platformos",
+            "item2": "DI asistentai ir kodo generavimo įrankiai",
+            "item3": "Visos kitos svetainės, nesančios leidžiamų sąraše"
+        },
+        "automaticRemoval": {
+            "title": "Automatinis panaikinimas",
+            "description": "Šie apribojimai bus automatiškai panaikinti, kai varžybos baigsis arba kai iš jų išeisite. Jūsų įprasta prieiga prie interneto bus atkurta."
+        },
+        "cancel": "Atšaukti",
+        "acceptAndJoin": "Sutikti ir prisijungti"
+    },
+    "problemProposals": {
+        "eyebrow": "Užduočių laboratorija",
+        "title": "Paverskite stiprią idėją nauju iššūkiu",
+        "description": "Parenkite išsamų užduoties pasiūlymą, išbandykite jo vertinimo programą izoliuotoje patikroje ir nusiųskite platformos komandai vieną patikrintą paketą.",
+        "newProposal": "Naujas užduoties pasiūlymas",
+        "evaluatorGuide": "Vertinimo programos vadovas",
+        "untitled": "Užduotis be pavadinimo",
+        "noSummary": "Pridėkite trumpą santrauką, paaiškinančią iššūkį.",
+        "updated": "Atnaujinta {date}",
+        "stats": {
+            "total": "Iš viso",
+            "inReview": "Peržiūrima",
+            "needsWork": "Reikia pakeitimų"
+        },
+        "safety": {
+            "title": "Privatus, kol jo nepatvirtins administratorius",
+            "description": "Etaloniniai atsakymai, vertinimo programos kodas ir patikros pateikimai prieinami tik recenzentams. Patvirtinus pasiūlymą, užduoties juodraštis importuojamas į administravimo skydelį ir niekada nepaskelbiamas automatiškai."
+        },
+        "library": {
+            "title": "Jūsų pasiūlymai",
+            "description": "Tęskite juodraštį, paleiskite patikrą arba atsakykite į recenzentų atsiliepimus."
+        },
+        "empty": {
+            "title": "Jūsų pirmoji užduotis gali prasidėti čia",
+            "description": "Sudėkite kartu idėją, sąlygą, failus, vertinimo programą ir taškų skaičiavimo schemą. Privatų juodraštį galite išsaugoti dar prieš tai, kai viskas bus paruošta.",
+            "action": "Pradėti pasiūlymą"
+        },
+        "readiness": {
+            "label": "Pasiūlymo parengtumas"
+        },
+        "difficulty": {
+            "EASY": "Lengvas",
+            "MEDIUM": "Vidutinis",
+            "HARD": "Sunkus"
+        },
+        "status": {
+            "DRAFT": "Juodraštis",
+            "PENDING": "Peržiūrima",
+            "CHANGES_REQUESTED": "Reikalingi pakeitimai",
+            "APPROVED": "Priimta · laukia paskelbimo",
+            "REJECTED": "Nepatvirtinta"
+        },
+        "pagination": {
+            "label": "Užduočių pasiūlymų puslapiai",
+            "previous": "Ankstesnis puslapis",
+            "next": "Kitas puslapis",
+            "page": "{page} puslapis iš {pages}"
+        },
+        "access": {
+            "title": "Užduočių pasiūlymai šiai paskyrai nepasiekiami",
+            "description": "Jūsų paskyra kol kas negali pasiekti dalyvių pasiūlymų darbo srities."
+        },
+        "error": {
+            "title": "Nepavyko įkelti jūsų užduočių pasiūlymų",
+            "description": "Pasiūlymų darbo sritis laikinai nepasiekiama. Bandykite dar kartą.",
+            "retry": "Bandyti dar kartą"
+        },
+        "steps": {
+            "label": "Užduoties pasiūlymo žingsniai",
+            "idea": {
+                "short": "Idėja",
+                "title": "Apibrėžkite iššūkį",
+                "description": "Trumpai ir tiksliai parodykite recenzentams, ko dalyviai išmoks ir ką sukurs."
+            },
+            "statement": {
+                "short": "Sąlyga",
+                "title": "Parašykite sąlygą dalyviams",
+                "description": "Paaiškinkite uždavinį, duomenis, laukiamą išvestį, apribojimus ir pavyzdžius. Palaikomas Markdown, lentelės, formulės ir kodo blokai."
+            },
+            "files": {
+                "short": "Failai",
+                "title": "Surinkite peržiūros paketą",
+                "description": "Kiekvienas failas turi nustatytą paskirtį ir matomumą. Privatūs vertinimo failai niekada neatskleidžiami dalyviams."
+            },
+            "evaluator": {
+                "short": "Vertinimo programa",
+                "title": "Patikrinkite vertinimo programos sąsają",
+                "description": "Prieš prašydami administratoriaus peržiūros, paleiskite vertinimo programą su savo pavyzdžiu ir etaloniniais atsakymais."
+            },
+            "scoring": {
+                "short": "Taškai",
+                "title": "Padarykite taškų skaičiavimą suprantamą",
+                "description": "Pavadinkite kiekvieną dalinę užduotį ir metriką tiksliai taip, kaip dalyviai turėtų jas matyti vertinimo rezultatuose."
+            },
+            "review": {
+                "short": "Peržiūra",
+                "title": "Nusiųskite vieną išsamų ir saugų paketą",
+                "description": "Išspręskite visas parengtumo patikras, pridėkite recenzentams naudingo konteksto ir pateikite dabartinę versiją."
+            }
+        },
+        "editor": {
+            "back": "Grįžti į mano pasiūlymus",
+            "newEyebrow": "Naujas užduoties juodraštis",
+            "editEyebrow": "Užduoties pasiūlymo redagavimas",
+            "saving": "Išsaugoma...",
+            "autosavePending": "Laukiama automatinio išsaugojimo",
+            "savedLocally": "Atkurta iš vietinės kopijos",
+            "saved": "Visi pakeitimai išsaugoti",
+            "save": "Išsaugoti juodraštį",
+            "previous": "Atgal",
+            "next": "Išsaugoti ir tęsti",
+            "submit": "Pateikti peržiūrėti",
+            "resubmit": "Pateikti pakeitimus iš naujo",
+            "cancelReview": "Atšaukti peržiūrą",
+            "inReview": "Vyksta peržiūra",
+            "approved": "Priimta · laukia paskelbimo",
+            "reviewLockedTitle": "Recenzentai tikrina šią versiją.",
+            "reviewLockedDescription": "Kol pasiūlymas yra eilėje, jį galima tik skaityti. Jei vėl reikia jį redaguoti, atšaukite peržiūrą."
+        },
+        "fields": {
+            "title": {
+                "label": "Užduoties pavadinimas",
+                "placeholder": "Įsimintinas ir tikslus iššūkio pavadinimas"
+            },
+            "summary": {
+                "label": "Trumpa santrauka",
+                "placeholder": "Ką turi sukurti dalyviai ir kuo šis iššūkis naudingas?",
+                "help": "Tai taps trumpu, lengvai peržvelgiamu aprašymu užduočių kataloge."
+            },
+            "difficulty": {
+                "label": "Numatomas sudėtingumas"
+            },
+            "evaluationType": {
+                "label": "Pateikimo formatas",
+                "help": "Pasirinkite formatą, kuriuo vertinimo programa gaus dalyvių sprendimus."
+            },
+            "statement": {
+                "label": "Užduoties sąlyga",
+                "placeholder": "Pradėkite nuo tikslo, tada aprašykite duomenis, išvestį, apribojimus ir pavyzdžius...",
+                "help": "Sąlyga turi būti savarankiška. Neprivalomi atsisiunčiami priedai tvarkomi skiltyje „Failai“; niekada neįklijuokite čia laikinų įkėlimo ar atsisiuntimo URL.",
+                "characters": "Simbolių: {count}"
+            },
+            "author": {
+                "title": "Viešas autoriaus nurodymas",
+                "help": "Jei pasiūlymas bus patvirtintas, bus rodomas būtent toks vardas ir pavardė. Galite nurodyti originalų užduoties autorių.",
+                "firstName": "Vardas",
+                "lastName": "Pavardė",
+                "noEmail": "Autoriaus vardas yra viešas. Naudokite vardą, o ne el. pašto adresą."
+            },
+            "categories": {
+                "label": "Kategorijos",
+                "help": "Pasirinkite temas, kurios padės dalyviams rasti užduotį. Galite pasirinkti iki 20."
+            },
+            "metricPreference": {
+                "label": "Rikiavimo taisyklė",
+                "help": "Tai nustato, kaip lyderių lentelėse rikiuojamos lygios ar konkuruojančios metrikos reikšmės."
+            }
+        },
+        "metricPreference": {
+            "BIGGER_IS_BETTER": "Didesnė metrika – geriau",
+            "SMALLER_IS_BETTER": "Mažesnė metrika – geriau",
+            "FASTER_SUBMISSION_IS_BETTER": "Esant lygybei, laimi ankstesnis pateikimas"
+        },
+        "files": {
+            "privacyNotice": "Failai, pažymėti „Tik recenzentams“, pateikiami per privačią, ribotą laiką galiojančią prieigą. Į įkeliamus failus neįtraukite slaptažodžių, prieigos raktų, asmens duomenų ar trečiųjų šalių slaptų duomenų.",
+            "reviewersOnly": "Tik recenzentams",
+            "publicAfterApproval": "Viešas po patvirtinimo",
+            "maxSize": "Daugiausia {size}",
+            "choose": "Pasirinkti failą",
+            "uploading": "Ruošiamas saugus įkėlimas...",
+            "hashing": "Tikrinamas failas: {percent}%",
+            "missing": "Failas dar neįkeltas.",
+            "tooLarge": "Šis failas viršija {size} ribą.",
+            "open": "Atidaryti {name}",
+            "delete": "Ištrinti {name}",
+            "statementImages": "Pagalbiniai failai yra tik atsisiunčiami priedai. Niekada neįklijuokite jų laikinų įkėlimo ar atsisiuntimo URL į sąlygą.",
+            "roles": {
+                "PUBLIC_DATASET": {
+                    "title": "Duomenų rinkinys dalyviams",
+                    "description": "Duomenų rinkinys arba pradinis archyvas, kurį dalyviai gauna paskelbus užduotį."
+                },
+                "GROUND_TRUTH": {
+                    "title": "Etaloniniai atsakymai",
+                    "description": "Privačios laukiamos reikšmės, kurias naudoja vertinimo programa. Įkelkite CSV, TXT, JSON arba ZIP failą, nepriklausomai nuo dalyvių pateikimo formato."
+                },
+                "EVALUATOR_SCRIPT": {
+                    "title": "Pasirinktinė vertinimo programa",
+                    "description": "Python failas, įgyvendinantis dabartinę vertinimo programos sąsają."
+                },
+                "SAMPLE_SUBMISSION": {
+                    "title": "Pavyzdinis pateikimas",
+                    "description": "Privatus patikros pavyzdys, kuris turi atitikti pasirinktą pateikimo formatą. Po peržiūros jis automatiškai ištrinamas ir niekada neskelbiamas."
+                },
+                "BASELINE_SCRIPT": {
+                    "title": "Bazinis Colab sprendimas",
+                    "description": "Python failas solution.py su funkcija main(dataset_path, output_path), kuri apmoko paprastą modelį ir įrašo pateikimo failą (pavyzdžiui, submission.csv). Patvirtinus jis tampa pradiniu kodu kiekvieno dalyvio Colab bloknote."
+                },
+                "REFERENCE_SUBMISSION": {
+                    "title": "Etaloninis pateikimas (neprivaloma)",
+                    "description": "Neprivalomas privatus, tikrai teisingas rezultatas, suteikiantis recenzentams dar vieną būdą patikrinti rezultatus ir vertinimo programos veikimą."
+                },
+                "SUPPORTING_FILE": {
+                    "title": "Pagalbinis failas",
+                    "description": "Neprivalomos atsisiunčiamos diagramos, dokumentacija, licencijos ar kiti priedai. Jie automatiškai neįterpiami į sąlygą."
+                }
+            }
+        },
+        "evaluator": {
+            "contractSummary": "Pagal dabartinę sąsają vertinimo programa vykdoma izoliuotoje aplinkoje, o realaus laiko riba – {seconds} s.",
+            "openGuide": "Atidaryti visą vadovą",
+            "validationTitle": "Vertinimo programos patikra",
+            "validationDescription": "Platforma tikrina importus, failų suderinamumą, grąžinamas reikšmes, dalines užduotis, laiko ribas ir etaloninį paleidimą, nieko neskelbdama.",
+            "run": "Paleisti patikrą",
+            "retry": "Kartoti patikrą",
+            "running": "Vykdoma patikra",
+            "staleGuidance": "Ši užklausa viršijo patikros laiko ribą arba nebeatitinka išsaugotų failų. Paleiskite naują patikrą.",
+            "requiredFiles": "Būtini paleidimui",
+            "addFiles": "Eiti į failus"
+        },
+        "validationStatus": {
+            "NOT_RUN": "Dar nepatikrinta",
+            "QUEUED": "Eilėje",
+            "RUNNING": "Vykdoma",
+            "PASSED": "Patikra sėkminga",
+            "FAILED": "Patikra nepavyko",
+            "STALE": "Patikra pasenusi"
+        },
+        "scoring": {
+            "subtasksTitle": "Dalinės užduotys ir metrikos",
+            "subtasksDescription": "Funkcijų pavadinimai lieka subtask1, subtask2 ir t. t. Šios etiketės paaiškina jų rezultatus.",
+            "addSubtask": "Pridėti dalinę užduotį",
+            "defaultSubtask": "Dalinė užduotis {number}",
+            "name": "Dalinės užduoties pavadinimas",
+            "metric": "Metrikos etiketė",
+            "metricPlaceholder": "Tikslumas, MAE, F1...",
+            "removeSubtask": "Pašalinti dalinę užduotį {number}"
+        },
+        "review": {
+            "feedbackTitle": "Recenzento atsiliepimas",
+            "cancelChangesTitle": "Uždaryti šią peržiūros užklausą?",
+            "cancelChangesDescription": "Jūsų pasiūlymas ir failai išliks, pasiūlymas vėl taps įprastu juodraščiu ir bus pašalintas iš aktyvios peržiūros eilės.",
+            "cancelChangesAction": "Atšaukti peržiūros užklausą",
+            "checklistTitle": "Parengtumo kontrolinis sąrašas",
+            "complete": "Atlikta",
+            "incomplete": "Neatlikta",
+            "status": "Dabartinis parengtumas",
+            "ready": "Šią versiją galima pateikti.",
+            "notReady": "Prieš pateikdami atlikite likusius žingsnius.",
+            "noteLabel": "Pastaba recenzentams (neprivaloma)",
+            "notePlaceholder": "Paaiškinkite neįprastus failų formatus, vertinimo programos sprendimus ar viską, ką recenzentai turėtų atidžiai patikrinti...",
+            "noteHelp": "Neįklijuokite prisijungimo duomenų ar privačių nuorodų. Recenzentai jau gauna kontroliuojamą prieigą prie privačių failų.",
+            "deleteDraftTitle": "Ištrinti šį nenaudotą juodraštį",
+            "deleteDraftDescription": "Galima tik tol, kol pasiūlymas dar nė karto nebuvo pateiktas. Juodraščio ir jo įkeltų failų atkurti nebus galima.",
+            "deleteDraftAction": "Ištrinti juodraštį",
+            "deleteConfirmTitle": "Visam laikui ištrinti šį užduoties juodraštį?",
+            "deleteConfirmDescription": "Pasiūlymas bus pašalintas, o visi įkelti failai suplanuoti saugiam ištrynimui. Šio veiksmo atšaukti negalima.",
+            "deleteConfirmCancel": "Palikti juodraštį",
+            "deleteConfirmAction": "Ištrinti visam laikui",
+            "acceptedTitle": "Priimta į užduočių katalogą",
+            "publicationPending": "Administratorius dabar turi paslėptą užduoties juodraštį, kurį turi parengti. Dalyviams užduotis taps prieinama tik po atskiro paskelbimo žingsnio; jums nieko daryti nereikia.",
+            "checks": {
+                "idea": {
+                    "title": "Aiški idėja",
+                    "description": "Pavadinimas ir santrauka paaiškina, ką turi atlikti dalyvis."
+                },
+                "statement": {
+                    "title": "Išsami sąlyga",
+                    "description": "Dalyviams skirtame aprašyme pakanka informacijos uždaviniui išspręsti."
+                },
+                "files": {
+                    "title": "Privalomi failai",
+                    "description": "Yra duomenų rinkinys, etaloniniai atsakymai, vertinimo programa ir pavyzdinis pateikimas. Etaloninis pateikimas neprivalomas."
+                },
+                "evaluator": {
+                    "title": "Galiojanti patikra",
+                    "description": "Naujausia išsaugota versija sėkmingai praėjo izoliuotą vertinimo programos patikrą."
+                },
+                "scoring": {
+                    "title": "Taškų skaičiavimo etiketės",
+                    "description": "Kiekviena dalinė užduotis turi matomą pavadinimą ir metriką."
+                }
+            }
+        },
+        "validation": {
+            "title": "Pridėkite bent 3 simbolių pavadinimą.",
+            "summary": "Pridėkite bent 20 simbolių trumpą santrauką.",
+            "statement": "Užduoties sąlygoje parašykite bent 80 simbolių.",
+            "authorFirstName": "Pridėkite autoriaus vardą.",
+            "authorLastName": "Pridėkite autoriaus pavardę.",
+            "notReady": "Prieš pateikdami šią versiją, atlikite visas parengtumo patikras."
+        },
+        "errors": {
+            "save": "Nepavyko išsaugoti užduoties juodraščio.",
+            "upload": "Nepavyko įkelti failo.",
+            "deleteAsset": "Nepavyko pašalinti failo.",
+            "deleteProposal": "Nepavyko ištrinti užduoties juodraščio.",
+            "validation": "Nepavyko paleisti vertinimo programos patikros.",
+            "action": "Nepavyko atnaujinti peržiūros užklausos.",
+            "editorParse": "Vizualinis redaktorius negalėjo perskaityti dalies šio Markdown teksto. Persijunkite į Markdown režimą ir pataisykite jį neprarasdami šaltinio.",
+            "conflict": "Yra naujesnė pasiūlymo versija. Prieš tęsdami įkelkite ją iš naujo, kad niekas nebūtų perrašyta.",
+            "forbidden": "Nebeturite prieigos redaguoti šio pasiūlymo.",
+            "pendingLimit": "Jau turite didžiausią leistiną peržiūros laukiančių pasiūlymų skaičių. Palaukite sprendimo arba atšaukite vieną užklausą.",
+            "reload": "Iš naujo įkelti naujausią versiją"
+        },
+        "toasts": {
+            "saved": "Užduoties juodraštis išsaugotas",
+            "fileUploaded": "Failas saugiai įkeltas",
+            "validationStarted": "Vertinimo programos patikra pradėta",
+            "submitted": "Pasiūlymas pateiktas peržiūrėti",
+            "cancelled": "Peržiūros užklausa atšaukta",
+            "deleted": "Užduoties juodraštis ištrintas"
+        },
+        "guide": {
+            "back": "Grįžti į užduočių pasiūlymus",
+            "eyebrow": "Vertinimo programos sąsaja v{version}",
+            "title": "Parašykite vertinimo programą, kuria recenzentai galėtų pasitikėti",
+            "description": "Naudokite paskelbtą funkcijų sąsają ir minimalų deterministinį įgyvendinimą. Patikros paleidimas tikrina suderinamumą toje pačioje ribotoje aplinkoje, kuri naudojama peržiūros metu.",
+            "contract": {
+                "title": "Privaloma Python sąsaja",
+                "hash": "Sąsajos kontrolinė suma",
+                "entrypoint": "Pagrindinis įėjimo taškas",
+                "returns": "Grąžinama reikšmė",
+                "subtasks": "Neprivalomos dalinės užduotys",
+                "routing": "Rankinio maršrutizavimo žymė",
+                "signatures": "Visi palaikomi įvesties deriniai",
+                "signatureCase": "{number}. Pateikimas: {submission}; etaloniniai atsakymai: {groundTruth}",
+                "inputKind": {
+                    "TABULAR": "CSV, TXT, JSON, NPY arba NPZ duomenų lentelė (DataFrame)",
+                    "ZIP": "išskleisto ZIP archyvo katalogas"
+                }
+            },
+            "template": {
+                "title": "Pradinis šablonas",
+                "copy": "Kopijuoti šabloną",
+                "copied": "Nukopijuota"
+            },
+            "files": {
+                "title": "Surinkite atkuriamą testų paketą",
+                "optional": "Neprivaloma",
+                "localTest": "Vietinio testavimo komanda",
+                "dataset": {
+                    "title": "Duomenų rinkinys dalyviams",
+                    "description": "Įkelkite būtent tą viešą duomenų rinkinį arba pradinį archyvą, kurio dalyviams reikia uždaviniui išspręsti."
+                },
+                "evaluator": {
+                    "title": "Vertinimo scenarijus",
+                    "description": "Pateikite evaluator.py su viena iš keturių palaikomų signatūrų ir privaloma keturių reikšmių grąžinimo forma."
+                },
+                "groundTruth": {
+                    "title": "Etaloniniai atsakymai",
+                    "description": "Naudokite reprezentatyvias privačias eilutes su tiksliai tais stulpeliais ir tipais, kurių tikisi vertinimo programa."
+                },
+                "sample": {
+                    "title": "Pavyzdinis pateikimas",
+                    "description": "Pateikite privatų, tikrai teisingą bandomąjį pateikimą patikrai. Po peržiūros jis automatiškai ištrinamas ir niekada neskelbiamas."
+                },
+                "reference": {
+                    "title": "Etaloninis pateikimas",
+                    "description": "Pasirinktinai įtraukite dar vieną privatų, tikrai teisingą rezultatą, kurio įvertį galite paaiškinti. Po peržiūros jis automatiškai ištrinamas."
+                }
+            },
+            "security": {
+                "title": "Vertinimo programa yra kodas, o ne vieta slaptiems duomenims",
+                "description": "Patikra vykdoma be išorinės tinklo prieigos ir su griežtomis išteklių ribomis. Vertinimas turi būti deterministinis ir apsiriboti pateiktomis duomenų lentelėmis bei darbo sritimi."
+            },
+            "limits": {
+                "title": "Vykdymo ribos",
+                "timeout": "Realus vykdymo laikas",
+                "seconds": "{count} s",
+                "script": "Vertinimo programos failas"
+            },
+            "libraries": {
+                "title": "Prieinamos bibliotekos"
+            },
+            "formats": {
+                "title": "Palaikomi duomenų formatai"
+            },
+            "start": "Pradėti užduoties pasiūlymą"
+        }
+    },
+    "organizerDataConsent": {
+        "title": "Bendrinti papildomus paskyros ir registracijos duomenis su organizatoriumi {organizer}",
+        "thirdPartyExplanation": "{organizer} yra nepriklausomas trečiosios šalies šių varžybų organizatorius. Jei sutiksite, MLCompete pateiks toliau nurodytus duomenis (jei jie yra jūsų paskyroje ar varžybų registracijoje) tik tam, kad organizatorius galėtų patikrinti ir valdyti jūsų dalyvavimą šiose varžybose:",
+        "fields": {
+            "email": "El. pašto adresas",
+            "name": "Vardas ir pavardė",
+            "grade": "Klasė",
+            "institution": "Institucija"
+        },
+        "publicIdentityNotice": "Jūsų viešai rodomas vardas, vartotojo vardas ir dalyvavimo būsena organizatoriui matomi bet kuriuo atveju. Šis pasirinkimas valdo tik aukščiau išvardytus papildomus duomenis.",
+        "optionalAndReversible": "Tai neprivaloma ir neturi įtakos prisijungimui. Vėliau tai galėsite pakeisti. Išjungus bendrinimą, MLCompete ateityje neberodys šių papildomų duomenų organizatoriui, tačiau jau įvykusios prieigos atšaukti neįmanoma. Jei pagal vietos įstatymus šiam pasirinkimui reikia tėvų ar globėjo leidimo, prieš sutikdami jų paklauskite.",
+        "explicitConsent": "Aiškiai sutinku, kad MLCompete pateiktų šiuos papildomus paskyros ir registracijos duomenis organizatoriui {organizer}.",
+        "settings": {
+            "title": "Duomenų bendrinimas su organizatoriumi",
+            "controlLabel": "Bendrinti duomenis",
+            "shared": "Bendrinimas įjungtas",
+            "notShared": "Nebendrinama",
+            "saving": "Išsaugoma…",
+            "error": "Nepavyko išsaugoti jūsų pasirinkimo. Jis nepakeistas."
+        }
+    },
+    "competitionHosting": {
+        "hub": {
+            "eyebrow": "Varžybų organizavimas",
+            "title": "Surenkite varžybas savo bendruomenei",
+            "description": "Prašykite nemokamo talpinimo, parenkite peržiūrėtas užduotis ir valdykite dalyvius vienoje darbo srityje.",
+            "newRequest": "Prašyti nemokamo talpinimo",
+            "participants": "dalyviai",
+            "noDescription": "Trumpo aprašymo dar nėra.",
+            "updated": "Atnaujinta {date}",
+            "managed": {
+                "title": "Jūsų valdomos varžybos",
+                "description": "Patvirtintos varžybos, kuriose valdote informaciją, užduotis, kvietimus ir dalyvius.",
+                "emptyTitle": "Kol kas nevaldote jokių varžybų",
+                "emptyDescription": "Čia bus rodomas patvirtintas talpinimo prašymas."
+            },
+            "requests": {
+                "title": "Talpinimo prašymai",
+                "description": "Juodraščiai ir prašymai, kuriuos šiuo metu peržiūri MLCompete komanda.",
+                "emptyTitle": "Dar nepateikėte varžybų prašymo",
+                "emptyDescription": "Aprašykite renginį ir jo tvarkaraštį. Talpinimas MLCompete platformoje nemokamas."
+            }
+        },
+        "pagination": {
+            "label": "{section}: puslapiai",
+            "page": "{page} puslapis iš {pages}",
+            "previous": "Ankstesnis",
+            "next": "Kitas"
+        },
+        "status": {
+            "DRAFT": "Juodraštis",
+            "PENDING": "Peržiūrima",
+            "CHANGES_REQUESTED": "Reikalingi pakeitimai",
+            "APPROVED": "Patvirtinta",
+            "REJECTED": "Nepatvirtinta",
+            "CANCELLED": "Atšaukta"
+        },
+        "lifecycle": {
+            "UPCOMING": "Būsimos",
+            "ONGOING": "Vykstančios",
+            "ENDED": "Pasibaigusios"
+        },
+        "requestMode": {
+            "COMPETITION_ONLY": {
+                "title": "Pirmiausia varžybos",
+                "short": "Užduotys pridedamos po patvirtinimo",
+                "description": "Pateikite varžybų prašymą dabar. Po patvirtinimo kiekvieną užduotį pateikite peržiūrėti iš jos organizatoriaus darbo srities."
+            },
+            "WITH_PROBLEMS": {
+                "title": "Varžybos su užduotimis",
+                "short": "Varžybos ir užduotys kartu",
+                "description": "Prieš siųsdami prašymą, parenkite varžybas ir bent vieną išsamų užduoties pasiūlymą."
+            }
+        },
+        "requestEditor": {
+            "back": "Grįžti į mano varžybas",
+            "newEyebrow": "Naujas talpinimo prašymas",
+            "editEyebrow": "Talpinimo prašymas",
+            "untitled": "Varžybos be pavadinimo",
+            "feedback": "Recenzento atsiliepimas",
+            "format": {
+                "title": "Pasirinkite, kaip pradėti",
+                "description": "Galite pateikti prašymą tik dėl varžybų arba iš karto įtraukti peržiūrai skirtus užduočių pasiūlymus."
+            },
+            "details": {
+                "title": "Varžybų informacija"
+            },
+            "settings": {
+                "title": "Tvarkaraštis ir nustatymai"
+            },
+            "problems": {
+                "title": "Užduotys",
+                "withProblems": "Prieš siunčiant šį talpinimo prašymą, bent viena susieta užduotis turi būti pateikta peržiūrėti.",
+                "later": "Patvirtinus šį prašymą, užduotis pridėkite ir pateikite iš varžybų darbo srities.",
+                "add": "Pridėti užduotį",
+                "untitled": "Užduotis be pavadinimo",
+                "empty": "Dar nesusietas nė vienas užduoties pasiūlymas."
+            },
+            "readiness": {
+                "title": "Parengta peržiūrai",
+                "identity": "Pavadinimas ir santrauka",
+                "schedule": "Būsimas tvarkaraštis, ne ilgiau kaip 180 dienų",
+                "details": "Aprašymas ir taisyklės",
+                "problem": "Viena pateikta užduotis"
+            }
+        },
+        "fields": {
+            "name": "Varžybų pavadinimas",
+            "shortDescription": "Trumpas aprašymas",
+            "description": "Išsamus aprašymas",
+            "rules": "Taisyklės",
+            "startTime": "Prasideda",
+            "endTime": "Baigiasi",
+            "competitionType": "Vertinimo režimas",
+            "access": "Prieiga",
+            "selectionLimit": "Pasirenkamų pateikimų skaičius kiekvienai užduočiai",
+            "commentsEnabled": "Įjungti diskusijas",
+            "commentsEnabledHelp": "Dalyviai gali naudotis varžybų diskusijų funkcijomis.",
+            "allowPublicQuestions": "Leisti viešus klausimus",
+            "allowPublicQuestionsHelp": "Patvirtintus klausimus gali matyti visi dalyviai."
+        },
+        "competitionType": {
+            "CLASSIC": "Klasikinis: galutiniai rezultatai paslėpti iki pabaigos",
+            "CASUAL": "Laisvas: galutiniai rezultatai matomi iš karto"
+        },
+        "access": {
+            "PRIVATE": "Tik su kvietimu",
+            "PUBLIC": "Viešai matomos"
+        },
+        "actions": {
+            "save": "Išsaugoti juodraštį",
+            "saveChanges": "Išsaugoti pakeitimus",
+            "cancelReview": "Atšaukti peržiūrą",
+            "manageCompetition": "Valdyti varžybas",
+            "resubmit": "Pateikti pakeitimus iš naujo",
+            "submit": "Pateikti peržiūrėti",
+            "createDraft": "Sukurti juodraštį",
+            "delete": "Ištrinti juodraštį"
+        },
+        "deleteDialog": {
+            "title": "Ištrinti šį talpinimo prašymą?",
+            "description": "Juodraštis bus pašalintas visam laikui. Šio veiksmo atšaukti negalima.",
+            "cancel": "Palikti juodraštį",
+            "confirm": "Ištrinti"
+        },
+        "validation": {
+            "name": "Įveskite bent 3 simbolių varžybų pavadinimą.",
+            "schedule": "Pasirinkite varžybų pradžios ir pabaigos datą bei laiką.",
+            "problemRequired": "Pirmiausia pateikite bent vieną susietą užduoties pasiūlymą.",
+            "notReady": "Prieš peržiūrą užpildykite privalomą varžybų informaciją."
+        },
+        "toasts": {
+            "saved": "Talpinimo prašymas išsaugotas",
+            "cancelled": "Peržiūra atšaukta",
+            "submitted": "Talpinimo prašymas pateiktas",
+            "deleted": "Juodraštis ištrintas",
+            "competitionSaved": "Varžybos atnaujintos"
+        },
+        "errors": {
+            "conflict": "Šis puslapis pasenęs. Prieš atlikdami kitą pakeitimą, įkelkite jį iš naujo.",
+            "save": "Nepavyko išsaugoti talpinimo prašymo.",
+            "action": "Nepavyko atnaujinti peržiūros užklausos.",
+            "delete": "Nepavyko ištrinti juodraščio.",
+            "hasLibraryImports": "Šiame ture yra iš bibliotekos importuotų užduočių, todėl turas turi likti privatus. Kol turas neprasidėjo, importuotas užduotis galite pašalinti puslapyje „Užduotys“ ir tada padaryti turą viešą."
+        },
+        "clone": {
+            "action": "Klonuoti",
+            "dialogTitle": "Klonuoti „{name}“?",
+            "dialogDescription": "Į kopiją perkeliami tekstai ir nustatymai. Neperkeliamos pradžios ir pabaigos datos, užduotys ir dalyviai. Tai naujas prašymas, išsaugomas kaip juodraštis: prieš talpinimą jis vėl peržiūrimas.",
+            "confirm": "Klonuoti",
+            "cancel": "Atšaukti",
+            "created": "Kopija sukurta kaip juodraštis. Pasirinkite turo datas.",
+            "errors": {
+                "limit": "Pasiekėte talpinimo prašymų ribą. Ištrinkite nebereikalingą juodraštį arba bandykite vėliau.",
+                "generic": "Nepavyko sukurti kopijos. Bandykite dar kartą."
+            }
+        },
+        "markdown": {
+            "tabsLabel": "{field}: rašymas ir peržiūra",
+            "write": "Rašyti",
+            "preview": "Peržiūra",
+            "hint": "Formatuokite tekstą naudodami Markdown: antraštės (#), sąrašai (-), **paryškintas tekstas**, nuorodos, lentelės, kodo blokai ir LaTeX formulės tarp $…$. Scenarijai ir stiliai pašalinami.",
+            "loading": "Generuojama peržiūra…",
+            "empty": "Dar nieko neparašėte, ką būtų galima peržiūrėti.",
+            "blank": "Iš šio teksto neliko nieko, ką būtų galima parodyti.",
+            "tooLong": "Peržiūra veikia tik tekstams iki {max, number} simbolių, o šiame tekste jų yra {count, number}. Tekstą vis tiek galima išsaugoti.",
+            "retry": "Bandyti dar kartą",
+            "errors": {
+                "limit": "Per trumpą laiką paprašėte per daug peržiūrų. Palaukite minutę ir bandykite dar kartą.",
+                "generic": "Nepavyko sugeneruoti peržiūros. Bandykite dar kartą."
+            }
+        },
+        "library": {
+            "title": "Užduotys iš bibliotekos",
+            "description": "Pridėkite į savo turą viešų praktikos užduočių. Kiekvienas importas yra kopija: dalyviai ją sprendžia ture, o bibliotekos užduotis lieka nepakitusi.",
+            "privateNote": "Turas su importuotomis užduotimis turi likti privatus: kol jos yra, turo negalima padaryti viešo.",
+            "retry": "Bandyti dar kartą",
+            "unavailable": {
+                "title": "Į šį turą importuoti negalima",
+                "general": "Importuoti iš bibliotekos galima tik į privačius, dar neprasidėjusius turus.",
+                "public": "Šis turas yra viešas.",
+                "started": "Šis turas jau prasidėjo.",
+                "notApproved": "Šio turo talpinimas dar nepatvirtintas."
+            },
+            "imported": {
+                "title": "Importuota į šį turą",
+                "count": "{count} iš {limit}",
+                "empty": "Dar neimportavote nė vienos užduoties iš bibliotekos.",
+                "importedAt": "Importuota {date}",
+                "remove": "Pašalinti",
+                "removeLabel": "Pašalinti užduotį {title}",
+                "loadError": "Nepavyko įkelti importuotų užduočių."
+            },
+            "remove": {
+                "title": "Pašalinti „{title}“ iš turo?",
+                "description": "Kopija jūsų ture bus ištrinta. Bibliotekos užduotis lieka nepakitusi, ir kol turas neprasidėjo, ją galite importuoti dar kartą.",
+                "confirm": "Pašalinti",
+                "cancel": "Palikti užduotį"
+            },
+            "search": {
+                "title": "Ieškoti bibliotekoje",
+                "label": "Užduoties pavadinimas",
+                "placeholder": "pavyzdžiui: klasifikavimas",
+                "submit": "Ieškoti",
+                "loading": "Ieškoma bibliotekoje…",
+                "results": "{count, plural, =0 {Užduočių nerasta} one {Rasta # užduotis} few {Rastos # užduotys} many {Rasta # užduoties} other {Rasta # užduočių}}",
+                "empty": "Paiešką atitinkančių viešų užduočių nėra.",
+                "error": "Nepavyko įkelti bibliotekos.",
+                "import": "Importuoti",
+                "importLabel": "Importuoti užduotį {title}",
+                "alreadyImported": "Importuota",
+                "alreadyImportedLabel": "Importuota: {title}",
+                "opensInNewTab": "(atsidaro naujame skirtuke)"
+            },
+            "toasts": {
+                "imported": "Užduotis importuota į turą",
+                "removed": "Užduotis pašalinta iš turo"
+            },
+            "errors": {
+                "notAllowed": "Importuoti nebegalima: turas turi būti privatus, patvirtintas ir dar neprasidėjęs.",
+                "duplicate": "Ši užduotis jau importuota į šį turą.",
+                "limit": "Pasiekėte turui taikomą {limit, plural, one {# importuotos užduoties} few {# importuotų užduočių} many {# importuotos užduoties} other {# importuotų užduočių}} ribą.",
+                "notFound": "Šios užduoties bibliotekoje nebėra.",
+                "import": "Nepavyko importuoti užduoties. Bandykite dar kartą.",
+                "removeNotAllowed": "Šios užduoties nebegalima pašalinti: importuotas užduotis galima šalinti tik prieš prasidedant turui.",
+                "remove": "Nepavyko pašalinti užduoties. Bandykite dar kartą."
+            }
+        },
+        "problemStatus": {
+            "DRAFT": "Juodraštis",
+            "PENDING": "Peržiūrima",
+            "CHANGES_REQUESTED": "Reikalingi pakeitimai",
+            "APPROVED": "Patvirtinta",
+            "REJECTED": "Nepatvirtinta"
+        },
+        "problemDifficulty": {
+            "EASY": "Lengvas",
+            "MEDIUM": "Vidutinis",
+            "HARD": "Sunkus"
+        },
+        "problemEditor": {
+            "back": "Grįžti į {competition}",
+            "scopeLabel": "Varžybų užduotis",
+            "scopeDescription": "Šis pasiūlymas priklauso varžyboms {competition}. Jam taikoma tokia pati techninė patikra ir peržiūra kaip ir kiekvienam viešam užduoties pasiūlymui.",
+            "submit": "Pateikti užduotį peržiūrėti",
+            "approvedTitle": "Užduotis patvirtinta",
+            "approvedDescription": "Peržiūrėta užduotis susieta su varžybomis {competition} ir bus prieinama pagal varžybų tvarkaraštį."
+        },
+        "publicCta": {
+            "title": "Norite surengti savo varžybas?",
+            "description": "Talpinimas nemokamas. Pasiūlykite renginį, pateikite užduotis peržiūrėti ir kvieskite dalyvius iš savo organizatoriaus darbo srities.",
+            "action": "Surengti varžybas nemokamai"
+        },
+        "organizer": {
+            "back": "Grįžti į mano varžybas",
+            "publicPage": "Atidaryti dalyvių puslapį",
+            "eyebrow": "Organizatoriaus darbo sritis",
+            "stats": {
+                "status": "Būsena",
+                "problems": "Užduotys",
+                "participants": "Dalyviai"
+            },
+            "tabs": {
+                "label": "Varžybų valdymas",
+                "overview": "Apžvalga",
+                "details": "Informacija",
+                "problems": "Užduotys",
+                "participants": "Dalyviai"
+            },
+            "overview": {
+                "title": "Varžybų apžvalga",
+                "noDescription": "Pridėkite trumpą aprašymą, kad dalyviai iš karto suprastų, koks tai renginys.",
+                "starts": "Prasideda",
+                "ends": "Baigiasi",
+                "access": "Formatas",
+                "attention": "Trumpai",
+                "pendingInvites": "Laukiantys kvietimai",
+                "problemProposals": "Užduočių pasiūlymai",
+                "nextTitle": "Tolesni veiksmai",
+                "actions": {
+                    "inviteTitle": "Pakviesti dalyvius",
+                    "inviteDescription": "Raskite platformos vartotojus arba išsiųskite saugų kvietimą el. paštu.",
+                    "problemTitle": "Pateikti užduotį",
+                    "problemDescription": "Parenkite duomenų rinkinį ir vertinimo programą, tada pateikite užduotį peržiūrėti.",
+                    "detailsTitle": "Peržiūrėti varžybų informaciją",
+                    "detailsDescription": "Pasirūpinkite, kad tvarkaraštis, taisyklės ir matomumas būtų tikslūs."
+                }
+            },
+            "details": {
+                "title": "Varžybų informacija",
+                "description": "Tvarkykite dalyviams matomą turinį ir nustatymus, kuriuos šiuo metu saugu keisti.",
+                "permissionTitle": "Organizatoriaus valdikliai",
+                "permissionDescription": "Prieinami laukai priklauso nuo dabartinio varžybų etapo. Pakeitimus saugo versijų patikra.",
+                "locked": "Šiame varžybų etape šių nustatymų nebegalima keisti."
+            },
+            "problems": {
+                "title": "Varžybų užduotys",
+                "description": "Kiekviena užduotis lieka susieta su šiomis varžybomis ir pereina techninę patikrą bei redakcinę peržiūrą.",
+                "add": "Pridėti užduotį",
+                "emptyTitle": "Užduočių dar nėra",
+                "emptyDescription": "Pradėkite pasiūlymą su viešu duomenų rinkiniu, vertinimo programa, etaloniniais atsakymais ir pavyzdiniu pateikimu."
+            }
+        },
+        "participants": {
+            "invite": {
+                "title": "Pakviesti dalyvius",
+                "description": "Pakvieskite esamą MLCompete vartotoją neatskleisdami privačių paskyros duomenų arba išsiųskite saugią nuorodą el. pašto adresu.",
+                "mode": {
+                    "PLATFORM_USER": "Platformos vartotojas",
+                    "EMAIL": "El. pašto adresas"
+                },
+                "modeLabel": "Kvietimo gavėjas",
+                "searchLabel": "Rasti vartotoją",
+                "searchPlaceholder": "Ieškoti pagal vartotojo vardą arba vardą ir pavardę",
+                "clearUser": "Išvalyti pasirinktą vartotoją",
+                "noUsers": "Prieinamų vartotojų nerasta.",
+                "emailLabel": "Dalyvio el. paštas",
+                "emailPlaceholder": "participant@example.org",
+                "emailHelp": "Prieš priimdamas kvietimą gavėjas gali prisijungti arba susikurti paskyrą.",
+                "messageLabel": "Žinutė (neprivaloma)",
+                "messagePlaceholder": "Pridėkite dalyviui naudingo konteksto.",
+                "send": "Siųsti kvietimą",
+                "locked": "Kvietimus siųsti galima tik patvirtinus talpinimo prašymą ir tik tol, kol varžybose leidžiama valdyti dalyvius."
+            },
+            "pending": {
+                "title": "Kvietimai",
+                "description": "Peržiūrėkite visus kvietimus ir tvarkykite tuos, kurie dar laukia atsakymo. Saugios nuorodos nustoja galioti po septynių dienų.",
+                "empty": "Kvietimų dar nėra.",
+                "resend": "Siųsti dar kartą",
+                "retryEmail": "Bandyti išsiųsti dar kartą",
+                "revoke": "Atšaukti",
+                "deliveryLabel": "El. laiško pristatymas",
+                "deliveryAttemptedAt": "· {date}",
+                "delivery": {
+                    "QUEUED": "Laiškas eilėje",
+                    "SENT": "Laiškas išsiųstas",
+                    "FAILED": "Laiško pristatyti nepavyko"
+                },
+                "status": {
+                    "PENDING": "Laukiama",
+                    "ACCEPTED": "Priimtas",
+                    "REVOKED": "Atšauktas",
+                    "EXPIRED": "Pasibaigęs"
+                }
+            },
+            "list": {
+                "title": "Dalyviai",
+                "count": "{count, plural, one {# aktyvus dalyvis} few {# aktyvūs dalyviai} many {# aktyvaus dalyvio} other {# aktyvių dalyvių}}",
+                "empty": "Dar neprisijungė nė vienas dalyvis.",
+                "external": "Dalyvio paskyra",
+                "active": "Aktyvus",
+                "removed": "Pašalintas",
+                "removeLabel": "Pašalinti {name}",
+                "profileShared": "Profilis bendrinamas",
+                "profileNotShared": "Profilis nebendrinamas",
+                "personalFields": {
+                    "name": "Vardas ir pavardė",
+                    "email": "El. paštas",
+                    "grade": "Klasė",
+                    "institution": "Institucija"
+                }
+            },
+            "remove": {
+                "title": "Pašalinti {name}?",
+                "description": "Dalyvis praras prieigą prie šių varžybų.",
+                "withSubmissions": "Dalyvis praras prieigą, tačiau jo esami pateikimai ir audito istorija bus išsaugoti.",
+                "cancel": "Palikti dalyvį",
+                "confirm": "Pašalinti"
+            },
+            "errors": {
+                "conflict": "Šis dalyvis arba kvietimas jau pasikeitė. Atnaujinkite puslapį ir bandykite dar kartą.",
+                "chooseUser": "Pirmiausia pasirinkite platformos vartotoją.",
+                "invitesLocked": "Šiame varžybų etape kvietimai nepasiekiami.",
+                "email": "Įveskite galiojantį el. pašto adresą.",
+                "emailDeliveryFailed": "Kvietimas sukurtas, tačiau jo laiško pristatyti nepavyko. Pabandykite išsiųsti dar kartą iš toliau esančio kvietimo.",
+                "invite": "Nepavyko išsiųsti kvietimo.",
+                "resend": "Nepavyko pakartotinai išsiųsti kvietimo.",
+                "revoke": "Nepavyko atšaukti kvietimo.",
+                "remove": "Nepavyko pašalinti dalyvio."
+            },
+            "toasts": {
+                "invited": "Kvietimas išsiųstas",
+                "resent": "Kvietimas išsiųstas dar kartą",
+                "emailQueued": "Kvietimo laiškas įtrauktas į eilę",
+                "emailSent": "Kvietimo laiškas išsiųstas",
+                "emailFailed": "Kvietimas sukurtas, tačiau laiško pristatyti nepavyko",
+                "revoked": "Kvietimas atšauktas",
+                "removed": "Dalyvis pašalintas"
+            }
+        },
+        "invitation": {
+            "eyebrow": "Kvietimas į varžybas",
+            "title": "Esate pakviesti dalyvauti varžybose",
+            "description": "Priimkite kvietimą, kad prisijungtumėte prie šių varžybų su savo MLCompete paskyra.",
+            "unavailableTitle": "Šis kvietimas nepasiekiamas",
+            "unavailableDescription": "Galbūt nuorodos galiojimas baigėsi, ji buvo atšaukta arba jau panaudota.",
+            "checking": "Saugiai tikrinamas kvietimas…",
+            "retry": "Bandyti dar kartą",
+            "browseCompetitions": "Naršyti varžybas",
+            "competition": "Varžybos",
+            "organizer": "Organizatorius",
+            "recipient": "Gavėjas",
+            "expires": "Galioja iki",
+            "status": "Būsena: {status}",
+            "accept": "Priimti ir prisijungti",
+            "accepting": "Prisijungiama…",
+            "signIn": "Prisijunkite, kad priimtumėte",
+            "errors": {
+                "unavailable": "Šio kvietimo nebegalima priimti.",
+                "generic": "Nepavyko atidaryti šio kvietimo."
+            }
+        }
+    },
+    "problemSets": {
+        "title": "Užduočių rinkiniai",
+        "eyebrow": "Praktikuokitės pagal temas",
+        "eyebrowSet": "Užduočių rinkinys",
+        "description": "ONIA komandos atrinktos užduotys ta tvarka, kuria verta jas spręsti. Juosta rodo, kiek jų išsprendėte surinkdami 100 taškų.",
+        "metaDescription": "Atrinkti mašininio mokymosi užduočių rinkiniai pasiruošti ONIA: pirmosios užduotys, ONIA 2026 etapai, kompiuterinė rega ir NLP.",
+        "allProblems": "Visos užduotys",
+        "problemCount": "{count, plural, one {# užduotis} few {# užduotys} many {# užduoties} other {# užduočių}}",
+        "progress": "Išspręsta {solved} iš {total}",
+        "improvable": "Galima pagerinti: {count}",
+        "progressLabel": "Pažanga rinkinyje {title}: išspręsta {solved} iš {total} užduočių",
+        "open": "Atidaryti rinkinį",
+        "start": "Pradėti nuo pirmosios užduoties",
+        "continue": "Tęsti: {title}",
+        "completed": "Išsprendėte visas šio rinkinio užduotis. Puiku!",
+        "signInForProgress": "Prisijunkite, kad matytumėte, kiek kiekvieno rinkinio užduočių išsprendėte.",
+        "empty": "Užduočių rinkinių dar nepaskelbta.",
+        "errorLoading": "Nepavyko įkelti užduočių rinkinių.",
+        "errorLoadingSet": "Nepavyko įkelti šio užduočių rinkinio.",
+        "backToSets": "Visi rinkiniai",
+        "problemsInSet": "Šio rinkinio užduotys",
+        "noProblemsYet": "Šiame rinkinyje dar nėra viešų užduočių.",
+        "rowTitle": "Užduočių rinkiniai",
+        "rowDescription": "Užduotys, sugrupuotos pagal temas ir ONIA etapus, su jūsų pažanga.",
+        "viewAll": "Visi rinkiniai"
+    },
+    "simulation": {
+        "title": "Simuliuoti šias varžybas",
+        "description": "Išspręskite užduotis per {duration} – tiek, kiek truko turas. Pabaigoje pamatysite, kurią vietą būtumėte užėmę galutinėje lyderių lentelėje tarp {count, plural, one {# dalyvio} few {# dalyvių} many {# dalyvio} other {# dalyvių}}.",
+        "rules": "Įskaitomas geriausias jūsų kiekvienos užduoties rezultatas iš pateikimų, atliktų simuliacijos metu. Kitaip nei ture, jūs nesirenkate, kurie pateikimai įskaitomi. Simuliaciją galite sustabdyti bet kada.",
+        "start": "Pradėti simuliaciją",
+        "starting": "Pradedama...",
+        "signIn": "Prisijunkite, kad pradėtumėte simuliaciją",
+        "runningElsewhere": "Jau vykdote kitą simuliaciją. Užbaikite ją prieš pradėdami naują.",
+        "goToRunning": "Eiti į vykstančią simuliaciją",
+        "notYet": "Simuliacija bus prieinama, kai bus paskelbti galutiniai rezultatai.",
+        "runningTitle": "Vyksta simuliacija",
+        "timeLeft": "Liko laiko",
+        "problemsTitle": "Simuliacijos užduotys",
+        "problem": "Užduotis",
+        "yourScore": "Jūsų rezultatas",
+        "bestOfficial": "Geriausias ture",
+        "submissions": "Pateikimai",
+        "noScore": "–",
+        "finishNow": "Baigti simuliaciją dabar",
+        "finishConfirm": "Baigti dabar? Vėlesni pateikimai nebus įskaičiuoti.",
+        "keepGoing": "Tęsti",
+        "finishing": "Baigiama...",
+        "resultTitle": "Simuliacijos rezultatas",
+        "rank": "Jūsų vieta būtų {rank} iš {total}",
+        "tied": "{count, plural, =1 {vieta dalijama su vienu dalyviu} one {vieta dalijama su # dalyviu} few {vieta dalijama su # dalyviais} many {vieta dalijama su # dalyvio} other {vieta dalijama su # dalyvių}}",
+        "betterThan": "Geriau nei {percent}% dalyvių",
+        "totalScore": "Jūsų rezultatas",
+        "topScore": "Geriausias",
+        "medianScore": "Mediana",
+        "pending": "{count, plural, =1 {Vienas pateikimas dar vertinamas} one {# pateikimas dar vertinamas} few {# pateikimai dar vertinami} many {# pateikimo dar vertinama} other {# pateikimų dar vertinama}}; rezultatas gali pasikeisti.",
+        "tryAgain": "Simuliuoti dar kartą",
+        "previousAttempts": "Jūsų ankstesnės simuliacijos",
+        "attemptSummary": "Taškai: {score}, vieta: {rank} iš {total}",
+        "banner": "Vyksta simuliacija",
+        "bannerLink": "Peržiūrėti simuliaciją",
+        "timeUp": "Laikas baigėsi. Skaičiuojamas jūsų rezultatas...",
+        "error": "Nepavyko atnaujinti simuliacijos. Bandykite dar kartą.",
+        "durationHours": "{hours, plural, one {# valandą} few {# valandas} many {# valandos} other {# valandų}}",
+        "durationHoursMinutes": "{hours, plural, one {# valandą} few {# valandas} many {# valandos} other {# valandų}} {minutes} min.",
+        "durationMinutes": "{minutes} min."
+    },
+    "skillTags": {
+        "label": "Įgūdžiai",
+        "groups": {
+            "TASK": "Uždavinio tipas",
+            "DATA": "Duomenys",
+            "TECHNIQUE": "Metodas",
+            "METRIC": "Metrika"
+        },
+        "tags": {
+            "CLASSIFICATION": "Klasifikavimas",
+            "REGRESSION": "Regresija",
+            "CLUSTERING": "Klasterizavimas",
+            "TABULAR": "Lenteliniai duomenys",
+            "COMPUTER_VISION": "Kompiuterinė rega",
+            "NLP": "Tekstas (NLP)",
+            "AUDIO": "Garsas",
+            "TIME_SERIES": "Laiko eilutės",
+            "FEATURE_ENGINEERING": "Požymių inžinerija",
+            "METRIC_ACCURACY": "Tikslumas",
+            "METRIC_F1": "F1, preciziškumas, jautrumas",
+            "METRIC_AUC": "ROC AUC",
+            "METRIC_MAE": "MAE (absoliučioji paklaida)",
+            "METRIC_MSE": "MSE, RMSE, R²",
+            "METRIC_CLUSTERING": "ARI, NMI (klasterizavimas)",
+            "METRIC_IOU": "IoU, mAP",
+            "METRIC_CORRELATION": "Koreliacija (Spearmano, Pearsono, MCC)",
+            "METRIC_CUSTOM": "Konkrečios užduoties įvertis"
+        }
+    },
+    "problemGuidance": {
+        "hints": {
+            "title": "Užuominos",
+            "progress": "Atidaryta {revealed} iš {total}",
+            "hintNumber": "Užuomina {number}",
+            "open": "Atidaryti užuominą {number}",
+            "tryFirst": "Pirmiausia pabandykite patys. Užuominos atidaromos po vieną.",
+            "oneAtATime": "Kitą atidarykite tik tada, jei įstrigote.",
+            "allOpen": "Atidarėte visas užuominas.",
+            "signInPrompt": "Užuominos atidaromos po vieną, kiekvienai paskyrai atskirai.",
+            "signIn": "Prisijunkite, kad jas atidarytumėte",
+            "lockedRound": "Užuominos pasirodys pasibaigus turui.",
+            "lockedSimulation": "Kol simuliuojate šį turą, užuominos paslėptos.",
+            "error": "Nepavyko atidaryti užuominos. Bandykite dar kartą."
+        },
+        "editorial": {
+            "title": "Redakcinis straipsnis",
+            "lockedAttempt": "Redakcinis straipsnis atsidarys po jūsų pirmojo šios užduoties pateikimo. Pirmiausia pabandykite, tada skaitykite.",
+            "lockedSignIn": "Prisijunkite ir pateikite sprendimą, kad atidarytumėte redakcinį straipsnį.",
+            "lockedSimulation": "Kol simuliuojate šį turą, redakcinis straipsnis paslėptas.",
+            "lockedRound": "Redakcinis straipsnis pasirodys pasibaigus turui.",
+            "waitingOfficial": "Jūsų laukia oficialus turo redakcinis straipsnis su išskirtais sprendimais.",
+            "waitingCommunity": "{count, plural, =1 {Jūsų laukia vienas bendruomenės redakcinis straipsnis.} one {Jūsų laukia # bendruomenės redakcinis straipsnis.} few {Jūsų laukia # bendruomenės redakciniai straipsniai.} many {Jūsų laukia # bendruomenės redakcinio straipsnio.} other {Jūsų laukia # bendruomenės redakcinių straipsnių.}}",
+            "signIn": "Prisijungti",
+            "officialTitle": "Oficialus redakcinis straipsnis · {competition}"
+        },
+        "next": {
+            "eyebrow": "Išsprendėte",
+            "title": "Toliau: {title}",
+            "reasonSameTagHarder": "Ta pati tema, vienu žingsniu sunkiau.",
+            "reasonPath": "Kita jūsų ONIA kelio modulio užduotis: {module}.",
+            "reasonRecommended": "Rekomenduojama jums iš dar neišspręstų užduočių.",
+            "open": "Atidaryti užduotį"
+        }
+    },
+    "path": {
+        "eyebrow": "ONIA kelias",
+        "title": "Jūsų kelias į ONIA",
+        "description": "Kelių savaičių moduliai: Academia AI pamokos, platformos užduotys ir tikro turo simuliacija. Savaitės skaičiuojamos nuo tada, kai pradedate, o jūsų pažanga išsaugoma.",
+        "errorLoading": "Nepavyko įkelti ONIA kelio.",
+        "retry": "Bandyti dar kartą",
+        "startOption": "{week} savaitė · {position} modulis: {title}",
+        "start": {
+            "title": "Pradėti kelią",
+            "description": "Pasirinkite, nuo kur pradėti. Jei jau mokate Python, praleiskite pirmuosius modulius; savaitės skaičiuojamos nuo šiandien.",
+            "choose": "Pradėti nuo",
+            "submit": "Pradėti",
+            "move": "Perkelti pradžią",
+            "error": "Nepavyko išsaugoti. Bandykite dar kartą.",
+            "change": "Pakeisti pradžios tašką",
+            "changeHint": "Pasirinkus kitą pradžios savaitę, skaičiavimas prasidės iš naujo nuo šiandien. Atliktos pamokos ir užduotys liks pažymėtos kaip atliktos."
+        },
+        "signedOut": {
+            "title": "Išsaugokite savo pažangą",
+            "description": "Prisijunkite, kad visada žinotumėte, kur sustojote: platforma įsimena jūsų Academia AI pamokas, užduotis ir simuliacijas.",
+            "signIn": "Prisijungti"
+        },
+        "week": "{week} savaitė iš {total}",
+        "continue": "Tęsti nuo ten, kur sustojote",
+        "finished": "Įveikėte visą kelią. Puiku!",
+        "scheduled": "Šią savaitę: {position} modulis, {title}",
+        "modulesTitle": "Moduliai",
+        "modulesDescription": "{total, plural, one {# savaitė} few {# savaitės} many {# savaitės} other {# savaičių}} – nuo pirmosios Python programos iki nacionalinio etapo simuliacijos.",
+        "noModules": "Moduliai netrukus atsiras čia.",
+        "moduleAriaLabel": "{position} modulis: {title}",
+        "weeks": "{from}–{to} savaitės",
+        "youAreHere": "Jūs esate čia",
+        "yourWeek": "Jūsų savaitė",
+        "status": {
+            "NOT_STARTED": "Nepradėta",
+            "IN_PROGRESS": "Vykdoma",
+            "DONE": "Atlikta"
+        },
+        "stepsDone": "Atlikta žingsnių: {done} iš {total}",
+        "progressLabel": "Pažanga: {title}",
+        "next": {
+            "kind": {
+                "LESSON": "Academia AI pamoka",
+                "PROBLEM": "Užduotis",
+                "CHECKPOINT": "Kontrolinė simuliacija"
+            },
+            "untitled": "Kitas žingsnis",
+            "openLesson": "Atidaryti pamoką",
+            "solveProblem": "Spręsti užduotį",
+            "simulate": "Pasirinkti simuliaciją",
+            "opensAcademy": "(atidaro Academia AI naujame skirtuke)"
+        },
+        "library": {
+            "title": "Biblioteka",
+            "description": "Ankstesnio mokymosi plano dokumentai: programa, kurso konspektai, vadovėliai, redakciniai straipsniai ir nacionalinės komandos medžiaga. Moduliuose pateikiamos nuorodos į juos ten, kur jie naudingi."
+        },
+        "module": {
+            "back": "Visi moduliai",
+            "eyebrow": "{position} modulis · {from}–{to} savaitės",
+            "startPath": "Pradėkite kelią, kad matytumėte, kur esate",
+            "signInForProgress": "Prisijunkite, kad matytumėte, ką šiame modulyje jau atlikote.",
+            "lessons": "Academia AI pamokos",
+            "lessonsHint": "Pamoka pažymima kaip atlikta, kai Academia AI platformoje su ta pačia paskyra išsprendžiate jos pratimą. Pamokos yra rumunų kalba.",
+            "done": "Atlikta",
+            "openLesson": "Atidaryti pamoką",
+            "problems": "Užduotys",
+            "target": "tikslas: {score, plural, one {# taškas} few {# taškai} many {# taško} other {# taškų}}",
+            "anyScore": "bet koks rezultatas virš 0",
+            "best": "jūsų geriausias rezultatas: {score}",
+            "openProblem": "Atidaryti",
+            "checkpoint": "Kontrolinė simuliacija",
+            "checkpointHint": "Simuliuokite turą su jo laiko riba, kaip tikrose varžybose, ir pažiūrėkite, kurią vietą būtumėte užėmę.",
+            "checkpointHintChoice": "Pasirinkite savo klasei skirtą turą ir simuliuokite jį su jo laiko riba, kaip tikrose varžybose. Įskaitomas bet kuris iš jų.",
+            "duration": "{minutes, plural, =0 {{hours} val.} one {{hours} val. {minutes} min.} few {{hours} val. {minutes} min.} many {{hours} val. {minutes} min.} other {{hours} val. {minutes} min.}}",
+            "simulate": "Simuliuoti",
+            "readings": "Iš bibliotekos",
+            "navigation": "Gretimi moduliai",
+            "previous": "Ankstesnis modulis",
+            "next": "Kitas modulis"
+        }
+    },
+    "today": {
+        "title": "Šiandien",
+        "subtitle": "Kur sustojote ir ką daryti toliau.",
+        "continue": {
+            "eyebrow": "Tęsti užduotį",
+            "best": "Geriausias rezultatas: {score}",
+            "noScore": "Rezultato dar nėra",
+            "last": "paskutinis pateikimas: {score}",
+            "lastEvaluating": "paskutinis pateikimas vertinamas",
+            "lastError": "paskutiniame pateikime įvyko klaida",
+            "firstEyebrow": "Jūsų pirmoji užduotis",
+            "firstTitle": "Jūsų pirmasis modelis",
+            "firstText": "Dar nieko nepateikėte. Pradėkite nuo užduoties 0: rezultatas per 15 minučių."
+        },
+        "next": {
+            "eyebrow": "Kita užduotis",
+            "reasonSameTagHarder": "Ta pati tema, vienu žingsniu sunkiau",
+            "reasonPath": "Iš jūsų ONIA kelio modulio",
+            "reasonRecommended": "Rekomenduojama jums",
+            "allSolved": "Išsprendėte visas viešas užduotis. Įspūdinga!"
+        },
+        "path": {
+            "eyebrow": "ONIA kelias",
+            "week": "ONIA kelias · {week} savaitė iš {total}",
+            "module": "{position} modulis: {title}",
+            "title": "Jūsų kelias į ONIA",
+            "nextStep": "Kitas žingsnis: {title}",
+            "untitled": "tęsti modulį",
+            "finished": "Įveikėte visą kelią.",
+            "startTitle": "Pradėkite savo kelią į ONIA",
+            "startText": "Savaitiniai moduliai su pamokomis, užduotimis ir varžybų simuliacijomis."
+        },
+        "streak": {
+            "eyebrow": "Jūsų serija",
+            "none": "Aktyvios serijos nėra",
+            "days": "{count, plural, one {# diena iš eilės} few {# dienos iš eilės} many {# dienos iš eilės} other {# dienų iš eilės}}",
+            "doneToday": "Šiandien jau atlikta.",
+            "atRisk": "Pateikite sprendimą šiandien, kad išlaikytumėte seriją.",
+            "start": "Pateikite sprendimą šiandien, kad pradėtumėte seriją.",
+            "longest": "{count, plural, one {Jūsų rekordas: # diena.} few {Jūsų rekordas: # dienos.} many {Jūsų rekordas: # dienos.} other {Jūsų rekordas: # dienų.}}",
+            "weeks": "{count, plural, one {# savaitė iš eilės} few {# savaitės iš eilės} many {# savaitės iš eilės} other {# savaičių iš eilės}}",
+            "doneThisWeek": "Šią savaitę jau atlikta.",
+            "atRiskWeek": "Pateikite sprendimą iki sekmadienio vakaro, kad išlaikytumėte seriją.",
+            "startWeek": "Pateikite sprendimą šią savaitę, kad pradėtumėte seriją.",
+            "longestWeeks": "{count, plural, one {Jūsų rekordas: # savaitė.} few {Jūsų rekordas: # savaitės.} many {Jūsų rekordas: # savaitės.} other {Jūsų rekordas: # savaičių.}}"
+        }
+    },
+    "rating": {
+        "tiers": {
+            "PERCEPTRON": "Perceptronas",
+            "NETWORK": "Tinklas",
+            "ENSEMBLE": "Ansamblis",
+            "TRANSFORMER": "Transformeris",
+            "SINGULARITY": "Singuliarumas"
+        },
+        "title": "Reitingas",
+        "description": "Atnaujinamas po kiekvieno reitinguojamo turo: kyla, kai pasirodote geriau nei tikėtasi, ir krenta, kai pasirodote prasčiau.",
+        "unrated": "Reitingo dar nėra",
+        "unratedHint": "Jūsų reitingas atsiras po pirmojo reitinguojamo turo, kuriame dalyvausite.",
+        "unratedHintOther": "Reitingas atsiras po pirmojo reitinguojamo turo.",
+        "current": "Dabartinis reitingas",
+        "peak": "Aukščiausias",
+        "contests": "{count, plural, one {# turas} few {# turai} many {# turo} other {# turų}}",
+        "nextTier": "Iki lygio „{tier}“ liko taškų: {points}.",
+        "topTier": "Aukščiausias lygis.",
+        "chartLabel": "Reitingas po kiekvieno turo",
+        "history": "Paskutiniai turai",
+        "place": "{rank} iš {fieldSize}",
+        "loadError": "Nepavyko įkelti reitingo.",
+        "start": "Prieš pirmąjį reitinguojamą turą"
+    },
+    "siteSwitcher": {
+        "label": "Olimpiada AI svetainės",
+        "onia": "ONIA svetainė",
+        "practice": "Praktika",
+        "learn": "Mokymasis",
+        "oniaTitle": "ONIA svetainė",
+        "practiceTitle": "Praktikuokitės MLCompete platformoje",
+        "learnTitle": "Mokykitės Academia AI"
+    },
+    "classes": {
+        "eyebrow": "Klasės",
+        "title": "Mano klasės",
+        "description": "Mokytojai stebi savo mokinius ir skiria užduočių rinkinius. Mokiniai prisijungia prie klasės per mokytojo atsiųstą nuorodą.",
+        "errorLoading": "Nepavyko įkelti jūsų klasių.",
+        "errorLoadingClass": "Nepavyko įkelti šios klasės.",
+        "backToClasses": "Mano klasės",
+        "teaching": {
+            "title": "Klasės, kuriose mokote",
+            "description": "Atidarykite klasę, kad matytumėte mokinių pažangą, skirtumėte darbus ir atsisiųstumėte duomenis CSV failu.",
+            "withdrawn": "Jūsų paskyra nebėra patvirtinta kaip mokytojo, todėl šių klasių atidaryti negalima. Klasės ir jų mokiniai išsaugoti."
+        },
+        "create": {
+            "title": "Nauja klasė",
+            "hint": "Sukūrę klasę, sugeneruokite prisijungimo nuorodą ir nusiųskite ją mokiniams.",
+            "name": "Klasės pavadinimas",
+            "namePlaceholder": "Pavyzdžiui: 10 B arba DI būrelis",
+            "description": "Aprašymas (neprivaloma)",
+            "descriptionPlaceholder": "Ką mokiniai čia ras",
+            "submit": "Sukurti klasę",
+            "nameRequired": "Suteikite klasei pavadinimą.",
+            "tooMany": "Jau turite 30 klasių – tai didžiausias leidžiamas skaičius. Norėdami sukurti naują, ištrinkite vieną.",
+            "notApproved": "Klases kurti gali tik organizatorių patvirtinti mokytojai.",
+            "error": "Nepavyko sukurti klasės. Bandykite dar kartą."
+        },
+        "learning": {
+            "title": "Klasės, kuriose mokotės",
+            "description": "Čia rasite jums skirtus darbus ir klasės lyderių lentelę.",
+            "empty": "Dar nesate jokioje klasėje",
+            "emptyHint": "Mokytojas atsiunčia jums nuorodą. Ją atidarote, perskaitote, ką mokytojas galės matyti, ir prisijungiate."
+        },
+        "becomeTeacher": {
+            "title": "Esate mokytojas?",
+            "description": "Klases kuria ONIA organizatorių patvirtinti mokytojai. Parašykite mums iš savo mokyklos el. pašto adreso ir nurodykite savo platformos vartotojo vardą:"
+        },
+        "card": {
+            "teaching": "Jūs mokote",
+            "teacher": "Mokytojas: {name}",
+            "studentsLabel": "Mokiniai",
+            "students": "{count, plural, one {# mokinys} few {# mokiniai} many {# mokinio} other {# mokinių}}",
+            "assignmentsLabel": "Aktyvūs darbai",
+            "openAssignments": "{count, plural, =0 {aktyvių darbų nėra} one {# aktyvus darbas} few {# aktyvūs darbai} many {# aktyvaus darbo} other {# aktyvių darbų}}",
+            "open": "Atidaryti klasę",
+            "openDashboard": "Atidaryti klasės skydelį"
+        },
+        "detail": {
+            "teacherEyebrow": "Jūsų klasė"
+        },
+        "notApproved": {
+            "title": "Šios klasės atidaryti negalima",
+            "description": "Jūsų paskyra nebėra patvirtinta kaip mokytojo. Klasė ir jos mokiniai išsaugoti. Jei tai klaida, parašykite adresu contact@olimpiada-ai.ro."
+        },
+        "students": {
+            "title": "Mokiniai ({count})",
+            "description": "Viena eilutė kiekvienam mokiniui: aktyvumas, išspręstos užduotys, ONIA kelias ir darbai.",
+            "scope": "Skaičiuojamos tik viešos užduotys. Vykstantys turai ir privačios varžybos čia nerodomi. Mokinių el. pašto adresų ir jų sprendimų kodo nematote.",
+            "downloadCsv": "Atsisiųsti CSV",
+            "downloadError": "Nepavyko atsisiųsti failo.",
+            "caption": "Šios klasės mokinių pažanga",
+            "empty": "Mokinių dar nėra. Toliau sugeneruokite prisijungimo nuorodą ir nusiųskite ją savo klasei.",
+            "student": "Mokinys",
+            "lastActivity": "Paskutinė veikla",
+            "never": "Veiklos nėra",
+            "submissions": "Pateikimai (7 / 30 d.)",
+            "submissionsValue": "{week} / {month}",
+            "solved": "Išspręsta / bandyta",
+            "solvedValue": "{solved} / {attempted}",
+            "seasonPoints": "Sezono taškai",
+            "path": "ONIA kelias",
+            "pathValue": "{week} savaitė iš {total} · žingsniai: {done}/{steps}",
+            "pathNotStarted": "Nepradėta",
+            "pathNotStartedSteps": "Nepradėta · žingsniai: {done}/{steps}",
+            "assignments": "Atlikti darbai",
+            "assignmentsValue": "{finished} iš {total}",
+            "actions": "Veiksmai",
+            "removeLabel": "Pašalinti iš klasės: {name}",
+            "removeTitle": "Pašalinti {name} iš klasės?",
+            "removeDescription": "Nebematysite mokinio pažangos, o klasė dings iš jo sąrašo. Jo paskyra ir sprendimai liks nepakitę. Mokinys galės grįžti per prisijungimo nuorodą.",
+            "removeConfirm": "Pašalinti iš klasės",
+            "removeError": "Nepavyko pašalinti mokinio. Bandykite dar kartą."
+        },
+        "joinLink": {
+            "title": "Prisijungimo nuoroda",
+            "description": "Mokiniai prisijungia prie klasės atidarę nuorodą (prieš tai jie turi prisijungti prie savo paskyros). Kiekvienas, turintis nuorodą, gali prisijungti, todėl siųskite ją tik savo klasei.",
+            "active": "Klasė turi aktyvią prisijungimo nuorodą. Nuoroda platformoje nesaugoma: jei ją pametėte, sugeneruokite kitą.",
+            "inactive": "Klasė neturi aktyvios nuorodos. Niekas negalės prisijungti, kol jos nesugeneruosite.",
+            "generate": "Sugeneruoti nuorodą",
+            "replace": "Sugeneruoti kitą nuorodą",
+            "revoke": "Uždaryti nuorodą",
+            "newLink": "Prisijungimo nuoroda",
+            "copy": "Kopijuoti",
+            "copied": "Nukopijuota",
+            "shownOnce": "Nuoroda rodoma tik vieną kartą. Nukopijuokite ją dabar ir nusiųskite mokiniams.",
+            "error": "Nepavyko. Bandykite dar kartą.",
+            "replaceTitle": "Sugeneruoti kitą nuorodą?",
+            "replaceDescription": "Senoji nuoroda nustos veikti. Jau prisijungę mokiniai liks klasėje.",
+            "replaceConfirm": "Sugeneruoti kitą nuorodą",
+            "revokeTitle": "Uždaryti prisijungimo nuorodą?",
+            "revokeDescription": "Su dabartine nuoroda niekas nebegalės prisijungti. Jau prisijungę mokiniai liks klasėje."
+        },
+        "assignments": {
+            "title": "Darbai",
+            "teacherDescription": "Darbas – tai užduočių rinkinys su atlikimo terminu. Mokiniai gauna pranešimą, o jūs matote, kas jau baigė.",
+            "studentDescription": "Mokytojo skirti užduočių rinkiniai su kiekvieno atlikimo terminu ir jūsų pažanga.",
+            "emptyTeacher": "Darbų dar nėra. Toliau pasirinkite užduočių rinkinį.",
+            "emptyStudent": "Mokytojas dar nieko nepaskyrė.",
+            "due": "Terminas:",
+            "dueWas": "Terminas buvo:",
+            "problems": "{count, plural, one {# užduotis} few {# užduotys} many {# užduoties} other {# užduočių}}",
+            "completion": "Baigė: {finished} iš {total} · laiku: {onTime}",
+            "perStudent": "Peržiūrėti kiekvieną mokinį",
+            "studentProgress": "Išspręsta {solved} iš {total} · laiku: {onTime}",
+            "remove": "Ištrinti darbą",
+            "removeTitle": "Ištrinti darbą?",
+            "removeDescription": "Darbas „{title}“ bus pašalintas iš klasės. Užduotys ir mokinių sprendimai liks nepakitę.",
+            "removeError": "Nepavyko ištrinti darbo. Bandykite dar kartą.",
+            "addTitle": "Naujas darbas",
+            "set": "Užduočių rinkinys",
+            "setPlaceholder": "Pasirinkite rinkinį",
+            "setOption": "{title} ({count, plural, one {# užduotis} few {# užduotys} many {# užduoties} other {# užduočių}})",
+            "dueDay": "Atlikimo diena",
+            "note": "Žinutė mokiniams (neprivaloma)",
+            "notePlaceholder": "Pavyzdžiui: pradėkite nuo pirmųjų dviejų užduočių",
+            "addHint": "Darbas baigiasi pasirinktą dieną 23:59 Rumunijos laiku. Užduotis laikoma išspręsta surinkus 100 taškų.",
+            "add": "Paskirti",
+            "chooseSet": "Pasirinkite užduočių rinkinį.",
+            "dueInFuture": "Pasirinkite būsimą atlikimo dieną.",
+            "conflict": "Šis rinkinys jau paskirtas klasei arba klasė jau turi 40 darbų – didžiausią leidžiamą skaičių.",
+            "invalid": "Nepavyko išsaugoti darbo. Patikrinkite rinkinį ir atlikimo dieną – ji gali būti ne vėliau kaip po metų.",
+            "error": "Nepavyko išsaugoti darbo. Bandykite dar kartą.",
+            "noSets": "Šiuo metu viešų užduočių rinkinių nėra.",
+            "allAssigned": "Visi užduočių rinkiniai jau paskirti šiai klasei.",
+            "ownProgress": "Išspręsta užduočių: {solved} iš {total}",
+            "openSet": "Atidaryti rinkinį",
+            "status": {
+                "DONE_ON_TIME": "Atliktas laiku",
+                "DONE_LATE": "Atliktas pavėluotai",
+                "IN_PROGRESS": "Vykdomas",
+                "NOT_STARTED": "Nepradėtas",
+                "OVERDUE": "Terminas praėjęs"
+            }
+        },
+        "leaderboard": {
+            "title": "Klasės lyderių lentelė",
+            "description": "{season} sezono taškai už viešas užduotis, tik tarp šios klasės mokinių.",
+            "caption": "Klasės lyderių lentelė, {season} sezonas",
+            "empty": "Lyderių lentelė atsiras, kai prisijungs pirmieji mokiniai.",
+            "rank": "Vieta",
+            "student": "Mokinys",
+            "solved": "Išspręsta",
+            "points": "Taškai",
+            "you": "jūs"
+        },
+        "settings": {
+            "title": "Klasės nustatymai",
+            "name": "Klasės pavadinimas",
+            "description": "Aprašymas (neprivaloma)",
+            "nameRequired": "Suteikite klasei pavadinimą.",
+            "saved": "Išsaugota.",
+            "error": "Nepavyko išsaugoti pakeitimų. Bandykite dar kartą.",
+            "deleteTitle": "Ištrinti klasę",
+            "deleteDescription": "Klasė bus pašalinta kartu su mokinių sąrašu ir darbais. Mokinių paskyros, sprendimai ir taškai liks nepakitę.",
+            "delete": "Ištrinti klasę",
+            "deleteConfirmTitle": "Ištrinti klasę „{name}“?",
+            "deleteConfirmDescription": "Šio veiksmo atšaukti negalima. Mokiniai nebematys nei klasės, nei jos darbų.",
+            "deleteError": "Nepavyko ištrinti klasės. Bandykite dar kartą."
+        },
+        "privacy": {
+            "title": "Ką mato jūsų mokytojas",
+            "student": "{teacher} mato jūsų vardą, pavardę ir vartotojo vardą, kada buvote aktyvūs ir kiek sprendimų pateikėte, kokias viešas užduotis išsprendėte, jūsų sezono taškus, pažangą ONIA kelyje ir darbus. Mokytojas nemato jūsų el. pašto adreso, sprendimų kodo ir nieko iš vykstančių turų. Iš klasės galite išeiti bet kada."
+        },
+        "leave": {
+            "button": "Išeiti iš klasės",
+            "title": "Išeiti iš klasės „{name}“?",
+            "description": "Mokytojas nebematys jūsų pažangos, o klasės darbai dings iš jūsų sąrašo. Jūsų sprendimai ir taškai liks nepakitę. Galite grįžti per prisijungimo nuorodą.",
+            "error": "Nepavyko jūsų pašalinti iš klasės. Bandykite dar kartą."
+        },
+        "join": {
+            "eyebrow": "Klasės",
+            "title": "Prisijungti prie klasės",
+            "description": "Mokytojas atsiuntė jums nuorodą. Žemiau matysite klasę ir tai, ką mokytojas galės stebėti; tada nuspręsite, ar prisijungti.",
+            "loading": "Tikrinama nuoroda…",
+            "invitedTo": "Esate kviečiami į klasę",
+            "teacher": "Mokytojas: {name}",
+            "students": "{count, plural, one {# mokinys} few {# mokiniai} many {# mokinio} other {# mokinių}}",
+            "sees": {
+                "title": "Jūsų mokytojas matys",
+                "name": "jūsų vardą, pavardę ir vartotojo vardą",
+                "activity": "kada paskutinį kartą buvote aktyvūs ir kiek sprendimų pateikėte per pastarąsias 7 ir 30 dienų",
+                "solved": "kiek viešų užduočių išsprendėte ir jūsų sezono taškus",
+                "path": "kur esate ONIA kelyje",
+                "assignments": "ką išsprendėte iš klasės darbų ir ar tai padarėte laiku"
+            },
+            "hidden": {
+                "title": "Jūsų mokytojas nematys",
+                "email": "jūsų el. pašto adreso",
+                "code": "jūsų sprendimų kodo ir failų",
+                "rounds": "nieko iš vykstančių turų ar privačių varžybų"
+            },
+            "join": "Prisijungti prie klasės",
+            "notNow": "Ne dabar",
+            "leaveAnytime": "Iš klasės galite išeiti bet kada jos puslapyje.",
+            "signInPrompt": "Norėdami prisijungti prie klasės, pirmiausia prisijunkite prie paskyros. Šiame skirtuke nuoroda lieka galiojanti.",
+            "signIn": "Prisijungti",
+            "alreadyMember": "Jūs jau esate šioje klasėje.",
+            "openClass": "Atidaryti klasę",
+            "ownClass": "Tai jūsų pačių klasė: nusiųskite nuorodą savo mokiniams.",
+            "openDashboard": "Atidaryti klasės skydelį",
+            "full": "Klasė pilna: joje jau yra 150 mokinių. Praneškite savo mokytojui.",
+            "profileNeeded": "Pirmiausia užpildykite savo platformos profilį, tada vėl atidarykite nuorodą.",
+            "error": "Nepavyko jūsų įtraukti į klasę. Bandykite dar kartą.",
+            "toMyClasses": "Mano klasės",
+            "missing": {
+                "title": "Trūksta prisijungimo nuorodos",
+                "description": "Atidarykite nuorodą tiksliai tokią, kokią atsiuntė mokytojas. Jei kopijavote ją ranka, patikrinkite, ar ji pilna."
+            },
+            "invalid": {
+                "title": "Ši nuoroda nebegalioja",
+                "description": "Mokytojas uždarė arba pakeitė šią nuorodą. Paprašykite jo naujos."
+            },
+            "failed": {
+                "title": "Nepavyko patikrinti nuorodos",
+                "description": "Patikrinkite interneto ryšį ir vėl atidarykite nuorodą."
+            }
+        }
+    },
+    "theory": {
+        "eyebrow": "Teorija",
+        "title": "Teorijos treniruoklis",
+        "description": "Trumpi klausimai temomis, kurias IOAI programa numato teorijai, kiekvienas su paaiškinimu. Pakanka penkių per dieną, kad žinios neišblėstų.",
+        "backToTrainer": "Teorijos treniruoklis",
+        "backHome": "Pagrindinis puslapis",
+        "topicsTitle": "IOAI programa pagal temas",
+        "topicsDescription": "Kaip jums sekasi kiekviena tema, pagal paskutinį atsakymą į kiekvieną klausimą.",
+        "syllabus": "Oficiali IOAI programa (PDF)",
+        "syllabusIntro": "Klausimai atitinka temas, kurios Tarptautinės dirbtinio intelekto olimpiados programoje pažymėtos „Teorija“ arba „Abu“.",
+        "opensInNewTab": "(atsidaro naujame skirtuke)",
+        "answeredOf": "Atsakyta į {answered} iš {total} klausimų",
+        "correctOf": "Teisingai: {correct} iš {answered}",
+        "notAnswered": "Dar nieko",
+        "points": "{count, plural, one {# taškas} few {# taškai} many {# taško} other {# taškų}}",
+        "signedOut": {
+            "title": "Prisijunkite, kad galėtumėte praktikuotis",
+            "description": "Platforma įsimena jūsų atsakymus, grąžina klaidas pakartoti ir skaičiuoja jūsų dienas iš eilės.",
+            "signIn": "Prisijungti"
+        },
+        "how": {
+            "title": "Kaip tai veikia",
+            "daily": {
+                "title": "Dienos testas",
+                "description": "Kasdien penki nauji klausimai iš skirtingų programos skyrių. Po kiekvieno atsakymo matote paaiškinimą."
+            },
+            "review": {
+                "title": "Jūsų klaidos",
+                "description": "Klausimai, į kuriuos atsakėte neteisingai, kartojami tol, kol atsakysite teisingai, todėl kartojate būtent tai, ko dar nežinote."
+            },
+            "simulation": {
+                "title": "Simuliacija",
+                "description": "15 klausimų per 45 minutes iš visų penkių skyrių. Teisingi atsakymai parodomi pabaigoje, kaip tikrame egzamine."
+            }
+        },
+        "soon": {
+            "title": "Teorijos treniruoklis netrukus atsidarys",
+            "description": "ONIA komanda šiuo metu tikrina klausimus. Sugrįžkite po kelių dienų."
+        },
+        "sections": {
+            "CLASSICAL_ML": "Klasikinis mašininis mokymasis",
+            "NEURAL_NETWORKS": "Neuroniniai tinklai ir gilusis mokymasis",
+            "COMPUTER_VISION": "Kompiuterinė rega",
+            "NLP_AUDIO": "Kalbos ir garso apdorojimas",
+            "REINFORCEMENT_LEARNING": "Skatinamasis mokymasis"
+        },
+        "topics": {
+            "LINEAR_REGRESSION": "Tiesinė regresija",
+            "LOGISTIC_REGRESSION": "Logistinė regresija",
+            "REGULARIZATION": "L1 ir L2 reguliarizacija",
+            "KNN": "K artimiausių kaimynų metodas (K-NN)",
+            "DECISION_TREES": "Sprendimų medžiai",
+            "SVM": "Atraminių vektorių mašinos (SVM)",
+            "KMEANS": "K vidurkių metodas (K-Means)",
+            "PCA": "Pagrindinių komponenčių analizė (PCA)",
+            "EVALUATION_METRICS": "Vertinimo metrikos",
+            "UNDERFITTING_OVERFITTING": "Nepakankamas išmokimas ir persimokymas",
+            "CONFUSION_MATRIX_ROC": "Klaidų matrica ir ROC kreivė",
+            "PERCEPTRON": "Perceptronas",
+            "GRADIENT_DESCENT": "Gradientinis nusileidimas",
+            "BACKPROPAGATION": "Atgalinis klaidos sklidimas",
+            "ACTIVATION_FUNCTIONS": "Aktyvacijos funkcijos",
+            "LOSS_FUNCTIONS": "Nuostolių funkcijos",
+            "MLP": "Daugiasluoksnis perceptronas (MLP)",
+            "EMBEDDINGS": "Įterpiniai",
+            "POOLING": "Telkimas",
+            "ATTENTION": "Dėmesio mechanizmas",
+            "TRANSFORMERS": "Transformeriai",
+            "SGD_MINIBATCH": "SGD ir mini paketai",
+            "CONVOLUTIONAL_LAYERS": "Konvoliuciniai sluoksniai",
+            "PRETRAINED_TEXT_ENCODERS": "Iš anksto apmokyti teksto koduotuvai",
+            "LANGUAGE_MODELING": "Kalbos modeliavimas",
+            "AGENT_ENVIRONMENT_LOOP": "Agento ir aplinkos ciklas",
+            "POLICIES_RETURNS_DISCOUNT": "Strategijos, grąža ir diskontavimas",
+            "VALUE_FUNCTIONS": "Vertės funkcijos V ir Q"
+        },
+        "kinds": {
+            "DAILY": "Dienos testas",
+            "REVIEW": "Klaidų kartojimas",
+            "SIMULATION": "Teorijos simuliacija"
+        },
+        "daily": {
+            "eyebrow": "Dienos testas",
+            "title": "Šiandienos klausimai: {total}",
+            "resumeTitle": "Atsakėte į {answered} iš {total}",
+            "doneTitle": "Šiandienai baigta: teisingai {correct} iš {total}",
+            "description": "Užtrunka apie penkias minutes. Po kiekvieno atsakymo matote paaiškinimą.",
+            "doneDescription": "Rytoj jūsų lauks dar penki klausimai. Iki tol galite pakartoti savo klaidas.",
+            "start": "Pradėti testą",
+            "resume": "Tęsti testą",
+            "review": "Peržiūrėti šiandienos atsakymus"
+        },
+        "streak": {
+            "current": "{count, plural, =0 {Dar nėra dienų iš eilės} =1 {Viena diena iš eilės} one {# diena iš eilės} few {# dienos iš eilės} many {# dienos iš eilės} other {# dienų iš eilės}}",
+            "keep": "Atlikite šiandienos testą, kad išlaikytumėte seriją.",
+            "longest": "Jūsų ilgiausia serija: {count, plural, =1 {viena diena} one {# diena} few {# dienos} many {# dienos} other {# dienų}}.",
+            "best": "Tai jūsų ilgiausia serija.",
+            "none": "Jūsų serija prasidės nuo pirmojo atlikto testo."
+        },
+        "mistakes": {
+            "title": "Jūsų klaidos",
+            "description": "{count, plural, =1 {Vienas klausimas, į kurį paskutinį kartą atsakėte neteisingai.} one {# klausimas, į kurį paskutinį kartą atsakėte neteisingai.} few {# klausimai, į kuriuos paskutinį kartą atsakėte neteisingai.} many {# klausimo, į kuriuos paskutinį kartą atsakėte neteisingai.} other {# klausimų, į kuriuos paskutinį kartą atsakėte neteisingai.}} Kartojate juos po penkis.",
+            "none": "Kartoti klaidų nėra. Čia atsiras klausimai, į kuriuos atsakysite neteisingai.",
+            "start": "Pakartoti klaidas"
+        },
+        "simulation": {
+            "title": "Teorijos simuliacija",
+            "description": "Klausimų: {questions}, laikas: {minutes} min., iš visų programos skyrių. Teisingi atsakymai parodomi pabaigoje.",
+            "unavailable": "Simuliacijos bus prieinamos, kai paskelbtų klausimų skaičius pasieks {questions}.",
+            "start": "Pradėti simuliaciją",
+            "resume": "Tęsti simuliaciją",
+            "recent": "Naujausios simuliacijos",
+            "score": "{score} iš {max} taškų",
+            "timeLeft": "Liko laiko",
+            "answered": "Atsakyta: {answered}/{total}",
+            "handIn": "Pateikti",
+            "handInTitle": "Pateikti savo darbą?",
+            "handInDescription": "Atsakėte į visus klausimus. Pateikę darbą, atsakymų pakeisti nebegalėsite.",
+            "handInUnanswered": "{count, plural, =1 {Vienas klausimas liko neatsakytas} one {# klausimas liko neatsakytas} few {# klausimai liko neatsakyti} many {# klausimo liko neatsakyta} other {# klausimų liko neatsakyta}}. Pateikę darbą, atsakymų pakeisti nebegalėsite.",
+            "navigator": "Simuliacijos klausimai",
+            "questionAnswered": "Klausimas {number}, atsakytas",
+            "questionOpen": "Klausimas {number}, neatsakytas",
+            "previous": "Atgal",
+            "next": "Toliau",
+            "saving": "Išsaugoma…",
+            "saved": "Atsakymas išsaugotas. Jį galite pakeisti, kol nepateikėte darbo.",
+            "minutesLeft": "{minutes, plural, =1 {Liko viena minutė} one {Liko # minutė} few {Liko # minutės} many {Liko # minutės} other {Liko # minučių}}.",
+            "rules": "Atsakymai išsaugomi, kai tik juos pasirenkate, ir juos galima keisti, kol nepateikėte darbo. Laikas bėga net uždarius puslapį, o pasibaigus laikui darbas pateikiamas automatiškai."
+        },
+        "player": {
+            "progress": "Šios sesijos klausimai",
+            "questionOf": "Klausimas {number} iš {total}",
+            "step": {
+                "current": "Klausimas {number}, dabartinis",
+                "upcoming": "Klausimas {number}, dar laukia",
+                "correct": "Klausimas {number}, teisingas atsakymas",
+                "wrong": "Klausimas {number}, neteisingas atsakymas"
+            },
+            "pick": "Pasirinkite atsakymą.",
+            "final": "Patikrinus atsakymą, jo pakeisti nebegalima.",
+            "check": "Tikrinti",
+            "correct": "Teisingai!",
+            "wrong": "Neteisingai. Teisingas atsakymas – {letter} variantas.",
+            "next": "Kitas klausimas",
+            "seeResults": "Peržiūrėti rezultatą"
+        },
+        "question": {
+            "optionLetter": "{letter} variantas:",
+            "explanation": "Paaiškinimas",
+            "correctAnswer": "Teisingas atsakymas",
+            "yourAnswerCorrect": "Jūsų atsakymas, teisingas",
+            "yourAnswerWrong": "Jūsų atsakymas, neteisingas"
+        },
+        "results": {
+            "title": "Teisingai: {correct} iš {total}",
+            "points": "{score} iš {max} taškų",
+            "time": "{minutes, plural, =1 {pateikta po vienos minutės} one {pateikta po # minutės} few {pateikta po # minučių} many {pateikta po # minutės} other {pateikta po # minučių}}",
+            "perfect": "Nė vieno neteisingo atsakymo. Puiku!",
+            "mistakesHint": "Klausimai, į kuriuos atsakėte neteisingai, perkelti į skiltį „Jūsų klaidos“: juos galite pakartoti treniruoklyje.",
+            "reviewHint": "Klausimai, į kuriuos vėl atsakėte neteisingai, lieka skiltyje „Jūsų klaidos“.",
+            "skippedHint": "Neatsakyti klausimai į skiltį „Jūsų klaidos“ nepatenka. Juos vėl galite sutikti dienos testuose ir kitose simuliacijose.",
+            "back": "Grįžti į treniruoklį",
+            "reviewTitle": "Klausimai po vieną",
+            "question": "{number}. {topic}",
+            "status": {
+                "correct": "Teisingas atsakymas",
+                "wrong": "Neteisingas atsakymas",
+                "skipped": "Neatsakyta"
+            }
+        },
+        "errors": {
+            "load": "Nepavyko įkelti teorijos treniruoklio.",
+            "session": "Nepavyko įkelti šios sesijos.",
+            "start": "Nepavyko pradėti sesijos. Bandykite dar kartą.",
+            "notEnough": "Šiuo metu tam nepaskelbta pakankamai klausimų.",
+            "answer": "Nepavyko išsaugoti atsakymo. Patikrinkite interneto ryšį ir bandykite dar kartą.",
+            "finish": "Nepavyko pateikti darbo. Bandykite dar kartą.",
+            "closed": "Teorijos treniruoklis uždarytas, kol nesibaigs varžybų režimu vykstantis turas. Jis vėl veiks turui pasibaigus."
+        }
+    },
+    "academyProgress": {
+        "title": "Academia AI",
+        "description": "Pamokos, kurias baigėte Academia AI. Jas matote tik jūs. Jos neduoda XP ir neįskaičiuojamos į reitingus.",
+        "unavailable": "Šiuo metu nepavyksta nuskaityti jūsų Academia AI pažangos. Bandykite vėliau.",
+        "empty": "Dar nebaigėte nė vienos Academia AI pamokos. Pamokos paaiškina idėjas, kuriomis grindžiamos čia esančios užduotys.",
+        "lessons": "Baigtos pamokos",
+        "coursesFinished": "Baigti kursai",
+        "lastLesson": "Naujausia pamoka",
+        "courseProgress": "Pamokos: {done} iš {total}",
+        "courseFinished": "{total, plural, =1 {viena pamoka, kursas baigtas} one {# pamoka, kursas baigtas} few {# pamokos, kursas baigtas} many {# pamokos, kursas baigtas} other {# pamokų, kursas baigtas}}",
+        "titlesUnavailable": "Šiuo metu nepavyksta nuskaityti kursų sąrašo iš Academia AI. Aukščiau nurodytas pamokų skaičius yra naujausias.",
+        "continue": "Tęsti Academia AI",
+        "start": "Pradėti Academia AI"
+    },
+    "profileConfirmation": {
+        "eyebrow": "Paskutinis žingsnis",
+        "title": "Užpildykite savo profilį",
+        "description": "Pasirinkite lengvai atpažįstamą viešą vardą. Jį naudosite lyderių lentelėse, varžybose ir pokalbiuose.",
+        "step": "Žingsnis 01 / 01",
+        "panelTitle": "Jūsų tapatybė platformoje",
+        "panelDescription": "Aiškus vardas leidžia lengvai sekti jūsų pažangą ir dalytis profiliu.",
+        "benefitOne": "Lengvai įsimenamas profilio adresas",
+        "benefitTwo": "Viena tapatybė visose varžybose",
+        "fieldTitle": "Pasirinkite viešą vardą",
+        "fieldDescription": "Prieš tęsdami galėsite jį peržiūrėti.",
+        "username": "Vartotojo vardas",
+        "placeholder": "jonas-jonaitis",
+        "hint": "3–20 simbolių: mažosios raidės, skaičiai ir brūkšneliai.",
+        "suggestion": "Rekomenduojamas variantas",
+        "useSuggestion": "Naudoti {username}",
+        "validation": "Pasirinkite 3–20 simbolių vartotojo vardą, sudarytą tik iš mažųjų raidžių, skaičių ir brūkšnelių.",
+        "taken": "Šis vartotojo vardas jau užimtas. Pabandykite kitą.",
+        "saveError": "Nepavyko patvirtinti jūsų profilio. Patikrinkite interneto ryšį ir bandykite dar kartą.",
+        "submit": "Patvirtinti profilį"
+    },
+    "legal": {
+        "privacy": {
+            "title": "Privatumo politika",
+            "description": "Kaip renkame, naudojame ir saugome jūsų duomenis Nacionalinės dirbtinio intelekto olimpiados platformoje.",
+            "eyebrow": "Jūsų duomenys"
+        },
+        "terms": {
+            "title": "Taisyklės ir sąlygos",
+            "description": "Aiškios taisyklės, padedančios platformai išlikti sąžiningai, saugiai ir naudingai visai bendruomenei.",
+            "eyebrow": "Platformos taisyklės"
+        },
+        "englishNotice": "Šiuo metu šis teisinis dokumentas pateikiamas anglų kalba. Jei reikia paaiškinimų ar prieinamo formato kopijos, rašykite adresu <email>contact@olimpiada-ai.ro</email>."
     }
 }

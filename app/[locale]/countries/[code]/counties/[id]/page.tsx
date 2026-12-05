@@ -12,6 +12,7 @@ import {
     SUPPORTED_LOCALES,
 } from '@/lib/seo/config';
 import { generateMetadata as generateSeoMetadata } from '@/lib/seo/metadata';
+import { withMessages } from '@/lib/page-messages';
 
 type CountryCountyDetailPageProps = {
     params: Promise<{ code: string; id: string; locale: string }>;
@@ -72,7 +73,7 @@ export async function generateMetadata({
     }
 }
 
-export default async function CountryCountyDetailPage({ params }: CountryCountyDetailPageProps) {
+async function CountryCountyDetailPage({ params }: CountryCountyDetailPageProps) {
     const { code, id, locale } = await params;
     const countyId = Number(id);
     const normalizedCountryCode = code.trim().toUpperCase();
@@ -95,3 +96,8 @@ export default async function CountryCountyDetailPage({ params }: CountryCountyD
         </PlatformPageShell>
     );
 }
+
+export default withMessages(
+    ['accessibility', 'counties', 'leaderboard', 'problems', 'rankings', 'rating', 'stats'],
+    CountryCountyDetailPage,
+);

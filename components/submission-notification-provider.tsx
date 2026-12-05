@@ -2,12 +2,25 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Submission, SubmissionNotification } from '@/lib/types';
-import { SubmissionNotificationContainer } from './submission-notification-container';
-import { analytics, AnalyticsEvents } from '@/lib/analytics';
+import { AnalyticsEvents } from '@/lib/analytics/events';
+import { trackEventLater } from '@/lib/analytics/later';
 import { useSession } from 'next-auth/react';
-import { IMessage } from '@stomp/stompjs';
-import { SubmissionDetailsModal } from '@/components/submission-details-modal';
-import { setSubmissionsCallback } from '@/lib/realtime/stomp-client';
+import type { IMessage } from '@stomp/stompjs';
+import { subscribeRealtime } from '@/lib/realtime/subscribe';
+import dynamic from 'next/dynamic';
+
+// Loaded once a signed-in user has a notification to show, never for visitors (Q-11).
+const SubmissionNotificationContainer = dynamic(
+    () =>
+        import('./submission-notification-container').then(
+            (m) => m.SubmissionNotificationContainer,
+        ),
+    { ssr: false },
+);
+const SubmissionDetailsModal = dynamic(
+    () => import('@/components/submission-details-modal').then((m) => m.SubmissionDetailsModal),
+    { ssr: false },
+);
 
 interface SubmissionNotificationContextValue {
     notifications: SubmissionNotification[];
@@ -166,7 +179,7 @@ export function SubmissionNotificationProvider({ children }: SubmissionNotificat
             // Track solution success event if submission was evaluated successfully
             if (notification.status === 'EVALUATED') {
                 try {
-                    analytics.trackEvent({
+                    trackEventLater({
                         name: AnalyticsEvents.SOLUTION_SUCCESS,
                         properties: {
                             submissionId: notification.id,
@@ -187,22 +200,26 @@ export function SubmissionNotificationProvider({ children }: SubmissionNotificat
         if (!isAuthenticated || !userId || !accessToken) {
             return;
         }
-        return setSubmissionsCallback((message: IMessage) => {
-            try {
-                const body = JSON.parse(message.body);
-                const submission: Submission = body.payload;
-                if (submission && body.type === 'SUBMISSION_EVALUATED') {
-                    const notification: SubmissionNotification = {
-                        ...submission,
-                        timestamp: new Date(),
-                        dismissed: false,
-                    };
-                    handleStatusChange(notification);
+        return subscribeRealtime(
+            'submissions',
+            (message: IMessage) => {
+                try {
+                    const body = JSON.parse(message.body);
+                    const submission: Submission = body.payload;
+                    if (submission && body.type === 'SUBMISSION_EVALUATED') {
+                        const notification: SubmissionNotification = {
+                            ...submission,
+                            timestamp: new Date(),
+                            dismissed: false,
+                        };
+                        handleStatusChange(notification);
+                    }
+                } catch (err) {
+                    console.error('[WS] Failed to process message', err);
                 }
-            } catch (err) {
-                console.error('[WS] Failed to process message', err);
-            }
-        }, accessToken);
+            },
+            accessToken,
+        );
     }, [isAuthenticated, userId, accessToken, handleStatusChange]);
 
     // Context value
@@ -220,12 +237,14 @@ export function SubmissionNotificationProvider({ children }: SubmissionNotificat
 
             {/* Render custom notification toasts */}
             {/* Requirements 4.1, 4.5: Position in non-blocking location, stack vertically */}
-            <SubmissionNotificationContainer
-                notifications={notifications}
-                onDismiss={dismissNotification}
-                onViewDetails={openSubmissionDetails}
-                maxVisible={3}
-            />
+            {notifications.length > 0 && (
+                <SubmissionNotificationContainer
+                    notifications={notifications}
+                    onDismiss={dismissNotification}
+                    onViewDetails={openSubmissionDetails}
+                    maxVisible={3}
+                />
+            )}
 
             {/* Render submission details modal */}
             {/* Requirement 3.2, 3.3, 3.4: Display submission details modal */}

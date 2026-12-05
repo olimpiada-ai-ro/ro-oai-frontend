@@ -82,8 +82,7 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
 
     const validate = (): boolean => {
         const newErrors: Record<string, string> = {};
-        const requiredMessage = (label: string) =>
-            locale === 'ro' ? `Completează câmpul „${label}”.` : `Complete the “${label}” field.`;
+        const requiredMessage = (label: string) => t('validation.required', { field: label });
         const missingFields = getMissingOnboardingProfileFields({
             ...userProfile,
             ...formData,
@@ -92,51 +91,33 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
         if (missingFields.includes('username')) {
             newErrors.username = requiredMessage(t('fields.username'));
         } else if (formData.username.trim().length < 3) {
-            newErrors.username =
-                locale === 'ro'
-                    ? 'Numele de utilizator trebuie să aibă cel puțin 3 caractere.'
-                    : 'Username must be at least 3 characters.';
+            newErrors.username = t('validation.usernameTooShort', { min: 3 });
         } else if (formData.username.length > 30) {
-            newErrors.username =
-                locale === 'ro'
-                    ? 'Numele de utilizator trebuie să aibă cel mult 30 de caractere.'
-                    : 'Username must be at most 30 characters.';
+            newErrors.username = t('validation.usernameTooLong', { max: 30 });
         }
 
         if (missingFields.includes('firstName')) {
             newErrors.firstName = requiredMessage(t('fields.firstName'));
         } else if (formData.firstName.length > 50) {
-            newErrors.firstName =
-                locale === 'ro'
-                    ? 'Prenumele trebuie să aibă cel mult 50 de caractere.'
-                    : 'First name must be at most 50 characters.';
+            newErrors.firstName = t('validation.firstNameTooLong', { max: 50 });
         }
 
         if (missingFields.includes('lastName')) {
             newErrors.lastName = requiredMessage(t('fields.lastName'));
         } else if (formData.lastName.length > 50) {
-            newErrors.lastName =
-                locale === 'ro'
-                    ? 'Numele trebuie să aibă cel mult 50 de caractere.'
-                    : 'Last name must be at most 50 characters.';
+            newErrors.lastName = t('validation.lastNameTooLong', { max: 50 });
         }
 
         if (missingFields.includes('bio')) {
             newErrors.bio = requiredMessage(t('fields.bio'));
         } else if (formData.bio.length > PROFILE_BIO_MAX_LENGTH) {
-            newErrors.bio =
-                locale === 'ro'
-                    ? 'Descrierea trebuie să aibă cel mult 500 de caractere.'
-                    : 'Bio must be at most 500 characters.';
+            newErrors.bio = t('validation.bioTooLong', { max: PROFILE_BIO_MAX_LENGTH });
         }
 
         if (missingFields.includes('location')) {
             newErrors.location = requiredMessage(t('fields.location'));
         } else if (formData.location.length > 100) {
-            newErrors.location =
-                locale === 'ro'
-                    ? 'Locația trebuie să aibă cel mult 100 de caractere.'
-                    : 'Location must be at most 100 characters.';
+            newErrors.location = t('validation.locationTooLong', { max: 100 });
         }
 
         if (missingFields.includes('countryCode')) {

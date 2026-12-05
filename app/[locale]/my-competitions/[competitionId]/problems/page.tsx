@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
-import { ArrowLeft, ArrowRight, FilePlus2, Plus } from 'lucide-react';
+import { redirect, unstable_rethrow } from 'next/navigation';
+import { ArrowLeft, ArrowRight, FilePlus2, Info, LockKeyhole, Plus } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
+import { LibraryImports } from '@/components/competition-hosting/library-imports';
 import { PlatformEmptyState } from '@/components/platform-page-shell';
 import { Link } from '@/i18n/routing';
 import {
     getHostedCompetitionProblemProposals,
+    getLibraryImports,
     getMyHostedCompetition,
+    type HostedCompetition,
+    type LibraryImport,
 } from '@/lib/competition-hosting';
+import { withMessages } from '@/lib/page-messages';
 
 type Props = {
     params: Promise<{ locale: string; competitionId: string }>;
@@ -22,15 +27,38 @@ function parsePage(value: string | string[] | undefined): number {
     return Number.isSafeInteger(parsed) && parsed > 0 ? Math.min(parsed, 100_000) : 1;
 }
 
-export default async function HostedCompetitionProblemsPage({ params, searchParams }: Props) {
+/** What the round imported from the library (task R-10); null when it cannot be loaded. */
+async function loadLibraryImports(competitionId: number): Promise<LibraryImport[] | null> {
+    try {
+        return await getLibraryImports(competitionId);
+    } catch (error) {
+        unstable_rethrow(error);
+        console.error('[Competition hosting] Failed to load the library imports:', error);
+        return null;
+    }
+}
+
+/** Which rule keeps this round from importing, when the round's own data shows it. */
+function importBlocker(
+    competition: HostedCompetition,
+): 'public' | 'started' | 'notApproved' | null {
+    if (competition.access === 'PUBLIC') return 'public';
+    if (competition.lifecycle !== 'UPCOMING') return 'started';
+    return competition.permissions.approvedHosting ? null : 'notApproved';
+}
+
+async function HostedCompetitionProblemsPage({ params, searchParams }: Props) {
     const [{ locale, competitionId }, query] = await Promise.all([params, searchParams]);
     const id = Number(competitionId);
     const requestedPage = parsePage(query.problemPage);
-    const [competition, problems, t] = await Promise.all([
+    const [competition, problems, libraryImports, t] = await Promise.all([
         getMyHostedCompetition(id),
         getHostedCompetitionProblemProposals(id),
+        loadLibraryImports(id),
         getTranslations('competitionHosting'),
     ]);
+    const canImport = competition.permissions.canImportLibraryProblems;
+    const blocker = canImport ? null : importBlocker(competition);
     const pageSize = 20;
     const totalPages = Math.max(1, Math.ceil(problems.length / pageSize));
     if (requestedPage > totalPages) {
@@ -157,6 +185,46 @@ export default async function HostedCompetitionProblemsPage({ params, searchPara
                     ) : null}
                 </div>
             )}
+
+            <section aria-labelledby="library-problems-title" className="space-y-6 pt-6">
+                <div className="border-b border-[var(--platform-line-strong)] pb-5">
+                    <p className="font-mono text-xs font-bold text-[var(--platform-violet)]">02</p>
+                    <h2
+                        id="library-problems-title"
+                        className="mt-2 text-2xl font-bold tracking-[-0.035em] text-[var(--platform-ink)]"
+                    >
+                        {t('library.title')}
+                    </h2>
+                    <p className="mt-2 max-w-[68ch] text-sm leading-6 text-[var(--platform-ink-muted)]">
+                        {t('library.description')}
+                    </p>
+                </div>
+                {canImport ? (
+                    <p className="flex max-w-[68ch] items-start gap-2 text-sm leading-6 text-[var(--platform-ink-muted-strong)]">
+                        <Info className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+                        {t('library.privateNote')}
+                    </p>
+                ) : (
+                    <div className="border border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] p-5">
+                        <p className="flex items-start gap-2 text-sm font-bold text-[var(--platform-ink)]">
+                            <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                            {t('library.unavailable.title')}
+                        </p>
+                        <p className="mt-2 max-w-[68ch] text-sm leading-6 text-[var(--platform-ink-muted-strong)]">
+                            {t('library.unavailable.general')}
+                            {blocker ? ` ${t(`library.unavailable.${blocker}`)}` : null}
+                        </p>
+                    </div>
+                )}
+                {/* A round that cannot import still lists what it imported earlier. */}
+                <LibraryImports
+                    competitionId={competition.id}
+                    canImport={canImport}
+                    initialImports={canImport ? libraryImports : (libraryImports ?? [])}
+                />
+            </section>
         </div>
     );
 }
+
+export default withMessages(['skillTags'], HostedCompetitionProblemsPage);

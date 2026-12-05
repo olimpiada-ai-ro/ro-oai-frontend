@@ -1,8 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
-import { useFormatter } from 'next-intl';
+import { m } from 'framer-motion';
+import { useFormatter, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import {
@@ -76,10 +76,12 @@ export function ExperienceBar({
     className,
 }: ExperienceBarProps) {
     const format = useFormatter();
+    const t = useTranslations('level');
 
     // Calculate tier from level if not provided
     const tier = providedTier ?? getTierForLevel(level);
     const tierConfig = TIER_CONFIG[tier];
+    const tierName = t(`tiers.${tier}`);
 
     // Check for reduced motion preference
     const prefersReducedMotion = useReducedMotion();
@@ -112,31 +114,35 @@ export function ExperienceBar({
         <div className="space-y-1 text-sm">
             <div className="flex items-center gap-2 font-medium">
                 <span aria-hidden="true">{tierConfig.icon}</span>
-                <span>
-                    Level {formattedLevel} • {tierConfig.name}
-                </span>
+                <span>{t('levelTier', { level: formattedLevel, tier: tierName })}</span>
             </div>
             <div className="text-muted-foreground">
-                <div>Total XP: {formattedTotalXp}</div>
+                <div>{t('totalXpValue', { xp: formattedTotalXp })}</div>
                 {!isMaxLevel && (
                     <>
                         <div>
-                            Progress: {formattedCurrentXp} / {formattedXpNeeded} XP
+                            {t('progressValue', {
+                                current: formattedCurrentXp,
+                                needed: formattedXpNeeded,
+                            })}
                         </div>
                         <div>
-                            {formattedPrecisePercentage} to Level {formattedNextLevel}
+                            {t('toNextLevel', {
+                                percent: formattedPrecisePercentage,
+                                level: formattedNextLevel,
+                            })}
                         </div>
                     </>
                 )}
                 {isMaxLevel && (
-                    <div className="text-yellow-500 font-medium">Maximum Level Achieved! 🎉</div>
+                    <div className="text-yellow-500 font-medium">{t('maxLevelAchieved')} 🎉</div>
                 )}
             </div>
         </div>
     );
 
     // Progress bar fill component
-    const ProgressFill = shouldAnimate ? motion.div : 'div';
+    const ProgressFill = shouldAnimate ? m.div : 'div';
     const fillProps = shouldAnimate
         ? {
               initial: { width: 0 },
@@ -171,8 +177,16 @@ export function ExperienceBar({
                         aria-valuemax={isMaxLevel ? 100 : progress.xpNeededForNextLevel}
                         aria-label={
                             isMaxLevel
-                                ? `Level ${formattedLevel} - Maximum level achieved with ${formattedTotalXp} total XP`
-                                : `Level ${formattedLevel} progress: ${formattedCurrentXp} of ${formattedXpNeeded} XP (${formattedWholePercentage})`
+                                ? t('maxLevelAriaLabel', {
+                                      level: formattedLevel,
+                                      totalXp: formattedTotalXp,
+                                  })
+                                : t('progressAriaLabel', {
+                                      level: formattedLevel,
+                                      current: formattedCurrentXp,
+                                      needed: formattedXpNeeded,
+                                      percent: Math.round(displayPercentage),
+                                  })
                         }
                     >
                         {/* Gradient fill with smooth transition and tier-based glow */}
@@ -202,8 +216,8 @@ export function ExperienceBar({
                         {/* Max level indicator - responsive text */}
                         {isMaxLevel && (
                             <div className="absolute inset-0 flex items-center justify-center">
-                                <span className="text-[10px] sm:text-xs font-bold text-white drop-shadow-md">
-                                    MAX LEVEL
+                                <span className="text-[10px] sm:text-xs font-bold uppercase text-white drop-shadow-md">
+                                    {t('maxLevel')}
                                 </span>
                             </div>
                         )}
@@ -229,17 +243,20 @@ export function ExperienceBar({
                 <div className="mt-1 sm:mt-1.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-0.5 sm:gap-2 text-[10px] sm:text-xs text-muted-foreground">
                     <div className="flex items-center gap-1">
                         <span aria-hidden="true">{tierConfig.icon}</span>
-                        <span>{tierConfig.name}</span>
+                        <span>{tierName}</span>
                     </div>
                     <div className="w-full sm:w-auto text-right">
                         {isMaxLevel ? (
                             <span className="font-medium text-yellow-500">
-                                {formattedTotalXp} XP • Max Level
+                                {t('totalXpMaxLevel', { xp: formattedTotalXp })}
                             </span>
                         ) : (
                             <span>
-                                {formattedCurrentXp} / {formattedXpNeeded} XP (
-                                {formattedWholePercentage})
+                                {t('xpProgressPercent', {
+                                    current: formattedCurrentXp,
+                                    needed: formattedXpNeeded,
+                                    percent: formattedWholePercentage,
+                                })}
                             </span>
                         )}
                     </div>

@@ -1,12 +1,13 @@
 import '@testing-library/jest-dom/vitest';
 
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import RoadmapDetails, {
     type RoadmapPagePublicResponse,
     type RoadmapTreeEntry,
 } from '@/components/roadmap-details';
+import { loadCodeRenderer, loadLatexRenderer } from '@/lib/rich-text';
 
 vi.mock('next-intl', () => ({
     useLocale: () => 'ro',
@@ -51,6 +52,12 @@ const page: RoadmapPagePublicResponse = {
 };
 
 describe('RoadmapDetails navigation', () => {
+    beforeAll(async () => {
+        // Lessons are formatted once KaTeX and highlight.js have loaded, as they have after
+        // the first lesson a visitor opens; changing pages then replaces the lesson at once.
+        await Promise.all([loadLatexRenderer(), loadCodeRenderer()]);
+    });
+
     it('links a parent node and its child to their own roadmap detail pages', () => {
         render(<RoadmapDetails page={page} tree={tree} />);
 
