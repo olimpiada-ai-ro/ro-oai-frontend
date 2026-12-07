@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -156,5 +156,50 @@ describe('LeaderboardView identity fairness', () => {
 
         rerender(<LeaderboardView leaderboard={[decoratedEntry]} simple />);
         expect(screen.queryByText('IOAI 2026 Champion')).not.toBeInTheDocument();
+    });
+});
+
+describe('LeaderboardView ordered by a metric', () => {
+    const entries = leaderboard.slice(0, 2).map((entry, index) => ({ ...entry, metric: index }));
+
+    it('names the metric and marks the column that decides', () => {
+        render(
+            <LeaderboardView
+                leaderboard={entries}
+                simple
+                showMetric
+                metricName="RMSE"
+                metricOrder="ascending"
+            />,
+        );
+
+        expect(screen.getByRole('columnheader', { name: 'RMSE' })).toHaveAttribute(
+            'aria-sort',
+            'ascending',
+        );
+        expect(screen.getByRole('columnheader', { name: 'score' })).not.toHaveAttribute(
+            'aria-sort',
+        );
+        // On a phone only the first columns are in view.
+        expect(screen.getAllByRole('columnheader').map((header) => header.textContent)).toEqual([
+            'rank',
+            'user',
+            'RMSE',
+            'score',
+        ]);
+        expect(
+            within(screen.getAllByRole('row')[2])
+                .getAllByRole('cell')
+                .slice(-2)
+                .map((cell) => cell.textContent),
+        ).toEqual(['1', '999.00']);
+    });
+
+    it('marks nothing when points decide', () => {
+        render(<LeaderboardView leaderboard={entries} simple showMetric />);
+
+        expect(screen.getByRole('columnheader', { name: 'metric' })).not.toHaveAttribute(
+            'aria-sort',
+        );
     });
 });

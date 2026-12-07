@@ -68,6 +68,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { formatShortDate, formatTime } from '@/lib/i18n-formatting';
 import { analytics, AnalyticsEvents } from '@/lib/analytics';
 import { mapSimpleLeaderboardEntry } from '@/lib/mappers';
+import { getMetricOrder } from '@/lib/problem-ranking';
 import { getProblemContent } from '@/lib/problem-translations';
 import { RichHtml } from '@/components/rich-html';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
@@ -748,6 +749,8 @@ export function ProblemDetails({
         }
     };
 
+    const metricOrder = getMetricOrder(problem);
+
     const loadLeaderboard = useCallback(async () => {
         try {
             setLeaderboardLoading(true);
@@ -1199,9 +1202,14 @@ export function ProblemDetails({
                                                                               : 'PROBLEM_LEADERBOARD'
                                                                     }
                                                                     showMetric={
+                                                                        metricOrder !== undefined ||
                                                                         problem.metricPreference !==
-                                                                        'FASTER_SUBMISSION_IS_BETTER'
+                                                                            'FASTER_SUBMISSION_IS_BETTER'
                                                                     }
+                                                                    metricName={
+                                                                        problem.ranking?.metricName
+                                                                    }
+                                                                    metricOrder={metricOrder}
                                                                     showAttainedAt={
                                                                         problem.metricPreference ===
                                                                         'FASTER_SUBMISSION_IS_BETTER'

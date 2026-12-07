@@ -145,6 +145,20 @@ export type ProblemPreviewImage = {
     height: number;
 };
 
+export type RankingSource = 'SCORE' | 'METRIC';
+
+export type ProblemRanking = {
+    /** What the evaluator's metric is called, such as "RMSE". */
+    metricName: string | null;
+    metricDirection: 'MAXIMIZE' | 'MINIMIZE' | null;
+    /** For the leaderboard of partial results, shown during a round. */
+    publicRanking: RankingSource;
+    /** For the leaderboard of complete results. */
+    finalRanking: RankingSource;
+    /** For the one of the two that participants see now. */
+    shownRanking: RankingSource;
+};
+
 export type Problem = {
     id: number;
     title: string;
@@ -189,6 +203,8 @@ export type Problem = {
     submissionsCloseAt?: string | null;
     selectedSubmissionIds: number[];
     metricPreference: 'SMALLER_IS_BETTER' | 'BIGGER_IS_BETTER' | 'FASTER_SUBMISSION_IS_BETTER';
+    /** What the leaderboards are ordered by; missing from lists and from older servers. */
+    ranking?: ProblemRanking | null;
     // Categories for filtering (optional for backward compatibility)
     categories?: Category[];
     // English translation fields (optional)

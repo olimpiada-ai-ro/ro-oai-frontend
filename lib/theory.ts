@@ -1,4 +1,5 @@
 import { fetchApi } from '@/lib/api';
+import { tokenizeHtml } from '@/lib/html-tokens';
 
 /**
  * The theory trainer (task T-17). Mirrors `TheoryDtos`: questions on the subtopics the
@@ -271,9 +272,22 @@ const FORMULA_WITH_PUNCTUATION = /(\()?(\$\S(?:[^$<>\n]{0,22}\S)?\$)(?!\d)([,.;:
  * still need to break inside on a phone.
  */
 export function keepPunctuationWithFormulas(html: string): string {
-    return html.replace(
-        FORMULA_WITH_PUNCTUATION,
-        (match: string, open: string | undefined, _formula: string, close: string | undefined) =>
-            open || close ? `<span class="whitespace-nowrap">${match}</span>` : match,
-    );
+    if (!html.includes('$')) return html;
+
+    // In text only: put in a tag, the span's quotes would end the attribute value it is in.
+    return tokenizeHtml(html)
+        .map((token) => {
+            const source = html.slice(token.start, token.end);
+            if (token.type !== 'text') return source;
+            return source.replace(
+                FORMULA_WITH_PUNCTUATION,
+                (
+                    match: string,
+                    open: string | undefined,
+                    _formula: string,
+                    close: string | undefined,
+                ) => (open || close ? `<span class="whitespace-nowrap">${match}</span>` : match),
+            );
+        })
+        .join('');
 }

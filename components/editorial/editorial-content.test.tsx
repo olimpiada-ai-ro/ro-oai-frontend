@@ -6,7 +6,12 @@
 
 import { describe, it, expect } from 'vitest';
 import { fc, test as fcTest } from '@fast-check/vitest';
-import { extractHeadings, generateSlug, TocHeading } from './editorial-content';
+import {
+    extractHeadings,
+    generateSlug,
+    prepareEditorialContent,
+    TocHeading,
+} from './editorial-content';
 
 // Arbitrary for generating valid heading text (non-empty, no HTML)
 const headingTextArbitrary = fc
@@ -145,6 +150,26 @@ describe('EditorialContent', () => {
 
         it('should remove special characters', () => {
             expect(generateSlug('Hello! World?')).toBe('hello-world');
+        });
+    });
+
+    describe('prepareEditorialContent', () => {
+        it('reads heading attributes as a browser does', () => {
+            // The old pattern ended this tag at the `>` in the title, and the image written in
+            // it became an element.
+            const markup = 'a><img src=x onerror=alert(1)>';
+
+            const result = prepareEditorialContent(`<h2 title="${markup}">Heading</h2><p>Text</p>`);
+
+            expect(result.html).toBe(`<h3 title="${markup}" id="heading">Heading</h3><p>Text</p>`);
+            document.body.innerHTML = result.html;
+            expect(document.querySelector('img')).toBeNull();
+        });
+
+        it('keeps headings written in attribute values or comments as they are', () => {
+            const html = '<p title="<h2>A</h2>">Text</p><!-- <h2>B</h2> -->';
+
+            expect(prepareEditorialContent(html)).toEqual({ html, headings: [] });
         });
     });
 });

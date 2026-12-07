@@ -1,7 +1,15 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertCircle, ArrowDownWideNarrow, Award, Crown, Medal, Trophy } from 'lucide-react';
+import {
+    AlertCircle,
+    ArrowDownWideNarrow,
+    ArrowUpNarrowWide,
+    Award,
+    Crown,
+    Medal,
+    Trophy,
+} from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -26,6 +34,10 @@ type LeaderboardViewProps = {
     problems?: Problem[];
     simple?: boolean;
     showMetric?: boolean;
+    /** Replaces the word "metric" in the header. */
+    metricName?: string | null;
+    /** Set when the metric is what orders the entries. */
+    metricOrder?: 'ascending' | 'descending';
     showAttainedAt?: boolean;
     isLoading?: boolean;
     showAwardRank?: boolean;
@@ -94,6 +106,8 @@ export function LeaderboardView({
     problems,
     simple = false,
     showMetric = false,
+    metricName,
+    metricOrder,
     showAttainedAt = false,
     showAwardRank = false,
     isLoading = false,
@@ -117,6 +131,28 @@ export function LeaderboardView({
         [locale],
     );
     const countFormatter = useMemo(() => new Intl.NumberFormat(locale), [locale]);
+    const MetricOrderIcon = metricOrder === 'ascending' ? ArrowUpNarrowWide : ArrowDownWideNarrow;
+    // What orders the entries comes before the points, so that a phone shows it too.
+    const metricHeader = showMetric ? (
+        <th
+            scope="col"
+            aria-sort={metricOrder}
+            className="h-12 px-4 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)]"
+        >
+            <span className="inline-flex items-center gap-1">
+                {metricOrder ? (
+                    <MetricOrderIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                ) : null}
+                <span className="max-w-40 break-words">{metricName || t('metric')}</span>
+            </span>
+        </th>
+    ) : null;
+    const metricCell = (entry: GenericLeaderboardEntry) =>
+        showMetric ? (
+            <td className="px-4 py-2.5 text-end align-middle font-semibold tabular-nums">
+                {entry.metric}
+            </td>
+        ) : null;
     const formatScore = (score: number) => scoreFormatter.format(score);
     const shouldProgressivelyRender = !simple && !problems?.length;
     const [visibleBatchCount, setVisibleBatchCount] = useState(1);
@@ -440,6 +476,7 @@ export function LeaderboardView({
                                             {getProblemContent(problem, locale).title}
                                         </th>
                                     ))}
+                                    {metricOrder ? metricHeader : null}
                                     <th
                                         scope="col"
                                         aria-sort={
@@ -488,14 +525,7 @@ export function LeaderboardView({
                                             </button>
                                         </th>
                                     ) : null}
-                                    {showMetric ? (
-                                        <th
-                                            scope="col"
-                                            className="h-12 px-4 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)]"
-                                        >
-                                            {t('metric')}
-                                        </th>
-                                    ) : null}
+                                    {metricOrder ? null : metricHeader}
                                     {showAttainedAt ? (
                                         <th
                                             scope="col"
@@ -616,6 +646,7 @@ export function LeaderboardView({
                                                     )}
                                                 </td>
                                             ))}
+                                            {metricOrder ? metricCell(entry) : null}
                                             <td className="px-3 py-2.5 text-end align-middle font-semibold tabular-nums sm:px-4">
                                                 {formatScore(entry.totalScore)}
                                             </td>
@@ -634,11 +665,7 @@ export function LeaderboardView({
                                                     )}
                                                 </td>
                                             ) : null}
-                                            {showMetric ? (
-                                                <td className="px-4 py-2.5 text-end align-middle font-semibold tabular-nums">
-                                                    {entry.metric}
-                                                </td>
-                                            ) : null}
+                                            {metricOrder ? null : metricCell(entry)}
                                             {showAttainedAt ? (
                                                 <td className="px-4 py-2.5 text-end align-middle">
                                                     <span className="block font-medium">
