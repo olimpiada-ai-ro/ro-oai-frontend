@@ -10,6 +10,7 @@ import { AlertCircle, Loader2, RefreshCw, Save, X } from 'lucide-react';
 import { UserProfile, Country } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { limitProfileBio, PROFILE_BIO_MAX_LENGTH } from '@/lib/profile-bio';
+import { keepOnOneLine } from '@/lib/profile-text';
 import { CountrySelector } from '@/components/country-selector';
 import { fetchApi } from '@/lib/api';
 import {
@@ -266,7 +267,7 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
                     <Textarea
                         id="bio"
                         value={formData.bio}
-                        onChange={(e) => handleChange('bio', e.target.value)}
+                        onChange={(e) => handleChange('bio', keepOnOneLine(e.target.value))}
                         placeholder={t('fields.bio')}
                         disabled={isSaving}
                         required

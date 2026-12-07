@@ -65,6 +65,14 @@ import { Link } from '@/i18n/routing';
 import { fetchApi } from '@/lib/api';
 import { platformSans } from '@/lib/platform-fonts';
 import { limitProfileBio, PROFILE_BIO_MAX_LENGTH } from '@/lib/profile-bio';
+import {
+    keepOnOneLine,
+    PROFILE_GITHUB_MAX_LENGTH,
+    PROFILE_LOCATION_MAX_LENGTH,
+    PROFILE_NAME_MAX_LENGTH,
+    PROFILE_WEBSITE_MAX_LENGTH,
+    withoutSpaces,
+} from '@/lib/profile-text';
 import { isUsernameSlugFriendly, toProfileSlug } from '@/lib/profile-utils';
 import type {
     Country,
@@ -1191,6 +1199,7 @@ export function SettingsView() {
                                             name="firstName"
                                             className={fieldClassName}
                                             value={form.firstName || ''}
+                                            maxLength={PROFILE_NAME_MAX_LENGTH}
                                             onChange={(event) =>
                                                 updateForm({ firstName: event.target.value })
                                             }
@@ -1203,6 +1212,7 @@ export function SettingsView() {
                                             name="lastName"
                                             className={fieldClassName}
                                             value={form.lastName || ''}
+                                            maxLength={PROFILE_NAME_MAX_LENGTH}
                                             onChange={(event) =>
                                                 updateForm({ lastName: event.target.value })
                                             }
@@ -1218,6 +1228,7 @@ export function SettingsView() {
                                             name="location"
                                             className={fieldClassName}
                                             value={form.location || ''}
+                                            maxLength={PROFILE_LOCATION_MAX_LENGTH}
                                             onChange={(event) =>
                                                 updateForm({ location: event.target.value })
                                             }
@@ -1230,8 +1241,11 @@ export function SettingsView() {
                                             name="website"
                                             className={fieldClassName}
                                             value={form.website || ''}
+                                            maxLength={PROFILE_WEBSITE_MAX_LENGTH}
                                             onChange={(event) =>
-                                                updateForm({ website: event.target.value })
+                                                updateForm({
+                                                    website: withoutSpaces(event.target.value),
+                                                })
                                             }
                                         />
                                     </div>
@@ -1245,8 +1259,11 @@ export function SettingsView() {
                                         className={fieldClassName}
                                         placeholder={t('githubPlaceholder')}
                                         value={form.github || ''}
+                                        maxLength={PROFILE_GITHUB_MAX_LENGTH}
                                         onChange={(event) =>
-                                            updateForm({ github: event.target.value })
+                                            updateForm({
+                                                github: withoutSpaces(event.target.value),
+                                            })
                                         }
                                     />
                                 </div>
@@ -1259,9 +1276,9 @@ export function SettingsView() {
                                         className="min-h-32 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)] shadow-none focus-visible:scale-100 focus-visible:ring-0"
                                         value={form.bio || ''}
                                         onChange={(event) =>
-                                            updateForm({ bio: event.target.value })
+                                            updateForm({ bio: keepOnOneLine(event.target.value) })
                                         }
-                                        rows={4}
+                                        rows={3}
                                         maxLength={PROFILE_BIO_MAX_LENGTH}
                                         aria-describedby="bio-character-count"
                                     />
