@@ -16,6 +16,8 @@ import css from 'highlight.js/lib/languages/css';
 import xml from 'highlight.js/lib/languages/xml';
 import markdown from 'highlight.js/lib/languages/markdown';
 
+import { tokenizeHtml, type HtmlToken } from '@/lib/html-tokens';
+
 hljs.registerLanguage('python', python);
 hljs.registerLanguage('py', python);
 hljs.registerLanguage('javascript', javascript);
@@ -111,8 +113,6 @@ const LANGUAGE_ACCENTS: Record<string, string> = {
     txt: '#8b949e',
 };
 
-const CODE_BLOCK_REGEX = /<pre(?:[^>]*)><code([^>]*)>([\s\S]*?)<\/code><\/pre>/gi;
-
 const CLASS_ATTR_REGEX = /class\s*=\s*"([^"]*)"/i;
 const LANGUAGE_CLASS_REGEX = /language-([A-Za-z0-9_+#-]+)/;
 
@@ -134,7 +134,8 @@ function escapeHtml(text: string): string {
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 function resolveLanguage(rawLang: string | null): string {
@@ -167,6 +168,84 @@ function splitLines(highlightedHtml: string): string[] {
     return trimmed.split('\n');
 }
 
+/** The highlighted block for a `<code>` tag's attributes and its content. */
+function renderCodeBlock(
+    attrs: string,
+    rawContent: string,
+    copyLabel: string,
+    copiedLabel: string,
+): string {
+    const classMatch = CLASS_ATTR_REGEX.exec(attrs);
+    const langClassMatch = classMatch ? LANGUAGE_CLASS_REGEX.exec(classMatch[1]) : null;
+    const lang = resolveLanguage(langClassMatch ? langClassMatch[1] : null);
+    const label = languageLabel(lang);
+    const accent = languageAccent(lang);
+
+    const source = decodeEntities(rawContent).replace(/\n$/, '');
+
+    let highlighted: string;
+    try {
+        highlighted = hljs.highlight(source, { language: lang, ignoreIllegals: true }).value;
+    } catch {
+        highlighted = escapeHtml(source);
+    }
+
+    const lines = splitLines(highlighted);
+    const lineRows = lines
+        .map(
+            (line, i) =>
+                `<span class="code-block__line">` +
+                `<span class="code-block__lineno" aria-hidden="true">${i + 1}</span>` +
+                `<span class="code-block__linecode">${line || '&#8203;'}</span>` +
+                `</span>`,
+        )
+        .join('');
+
+    const rawForCopy = escapeHtml(source);
+    const showLineNumbers = lines.length > 1;
+
+    return (
+        `<div class="code-block not-prose${showLineNumbers ? '' : ' code-block--no-lines'}" data-code-lang="${lang}" style="--code-accent:${accent}">` +
+        `<div class="code-block__header">` +
+        `<span class="code-block__chrome" aria-hidden="true">` +
+        `<span class="code-block__dot code-block__dot--red"></span>` +
+        `<span class="code-block__dot code-block__dot--amber"></span>` +
+        `<span class="code-block__dot code-block__dot--green"></span>` +
+        `</span>` +
+        `<span class="code-block__lang">` +
+        `<span class="code-block__lang-dot" aria-hidden="true"></span>` +
+        `<span class="code-block__lang-label">${escapeHtml(label)}</span>` +
+        `</span>` +
+        `<button type="button" class="code-block__copy" ` +
+        `data-code-source="${rawForCopy}" ` +
+        `data-copy-label="${copyLabel}" ` +
+        `data-copied-label="${copiedLabel}" ` +
+        `aria-label="${copyLabel}">` +
+        `<span class="code-block__copy-icons" aria-hidden="true">` +
+        // Clipboard icon (default state)
+        `<svg class="code-block__copy-icon code-block__copy-icon--clipboard" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
+        `<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>` +
+        `<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>` +
+        `</svg>` +
+        // Check icon (copied state)
+        `<svg class="code-block__copy-icon code-block__copy-icon--check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">` +
+        `<polyline points="20 6 9 17 4 12"/>` +
+        `</svg>` +
+        `</span>` +
+        `<span class="code-block__copy-label">${copyLabel}</span>` +
+        `</button>` +
+        `</div>` +
+        `<div class="code-block__body">` +
+        `<pre class="code-block__pre"><code class="hljs language-${lang}">${lineRows}</code></pre>` +
+        `</div>` +
+        `</div>`
+    );
+}
+
+function isTag(token: HtmlToken | undefined, type: 'startTag' | 'endTag', name: string): boolean {
+    return token?.type === type && token.name === name;
+}
+
 /**
  * Replaces <pre><code> blocks in HTML with beautifully highlighted versions,
  * wrapped in a premium container with traffic-light chrome, a language
@@ -186,71 +265,35 @@ export function renderCodeBlocks(
     const copyLabel = escapeHtml(labels?.copy ?? 'Copy');
     const copiedLabel = escapeHtml(labels?.copied ?? 'Copied');
 
-    return html.replace(CODE_BLOCK_REGEX, (_match, attrs: string, rawContent: string) => {
-        const classMatch = CLASS_ATTR_REGEX.exec(attrs ?? '');
-        const langClassMatch = classMatch ? LANGUAGE_CLASS_REGEX.exec(classMatch[1]) : null;
-        const lang = resolveLanguage(langClassMatch ? langClassMatch[1] : null);
-        const label = languageLabel(lang);
-        const accent = languageAccent(lang);
-
-        const source = decodeEntities(rawContent).replace(/\n$/, '');
-
-        let highlighted: string;
-        try {
-            highlighted = hljs.highlight(source, { language: lang, ignoreIllegals: true }).value;
-        } catch {
-            highlighted = escapeHtml(source);
+    // A block is `<pre><code …>`, its text and `</code></pre>`. The tags are found as a browser finds
+    // them, so that one is never taken from an attribute value or a comment. A block with other tags
+    // in it stays as written: one of them may end an element around the block, such as a table, and
+    // without it a browser would read what follows differently.
+    const tokens = tokenizeHtml(html);
+    const result: string[] = [];
+    let done = 0;
+    for (let open = 0; open + 3 < tokens.length; open++) {
+        const pre = tokens[open];
+        const code = tokens[open + 1];
+        const close = tokens[open + 2].type === 'text' ? open + 3 : open + 2;
+        if (
+            !isTag(pre, 'startTag', 'pre') ||
+            !isTag(code, 'startTag', 'code') ||
+            !isTag(tokens[close], 'endTag', 'code') ||
+            !isTag(tokens[close + 1], 'endTag', 'pre')
+        ) {
+            continue;
         }
 
-        const lines = splitLines(highlighted);
-        const lineRows = lines
-            .map(
-                (line, i) =>
-                    `<span class="code-block__line">` +
-                    `<span class="code-block__lineno" aria-hidden="true">${i + 1}</span>` +
-                    `<span class="code-block__linecode">${line || '&#8203;'}</span>` +
-                    `</span>`,
-            )
-            .join('');
-
-        const rawForCopy = escapeHtml(source);
-        const showLineNumbers = lines.length > 1;
-
-        return (
-            `<div class="code-block not-prose${showLineNumbers ? '' : ' code-block--no-lines'}" data-code-lang="${lang}" style="--code-accent:${accent}">` +
-            `<div class="code-block__header">` +
-            `<span class="code-block__chrome" aria-hidden="true">` +
-            `<span class="code-block__dot code-block__dot--red"></span>` +
-            `<span class="code-block__dot code-block__dot--amber"></span>` +
-            `<span class="code-block__dot code-block__dot--green"></span>` +
-            `</span>` +
-            `<span class="code-block__lang">` +
-            `<span class="code-block__lang-dot" aria-hidden="true"></span>` +
-            `<span class="code-block__lang-label">${escapeHtml(label)}</span>` +
-            `</span>` +
-            `<button type="button" class="code-block__copy" ` +
-            `data-code-source="${rawForCopy}" ` +
-            `data-copy-label="${copyLabel}" ` +
-            `data-copied-label="${copiedLabel}" ` +
-            `aria-label="${copyLabel}">` +
-            `<span class="code-block__copy-icons" aria-hidden="true">` +
-            // Clipboard icon (default state)
-            `<svg class="code-block__copy-icon code-block__copy-icon--clipboard" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
-            `<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>` +
-            `<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>` +
-            `</svg>` +
-            // Check icon (copied state)
-            `<svg class="code-block__copy-icon code-block__copy-icon--check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">` +
-            `<polyline points="20 6 9 17 4 12"/>` +
-            `</svg>` +
-            `</span>` +
-            `<span class="code-block__copy-label">${copyLabel}</span>` +
-            `</button>` +
-            `</div>` +
-            `<div class="code-block__body">` +
-            `<pre class="code-block__pre"><code class="hljs language-${lang}">${lineRows}</code></pre>` +
-            `</div>` +
-            `</div>`
+        const attrs = html.slice(code.start + '<code'.length, code.end - 1);
+        const rawContent = html.slice(code.end, tokens[close].start);
+        result.push(
+            html.slice(done, pre.start),
+            renderCodeBlock(attrs, rawContent, copyLabel, copiedLabel),
         );
-    });
+        done = tokens[close + 1].end;
+        open = close + 1;
+    }
+    result.push(html.slice(done));
+    return result.join('');
 }
