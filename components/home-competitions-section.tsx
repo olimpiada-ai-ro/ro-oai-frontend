@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarDays } from 'lucide-react';
 
+import { TitleText } from '@/components/title-text';
 import { Link } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import type { Locale } from '@/lib/types';
@@ -147,7 +148,7 @@ export function HomeCompetitionsSection({
                                                     </span>
                                                 </div>
                                                 <h3 className="mt-4 text-pretty text-xl font-semibold leading-tight tracking-[-0.025em] text-[var(--home-ink)] transition-colors group-hover:text-[var(--home-violet)] sm:text-2xl">
-                                                    {competition.name}
+                                                    <TitleText text={competition.name} />
                                                 </h3>
                                                 {competition.description &&
                                                     competition.description !==

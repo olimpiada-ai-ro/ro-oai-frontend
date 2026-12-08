@@ -25,6 +25,8 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 
 import { useCompetitionData } from '@/components/competition-data-provider';
+import { LiveDot } from '@/components/live/live-dot';
+import { useLiveCompetitions } from '@/hooks/use-live-competitions';
 import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import {
     headerActiveControlClassName,
@@ -77,6 +79,8 @@ type NavigationItem = {
     /** Compact label for the desktop bar; menus always show the full label. */
     shortLabel?: string;
     icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+    /** Said after the label when something runs there now, such as "Live now: 2". */
+    liveLabel?: string;
 };
 
 const mobileAuthButtonClassName =
@@ -134,6 +138,12 @@ function DesktopNavigationLink({
         >
             <Icon className="h-4 w-4" aria-hidden="true" />
             <span>{item.shortLabel ?? item.label}</span>
+            {item.liveLabel ? (
+                <>
+                    <LiveDot className="-ms-0.5 self-start" />
+                    <span className="sr-only">({item.liveLabel})</span>
+                </>
+            ) : null}
         </Link>
     );
 }
@@ -256,6 +266,12 @@ function MobileNavigationLink({
                 <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1 font-semibold">{item.label}</span>
+            {item.liveLabel ? (
+                <span className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[var(--header-ink-muted-strong)]">
+                    <LiveDot />
+                    {item.liveLabel}
+                </span>
+            ) : null}
             <ChevronRight
                 className="h-4 w-4 shrink-0 opacity-45 rtl:rotate-180"
                 aria-hidden="true"
@@ -270,6 +286,7 @@ export function Header() {
     const locale = useLocale();
     const t = useTranslations();
     const { authenticated, isProfileConfirmed, isAnyCompetitionOngoing } = useCompetitionData();
+    const liveCount = useLiveCompetitions().live.length;
 
     const isUsernameMissing = authenticated && !isProfileConfirmed;
     const isRtl = RTL_LOCALES.has(locale);
@@ -293,6 +310,8 @@ export function Header() {
                 href: '/competitions',
                 label: t('navigation.competitions'),
                 icon: Trophy,
+                liveLabel:
+                    liveCount > 0 ? t('header.liveCompetitions', { count: liveCount }) : undefined,
             },
             '/leaderboard': {
                 href: '/leaderboard',
@@ -337,7 +356,7 @@ export function Header() {
             directoryItems: groups.directory.map((href) => itemsByHref[href]),
             allItems: groups.mobile.map((href) => itemsByHref[href]),
         };
-    }, [isAnyCompetitionOngoing, t]);
+    }, [isAnyCompetitionOngoing, liveCount, t]);
 
     const destinationFor = (href: string) => (isUsernameMissing ? '/profile/confirm' : href);
 

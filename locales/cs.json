@@ -509,7 +509,8 @@
         "openMenu": "Otevřít menu",
         "closeMenu": "Zavřít menu",
         "changeLanguage": "Změnit jazyk",
-        "userMenu": "Uživatelské menu"
+        "userMenu": "Uživatelské menu",
+        "liveCompetitions": "Probíhá: {count}"
     },
     "learningMaterials": {
         "badge": "Nové",
@@ -1590,6 +1591,10 @@
             "title": "Nejnovější soutěže",
             "subtitle": "Prozkoumejte nejnovější soutěže ve strojovém učení",
             "viewAll": "Zobrazit všechny soutěže"
+        },
+        "live": {
+            "title": "Právě probíhá",
+            "subtitle": "Právě jsou otevřené. Zapojte se, odešlete svá řešení a stoupejte v žebříčku, dokud je čas."
         }
     },
     "competitionMode": {

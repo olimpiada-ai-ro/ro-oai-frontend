@@ -39,13 +39,49 @@ export function getCompetitionStatus(
  */
 export type CompetitionWithHighlight = CompetitionUserListResponse;
 
+function toTime(value: string): number {
+    const time = new Date(value).getTime();
+    return Number.isFinite(time) ? time : 0;
+}
+
+function compareFlag(a: boolean | null | undefined, b: boolean | null | undefined): number {
+    const first = a ?? false;
+    const second = b ?? false;
+    return first === second ? 0 : first ? -1 : 1;
+}
+
 /**
- * Sorts competitions according to the following priority rules:
- * 1. First: Highlighted competitions (future or in_progress), sorted by start date descending
- * 2. Second: Non-highlighted future or in_progress competitions, sorted by start date descending
- * 3. Third: Finished competitions, sorted by start date descending
+ * Order among competitions that run at the same moment. The one that closes first
+ * leads, because it is the one a student can miss: this week's round comes before an
+ * arena that stays open for months. On equal ends, the caller's own competition comes
+ * first, then one the administrators highlighted, then the newer one.
+ */
+export function compareRunningCompetitions<T extends CompetitionWithHighlight>(a: T, b: T): number {
+    return (
+        toTime(a.endTime) - toTime(b.endTime) ||
+        compareFlag(a.joined, b.joined) ||
+        compareFlag(a.highlighted, b.highlighted) ||
+        toTime(b.startTime) - toTime(a.startTime) ||
+        a.id - b.id
+    );
+}
+
+const STATUS_ORDER: Record<CompetitionStatus, number> = {
+    in_progress: 0,
+    future: 1,
+    finished: 2,
+};
+
+/**
+ * Sorts competitions by what a student can do with them now:
+ * 1. First: the competitions in progress, the one that closes first leading
+ *    (see {@link compareRunningCompetitions}).
+ * 2. Second: the upcoming ones, the nearest start first.
+ * 3. Third: the finished ones, the most recent start first.
  *
- * Requirements: 2.1, 2.2, 2.3, 2.4
+ * The highlighted flag no longer reorders states: a competition that runs now is never
+ * listed under one that has not started. It only breaks ties inside a state, and keeps
+ * its own mark on the card.
  *
  * @param competitions - Array of competitions to sort
  * @param now - Current date (optional, defaults to new Date())
@@ -57,34 +93,25 @@ export function sortCompetitions<T extends CompetitionWithHighlight>(
 ): T[] {
     // Create a copy to avoid mutating the original array
     return [...competitions].sort((a, b) => {
-        const aStart = new Date(a.startTime);
-        const aEnd = new Date(a.endTime);
-        const bStart = new Date(b.startTime);
-        const bEnd = new Date(b.endTime);
+        const aStatus = getCompetitionStatus(a.startTime, a.endTime, now);
+        const bStatus = getCompetitionStatus(b.startTime, b.endTime, now);
 
-        const aFinished = aEnd < now;
-        const bFinished = bEnd < now;
-
-        // Rule 1 & 3: Finished competitions go to the end
-        if (aFinished !== bFinished) {
-            return aFinished ? 1 : -1;
+        if (aStatus !== bStatus) {
+            return STATUS_ORDER[aStatus] - STATUS_ORDER[bStatus];
         }
 
-        // Rule 3: For finished competitions, sort by start date descending (most recent first)
-        if (aFinished && bFinished) {
-            return bStart.getTime() - aStart.getTime();
+        if (aStatus === 'in_progress') {
+            return compareRunningCompetitions(a, b);
         }
 
-        // For active/future competitions:
-        const aHighlighted = a.highlighted ?? false;
-        const bHighlighted = b.highlighted ?? false;
-
-        // Rule 1 & 2: Highlighted competitions come first
-        if (aHighlighted !== bHighlighted) {
-            return aHighlighted ? -1 : 1;
+        if (aStatus === 'future') {
+            return (
+                toTime(a.startTime) - toTime(b.startTime) ||
+                compareFlag(a.highlighted, b.highlighted) ||
+                a.id - b.id
+            );
         }
 
-        // Same highlight status: sort by start date descending (most recent first)
-        return bStart.getTime() - aStart.getTime();
+        return toTime(b.startTime) - toTime(a.startTime) || a.id - b.id;
     });
 }

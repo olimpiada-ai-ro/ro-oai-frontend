@@ -509,7 +509,8 @@
         "openMenu": "Abrir menu",
         "closeMenu": "Fechar menu",
         "changeLanguage": "Alterar idioma",
-        "userMenu": "Menu do utilizador"
+        "userMenu": "Menu do utilizador",
+        "liveCompetitions": "Em curso: {count}"
     },
     "learningMaterials": {
         "badge": "Novo",
@@ -1590,6 +1591,10 @@
             "title": "Últimas competições",
             "subtitle": "Explora as últimas competições de aprendizagem automática",
             "viewAll": "Ver todas as competições"
+        },
+        "live": {
+            "title": "A decorrer agora",
+            "subtitle": "Estão abertas neste momento. Participa, envia as tuas soluções e sobe na classificação enquanto há tempo."
         }
     },
     "competitionMode": {

@@ -1,9 +1,12 @@
+import type { CSSProperties } from 'react';
 import { ArrowRight, CornerDownRight, Database } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import type { Locale, ProblemPreviewImage as ProblemPreviewImageDescriptor } from '@/lib/types';
 import { ProblemPreviewImage } from '@/components/problem-preview-image';
+import { TitleText } from '@/components/title-text';
+import { measureTitle } from '@/lib/title-typography';
 
 export type HeroSpotlight = {
     problemId: number;
@@ -34,6 +37,9 @@ type HeroSectionProps = {
     competitionsLabel: string;
     spotlight: HeroSpotlight | null;
 };
+
+/** The headline's letter spacing in em; `tracking-[-0.065em]` on the element. */
+const HERO_TITLE_TRACKING = -0.065;
 
 const toneStyles: Record<HeroSpotlight['tone'], string> = {
     easy: 'bg-emerald-300 text-emerald-950',
@@ -174,6 +180,9 @@ export function HeroSection({
     spotlight,
 }: HeroSectionProps) {
     const numberFormatter = new Intl.NumberFormat(locale);
+    // The headline never splits a word at its hyphen ("Pregătește-" / "te"): its size
+    // comes down until the widest piece that must stay whole fits the column.
+    const headline = measureTitle(title, HERO_TITLE_TRACKING);
 
     return (
         <section
@@ -191,14 +200,17 @@ export function HeroSection({
             />
 
             <div className="relative mx-auto grid max-w-[90rem] items-center gap-12 px-5 py-[clamp(4rem,8vw,7rem)] sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 xl:px-12">
-                <div className="min-w-0 max-w-3xl">
+                <div className="home-hero-copy min-w-0 max-w-3xl">
                     {/* The paper backing keeps this line readable where it crosses the coral decoration. */}
                     <p className="home-hero-eyebrow -ms-3 mb-6 flex w-fit items-center gap-3 bg-[var(--home-paper)] px-3 py-1.5 text-sm font-semibold text-[var(--home-violet)]">
                         <span className="h-2.5 w-2.5 bg-[var(--home-coral)]" aria-hidden="true" />
                         {eyebrow}
                     </p>
-                    <h1 className="home-display text-balance text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.92] tracking-[-0.065em] text-[var(--home-ink)]">
-                        {title}
+                    <h1
+                        className="home-display home-hero-title text-balance leading-[0.92] tracking-[-0.065em] text-[var(--home-ink)]"
+                        style={{ '--title-unit-em': headline.unitEm } as CSSProperties}
+                    >
+                        <TitleText text={title} units={headline.units} />
                     </h1>
                     <p className="mt-8 max-w-[62ch] text-pretty text-lg leading-8 text-[color:var(--home-ink-muted)] sm:text-xl">
                         {subtitle}

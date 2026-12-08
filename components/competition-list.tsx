@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { AntiCheatBadge } from '@/components/anti-cheat-badge';
 import { CompetitionScoringBadge } from '@/components/competition-scoring-badge';
 import StatusPillInner from '@/components/competition-status-pill';
+import { TitleText } from '@/components/title-text';
 import { useLocale } from '@/hooks/use-locale';
 import { Link } from '@/i18n/routing';
 import { getCompetitionContent, TranslatableCompetition } from '@/lib/competition-translations';
@@ -100,7 +101,7 @@ function CompetitionRow({ competition, indexLabel, nested = false }: Competition
                         nested && 'sm:text-xl',
                     )}
                 >
-                    {content.name}
+                    <TitleText text={content.name} />
                 </h2>
 
                 {content.shortDescription ? (

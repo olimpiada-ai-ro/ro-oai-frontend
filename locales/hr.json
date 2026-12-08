@@ -509,7 +509,8 @@
         "openMenu": "Otvori izbornik",
         "closeMenu": "Zatvori izbornik",
         "changeLanguage": "Promijeni jezik",
-        "userMenu": "Korisnički izbornik"
+        "userMenu": "Korisnički izbornik",
+        "liveCompetitions": "U tijeku: {count}"
     },
     "learningMaterials": {
         "badge": "Novo",
@@ -1590,6 +1591,10 @@
             "title": "Najnovija natjecanja",
             "subtitle": "Istražite najnovija natjecanja iz strojnog učenja",
             "viewAll": "Pregledaj sva natjecanja"
+        },
+        "live": {
+            "title": "Upravo u tijeku",
+            "subtitle": "Otvorena su upravo sada. Pridružite se, pošaljite svoja rješenja i popnite se na ljestvici dok još ima vremena."
         }
     },
     "competitionMode": {

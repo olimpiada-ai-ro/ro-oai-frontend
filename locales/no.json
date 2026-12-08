@@ -509,7 +509,8 @@
         "openMenu": "Åpne meny",
         "closeMenu": "Lukk meny",
         "changeLanguage": "Endre språk",
-        "userMenu": "Brukermeny"
+        "userMenu": "Brukermeny",
+        "liveCompetitions": "Pågår: {count}"
     },
     "learningMaterials": {
         "badge": "Nytt",
@@ -1590,6 +1591,10 @@
             "title": "Siste konkurranser",
             "subtitle": "Utforsk de nyeste maskinlæringskonkurransene",
             "viewAll": "Se alle konkurranser"
+        },
+        "live": {
+            "title": "Pågår nå",
+            "subtitle": "De er åpne akkurat nå. Bli med, send inn løsningene dine og klatre på resultatlisten mens det ennå er tid."
         }
     },
     "competitionMode": {

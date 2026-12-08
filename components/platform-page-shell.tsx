@@ -1,8 +1,10 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
+import { TitleText } from '@/components/title-text';
 import { cn } from '@/lib/utils';
 import { platformDisplay, platformSans } from '@/lib/platform-fonts';
+import { measureTitle } from '@/lib/title-typography';
 
 type PlatformPageShellProps = HTMLAttributes<HTMLDivElement> & {
     contentClassName?: string;
@@ -30,6 +32,54 @@ export function PlatformPageShell({
     );
 }
 
+/** The page title's letter spacing in em, as `.platform-page-title` sets it. */
+const PAGE_TITLE_TRACKING = -0.055;
+
+/**
+ * How a page title's size follows the room it has:
+ * - `words`: the design's size, brought down only until the widest piece of the title
+ *   that must stay whole (a word with a hyphen, "ONIA 2027") fits;
+ * - `line`: the whole title on one line whenever that takes no less than 55% of the
+ *   design's size; a longer title wraps between words at that smaller size.
+ */
+export type PlatformTitleFit = 'words' | 'line';
+
+type PlatformPageTitleProps = {
+    /** A plain title is set by the rules of `lib/title-typography.ts`. */
+    children: ReactNode;
+    fit?: PlatformTitleFit;
+    className?: string;
+};
+
+/**
+ * The page's `h1`. A title given as text never breaks at a hyphen and never leaves a
+ * number alone on a line, and its size follows the width of its own box.
+ */
+export function PlatformPageTitle({ children, fit = 'words', className }: PlatformPageTitleProps) {
+    if (typeof children !== 'string') {
+        return <h1 className={cn('platform-page-title', className)}>{children}</h1>;
+    }
+
+    const measure = measureTitle(children, PAGE_TITLE_TRACKING);
+
+    return (
+        <div className="platform-title-box">
+            <h1
+                className={cn('platform-page-title', className)}
+                data-fit={fit}
+                style={
+                    {
+                        '--title-unit-em': measure.unitEm,
+                        '--title-line-em': measure.lineEm,
+                    } as CSSProperties
+                }
+            >
+                <TitleText text={children} units={measure.units} />
+            </h1>
+        </div>
+    );
+}
+
 type PlatformPageHeaderProps = {
     title: ReactNode;
     description?: ReactNode;
@@ -37,6 +87,8 @@ type PlatformPageHeaderProps = {
     icon?: LucideIcon;
     aside?: ReactNode;
     className?: string;
+    /** See {@link PlatformTitleFit}. */
+    titleFit?: PlatformTitleFit;
 };
 
 export function PlatformPageHeader({
@@ -46,6 +98,7 @@ export function PlatformPageHeader({
     icon: Icon,
     aside,
     className,
+    titleFit,
 }: PlatformPageHeaderProps) {
     return (
         <header className={cn('platform-page-header', className)}>
@@ -56,7 +109,7 @@ export function PlatformPageHeader({
                         <span>{eyebrow}</span>
                     </p>
                 )}
-                <h1 className="platform-page-title">{title}</h1>
+                <PlatformPageTitle fit={titleFit}>{title}</PlatformPageTitle>
                 {description && <p className="platform-page-description">{description}</p>}
             </div>
             {aside && <div className="platform-page-aside">{aside}</div>}

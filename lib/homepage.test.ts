@@ -109,7 +109,7 @@ describe('homepage competition curation', () => {
         expect(getHomepageCompetitionCount(competitions, 14)).toBe(12);
     });
 
-    it('prioritizes current and future competitions, then caps the preview', () => {
+    it('lists what runs now, then what comes next, and caps the preview', () => {
         const now = new Date('2026-07-13T10:00:00.000Z');
         const preview = getHomepageCompetitionPreview(
             [
@@ -127,10 +127,12 @@ describe('homepage competition curation', () => {
                 competition({ id: 4, name: 'Test competition' }),
             ],
             now,
-            2,
+            3,
         );
 
-        expect(preview.map(({ id }) => id)).toEqual([2, 3]);
+        // Both running rounds (the highlighted one first on equal ends), then the next
+        // one; the finished one is cut.
+        expect(preview.map(({ id }) => id)).toEqual([2, 4, 3]);
     });
 
     it('finds active competitions and the next transition boundary', () => {

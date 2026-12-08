@@ -509,7 +509,8 @@
         "openMenu": "Menü öffnen",
         "closeMenu": "Menü schließen",
         "changeLanguage": "Sprache ändern",
-        "userMenu": "Benutzermenü"
+        "userMenu": "Benutzermenü",
+        "liveCompetitions": "Läuft: {count}"
     },
     "learningMaterials": {
         "badge": "Neu",
@@ -1590,6 +1591,10 @@
             "title": "Neueste Wettbewerbe",
             "subtitle": "Erkunde die neuesten Machine-Learning-Wettbewerbe",
             "viewAll": "Alle Wettbewerbe ansehen"
+        },
+        "live": {
+            "title": "Läuft gerade",
+            "subtitle": "Gerade geöffnet. Mach mit, reiche deine Lösungen ein und steige in der Rangliste auf, solange noch Zeit ist."
         }
     },
     "competitionMode": {

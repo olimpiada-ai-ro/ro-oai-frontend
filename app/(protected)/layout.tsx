@@ -7,6 +7,7 @@ import {
     type CompetitionData,
 } from '@/components/competition-data-provider';
 import { getCurrentCompetitionState } from '@/lib/current-competition';
+import { getRunningCompetitions, toLiveCompetition } from '@/lib/live-competitions-server';
 import * as Sentry from '@sentry/nextjs';
 import {
     buildLocalePath,
@@ -53,7 +54,12 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
         return <ProtectedDataProvider value={contextValue}>{children}</ProtectedDataProvider>;
     }
 
-    const data = await getCurrentCompetitionState();
+    // The running competitions feed the header and the notice under it on every page.
+    // They load beside the state, so a page waits for the slower of the two, not for both.
+    const [data, running] = await Promise.all([
+        getCurrentCompetitionState(),
+        getRunningCompetitions(),
+    ]);
 
     // If the state could not be loaded, render without route gates instead of failing
     // every page; the backend keeps enforcing competition mode on its own APIs.
@@ -64,6 +70,13 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
             </ProtectedDataProvider>
         );
     }
+
+    // A caller competition mode restricts is already kept to their round: nothing else
+    // is advertised to them while it runs.
+    const liveCompetitions = data.isAnyCompetitionOngoing
+        ? []
+        : running.competitions.map((competition) => toLiveCompetition(competition, currentLocale));
+    const serverNow = new Date().toISOString();
 
     // Profile confirmation gating - do this check early before rendering anything
     if (session) {
@@ -92,7 +105,9 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
 
     // If no competition or checks pass, render the protected area
     return (
-        <ProtectedDataProvider value={{ ...data, authenticated: !!session }}>
+        <ProtectedDataProvider
+            value={{ ...data, authenticated: !!session, liveCompetitions, serverNow }}
+        >
             {children}
         </ProtectedDataProvider>
     );

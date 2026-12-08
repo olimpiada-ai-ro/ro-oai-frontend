@@ -509,7 +509,8 @@
         "openMenu": "Otvoriť menu",
         "closeMenu": "Zavrieť menu",
         "changeLanguage": "Zmeniť jazyk",
-        "userMenu": "Používateľské menu"
+        "userMenu": "Používateľské menu",
+        "liveCompetitions": "Prebieha: {count}"
     },
     "learningMaterials": {
         "badge": "Nové",
@@ -1590,6 +1591,10 @@
             "title": "Najnovšie súťaže",
             "subtitle": "Preskúmajte najnovšie súťaže v strojovom učení",
             "viewAll": "Zobraziť všetky súťaže"
+        },
+        "live": {
+            "title": "Práve prebieha",
+            "subtitle": "Práve sú otvorené. Zapojte sa, odošlite svoje riešenia a stúpajte v rebríčku, kým je čas."
         }
     },
     "competitionMode": {

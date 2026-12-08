@@ -79,7 +79,7 @@ import { getCompetitionContent, TranslatableCompetition } from '@/lib/competitio
 import { RichHtml } from '@/components/rich-html';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
 import { AppealSection } from '@/components/appeal-section';
-import { PlatformPageShell } from '@/components/platform-page-shell';
+import { PlatformPageShell, PlatformPageTitle } from '@/components/platform-page-shell';
 import { platformSans } from '@/lib/platform-fonts';
 import { cn } from '@/lib/utils';
 import { CompetitionSimulationCard } from '@/components/competition-simulation-card';
@@ -1482,13 +1482,16 @@ export function CompetitionDetails({
             {setupNotice}
             <div className="space-y-8">
                 <div>
-                    <header className="platform-page-header">
+                    <header className="platform-page-header platform-page-header--stacked">
                         <div className="min-w-0">
                             <p className="platform-page-eyebrow">
                                 <Trophy className="h-4 w-4" aria-hidden="true" />
                                 <span>{tList('title')}</span>
                             </p>
-                            <h1 className="platform-page-title">{competitionContent.name}</h1>
+                            {/* A competition's name stays on one line wherever it can. */}
+                            <PlatformPageTitle fit="line">
+                                {competitionContent.name}
+                            </PlatformPageTitle>
                             <div className="mt-5 flex flex-wrap items-center gap-2">
                                 <StatusPillClient
                                     startIso={competition.startTime}

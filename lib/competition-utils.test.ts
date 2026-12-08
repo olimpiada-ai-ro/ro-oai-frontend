@@ -3,13 +3,12 @@
  *
  * These tests use fast-check to verify correctness properties across
  * all possible inputs, ensuring the competition sorting logic is robust.
- *
- * Feature: highlighted-competitions
  */
 
 import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
 import {
+    compareRunningCompetitions,
     sortCompetitions,
     getCompetitionStatus,
     hasLiveFinalScores,
@@ -72,25 +71,19 @@ function isFinished(competition: CompetitionWithHighlight, now: Date): boolean {
     return new Date(competition.endTime) < now;
 }
 
-/**
- * Helper to check if a competition is highlighted and not finished
- */
-function isHighlightedAndActive(competition: CompetitionWithHighlight, now: Date): boolean {
-    return (competition.highlighted ?? false) && !isFinished(competition, now);
-}
-
 describe('Competition Sorting - Property-Based Tests', () => {
     /**
-     * Feature: highlighted-competitions, Property 2: Competition List Sorting Order
-     * Validates: Requirements 2.1, 2.2, 2.3
+     * Property 2: Competition List Sorting Order
      *
      * Property: For any list of competitions with varying highlighted flags, start times,
      * and end times, the sorted list should satisfy:
-     * 1. All non-finished competitions appear before all finished competitions
-     * 2. Among non-finished competitions, all highlighted competitions appear before non-highlighted ones
-     * 3. Among highlighted non-finished competitions, they are sorted by start date descending
-     * 4. Among non-highlighted non-finished competitions, they are sorted by start date descending
-     * 5. Among finished competitions, they are sorted by start date descending
+     * 1. The competitions in progress come first, then the upcoming ones, then the
+     *    finished ones
+     * 2. Among the competitions in progress, the one that ends first leads
+     * 3. Among the upcoming competitions, the one that starts first leads
+     * 4. Among finished competitions, they are sorted by start date descending
+     *
+     * The highlighted flag only breaks ties inside a state (see the edge cases).
      */
     describe('Property 2: Competition List Sorting Order', () => {
         it('should place all non-finished competitions before finished competitions', () => {
@@ -119,69 +112,53 @@ describe('Competition Sorting - Property-Based Tests', () => {
             );
         });
 
-        it('should place highlighted non-finished competitions before non-highlighted non-finished competitions', () => {
+        it('should place the competitions in progress first, then the upcoming, then the finished', () => {
             fc.assert(
                 fc.property(arbitraryCompetitionList(), arbitraryNowDate(), (competitions, now) => {
                     const sorted = sortCompetitions(competitions, now);
-
-                    // Get only non-finished competitions
-                    const nonFinished = sorted.filter((c) => !isFinished(c, now));
-
-                    // Find the first non-highlighted competition index among non-finished
-                    let firstNonHighlightedIndex = -1;
-                    for (let i = 0; i < nonFinished.length; i++) {
-                        if (!(nonFinished[i].highlighted ?? false)) {
-                            firstNonHighlightedIndex = i;
-                            break;
-                        }
-                    }
-
-                    // If there are non-highlighted competitions, all competitions after
-                    // the first non-highlighted one should also be non-highlighted
-                    if (firstNonHighlightedIndex !== -1) {
-                        for (let i = firstNonHighlightedIndex; i < nonFinished.length; i++) {
-                            expect(nonFinished[i].highlighted ?? false).toBe(false);
-                        }
-                    }
-                }),
-                { numRuns: 100 },
-            );
-        });
-
-        it('should sort highlighted non-finished competitions by start date descending', () => {
-            fc.assert(
-                fc.property(arbitraryCompetitionList(), arbitraryNowDate(), (competitions, now) => {
-                    const sorted = sortCompetitions(competitions, now);
-
-                    // Get highlighted non-finished competitions
-                    const highlightedActive = sorted.filter((c) => isHighlightedAndActive(c, now));
-
-                    // Verify they are sorted by start date descending (most recent first)
-                    for (let i = 1; i < highlightedActive.length; i++) {
-                        const prevStart = new Date(highlightedActive[i - 1].startTime).getTime();
-                        const currStart = new Date(highlightedActive[i].startTime).getTime();
-                        expect(prevStart).toBeGreaterThanOrEqual(currStart);
-                    }
-                }),
-                { numRuns: 100 },
-            );
-        });
-
-        it('should sort non-highlighted non-finished competitions by start date descending', () => {
-            fc.assert(
-                fc.property(arbitraryCompetitionList(), arbitraryNowDate(), (competitions, now) => {
-                    const sorted = sortCompetitions(competitions, now);
-
-                    // Get non-highlighted non-finished competitions
-                    const nonHighlightedActive = sorted.filter(
-                        (c) => !isFinished(c, now) && !(c.highlighted ?? false),
+                    const rank = { in_progress: 0, future: 1, finished: 2 } as const;
+                    const ranks = sorted.map(
+                        (c) => rank[getCompetitionStatus(c.startTime, c.endTime, now)],
                     );
 
-                    // Verify they are sorted by start date descending (most recent first)
-                    for (let i = 1; i < nonHighlightedActive.length; i++) {
-                        const prevStart = new Date(nonHighlightedActive[i - 1].startTime).getTime();
-                        const currStart = new Date(nonHighlightedActive[i].startTime).getTime();
-                        expect(prevStart).toBeGreaterThanOrEqual(currStart);
+                    for (let i = 1; i < ranks.length; i++) {
+                        expect(ranks[i - 1]).toBeLessThanOrEqual(ranks[i]);
+                    }
+                }),
+                { numRuns: 100 },
+            );
+        });
+
+        it('should sort the competitions in progress by end date ascending (closing first)', () => {
+            fc.assert(
+                fc.property(arbitraryCompetitionList(), arbitraryNowDate(), (competitions, now) => {
+                    const sorted = sortCompetitions(competitions, now);
+                    const running = sorted.filter(
+                        (c) => getCompetitionStatus(c.startTime, c.endTime, now) === 'in_progress',
+                    );
+
+                    for (let i = 1; i < running.length; i++) {
+                        const prevEnd = new Date(running[i - 1].endTime).getTime();
+                        const currEnd = new Date(running[i].endTime).getTime();
+                        expect(prevEnd).toBeLessThanOrEqual(currEnd);
+                    }
+                }),
+                { numRuns: 100 },
+            );
+        });
+
+        it('should sort the upcoming competitions by start date ascending (nearest first)', () => {
+            fc.assert(
+                fc.property(arbitraryCompetitionList(), arbitraryNowDate(), (competitions, now) => {
+                    const sorted = sortCompetitions(competitions, now);
+                    const upcoming = sorted.filter(
+                        (c) => getCompetitionStatus(c.startTime, c.endTime, now) === 'future',
+                    );
+
+                    for (let i = 1; i < upcoming.length; i++) {
+                        const prevStart = new Date(upcoming[i - 1].startTime).getTime();
+                        const currStart = new Date(upcoming[i].startTime).getTime();
+                        expect(prevStart).toBeLessThanOrEqual(currStart);
                     }
                 }),
                 { numRuns: 100 },
@@ -352,36 +329,81 @@ describe('Competition Sorting - Property-Based Tests', () => {
             expect(result[0].id).toBe(1);
         });
 
-        it('should handle competitions with highlighted=false vs highlighted=true', () => {
-            const competitions: CompetitionWithHighlight[] = [
-                {
-                    id: 1,
-                    name: 'Not highlighted',
-                    startTime: '2024-06-01T00:00:00Z',
-                    endTime: '2024-06-15T00:00:00Z',
-                    competitionType: 'CLASSIC',
-                    joined: false,
-                    shortDescription: 'Test',
-                    highlighted: false,
-                },
-                {
-                    id: 2,
-                    name: 'Highlighted',
-                    startTime: '2024-06-02T00:00:00Z',
-                    endTime: '2024-06-16T00:00:00Z',
-                    competitionType: 'CLASSIC',
-                    joined: false,
-                    shortDescription: 'Test',
-                    highlighted: true,
-                },
+        const make = (
+            id: number,
+            startTime: string,
+            endTime: string,
+            overrides: Partial<CompetitionWithHighlight> = {},
+        ): CompetitionWithHighlight => ({
+            id,
+            name: `Competition ${id}`,
+            startTime,
+            endTime,
+            competitionType: 'CLASSIC',
+            joined: false,
+            shortDescription: 'Test',
+            highlighted: false,
+            ...overrides,
+        });
+
+        it('lists a round that runs now above highlighted ones that have not started', () => {
+            const now = new Date('2026-12-09T00:00:00Z');
+            const competitions = [
+                make(40, '2026-12-27T22:00:00Z', '2027-01-03T21:59:59Z'),
+                make(38, '2026-12-13T22:00:00Z', '2026-12-20T21:59:59Z', { highlighted: true }),
+                make(37, '2026-12-06T22:00:00Z', '2026-12-13T21:59:59Z'),
+                make(29, '2026-08-21T06:00:00Z', '2026-08-21T08:00:00Z'),
             ];
 
-            const now = new Date('2024-06-10T00:00:00Z');
-            const result = sortCompetitions(competitions, now);
+            expect(sortCompetitions(competitions, now).map(({ id }) => id)).toEqual([
+                37, 38, 40, 29,
+            ]);
+        });
 
-            // Highlighted should come first
-            expect(result[0].id).toBe(2);
-            expect(result[1].id).toBe(1);
+        it('leads with the round that closes first, before an arena open for months', () => {
+            // The list of 9 December 2026: a week-long round beside two training arenas
+            // that the administrators highlighted in August.
+            const now = new Date('2026-12-09T00:00:00Z');
+            const competitions = [
+                make(31, '2026-08-13T13:25:00Z', '2026-12-31T21:59:00Z', { highlighted: true }),
+                make(32, '2026-08-13T13:25:00Z', '2026-12-31T21:59:00Z', { highlighted: true }),
+                make(37, '2026-12-06T22:00:00Z', '2026-12-13T21:59:59Z'),
+                make(38, '2026-12-13T22:00:00Z', '2026-12-20T21:59:59Z'),
+            ];
+
+            expect(sortCompetitions(competitions, now).map(({ id }) => id)).toEqual([
+                37, 31, 32, 38,
+            ]);
+        });
+
+        it('breaks a tie between running competitions: joined, then highlighted, then newer', () => {
+            const now = new Date('2026-06-10T00:00:00Z');
+            const end = '2026-06-15T00:00:00Z';
+            const competitions = [
+                make(1, '2026-06-01T00:00:00Z', end),
+                make(2, '2026-06-05T00:00:00Z', end),
+                make(3, '2026-06-01T00:00:00Z', end, { highlighted: true }),
+                make(4, '2026-06-01T00:00:00Z', end, { joined: true }),
+            ];
+
+            expect(sortCompetitions(competitions, now).map(({ id }) => id)).toEqual([4, 3, 2, 1]);
+            expect([...competitions].sort(compareRunningCompetitions).map(({ id }) => id)).toEqual([
+                4, 3, 2, 1,
+            ]);
+        });
+
+        it('counts the moment of the start and the moment of the end as running', () => {
+            const start = '2026-06-01T00:00:00Z';
+            const end = '2026-06-15T00:00:00Z';
+            const upcoming = make(2, '2026-07-01T00:00:00Z', '2026-07-02T00:00:00Z');
+
+            for (const moment of [start, end]) {
+                expect(
+                    sortCompetitions([upcoming, make(1, start, end)], new Date(moment)).map(
+                        ({ id }) => id,
+                    ),
+                ).toEqual([1, 2]);
+            }
         });
     });
 });

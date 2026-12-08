@@ -509,7 +509,8 @@
         "openMenu": "Avaa valikko",
         "closeMenu": "Sulje valikko",
         "changeLanguage": "Vaihda kieli",
-        "userMenu": "Käyttäjävalikko"
+        "userMenu": "Käyttäjävalikko",
+        "liveCompetitions": "Käynnissä: {count}"
     },
     "learningMaterials": {
         "badge": "Uusi",
@@ -1590,6 +1591,10 @@
             "title": "Viimeisimmät kilpailut",
             "subtitle": "Tutustu uusimpiin koneoppimiskilpailuihin",
             "viewAll": "Näytä kaikki kilpailut"
+        },
+        "live": {
+            "title": "Käynnissä nyt",
+            "subtitle": "Nämä ovat auki juuri nyt. Tule mukaan, lähetä ratkaisusi ja nouse tulostaulukossa, kun aikaa vielä on."
         }
     },
     "competitionMode": {
