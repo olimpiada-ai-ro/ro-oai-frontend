@@ -2059,6 +2059,35 @@ body:has(.home-page-shell) {
     font-variation-settings: 'wght' 640;
 }
 
+/*
+ * The hero's headline. Its size is the design's own, brought down until the widest piece
+ * of the title that must stay whole (a word with a hyphen, "ONIA 2027") fits the column:
+ * `--title-unit-em` is that piece's width in em, set on the element. The first two rules
+ * estimate the column from the viewport, for browsers without container units.
+ */
+.home-hero-copy {
+    container-type: inline-size;
+}
+
+.home-hero-title {
+    --title-base: clamp(2.75rem, 8vw, 6.5rem);
+    --title-em: calc(var(--title-unit-em, 8.2) * var(--title-em-scale, 1));
+
+    font-size: min(var(--title-base), calc(86vw / var(--title-em)));
+}
+
+@media (min-width: 1024px) {
+    .home-hero-title {
+        font-size: min(var(--title-base), calc(min(43vw, 41rem) / var(--title-em)));
+    }
+}
+
+@supports (width: 1cqi) {
+    .home-hero-title {
+        font-size: min(var(--title-base), calc(100cqi / var(--title-em)));
+    }
+}
+
 .home-page-shell:lang(ar) :where(.home-display, .home-letterspaced, h1, h2, h3),
 .home-page-shell:lang(he) :where(.home-display, .home-letterspaced, h1, h2, h3),
 .home-page-shell:lang(zh) :where(.home-display, .home-letterspaced, h1, h2, h3),
@@ -2271,13 +2300,54 @@ body:has(.platform-page-shell) {
 }
 
 .platform-page-title {
+    --title-base: clamp(2.25rem, 5.5vw, 4.75rem);
+
     max-width: 18ch;
     font-family: var(--font-home-display), var(--font-home-sans), system-ui, sans-serif;
-    font-size: clamp(2.25rem, 5.5vw, 4.75rem);
+    font-size: var(--title-base);
     font-variation-settings: 'wght' 640;
     line-height: 0.98;
     letter-spacing: -0.055em;
     text-wrap: balance;
+}
+
+/*
+ * A title given as text carries its own widths, in em: `--title-unit-em` for its widest
+ * piece that must stay whole (a word with a hyphen, "ONIA 2027") and `--title-line-em`
+ * for the whole title on one line. Its size is the design's, brought down until that
+ * piece fits the title's box. The first rule estimates the box from the viewport, for
+ * browsers without container units.
+ */
+.platform-title-box {
+    container-type: inline-size;
+}
+
+.platform-page-title[data-fit] {
+    --title-em: calc(var(--title-unit-em, 8) * var(--title-em-scale, 1));
+
+    font-size: min(var(--title-base), calc(86vw / var(--title-em)));
+}
+
+@supports (width: 1cqi) {
+    .platform-page-title[data-fit] {
+        font-size: min(var(--title-base), calc(100cqi / var(--title-em)));
+    }
+
+    /*
+     * A competition's name: on one line whenever that takes no less than 55% of the
+     * design's size. A longer name wraps between words at that smaller size.
+     */
+    .platform-page-title[data-fit='line'] {
+        max-width: none;
+        font-size: min(
+            clamp(
+                calc(var(--title-base) * 0.55),
+                calc(100cqi / (var(--title-line-em, 14) * var(--title-em-scale, 1))),
+                var(--title-base)
+            ),
+            calc(100cqi / var(--title-em))
+        );
+    }
 }
 
 .platform-page-description {
@@ -2543,6 +2613,20 @@ body:has(.platform-page-shell) {
     }
 }
 
+/*
+ * A header whose aside is wide (the competition page's timer and actions) keeps the
+ * title's row to the title until the window can hold both side by side.
+ */
+@media (min-width: 900px) and (max-width: 1151.98px) {
+    .platform-page-header.platform-page-header--stacked {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .platform-page-header--stacked > .platform-page-aside {
+        justify-content: flex-start;
+    }
+}
+
 @media (max-width: 639px) {
     .platform-page-inner {
         padding-inline: 1rem;
@@ -2689,9 +2773,12 @@ html[data-interface-theme='onia-v1'] :where(.platform-page-eyebrow, .platform-se
 }
 
 html[data-interface-theme='onia-v1'] .platform-page-title {
+    /* This style's face is narrower than the display face the widths were measured in. */
+    --title-base: clamp(2rem, 4vw, 3rem);
+    --title-em-scale: 0.78;
+
     max-width: 24ch;
     font-family: inherit;
-    font-size: clamp(2rem, 4vw, 3rem);
     font-variation-settings: normal;
     line-height: 1.12;
     letter-spacing: -0.035em;
@@ -2806,7 +2893,10 @@ html[data-interface-theme='onia-v1'] .home-display {
 }
 
 html[data-interface-theme='onia-v1'] .home-page-shell h1.home-display {
-    font-size: clamp(2.5rem, 6vw, 4.75rem) !important;
+    /* This style's face is narrower than the display face the widths were measured in. */
+    --title-base: clamp(2.5rem, 6vw, 4.75rem);
+    --title-em-scale: 0.78;
+
     line-height: 1.02 !important;
     letter-spacing: -0.045em !important;
 }
@@ -2892,6 +2982,72 @@ html[data-interface-theme='onia-v1'] .site-footer a:hover {
     html[data-interface-theme] *::after {
         scroll-behavior: auto !important;
     }
+}
+
+/* ==========================================================================
+ * Competitions that run now
+ * One signal colour and one mark for "runs now" on any surface: the header,
+ * the notice under it, the home page and the competitions page.
+ * ========================================================================== */
+
+:root {
+    /* The coral of the palette, darkened until it holds 3:1 against the light papers. */
+    --live-signal: oklch(0.6 0.2 32);
+    --live-on-signal: oklch(0.99 0.008 32);
+}
+
+.dark {
+    --live-signal: oklch(0.76 0.17 32);
+    --live-on-signal: oklch(0.2 0.045 282);
+}
+
+@keyframes live-dot-ring {
+    0% {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+
+    70%,
+    100% {
+        opacity: 0;
+        transform: scale(2.75);
+    }
+}
+
+.live-dot-ring {
+    animation: live-dot-ring 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-dot-ring {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+/*
+ * The cards sit on the home page and on the product pages, whose palettes are scoped to
+ * their own shells. They read whichever of the two is defined around them.
+ */
+.live-band {
+    --live-paper: var(--home-paper, var(--platform-paper));
+    --live-paper-strong: var(--home-paper-strong, var(--platform-paper-strong));
+    --live-ink: var(--home-ink, var(--platform-ink));
+    --live-ink-muted: var(--home-ink-muted, var(--platform-ink-muted));
+    --live-ink-muted-strong: var(--home-ink-muted-strong, var(--platform-ink-muted-strong));
+    --live-violet: var(--home-violet, var(--platform-violet));
+    --live-citron: var(--home-citron, var(--platform-citron));
+    --live-on-accent: var(--home-on-accent, var(--platform-on-accent));
+    --live-line: var(--home-line, var(--platform-line));
+    --live-line-strong: var(--home-line-strong, var(--platform-line-strong));
+    --live-focus: var(--home-coral, var(--platform-focus));
+    --live-card-radius: 0;
+    --live-card-shadow: 6px 6px 0 var(--live-citron);
+}
+
+html[data-interface-theme='onia-v1'] .live-band {
+    --live-card-radius: var(--radius);
+    --live-card-shadow: 0 12px 30px hsl(var(--foreground) / 0.12);
 }
 
 /* Article authoring: MDXEditor is kept inside the platform's editorial visual system. */

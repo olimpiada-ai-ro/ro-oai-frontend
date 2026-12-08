@@ -4,7 +4,9 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import '../globals.css';
 import 'katex/dist/katex.min.css';
+import { cookies } from 'next/headers';
 import { Header } from '@/components/header';
+import { LiveCompetitionNotice } from '@/components/live/live-competition-notice';
 import { SiteSwitcher } from '@/components/site-switcher';
 import { Footer } from '@/components/footer';
 import SessionProvider from '@/components/session-provider';
@@ -37,6 +39,11 @@ import { getServerAppearancePreferences } from '@/lib/appearance-server';
 import { notFound } from 'next/navigation';
 import { OG_IMAGE_DIMENSIONS, SITE_CONFIG } from '@/lib/seo/config';
 import { parseFirstProblemId } from '@/lib/practice-paths';
+import {
+    LIVE_NOTICE_DISMISSED_COOKIE,
+    parseDismissedCompetitionIds,
+} from '@/lib/live-competitions';
+import { getLiveNoticeLabels } from '@/lib/live-notice-labels';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -131,11 +138,17 @@ export default async function LocaleLayout({ children, params }: Props) {
 
     const validLocale = locale as Locale;
     const sessionPromise = getSession();
-    const [messages, session, initialAppearance] = await Promise.all([
+    const [messages, session, initialAppearance, cookieStore] = await Promise.all([
         getMessages(validLocale),
         sessionPromise,
         sessionPromise.then(getServerAppearancePreferences),
+        cookies(),
     ]);
+    // A reader who closed the notice about running competitions does not get it drawn
+    // and then removed again on every page.
+    const dismissedLiveNoticeIds = parseDismissedCompetitionIds(
+        cookieStore.get(LIVE_NOTICE_DISMISSED_COOKIE)?.value,
+    );
     const direction = getServerLocaleDirection(validLocale);
 
     // Generate global structured data (Organization schema)
@@ -189,6 +202,14 @@ export default async function LocaleLayout({ children, params }: Props) {
                                                                         <div className="flex flex-col min-h-screen">
                                                                             <SiteSwitcher />
                                                                             <Header />
+                                                                            <LiveCompetitionNotice
+                                                                                labels={getLiveNoticeLabels(
+                                                                                    messages,
+                                                                                )}
+                                                                                initialDismissedIds={
+                                                                                    dismissedLiveNoticeIds
+                                                                                }
+                                                                            />
                                                                             <main
                                                                                 id="main-content"
                                                                                 className="flex-1 container mx-auto px-4 sm:px-6 py-4 sm:py-8"

@@ -509,7 +509,8 @@
         "openMenu": "Deschide meniul",
         "closeMenu": "Închide meniul",
         "changeLanguage": "Schimbă limba",
-        "userMenu": "Meniu utilizator"
+        "userMenu": "Meniu utilizator",
+        "liveCompetitions": "În desfășurare: {count}"
     },
     "learningMaterials": {
         "badge": "Nou",
@@ -1542,6 +1543,10 @@
             "title": "Competiții în prim-plan",
             "subtitle": "Descoperă rundele importante și urmărește calendarul competițional.",
             "viewAll": "Vezi toate competițiile"
+        },
+        "live": {
+            "title": "În desfășurare acum",
+            "subtitle": "Sunt deschise chiar acum. Intră, trimite soluții și urcă în clasament cât mai e timp."
         }
     },
     "competitionMode": {

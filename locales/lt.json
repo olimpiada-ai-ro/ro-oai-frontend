@@ -509,7 +509,8 @@
         "openMenu": "Atidaryti meniu",
         "closeMenu": "Uždaryti meniu",
         "changeLanguage": "Keisti kalbą",
-        "userMenu": "Vartotojo meniu"
+        "userMenu": "Vartotojo meniu",
+        "liveCompetitions": "Vyksta: {count}"
     },
     "learningMaterials": {
         "badge": "Naujas",
@@ -1590,6 +1591,10 @@
             "title": "Naujausios varžybos",
             "subtitle": "Tyrinėkite naujausias mašininio mokymosi varžybas",
             "viewAll": "Peržiūrėti visas varžybas"
+        },
+        "live": {
+            "title": "Vyksta dabar",
+            "subtitle": "Jos atviros šiuo metu. Prisijunkite, pateikite savo sprendimus ir kilkite lyderių lentelėje, kol dar yra laiko."
         }
     },
     "competitionMode": {

@@ -509,7 +509,8 @@
         "openMenu": "打开菜单",
         "closeMenu": "关闭菜单",
         "changeLanguage": "更改语言",
-        "userMenu": "用户菜单"
+        "userMenu": "用户菜单",
+        "liveCompetitions": "进行中：{count}"
     },
     "learningMaterials": {
         "badge": "新",
@@ -1590,6 +1591,10 @@
             "title": "最新竞赛",
             "subtitle": "探索最新的机器学习竞赛",
             "viewAll": "查看所有竞赛"
+        },
+        "live": {
+            "title": "正在进行",
+            "subtitle": "现在开放。立即参加，提交你的解答，趁还有时间冲击排行榜。"
         }
     },
     "competitionMode": {

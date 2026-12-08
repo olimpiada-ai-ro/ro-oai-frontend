@@ -509,7 +509,8 @@
         "openMenu": "Ava menüü",
         "closeMenu": "Sulge menüü",
         "changeLanguage": "Muuda keelt",
-        "userMenu": "Kasutaja menüü"
+        "userMenu": "Kasutaja menüü",
+        "liveCompetitions": "Käimas: {count}"
     },
     "learningMaterials": {
         "badge": "Uus",
@@ -1590,6 +1591,10 @@
             "title": "Viimased võistlused",
             "subtitle": "Avasta uusimaid masinõppe võistlusi",
             "viewAll": "Vaata kõiki võistlusi"
+        },
+        "live": {
+            "title": "Praegu käimas",
+            "subtitle": "Need on praegu avatud. Liitu, esita oma lahendused ja tõuse edetabelis, kuni aega veel on."
         }
     },
     "competitionMode": {

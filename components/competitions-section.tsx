@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
 import type { CompetitionUserListResponse } from '@/lib/types';
@@ -18,6 +19,13 @@ export type CompetitionsSectionProps = {
     basePath?: string; // e.g. '/competitions'
     showNavigation?: boolean;
     sectionId?: string;
+    /** Rendered between the page's header and the list: the competitions that run now. */
+    beforeList?: ReactNode;
+    /**
+     * Competitions run now and are shown apart from the list (in `beforeList`, on the
+     * first page). A page whose list is then empty is not told that there are none.
+     */
+    hasLiveCompetitions?: boolean;
 };
 
 export function CompetitionsSection({
@@ -30,6 +38,8 @@ export function CompetitionsSection({
     basePath = '/competitions',
     showNavigation = true,
     sectionId = 'competitions',
+    beforeList = null,
+    hasLiveCompetitions = false,
 }: CompetitionsSectionProps) {
     const t = useTranslations();
 
@@ -56,7 +66,11 @@ export function CompetitionsSection({
                 }
             />
 
-            <CompetitionList competitions={competitions} />
+            {beforeList}
+
+            {competitions.length === 0 && hasLiveCompetitions ? null : (
+                <CompetitionList competitions={competitions} />
+            )}
 
             {showNavigation && (
                 <nav

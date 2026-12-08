@@ -28,6 +28,8 @@ import { HomeProblemsSection, type HomeProblemItem } from '@/components/home-pro
 import { HomeArticlesSection } from '@/components/home-articles-section';
 import { LearningMaterialsCTA } from '@/components/learning-materials-cta';
 import { HomeBoundaryRefresh } from '@/components/home-boundary-refresh';
+import { LiveCompetitionsBand } from '@/components/live/live-competitions-band';
+import { selectLiveCompetitions } from '@/lib/live-competitions-server';
 import { platformDisplay, platformSans } from '@/lib/platform-fonts';
 import { getUpcomingOniaStage, ONIA_SEASON, parseOniaStageDates } from '@/lib/onia-calendar';
 import { getPracticePaths, parseFirstProblemId } from '@/lib/practice-paths';
@@ -49,6 +51,9 @@ type HomeContentProps = {
     /** The signed-in student's "Astăzi" panel (task T-27); null for visitors. */
     today?: Today | null;
 };
+
+/** Cards under the hero; further running competitions are one click away. */
+const LIVE_BAND_LIMIT = 3;
 
 export async function HomeContent({
     locale,
@@ -85,8 +90,24 @@ export async function HomeContent({
     const previewProblems = featuredProblem
         ? problems.filter((problem) => problem.id !== featuredProblem.id).slice(0, 4)
         : problems.slice(0, 4);
-    const previewCompetitions = getHomepageCompetitionPreview(
+    // Every competition that runs now gets a card right under the hero, whatever its
+    // length: a week-long round or a training arena never takes over the hero, and used
+    // to show nowhere above the fold. The round that did take over keeps its own banner.
+    const liveCompetitions = selectLiveCompetitions(
         competitions.filter((competition) => competition.id !== primaryOngoingCompetition?.id),
+        locale,
+        now,
+    );
+    const shownLiveIds = new Set(
+        liveCompetitions.slice(0, LIVE_BAND_LIMIT).map((competition) => competition.id),
+    );
+    // The preview further down continues with what comes next, without repeating them.
+    const previewCompetitions = getHomepageCompetitionPreview(
+        competitions.filter(
+            (competition) =>
+                competition.id !== primaryOngoingCompetition?.id &&
+                !shownLiveIds.has(competition.id),
+        ),
         now,
         3,
     );
@@ -247,14 +268,6 @@ export async function HomeContent({
                 spotlight={spotlight}
             />
 
-            {today && !isCompetitionMode && (
-                <HomeTodayPanel
-                    today={today}
-                    locale={locale}
-                    firstProblemHref={firstProblemId ? `/problems/${firstProblemId}` : '/problems'}
-                />
-            )}
-
             {primaryOngoingCompetition && featuredCompetitionContent && (
                 <CompetitionModeBanner
                     serverNow={serverNow}
@@ -265,6 +278,32 @@ export async function HomeContent({
                         endTime: primaryOngoingCompetition.endTime,
                         joined: primaryOngoingCompetition.joined,
                     }}
+                />
+            )}
+
+            <LiveCompetitionsBand
+                variant="home"
+                competitions={liveCompetitions}
+                serverNow={serverNow}
+                limit={LIVE_BAND_LIMIT}
+                viewAllHref="/competitions"
+                labels={{
+                    title: t('competitions.live.title'),
+                    subtitle: t('competitions.live.subtitle'),
+                    badge: t('competitionMode.badge'),
+                    ends: t('competitions.dates.ends'),
+                    join: t('competitions.details.join'),
+                    continue: t('common.continue'),
+                    joined: t('competitions.status.joined'),
+                    viewAll: t('competitions.home.viewAll'),
+                }}
+            />
+
+            {today && !isCompetitionMode && (
+                <HomeTodayPanel
+                    today={today}
+                    locale={locale}
+                    firstProblemHref={firstProblemId ? `/problems/${firstProblemId}` : '/problems'}
                 />
             )}
 

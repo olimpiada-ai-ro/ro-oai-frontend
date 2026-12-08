@@ -509,7 +509,8 @@
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
         "changeLanguage": "Change language",
-        "userMenu": "User menu"
+        "userMenu": "User menu",
+        "liveCompetitions": "Live now: {count}"
     },
     "learningMaterials": {
         "badge": "New",
@@ -1590,6 +1591,10 @@
             "title": "Latest competitions",
             "subtitle": "Explore latest machine learning competitions",
             "viewAll": "View all competitions"
+        },
+        "live": {
+            "title": "Happening now",
+            "subtitle": "Open right now. Jump in, submit your solutions and climb the leaderboard while there is still time."
         }
     },
     "competitionMode": {
