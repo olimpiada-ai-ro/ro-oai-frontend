@@ -6,6 +6,7 @@
  */
 
 import { BaseAnalyticsProvider } from './base-provider';
+import { toParameterName, toParameterValue } from './parameters';
 import type {
     AnalyticsEvent,
     PageViewEvent,
@@ -185,6 +186,12 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
                 page_referrer: event.referrer,
                 page_location: pageLocation,
                 language: event.locale,
+                // The kind of page and its section, so that reports can add up "all
+                // problem pages" (`content_group` is Analytics' own name for the section).
+                page_template: event.pageTemplate,
+                content_group: event.contentGroup,
+                is_authenticated: event.isAuthenticated,
+                user_id: event.userId,
             });
         } catch (error) {
             this.logError('Failed to track page view', error);
@@ -246,6 +253,22 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
             }
         } catch (error) {
             this.logError('Failed to set user properties', error);
+        }
+    }
+
+    /**
+     * Forgets the user after signing out: without this, everything the next visitor does
+     * in the same tab would be filed under the account that was signed in.
+     *
+     * `undefined`, not `null`: seen in the requests gtag.js sends, `undefined` takes the
+     * user id out of them, while `null` leaves an empty one in.
+     */
+    clearUser(): void {
+        try {
+            if (!this.isReady()) return;
+            this.gtag('set', { user_id: undefined });
+        } catch (error) {
+            this.logError('Failed to clear the user', error);
         }
     }
 
@@ -346,6 +369,10 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
         const converted: Record<string, any> = {};
 
         for (const [key, value] of Object.entries(properties)) {
+            // Analytics stamps every event itself; a second timestamp only takes the
+            // place of a parameter that says something.
+            if (key === 'timestamp') continue;
+
             // Convert key to GA4 format (lowercase with underscores)
             const ga4Key = this.toGA4ParameterName(key);
 
@@ -391,12 +418,7 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
      * GA4 parameter names must be lowercase with underscores
      */
     private toGA4ParameterName(name: string): string {
-        return name
-            .replace(/([A-Z])/g, '_$1') // Convert camelCase to snake_case
-            .toLowerCase()
-            .replace(/^_/, '') // Remove leading underscore
-            .replace(/[^a-z0-9_]/g, '_') // Replace invalid characters
-            .substring(0, 40); // GA4 parameter name limit
+        return toParameterName(name);
     }
 
     /**
@@ -404,37 +426,6 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
      * GA4 supports: string, number, boolean
      */
     private toGA4ParameterValue(value: any): string | number | boolean | undefined {
-        if (value === null || value === undefined) {
-            return undefined;
-        }
-
-        if (typeof value === 'string') {
-            // GA4 parameter value limit is 100 characters
-            return value.substring(0, 100);
-        }
-
-        if (typeof value === 'number') {
-            return value;
-        }
-
-        if (typeof value === 'boolean') {
-            return value;
-        }
-
-        if (value instanceof Date) {
-            return value.toISOString();
-        }
-
-        if (typeof value === 'object') {
-            // Convert objects to JSON string
-            try {
-                return JSON.stringify(value).substring(0, 100);
-            } catch {
-                return undefined;
-            }
-        }
-
-        // Convert other types to string
-        return String(value).substring(0, 100);
+        return toParameterValue(value);
     }
 }

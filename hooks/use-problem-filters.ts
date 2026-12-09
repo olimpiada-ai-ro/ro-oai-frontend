@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useMemo, useTransition } from 'react';
+import { trackEventLater } from '@/lib/analytics/later';
+import { describeProblemFilterChange } from '@/lib/analytics/problem-filter-events';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import {
     parseProblemSort,
@@ -155,11 +157,24 @@ export function useProblemFilters(): UseProblemFiltersReturn {
             const queryString = params.toString();
             const newUrl = queryString ? `${pathname}?${queryString}` : pathname;
 
+            // Which filters people reach for says what they are looking for.
+            const snapshot = (state: ProblemFilters, order: ProblemSort | null) => ({
+                ...state,
+                tags: state.tags.map(skillTagSlug),
+                sort: order,
+            });
+            for (const event of describeProblemFilterChange(
+                snapshot(filters, sort),
+                snapshot(newFilters, newSort),
+            )) {
+                void trackEventLater(event);
+            }
+
             startTransition(() => {
                 router.replace(newUrl, { scroll: false });
             });
         },
-        [pathname, router, sort],
+        [pathname, router, sort, filters],
     );
 
     // Set search term

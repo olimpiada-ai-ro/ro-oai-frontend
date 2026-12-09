@@ -6,6 +6,7 @@
  */
 
 import { BaseAnalyticsProvider } from './base-provider';
+import { toParameters } from './parameters';
 import type {
     AnalyticsEvent,
     PageViewEvent,
@@ -26,10 +27,13 @@ declare global {
 /**
  * GTM dataLayer event structure
  */
-interface GTMEvent {
-    event: string;
-    [key: string]: any;
-}
+/**
+ * Every event the site pushes for Tag Manager carries this prefix, as Tag Manager's own
+ * carry `gtm.`. Google Analytics gets the same events from the site itself, under their
+ * plain names; the prefix keeps a tag from mistaking one for the other and sending an
+ * event to Analytics a second time.
+ */
+export const APP_EVENT_PREFIX = 'app.';
 
 /**
  * Google Tag Manager Provider
@@ -93,7 +97,7 @@ export class GoogleTagManagerProvider extends BaseAnalyticsProvider {
     }
 
     /**
-     * Track page view in GTM
+     * A page view, as an event Tag Manager can trigger on (`app.page_view`).
      */
     trackPageView(event: PageViewEvent): void {
         try {
@@ -112,24 +116,27 @@ export class GoogleTagManagerProvider extends BaseAnalyticsProvider {
                 ? new URL(event.path, window.location.origin).toString()
                 : undefined;
 
-            // Push page view event to dataLayer
-            this.pushToDataLayer({
-                event: 'page_view',
-                page: {
-                    path: event.path,
-                    title: event.title,
-                    referrer: event.referrer,
-                    location: pageLocation,
-                    locale: event.locale,
-                },
-            });
+            this.pushAppEvent(
+                'page_view',
+                toParameters({
+                    page_path: event.path,
+                    page_title: event.title,
+                    page_referrer: event.referrer,
+                    page_location: pageLocation,
+                    language: event.locale,
+                    page_template: event.pageTemplate,
+                    content_group: event.contentGroup,
+                    is_authenticated: event.isAuthenticated,
+                }),
+                event.userId,
+            );
         } catch (error) {
             this.logError('Failed to track page view', error);
         }
     }
 
     /**
-     * Track custom event in GTM
+     * An event, as one Tag Manager can trigger on: `app.problem_view` for `problem_view`.
      */
     trackEvent(event: AnalyticsEvent): void {
         try {
@@ -144,22 +151,20 @@ export class GoogleTagManagerProvider extends BaseAnalyticsProvider {
 
             this.log('Tracking event', event);
 
-            // Create GTM event object
-            const gtmEvent: GTMEvent = {
-                event: event.name,
-                ...this.convertEventProperties(event.properties || {}),
-                timestamp: event.timestamp?.toISOString() || new Date().toISOString(),
-            };
-
-            // Push event to dataLayer
-            this.pushToDataLayer(gtmEvent);
+            const { user_id: userId, ...parameters } = toParameters(event.properties || {});
+            this.pushAppEvent(
+                event.name,
+                parameters,
+                typeof userId === 'string' ? userId : undefined,
+            );
         } catch (error) {
             this.logError('Failed to track event', error);
         }
     }
 
     /**
-     * Set user properties in GTM
+     * Who is signed in, for the tags of the container: `user_id` and `user_properties`
+     * stay in the data layer until they are changed or cleared.
      */
     setUserProperties(properties: UserProperties): void {
         try {
@@ -174,13 +179,32 @@ export class GoogleTagManagerProvider extends BaseAnalyticsProvider {
 
             this.log('Setting user properties', properties);
 
-            // Push user properties to dataLayer
+            const { userId, ...rest } = properties;
+            this.pushToDataLayer({ user_properties: null });
             this.pushToDataLayer({
-                event: 'user_properties_set',
-                user: this.convertUserProperties(properties),
+                event: `${APP_EVENT_PREFIX}user`,
+                user_id: typeof userId === 'string' && userId ? userId : undefined,
+                user_properties: toParameters(rest),
             });
         } catch (error) {
             this.logError('Failed to set user properties', error);
+        }
+    }
+
+    /**
+     * Forgets the user after signing out, so that no tag files what follows under the
+     * account that was signed in.
+     */
+    clearUser(): void {
+        try {
+            if (!this.isReady()) return;
+            this.pushToDataLayer({
+                event: `${APP_EVENT_PREFIX}user`,
+                user_id: undefined,
+                user_properties: null,
+            });
+        } catch (error) {
+            this.logError('Failed to clear the user', error);
         }
     }
 
@@ -197,7 +221,7 @@ export class GoogleTagManagerProvider extends BaseAnalyticsProvider {
 
             // Push consent update to dataLayer
             this.pushToDataLayer({
-                event: 'consent_update',
+                event: `${APP_EVENT_PREFIX}consent`,
                 consent: {
                     analytics: consent.analytics,
                     marketing: consent.marketing,
@@ -289,6 +313,29 @@ export class GoogleTagManagerProvider extends BaseAnalyticsProvider {
     // ============================================================================
 
     /**
+     * Pushes one event of the site in the form the container's triggers and variables
+     * read: the name under `event` (with the prefix) and `event_name` (without), the
+     * parameters under `event_params`, the account id under `user_id`.
+     *
+     * Tag Manager merges what is pushed into what it already holds, so the parameters of
+     * the event before would stick to this one where it has none of the same name. They
+     * are cleared first.
+     */
+    private pushAppEvent(
+        name: string,
+        parameters: Record<string, string | number | boolean>,
+        userId: string | undefined,
+    ): void {
+        this.pushToDataLayer({ event_params: null });
+        this.pushToDataLayer({
+            event: `${APP_EVENT_PREFIX}${name}`,
+            event_name: name,
+            event_params: parameters,
+            user_id: userId,
+        });
+    }
+
+    /**
      * Push data to GTM dataLayer
      */
     private pushToDataLayer(data: any): void {
@@ -341,100 +388,5 @@ export class GoogleTagManagerProvider extends BaseAnalyticsProvider {
         } catch (error) {
             this.logError('Failed to add noscript iframe', error);
         }
-    }
-
-    /**
-     * Convert event properties to GTM format
-     */
-    private convertEventProperties(properties: Record<string, any>): Record<string, any> {
-        const converted: Record<string, any> = {};
-
-        for (const [key, value] of Object.entries(properties)) {
-            // Convert key to GTM format (camelCase)
-            const gtmKey = this.toGTMParameterName(key);
-
-            // Convert value to GTM-compatible type
-            const gtmValue = this.toGTMParameterValue(value);
-
-            if (gtmValue !== undefined) {
-                converted[gtmKey] = gtmValue;
-            }
-        }
-
-        return converted;
-    }
-
-    /**
-     * Convert user properties to GTM format
-     */
-    private convertUserProperties(properties: UserProperties): Record<string, any> {
-        const converted: Record<string, any> = {};
-
-        for (const [key, value] of Object.entries(properties)) {
-            // Convert key to GTM format
-            const gtmKey = this.toGTMParameterName(key);
-
-            // Convert value to GTM-compatible type
-            const gtmValue = this.toGTMParameterValue(value);
-
-            if (gtmValue !== undefined) {
-                converted[gtmKey] = gtmValue;
-            }
-        }
-
-        return converted;
-    }
-
-    /**
-     * Convert parameter name to GTM format
-     * GTM typically uses camelCase
-     */
-    private toGTMParameterName(name: string): string {
-        // If already camelCase, return as is
-        if (/^[a-z][a-zA-Z0-9]*$/.test(name)) {
-            return name;
-        }
-
-        // Convert snake_case to camelCase
-        return name
-            .toLowerCase()
-            .replace(/_([a-z])/g, (_, letter) => letter.toUpperCase())
-            .replace(/[^a-zA-Z0-9]/g, '');
-    }
-
-    /**
-     * Convert parameter value to GTM-compatible type
-     * GTM supports: string, number, boolean, object, array
-     */
-    private toGTMParameterValue(value: any): any {
-        if (value === null || value === undefined) {
-            return undefined;
-        }
-
-        if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-            return value;
-        }
-
-        if (value instanceof Date) {
-            return value.toISOString();
-        }
-
-        if (Array.isArray(value)) {
-            return value.map((item) => this.toGTMParameterValue(item));
-        }
-
-        if (typeof value === 'object') {
-            const converted: Record<string, any> = {};
-            for (const [key, val] of Object.entries(value)) {
-                const convertedValue = this.toGTMParameterValue(val);
-                if (convertedValue !== undefined) {
-                    converted[key] = convertedValue;
-                }
-            }
-            return converted;
-        }
-
-        // Convert other types to string
-        return String(value);
     }
 }

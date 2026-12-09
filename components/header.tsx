@@ -73,6 +73,19 @@ const NotificationBadge = dynamic(
     { ssr: false },
 );
 
+/**
+ * The name a navigation link's clicks are counted under: `nav_problems` for `/problems`,
+ * `nav_my_competitions` for `/my-competitions`. From the address, so that it is the same
+ * in every language.
+ */
+function navigationTrackId(href: string): string {
+    const name = href
+        .replace(/^\/+/, '')
+        .replace(/[^a-z0-9]+/gi, '_')
+        .toLowerCase();
+    return `nav_${name || 'home'}`;
+}
+
 type NavigationItem = {
     href: string;
     label: string;
@@ -128,6 +141,8 @@ function DesktopNavigationLink({
         <Link
             href={destination}
             aria-current={active ? 'page' : undefined}
+            data-track={navigationTrackId(item.href)}
+            data-track-section="header_nav"
             className={cn(
                 'inline-flex h-10 shrink-0 items-center gap-2 rounded-sm border px-2.5 text-[0.8125rem] font-semibold leading-none tracking-[-0.01em] transition-colors duration-150',
                 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--header-focus)]',
@@ -207,6 +222,8 @@ function PlatformDirectory({
                             <Link
                                 href={destinationFor(item.href)}
                                 aria-current={active ? 'page' : undefined}
+                                data-track={navigationTrackId(item.href)}
+                                data-track-section="header_more_menu"
                                 className={cn(
                                     headerMenuItemClassName,
                                     'group flex items-center gap-3',
@@ -247,6 +264,8 @@ function MobileNavigationLink({
             href={destination}
             aria-current={active ? 'page' : undefined}
             onClick={onNavigate}
+            data-track={navigationTrackId(item.href)}
+            data-track-section="mobile_menu"
             className={cn(
                 'group flex min-h-14 items-center gap-3 rounded-sm border px-3 py-2.5 text-sm transition-colors duration-150',
                 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--header-focus)]',
@@ -495,6 +514,8 @@ export function Header() {
                                             setIsOpen(false);
                                             void signInWithKeycloak({ locale, register: true });
                                         }}
+                                        data-track="auth_create_account"
+                                        data-track-section="mobile_menu"
                                         className={cn(
                                             mobileAuthButtonClassName,
                                             headerActiveControlClassName,
@@ -509,6 +530,8 @@ export function Header() {
                                             setIsOpen(false);
                                             void signInWithKeycloak({ locale });
                                         }}
+                                        data-track="auth_login"
+                                        data-track-section="mobile_menu"
                                         className={mobileAuthButtonClassName}
                                     >
                                         <LogIn className="h-4 w-4" aria-hidden="true" />

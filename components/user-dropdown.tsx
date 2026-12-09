@@ -90,6 +90,8 @@ export function UserDropdown({ className }: UserDropdownProps) {
                     type="button"
                     className={cn(createAccountButtonClassName, headerActiveControlClassName)}
                     onClick={() => signInWithKeycloak({ locale, register: true })}
+                    data-track="auth_create_account"
+                    data-track-section="header"
                 >
                     <UserPlus className="h-4 w-4" aria-hidden="true" />
                     <span>{t('navigation.createAccount')}</span>
@@ -99,6 +101,8 @@ export function UserDropdown({ className }: UserDropdownProps) {
                     className={cn(headerControlClassName, className)}
                     onClick={() => signInWithKeycloak({ locale })}
                     aria-label={t('navigation.login')}
+                    data-track="auth_login"
+                    data-track-section="header"
                 >
                     <UserIcon className="h-4 w-4" />
                     <span className="sr-only">{t('navigation.login')}</span>

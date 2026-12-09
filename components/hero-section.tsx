@@ -219,6 +219,8 @@ export function HeroSection({
                     <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                         <Link
                             href={primaryHref}
+                            data-track="hero_primary"
+                            data-track-section="hero"
                             className="group inline-flex min-h-12 items-center gap-3 bg-[var(--home-violet)] px-6 py-3 text-base font-semibold text-[var(--home-paper)] outline-none transition-[transform,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--home-violet-strong)] focus-visible:ring-4 focus-visible:ring-[var(--home-coral)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-paper)] active:translate-y-0"
                         >
                             {primaryLabel}
@@ -230,6 +232,8 @@ export function HeroSection({
                         {secondaryLabel && secondaryHref && (
                             <Link
                                 href={secondaryHref}
+                                data-track="hero_secondary"
+                                data-track-section="hero"
                                 className="group inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--home-ink)] underline decoration-[var(--home-coral)] decoration-2 underline-offset-4 outline-none transition-colors hover:text-[var(--home-violet)] focus-visible:ring-2 focus-visible:ring-[var(--home-violet)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-paper)]"
                             >
                                 {secondaryLabel}

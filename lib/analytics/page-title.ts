@@ -8,12 +8,24 @@
  */
 
 /** Longest wait for a new title. Two pages can also simply share a title. */
-export const TITLE_SETTLE_TIMEOUT_MS = 1500;
+export const TITLE_SETTLE_TIMEOUT_MS = 2500;
 
 /**
- * Calls `onSettled` exactly once: at once when the document's title already differs from
- * `previousTitle` (or there is no previous page), otherwise as soon as it changes, and at
- * the latest after `timeoutMs` or when the visitor leaves the page.
+ * The title the site shows while a page's own is still on its way: the bare name of the
+ * site, from the layout. It is the new page's title for a moment, and not the one to
+ * file the page view under.
+ */
+export const PLACEHOLDER_TITLES: readonly string[] = ['MLCompete'];
+
+/**
+ * Calls `onSettled` exactly once: at once when the document's title is already the new
+ * page's (or there is no previous page), otherwise as soon as it becomes that, and at the
+ * latest after `timeoutMs` or when the visitor leaves the page.
+ *
+ * "The new page's" means: different from `previousTitle`, not empty (as the title is for
+ * a moment between two pages), and not the placeholder shown while the page's metadata is
+ * streamed. A page whose real title never arrives is counted
+ * at the timeout, under whatever title it has then.
  *
  * @param previousTitle the title the last page view was sent with; null for the first
  * @returns a function that stops waiting without calling `onSettled`
@@ -28,7 +40,15 @@ export function whenTitleSettles(
         return () => {};
     }
 
-    if (previousTitle === null || document.title !== previousTitle) {
+    // Between two pages the document has, for a few milliseconds, no title at all.
+    const isNewTitle = () => {
+        const title = document.title.trim();
+        return (
+            title !== '' && document.title !== previousTitle && !PLACEHOLDER_TITLES.includes(title)
+        );
+    };
+
+    if (previousTitle === null || isNewTitle()) {
         onSettled();
         return () => {};
     }
@@ -52,7 +72,7 @@ export function whenTitleSettles(
 
     if (typeof MutationObserver !== 'undefined' && document.head) {
         observer = new MutationObserver(() => {
-            if (document.title !== previousTitle) settle();
+            if (isNewTitle()) settle();
         });
         observer.observe(document.head, { childList: true, subtree: true, characterData: true });
     }

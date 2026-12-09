@@ -220,7 +220,12 @@ export function TabbedLeaderboardView({
         scrollPositionRef.current[activeTab] = window.scrollY;
         setActiveTab(newTab);
 
-        trackLeaderboard('tab_change', newTab, { previousTab, isCompetition });
+        // `selectedTab` is the name Analytics has a dimension for ("Selected tab").
+        trackLeaderboard('tab_change', newTab, {
+            selectedTab: newTab,
+            previousTab,
+            isCompetition,
+        });
         trackLeaderboard('view', newTab, { isCompetition });
 
         if (newTab === 'institutions' && !hasLoadedInstitutions.current) {

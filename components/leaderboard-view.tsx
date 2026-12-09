@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
     AlertCircle,
     ArrowDownWideNarrow,
@@ -21,7 +21,6 @@ import { UserAvatar } from '@/components/user-avatar';
 import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { Link } from '@/i18n/routing';
-import { analytics, AnalyticsEvents } from '@/lib/analytics';
 import { formatShortDate, formatTime } from '@/lib/i18n-formatting';
 import { getProblemContent } from '@/lib/problem-translations';
 import { getProfileUrl } from '@/lib/profile-utils';
@@ -191,31 +190,18 @@ export function LeaderboardView({
 
     const handleProfileClick = useCallback(
         (userId: string, username: string, rank: number) => {
+            // The account id that was clicked, never the username (it names a person).
             trackLeaderboard('profile_click', 'users', {
                 clickedUserId: userId,
-                clickedUsername: username,
                 clickedUserRank: rank,
             });
         },
         [trackLeaderboard],
     );
 
-    useEffect(() => {
-        if (isLoading || simple) return;
-
-        try {
-            analytics.trackEvent({
-                name: AnalyticsEvents.LEADERBOARD_VIEW,
-                properties: {
-                    entryCount: leaderboard.length,
-                    timestamp: new Date().toISOString(),
-                },
-            });
-        } catch (trackingError) {
-            console.error('[Analytics] Failed to track leaderboard view:', trackingError);
-        }
-    }, [leaderboard.length, isLoading, simple]);
-
+    // No view event from here: the page that shows this table reports its own (the
+    // leaderboard page for each tab, a competition for its leaderboard, a problem for
+    // its tab), and a second one from the table counted every view twice.
     if (isLoading) {
         return <LeaderboardLoadingState simple={simple} />;
     }
