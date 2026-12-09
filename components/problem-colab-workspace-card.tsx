@@ -1,5 +1,6 @@
 'use client';
 
+import { trackLater } from '@/lib/analytics/later';
 import { useEffect, useId, useMemo, useState } from 'react';
 import {
     CheckIcon,
@@ -153,6 +154,11 @@ export function ProblemColabWorkspaceCard({
 
             await navigator.clipboard.writeText(code);
             setCopyState('copied');
+            void trackLater('content_copy', {
+                eventCategory: 'problem',
+                contentType: 'colab_code',
+                problemId: String(problemId),
+            });
         } catch {
             setCopyState('manual');
         }
@@ -195,6 +201,12 @@ export function ProblemColabWorkspaceCard({
             setError(t('errors.configuration'));
             return;
         }
+
+        void trackLater('colab_launch', {
+            eventCategory: 'problem',
+            problemId: String(problemId),
+            method: 'one_click',
+        });
 
         let googleAccessToken = '';
         let navigating = false;

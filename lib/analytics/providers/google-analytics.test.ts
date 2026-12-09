@@ -200,3 +200,87 @@ describe('clearGoogleAnalyticsCookies', () => {
         expect(document.cookie).not.toContain('_ga=');
     });
 });
+
+describe('what Google Analytics is told about each event', () => {
+    beforeEach(() => {
+        window.dataLayer = [];
+        delete window.gtag;
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+        window.dataLayer = [];
+        delete window.gtag;
+    });
+
+    it('sends an event with the account id among its parameters, in snake_case', async () => {
+        const provider = await readyProvider();
+
+        provider.trackEvent({
+            name: 'hint_reveal',
+            properties: {
+                problemId: '77',
+                hintPosition: 2,
+                pageTemplate: '/problems/[id]',
+                isAuthenticated: true,
+                userId: 'user-1',
+                timestamp: '2026-12-09T10:00:00.000Z',
+            },
+        });
+
+        expect(commandsNamed('event').at(-1)).toEqual([
+            'event',
+            'hint_reveal',
+            {
+                problem_id: '77',
+                hint_position: 2,
+                page_template: '/problems/[id]',
+                is_authenticated: true,
+                user_id: 'user-1',
+            },
+        ]);
+    });
+
+    it('says what kind of page a page view is for, and who sees it', async () => {
+        const provider = await readyProvider();
+
+        provider.trackPageView({
+            path: '/ro/problems/77',
+            title: 'Problema',
+            locale: 'ro',
+            pageTemplate: '/problems/[id]',
+            contentGroup: 'problems',
+            isAuthenticated: true,
+            userId: 'user-1',
+        });
+
+        expect(commandsNamed('event').at(-1)?.[2]).toMatchObject({
+            page_path: '/ro/problems/77',
+            page_title: 'Problema',
+            language: 'ro',
+            page_template: '/problems/[id]',
+            content_group: 'problems',
+            is_authenticated: true,
+            user_id: 'user-1',
+        });
+    });
+
+    it('forgets the user on sign-out', async () => {
+        const provider = await readyProvider();
+        provider.setUserProperties({ userId: 'user-1', signupMonth: '2026-11' });
+
+        expect(commandsNamed('set')).toContainEqual(['set', { user_id: 'user-1' }]);
+        expect(commandsNamed('set')).toContainEqual([
+            'set',
+            'user_properties',
+            { signup_month: '2026-11' },
+        ]);
+
+        provider.clearUser();
+
+        const cleared = commandsNamed('set').at(-1) as [string, Record<string, unknown>];
+        expect(cleared[0]).toBe('set');
+        expect('user_id' in cleared[1]).toBe(true);
+        expect(cleared[1].user_id).toBeUndefined();
+    });
+});

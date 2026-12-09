@@ -40,7 +40,8 @@ import type {
     TrackerState,
 } from './types';
 import { getAnalyticsConfig, ANALYTICS_CONSTANTS, isDevelopment } from './config';
-import { isValidEvent, sanitizeEventProperties } from './events';
+import { isValidEvent, sanitizeEventProperties, scrubEventValues } from './events';
+import { getEventContext, resetEventContext, setEventContext } from './context';
 
 // ============================================================================
 // AnalyticsTracker Class
@@ -56,6 +57,13 @@ export class AnalyticsTracker {
     private consent: ConsentSettings | null = null;
     private userProperties: UserProperties = {};
     private config: AnalyticsConfig;
+    /**
+     * Events reported before the tracker was started, complete with the page they
+     * happened on. A page reports its first events as it appears, which is before the
+     * tools have loaded: on a visit that starts on a problem, its view came first.
+     */
+    private held: AnalyticsEvent[] = [];
+    private started = false;
 
     constructor() {
         this.config = getAnalyticsConfig();
@@ -181,12 +189,22 @@ export class AnalyticsTracker {
             return;
         }
 
-        this.log('Tracking page view', event);
+        // Where the page is and who is looking at it, unless the caller said so itself.
+        const context = getEventContext();
+        const pageView: PageViewEvent = {
+            pageTemplate: context.pageTemplate,
+            contentGroup: context.contentGroup,
+            isAuthenticated: context.isAuthenticated,
+            userId: context.userId,
+            ...event,
+        };
+
+        this.log('Tracking page view', pageView);
 
         const providers = this._getReadyProviders();
         providers.forEach((provider) => {
             try {
-                provider.trackPageView(event);
+                provider.trackPageView(pageView);
             } catch (error) {
                 this.logError(`Failed to track page view in ${provider.name}`, error);
             }
@@ -198,6 +216,56 @@ export class AnalyticsTracker {
      * @param event Analytics event data
      */
     trackEvent(event: AnalyticsEvent): void {
+        // Validate event
+        if (!isValidEvent(event)) {
+            this.logError('Invalid event', event);
+            return;
+        }
+
+        // Every event says where it happened and for whom (see `context.ts`); what the
+        // caller gives takes precedence. Then personal data is taken out: fields by their
+        // name, and email addresses wherever they stand in a text.
+        const sanitizedEvent = {
+            ...event,
+            properties: scrubEventValues(
+                sanitizeEventProperties({ ...getEventContext(), ...event.properties }),
+            ),
+        };
+
+        // Until the tracker is started, nothing can be sent and it is not yet known
+        // whether anything may be. The event is kept as it is now, with its own page.
+        if (!this.started) {
+            this.held.push(sanitizedEvent);
+            if (this.held.length > ANALYTICS_CONSTANTS.MAX_HELD_EVENTS) this.held.shift();
+            this.log('Tracker not started, holding event', sanitizedEvent);
+            return;
+        }
+
+        this._send(sanitizedEvent);
+    }
+
+    /**
+     * Starts sending: to be called once the providers have loaded and the visitor's
+     * choice about analytics is known.
+     *
+     * @param replayHeld whether the events reported so far are sent now. Yes when the
+     * visitor had already agreed to analytics before this page; no when they agreed just
+     * now, since what they did before agreeing is not to be reported afterwards.
+     */
+    start({ replayHeld }: { replayHeld: boolean }): void {
+        const held = this.held;
+        this.held = [];
+        this.started = true;
+        if (!replayHeld) return;
+        held.forEach((event) => this._send(event));
+    }
+
+    /** Whether `start` has been called. */
+    isStarted(): boolean {
+        return this.started;
+    }
+
+    private _send(sanitizedEvent: AnalyticsEvent): void {
         if (!this._isReady()) {
             this.log('Tracker not ready, skipping event');
             return;
@@ -207,18 +275,6 @@ export class AnalyticsTracker {
             this.log('No consent for analytics, skipping event');
             return;
         }
-
-        // Validate event
-        if (!isValidEvent(event)) {
-            this.logError('Invalid event', event);
-            return;
-        }
-
-        // Sanitize event properties
-        const sanitizedEvent = {
-            ...event,
-            properties: event.properties ? sanitizeEventProperties(event.properties) : undefined,
-        };
 
         this.log('Tracking event', sanitizedEvent);
 
@@ -244,6 +300,9 @@ export class AnalyticsTracker {
             ...this.userProperties,
             ...properties,
         };
+        if (properties.userId) {
+            setEventContext({ userId: properties.userId, isAuthenticated: true });
+        }
 
         // Apply to all ready providers
         const providers = this._getReadyProviders();
@@ -265,6 +324,16 @@ export class AnalyticsTracker {
     clearUserProperties(): void {
         this.log('Clearing user properties');
         this.userProperties = {};
+        setEventContext({ userId: undefined, isAuthenticated: false });
+
+        // The providers keep the user id they were given until they are told otherwise.
+        this._getReadyProviders().forEach((provider) => {
+            try {
+                provider.clearUser?.();
+            } catch (error) {
+                this.logError(`Failed to clear the user in ${provider.name}`, error);
+            }
+        });
     }
 
     /**
@@ -321,6 +390,9 @@ export class AnalyticsTracker {
         this.providerStatuses.clear();
         this.consent = null;
         this.userProperties = {};
+        this.held = [];
+        this.started = false;
+        resetEventContext();
         this.config = getAnalyticsConfig();
         this.log('Tracker reset');
     }

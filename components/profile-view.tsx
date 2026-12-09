@@ -43,7 +43,6 @@ import { SubmissionDetailsModal } from '@/components/submission-details-modal';
 import { UserAvatar } from '@/components/user-avatar';
 import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import { Link } from '@/i18n/routing';
-import { analytics, AnalyticsEvents } from '@/lib/analytics';
 import { updateShowcase } from '@/lib/api';
 import { getInstitutionLocationLabel } from '@/lib/country-display';
 import { formatLongDate, formatShortDate } from '@/lib/i18n-formatting';
@@ -164,22 +163,13 @@ export function ProfileView({
         try {
             const viewerRelationship = isOwnProfile ? 'self' : 'other';
 
+            // The account id of the profile, never the username: a username names a
+            // person, and Google Analytics may not be sent that.
             trackProfile('view', {
                 profileOwnerId: profile.userId,
                 viewerRelationship,
-                profileUsername: profile.username,
                 profileRank: profile.rank,
                 problemsSolved: profile.problemsSolved,
-            });
-
-            analytics.trackEvent({
-                name: AnalyticsEvents.PROFILE_VIEW,
-                properties: {
-                    username: profile.username,
-                    rank: profile.rank,
-                    problemsSolved: profile.problemsSolved,
-                    timestamp: new Date().toISOString(),
-                },
             });
         } catch (error) {
             console.error('[Analytics] Failed to track profile view:', error);

@@ -182,10 +182,11 @@ export function SubmissionNotificationProvider({ children }: SubmissionNotificat
                     trackEventLater({
                         name: AnalyticsEvents.SOLUTION_SUCCESS,
                         properties: {
+                            eventCategory: 'problem',
                             submissionId: notification.id,
-                            problemId: notification.problemId,
+                            problemId: String(notification.problemId),
                             problemTitle: notification.problemTitle,
-                            timestamp: new Date().toISOString(),
+                            score: notification.score ?? undefined,
                         },
                     });
                 } catch (error) {

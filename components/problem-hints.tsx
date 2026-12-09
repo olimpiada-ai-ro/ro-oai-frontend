@@ -1,5 +1,6 @@
 'use client';
 
+import { trackLater } from '@/lib/analytics/later';
 import { useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Lightbulb, Loader2, Lock } from 'lucide-react';
@@ -46,6 +47,13 @@ export function ProblemHintsSection({
         setFailed(false);
         try {
             setHints(await revealHints(problemId, hints.revealed + 1));
+            // Which hint, of how many: how much help a problem takes.
+            void trackLater('hint_reveal', {
+                eventCategory: 'problem',
+                problemId: String(problemId),
+                hintPosition: hints.revealed + 1,
+                hintsTotal: hints.total,
+            });
         } catch (error) {
             console.error('[Hints] Opening a hint failed:', error);
             setFailed(true);

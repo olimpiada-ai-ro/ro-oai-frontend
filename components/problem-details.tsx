@@ -67,6 +67,8 @@ import { CommentsErrorBoundary } from '@/components/comments-error-boundary';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatShortDate, formatTime } from '@/lib/i18n-formatting';
 import { analytics, AnalyticsEvents } from '@/lib/analytics';
+import { trackLater } from '@/lib/analytics/later';
+import { skillTagSlug } from '@/lib/skill-tags';
 import { mapSimpleLeaderboardEntry } from '@/lib/mappers';
 import { getMetricOrder } from '@/lib/problem-ranking';
 import { getProblemContent } from '@/lib/problem-translations';
@@ -329,10 +331,30 @@ export function ProblemDetails({
     const end = problem.competitionEndTime ? new Date(problem.competitionEndTime) : null;
     const hasEnded = end ? now > end : false;
 
+    // A click on the files: recorded for the platform's own funnel (signed-in users,
+    // whatever their cookie choice) and, where analytics is allowed, as an event.
+    const reportDatasetClick = (elementSection: string) => {
+        void reportDatasetDownload(problem.id);
+        void trackLater('dataset_download', {
+            eventCategory: 'problem',
+            problemId: String(problem.id),
+            ...problemEventProperties,
+            elementSection,
+        });
+    };
+
     const handleTabChange = (nextTab: string) => {
         if (!['description', 'leaderboard', 'submissions'].includes(nextTab)) return;
 
         setActiveTab(nextTab);
+        if (nextTab !== activeTab) {
+            void trackLater('tab_change', {
+                eventCategory: 'problem',
+                componentType: 'problem_tabs',
+                selectedValue: nextTab,
+                problemId: String(problem.id),
+            });
+        }
         const nextParams = new URLSearchParams(searchParams.toString());
         nextParams.set('tab', nextTab);
         router.replace(`${pathname}?${nextParams.toString()}`, { scroll: false });
@@ -388,30 +410,35 @@ export function ProblemDetails({
         }
     };
 
-    // Track problem view using GTM tracker
+    // What the problem is about goes with every event of this page: it is what tells,
+    // later, which topics and which difficulty a visitor keeps coming back to.
+    const problemCategories = (problem.categories ?? []).map((category) => category.name).join(',');
+    const problemSkillTags = (problem.skillTags ?? []).map(skillTagSlug).join(',');
+    const problemEventProperties = useMemo(
+        () => ({
+            problemTitle: problem.title,
+            problemDifficulty: problem.difficulty,
+            problemCategories: problemCategories || undefined,
+            skillTags: problemSkillTags || undefined,
+            competitionId: problem.competitionId ? String(problem.competitionId) : undefined,
+        }),
+        [
+            problem.title,
+            problem.difficulty,
+            problem.competitionId,
+            problemCategories,
+            problemSkillTags,
+        ],
+    );
+
+    // One event for a view of the problem.
     useEffect(() => {
         try {
-            // Track via GTM tracker with full context
-            trackProblem('view', String(problem.id), {
-                problemTitle: problem.title,
-                problemDifficulty: problem.difficulty,
-                competitionId: problem.competitionId ? String(problem.competitionId) : undefined,
-            });
-
-            // Also track via legacy analytics for backward compatibility
-            analytics.trackEvent({
-                name: AnalyticsEvents.PROBLEM_VIEW,
-                properties: {
-                    problemId: problem.id,
-                    problemTitle: problem.title,
-                    difficulty: problem.difficulty,
-                    timestamp: new Date().toISOString(),
-                },
-            });
+            trackProblem('view', String(problem.id), problemEventProperties);
         } catch (error) {
             console.error('[Analytics] Failed to track problem view:', error);
         }
-    }, [problem.id, problem.title, problem.difficulty, problem.competitionId, trackProblem]);
+    }, [problem.id, problemEventProperties, trackProblem]);
 
     // Update local submission list when notifications indicate status has finalized
     // Replace any matching submissions for this problem that are no longer in processing
@@ -521,11 +548,7 @@ export function ProblemDetails({
 
         // Selecting a valid artifact is the first strong signal that work has started.
         try {
-            trackProblem('start', String(problem.id), {
-                problemTitle: problem.title,
-                problemDifficulty: problem.difficulty,
-                competitionId: problem.competitionId ? String(problem.competitionId) : undefined,
-            });
+            trackProblem('start', String(problem.id), problemEventProperties);
         } catch (error) {
             console.error('[Analytics] Failed to track problem start:', error);
         }
@@ -607,24 +630,8 @@ export function ProblemDetails({
             // Track solution submit event using GTM tracker
             try {
                 trackProblem('submit', String(problem.id), {
-                    problemTitle: problem.title,
-                    problemDifficulty: problem.difficulty,
-                    competitionId: problem.competitionId
-                        ? String(problem.competitionId)
-                        : undefined,
+                    ...problemEventProperties,
                     hasSourceFile: !!sourceFile,
-                });
-
-                // Also track via legacy analytics for backward compatibility
-                analytics.trackEvent({
-                    name: AnalyticsEvents.SOLUTION_SUBMIT,
-                    properties: {
-                        problemId: problem.id,
-                        problemTitle: problem.title,
-                        difficulty: problem.difficulty,
-                        hasSourceFile: !!sourceFile,
-                        timestamp: new Date().toISOString(),
-                    },
                 });
 
                 // Track competition submission if this is during an ongoing competition
@@ -632,11 +639,11 @@ export function ProblemDetails({
                     analytics.trackEvent({
                         name: AnalyticsEvents.COMPETITION_SUBMISSION,
                         properties: {
+                            eventCategory: 'competition',
                             competitionId: String(problem.competitionId),
                             competitionName: problem.competitionName,
-                            problemId: problem.id,
+                            problemId: String(problem.id),
                             problemTitle: problem.title,
-                            timestamp: new Date().toISOString(),
                         },
                     });
                 }
@@ -1655,7 +1662,7 @@ export function ProblemDetails({
                                             href={problem.datasetUrl}
                                             rel="noopener noreferrer"
                                             download
-                                            onClick={() => void reportDatasetDownload(problem.id)}
+                                            onClick={() => reportDatasetClick('files_card')}
                                         >
                                             <DownloadIcon className="me-2 h-4 w-4" />
                                             {t('downloadFiles')}
@@ -2011,14 +2018,20 @@ export function ProblemDetails({
                             target="_blank"
                             rel="noopener noreferrer"
                             download
-                            onClick={() => void reportDatasetDownload(problem.id)}
+                            onClick={() => reportDatasetClick('quick_actions')}
                             className={quickActionClassName}
                         >
                             <DownloadIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                             {t('quickActions.download')}
                         </a>
                     )}
-                    <a href="#problem-colab" className={quickActionClassName}>
+                    <a
+                        href="#problem-colab"
+                        className={quickActionClassName}
+                        data-track="problem_quick_colab"
+                        data-track-value={String(problem.id)}
+                        data-track-section="quick_actions"
+                    >
                         <NotebookPenIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                         {t('quickActions.colab')}
                     </a>

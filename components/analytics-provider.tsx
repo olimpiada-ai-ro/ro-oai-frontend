@@ -21,7 +21,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useParams, usePathname, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import {
     analytics,
@@ -38,7 +38,9 @@ import {
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from '@/lib/types';
 import { whenTitleSettles } from '@/lib/analytics/page-title';
 import { takeAuthEvent } from '@/lib/analytics/auth-events';
+import { getContentGroup, getPageTemplate, setEventContext } from '@/lib/analytics/context';
 import { useCurrentUser } from '@/components/providers/current-user-provider';
+import { InteractionTracker } from '@/components/tracking/interaction-tracker';
 
 // ============================================================================
 // Types
@@ -102,9 +104,21 @@ class AnalyticsErrorBoundary extends React.Component<
  */
 function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
     const pathname = usePathname();
+    const routeParams = useParams();
     const searchParams = useSearchParams();
     const { data: session, status: sessionStatus } = useSession();
     const { user: currentUser } = useCurrentUser();
+
+    // Where the visitor is, for every event that follows (see `lib/analytics/context`).
+    // Set while rendering, not in an effect: the page below reports its own events in its
+    // effects, and those run before this component's.
+    const pageTemplate = getPageTemplate(pathname || '/', routeParams ?? {});
+    setEventContext({
+        pagePath: pathname || '/',
+        pageTemplate,
+        contentGroup: getContentGroup(pageTemplate),
+        locale: getPathLocale(pathname || '/'),
+    });
     const [initialized, setInitialized] = useState(false);
     const [consentGiven, setConsentGiven] = useState(false);
     const initializationAttempted = useRef(false);
@@ -175,6 +189,10 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
 
                 // Initialize providers
                 await initializeProviders(config);
+
+                // The visitor had agreed before this page: what the page reported while
+                // the tools were loading is sent now.
+                analytics.start({ replayHeld: hasConsent });
 
                 setConsentGiven(hasConsent);
                 setInitialized(true);
@@ -269,6 +287,8 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
                     );
                 })
                 .finally(() => {
+                    // Agreed just now: nothing from before the agreement is sent.
+                    analytics.start({ replayHeld: false });
                     initWebVitalsTracking();
                     console.log('[Analytics] Web Vitals tracking initialized after consent');
                     setConsentGiven(true);
@@ -283,6 +303,14 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
     // ============================================================================
 
     const sessionUserId = typeof session?.id === 'string' ? session.id : '';
+
+    // Who the events are for: set while rendering, for the same reason as the page above.
+    // While the session is still being read, nothing is said either way.
+    if (sessionStatus === 'authenticated' && sessionUserId) {
+        setEventContext({ isAuthenticated: true, userId: sessionUserId });
+    } else if (sessionStatus === 'unauthenticated') {
+        setEventContext({ isAuthenticated: false, userId: undefined });
+    }
 
     // The user id is attached as soon as it is known; the tracker hands it to each
     // provider when that provider is ready.
@@ -307,6 +335,37 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
     // receive it (see takeAuthEvent for how the two are told apart).
     const currentUserId = currentUser?.userId ?? '';
     const currentUserJoinDate = currentUser?.joinDate ?? null;
+
+    // What Analytics may know about the account beside its id: nothing that says who the
+    // person is. The month the account was created groups users into cohorts; whether a
+    // school is set tells organised users from the others.
+    const signupMonth = /^\d{4}-\d{2}/.exec(currentUserJoinDate ?? '')?.[0];
+    const hasInstitution = Boolean(currentUser?.institutionCountryCode);
+    const interfaceLocale = getPathLocale(pathname || '/');
+    useEffect(() => {
+        if (suppressAnalytics) return;
+        if (sessionStatus !== 'authenticated' || !sessionUserId) return;
+        if (currentUserId !== sessionUserId) return;
+
+        try {
+            analytics.setUserProperties({
+                userId: sessionUserId,
+                signupMonth,
+                hasInstitution,
+                interfaceLocale,
+            });
+        } catch (error) {
+            console.error('[Analytics] Failed to set user properties:', error);
+        }
+    }, [
+        sessionUserId,
+        sessionStatus,
+        currentUserId,
+        signupMonth,
+        hasInstitution,
+        interfaceLocale,
+        suppressAnalytics,
+    ]);
     useEffect(() => {
         if (suppressAnalytics || !initialized || !consentGiven) return;
         if (sessionStatus !== 'authenticated' || !sessionUserId) return;
@@ -358,12 +417,15 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
             return;
         }
 
-        // Don't track the same path twice in a row
-        if (lastTrackedPath.current === url) {
+        // One page view for a page. A change of the query string alone (a filter of the
+        // catalog, a tab of a problem) is the same page; those actions are reported as
+        // events of their own, and counting the page again for each would make every
+        // filtered list and every tabbed problem look visited several times.
+        if (lastTrackedPath.current === pathname) {
             return;
         }
 
-        lastTrackedPath.current = url;
+        lastTrackedPath.current = pathname;
 
         // The first view of a visit keeps the site the visitor came from. Later views are
         // navigations inside the platform: `document.referrer` never changes in a
@@ -403,7 +465,13 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
     // Render
     // ============================================================================
 
-    return <>{children}</>;
+    return (
+        <>
+            {/* Clicks on marked elements and how far each page is read. */}
+            {suppressAnalytics ? null : <InteractionTracker />}
+            {children}
+        </>
+    );
 }
 
 /**

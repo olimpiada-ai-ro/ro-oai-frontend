@@ -31,6 +31,13 @@ export const AnalyticsEvents = {
     EDITORIAL_VIEW: 'editorial_view',
     QUESTION_ASK: 'question_ask',
     COMMENTS_VIEW: 'comments_view',
+    DATASET_DOWNLOAD: 'dataset_download',
+    COLAB_LAUNCH: 'colab_launch',
+    HINT_REVEAL: 'hint_reveal',
+
+    // Theory (lessons and quizzes)
+    THEORY_SESSION_OPEN: 'theory_session_open',
+    THEORY_SESSION_COMPLETE: 'theory_session_complete',
 
     // Social Interaction Events
     COMMENT_POST: 'comment_post',
@@ -49,6 +56,8 @@ export const AnalyticsEvents = {
     // Navigation Events
     NAVIGATION_CLICK: 'navigation_click',
     BUTTON_CLICK: 'button_click',
+    /** A click on an element marked with `data-track` (see `interaction-tracker.tsx`). */
+    UI_CLICK: 'ui_click',
     LEADERBOARD_VIEW: 'leaderboard_view',
     ROADMAP_VIEW: 'roadmap_view',
     PROBLEMS_LIST_VIEW: 'problems_list_view',
@@ -595,6 +604,31 @@ function sanitizeObject(obj: Record<string, any>, piiFields: string[]): Record<s
     }
 
     return sanitized;
+}
+
+/** An email address, wherever it stands in a text. */
+const EMAIL_IN_TEXT = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+
+/**
+ * Takes email addresses out of the texts of an event, at any depth. Removing fields by
+ * their name (`sanitizeEventProperties`) does not help when an address arrives inside an
+ * error message, a search or a page address.
+ */
+export function scrubEventValues<T>(value: T): T {
+    if (typeof value === 'string') {
+        return value.replace(EMAIL_IN_TEXT, '[email]') as unknown as T;
+    }
+    if (Array.isArray(value)) {
+        return value.map((item) => scrubEventValues(item)) as unknown as T;
+    }
+    if (value !== null && typeof value === 'object' && !(value instanceof Date)) {
+        const scrubbed: Record<string, unknown> = {};
+        for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+            scrubbed[key] = scrubEventValues(item);
+        }
+        return scrubbed as T;
+    }
+    return value;
 }
 
 /**

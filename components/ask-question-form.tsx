@@ -7,7 +7,6 @@ import { toast } from '@/components/ui/sonner';
 import { createQuestion } from '@/lib/api';
 import type { Comment } from '@/lib/types';
 import { MessageSquarePlus } from 'lucide-react';
-import { analytics, AnalyticsEvents } from '@/lib/analytics';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { useTranslations } from 'next-intl';
 
@@ -49,17 +48,6 @@ export function AskQuestionForm({ problemId, onQuestionCreated }: AskQuestionFor
                 trackProblem('question_ask', String(problemId), {
                     commentId: newComment.id,
                     contentLength: content.trim().length,
-                });
-
-                // Also track via legacy analytics for backward compatibility
-                analytics.trackEvent({
-                    name: AnalyticsEvents.COMMENT_POST,
-                    properties: {
-                        problemId,
-                        commentId: newComment.id,
-                        contentLength: content.trim().length,
-                        timestamp: new Date().toISOString(),
-                    },
                 });
             } catch (error) {
                 console.error('[Analytics] Failed to track question ask:', error);
