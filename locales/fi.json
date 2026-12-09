@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Hallitse yksityisyyttäsi ja tietojen jakamista.",
         "publicProfile": "Julkinen profiili",
         "publicProfileDesc": "Tee profiilisi näkyväksi muille käyttäjille",
+        "searchEngineIndexing": "Näytä hakukoneissa",
+        "searchEngineIndexingDesc": "Anna Googlen ja muiden hakukoneiden näyttää julkinen profiilisi. Kun poistat asetuksen käytöstä, profiilin katoaminen tuloksista voi kestää muutaman viikon.",
         "showInLeaderboard": "Näytä tulostaulukossa",
         "showInLeaderboardDesc": "Näytä sijoituksesi julkisissa tulostaulukoissa",
         "shareSubmissionHistory": "Jaa lähetyshistoria",

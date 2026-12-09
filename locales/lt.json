@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Valdykite savo privatumą ir duomenų dalijimosi nuostatas.",
         "publicProfile": "Viešas profilis",
         "publicProfileDesc": "Padaryti jūsų profilį matomą kitiems vartotojams",
+        "searchEngineIndexing": "Rodyti paieškos sistemose",
+        "searchEngineIndexingDesc": "Leiskite „Google“ ir kitoms paieškos sistemoms rodyti jūsų viešą profilį. Išjungus gali praeiti kelios savaitės, kol jis dings iš rezultatų.",
         "showInLeaderboard": "Rodyti lyderių lentelėje",
         "showInLeaderboardDesc": "Rodyti jūsų reitingą viešose lyderių lentelėse",
         "shareSubmissionHistory": "Dalintis pateikimų istorija",

@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Kontrollera dina integritets- och datadelningspreferenser.",
         "publicProfile": "Offentlig profil",
         "publicProfileDesc": "Gör din profil synlig för andra användare",
+        "searchEngineIndexing": "Visa i sökmotorer",
+        "searchEngineIndexingDesc": "Låt Google och andra sökmotorer visa din offentliga profil. När du stänger av det kan det ta några veckor innan den försvinner ur resultaten.",
         "showInLeaderboard": "Visa på topplistan",
         "showInLeaderboardDesc": "Visa din rankning på offentliga topplistor",
         "shareSubmissionHistory": "Dela inlämningshistorik",

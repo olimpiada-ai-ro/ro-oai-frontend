@@ -939,6 +939,8 @@
         "privacySettingsDesc": "שלוט בהעדפות הפרטיות ושיתוף הנתונים שלך.",
         "publicProfile": "פרופיל ציבורי",
         "publicProfileDesc": "הפוך את הפרופיל שלך לגלוי למשתמשים אחרים",
+        "searchEngineIndexing": "הצגה במנועי חיפוש",
+        "searchEngineIndexingDesc": "אפשרו ל-Google ולמנועי חיפוש אחרים להציג את הפרופיל הציבורי שלכם. לאחר הכיבוי, ייתכן שיעברו כמה שבועות עד שהוא ייעלם מהתוצאות.",
         "showInLeaderboard": "הצג בטבלת מובילים",
         "showInLeaderboardDesc": "הצג את הדירוג שלך בטבלאות מובילים ציבוריות",
         "shareSubmissionHistory": "שתף היסטוריית הגשות",

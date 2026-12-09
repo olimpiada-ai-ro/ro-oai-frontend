@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Adatvédelmi és adatmegosztási preferenciák kezelése.",
         "publicProfile": "Nyilvános profil",
         "publicProfileDesc": "Profil láthatóvá tétele más felhasználók számára",
+        "searchEngineIndexing": "Megjelenítés a keresőkben",
+        "searchEngineIndexingDesc": "Engedélyezd, hogy a Google és más keresők listázzák a nyilvános profilodat. Kikapcsolás után néhány hétig is eltarthat, amíg eltűnik a találatok közül.",
         "showInLeaderboard": "Megjelenítés a ranglistán",
         "showInLeaderboardDesc": "Helyezés megjelenítése a nyilvános ranglistákon",
         "shareSubmissionHistory": "Beadási előzmények megosztása",

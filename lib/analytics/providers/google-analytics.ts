@@ -29,10 +29,57 @@ declare global {
  */
 interface GA4ConsentMode {
     ad_storage: 'granted' | 'denied';
+    /** Consent Mode v2: may user data be sent to Google for advertising. */
+    ad_user_data: 'granted' | 'denied';
+    /** Consent Mode v2: may the data be used for personalised advertising. */
+    ad_personalization: 'granted' | 'denied';
     analytics_storage: 'granted' | 'denied';
     functionality_storage: 'granted' | 'denied';
     personalization_storage: 'granted' | 'denied';
     security_storage: 'granted' | 'denied';
+}
+
+/**
+ * The global `gtag` function, exactly as Google's snippet defines it.
+ *
+ * gtag.js reads its commands from `dataLayer` and only recognises the `arguments` object
+ * of this function. A real array (`dataLayer.push([...])`, or rest parameters) is taken for
+ * something else and silently dropped: the script loads, no error is logged, and nothing is
+ * ever sent to Google Analytics. That is how the platform stopped reporting on 14 July 2026.
+ */
+export function createGtag(): (...args: any[]) => void {
+    return function gtag() {
+        window.dataLayer!.push(arguments);
+    };
+}
+
+/** Names of the first-party cookies Google Analytics sets (`_ga`, `_ga_<stream>`, ...). */
+const GA_COOKIE_PATTERN = /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/;
+
+/**
+ * Remove Google Analytics' cookies, for a visitor who withdraws consent. They are set on
+ * the registrable domain, so each parent domain is tried as well as the host itself.
+ */
+export function clearGoogleAnalyticsCookies(): void {
+    if (typeof document === 'undefined') return;
+
+    const names = document.cookie
+        .split(';')
+        .map((cookie) => cookie.split('=')[0].trim())
+        .filter((name) => GA_COOKIE_PATTERN.test(name));
+    if (names.length === 0) return;
+
+    const labels = window.location.hostname.split('.');
+    const domains = [''];
+    for (let i = 0; i < labels.length - 1; i++) {
+        domains.push(`; Domain=.${labels.slice(i).join('.')}`);
+    }
+
+    for (const name of names) {
+        for (const domain of domains) {
+            document.cookie = `${name}=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/${domain}`;
+        }
+    }
 }
 
 /**
@@ -68,14 +115,14 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
             // Initialize dataLayer
             window.dataLayer = window.dataLayer || [];
 
-            // Define gtag function
-            window.gtag = function gtag(...args: any[]) {
-                window.dataLayer!.push(args);
-            };
+            // Define gtag function (see createGtag for why it must not be rewritten)
+            window.gtag = createGtag();
 
             // Set default consent mode (denied until user consents)
             this.gtag('consent', 'default', {
                 ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
                 analytics_storage: 'denied',
                 functionality_storage: 'granted',
                 personalization_storage: 'denied',
@@ -92,10 +139,15 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
             // Configure GA4
             this.gtag('js', new Date());
             this.gtag('config', this.measurementId, {
-                send_page_view: false, // We'll handle page views manually
-                anonymize_ip: true, // Anonymize IP addresses for privacy
+                // Page views are sent by trackPageView, so that links which carry a secret
+                // (invitations) are never reported. For the same reason the stream's
+                // "Page changes based on browser history events" must stay off in Google
+                // Analytics (Admin, Data streams, Enhanced measurement, Page views).
+                send_page_view: false,
                 cookie_flags: 'SameSite=None;Secure', // Cookie security
-                debug_mode: config.debug || false,
+                // Google Analytics turns debug mode on when the parameter is present,
+                // whatever its value, so it is left out unless wanted.
+                ...(config.debug ? { debug_mode: true } : {}),
             });
 
             this.setStatus('ready');
@@ -181,11 +233,10 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
 
             this.log('Setting user properties', properties);
 
-            // Set user ID if provided
+            // Set user ID if provided. `set` applies it to the events that follow; a second
+            // `config` call would also send a page view of its own.
             if (properties.userId) {
-                this.gtag('config', this.measurementId, {
-                    user_id: properties.userId,
-                });
+                this.gtag('set', { user_id: properties.userId });
             }
 
             // Set custom user properties
@@ -212,6 +263,8 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
             // Convert to GA4 consent mode format
             const consentMode: GA4ConsentMode = {
                 ad_storage: consent.marketing ? 'granted' : 'denied',
+                ad_user_data: consent.marketing ? 'granted' : 'denied',
+                ad_personalization: consent.marketing ? 'granted' : 'denied',
                 analytics_storage: consent.analytics ? 'granted' : 'denied',
                 functionality_storage: consent.functional ? 'granted' : 'denied',
                 personalization_storage: consent.marketing ? 'granted' : 'denied',
@@ -220,6 +273,10 @@ export class GoogleAnalyticsProvider extends BaseAnalyticsProvider {
 
             // Update consent mode
             this.gtag('consent', 'update', consentMode);
+
+            if (!consent.analytics) {
+                clearGoogleAnalyticsCookies();
+            }
 
             this.log('Consent updated', consentMode);
         } catch (error) {

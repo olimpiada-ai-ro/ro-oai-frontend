@@ -939,6 +939,8 @@
         "privacySettingsDesc": "控制您的隐私和数据共享偏好。",
         "publicProfile": "公开资料",
         "publicProfileDesc": "让其他用户可以看到您的资料",
+        "searchEngineIndexing": "在搜索引擎中显示",
+        "searchEngineIndexingDesc": "允许 Google 和其他搜索引擎收录您的公开资料。关闭后，可能需要几周时间才会从搜索结果中消失。",
         "showInLeaderboard": "显示在排行榜中",
         "showInLeaderboardDesc": "在公开排行榜中显示您的排名",
         "shareSubmissionHistory": "分享提交历史",

@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Beheer je privacy- en gegevensdelingsvoorkeuren.",
         "publicProfile": "Openbaar profiel",
         "publicProfileDesc": "Maak je profiel zichtbaar voor andere gebruikers",
+        "searchEngineIndexing": "Tonen in zoekmachines",
+        "searchEngineIndexingDesc": "Sta toe dat Google en andere zoekmachines je openbare profiel tonen. Na het uitschakelen kan het enkele weken duren voordat het uit de resultaten verdwijnt.",
         "showInLeaderboard": "Tonen in ranglijst",
         "showInLeaderboardDesc": "Toon je rang in openbare ranglijsten",
         "shareSubmissionHistory": "Inzendingsgeschiedenis delen",

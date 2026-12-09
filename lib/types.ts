@@ -549,10 +549,17 @@ export type UserProfileSettingsResponse = {
     countryCode?: string | null; // User-selected country code
     institutionCountryCode?: string | null; // Institution's country code (read-only)
     isPublic: boolean;
+    /**
+     * Whether search engines may list the public profile. Missing from a server older
+     * than the setting, which means yes.
+     */
+    searchEngineIndexing?: boolean;
     visibleInLeaderboards: boolean;
     publicSubmissionHistory: boolean;
     emailPublic: boolean;
     namePublic: boolean;
+    /** When the account was created (ISO date and time). */
+    joinDate?: string | null;
     language?: string;
     consentGeneralAnouncements?: boolean;
     consentOlympiadAnouncements?: boolean;
@@ -572,6 +579,7 @@ export type UserProfileSettingsUpdateRequest = {
     bio?: string;
     countryCode?: string | null | undefined; // Omitted or null leaves it unchanged; '' clears it
     isPublic?: boolean;
+    searchEngineIndexing?: boolean;
     visibleInLeaderboards?: boolean;
     publicSubmissionHistory?: boolean;
     emailPublic?: boolean;

@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Kontrolliere deine Datenschutz- und Datenfreigabe-Präferenzen.",
         "publicProfile": "Öffentliches Profil",
         "publicProfileDesc": "Mache dein Profil für andere Benutzer sichtbar",
+        "searchEngineIndexing": "In Suchmaschinen anzeigen",
+        "searchEngineIndexingDesc": "Erlaube Google und anderen Suchmaschinen, dein öffentliches Profil aufzuführen. Nach dem Ausschalten kann es einige Wochen dauern, bis es aus den Ergebnissen verschwindet.",
         "showInLeaderboard": "In Rangliste anzeigen",
         "showInLeaderboardDesc": "Zeige deine Platzierung in öffentlichen Ranglisten an",
         "shareSubmissionHistory": "Einreichungsverlauf teilen",

@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Ovládejte své preference soukromí a sdílení dat.",
         "publicProfile": "Veřejný profil",
         "publicProfileDesc": "Zviditelnit váš profil ostatním uživatelům",
+        "searchEngineIndexing": "Zobrazovat ve vyhledávačích",
+        "searchEngineIndexingDesc": "Povolte Googlu a dalším vyhledávačům zobrazovat váš veřejný profil. Po vypnutí může trvat několik týdnů, než z výsledků zmizí.",
         "showInLeaderboard": "Zobrazit v žebříčku",
         "showInLeaderboardDesc": "Zobrazit vaše pořadí ve veřejných žebříčcích",
         "shareSubmissionHistory": "Sdílet historii odevzdání",

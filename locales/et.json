@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Kontrolli oma privaatsust ja andmete jagamise eelistusi.",
         "publicProfile": "Avalik profiil",
         "publicProfileDesc": "Tee oma profiil teistele kasutajatele nähtavaks",
+        "searchEngineIndexing": "Näita otsingumootorites",
+        "searchEngineIndexingDesc": "Luba Google’il ja teistel otsingumootoritel sinu avalikku profiili näidata. Pärast väljalülitamist võib tulemustest kadumiseni kuluda mõni nädal.",
         "showInLeaderboard": "Näita edetabelis",
         "showInLeaderboardDesc": "Kuva oma koht avalikes edetabelites",
         "shareSubmissionHistory": "Jaga esituste ajalugu",

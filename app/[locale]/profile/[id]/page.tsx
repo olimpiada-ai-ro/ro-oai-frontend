@@ -5,14 +5,16 @@ import {
     PlatformPageShell,
 } from '@/components/platform-page-shell';
 import { Link } from '@/i18n/routing';
-import type {
-    EditorialContribution,
-    Submission,
-    UserProfile,
-    UserAchievement,
-    AchievementProgress,
-    AchievementStats,
-    Achievement,
+import {
+    SUPPORTED_LOCALES,
+    type EditorialContribution,
+    type Locale,
+    type Submission,
+    type UserProfile,
+    type UserAchievement,
+    type AchievementProgress,
+    type AchievementStats,
+    type Achievement,
 } from '@/lib/types';
 import type { UserLevel } from '@/lib/level/types';
 import type { Metadata } from 'next';
@@ -31,7 +33,7 @@ import {
 import { fetchUserLevel } from '@/lib/level/api';
 import { getServerLocale } from '@/lib/i18n-server';
 import { generateProfileMetadata } from '@/lib/seo/page-metadata';
-import { generatePersonSchema } from '@/lib/seo/structured-data';
+import { generateProfilePageSchema } from '@/lib/seo/structured-data';
 import { getProfileIdentityPresentation } from '@/lib/profile-identity-presentation';
 import { limitProfileBio } from '@/lib/profile-bio';
 import { StructuredData } from '@/components/structured-data';
@@ -95,6 +97,11 @@ interface ProfileResponse {
         github: null | string;
         bio: null | string;
         isPublic: boolean;
+        /**
+         * Whether the owner lets search engines list the profile. Missing from servers
+         * older than the setting, which means yes.
+         */
+        searchEngineIndexing?: boolean;
         visibleInLeaderboards: boolean;
         publicSubmissionHistory: boolean;
         joinDate: string;
@@ -146,15 +153,20 @@ async function getCountryFromCode(countryCode: string | null | undefined) {
 export async function generateMetadata({
     params: paramsPromise,
 }: {
-    params: Promise<{ id: string }>;
+    params: Promise<{ id: string; locale?: string }>;
 }): Promise<Metadata> {
-    const locale = await getServerLocale();
+    const params = await paramsPromise;
+    // The locale of the address itself: a page must never describe itself in another
+    // language than the one it is shown in.
+    const locale = SUPPORTED_LOCALES.includes(params.locale as Locale)
+        ? (params.locale as Locale)
+        : await getServerLocale();
     const [tProfile, tErrors] = await Promise.all([
         getTranslations({ locale, namespace: 'profile' }),
         getTranslations({ locale, namespace: 'errors' }),
     ]);
-    const id = (await paramsPromise).id;
-    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/profile/${id}`;
+    const id = params.id;
+    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/profile/${encodeURIComponent(id)}`;
 
     try {
         const resp = await fetchApi(url, {
@@ -249,6 +261,7 @@ export async function generateMetadata({
                 settings.countryCode ||
                 settings.institution?.country?.code ||
                 settings.institutionCountryCode,
+            searchEngineIndexing: settings.searchEngineIndexing,
         });
 
         return {
@@ -258,13 +271,14 @@ export async function generateMetadata({
             openGraph: metadata.openGraph,
             twitter: metadata.twitter,
             alternates: metadata.alternates,
-            // Most users are minors: keep profiles out of search results until users can
-            // opt in to indexing. Links stay followable so leaderboards remain crawlable.
-            robots: { index: false, follow: true },
+            // Whether search engines may list the profile is decided where the rest of
+            // its metadata is, from the owner's setting.
+            robots: metadata.robots,
         };
     } catch (error) {
         console.error('[SEO] Failed to generate profile metadata:', error);
-        // The page handles the error display; profiles are never indexed (see above).
+        // The page handles the error display; a profile that could not be read is not
+        // put forward for indexing.
         return {
             title: { absolute: `${tProfile('title')} - MLCompete` },
             description: tProfile('metadataFallbackDescription'),
@@ -290,7 +304,7 @@ async function ProfilePage({
     const id = params.id;
     const requestedTab = Array.isArray(searchParams.tab) ? searchParams.tab[0] : searchParams.tab;
     const focusSubmissions = requestedTab === 'submissions';
-    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/profile/${id}`;
+    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/profile/${encodeURIComponent(id)}`;
     let resp: Response;
 
     try {
@@ -493,9 +507,9 @@ async function ProfilePage({
         identityPresentation: getProfileIdentityPresentation(data),
     };
 
-    // Generate structured data for profile page (only if explicitly private)
+    // Structured data for a public profile; a private one describes nobody.
     const personSchema =
-        settings.isPublic === false ? null : generatePersonSchema(finalProfile, locale);
+        settings.isPublic === false ? null : generateProfilePageSchema(finalProfile, locale);
 
     // Check if this is the current user's profile (compare with actual userId)
     const session = await getSession();

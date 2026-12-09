@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Kontrolējiet savu privātumu un datu kopīgošanas preferences.",
         "publicProfile": "Publisks profils",
         "publicProfileDesc": "Padarīt jūsu profilu redzamu citiem lietotājiem",
+        "searchEngineIndexing": "Rādīt meklētājprogrammās",
+        "searchEngineIndexingDesc": "Atļaujiet Google un citām meklētājprogrammām rādīt jūsu publisko profilu. Pēc izslēgšanas var paiet dažas nedēļas, līdz tas pazūd no rezultātiem.",
         "showInLeaderboard": "Rādīt līderu sarakstā",
         "showInLeaderboardDesc": "Parādīt jūsu reitingu publiskajos līderu sarakstos",
         "shareSubmissionHistory": "Kopīgot iesūtīšanu vēsturi",
