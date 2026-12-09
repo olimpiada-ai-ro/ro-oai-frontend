@@ -7,74 +7,10 @@ import { useTranslations } from 'next-intl';
 import { createCodeCopyHandler } from '@/components/code-block-copy';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
 import { RichHtml } from '@/components/rich-html';
-import { readAttributes, rewriteHeadings, tokenizeHtml, writeStartTag } from '@/lib/html-tokens';
+import { rewriteHeadings } from '@/lib/html-tokens';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
 
 type Heading = { id: string; level: number; text: string };
-
-/** Attributes an external image loses: they would load it, or are set again. */
-const DROPPED_IMAGE_ATTRIBUTES = new Set([
-    'src',
-    'srcset',
-    'loading',
-    'decoding',
-    'referrerpolicy',
-]);
-
-const PROXIED_IMAGE_ATTRIBUTES = [
-    { name: 'loading', value: 'lazy' },
-    { name: 'decoding', value: 'async' },
-    { name: 'referrerpolicy', value: 'no-referrer' },
-];
-
-/** The same-origin optimizer's URL, written for HTML, for an image's `src` as written. */
-function proxiedImageSource(encodedSource: string): string {
-    const externalSource = encodedSource.replaceAll('&amp;', '&');
-    let imageTarget = externalSource;
-    try {
-        const parsedSource = new URL(externalSource);
-        const nestedTarget =
-            parsedSource.pathname === '/_next/image' ? parsedSource.searchParams.get('url') : null;
-        if (nestedTarget && new URL(nestedTarget).protocol === 'https:') {
-            // Normalize an absolute backend optimizer URL back to one
-            // local optimizer hop. The outer host is never trusted.
-            imageTarget = nestedTarget;
-        }
-    } catch {
-        // Sanitized backend HTML contains absolute HTTPS image URLs.
-    }
-    return `/_next/image?url=${encodeURIComponent(imageTarget)}&amp;w=1600&amp;q=80`;
-}
-
-function proxyExternalArticleImages(source: string): string {
-    if (!/<img/i.test(source)) return source;
-
-    // Images and their attributes are read as a browser reads them, so that none is taken from
-    // an attribute value or a comment, and are written back so that it reads them the same.
-    const result: string[] = [];
-    let done = 0;
-    for (const token of tokenizeHtml(source)) {
-        if (token.type !== 'startTag' || token.name !== 'img') continue;
-        const attributes = readAttributes(source.slice(token.start, token.end)) ?? [];
-        // Of attributes with the same name, a browser keeps the first.
-        const src = attributes.find(({ name }) => name === 'src');
-        if (!src || !/^https:\/\//i.test(src.value)) continue;
-
-        const kept = attributes.flatMap((attribute) => {
-            if (attribute === src) return [{ name: 'src', value: proxiedImageSource(src.value) }];
-            return DROPPED_IMAGE_ATTRIBUTES.has(attribute.name) ? [] : [attribute];
-        });
-        // Readers contact only our same-origin, cached image optimizer. The
-        // contributor-controlled host never receives their IP or referrer.
-        result.push(
-            source.slice(done, token.start),
-            writeStartTag('img', [...kept, ...PROXIED_IMAGE_ATTRIBUTES]),
-        );
-        done = token.end;
-    }
-    result.push(source.slice(done));
-    return result.join('');
-}
 
 function plainText(value: string): string {
     return value
@@ -103,7 +39,10 @@ export function prepareArticleHtml(source: string): { html: string; headings: He
     const usedIds = new Set<string>();
     let index = 0;
 
-    const normalized = rewriteHeadings(proxyExternalArticleImages(source), (heading) => {
+    // Images stay as the backend wrote them: uploaded ones at their addresses on this site
+    // (`/article-media/<id>`), and only a description for any from another site. They used
+    // to go through the image optimizer, which serves only the logos and never showed them.
+    const normalized = rewriteHeadings(source, (heading) => {
         const level = Math.min(heading.level + 1, 6);
         const text = plainText(heading.content);
         const requestedId = heading.attributes.find(({ name }) => name === 'id')?.value || text;

@@ -18,32 +18,20 @@ describe('article content preparation', () => {
         ]);
     });
 
-    it('routes contributor images through the same-origin optimizer', () => {
-        const result = prepareArticleHtml(
-            '<p>Chart</p><img src="https://tracking.example/chart.png?reader=42&amp;size=2" srcset="https://tracking.example/chart@2x.png 2x" alt="Scores">',
-        );
+    it('leaves images as the backend wrote them, none through the image optimizer', () => {
+        // The optimizer serves only the logos, and articles' images never showed through it.
+        // Uploaded images come as `/article-media/<id>`, and an image from another site as its
+        // description; a presigned storage link (from a backend before 2.11) loads as it is.
+        const html =
+            '<p>Chart</p>' +
+            '<img src="/article-media/8e1327fe-5678-4abc-9abc-123456789012" alt="Chart" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+            '<img src="https://storage.example/article-images/a.png?X-Amz-Expires=7200&amp;X-Amz-Signature=abc" alt="Scores">' +
+            '<p>Diagram hosted elsewhere</p>';
 
-        expect(result.html).toContain(
-            'src="/_next/image?url=https%3A%2F%2Ftracking.example%2Fchart.png%3Freader%3D42%26size%3D2&amp;w=1600&amp;q=80"',
-        );
-        expect(result.html).toContain('loading="lazy"');
-        expect(result.html).toContain('decoding="async"');
-        expect(result.html).toContain('referrerpolicy="no-referrer"');
-        expect(result.html).not.toContain('src="https://tracking.example');
-        expect(result.html).not.toContain('srcset=');
-    });
+        const result = prepareArticleHtml(html);
 
-    it('normalizes a centralized absolute image URL to one local optimizer hop', () => {
-        const backendOptimized =
-            'https://platform.olimpiada-ai.ro/_next/image?url=https%3A%2F%2Fimages.example%2Fchart.png&amp;w=1600&amp;q=80';
-
-        const result = prepareArticleHtml(`<img src="${backendOptimized}" alt="Scores">`);
-
-        expect(result.html).toContain(
-            'src="/_next/image?url=https%3A%2F%2Fimages.example%2Fchart.png&amp;w=1600&amp;q=80"',
-        );
-        expect(result.html.match(/_next\/image/g)).toHaveLength(1);
-        expect(result.html).not.toContain('platform.olimpiada-ai.ro');
+        expect(result.html).toBe(html);
+        expect(result.html).not.toContain('/_next/image');
     });
 
     it('preserves safe authored image dimensions for public/editor preview fidelity', () => {
@@ -70,9 +58,7 @@ describe('article content preparation', () => {
         const images = document.querySelectorAll('img');
         expect(images).toHaveLength(1);
         expect(images[0].getAttribute('title')).toBe(markup);
-        expect(images[0].getAttribute('src')).toBe(
-            '/_next/image?url=https%3A%2F%2Fexample.org%2Fa.png&w=1600&q=80',
-        );
+        expect(images[0].getAttribute('src')).toBe('https://example.org/a.png');
         expect(document.querySelector('h3')?.getAttribute('title')).toBe(markup);
         expect(result.headings).toEqual([{ id: 'heading', level: 3, text: 'Heading' }]);
     });

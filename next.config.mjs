@@ -49,9 +49,8 @@ const nextConfig = {
         // The optimizer serves the two logos and nothing else: the header and footer show
         // them, and the backend's emails link `/_next/image?url=%2Flogo-dark.png&w=256&q=75`.
         // No remote host is allowed. It used to fetch from any `https` host, so anybody could
-        // have the server download and decode an image of their choosing. External images in
-        // articles are rewritten to the optimizer and are refused here, as they already were
-        // for their width and quality (`w=1600&q=80`).
+        // have the server download and decode an image of their choosing. Articles show their
+        // uploaded images through the site's own `/article-media/` route instead.
         localPatterns: [
             { pathname: '/logo.png', search: '' },
             { pathname: '/logo-dark.png', search: '' },
