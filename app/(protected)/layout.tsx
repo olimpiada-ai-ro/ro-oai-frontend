@@ -56,7 +56,6 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
 
     let contextValue: CompetitionData = {
         isAnyCompetitionOngoing: false,
-        competitionModeScope: null,
         isProfileConfirmed: false,
         participantName: null,
         avatar: null,
@@ -82,8 +81,8 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
         return renderProtectedContent({ ...data, authenticated: !!session });
     }
 
-    // A caller competition mode restricts is already kept to their round: nothing else
-    // is advertised to them while it runs.
+    // Competition mode keeps everyone to the configured rounds, so the usual running
+    // competition shortcuts are hidden while it is enabled.
     const liveCompetitions = data.isAnyCompetitionOngoing
         ? []
         : running.competitions.map((competition) => toLiveCompetition(competition, currentLocale));
@@ -105,9 +104,8 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
         }
     }
 
-    // Competition mode restricts the participants of its rounds (task Q-07), or everybody
-    // when an administrator chose so for an on-site stage: the flag is true only for a
-    // restricted caller, and the competitions page tells them why practice is closed.
+    // Competition mode closes practice for everyone, including visitors. The
+    // competitions page explains the restriction and lists the configured rounds.
     if (data.isAnyCompetitionOngoing) {
         if (isCompetitionRestrictedRoute(routePath)) {
             redirect(buildLocalePath('/competitions', currentLocale));

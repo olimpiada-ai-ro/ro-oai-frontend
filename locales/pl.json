@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Bierzesz udział w rundzie w trybie konkursowym",
+        "title": "Platforma działa w trybie konkursowym",
         "badge": "Na żywo",
-        "description": "Do końca rundy ćwiczenia są dla Ciebie zamknięte, ponieważ bierzesz udział w rundzie prowadzonej w trybie konkursowym. Po zakończeniu rundy wszystko znów będzie dostępne.",
-        "closedLabel": "Do tego czasu zamknięte dla Ciebie",
+        "description": "Tryb konkursowy jest aktywny. Ćwiczenia są zamknięte dla wszystkich, zalogowanych i niezalogowanych, do czasu wyłączenia trybu.",
+        "closedLabel": "Do tego czasu zamknięte",
         "closed": {
             "problems": "Zadania",
             "path": "Ścieżka ONIA",
@@ -1611,13 +1611,7 @@
             "editorials": "Omówienia",
             "articles": "Artykuły"
         },
-        "open": "Twoja runda i strona konkursów pozostają otwarte.",
-        "visitor": {
-            "title": "Platforma działa w trybie konkursowym",
-            "description": "Trwa runda w trybie konkursowym, a ćwiczenia są zamknięte do jej zakończenia. Po zakończeniu rundy wszystko znów będzie dostępne.",
-            "closedLabel": "Do tego czasu zamknięte",
-            "open": "Strona konkursów pozostaje otwarta."
-        }
+        "open": "Strona konkursów pozostaje otwarta."
     },
     "competitionSeries": {
         "eyebrow": "Seria konkursów",

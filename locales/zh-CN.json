@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "您正在参加一场竞赛模式下的比赛",
+        "title": "平台正处于竞赛模式",
         "badge": "进行中",
-        "description": "由于您正在参加一场以竞赛模式进行的比赛，在比赛结束前，练习功能对您关闭。比赛结束后，所有内容将重新开放。",
-        "closedLabel": "在此之前对您关闭",
+        "description": "竞赛模式已开启。无论是否登录，所有人的练习功能均已关闭，直到该模式被停用。",
+        "closedLabel": "在此之前关闭",
         "closed": {
             "problems": "题目",
             "path": "ONIA 学习路线",
@@ -1611,13 +1611,7 @@
             "editorials": "题解",
             "articles": "文章"
         },
-        "open": "您的比赛和竞赛页面仍然开放。",
-        "visitor": {
-            "title": "平台正处于竞赛模式",
-            "description": "一场比赛正以竞赛模式进行，练习功能在其结束前关闭。比赛结束后，所有内容将重新开放。",
-            "closedLabel": "在此之前关闭",
-            "open": "竞赛页面仍然开放。"
-        }
+        "open": "竞赛页面仍然开放。"
     },
     "competitionSeries": {
         "eyebrow": "竞赛系列",

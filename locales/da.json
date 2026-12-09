@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Du deltager i en runde i konkurrencetilstand",
+        "title": "Platformen er i konkurrencetilstand",
         "badge": "I gang",
-        "description": "Indtil runden slutter, er træning lukket for dig, fordi du deltager i en runde, der kører i konkurrencetilstand. Når runden er slut, er alt tilgængeligt igen.",
-        "closedLabel": "Lukket for dig indtil da",
+        "description": "Konkurrencetilstand er aktiv. Øvelse er lukket for alle, uanset om de er logget ind eller ej, indtil tilstanden deaktiveres.",
+        "closedLabel": "Lukket indtil da",
         "closed": {
             "problems": "Opgaver",
             "path": "ONIA-stien",
@@ -1611,13 +1611,7 @@
             "editorials": "Opgaveløsninger",
             "articles": "Artikler"
         },
-        "open": "Din runde og konkurrencesiden forbliver åbne.",
-        "visitor": {
-            "title": "Platformen er i konkurrencetilstand",
-            "description": "En runde kører i konkurrencetilstand, og træning er lukket, indtil den slutter. Når runden er slut, er alt tilgængeligt igen.",
-            "closedLabel": "Lukket indtil da",
-            "open": "Konkurrencesiden forbliver åben."
-        }
+        "open": "Konkurrencesiden forbliver åben."
     },
     "competitionSeries": {
         "eyebrow": "Konkurrenceserie",

@@ -2,22 +2,9 @@ import { cache } from 'react';
 
 import { fetchApi } from '@/lib/api';
 
-export type CompetitionModeScope = 'PARTICIPANTS' | 'EVERYONE';
-
 export type CurrentCompetitionState = {
-    /**
-     * Whether competition mode restricts this caller (task Q-07): the mode is on and they
-     * take part in one of its rounds. False for visitors and for everybody else, even
-     * while a round runs, unless an administrator applied the mode to everybody (the
-     * scope `EVERYONE`, kept for on-site stages).
-     */
+    /** Whether competition mode closes practice for everyone, including visitors. */
     isAnyCompetitionOngoing: boolean;
-    /**
-     * Why practice is closed for the caller, when it is: `PARTICIPANTS` when they take
-     * part in a round the mode is on for, `EVERYONE` when an administrator closed practice
-     * for everybody. Null when practice is open, or when an older backend does not say.
-     */
-    competitionModeScope: CompetitionModeScope | null;
     isProfileConfirmed: boolean;
     participantName: string | null;
     avatar: string | null;
@@ -32,7 +19,6 @@ export type CurrentCompetitionState = {
 /** Neutral state used when the backend cannot answer: no redirects, no competition mode. */
 export const UNAVAILABLE_COMPETITION_STATE: Readonly<CurrentCompetitionState> = Object.freeze({
     isAnyCompetitionOngoing: false,
-    competitionModeScope: null,
     isProfileConfirmed: true,
     participantName: null,
     avatar: null,
@@ -59,12 +45,6 @@ export async function loadCurrentCompetitionState(): Promise<CurrentCompetitionS
 
         return {
             isAnyCompetitionOngoing: Boolean(data.isAnyCompetitionOngoing),
-            competitionModeScope:
-                data.isAnyCompetitionOngoing &&
-                (data.competitionModeScope === 'PARTICIPANTS' ||
-                    data.competitionModeScope === 'EVERYONE')
-                    ? data.competitionModeScope
-                    : null,
             isProfileConfirmed: Boolean(data.isProfileConfirmed),
             participantName: data.participantName ?? null,
             avatar: data.avatar ?? null,

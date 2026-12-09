@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Estás en una ronda en modo competición",
+        "title": "La plataforma está en modo competición",
         "badge": "En curso",
-        "description": "Hasta que termine la ronda, la práctica está cerrada para ti, porque participas en una ronda que se desarrolla en modo competición. Cuando termine la ronda, todo volverá a estar disponible.",
-        "closedLabel": "Cerrado para ti hasta entonces",
+        "description": "El modo competición está activo. La práctica está cerrada para todo el mundo, haya iniciado sesión o no, hasta que se desactive el modo.",
+        "closedLabel": "Cerrado hasta entonces",
         "closed": {
             "problems": "Problemas",
             "path": "Ruta ONIA",
@@ -1611,13 +1611,7 @@
             "editorials": "Editoriales",
             "articles": "Artículos"
         },
-        "open": "Tu ronda y la página de competiciones siguen abiertas.",
-        "visitor": {
-            "title": "La plataforma está en modo competición",
-            "description": "Se está celebrando una ronda en modo competición y la práctica está cerrada hasta que termine. Cuando termine la ronda, todo volverá a estar disponible.",
-            "closedLabel": "Cerrado hasta entonces",
-            "open": "La página de competiciones sigue abierta."
-        }
+        "open": "La página de competiciones sigue abierta."
     },
     "competitionSeries": {
         "eyebrow": "Serie de competiciones",

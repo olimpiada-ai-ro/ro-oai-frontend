@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Sa osaled võistlusrežiimis toimuvas voorus",
+        "title": "Platvorm on võistlusrežiimis",
         "badge": "Käimas",
-        "description": "Kuni vooru lõpuni on harjutamine sinu jaoks suletud, sest osaled voorus, mis toimub võistlusrežiimis. Kui voor lõpeb, on kõik jälle saadaval.",
-        "closedLabel": "Sinu jaoks seni suletud",
+        "description": "Võistlusrežiim on aktiivne. Harjutamine on kõigile suletud, olenemata sisselogimisest, kuni režiim välja lülitatakse.",
+        "closedLabel": "Seni suletud",
         "closed": {
             "problems": "Ülesanded",
             "path": "ONIA rada",
@@ -1611,13 +1611,7 @@
             "editorials": "Lahenduskäigud",
             "articles": "Artiklid"
         },
-        "open": "Sinu voor ja võistluste leht jäävad avatuks.",
-        "visitor": {
-            "title": "Platvorm on võistlusrežiimis",
-            "description": "Käimas on võistlusrežiimis voor ja harjutamine on kuni selle lõpuni suletud. Kui voor lõpeb, on kõik jälle saadaval.",
-            "closedLabel": "Seni suletud",
-            "open": "Võistluste leht jääb avatuks."
-        }
+        "open": "Võistluste leht jääb avatuks."
     },
     "competitionSeries": {
         "eyebrow": "Võistlussari",

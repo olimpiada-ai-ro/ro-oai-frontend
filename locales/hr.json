@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Sudjelujete u rundi u natjecateljskom načinu rada",
+        "title": "Platforma je u natjecateljskom načinu rada",
         "badge": "U tijeku",
-        "description": "Do kraja runde vježbanje vam je zatvoreno jer sudjelujete u rundi koja se odvija u natjecateljskom načinu rada. Kada runda završi, sve će ponovno biti dostupno.",
-        "closedLabel": "Do tada vam je zatvoreno",
+        "description": "Natjecateljski način rada je aktivan. Vježbanje je zatvoreno za sve, prijavljene i neprijavljene, dok se način rada ne isključi.",
+        "closedLabel": "Do tada zatvoreno",
         "closed": {
             "problems": "Zadaci",
             "path": "ONIA put",
@@ -1611,13 +1611,7 @@
             "editorials": "Rješenja",
             "articles": "Članci"
         },
-        "open": "Vaša runda i stranica s natjecanjima ostaju otvorene.",
-        "visitor": {
-            "title": "Platforma je u natjecateljskom načinu rada",
-            "description": "U tijeku je runda u natjecateljskom načinu rada pa je vježbanje zatvoreno do njezina završetka. Kada runda završi, sve će ponovno biti dostupno.",
-            "closedLabel": "Do tada zatvoreno",
-            "open": "Stranica s natjecanjima ostaje otvorena."
-        }
+        "open": "Stranica s natjecanjima ostaje otvorena."
     },
     "competitionSeries": {
         "eyebrow": "Serija natjecanja",

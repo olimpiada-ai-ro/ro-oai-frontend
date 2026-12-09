@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "You are in a round in competition mode",
+        "title": "The platform is in competition mode",
         "badge": "Live",
-        "description": "Until the round ends, practice is closed for you, because you are taking part in a round that runs in competition mode. Once the round ends, everything is available again.",
-        "closedLabel": "Closed for you until then",
+        "description": "Competition mode is active. Practice is closed to everyone, signed in or not, until the mode is disabled.",
+        "closedLabel": "Closed while competition mode is active",
         "closed": {
             "problems": "Problems",
             "path": "ONIA Path",
@@ -1611,13 +1611,7 @@
             "editorials": "Editorials",
             "articles": "Articles"
         },
-        "open": "Your round and the competitions page stay open.",
-        "visitor": {
-            "title": "The platform is in competition mode",
-            "description": "A round is running in competition mode, and practice is closed until it ends. Once the round ends, everything is available again.",
-            "closedLabel": "Closed until then",
-            "open": "The competitions page stays open."
-        }
+        "open": "The competitions page stays open."
     },
     "competitionSeries": {
         "eyebrow": "Competition series",

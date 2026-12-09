@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Vous participez à une épreuve en mode compétition",
+        "title": "La plateforme est en mode compétition",
         "badge": "En direct",
-        "description": "Jusqu’à la fin de l’épreuve, l’entraînement vous est fermé, car vous participez à une épreuve qui se déroule en mode compétition. Une fois l’épreuve terminée, tout redevient disponible.",
-        "closedLabel": "Indisponibles pour vous jusque-là",
+        "description": "Le mode compétition est actif. L’entraînement est fermé à tout le monde, connecté ou non, jusqu’à la désactivation du mode.",
+        "closedLabel": "Indisponibles jusque-là",
         "closed": {
             "problems": "Problèmes",
             "path": "Parcours ONIA",
@@ -1611,13 +1611,7 @@
             "editorials": "Éditoriaux",
             "articles": "Articles"
         },
-        "open": "Votre épreuve et la page des compétitions restent accessibles.",
-        "visitor": {
-            "title": "La plateforme est en mode compétition",
-            "description": "Une épreuve se déroule en mode compétition et l’entraînement est fermé jusqu’à sa fin. Une fois l’épreuve terminée, tout redevient disponible.",
-            "closedLabel": "Indisponibles jusque-là",
-            "open": "La page des compétitions reste accessible."
-        }
+        "open": "La page des compétitions reste accessible."
     },
     "competitionSeries": {
         "eyebrow": "Série de compétitions",

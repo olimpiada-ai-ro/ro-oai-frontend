@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Osallistut kilpailutilassa käytävään kierrokseen",
+        "title": "Alusta on kilpailutilassa",
         "badge": "Käynnissä",
-        "description": "Harjoittelu on sinulta suljettu kierroksen loppuun asti, koska osallistut kilpailutilassa käytävään kierrokseen. Kun kierros päättyy, kaikki on taas käytettävissä.",
-        "closedLabel": "Suljettu sinulta siihen asti",
+        "description": "Kilpailutila on käytössä. Harjoittelu on suljettu kaikilta, olivatpa he kirjautuneet sisään tai eivät, kunnes tila poistetaan käytöstä.",
+        "closedLabel": "Suljettu siihen asti",
         "closed": {
             "problems": "Tehtävät",
             "path": "ONIA-polku",
@@ -1611,13 +1611,7 @@
             "editorials": "Ratkaisuselostukset",
             "articles": "Artikkelit"
         },
-        "open": "Kierroksesi ja kilpailusivu pysyvät avoinna.",
-        "visitor": {
-            "title": "Alusta on kilpailutilassa",
-            "description": "Kilpailutilassa on käynnissä kierros, ja harjoittelu on suljettu sen loppuun asti. Kun kierros päättyy, kaikki on taas käytettävissä.",
-            "closedLabel": "Suljettu siihen asti",
-            "open": "Kilpailusivu pysyy avoinna."
-        }
+        "open": "Kilpailusivu pysyy avoinna."
     },
     "competitionSeries": {
         "eyebrow": "Kilpailusarja",

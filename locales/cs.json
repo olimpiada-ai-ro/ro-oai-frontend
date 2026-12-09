@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Účastníte se kola v soutěžním režimu",
+        "title": "Platforma je v soutěžním režimu",
         "badge": "Probíhá",
-        "description": "Do konce kola je pro vás trénink uzavřen, protože se účastníte kola, které probíhá v soutěžním režimu. Po skončení kola bude vše opět k dispozici.",
-        "closedLabel": "Do té doby pro vás uzavřeno",
+        "description": "Soutěžní režim je aktivní. Procvičování je uzavřeno pro všechny, přihlášené i nepřihlášené, dokud nebude režim vypnut.",
+        "closedLabel": "Do té doby uzavřeno",
         "closed": {
             "problems": "Úlohy",
             "path": "Cesta ONIA",
@@ -1611,13 +1611,7 @@
             "editorials": "Editorialy",
             "articles": "Články"
         },
-        "open": "Vaše kolo a stránka soutěží zůstávají otevřené.",
-        "visitor": {
-            "title": "Platforma je v soutěžním režimu",
-            "description": "Probíhá kolo v soutěžním režimu a trénink je do jeho konce uzavřen. Po skončení kola bude vše opět k dispozici.",
-            "closedLabel": "Do té doby uzavřeno",
-            "open": "Stránka soutěží zůstává otevřená."
-        }
+        "open": "Stránka soutěží zůstává otevřená."
     },
     "competitionSeries": {
         "eyebrow": "Série soutěží",

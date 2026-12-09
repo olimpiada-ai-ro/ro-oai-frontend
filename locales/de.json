@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Du nimmst an einer Runde im Wettbewerbsmodus teil",
+        "title": "Die Plattform ist im Wettbewerbsmodus",
         "badge": "Läuft",
-        "description": "Bis zum Ende der Runde ist das Üben für dich gesperrt, weil du an einer Runde im Wettbewerbsmodus teilnimmst. Sobald die Runde endet, ist wieder alles verfügbar.",
-        "closedLabel": "Bis dahin für dich gesperrt",
+        "description": "Der Wettbewerbsmodus ist aktiv. Das Üben ist für alle gesperrt, ob angemeldet oder nicht, bis der Modus deaktiviert wird.",
+        "closedLabel": "Bis dahin gesperrt",
         "closed": {
             "problems": "Aufgaben",
             "path": "ONIA-Lernpfad",
@@ -1611,13 +1611,7 @@
             "editorials": "Editorials",
             "articles": "Artikel"
         },
-        "open": "Deine Runde und die Wettbewerbsseite bleiben geöffnet.",
-        "visitor": {
-            "title": "Die Plattform ist im Wettbewerbsmodus",
-            "description": "Gerade läuft eine Runde im Wettbewerbsmodus, und das Üben ist bis zu ihrem Ende gesperrt. Sobald die Runde endet, ist wieder alles verfügbar.",
-            "closedLabel": "Bis dahin gesperrt",
-            "open": "Die Wettbewerbsseite bleibt geöffnet."
-        }
+        "open": "Die Wettbewerbsseite bleibt geöffnet."
     },
     "competitionSeries": {
         "eyebrow": "Wettbewerbsserie",

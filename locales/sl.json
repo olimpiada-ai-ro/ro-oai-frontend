@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Sodelujete v krogu v tekmovalnem načinu",
+        "title": "Platforma je v tekmovalnem načinu",
         "badge": "V živo",
-        "description": "Do konca kroga je vadba za vas zaprta, ker sodelujete v krogu, ki poteka v tekmovalnem načinu. Ko se krog konča, je spet vse na voljo.",
-        "closedLabel": "Do takrat za vas zaprto",
+        "description": "Tekmovalni način je aktiven. Vaja je zaprta za vse, prijavljene in neprijavljene, dokler način ni izklopljen.",
+        "closedLabel": "Do takrat zaprto",
         "closed": {
             "problems": "Naloge",
             "path": "Pot ONIA",
@@ -1611,13 +1611,7 @@
             "editorials": "Rešitve nalog",
             "articles": "Članki"
         },
-        "open": "Vaš krog in stran s tekmovanji ostaneta odprta.",
-        "visitor": {
-            "title": "Platforma je v tekmovalnem načinu",
-            "description": "Krog poteka v tekmovalnem načinu, zato je vadba zaprta do njegovega konca. Ko se krog konča, je spet vse na voljo.",
-            "closedLabel": "Do takrat zaprto",
-            "open": "Stran s tekmovanji ostane odprta."
-        }
+        "open": "Stran s tekmovanji ostane odprta."
     },
     "competitionSeries": {
         "eyebrow": "Serija tekmovanj",
