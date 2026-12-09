@@ -29,13 +29,16 @@ import {
     consentManager,
     GoogleAnalyticsProvider,
     GoogleTagManagerProvider,
-    AnalyticsEvents,
     initWebVitalsTracking,
 } from '@/lib/analytics';
 import {
     containsArticleInvitationSecret,
     shouldSuppressInvitationAnalytics,
 } from '@/lib/monitoring/sensitive-data';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from '@/lib/types';
+import { whenTitleSettles } from '@/lib/analytics/page-title';
+import { takeAuthEvent } from '@/lib/analytics/auth-events';
+import { useCurrentUser } from '@/components/providers/current-user-provider';
 
 // ============================================================================
 // Types
@@ -43,6 +46,12 @@ import {
 
 interface AnalyticsProviderProps {
     children: React.ReactNode;
+}
+
+/** The locale a path is in: its first segment, or the default locale without one. */
+function getPathLocale(pathname: string): string {
+    const first = pathname.split('/').filter(Boolean)[0];
+    return SUPPORTED_LOCALES.includes(first as Locale) ? first : DEFAULT_LOCALE;
 }
 
 // ============================================================================
@@ -95,10 +104,13 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const { data: session, status: sessionStatus } = useSession();
+    const { user: currentUser } = useCurrentUser();
     const [initialized, setInitialized] = useState(false);
     const [consentGiven, setConsentGiven] = useState(false);
     const initializationAttempted = useRef(false);
     const lastTrackedPath = useRef<string | null>(null);
+    const lastTrackedUrl = useRef<string | null>(null);
+    const lastTrackedTitle = useRef<string | null>(null);
     const suppressAnalytics = shouldSuppressInvitationAnalytics(
         pathname,
         typeof window === 'undefined' ? undefined : window.location.href,
@@ -234,23 +246,33 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
                 functional: preferences.functional,
             });
 
-            // Update consent state
-            setConsentGiven(preferences.analytics);
+            if (!preferences.analytics) {
+                setConsentGiven(false);
+                return;
+            }
 
-            // If consent was just granted and we haven't initialized providers yet
-            if (preferences.analytics && !consentGiven && initialized) {
-                const config = getAnalyticsConfig();
-                initializeProviders(config).catch((error) => {
+            if (!initialized || consentGiven) {
+                setConsentGiven(true);
+                return;
+            }
+
+            // Consent was just granted: the providers are loaded now. Page views are held
+            // back until they are ready, otherwise the view of the page the visitor
+            // accepted on (the landing page, with its campaign parameters) would be sent
+            // to nobody and lost.
+            const config = getAnalyticsConfig();
+            initializeProviders(config)
+                .catch((error) => {
                     console.error(
                         '[Analytics] Failed to initialize providers after consent:',
                         error,
                     );
+                })
+                .finally(() => {
+                    initWebVitalsTracking();
+                    console.log('[Analytics] Web Vitals tracking initialized after consent');
+                    setConsentGiven(true);
                 });
-
-                // Initialize web vitals tracking
-                initWebVitalsTracking();
-                console.log('[Analytics] Web Vitals tracking initialized after consent');
-            }
         });
 
         return unsubscribe;
@@ -260,106 +282,61 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
     // Authentication Integration
     // ============================================================================
 
+    const sessionUserId = typeof session?.id === 'string' ? session.id : '';
+
+    // The user id is attached as soon as it is known; the tracker hands it to each
+    // provider when that provider is ready.
     useEffect(() => {
         if (suppressAnalytics) return;
 
-        // Track authenticated user properties
-        if (sessionStatus === 'authenticated' && session?.user) {
-            try {
-                // Get user ID from session (if available)
-                const userId = session.id || session.user.email || 'anonymous';
-
-                // Check if this is a new user (first time seeing this user ID)
-                const storageKey = 'mlcompete_seen_users';
-                const seenUsers =
-                    typeof localStorage !== 'undefined'
-                        ? JSON.parse(localStorage.getItem(storageKey) || '[]')
-                        : [];
-                const isNewUser = !seenUsers.includes(userId);
-
-                // Set user properties
-                analytics.setUserProperties({
-                    userId,
-                    isNewUser: isNewUser.toString(),
-                    // Don't send email directly for privacy
-                    // Use hashed or anonymized identifier
-                });
-
-                // Build base event properties for GTM
-                const baseEventProps = {
-                    timestamp: new Date().toISOString(),
-                    pagePath: typeof window !== 'undefined' ? window.location.pathname : '/',
-                    isAuthenticated: true,
-                    method: 'keycloak',
-                    provider: 'keycloak',
-                };
-
-                // Track sign-up event for new users
-                if (isNewUser) {
-                    // Track via analytics tracker
-                    analytics.trackEvent({
-                        name: AnalyticsEvents.SIGN_UP,
-                        properties: {
-                            method: 'keycloak',
-                            timestamp: new Date().toISOString(),
-                        },
-                    });
-
-                    // Push to GTM dataLayer
-                    if (typeof window !== 'undefined' && window.dataLayer) {
-                        window.dataLayer.push({
-                            event: AnalyticsEvents.SIGN_UP,
-                            category: 'authentication',
-                            ...baseEventProps,
-                        });
-                    }
-
-                    // Mark user as seen
-                    if (typeof localStorage !== 'undefined') {
-                        seenUsers.push(userId);
-                        localStorage.setItem(storageKey, JSON.stringify(seenUsers));
-                    }
-
-                    console.log('[Analytics] Sign-up tracked for new user');
-                } else {
-                    // Track login event for returning users
-                    analytics.trackEvent({
-                        name: AnalyticsEvents.LOGIN,
-                        properties: {
-                            method: 'keycloak',
-                            timestamp: new Date().toISOString(),
-                        },
-                    });
-
-                    // Push to GTM dataLayer
-                    if (typeof window !== 'undefined' && window.dataLayer) {
-                        window.dataLayer.push({
-                            event: AnalyticsEvents.LOGIN,
-                            category: 'authentication',
-                            ...baseEventProps,
-                        });
-                    }
-
-                    console.log('[Analytics] Login tracked for returning user');
-                }
-
-                console.log('[Analytics] User properties set');
-            } catch (error) {
-                console.error(
-                    '[Analytics] Failed to set user properties or track auth event:',
-                    error,
-                );
-            }
-        } else if (sessionStatus === 'unauthenticated') {
-            // Clear user properties on logout
-            try {
+        try {
+            if (sessionStatus === 'authenticated' && sessionUserId) {
+                // The account id only. An email address must never reach Google Analytics
+                // (its terms forbid personal data), and a shared placeholder would merge
+                // every such visitor into one user.
+                analytics.setUserProperties({ userId: sessionUserId });
+            } else if (sessionStatus === 'unauthenticated') {
                 analytics.clearUserProperties();
-                console.log('[Analytics] User properties cleared');
-            } catch (error) {
-                console.error('[Analytics] Failed to clear user properties:', error);
             }
+        } catch (error) {
+            console.error('[Analytics] Failed to set user properties:', error);
         }
-    }, [session, sessionStatus, suppressAnalytics]);
+    }, [sessionUserId, sessionStatus, suppressAnalytics]);
+
+    // Sign-up or login, once per browser session, and only when the providers can
+    // receive it (see takeAuthEvent for how the two are told apart).
+    const currentUserId = currentUser?.userId ?? '';
+    const currentUserJoinDate = currentUser?.joinDate ?? null;
+    useEffect(() => {
+        if (suppressAnalytics || !initialized || !consentGiven) return;
+        if (sessionStatus !== 'authenticated' || !sessionUserId) return;
+        // The profile says when the account was created; wait for it.
+        if (currentUserId !== sessionUserId) return;
+
+        try {
+            const eventName = takeAuthEvent(sessionUserId, currentUserJoinDate);
+            if (!eventName) return;
+
+            analytics.trackEvent({
+                name: eventName,
+                properties: {
+                    method: 'keycloak',
+                    timestamp: new Date().toISOString(),
+                },
+            });
+            console.log(`[Analytics] ${eventName} tracked`);
+        } catch (error) {
+            console.error('[Analytics] Failed to track the authentication event:', error);
+        }
+    }, [
+        sessionUserId,
+        sessionStatus,
+        currentUserId,
+        currentUserJoinDate,
+        initialized,
+        consentGiven,
+        suppressAnalytics,
+    ]);
 
     // ============================================================================
     // Page View Tracking
@@ -388,29 +365,38 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
 
         lastTrackedPath.current = url;
 
-        // Track page view
-        try {
-            // Get page title from document
-            const title = typeof document !== 'undefined' ? document.title : 'Unknown';
+        // The first view of a visit keeps the site the visitor came from. Later views are
+        // navigations inside the platform: `document.referrer` never changes in a
+        // single-page app, so the page before is reported instead.
+        const previousUrl = lastTrackedUrl.current;
+        lastTrackedUrl.current = new URL(url, window.location.origin).toString();
 
-            // Get referrer
-            const rawReferrer = typeof document !== 'undefined' ? document.referrer : undefined;
-            const referrer = containsArticleInvitationSecret(rawReferrer) ? undefined : rawReferrer;
+        // The page view is sent once the new page's <title> is in place, so that it is
+        // not filed under the previous page's title. Navigating on before that does not
+        // cancel it: every page that was opened is counted.
+        whenTitleSettles(lastTrackedTitle.current, () => {
+            try {
+                const title = document.title || 'MLCompete';
+                lastTrackedTitle.current = document.title;
 
-            // Get locale from pathname or session
-            const locale = pathname.startsWith('/ro') ? 'ro' : 'en';
+                const rawReferrer = previousUrl ?? document.referrer;
+                const referrer =
+                    !rawReferrer || containsArticleInvitationSecret(rawReferrer)
+                        ? undefined
+                        : rawReferrer;
 
-            analytics.trackPageView({
-                path: url,
-                title,
-                referrer,
-                locale,
-            });
+                analytics.trackPageView({
+                    path: url,
+                    title,
+                    referrer,
+                    locale: getPathLocale(pathname),
+                });
 
-            console.log('[Analytics] Page view tracked:', url);
-        } catch (error) {
-            console.error('[Analytics] Failed to track page view:', error);
-        }
+                console.log('[Analytics] Page view tracked:', url);
+            } catch (error) {
+                console.error('[Analytics] Failed to track page view:', error);
+            }
+        });
     }, [pathname, searchParams, initialized, consentGiven, suppressAnalytics]);
 
     // ============================================================================

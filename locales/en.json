@@ -541,7 +541,7 @@
         "subtitle": "Explore and solve machine learning challenges. Test your models and climb the leaderboard.",
         "ctaExplore": "Explore Problems",
         "oniaTitle": "Prepare for ONIA {season}",
-        "oniaSubtitle": "Real machine learning problems, scored automatically and explained in Romanian. Free, from your first model to the national team.",
+        "oniaSubtitle": "Real machine learning problems, scored automatically. Free for students everywhere and for professionals, from your first model to AI Olympiad level.",
         "ctaPractice": "Start practising",
         "entryPathsLabel": "Choose your path",
         "oniaStages": {
@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Control your privacy and data sharing preferences.",
         "publicProfile": "Public Profile",
         "publicProfileDesc": "Make your profile visible to other users",
+        "searchEngineIndexing": "Show in search engines",
+        "searchEngineIndexingDesc": "Let Google and other search engines list your public profile. After you turn it off, it can take a few weeks to disappear from their results.",
         "showInLeaderboard": "Show in Leaderboard",
         "showInLeaderboardDesc": "Display your ranking in public leaderboards",
         "shareSubmissionHistory": "Share Submission History",
@@ -946,7 +948,7 @@
         "publicEmail": "Public Email",
         "publicEmailDesc": "Make your email visible to other users",
         "publicName": "Public Name",
-        "publicNameDesc": "Make your first and last name visible to other users",
+        "publicNameDesc": "Show your first and last name on your profile. People can then find you by name, here and in search engines.",
         "practice": {
             "title": "Your practice rhythm",
             "description": "A weekly email summary, the recap after each round, and the streak you follow in the Today panel.",

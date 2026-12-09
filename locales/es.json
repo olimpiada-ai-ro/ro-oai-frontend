@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Controla tus preferencias de privacidad y compartición de datos.",
         "publicProfile": "Perfil público",
         "publicProfileDesc": "Hacer tu perfil visible para otros usuarios",
+        "searchEngineIndexing": "Mostrar en buscadores",
+        "searchEngineIndexingDesc": "Permite que Google y otros buscadores muestren tu perfil público. Tras desactivarlo, puede tardar unas semanas en desaparecer de los resultados.",
         "showInLeaderboard": "Mostrar en clasificación",
         "showInLeaderboardDesc": "Mostrar tu posición en las clasificaciones públicas",
         "shareSubmissionHistory": "Compartir historial de envíos",

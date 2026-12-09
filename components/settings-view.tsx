@@ -790,6 +790,8 @@ export function SettingsView() {
                 if (form.bio !== initial.bio) changedFields.push('bio');
                 if (form.countryCode !== initial.countryCode) changedFields.push('country');
                 if (form.isPublic !== initial.isPublic) changedFields.push('isPublic');
+                if (form.searchEngineIndexing !== initial.searchEngineIndexing)
+                    changedFields.push('searchEngineIndexing');
                 if (form.visibleInLeaderboards !== initial.visibleInLeaderboards)
                     changedFields.push('visibleInLeaderboards');
                 if (form.publicSubmissionHistory !== initial.publicSubmissionHistory)
@@ -1372,6 +1374,19 @@ export function SettingsView() {
                                     checked={!!form.isPublic}
                                     onCheckedChange={(checked) => updateForm({ isPublic: checked })}
                                 />
+                                {/* Shown once the server knows the setting: a switch that a
+                                    save would silently reset helps nobody. */}
+                                {typeof form.searchEngineIndexing === 'boolean' ? (
+                                    <PrivacyToggleRow
+                                        id="searchEngineIndexing"
+                                        label={t('searchEngineIndexing')}
+                                        description={t('searchEngineIndexingDesc')}
+                                        checked={form.searchEngineIndexing}
+                                        onCheckedChange={(checked) =>
+                                            updateForm({ searchEngineIndexing: checked })
+                                        }
+                                    />
+                                ) : null}
                                 <PrivacyToggleRow
                                     id="visibleInLeaderboards"
                                     label={t('showInLeaderboard')}

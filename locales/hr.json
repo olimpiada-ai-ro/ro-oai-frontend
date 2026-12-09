@@ -939,6 +939,8 @@
         "privacySettingsDesc": "Kontrolirajte svoju privatnost i postavke dijeljenja podataka.",
         "publicProfile": "Javni profil",
         "publicProfileDesc": "Učinite svoj profil vidljivim drugim korisnicima",
+        "searchEngineIndexing": "Prikaži u tražilicama",
+        "searchEngineIndexingDesc": "Dopustite da Google i druge tražilice prikazuju vaš javni profil. Nakon isključivanja može proći nekoliko tjedana dok ne nestane iz rezultata.",
         "showInLeaderboard": "Prikaži na ljestvici",
         "showInLeaderboardDesc": "Prikažite svoje rangiranje na javnim ljestvicama",
         "shareSubmissionHistory": "Dijeli povijest prijava",

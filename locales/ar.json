@@ -939,6 +939,8 @@
         "privacySettingsDesc": "التحكم في تفضيلات الخصوصية ومشاركة البيانات.",
         "publicProfile": "ملف شخصي عام",
         "publicProfileDesc": "جعل ملفك الشخصي مرئياً للمستخدمين الآخرين",
+        "searchEngineIndexing": "الظهور في محركات البحث",
+        "searchEngineIndexingDesc": "اسمح لـ Google ومحركات البحث الأخرى بإدراج ملفك الشخصي العام. بعد إيقاف هذا الخيار قد يستغرق اختفاؤه من النتائج بضعة أسابيع.",
         "showInLeaderboard": "الظهور في لوحة المتصدرين",
         "showInLeaderboardDesc": "عرض ترتيبك في لوحات المتصدرين العامة",
         "shareSubmissionHistory": "مشاركة سجل التقديمات",

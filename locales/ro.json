@@ -891,6 +891,8 @@
         "privacySettingsDesc": "Controlează confidențialitatea și preferințele de partajare a datelor.",
         "publicProfile": "Profil public",
         "publicProfileDesc": "Fă profilul tău vizibil pentru alți utilizatori",
+        "searchEngineIndexing": "Afișează în motoarele de căutare",
+        "searchEngineIndexingDesc": "Permite ca Google și alte motoare de căutare să îți listeze profilul public. După ce dezactivezi opțiunea, poate dura câteva săptămâni până dispare din rezultate.",
         "showInLeaderboard": "Afișează în clasament",
         "showInLeaderboardDesc": "Afișează clasarea ta în clasamentele publice",
         "shareSubmissionHistory": "Partajează istoricul soluțiilor",
@@ -898,7 +900,7 @@
         "publicEmail": "Email public",
         "publicEmailDesc": "Fă email-ul tău vizibil pentru alți utilizatori",
         "publicName": "Nume public",
-        "publicNameDesc": "Fă prenumele și numele de familie vizibile pentru alți utilizatori",
+        "publicNameDesc": "Afișează prenumele și numele pe profilul tău. Astfel poți fi găsit după nume, aici și în motoarele de căutare.",
         "practice": {
             "title": "Ritmul tău de exersare",
             "description": "Un rezumat pe email o dată pe săptămână, rezumatul de după fiecare rundă și seria pe care o urmărești în panoul Astăzi.",

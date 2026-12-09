@@ -16,10 +16,12 @@ import {
     generateGenericOgImageUrl,
     generateCountryOgImageUrl,
     generateCompetitionOgImageUrl,
+    generateInstitutionOgImageUrl,
     getFallbackOgImageUrl,
     SEO_LIMITS,
 } from './config';
-import { getMessages } from '@/lib/i18n-server';
+import { getInstitutionById } from '@/lib/api';
+import { getMessages, getServerLocale } from '@/lib/i18n-server';
 import { getCanonicalUrl } from './canonical';
 import { toProfileSlug } from '@/lib/profile-utils';
 import { getProblemAuthorNames } from '@/lib/problem-authors';
@@ -387,6 +389,8 @@ export async function generateProfileMetadata(
     locale: string,
     options?: {
         countryCode?: string | null;
+        /** The owner's setting for search engines (see `withoutIndexing`). */
+        searchEngineIndexing?: boolean | null;
     },
 ): Promise<PageMetadata> {
     const leaderboardPlaced = profile.leaderboardPlaced ?? profile.rank > 0;
@@ -469,26 +473,42 @@ export async function generateProfileMetadata(
             canonicalUrl: getCanonicalUrl(`/profile/${toProfileSlug(profile.username)}`, locale),
         };
 
-        return generateMetadata(config);
+        return withoutIndexing(generateMetadata(config));
     } catch (error) {
         console.error('[SEO] Failed to generate profile metadata:', error);
         const profileLabel = locale === 'ro' ? 'Profil' : 'Profile';
-        return generateMetadata({
-            title: `${profile.username} - ${profileLabel} - MLCompete`,
-            description:
-                locale === 'ro'
-                    ? `Profilul public al utilizatorului ${profile.username} pe platforma MLCompete.`
-                    : `${profile.username}'s public profile on MLCompete.`,
-            keywords: [profile.username, 'ML profile', 'machine learning'],
-            image: profileOgImage(),
-            type: 'profile',
-            locale,
-            alternateLocales: SUPPORTED_LOCALES.filter(
-                (supportedLocale) => supportedLocale !== locale,
-            ),
-            canonicalUrl: getCanonicalUrl(`/profile/${toProfileSlug(profile.username)}`, locale),
-        });
+        return withoutIndexing(
+            generateMetadata({
+                title: `${profile.username} - ${profileLabel} - MLCompete`,
+                description:
+                    locale === 'ro'
+                        ? `Profilul public al utilizatorului ${profile.username} pe platforma MLCompete.`
+                        : `${profile.username}'s public profile on MLCompete.`,
+                keywords: [profile.username, 'ML profile', 'machine learning'],
+                image: profileOgImage(),
+                type: 'profile',
+                locale,
+                alternateLocales: SUPPORTED_LOCALES.filter(
+                    (supportedLocale) => supportedLocale !== locale,
+                ),
+                canonicalUrl: getCanonicalUrl(
+                    `/profile/${toProfileSlug(profile.username)}`,
+                    locale,
+                ),
+            }),
+        );
     }
+}
+
+/**
+ * This published version keeps every profile out of search results; its links stay
+ * followable so leaderboards remain crawlable. Whether the live site lets search engines
+ * list a profile is decided by the search-engine layer it runs, from the owner's
+ * `searchEngineIndexing` setting. That layer is not part of this repository (see the
+ * README).
+ */
+function withoutIndexing(metadata: PageMetadata): PageMetadata {
+    return { ...metadata, robots: { index: false, follow: true } };
 }
 
 // ============================================================================
@@ -1739,5 +1759,82 @@ export async function generateCompetitionMetadata(
                 locale,
             }),
         );
+    }
+}
+
+// ============================================================================
+// Institution Page Metadata
+// ============================================================================
+
+/**
+ * Metadata for the page of a school.
+ *
+ * @param id the school's id, as it stands in the address
+ * @param locale the locale of the address
+ */
+export async function generateInstitutionMetadata(
+    id: string,
+    locale: string,
+): Promise<PageMetadata> {
+    const messages = await getMessages(await getServerLocale());
+    const institutionId = Number(id);
+    const fallbackTitle = messages.institutions?.title || 'Institutions';
+
+    if (!Number.isInteger(institutionId) || institutionId <= 0) {
+        return generateMetadata({
+            title: `${fallbackTitle} - MLCompete`,
+            description: messages.institutions?.description || 'Browse educational institutions.',
+            image: getFallbackOgImageUrl(),
+            type: 'website',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((candidate) => candidate !== locale),
+            canonicalUrl: getCanonicalUrl(`/institutions/${id}`, locale),
+            noindex: true,
+            nofollow: true,
+        });
+    }
+
+    try {
+        const institution = await getInstitutionById(institutionId);
+        const countryName = institution.country
+            ? getCountryDisplayName(institution.country, locale)
+            : '';
+        const location =
+            institution.country?.code === 'RO'
+                ? [institution.county?.name, countryName].filter(Boolean).join(', ')
+                : countryName;
+        const description =
+            institution.description ||
+            `${messages.institutions?.description || fallbackTitle}. ${location}.`;
+
+        return generateMetadata({
+            title: `${institution.name} - MLCompete`,
+            description,
+            keywords: [
+                institution.name,
+                countryName,
+                'educational institution',
+                'MLCompete',
+            ].filter(Boolean),
+            image: generateInstitutionOgImageUrl(institution.name, {
+                countryCode: institution.country?.code,
+                location,
+            }),
+            type: 'website',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((candidate) => candidate !== locale),
+            canonicalUrl: getCanonicalUrl(`/institutions/${institutionId}`, locale),
+        });
+    } catch {
+        return generateMetadata({
+            title: `${fallbackTitle} - MLCompete`,
+            description: messages.institutions?.description || 'Browse educational institutions.',
+            image: getFallbackOgImageUrl(),
+            type: 'website',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((candidate) => candidate !== locale),
+            canonicalUrl: getCanonicalUrl(`/institutions/${institutionId}`, locale),
+            noindex: true,
+        });
     }
 }

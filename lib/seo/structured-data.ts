@@ -880,3 +880,13 @@ export function serializeStructuredData(data: object): string {
     // preserving valid JSON after parsing.
     return JSON.stringify(sanitized).replace(/</g, '\\u003c');
 }
+
+/**
+ * Structured data for a profile page: the person it is about.
+ */
+export function generateProfilePageSchema(
+    profile: UserProfile,
+    locale: string = 'en',
+): PersonSchema {
+    return generatePersonSchema(profile, locale);
+}
