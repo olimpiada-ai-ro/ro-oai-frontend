@@ -46,12 +46,15 @@ const nextConfig = {
         imageSizes: [32, 48, 64, 96, 128, 256, 384],
         // Minimize layout shift with proper sizing
         minimumCacheTTL: 14400,
-        // Allow external image domains if needed
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: '**',
-            },
+        // The optimizer serves the two logos and nothing else: the header and footer show
+        // them, and the backend's emails link `/_next/image?url=%2Flogo-dark.png&w=256&q=75`.
+        // No remote host is allowed. It used to fetch from any `https` host, so anybody could
+        // have the server download and decode an image of their choosing. External images in
+        // articles are rewritten to the optimizer and are refused here, as they already were
+        // for their width and quality (`w=1600&q=80`).
+        localPatterns: [
+            { pathname: '/logo.png', search: '' },
+            { pathname: '/logo-dark.png', search: '' },
         ],
     },
     output: 'standalone',
