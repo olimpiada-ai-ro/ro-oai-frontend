@@ -19,24 +19,53 @@ type RichHtmlProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'dangerously
     onFormatted?: () => void;
 };
 
-/** A loaded library at once; one still loading by suspending until it has loaded. */
-function read<T>(promise: TrackedPromise<T>): T {
-    return promise.status === 'fulfilled' ? (promise.value as T) : use(promise as Promise<T>);
+type LatexRenderer = Awaited<ReturnType<typeof loadLatexRenderer>>;
+type CodeRenderer = Awaited<ReturnType<typeof loadCodeRenderer>>;
+
+/** The promise as React's types for `use` take it; React still reads its `status` and `value`. */
+function usable<T>(promise: TrackedPromise<T>): Promise<T> {
+    return promise;
 }
 
-function FormattedHtml({
+/**
+ * Waits for the libraries, then formats with them.
+ *
+ * Read directly once both have loaded; otherwise waited for with `use`, each one, always in the
+ * same order, since React tells what a render waits for by the order of those calls. This
+ * component has no hooks: a render retried after waiting sets up hooks only inside `use`, so a
+ * hook here could follow none. The old version skipped `use` for a library that had loaded,
+ * and React 19.3 (Next.js 16.5) failed the retried render of every article, five times
+ * ("Update hook called on initial render"). Not calling `use` once both are there keeps the
+ * render synchronous, as tests in a synchronous `act` expect.
+ */
+function FormattedHtml(props: RichHtmlProps) {
+    // Both libraries start loading before either is waited for.
+    const latexRenderer = loadLatexRenderer();
+    const codeRenderer = props.codeLabels ? loadCodeRenderer() : null;
+    const loaded =
+        latexRenderer.status === 'fulfilled' &&
+        (codeRenderer === null || codeRenderer.status === 'fulfilled');
+    const renderLatex = loaded ? (latexRenderer.value ?? null) : use(usable(latexRenderer));
+    const renderCodeBlocks =
+        codeRenderer === null
+            ? null
+            : loaded
+              ? (codeRenderer.value ?? null)
+              : use(usable(codeRenderer));
+
+    return <Formatted {...props} renderLatex={renderLatex} renderCodeBlocks={renderCodeBlocks} />;
+}
+
+function Formatted({
     html,
     formulaTooltip,
     codeLabels,
     as: Tag = 'div',
     onFormatted,
+    renderLatex,
+    renderCodeBlocks,
     ...rest
-}: RichHtmlProps) {
-    // Both libraries start loading before either is waited for.
-    const latexRenderer = loadLatexRenderer();
-    const codeRenderer = codeLabels ? loadCodeRenderer() : null;
-    const renderLatex = read(latexRenderer);
-    const renderCodeBlocks = codeRenderer ? read(codeRenderer) : null;
+}: RichHtmlProps & { renderLatex: LatexRenderer; renderCodeBlocks: CodeRenderer }) {
     const copy = codeLabels?.copy;
     const copied = codeLabels?.copied;
 
