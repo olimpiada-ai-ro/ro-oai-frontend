@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Stai partecipando a una prova in modalità competizione",
+        "title": "La piattaforma è in modalità competizione",
         "badge": "In corso",
-        "description": "Fino alla fine della prova l’allenamento è chiuso per te, perché stai partecipando a una prova che si svolge in modalità competizione. Al termine della prova tutto torna disponibile.",
-        "closedLabel": "Chiuso per te fino ad allora",
+        "description": "La modalità competizione è attiva. La pratica è chiusa a tutti, con o senza accesso, fino alla disattivazione della modalità.",
+        "closedLabel": "Chiuso fino ad allora",
         "closed": {
             "problems": "Problemi",
             "path": "Percorso ONIA",
@@ -1611,13 +1611,7 @@
             "editorials": "Editoriali",
             "articles": "Articoli"
         },
-        "open": "La tua prova e la pagina delle competizioni restano aperte.",
-        "visitor": {
-            "title": "La piattaforma è in modalità competizione",
-            "description": "È in corso una prova in modalità competizione e l’allenamento è chiuso fino alla sua conclusione. Al termine della prova tutto torna disponibile.",
-            "closedLabel": "Chiuso fino ad allora",
-            "open": "La pagina delle competizioni resta aperta."
-        }
+        "open": "La pagina delle competizioni resta aperta."
     },
     "competitionSeries": {
         "eyebrow": "Serie di competizioni",

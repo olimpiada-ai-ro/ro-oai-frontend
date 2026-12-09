@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Ste v kole, ktoré prebieha v súťažnom režime",
+        "title": "Platforma je v súťažnom režime",
         "badge": "Prebieha",
-        "description": "Do konca kola máte precvičovanie uzavreté, pretože sa zúčastňujete kola, ktoré prebieha v súťažnom režime. Po skončení kola bude všetko opäť dostupné.",
-        "closedLabel": "Dovtedy pre vás uzavreté",
+        "description": "Súťažný režim je aktívny. Precvičovanie je uzavreté pre všetkých, prihlásených aj neprihlásených, kým sa režim nevypne.",
+        "closedLabel": "Dovtedy uzavreté",
         "closed": {
             "problems": "Úlohy",
             "path": "Cesta ONIA",
@@ -1611,13 +1611,7 @@
             "editorials": "Riešenia úloh",
             "articles": "Články"
         },
-        "open": "Vaše kolo a stránka súťaží zostávajú otvorené.",
-        "visitor": {
-            "title": "Platforma je v súťažnom režime",
-            "description": "Prebieha kolo v súťažnom režime a precvičovanie je až do jeho skončenia uzavreté. Po skončení kola bude všetko opäť dostupné.",
-            "closedLabel": "Dovtedy uzavreté",
-            "open": "Stránka súťaží zostáva otvorená."
-        }
+        "open": "Stránka súťaží zostáva otvorená."
     },
     "competitionSeries": {
         "eyebrow": "Séria súťaží",

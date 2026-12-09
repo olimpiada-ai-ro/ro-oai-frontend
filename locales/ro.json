@@ -1552,10 +1552,10 @@
         }
     },
     "competitionMode": {
-        "title": "Ești într-o rundă în mod competiție",
+        "title": "Platforma este în mod competiție",
         "badge": "În desfășurare",
-        "description": "Până la sfârșitul rundei, exersarea este închisă pentru tine, pentru că participi la o rundă care se desfășoară în mod competiție. După ce runda se încheie, totul redevine disponibil.",
-        "closedLabel": "Închise pentru tine până atunci",
+        "description": "Modul competiție este activ. Antrenamentul este închis pentru toată lumea, autentificat sau nu, până la dezactivarea modului.",
+        "closedLabel": "Închise cât timp modul este activ",
         "closed": {
             "problems": "Probleme",
             "path": "Drumul ONIA",
@@ -1563,13 +1563,7 @@
             "editorials": "Editoriale",
             "articles": "Articole"
         },
-        "open": "Runda ta și pagina de competiții rămân deschise.",
-        "visitor": {
-            "title": "Platforma este în mod competiție",
-            "description": "Se desfășoară o rundă în mod competiție, iar până la sfârșitul ei exersarea este închisă. După ce runda se încheie, totul redevine disponibil.",
-            "closedLabel": "Închise până atunci",
-            "open": "Pagina de competiții rămâne deschisă."
-        }
+        "open": "Pagina de competiții rămâne deschisă."
     },
     "competitionSeries": {
         "eyebrow": "Serie de competiții",

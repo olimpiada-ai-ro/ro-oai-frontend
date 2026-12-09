@@ -204,7 +204,7 @@ describe('the theory trainer’s home (T-17)', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Începe o simulare' }));
 
         const section = screen.getByRole('region', { name: 'Simulare de teorie' });
-        // Competition mode closes practice only for a round's participants (task Q-07).
+        // Competition mode closes practice for everyone.
         expect(await within(section).findByRole('alert')).toHaveTextContent(
             'Antrenorul de teorie este închis până la sfârșitul rundei care se desfășoară în mod competiție. Revine după ce runda se încheie.',
         );

@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Je zit in een ronde in competitiemodus",
+        "title": "Het platform staat in competitiemodus",
         "badge": "Lopend",
-        "description": "Tot het einde van de ronde is oefenen voor jou gesloten, omdat je deelneemt aan een ronde in competitiemodus. Zodra de ronde voorbij is, is alles weer beschikbaar.",
-        "closedLabel": "Tot dan voor jou gesloten",
+        "description": "De wedstrijdmodus is actief. Oefenen is voor iedereen gesloten, ingelogd of niet, totdat de modus wordt uitgeschakeld.",
+        "closedLabel": "Tot dan gesloten",
         "closed": {
             "problems": "Problemen",
             "path": "ONIA-pad",
@@ -1611,13 +1611,7 @@
             "editorials": "Uitwerkingen",
             "articles": "Artikelen"
         },
-        "open": "Je ronde en de competitiepagina blijven open.",
-        "visitor": {
-            "title": "Het platform staat in competitiemodus",
-            "description": "Er loopt een ronde in competitiemodus en oefenen is gesloten totdat die afloopt. Zodra de ronde voorbij is, is alles weer beschikbaar.",
-            "closedLabel": "Tot dan gesloten",
-            "open": "De competitiepagina blijft open."
-        }
+        "open": "De competitiepagina blijft open."
     },
     "competitionSeries": {
         "eyebrow": "Competitiereeks",

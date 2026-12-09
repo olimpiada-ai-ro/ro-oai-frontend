@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Jūs piedalāties kārtā sacensību režīmā",
+        "title": "Platforma darbojas sacensību režīmā",
         "badge": "Notiek",
-        "description": "Līdz kārtas beigām treniņš jums ir slēgts, jo jūs piedalāties kārtā, kas notiek sacensību režīmā. Kad kārta beigsies, viss atkal būs pieejams.",
-        "closedLabel": "Līdz tam jums nav pieejams",
+        "description": "Sacensību režīms ir ieslēgts. Vingrināšanās ir slēgta visiem neatkarīgi no pieteikšanās, līdz režīms tiek izslēgts.",
+        "closedLabel": "Līdz tam nav pieejams",
         "closed": {
             "problems": "Uzdevumi",
             "path": "ONIA ceļš",
@@ -1611,13 +1611,7 @@
             "editorials": "Uzdevumu risinājumi",
             "articles": "Raksti"
         },
-        "open": "Jūsu kārta un sacensību lapa paliek atvērtas.",
-        "visitor": {
-            "title": "Platforma darbojas sacensību režīmā",
-            "description": "Notiek kārta sacensību režīmā, un treniņš ir slēgts līdz tās beigām. Kad kārta beigsies, viss atkal būs pieejams.",
-            "closedLabel": "Līdz tam nav pieejams",
-            "open": "Sacensību lapa paliek atvērta."
-        }
+        "open": "Sacensību lapa paliek atvērta."
     },
     "competitionSeries": {
         "eyebrow": "Sacensību sērija",

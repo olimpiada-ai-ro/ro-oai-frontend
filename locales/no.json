@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Du er med i en runde i konkurransemodus",
+        "title": "Plattformen er i konkurransemodus",
         "badge": "Pågår",
-        "description": "Frem til runden er over er øvingen stengt for deg, fordi du deltar i en runde som går i konkurransemodus. Når runden er over, er alt tilgjengelig igjen.",
-        "closedLabel": "Stengt for deg frem til da",
+        "description": "Konkurransemodus er aktiv. Øving er stengt for alle, enten de er logget inn eller ikke, til modusen deaktiveres.",
+        "closedLabel": "Stengt frem til da",
         "closed": {
             "problems": "Oppgaver",
             "path": "ONIA-stien",
@@ -1611,13 +1611,7 @@
             "editorials": "Oppgaveløsninger",
             "articles": "Artikler"
         },
-        "open": "Runden din og konkurransesiden forblir åpne.",
-        "visitor": {
-            "title": "Plattformen er i konkurransemodus",
-            "description": "En runde pågår i konkurransemodus, og øvingen er stengt til den er over. Når runden er over, er alt tilgjengelig igjen.",
-            "closedLabel": "Stengt frem til da",
-            "open": "Konkurransesiden forblir åpen."
-        }
+        "open": "Konkurransesiden forblir åpen."
     },
     "competitionSeries": {
         "eyebrow": "Konkurranseserie",

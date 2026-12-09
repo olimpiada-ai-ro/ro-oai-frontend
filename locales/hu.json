@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Ön egy versenymódban zajló fordulóban vesz részt",
+        "title": "A platform versenymódban van",
         "badge": "Élő",
-        "description": "A forduló végéig a gyakorlás le van zárva az Ön számára, mert versenymódban zajló fordulón vesz részt. A forduló vége után ismét minden elérhető lesz.",
-        "closedLabel": "Addig az Ön számára zárva",
+        "description": "A versenymód aktív. A gyakorlás mindenki számára zárva van, bejelentkezéstől függetlenül, amíg a módot ki nem kapcsolják.",
+        "closedLabel": "Addig zárva",
         "closed": {
             "problems": "Feladatok",
             "path": "ONIA-útvonal",
@@ -1611,13 +1611,7 @@
             "editorials": "Feladatmegoldások",
             "articles": "Cikkek"
         },
-        "open": "Az Ön fordulója és a versenyek oldala továbbra is elérhető.",
-        "visitor": {
-            "title": "A platform versenymódban van",
-            "description": "Egy forduló versenymódban zajlik, ezért a gyakorlás a végéig le van zárva. A forduló vége után ismét minden elérhető lesz.",
-            "closedLabel": "Addig zárva",
-            "open": "A versenyek oldala továbbra is elérhető."
-        }
+        "open": "A versenyek oldala továbbra is elérhető."
     },
     "competitionSeries": {
         "eyebrow": "Versenysorozat",

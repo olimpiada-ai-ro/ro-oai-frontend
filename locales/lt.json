@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Dalyvaujate ture, vykstančiame varžybų režimu",
+        "title": "Platforma veikia varžybų režimu",
         "badge": "Vyksta",
-        "description": "Kol turas nesibaigė, praktika jums uždaryta, nes dalyvaujate ture, vykstančiame varžybų režimu. Turui pasibaigus, viskas vėl bus pasiekiama.",
-        "closedLabel": "Iki tol jums uždaryta",
+        "description": "Varžybų režimas įjungtas. Praktika uždaryta visiems, prisijungusiems ir neprisijungusiems, kol režimas bus išjungtas.",
+        "closedLabel": "Iki tol uždaryta",
         "closed": {
             "problems": "Užduotys",
             "path": "ONIA kelias",
@@ -1611,13 +1611,7 @@
             "editorials": "Redakciniai straipsniai",
             "articles": "Straipsniai"
         },
-        "open": "Jūsų turas ir varžybų puslapis lieka atviri.",
-        "visitor": {
-            "title": "Platforma veikia varžybų režimu",
-            "description": "Vyksta turas varžybų režimu, todėl praktika uždaryta, kol jis pasibaigs. Turui pasibaigus, viskas vėl bus pasiekiama.",
-            "closedLabel": "Iki tol uždaryta",
-            "open": "Varžybų puslapis lieka atviras."
-        }
+        "open": "Varžybų puslapis lieka atviras."
     },
     "competitionSeries": {
         "eyebrow": "Varžybų serija",

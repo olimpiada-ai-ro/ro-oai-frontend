@@ -1600,10 +1600,10 @@
         }
     },
     "competitionMode": {
-        "title": "Du deltar i en omgång i tävlingsläge",
+        "title": "Plattformen är i tävlingsläge",
         "badge": "Pågår",
-        "description": "Fram till att omgången är slut är övningsdelen stängd för dig, eftersom du deltar i en omgång som körs i tävlingsläge. När omgången är slut blir allt tillgängligt igen.",
-        "closedLabel": "Stängt för dig fram till dess",
+        "description": "Tävlingsläget är aktivt. Övning är stängd för alla, inloggade eller inte, tills läget inaktiveras.",
+        "closedLabel": "Stängt fram till dess",
         "closed": {
             "problems": "Problem",
             "path": "ONIA-vägen",
@@ -1611,13 +1611,7 @@
             "editorials": "Problemlösningar",
             "articles": "Artiklar"
         },
-        "open": "Din omgång och tävlingssidan förblir öppna.",
-        "visitor": {
-            "title": "Plattformen är i tävlingsläge",
-            "description": "En omgång pågår i tävlingsläge, och övningsdelen är stängd tills den är slut. När omgången är slut blir allt tillgängligt igen.",
-            "closedLabel": "Stängt fram till dess",
-            "open": "Tävlingssidan förblir öppen."
-        }
+        "open": "Tävlingssidan förblir öppen."
     },
     "competitionSeries": {
         "eyebrow": "Tävlingsserie",
