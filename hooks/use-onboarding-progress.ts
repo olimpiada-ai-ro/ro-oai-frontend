@@ -19,11 +19,7 @@ export interface OnboardingProgress {
  * Step keys that can be updated
  */
 export type OnboardingStepKey =
-    | 'downloadComplete'
-    | 'installComplete'
-    | 'connectComplete'
-    | 'scanComplete'
-    | 'consentComplete';
+    'downloadComplete' | 'installComplete' | 'connectComplete' | 'scanComplete' | 'consentComplete';
 
 /**
  * Storage format for onboarding data

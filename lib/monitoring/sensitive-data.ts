@@ -95,8 +95,52 @@ export function scrubSensitiveValues<T>(value: T): T {
     return scrub(value) as T;
 }
 
+/**
+ * Headers that carry credentials: `cookie`, `set-cookie`, Next.js's `x-middleware-set-cookie`,
+ * `authorization`, `proxy-authorization`. Sentry copies the headers and cookies of the request
+ * being served onto every error and transaction, `sendDefaultPii: false` notwithstanding (Sentry
+ * 10), so a signed-in user's session cookie would reach it. Seen on 9 Dec 2026 (backlog 2.12).
+ */
+const CREDENTIAL_HEADER = /cookie|authorization/i;
+/** The same headers as span attributes, where Sentry also keeps each cookie on its own. */
+const CREDENTIAL_HEADER_ATTRIBUTE =
+    /^http\.(?:request|response)\.header\.[\w-]*(?:cookie|authorization)(?:\.|$)/i;
+
+type TelemetryData = Record<string, unknown>;
+type EventWithRequest = {
+    request?: { cookies?: unknown; headers?: TelemetryData };
+    contexts?: { trace?: { data?: TelemetryData } };
+    spans?: Array<{ data?: TelemetryData }>;
+};
+
+function dropCredentialAttributes(data: TelemetryData | undefined): void {
+    if (!data) return;
+    for (const key of Object.keys(data)) {
+        if (CREDENTIAL_HEADER_ATTRIBUTE.test(key)) delete data[key];
+    }
+}
+
+function dropRequestCredentials(event: EventWithRequest): void {
+    const request = event.request;
+    if (request) {
+        delete request.cookies;
+        for (const name of Object.keys(request.headers ?? {})) {
+            if (CREDENTIAL_HEADER.test(name)) delete request.headers?.[name];
+        }
+    }
+    dropCredentialAttributes(event.contexts?.trace?.data);
+    event.spans?.forEach((span) => dropCredentialAttributes(span.data));
+}
+
+/**
+ * For `beforeSend` and `beforeSendTransaction`: drops an event whose request holds an invitation
+ * secret; otherwise returns a copy without invitation URLs, cookies and credential headers.
+ */
 export function scrubOrDropSensitiveEvent<T extends { request?: { url?: string } }>(
     event: T,
 ): T | null {
-    return containsArticleInvitationSecret(event.request?.url) ? null : scrubSensitiveValues(event);
+    if (containsArticleInvitationSecret(event.request?.url)) return null;
+    const scrubbed = scrubSensitiveValues(event);
+    dropRequestCredentials(scrubbed as EventWithRequest);
+    return scrubbed;
 }

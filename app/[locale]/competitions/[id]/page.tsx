@@ -31,6 +31,7 @@ import {
     type CompetitionOrganizerDataConsent,
 } from '@/lib/competition-hosting';
 import { withMessages } from '@/lib/page-messages';
+import { isValidCompetitionId } from '@/lib/competition-route-id';
 
 const PageTransition = dynamic(
     () => import('@/components/page-transition').then((mod) => ({ default: mod.PageTransition })),
@@ -47,9 +48,11 @@ export async function generateMetadata({
 }: {
     params: Promise<{ id: string }>;
 }): Promise<Metadata> {
+    const id = (await paramsPromise).id;
+    if (!isValidCompetitionId(id)) notFound();
+
     const locale = await getServerLocale();
     const t = await getTranslations({ locale, namespace: 'competitions.list' });
-    const id = (await paramsPromise).id;
     const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/competitions/${encodeURIComponent(id)}`;
 
     try {
@@ -108,6 +111,8 @@ export async function generateMetadata({
 
 async function CompetitionDetailsPage({ params }: PageProps) {
     const { id } = await params;
+    if (!isValidCompetitionId(id)) notFound();
+
     const [t, tCommon, locale] = await Promise.all([
         getTranslations('competitions.list'),
         getTranslations('common'),

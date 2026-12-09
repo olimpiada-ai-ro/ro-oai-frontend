@@ -105,8 +105,8 @@ export function scanMessageNamespaces(root) {
         const first = source.statements[0];
         info.client = Boolean(
             first &&
-                ts.isExpressionStatement(first) &&
-                literalText(first.expression) === 'use client',
+            ts.isExpressionStatement(first) &&
+            literalText(first.expression) === 'use client',
         );
 
         // Translators made without a namespace name it in each key: t('problems.title').

@@ -1,12 +1,7 @@
 import type { UserProfile } from '@/lib/types';
 
 export type OnboardingProfileField =
-    | 'username'
-    | 'firstName'
-    | 'lastName'
-    | 'bio'
-    | 'location'
-    | 'countryCode';
+    'username' | 'firstName' | 'lastName' | 'bio' | 'location' | 'countryCode';
 
 export type OnboardingProfileInput = Pick<
     UserProfile,

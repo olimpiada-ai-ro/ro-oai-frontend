@@ -15,11 +15,7 @@ export type ArticleLanguage = Locale;
 export type ArticlePublicationStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 
 export type ArticleChangeRequestStatus =
-    | 'PENDING'
-    | 'CHANGES_REQUESTED'
-    | 'APPROVED'
-    | 'REJECTED'
-    | 'CANCELLED';
+    'PENDING' | 'CHANGES_REQUESTED' | 'APPROVED' | 'REJECTED' | 'CANCELLED';
 
 export type ArticleChangeOperation = 'CREATE' | 'UPDATE' | 'DELETE';
 

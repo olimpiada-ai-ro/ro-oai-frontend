@@ -364,12 +364,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
     const trackProblem = useCallback(
         (
             action:
-                | 'view'
-                | 'start'
-                | 'submit'
-                | 'editorial_view'
-                | 'question_ask'
-                | 'comments_view',
+                'view' | 'start' | 'submit' | 'editorial_view' | 'question_ask' | 'comments_view',
             problemId: string,
             additionalProps?: Record<string, any>,
         ) => {

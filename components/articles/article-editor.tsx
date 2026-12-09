@@ -80,9 +80,7 @@ type EditorFields = {
 };
 
 type SelectedProblem =
-    | (ArticleProblemReference & { isCurrentUserAuthor?: boolean })
-    | ArticleProblemOption
-    | null;
+    (ArticleProblemReference & { isCurrentUserAuthor?: boolean }) | ArticleProblemOption | null;
 
 type RecoveryDraft = {
     baseVersion: number | null;
@@ -271,9 +269,9 @@ export function ArticleEditor({
                                   problem.isCurrentUserAuthor === true ||
                                   Boolean(
                                       currentUserId &&
-                                          problem.authors?.some(
-                                              (author) => author.userId === currentUserId,
-                                          ),
+                                      problem.authors?.some(
+                                          (author) => author.userId === currentUserId,
+                                      ),
                                   ),
                           }
                         : selectedProblemFromReference(

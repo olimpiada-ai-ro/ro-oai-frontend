@@ -1,4 +1,4 @@
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 import createNextIntlPlugin from 'next-intl/plugin';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,13 +64,9 @@ const nextConfig = {
     // Performance optimizations
     compiler: {
         removeConsole: process.env.NODE_ENV === 'production',
-        // Sentry's own bundleSizeOptimizations reach only webpack builds. This build uses
-        // Turbopack, so the SDK's debug statements are dropped here instead: it guards them
-        // behind __SENTRY_DEBUG__ (Q-11). Sentry's `debug` option stops working; nothing else
-        // changes in what is reported.
-        define: {
-            __SENTRY_DEBUG__: 'false',
-        },
+        // No `define` of `__SENTRY_DEBUG__` here (Q-11): Next.js writes every define as JSON,
+        // so `'false'` arrived as the string "false", which is true, and the SDK's debug code
+        // stayed in the bundle. Since 10.77.1 the SDK sets it to `false` for Turbopack itself.
     },
     // Reduce bundle size
     cacheComponents: false,
