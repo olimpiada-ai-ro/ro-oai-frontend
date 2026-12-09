@@ -6,18 +6,10 @@
  */
 
 export type ProblemProposalStatus =
-    | 'DRAFT'
-    | 'PENDING'
-    | 'CHANGES_REQUESTED'
-    | 'APPROVED'
-    | 'REJECTED';
+    'DRAFT' | 'PENDING' | 'CHANGES_REQUESTED' | 'APPROVED' | 'REJECTED';
 
 export type ProblemProposalReviewStatus =
-    | 'PENDING'
-    | 'CHANGES_REQUESTED'
-    | 'APPROVED'
-    | 'REJECTED'
-    | 'CANCELLED';
+    'PENDING' | 'CHANGES_REQUESTED' | 'APPROVED' | 'REJECTED' | 'CANCELLED';
 
 export type ProblemProposalAssetRole =
     | 'PUBLIC_DATASET'
@@ -43,9 +35,7 @@ export const PROBLEM_PROPOSAL_EVALUATION_TYPES = [
 ] as const;
 export type ProblemProposalEvaluationType = (typeof PROBLEM_PROPOSAL_EVALUATION_TYPES)[number];
 export type ProblemProposalMetricPreference =
-    | 'SMALLER_IS_BETTER'
-    | 'BIGGER_IS_BETTER'
-    | 'FASTER_SUBMISSION_IS_BETTER';
+    'SMALLER_IS_BETTER' | 'BIGGER_IS_BETTER' | 'FASTER_SUBMISSION_IS_BETTER';
 
 export type ProblemProposalScope = 'CATALOG' | 'HOST_REQUEST' | 'MANAGED_COMPETITION';
 

@@ -65,6 +65,7 @@ export async function fetchUserLevel(userId: string): Promise<UserLevel> {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -120,6 +121,7 @@ export async function fetchLevelThresholds(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;

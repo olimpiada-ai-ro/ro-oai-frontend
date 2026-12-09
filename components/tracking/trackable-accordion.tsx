@@ -62,8 +62,7 @@ export interface TrackableAccordionMultipleProps extends AccordionMultipleProps 
 }
 
 export type TrackableAccordionProps =
-    | TrackableAccordionSingleProps
-    | TrackableAccordionMultipleProps;
+    TrackableAccordionSingleProps | TrackableAccordionMultipleProps;
 
 export function TrackableAccordion({
     children,

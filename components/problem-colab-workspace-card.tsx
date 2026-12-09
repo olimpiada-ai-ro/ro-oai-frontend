@@ -208,7 +208,7 @@ export function ProblemColabWorkspaceCard({
             method: 'one_click',
         });
 
-        let googleAccessToken = '';
+        let googleAccessToken: string;
         let navigating = false;
         setError(null);
         setWorkspace(null);
@@ -258,6 +258,7 @@ export function ProblemColabWorkspaceCard({
         } catch (launchError) {
             setError(launchErrorMessage(launchError));
         } finally {
+            // eslint-disable-next-line no-useless-assignment -- on purpose: the token leaves this scope once used, also when the launch fails
             googleAccessToken = '';
             if (!navigating) setLaunchStage('idle');
         }

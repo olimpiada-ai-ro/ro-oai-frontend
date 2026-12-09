@@ -44,7 +44,9 @@ export interface WebVitalsMetric {
         | 'back-forward'
         | 'back-forward-cache'
         | 'prerender'
-        | 'restore';
+        | 'restore'
+        // web-vitals 6 can report soft navigations; the site does not ask it to (`reportSoftNavs`).
+        | 'soft-navigation';
     entries: PerformanceEntry[];
 }
 

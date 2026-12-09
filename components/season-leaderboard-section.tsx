@@ -18,8 +18,7 @@ import {
  */
 export function SeasonLeaderboardSection(
     props:
-        | { institutionId: number; countyId?: never }
-        | { countyId: number; institutionId?: never },
+        { institutionId: number; countyId?: never } | { countyId: number; institutionId?: never },
 ) {
     const t = useTranslations('leaderboard.seasonSection');
     const { institutionId, countyId } = props;

@@ -222,7 +222,7 @@ function FilterPanelContent({
     // Handle keyboard navigation within filter groups
     const handleKeyDown = React.useCallback(
         (e: React.KeyboardEvent, items: HTMLElement[], currentIndex: number) => {
-            let nextIndex = currentIndex;
+            let nextIndex: number;
 
             switch (e.key) {
                 case 'ArrowDown':

@@ -177,7 +177,7 @@ export function LeaderboardView({
         : undefined;
     const isCurrentUserPinned = Boolean(
         currentUserEntry &&
-            !visibleEntries.some((entry) => entry.userId === currentUserEntry.userId),
+        !visibleEntries.some((entry) => entry.userId === currentUserEntry.userId),
     );
     const displayedEntries =
         isCurrentUserPinned && currentUserEntry

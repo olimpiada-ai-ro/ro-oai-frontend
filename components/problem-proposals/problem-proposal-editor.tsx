@@ -188,14 +188,14 @@ function isRecoveryDraft(value: unknown): value is RecoveryDraft {
     const fields = candidate.fields as Partial<ProblemProposalDraftInput> | undefined;
     return Boolean(
         fields &&
-            typeof fields.title === 'string' &&
-            typeof fields.shortDescription === 'string' &&
-            typeof fields.longDescription === 'string' &&
-            typeof fields.authorFirstName === 'string' &&
-            typeof fields.authorLastName === 'string' &&
-            Array.isArray(fields.categoryIds) &&
-            Array.isArray(fields.subtasks) &&
-            STEPS.some((step) => step.id === candidate.activeStep),
+        typeof fields.title === 'string' &&
+        typeof fields.shortDescription === 'string' &&
+        typeof fields.longDescription === 'string' &&
+        typeof fields.authorFirstName === 'string' &&
+        typeof fields.authorLastName === 'string' &&
+        Array.isArray(fields.categoryIds) &&
+        Array.isArray(fields.subtasks) &&
+        STEPS.some((step) => step.id === candidate.activeStep),
     );
 }
 

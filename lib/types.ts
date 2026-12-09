@@ -74,13 +74,7 @@ export type ProblemStats = {
 
 /** A removable catalog filter. */
 export type ProblemFilterType =
-    | 'search'
-    | 'difficulty'
-    | 'category'
-    | 'competition'
-    | 'source'
-    | 'tag'
-    | 'status';
+    'search' | 'difficulty' | 'category' | 'competition' | 'source' | 'tag' | 'status';
 
 /**
  * Filter state for problems page
@@ -1164,11 +1158,7 @@ export type EditorialContribution = {
 export type AchievementRarity = 'COMMON' | 'UNCOMMON' | 'RARE' | 'EPIC' | 'LEGENDARY';
 
 export type AchievementCategory =
-    | 'PROBLEM_SOLVING'
-    | 'COMPETITION'
-    | 'ENGAGEMENT'
-    | 'SOCIAL'
-    | 'SPECIAL';
+    'PROBLEM_SOLVING' | 'COMPETITION' | 'ENGAGEMENT' | 'SOCIAL' | 'SPECIAL';
 
 export type Achievement = {
     id: number;

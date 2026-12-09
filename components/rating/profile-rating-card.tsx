@@ -12,7 +12,7 @@ import {
     Tooltip,
     XAxis,
     YAxis,
-    type TooltipProps,
+    type TooltipContentProps,
 } from 'recharts';
 
 import { RatingBadge } from '@/components/rating/rating-badge';
@@ -205,6 +205,9 @@ function RatedBody({ profile }: { profile: RatingProfile & { rating: number } })
                                             position: 'insideTopRight',
                                             fill: 'var(--platform-ink-muted)',
                                             fontSize: 11,
+                                            // Under the rating line (layer 400), as before
+                                            // recharts 3 put labels on top of everything.
+                                            zIndex: 350,
                                         }}
                                     />
                                 ))}
@@ -221,7 +224,7 @@ function RatedBody({ profile }: { profile: RatingProfile & { rating: number } })
                                         stroke: 'var(--platform-line-strong)',
                                         strokeWidth: 1,
                                     }}
-                                    content={(props: TooltipProps<number, string>) => (
+                                    content={(props: TooltipContentProps) => (
                                         <RatingTooltip
                                             {...props}
                                             name={name}
@@ -313,7 +316,7 @@ function RatingTooltip({
     name,
     date,
     delta,
-}: TooltipProps<number, string> & {
+}: TooltipContentProps & {
     name: (change: RatingChange) => string;
     date: (value: string) => string;
     delta: (value: number) => string;

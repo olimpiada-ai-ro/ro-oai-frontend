@@ -2,8 +2,7 @@ import { fetchApi } from '@/lib/api';
 
 /** An editorial a student can open (task T-20): a round's official one or a community one. */
 export type EditorialReadTarget =
-    | { kind: 'competition'; competitionId: number }
-    | { kind: 'article'; slug: string };
+    { kind: 'competition'; competitionId: number } | { kind: 'article'; slug: string };
 
 export function editorialReadKey(target: EditorialReadTarget): string {
     return target.kind === 'competition'

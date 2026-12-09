@@ -4,6 +4,7 @@ import { BasicCompetitionUserResponse } from '@/lib/types';
 import { AlertTriangle, Trophy } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { notFound } from 'next/navigation';
 
 import {
     PlatformEmptyState,
@@ -15,6 +16,7 @@ import {
     type CompetitionOrganizerDataConsent,
 } from '@/lib/competition-hosting';
 import { withMessages } from '@/lib/page-messages';
+import { isValidCompetitionId } from '@/lib/competition-route-id';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('competitions.list');
@@ -27,10 +29,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function CompetitionJoinPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
     const { id } = await paramsPromise;
+    if (!isValidCompetitionId(id)) notFound();
+
     const t = await getTranslations('competitions.list');
 
     let competition: BasicCompetitionUserResponse;
-    let organizerDataConsent: CompetitionOrganizerDataConsent | null = null;
+    let organizerDataConsent: CompetitionOrganizerDataConsent | null;
     try {
         const [competitionResponse, consentResult] = await Promise.all([
             fetchApi(

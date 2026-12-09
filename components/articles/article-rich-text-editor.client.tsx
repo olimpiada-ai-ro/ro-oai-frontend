@@ -11,7 +11,6 @@ import {
     useState,
 } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { $createParagraphNode, $isParagraphNode } from 'lexical';
 import { CornerDownLeft } from 'lucide-react';
 import {
     BlockTypeSelect,
@@ -36,18 +35,24 @@ import {
     codeBlockPlugin,
     codeMirrorPlugin,
     closeImageDialog$,
+    createRootEditorSubscription$,
     diffSourcePlugin,
     editorRootElementRef$,
     headingsPlugin,
     imagePlugin,
     imageDialogState$,
     imageUploadHandler$,
+    // The editor's own copy of Lexical: a second copy would fail its checks of node classes,
+    // and the site's version would drift from the one MDXEditor was built with.
+    lexical,
     linkDialogPlugin,
     linkPlugin,
     listsPlugin,
     markdownShortcutPlugin,
     quotePlugin,
     readOnly$,
+    realmPlugin,
+    rootEditor$,
     saveImage$,
     tablePlugin,
     thematicBreakPlugin,
@@ -126,12 +131,12 @@ export function ArticleCodeMirrorEditor(props: CodeBlockEditorProps) {
             const codeBlock = lexicalNode.getLatest();
             const nextSibling = codeBlock.getNextSibling();
 
-            if ($isParagraphNode(nextSibling)) {
+            if (lexical.$isParagraphNode(nextSibling)) {
                 nextSibling.selectStart();
                 return;
             }
 
-            const paragraph = $createParagraphNode();
+            const paragraph = lexical.$createParagraphNode();
             codeBlock.insertAfter(paragraph);
             paragraph.selectStart();
         });
@@ -378,6 +383,31 @@ function RichTextToolbar({ allowImages = true }: { allowImages?: boolean }) {
     );
 }
 
+/**
+ * Names the editable area after the field's label and says it takes several lines. MDXEditor has
+ * no prop for either, and in version 4.6 the area appears only once its editor is ready, after
+ * the effects of the component around it: Lexical calls a root listener with each area it is
+ * given, whenever that is.
+ */
+const labelledEditablePlugin = realmPlugin<{ labelId: string }>({
+    init(realm, params) {
+        realm.pub(createRootEditorSubscription$, (editor) =>
+            editor.registerRootListener((root) => {
+                if (root && params) labelEditable(root, params.labelId);
+            }),
+        );
+    },
+    update(realm, params) {
+        const root = realm.getValue(rootEditor$)?.getRootElement();
+        if (root && params) labelEditable(root, params.labelId);
+    },
+});
+
+function labelEditable(root: HTMLElement, labelId: string) {
+    root.setAttribute('aria-labelledby', labelId);
+    root.setAttribute('aria-multiline', 'true');
+}
+
 export function ArticleRichTextEditorClient({
     markdown,
     onChange,
@@ -390,7 +420,6 @@ export function ArticleRichTextEditorClient({
     onError,
 }: ArticleRichTextEditorProps) {
     const editorRef = useRef<MDXEditorMethods>(null);
-    const rootRef = useRef<HTMLDivElement>(null);
     const markdownRef = useRef(markdown);
     const uploadHandlerRef = useRef(imageUploadHandler);
     const [sourceFallback, setSourceFallback] = useState(false);
@@ -458,8 +487,9 @@ export function ArticleRichTextEditorClient({
             toolbarPlugin({
                 toolbarContents: () => <RichTextToolbar allowImages={allowImages} />,
             }),
+            labelledEditablePlugin({ labelId }),
         ],
-        [allowImages, disabled, sourceFallback, stableUploadHandler],
+        [allowImages, disabled, labelId, sourceFallback, stableUploadHandler],
     );
 
     useEffect(() => {
@@ -468,15 +498,8 @@ export function ArticleRichTextEditorClient({
         if (editorRef.current?.getMarkdown() !== markdown) editorRef.current?.setMarkdown(markdown);
     }, [markdown]);
 
-    useEffect(() => {
-        const editable = rootRef.current?.querySelector<HTMLElement>('[contenteditable="true"]');
-        if (!editable) return;
-        editable.setAttribute('aria-labelledby', labelId);
-        editable.setAttribute('aria-multiline', 'true');
-    }, [labelId]);
-
     return (
-        <div ref={rootRef} className="article-rich-editor" data-disabled={disabled || undefined}>
+        <div className="article-rich-editor" data-disabled={disabled || undefined}>
             <MDXEditor
                 key={sourceFallback ? 'source-fallback' : 'rich-editor'}
                 ref={editorRef}

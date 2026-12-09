@@ -143,8 +143,7 @@ describe('locale message structure', () => {
         for (const locale of configuredLocales) {
             it(`${locale} resolves a label for every supported language`, () => {
                 const languages = runtimeMessages[locale].languages as
-                    | Record<string, unknown>
-                    | undefined;
+                    Record<string, unknown> | undefined;
 
                 expect(languages).toBeDefined();
                 expect(Object.keys(languages ?? {}).sort()).toEqual([...configuredLocales].sort());

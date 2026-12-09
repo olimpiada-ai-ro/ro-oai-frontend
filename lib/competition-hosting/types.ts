@@ -1,12 +1,7 @@
 import type { ProblemProposal } from '@/lib/problem-proposals';
 
 export type CompetitionHostingRequestStatus =
-    | 'DRAFT'
-    | 'PENDING'
-    | 'CHANGES_REQUESTED'
-    | 'APPROVED'
-    | 'REJECTED'
-    | 'CANCELLED';
+    'DRAFT' | 'PENDING' | 'CHANGES_REQUESTED' | 'APPROVED' | 'REJECTED' | 'CANCELLED';
 
 export type HostedCompetitionLifecycle = 'UPCOMING' | 'ONGOING' | 'ENDED';
 export type HostedCompetitionAccess = 'PRIVATE' | 'PUBLIC';
