@@ -735,6 +735,21 @@ export async function getInstitutions(
 }
 
 /**
+ * A school as the API sends it, with its dates read. Public pages never keep a moderator's
+ * email, even if an older API sends one.
+ */
+export function toInstitutionResponse(data: any): import('./types').InstitutionResponse {
+    return {
+        ...data,
+        createdAt: new Date(data.createdAt),
+        moderators: (data.moderators || []).map(({ email: _email, ...mod }: any) => ({
+            ...mod,
+            assignedAt: new Date(mod.assignedAt),
+        })),
+    };
+}
+
+/**
  * Get institution details by ID.
  *
  * @param institutionId - The ID of the institution
@@ -758,18 +773,7 @@ export async function getInstitutionById(
             );
         }
 
-        const data = await response.json();
-
-        // Transform ISO date strings to Date objects
-        return {
-            ...data,
-            createdAt: new Date(data.createdAt),
-            // Public pages never keep a moderator's email, even if an older API sends one.
-            moderators: (data.moderators || []).map(({ email: _email, ...mod }: any) => ({
-                ...mod,
-                assignedAt: new Date(mod.assignedAt),
-            })),
-        };
+        return toInstitutionResponse(await response.json());
     } catch (error) {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
