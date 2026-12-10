@@ -10,6 +10,9 @@ import {
     getCompetitionSeries,
     getCompetitionSeriesLeaderboard,
 } from '@/lib/competition-series';
+import { getCanonicalUrl } from '@/lib/seo/canonical';
+import { SUPPORTED_LOCALES } from '@/lib/seo/config';
+import { generateMetadata as generateSeoMetadata } from '@/lib/seo/metadata';
 import type { Locale } from '@/lib/types';
 import { PlatformEmptyState, PlatformPageShell } from '@/components/platform-page-shell';
 
@@ -24,20 +27,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         const series = await getCompetitionSeries(id, locale);
         const description =
             series.shortDescription || t('metadataDescription', { name: series.name });
-        return {
+        return generateSeoMetadata({
             title: `${series.name} | MLCompete`,
             description,
-            openGraph: {
-                title: series.name,
-                description,
-                type: 'website',
-            },
-            twitter: {
-                card: 'summary_large_image',
-                title: series.name,
-                description,
-            },
-        };
+            type: 'website',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((candidate) => candidate !== locale),
+            canonicalUrl: getCanonicalUrl(`/competition-series/${series.id}`, locale),
+            noindex: series.isPrivate,
+            nofollow: series.isPrivate,
+        });
     } catch {
         return {
             title: `${t('eyebrow')} | MLCompete`,
