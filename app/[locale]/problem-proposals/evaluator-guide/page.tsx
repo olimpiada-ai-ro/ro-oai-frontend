@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     title: 'Custom evaluator guide | MLCompete',
     description:
         'The supported evaluator contract, templates, file roles, and validation rules for MLCompete problem proposals.',
+    // The guide is for signed-in authors: others are sent to sign in.
+    robots: { index: false, follow: false },
 };
 
 async function ProblemProposalEvaluatorGuidePage({ params }: Props) {
