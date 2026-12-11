@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { LeaderboardView } from '@/components/leaderboard-view';
 import { PlatformSectionHeading } from '@/components/platform-page-shell';
@@ -28,6 +28,7 @@ type SeasonLeaderboardSectionProps = (
  */
 export function SeasonLeaderboardSection(props: SeasonLeaderboardSectionProps) {
     const t = useTranslations('leaderboard.seasonSection');
+    const locale = useLocale();
     const { institutionId, countyId, initialBoard = null } = props;
     const [board, setBoard] = useState<SeasonBoard | null>(initialBoard);
     const [failed, setFailed] = useState(false);
@@ -45,7 +46,7 @@ export function SeasonLeaderboardSection(props: SeasonLeaderboardSectionProps) {
         if (fromServer && attempt === 0) return;
         let cancelled = false;
         setFailed(false);
-        fetchSeasonBoard({ institutionId, countyId })
+        fetchSeasonBoard(locale, { institutionId, countyId })
             .then((loaded) => {
                 if (!cancelled) setBoard(loaded);
             })
@@ -56,7 +57,7 @@ export function SeasonLeaderboardSection(props: SeasonLeaderboardSectionProps) {
         return () => {
             cancelled = true;
         };
-    }, [institutionId, countyId, attempt, fromServer]);
+    }, [locale, institutionId, countyId, attempt, fromServer]);
 
     const season = formatSeason(board?.season ?? seasonOf(new Date()));
     return (

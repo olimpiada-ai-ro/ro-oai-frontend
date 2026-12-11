@@ -30,7 +30,7 @@ async function InstitutionDetailPage({ params }: InstitutionDetailPageProps) {
     const [loaded, seasonBoard, session] = await Promise.all([
         loadInstitution(institutionId),
         // Without it the page still shows the school; the browser then reads the board.
-        fetchSeasonBoard({ institutionId }).catch((error: unknown) => {
+        fetchSeasonBoard(locale, { institutionId }).catch((error: unknown) => {
             console.error('[Institution] Failed to load the season leaderboard:', error);
             return null;
         }),

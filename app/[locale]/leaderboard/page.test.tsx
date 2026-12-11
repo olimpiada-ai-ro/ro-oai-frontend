@@ -88,6 +88,8 @@ describe('the leaderboard page', () => {
                 initialPoints: null,
             });
         }
+        // In the reader's language, as the titles people carry are worded by the API.
+        expect(mocks.fetchRatingBoard).toHaveBeenLastCalledWith('ro', { next: { revalidate: 30 } });
         // The points are much larger: they are left for who asks for them.
         expect(mocks.fetchPointsLeaderboard).not.toHaveBeenCalled();
         expect(mocks.generateItemListSchema).toHaveBeenLastCalledWith(

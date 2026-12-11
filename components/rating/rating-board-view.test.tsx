@@ -104,6 +104,7 @@ describe('RatingBoardView', () => {
         renderBoard();
 
         expect(await screen.findByText('3 participanți cu rating')).toBeInTheDocument();
+        expect(mocks.fetchRatingBoard).toHaveBeenCalledExactlyOnceWith('ro');
         expect(rows()).toHaveLength(3);
         expect(rows()[0]).toHaveTextContent('#1');
         expect(rows()[0]).toHaveTextContent('elev-1');

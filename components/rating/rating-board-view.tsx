@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertCircle, Gauge } from 'lucide-react';
 import { useSession } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { CountryFlag } from '@/components/country-flag';
 import { BoardHeading } from '@/components/board-heading';
@@ -32,6 +32,7 @@ export function RatingBoardView({ initialBoard }: { initialBoard?: RatingBoard }
     const tRankings = useTranslations('rankings');
     const tCommon = useTranslations('common');
     const tProblems = useTranslations('problems');
+    const locale = useLocale();
     const { data: session } = useSession();
     const currentUserId = session?.id ?? session?.user?.email;
     const [board, setBoard] = useState<RatingBoard | null>(initialBoard ?? null);
@@ -41,12 +42,12 @@ export function RatingBoardView({ initialBoard }: { initialBoard?: RatingBoard }
     const load = useCallback(async () => {
         setFailed(false);
         try {
-            setBoard(await fetchRatingBoard());
+            setBoard(await fetchRatingBoard(locale));
         } catch (error) {
             console.error('[RatingBoard] Failed to load the rating board:', error);
             setFailed(true);
         }
-    }, []);
+    }, [locale]);
 
     useEffect(() => {
         if (!initialBoard) void load();

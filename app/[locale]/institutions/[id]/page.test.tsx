@@ -74,7 +74,7 @@ describe('the page of a school', () => {
 
         expect(screen.getByTestId('school')).toBeInTheDocument();
         expect(mocks.loadInstitution).toHaveBeenCalledWith(2060);
-        expect(mocks.fetchSeasonBoard).toHaveBeenCalledWith({ institutionId: 2060 });
+        expect(mocks.fetchSeasonBoard).toHaveBeenCalledWith('en', { institutionId: 2060 });
         expect(mocks.view).toHaveBeenCalledWith({
             institution: school,
             seasonBoard: board,

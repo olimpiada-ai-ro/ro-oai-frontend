@@ -226,11 +226,18 @@ export function parseRatingProfile(data: unknown): RatingProfile | null {
     };
 }
 
-/** The rating board; throws when it cannot be loaded, so that the view can offer a retry. */
+/**
+ * The rating board, with the titles people carry in the reader's language; throws when it
+ * cannot be loaded, so that the view can offer a retry.
+ */
 export async function fetchRatingBoard(
-    init?: Parameters<typeof fetchPublicApi>[1],
+    locale: string,
+    init: Parameters<typeof fetchPublicApi>[1] = {},
 ): Promise<RatingBoard> {
-    const res = await fetchPublicApi(`${process.env.NEXT_PUBLIC_API_BASE_URL}/ratings`, init);
+    const res = await fetchPublicApi(`${process.env.NEXT_PUBLIC_API_BASE_URL}/ratings`, {
+        ...init,
+        headers: { 'accept-language': locale },
+    });
     if (!res.ok) throw new Error(`Rating board request failed with status ${res.status}`);
     const board = (await res.json()) as RatingBoard;
     if (
