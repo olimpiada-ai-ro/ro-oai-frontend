@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { Trophy } from 'lucide-react';
+import { ArrowRight, Trophy } from 'lucide-react';
 
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
 import { StructuredData } from '@/components/structured-data';
-import { TabbedLeaderboardView } from '@/components/tabbed-leaderboard-view';
+import { LeaderboardsView } from '@/components/leaderboards-view';
+import { Link } from '@/i18n/routing';
 import { getServerLocale } from '@/lib/i18n-server';
-import { fetchPublicApi } from '@/lib/public-api';
+import { requestedLeaderboardView, type LeaderboardPageView } from '@/lib/leaderboard-views';
+import { fetchPointsLeaderboard } from '@/lib/points-leaderboard';
+import { fetchRatingBoard, type RatingBoard } from '@/lib/rating';
 import { generateLeaderboardMetadata } from '@/lib/seo/page-metadata';
 import { generateItemListSchema } from '@/lib/seo/structured-data';
 import type { GenericLeaderboardEntry } from '@/lib/types';
@@ -31,48 +34,62 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-type LeaderboardResult = {
-    entries: GenericLeaderboardEntry[];
-    failed: boolean;
-};
-
-async function getGeneralLeaderboard(locale: Locale): Promise<LeaderboardResult> {
+/** The points by participant; null when they cannot be read, which the view then retries. */
+async function loadPoints(locale: Locale): Promise<GenericLeaderboardEntry[] | null> {
     try {
-        const response = await fetchPublicApi(
-            `${process.env.NEXT_PUBLIC_API_BASE_URL}/leaderboard`,
-            {
-                headers: { 'accept-language': locale },
-                next: { revalidate: 30 },
-            },
-        );
-
-        if (!response.ok) {
-            throw new Error(`Leaderboard request failed with status ${response.status}`);
-        }
-
-        const data: unknown = await response.json();
-
-        return {
-            entries: Array.isArray(data) ? (data as GenericLeaderboardEntry[]) : [],
-            failed: false,
-        };
+        return await fetchPointsLeaderboard(locale, { next: { revalidate: 30 } });
     } catch (error) {
-        console.error('[LeaderboardPage] Failed to load user rankings:', error);
-        return { entries: [], failed: true };
+        console.error('[LeaderboardPage] Failed to load the points:', error);
+        return null;
     }
 }
 
-async function LeaderboardPage() {
-    const locale = await getServerLocale();
-    const [{ entries, failed }, t, tRankings] = await Promise.all([
-        getGeneralLeaderboard(locale),
+/** The rating board; null when it cannot be read or nobody has a rating yet. */
+async function loadRatingBoard(): Promise<RatingBoard | null> {
+    try {
+        const board = await fetchRatingBoard({ next: { revalidate: 30 } });
+        return board.entries.length > 0 ? board : null;
+    } catch (error) {
+        console.error('[LeaderboardPage] Failed to load the rating board:', error);
+        return null;
+    }
+}
+
+/**
+ * The leaderboards (task RT-10): by rating unless the address asks for the points, which
+ * also stand in for a rating board that cannot be read.
+ */
+async function LeaderboardPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ view?: string | string[] }>;
+}) {
+    const [locale, { view: requestedView }] = await Promise.all([getServerLocale(), searchParams]);
+    const requested = requestedLeaderboardView(requestedView) ?? 'rating';
+    const board = requested === 'rating' ? await loadRatingBoard() : null;
+    const view: LeaderboardPageView =
+        requested === 'rating' ? (board ? 'rating' : 'points') : requested;
+    const [points, t, tTracks] = await Promise.all([
+        view === 'points' ? loadPoints(locale) : null,
         getTranslations('leaderboard'),
-        getTranslations('rankings'),
+        getTranslations('rating.tracks'),
     ]);
-    const itemListSchema =
-        entries.length > 0
-            ? generateItemListSchema(entries.slice(0, 10), locale, entries.length)
-            : null;
+    const itemListSchema = board
+        ? generateItemListSchema(
+              board.entries.slice(0, 10).map((entry) => ({
+                  rank: entry.place,
+                  userId: entry.userId,
+                  username: entry.username,
+                  avatar: entry.avatar ?? undefined,
+                  totalScore: entry.rating,
+              })),
+              locale,
+              board.entries.length,
+              'rating',
+          )
+        : points && points.length > 0
+          ? generateItemListSchema(points.slice(0, 10), locale, points.length)
+          : null;
 
     return (
         <PlatformPageShell contentClassName="space-y-8">
@@ -84,24 +101,17 @@ async function LeaderboardPage() {
                 title={t('title')}
                 description={t('subtitle')}
                 aside={
-                    !failed ? (
-                        <div className="platform-toolbar flex min-w-44 items-baseline justify-between gap-5 px-4 py-3 sm:px-5">
-                            <span className="text-sm font-medium text-[var(--platform-ink-muted)]">
-                                {t('countryRankings.participants')}
-                            </span>
-                            <strong className="text-2xl font-semibold tabular-nums tracking-[-0.04em] text-[var(--platform-ink)]">
-                                {new Intl.NumberFormat(locale).format(entries.length)}
-                            </strong>
-                        </div>
-                    ) : undefined
+                    <Link
+                        href="/rating"
+                        className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-4 py-2 text-sm font-semibold text-[var(--platform-ink)] hover:bg-[var(--platform-paper-strong)]"
+                    >
+                        {tTracks('difference')}
+                        <ArrowRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+                    </Link>
                 }
             />
 
-            <TabbedLeaderboardView
-                initialUserLeaderboard={entries}
-                initialUserError={failed ? tRankings('loadError') : null}
-                isCompetition={false}
-            />
+            <LeaderboardsView initialView={view} initialBoard={board} initialPoints={points} />
         </PlatformPageShell>
     );
 }

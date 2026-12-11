@@ -6,7 +6,9 @@ import { cn } from '@/lib/utils';
 
 export type LeaderboardScope = 'all' | 'season';
 
-/** All time or this season (task T-12), as two radio buttons. */
+/**
+ * All time or this season (task T-12), as radio buttons.
+ */
 export function LeaderboardScopeToggle({
     scope,
     season,
@@ -39,7 +41,7 @@ export function LeaderboardScopeToggle({
                             aria-checked={selected}
                             onClick={() => onChange(option.value)}
                             className={cn(
-                                'min-h-11 px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--platform-violet)]',
+                                'min-h-11 px-2.5 text-sm font-semibold sm:px-4 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--platform-violet)]',
                                 selected
                                     ? 'bg-[var(--platform-violet)] text-white dark:text-[var(--platform-on-accent)]'
                                     : 'text-[var(--platform-ink-muted-strong)] hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-ink)]',

@@ -1,367 +1,262 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
-import { Gauge } from 'lucide-react';
-import {
-    CartesianGrid,
-    Line,
-    LineChart,
-    ReferenceLine,
-    ResponsiveContainer,
-    Tooltip,
-    XAxis,
-    YAxis,
-    type TooltipContentProps,
-} from 'recharts';
 
 import { RatingBadge } from '@/components/rating/rating-badge';
+import { RatingChart, ratingChartPoints } from '@/components/rating/rating-chart';
+import { RatingDelta } from '@/components/rating/rating-delta';
+import { RatingMarks } from '@/components/rating/rating-marks';
 import { Link } from '@/i18n/routing';
-import {
-    fetchRatingProfile,
-    nextRatingTier,
-    RATING_TIERS,
-    type RatingChange,
-    type RatingProfile,
-} from '@/lib/rating';
-
-type Point = { index: number; rating: number; change: RatingChange | null };
-
-/** Dots on every round up to this many; past it only the last round has one. */
-const MAX_DOTTED_POINTS = 12;
+import { ratingTitleOf, type RatingChange, type RatingProfile } from '@/lib/rating';
+import { cn } from '@/lib/utils';
 
 /**
- * A student's rating on their profile (task T-11): the rating and its tier, the peak, the
- * rated rounds, a chart of the rating after each round and the rounds as a list, which
- * carries every value of the chart.
+ * How a rating has moved (task RT-04): a chart of it over the titles, and the rounds as a
+ * table, which carries every value of the chart. The rating itself stands in the
+ * profile's competition card; without a rated round there is nothing to show here.
  */
-export function ProfileRatingCard({
-    profileIdentifier,
-    isOwnProfile,
-}: {
-    profileIdentifier: string;
-    isOwnProfile: boolean;
-}) {
+export function ProfileRatingCard({ profile }: { profile: RatingProfile }) {
     const t = useTranslations('rating');
-    const [profile, setProfile] = useState<RatingProfile | null>(null);
-    const [failed, setFailed] = useState(false);
+    const format = useFormatter();
+    const locale = useLocale();
+    const [showPerformance, setShowPerformance] = useState(true);
+    const [showRange, setShowRange] = useState(true);
 
-    useEffect(() => {
-        let cancelled = false;
-        void fetchRatingProfile(profileIdentifier).then((loaded) => {
-            if (cancelled) return;
-            if (loaded) setProfile(loaded);
-            else setFailed(true);
-        });
-        return () => {
-            cancelled = true;
-        };
-    }, [profileIdentifier]);
+    const points = useMemo(
+        () => ratingChartPoints(profile.history, profile.start),
+        [profile.history, profile.start],
+    );
+    if (profile.history.length === 0) return null;
+
+    const roundName = (change: RatingChange) =>
+        locale === 'en' && change.competitionNameEn
+            ? change.competitionNameEn
+            : change.competitionName;
+    const formatDate = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
+    const formatShortDate = (value: string) =>
+        format.dateTime(new Date(value), { day: 'numeric', month: 'short' });
 
     return (
         <section
+            id="profile-rating"
             aria-labelledby="profile-rating-heading"
-            className="platform-panel bg-[var(--platform-paper)]"
+            className="platform-panel scroll-mt-28 bg-[var(--platform-paper)]"
         >
-            <header className="flex items-start gap-3 border-b border-[var(--platform-line)] px-4 py-4 sm:px-6">
-                <Gauge
-                    aria-hidden="true"
-                    className="mt-1 size-5 shrink-0 text-[var(--platform-violet)]"
-                />
-                <div className="min-w-0">
-                    <h2
-                        id="profile-rating-heading"
-                        className="text-lg font-semibold text-[var(--platform-ink)]"
-                    >
-                        {t('title')}
-                    </h2>
-                    <p className="mt-1 max-w-2xl text-sm leading-6 text-[var(--platform-ink-muted)]">
-                        {t('description')}
-                    </p>
-                </div>
+            <header className="border-b border-[var(--platform-line)] px-4 py-4 sm:px-6">
+                <h2
+                    id="profile-rating-heading"
+                    className="text-lg font-semibold tracking-[-0.02em] text-[var(--platform-ink)]"
+                >
+                    {t('chartTitle')}
+                </h2>
             </header>
-            {failed ? (
-                <p className="px-4 py-5 text-sm text-[var(--platform-ink-muted)] sm:px-6">
-                    {t('loadError')}
-                </p>
-            ) : !profile ? (
-                <div
-                    className="h-40 animate-pulse bg-[var(--platform-paper-strong)]"
-                    aria-hidden="true"
-                />
-            ) : profile.rating === null ? (
-                <div className="px-4 py-5 sm:px-6">
-                    <p className="font-semibold text-[var(--platform-ink)]">{t('unrated')}</p>
-                    <p className="mt-1 text-sm text-[var(--platform-ink-muted)]">
-                        {isOwnProfile ? t('unratedHint') : t('unratedHintOther')}
-                    </p>
+            <div className="space-y-6 px-4 py-5 sm:px-6">
+                {points.length > 1 ? (
+                    <div>
+                        <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--platform-ink-muted-strong)]">
+                            <span className="inline-flex items-center gap-1.5">
+                                <svg width="26" height="10" aria-hidden="true">
+                                    <line
+                                        x1="0"
+                                        y1="5"
+                                        x2="26"
+                                        y2="5"
+                                        stroke="var(--platform-violet)"
+                                        strokeWidth="2"
+                                    />
+                                    <circle
+                                        cx="13"
+                                        cy="5"
+                                        r="4"
+                                        fill="var(--platform-violet)"
+                                        stroke="var(--platform-paper)"
+                                        strokeWidth="2"
+                                    />
+                                </svg>
+                                {t('legendRating')}
+                            </span>
+                            <LegendToggle
+                                pressed={showPerformance}
+                                onChange={setShowPerformance}
+                                label={t('legendPerformance')}
+                            >
+                                <svg width="12" height="12" aria-hidden="true">
+                                    <path
+                                        d="M6 1L11 6L6 11L1 6Z"
+                                        fill="none"
+                                        stroke="var(--platform-ink-muted-strong)"
+                                        strokeWidth="1.5"
+                                    />
+                                </svg>
+                            </LegendToggle>
+                            <LegendToggle
+                                pressed={showRange}
+                                onChange={setShowRange}
+                                label={t('legendRange')}
+                            >
+                                <svg width="14" height="10" aria-hidden="true">
+                                    <rect
+                                        width="14"
+                                        height="10"
+                                        fill="var(--platform-ink)"
+                                        opacity="0.2"
+                                    />
+                                </svg>
+                            </LegendToggle>
+                        </div>
+                        <RatingChart
+                            points={points}
+                            showPerformance={showPerformance}
+                            showRange={showRange}
+                            roundName={roundName}
+                            formatDate={formatDate}
+                            formatShortDate={formatShortDate}
+                        />
+                    </div>
+                ) : null}
+
+                <div>
+                    <h3 className="text-sm font-semibold text-[var(--platform-ink)]">
+                        {t('historyTitle')}
+                    </h3>
+                    <div className="mt-2 max-h-[26rem] overflow-auto border-y border-[var(--platform-line)]">
+                        <table className="w-full border-collapse text-sm">
+                            <thead className="sticky top-0 z-10 bg-[var(--platform-paper)]">
+                                <tr className="border-b border-[var(--platform-line-strong)] text-xs uppercase tracking-[0.08em] text-[var(--platform-ink-muted)]">
+                                    <th
+                                        scope="col"
+                                        className="px-2 py-2.5 text-start font-semibold"
+                                    >
+                                        {t('colRound')}
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="hidden px-2 py-2.5 text-end font-semibold sm:table-cell"
+                                    >
+                                        {t('colPlace')}
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="hidden px-2 py-2.5 text-end font-semibold sm:table-cell"
+                                    >
+                                        {t('performance')}
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="hidden px-2 py-2.5 text-end font-semibold sm:table-cell"
+                                    >
+                                        {t('colChange')}
+                                    </th>
+                                    <th scope="col" className="px-2 py-2.5 text-end font-semibold">
+                                        {t('colRating')}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {[...profile.history].reverse().map((change) => (
+                                    <HistoryRow
+                                        key={change.competitionId}
+                                        change={change}
+                                        name={roundName(change)}
+                                        date={formatDate(change.date)}
+                                    />
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            ) : (
-                <RatedBody profile={profile as RatingProfile & { rating: number }} />
-            )}
+            </div>
         </section>
     );
 }
 
-function RatedBody({ profile }: { profile: RatingProfile & { rating: number } }) {
-    const t = useTranslations('rating');
-    const format = useFormatter();
-    const locale = useLocale();
-    const next = nextRatingTier(profile.rating);
-    const points = useMemo<Point[]>(() => {
-        if (profile.history.length === 0) return [];
-        return [
-            { index: 0, rating: profile.history[0].ratingBefore, change: null },
-            ...profile.history.map((change, i) => ({
-                index: i + 1,
-                rating: change.ratingAfter,
-                change,
-            })),
-        ];
-    }, [profile.history]);
-    const { domain, ticks } = useMemo(() => yScale(points.map((point) => point.rating)), [points]);
-    const name = (change: RatingChange) =>
-        locale === 'en' && change.competitionNameEn
-            ? change.competitionNameEn
-            : change.competitionName;
-    const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
-    const delta = (value: number) =>
-        value > 0 ? `+${value}` : value < 0 ? `−${Math.abs(value)}` : '0';
-
+function LegendToggle({
+    pressed,
+    onChange,
+    label,
+    children,
+}: {
+    pressed: boolean;
+    onChange: (pressed: boolean) => void;
+    label: string;
+    children: React.ReactNode;
+}) {
     return (
-        <div className="space-y-5 px-4 py-5 sm:px-6">
-            <dl className="flex flex-wrap items-end gap-x-8 gap-y-3">
-                <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
-                        {t('current')}
-                    </dt>
-                    <dd className="mt-1 flex items-center gap-3">
-                        <span className="text-4xl font-semibold tabular-nums tracking-[-0.04em] text-[var(--platform-ink)]">
-                            {profile.rating}
-                        </span>
-                        <RatingBadge
-                            rating={profile.rating}
-                            tier={profile.tier}
-                            showRating={false}
-                            className="text-sm"
-                        />
-                    </dd>
-                </div>
-                {profile.peak !== null ? (
-                    <div>
-                        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
-                            {t('peak')}
-                        </dt>
-                        <dd className="mt-1 text-xl font-semibold tabular-nums text-[var(--platform-ink)]">
-                            {profile.peak}
-                        </dd>
-                    </div>
-                ) : null}
-                <div>
-                    <dt className="sr-only">{t('history')}</dt>
-                    <dd className="text-sm text-[var(--platform-ink-muted-strong)]">
-                        {t('contests', { count: profile.contests })}
-                    </dd>
-                </div>
-            </dl>
-            <p className="text-sm text-[var(--platform-ink-muted-strong)]">
-                {next
-                    ? t('nextTier', {
-                          points: next.min - profile.rating,
-                          tier: t(`tiers.${next.tier}`),
-                      })
-                    : t('topTier')}
-            </p>
-
-            {points.length > 1 ? (
-                <figure className="space-y-2">
-                    <figcaption className="text-xs font-semibold text-[var(--platform-ink-muted)]">
-                        {t('chartLabel')}
-                    </figcaption>
-                    <div className="h-48 w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <LineChart
-                                data={points}
-                                margin={{ top: 8, right: 12, bottom: 4, left: 0 }}
-                                accessibilityLayer
-                                title={t('chartLabel')}
-                            >
-                                <CartesianGrid
-                                    vertical={false}
-                                    stroke="var(--platform-line)"
-                                    strokeWidth={1}
-                                />
-                                <XAxis dataKey="index" hide />
-                                {RATING_TIERS.filter(
-                                    ({ min }) => min > domain[0] && min <= domain[1],
-                                ).map(({ tier, min }) => (
-                                    <ReferenceLine
-                                        key={tier}
-                                        y={min}
-                                        stroke="var(--platform-line-strong)"
-                                        strokeWidth={1}
-                                        label={{
-                                            value: t(`tiers.${tier}`),
-                                            position: 'insideTopRight',
-                                            fill: 'var(--platform-ink-muted)',
-                                            fontSize: 11,
-                                            // Under the rating line (layer 400), as before
-                                            // recharts 3 put labels on top of everything.
-                                            zIndex: 350,
-                                        }}
-                                    />
-                                ))}
-                                <YAxis
-                                    domain={domain}
-                                    ticks={ticks}
-                                    width={44}
-                                    tickLine={false}
-                                    axisLine={false}
-                                    tick={{ fill: 'var(--platform-ink-muted)', fontSize: 12 }}
-                                />
-                                <Tooltip
-                                    cursor={{
-                                        stroke: 'var(--platform-line-strong)',
-                                        strokeWidth: 1,
-                                    }}
-                                    content={(props: TooltipContentProps) => (
-                                        <RatingTooltip
-                                            {...props}
-                                            name={name}
-                                            date={date}
-                                            delta={delta}
-                                        />
-                                    )}
-                                    isAnimationActive={false}
-                                />
-                                <Line
-                                    type="linear"
-                                    dataKey="rating"
-                                    stroke="var(--platform-violet)"
-                                    strokeWidth={2}
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    isAnimationActive={false}
-                                    dot={(props: { cx?: number; cy?: number; index?: number }) => {
-                                        const { cx, cy, index = 0 } = props;
-                                        const shown =
-                                            points.length <= MAX_DOTTED_POINTS ||
-                                            index === points.length - 1;
-                                        return cx == null || cy == null || !shown ? (
-                                            <g key={`dot-${index}`} />
-                                        ) : (
-                                            <circle
-                                                key={`dot-${index}`}
-                                                cx={cx}
-                                                cy={cy}
-                                                r={4}
-                                                fill="var(--platform-violet)"
-                                                stroke="var(--platform-paper)"
-                                                strokeWidth={2}
-                                            />
-                                        );
-                                    }}
-                                    activeDot={{
-                                        r: 5,
-                                        fill: 'var(--platform-violet)',
-                                        stroke: 'var(--platform-paper)',
-                                        strokeWidth: 2,
-                                    }}
-                                />
-                            </LineChart>
-                        </ResponsiveContainer>
-                    </div>
-                </figure>
-            ) : null}
-
-            <div>
-                <h3 className="text-sm font-semibold text-[var(--platform-ink)]">{t('history')}</h3>
-                <ol className="mt-2 max-h-72 divide-y divide-[var(--platform-line)] overflow-y-auto border-y border-[var(--platform-line)]">
-                    {[...profile.history].reverse().map((change) => (
-                        <li
-                            key={change.competitionId}
-                            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2.5 text-sm"
-                        >
-                            <span className="min-w-0">
-                                <Link
-                                    href={`/competitions/${change.competitionId}`}
-                                    className="block truncate font-semibold text-[var(--platform-ink)] underline-offset-4 hover:underline"
-                                >
-                                    {name(change)}
-                                </Link>
-                                <span className="text-xs text-[var(--platform-ink-muted)]">
-                                    {date(change.date)} ·{' '}
-                                    {t('place', { rank: change.rank, fieldSize: change.fieldSize })}
-                                </span>
-                            </span>
-                            <span className="text-end tabular-nums">
-                                <span className="block font-semibold text-[var(--platform-ink)]">
-                                    {change.ratingAfter}
-                                </span>
-                                <span className="block text-xs text-[var(--platform-ink-muted-strong)]">
-                                    {delta(change.delta)}
-                                </span>
-                            </span>
-                        </li>
-                    ))}
-                </ol>
-            </div>
-        </div>
+        <button
+            type="button"
+            aria-pressed={pressed}
+            onClick={() => onChange(!pressed)}
+            className={cn(
+                'inline-flex min-h-9 items-center gap-1.5 border border-[var(--platform-line)] px-2.5 font-medium transition-colors hover:border-[var(--platform-line-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-focus)]',
+                !pressed && 'text-[var(--platform-ink-muted)] line-through opacity-70',
+            )}
+        >
+            {children}
+            {label}
+        </button>
     );
 }
 
-function RatingTooltip({
-    active,
-    payload,
-    name,
-    date,
-    delta,
-}: TooltipContentProps & {
-    name: (change: RatingChange) => string;
-    date: (value: string) => string;
-    delta: (value: number) => string;
-}) {
+function HistoryRow({ change, name, date }: { change: RatingChange; name: string; date: string }) {
     const t = useTranslations('rating');
-    const point = payload?.[0]?.payload as Point | undefined;
-    if (!active || !point) return null;
+    const place = t('placeOf', { rank: change.rank, fieldSize: change.fieldSize });
+    const retitled = change.titleBefore !== change.titleAfter;
     return (
-        <div className="max-w-64 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 py-2 text-xs shadow-[3px_3px_0_var(--platform-line)]">
-            <p className="text-base font-bold tabular-nums text-[var(--platform-ink)]">
-                {point.rating}
-                {point.change ? (
-                    <span className="ms-2 text-xs font-semibold text-[var(--platform-ink-muted-strong)]">
-                        {delta(point.change.delta)}
+        <tr className="border-b border-[var(--platform-line)] last:border-b-0">
+            <th scope="row" className="min-w-0 px-2 py-2.5 text-start font-normal">
+                <Link
+                    href={`/competitions/${change.competitionId}`}
+                    className="font-semibold text-[var(--platform-ink)] underline-offset-4 hover:underline"
+                >
+                    {name}
+                </Link>
+                {change.weight < 1 ? (
+                    <span className="ms-2 inline-block border border-[var(--platform-line-strong)] px-1.5 text-[0.68rem] font-semibold text-[var(--platform-ink-muted-strong)]">
+                        {t('countsHalf')}
                     </span>
                 ) : null}
-            </p>
-            {point.change ? (
-                <>
-                    <p className="mt-1 font-semibold text-[var(--platform-ink)]">
-                        {name(point.change)}
-                    </p>
-                    <p className="text-[var(--platform-ink-muted)]">
-                        {date(point.change.date)} ·{' '}
-                        {t('place', { rank: point.change.rank, fieldSize: point.change.fieldSize })}
-                    </p>
-                </>
-            ) : (
-                <p className="mt-1 text-[var(--platform-ink-muted)]">{t('start')}</p>
-            )}
-        </div>
+                <span className="block text-xs text-[var(--platform-ink-muted)]">
+                    {date}
+                    <span className="sm:hidden">
+                        {' '}
+                        · {place} · {t('performance')} {change.performance}
+                    </span>
+                </span>
+            </th>
+            <td className="hidden whitespace-nowrap px-2 py-2.5 text-end tabular-nums text-[var(--platform-ink)] sm:table-cell">
+                {place}
+            </td>
+            <td className="hidden px-2 py-2.5 text-end sm:table-cell">
+                <span className="inline-flex items-center justify-end gap-1.5 font-semibold tabular-nums text-[var(--platform-ink)]">
+                    <RatingMarks title={ratingTitleOf(change.performance)} size={9} />
+                    {change.performance}
+                </span>
+            </td>
+            <td className="hidden whitespace-nowrap px-2 py-2.5 text-end sm:table-cell">
+                {change.first ? (
+                    <span className="text-xs text-[var(--platform-ink-muted)]">
+                        {t('firstRating')}
+                    </span>
+                ) : (
+                    <RatingDelta delta={change.delta} />
+                )}
+            </td>
+            <td className="px-2 py-2.5 text-end">
+                <RatingBadge rating={change.ratingAfter} title={change.titleAfter} />
+                {change.first ? null : (
+                    <span className="mt-1 block text-xs sm:hidden">
+                        <RatingDelta delta={change.delta} />
+                    </span>
+                )}
+                {retitled ? (
+                    <span className="mt-1 block text-[0.7rem] font-semibold text-[var(--platform-ink-muted-strong)]">
+                        {change.first
+                            ? t('startsAs', { title: t(`titles.${change.titleAfter}`) })
+                            : t('became', { title: t(`titles.${change.titleAfter}`) })}
+                    </span>
+                ) : null}
+            </td>
+        </tr>
     );
-}
-
-/**
- * A y range padded around the ratings, on round steps, with at most six ticks. The tier
- * thresholds inside it get lines of their own, labelled with the tier they start.
- */
-export function yScale(ratings: number[]): { domain: [number, number]; ticks: number[] } {
-    const values = ratings.length === 0 ? [800] : ratings;
-    const span = Math.max(...values) - Math.min(...values) + 80;
-    const step = span <= 250 ? 50 : span <= 500 ? 100 : 200;
-    const low = Math.floor((Math.min(...values) - 40) / step) * step;
-    const high = Math.ceil((Math.max(...values) + 40) / step) * step;
-    const ticks: number[] = [];
-    for (let tick = low; tick <= high; tick += step) ticks.push(tick);
-    return { domain: [low, high], ticks };
 }

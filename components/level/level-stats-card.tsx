@@ -90,7 +90,7 @@ export function LevelStatsCard({
                             <span
                                 className="text-base sm:text-lg flex-shrink-0"
                                 role="img"
-                                aria-label={tierConfig.name}
+                                aria-label={t(`tiers.${userLevel.tier}`)}
                             >
                                 {tierConfig.icon}
                             </span>
@@ -99,7 +99,7 @@ export function LevelStatsCard({
                         {/* Tier Name - responsive text */}
                         <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 text-xs sm:text-sm text-muted-foreground mb-2 sm:mb-3">
                             <SparklesIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0" />
-                            <span className="truncate">{userLevel.tierName}</span>
+                            <span className="truncate">{t(`tiers.${userLevel.tier}`)}</span>
                         </div>
 
                         {/* XP Progress - responsive layout */}

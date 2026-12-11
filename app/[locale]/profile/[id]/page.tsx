@@ -31,6 +31,7 @@ import {
     fetchAchievements,
 } from '@/lib/api';
 import { fetchUserLevel } from '@/lib/level/api';
+import { parseRatingProfile } from '@/lib/rating';
 import { getServerLocale } from '@/lib/i18n-server';
 import { generateProfileMetadata } from '@/lib/seo/page-metadata';
 import { generateProfilePageSchema } from '@/lib/seo/structured-data';
@@ -436,6 +437,16 @@ async function ProfilePage({
             } as ArticlePage;
         },
     );
+    // The rating (task RT-04) is asked for with the reader's session, so that the owner of
+    // a private profile sees their own, and arrives with the page.
+    const ratingPromise = fetchApi(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/profile/${encodeURIComponent(userId)}/rating`,
+    )
+        .then(async (res) => (res.ok ? parseRatingProfile(await res.json()) : null))
+        .catch((error) => {
+            console.error('[Profile] Failed to fetch the rating:', error);
+            return null;
+        });
     const publishedProblemsPromise = getProfilePublishedProblems(userId, locale)
         .then((publishedProblems) => ({
             publishedProblems,
@@ -562,10 +573,11 @@ async function ProfilePage({
     }
 
     // Academy progress is the student's own business: it is loaded for their profile only.
-    const [authoredArticles, publishedProblemsResult, academyProgress] = await Promise.all([
+    const [authoredArticles, publishedProblemsResult, academyProgress, rating] = await Promise.all([
         authoredArticlesPromise,
         publishedProblemsPromise,
         isOwnProfile ? loadAcademyProgress() : Promise.resolve(null),
+        ratingPromise,
     ]);
 
     return (
@@ -589,6 +601,7 @@ async function ProfilePage({
                 allAchievements={allAchievements}
                 userLevel={userLevel}
                 academyProgress={academyProgress}
+                rating={rating}
             />
         </>
     );

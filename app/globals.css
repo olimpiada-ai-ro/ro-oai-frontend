@@ -3254,3 +3254,39 @@ html[data-interface-theme='onia-v1'] .live-band {
         display: none;
     }
 }
+
+/* ==========================================================================
+ * Rating titles (task RT-02)
+ *
+ * One colour per title, for marks, chips and the bands of the rating chart. The
+ * two sets were checked on the platform's light and dark paper for colour-blind
+ * separation between neighbouring titles, for contrast and for vividness; on
+ * dark paper higher titles are brighter on purpose. A title never relies on its
+ * colour alone: it always comes with its mark or its name.
+ * ========================================================================== */
+
+:root {
+    --rating-novice: #616174;
+    --rating-apprentice: #138840;
+    --rating-practitioner: #159eab;
+    --rating-specialist: #0054bd;
+    --rating-expert: #926fe3;
+    --rating-candidate-master: #a80069;
+    --rating-master: #e56731;
+    --rating-grandmaster: #805e00;
+    --rating-up: #0f7a35;
+    --rating-down: #b3261e;
+}
+
+.dark {
+    --rating-novice: #a2a2b7;
+    --rating-apprentice: #2eb45c;
+    --rating-practitioner: #4fccd9;
+    --rating-specialist: #3d84ea;
+    --rating-expert: #b59bfd;
+    --rating-candidate-master: #e73e9a;
+    --rating-master: #fe8f5b;
+    --rating-grandmaster: #dbe248;
+    --rating-up: #4ccf7a;
+    --rating-down: #ff8f85;
+}

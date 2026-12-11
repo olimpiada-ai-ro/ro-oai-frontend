@@ -149,7 +149,7 @@ describe('ExperienceBar Property-Based Tests', () => {
                 const textContent = container?.textContent || '';
 
                 // Should contain tier name
-                const tierNames = ['Novice', 'Apprentice', 'Expert', 'Master', 'Legend'];
+                const tierNames = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond'];
                 const expectedTierName =
                     tierNames[['NOVICE', 'APPRENTICE', 'EXPERT', 'MASTER', 'LEGEND'].indexOf(tier)];
                 expect(textContent).toContain(expectedTierName);

@@ -52,6 +52,7 @@ vi.mock('@/i18n/routing', () => ({
 }));
 
 import { LeaderboardView } from '@/components/leaderboard-view';
+import type { RoundRatingChange } from '@/lib/rating';
 import type { GenericLeaderboardEntry } from '@/lib/types';
 import type { IdentityPresentation } from '@/lib/identity-presentation';
 
@@ -201,5 +202,122 @@ describe('LeaderboardView ordered by a metric', () => {
         expect(screen.getByRole('columnheader', { name: 'metric' })).not.toHaveAttribute(
             'aria-sort',
         );
+    });
+});
+
+describe('LeaderboardView with ratings', () => {
+    const rated: GenericLeaderboardEntry[] = [
+        { ...leaderboard[0], rating: 1294, ratingTitle: 'APPRENTICE' },
+        { ...leaderboard[1], rating: 2259, ratingTitle: 'MASTER' },
+        { ...leaderboard[2] },
+        // A backend from before the titles: a rating on another scale, and no title.
+        { ...leaderboard[3], rating: 874 },
+    ];
+    const order = () =>
+        screen
+            .getAllByRole('row')
+            .slice(1)
+            .map((row) => within(row).getByRole('link').textContent);
+
+    it('shows a rating that comes with its title, and no other', () => {
+        render(
+            <LeaderboardView leaderboard={rated} identitySurface="GLOBAL_LEADERBOARD" showRating />,
+        );
+
+        const rows = screen.getAllByRole('row').slice(1);
+        expect(within(rows[1]).getByText('2259').parentElement).toHaveAttribute(
+            'data-rating-title',
+            'MASTER',
+        );
+        expect(rows[3]).not.toHaveTextContent('874');
+        expect(within(rows[3]).getByText('—')).toBeInTheDocument();
+    });
+
+    it('can be ordered by rating, students without one last', async () => {
+        const user = userEvent.setup();
+        render(
+            <LeaderboardView leaderboard={rated} identitySurface="GLOBAL_LEADERBOARD" showRating />,
+        );
+        expect(order()).toEqual([1, 2, 3, 4].map((place) => `participant-${place}`));
+
+        await user.click(screen.getByRole('button', { name: 'sortByRating' }));
+        expect(order()).toEqual([2, 1, 3, 4].map((place) => `participant-${place}`));
+    });
+});
+
+describe('LeaderboardView after a rated round', () => {
+    const change = (userId: string, over: Partial<RoundRatingChange>): RoundRatingChange => ({
+        userId,
+        rank: 1,
+        performance: 2464,
+        ratingBefore: 1899,
+        ratingAfter: 2101,
+        delta: 202,
+        titleBefore: 'EXPERT',
+        titleAfter: 'CANDIDATE_MASTER',
+        ...over,
+    });
+    const changes = new Map(
+        [
+            change('user-1', {}),
+            change('user-2', {
+                performance: 1500,
+                ratingBefore: 1860,
+                ratingAfter: 1842,
+                delta: -18,
+                titleAfter: 'EXPERT',
+            }),
+            change('user-3', {
+                ratingBefore: null,
+                ratingAfter: 1276,
+                delta: 276,
+                titleBefore: null,
+            }),
+        ].map((entry) => [entry.userId, entry]),
+    );
+
+    it('adds everyone’s performance and rating change', () => {
+        render(
+            <LeaderboardView
+                leaderboard={leaderboard.slice(0, 4)}
+                simple
+                ratingChanges={changes}
+            />,
+        );
+
+        expect(screen.getAllByRole('columnheader').map((header) => header.textContent)).toEqual(
+            expect.arrayContaining(['round.colPerformance', 'round.colChange']),
+        );
+        const cells = screen
+            .getAllByRole('row')
+            .slice(1)
+            .map((row) =>
+                within(row)
+                    .getAllByRole('cell')
+                    .slice(-2)
+                    .map((cell) => cell.textContent),
+            );
+        expect(cells[0][0]).toBe('2464');
+        expect(cells[0][1]).toContain('+202');
+        expect(cells[0][1]).toContain('2101');
+        expect(cells[0][1]).toContain('round.newTitle');
+        expect(cells[1][1]).toContain('−18');
+        expect(cells[1][1]).not.toContain('round.newTitle');
+        // A first rating is a starting point, not a gain.
+        expect(cells[2][1]).toContain('round.firstRating');
+        expect(cells[2][1]).not.toContain('+276');
+        // A participant the round did not rate, such as a disqualified one.
+        expect(cells[3]).toEqual(['—', '—']);
+    });
+
+    it('stays as it was without changes', () => {
+        render(
+            <LeaderboardView
+                leaderboard={leaderboard.slice(0, 2)}
+                simple
+                ratingChanges={new Map()}
+            />,
+        );
+        expect(screen.queryByText('round.colChange')).not.toBeInTheDocument();
     });
 });

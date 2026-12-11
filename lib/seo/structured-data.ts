@@ -596,6 +596,8 @@ export function generateItemListSchema(
     items: GenericLeaderboardEntry[],
     locale: string = 'en',
     totalItems: number = items.length,
+    /** What orders the list, and what each entry's `totalScore` holds. */
+    measure: 'points' | 'rating' = 'points',
 ): object {
     const localePrefix = `/${locale}`;
     const leaderboardUrl = `${BASE_URL}${localePrefix}/leaderboard`;
@@ -604,7 +606,10 @@ export function generateItemListSchema(
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: 'MLCompete Leaderboard',
-        description: 'Top machine learning competitors ranked by total score',
+        description:
+            measure === 'rating'
+                ? 'Top machine learning competitors ranked by rating'
+                : 'Top machine learning competitors ranked by total score',
         url: leaderboardUrl,
         numberOfItems: totalItems,
         itemListElement: items.map((entry) => ({
@@ -615,7 +620,10 @@ export function generateItemListSchema(
                 name: entry.username,
                 url: `${BASE_URL}${localePrefix}${getProfileUrl(entry.userId, entry.username)}`,
                 image: getCrawlableAvatarUrl(entry.avatar),
-                description: `Rank #${entry.rank} with ${entry.totalScore} points`,
+                description:
+                    measure === 'rating'
+                        ? `Rank #${entry.rank} with a rating of ${entry.totalScore}`
+                        : `Rank #${entry.rank} with ${entry.totalScore} points`,
             },
         })),
     };
