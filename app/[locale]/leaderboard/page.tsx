@@ -45,9 +45,9 @@ async function loadPoints(locale: Locale): Promise<GenericLeaderboardEntry[] | n
 }
 
 /** The rating board; null when it cannot be read or nobody has a rating yet. */
-async function loadRatingBoard(): Promise<RatingBoard | null> {
+async function loadRatingBoard(locale: Locale): Promise<RatingBoard | null> {
     try {
-        const board = await fetchRatingBoard({ next: { revalidate: 30 } });
+        const board = await fetchRatingBoard(locale, { next: { revalidate: 30 } });
         return board.entries.length > 0 ? board : null;
     } catch (error) {
         console.error('[LeaderboardPage] Failed to load the rating board:', error);
@@ -66,7 +66,7 @@ async function LeaderboardPage({
 }) {
     const [locale, { view: requestedView }] = await Promise.all([getServerLocale(), searchParams]);
     const requested = requestedLeaderboardView(requestedView) ?? 'rating';
-    const board = requested === 'rating' ? await loadRatingBoard() : null;
+    const board = requested === 'rating' ? await loadRatingBoard(locale) : null;
     const view: LeaderboardPageView =
         requested === 'rating' ? (board ? 'rating' : 'points') : requested;
     const [points, t, tTracks] = await Promise.all([

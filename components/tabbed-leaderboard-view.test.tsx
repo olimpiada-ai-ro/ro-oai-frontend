@@ -121,7 +121,7 @@ describe('TabbedLeaderboardView', () => {
     it('opens on the board it is given, loading only that one', async () => {
         const season = renderView({ points: null, view: 'season' });
         expect(radio(/Sezonul/)).toBeChecked();
-        await waitFor(() => expect(mocks.fetchSeasonBoard).toHaveBeenCalledOnce());
+        await waitFor(() => expect(mocks.fetchSeasonBoard).toHaveBeenCalledExactlyOnceWith('ro'));
         expect(mocks.fetchPointsLeaderboard).not.toHaveBeenCalled();
         season.unmount();
 

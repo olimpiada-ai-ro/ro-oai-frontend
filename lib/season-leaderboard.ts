@@ -30,7 +30,11 @@ export function formatSeason(season: string): string {
     return season.replace('-', '–');
 }
 
-export async function fetchSeasonBoard(filter: SeasonFilter = {}): Promise<SeasonBoard> {
+/** A season's leaderboard, with the titles people carry in the reader's language. */
+export async function fetchSeasonBoard(
+    locale: string,
+    filter: SeasonFilter = {},
+): Promise<SeasonBoard> {
     const params = new URLSearchParams();
     if (filter.season) params.set('season', filter.season);
     if (filter.institutionId) params.set('institutionId', String(filter.institutionId));
@@ -38,6 +42,7 @@ export async function fetchSeasonBoard(filter: SeasonFilter = {}): Promise<Seaso
     const query = params.toString();
     const res = await fetchPublicApi(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/leaderboard/season${query ? `?${query}` : ''}`,
+        { headers: { 'accept-language': locale } },
     );
     if (!res.ok) {
         throw new Error(`Season leaderboard request failed with status ${res.status}`);

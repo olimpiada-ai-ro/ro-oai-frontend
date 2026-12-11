@@ -110,7 +110,7 @@ export function TabbedLeaderboardView({
         setIsLoadingSeason(true);
         setSeasonError(null);
         try {
-            setSeasonBoard(await fetchSeasonBoard());
+            setSeasonBoard(await fetchSeasonBoard(locale));
         } catch (error) {
             console.error('[TabbedLeaderboardView] Error fetching the season leaderboard:', error);
             setSeasonError(tRankings('loadError'));

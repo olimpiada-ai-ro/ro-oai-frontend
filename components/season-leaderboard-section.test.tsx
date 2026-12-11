@@ -115,7 +115,7 @@ describe('a season leaderboard the server already read', () => {
 
         expect(screen.getByTestId('table')).toHaveAttribute('data-loading', 'true');
         await waitFor(() => expect(screen.getByText('fetched')).toBeInTheDocument());
-        expect(mocks.fetchSeasonBoard).toHaveBeenCalledWith({
+        expect(mocks.fetchSeasonBoard).toHaveBeenCalledWith('en', {
             institutionId: 2053,
             countyId: undefined,
         });
@@ -125,7 +125,7 @@ describe('a season leaderboard the server already read', () => {
         render(withMessages(<SeasonLeaderboardSection countyId={12} />));
 
         await waitFor(() => expect(screen.getByText('fetched')).toBeInTheDocument());
-        expect(mocks.fetchSeasonBoard).toHaveBeenCalledWith({
+        expect(mocks.fetchSeasonBoard).toHaveBeenCalledWith('en', {
             institutionId: undefined,
             countyId: 12,
         });
