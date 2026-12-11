@@ -856,6 +856,47 @@ export async function generateTheoryMetadata(locale: string): Promise<PageMetada
     );
 }
 
+// ============================================================================
+// Rating Guide Metadata (task RT-07)
+// ============================================================================
+
+/** The page that explains the rating and its titles, at /rating. */
+export async function generateRatingGuideMetadata(locale: string): Promise<PageMetadata> {
+    const canonicalUrl = getCanonicalUrl('/rating', locale);
+    let title = 'How the rating works - MLCompete';
+    let description =
+        'How the MLCompete rating is worked out from rated machine learning rounds, what each title from Novice to Grandmaster needs, and why a rating moves.';
+    try {
+        const messages = await getMessages(locale as any);
+        title = messages.rating?.guide?.title || title;
+        description = messages.rating?.guide?.lead || description;
+    } catch (error) {
+        console.error('[SEO] Failed to load the rating guide metadata messages:', error);
+    }
+
+    let ogImage: string;
+    try {
+        ogImage = generateGenericOgImageUrl(getOgDisplayTitle(title), description, {
+            kind: 'leaderboard',
+        });
+    } catch {
+        ogImage = getFallbackOgImageUrl();
+    }
+
+    return generateMetadata(
+        validateMetadataConfig({
+            title,
+            description,
+            keywords: ['rating', 'Elo', 'ONIA', 'machine learning'],
+            image: ogImage,
+            type: 'website',
+            locale,
+            alternateLocales: SUPPORTED_LOCALES.filter((l) => l !== locale),
+            canonicalUrl,
+        }),
+    );
+}
+
 /** One module of the ONIA Path; unknown modules are not indexed. */
 export async function generatePathModuleMetadata(
     module: {

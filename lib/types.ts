@@ -1,6 +1,6 @@
 import type { IdentityPresentation } from '@/lib/identity-presentation';
 import type { SkillTag } from '@/lib/skill-tags';
-import type { RatingTier } from '@/lib/rating';
+import type { RatingTitle } from '@/lib/rating';
 
 export type Page<T> = {
     content: T[];
@@ -322,9 +322,13 @@ export type GenericLeaderboardEntry = {
     level?: number; // User's level (1-50)
     tier?: string; // User's level tier (NOVICE, APPRENTICE, EXPERT, MASTER, LEGEND)
     identityPresentation?: IdentityPresentation | null;
-    /** The rating from rated rounds (task T-11), null before the first one. */
+    /**
+     * The rating from rated rounds with its title (tasks T-11 and RT-02), null before the
+     * first one. A backend from before the titles sends a rating on another scale and no
+     * title: without a title the rating is not shown.
+     */
     rating?: number | null;
-    ratingTier?: RatingTier | null;
+    ratingTitle?: RatingTitle | null;
 };
 
 export type CompetitionType = 'CLASSIC' | 'CASUAL' | 'HYBRID';

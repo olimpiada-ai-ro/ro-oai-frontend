@@ -36,6 +36,8 @@ import { getPracticePaths, parseFirstProblemId } from '@/lib/practice-paths';
 import type { ArticleSummary } from '@/lib/articles';
 import type { Today } from '@/lib/today';
 import { HomeTodayPanel } from '@/components/home-today-panel';
+import { HomeLeadersSection } from '@/components/home-leaders-section';
+import type { TopLeaders } from '@/lib/top-leaders';
 
 type HomeContentProps = {
     locale: Locale;
@@ -50,6 +52,8 @@ type HomeContentProps = {
     articlesUnavailable: boolean;
     /** The signed-in student's "Astăzi" panel (task T-27); null for visitors. */
     today?: Today | null;
+    /** The first of both leaderboards (task RT-12); null when they could not be read. */
+    leaders?: TopLeaders | null;
 };
 
 /** Cards under the hero; further running competitions are one click away. */
@@ -67,6 +71,7 @@ export async function HomeContent({
     articles,
     articlesUnavailable,
     today = null,
+    leaders = null,
 }: HomeContentProps) {
     const t = await getTranslations();
     const tPaths = await getTranslations('onboarding.paths');
@@ -305,6 +310,10 @@ export async function HomeContent({
                     locale={locale}
                     firstProblemHref={firstProblemId ? `/problems/${firstProblemId}` : '/problems'}
                 />
+            )}
+
+            {leaders && !isCompetitionMode && (
+                <HomeLeadersSection leaders={leaders} locale={locale} />
             )}
 
             {!isCompetitionMode && (

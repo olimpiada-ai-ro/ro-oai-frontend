@@ -22,6 +22,7 @@ import {
 import { AchievementCard } from '@/components/achievements/achievement-card';
 import { AchievementLeaderboard } from '@/components/achievements/achievement-leaderboard';
 import { UserComparisonView } from '@/components/achievements/user-comparison-view';
+import { Link } from '@/i18n/routing';
 import {
     fetchAchievements,
     fetchUserAchievements,
@@ -228,6 +229,16 @@ export default function AchievementsPage() {
                 title={t('pageTitle')}
                 description={t('pageDescription')}
             />
+
+            <p className="mt-6 max-w-none text-sm leading-6 text-[var(--platform-ink-muted)]">
+                {t('levelNote')}{' '}
+                <Link
+                    href="/rating"
+                    className="whitespace-nowrap font-semibold text-[var(--platform-violet)] underline-offset-4 hover:underline"
+                >
+                    {t('levelNoteLink')}
+                </Link>
+            </p>
 
             {userId && (
                 <dl className="mt-8 grid grid-cols-2 border-y border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] md:grid-cols-4">

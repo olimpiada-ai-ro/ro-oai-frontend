@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Building2, Globe2, Users } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
 import { CountryRankingsView } from '@/components/country-rankings-view';
@@ -14,8 +14,9 @@ import {
 import { LeaderboardView } from '@/components/leaderboard-view';
 import { TabNavigation, type TabConfig } from '@/components/tab-navigation';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
-import { useRouter } from '@/i18n/routing';
 import { getCountryRankings } from '@/lib/api';
+import type { PracticeView } from '@/lib/leaderboard-views';
+import { fetchPointsLeaderboard } from '@/lib/points-leaderboard';
 import { fetchPublicApi } from '@/lib/public-api';
 import {
     fetchSeasonBoard,
@@ -28,9 +29,11 @@ import type { CountryRanking, GenericLeaderboardEntry, InstitutionRanking } from
 type TabId = 'users' | 'institutions' | 'countries';
 
 interface TabbedLeaderboardViewProps {
-    initialUserLeaderboard: GenericLeaderboardEntry[];
-    initialUserError?: string | null;
-    isCompetition?: boolean;
+    /** The all-time points as the page loaded them; null loads them when they are shown. */
+    initialUserLeaderboard: GenericLeaderboardEntry[] | null;
+    initialView?: PracticeView;
+    /** Called with the board in view whenever another one is chosen. */
+    onViewChange?: (view: PracticeView) => void;
 }
 
 type InstitutionRankingApiEntry = {
@@ -49,17 +52,26 @@ type InstitutionRankingApiEntry = {
     flagEmoji?: string;
 };
 
+/**
+ * The practice boards (task RT-10): points from problems by participant, over all time or
+ * this season, and by school and country. Each is loaded the first time it is shown.
+ */
 export function TabbedLeaderboardView({
     initialUserLeaderboard,
-    initialUserError = null,
-    isCompetition = false,
+    initialView = 'points',
+    onViewChange,
 }: TabbedLeaderboardViewProps) {
     const t = useTranslations('leaderboard');
     const tCommon = useTranslations('common');
     const tRankings = useTranslations('rankings');
-    const router = useRouter();
+    const locale = useLocale();
     const { trackLeaderboard } = useGTMTracker();
-    const [activeTab, setActiveTab] = useState<TabId>('users');
+    const [activeTab, setActiveTab] = useState<TabId>(
+        initialView === 'institutions' || initialView === 'countries' ? initialView : 'users',
+    );
+    const [points, setPoints] = useState(initialUserLeaderboard);
+    const [isLoadingPoints, setIsLoadingPoints] = useState(false);
+    const [pointsError, setPointsError] = useState<string | null>(null);
     const [institutionRankings, setInstitutionRankings] = useState<InstitutionRanking[] | null>(
         null,
     );
@@ -72,11 +84,26 @@ export function TabbedLeaderboardView({
     const hasLoadedCountries = useRef(false);
     const hasTrackedInitialView = useRef(false);
     const scrollPositionRef = useRef<Partial<Record<TabId, number>>>({ users: 0 });
-    const [scope, setScope] = useState<LeaderboardScope>('all');
+    const [scope, setScope] = useState<LeaderboardScope>(
+        initialView === 'season' ? 'season' : 'all',
+    );
     const [seasonBoard, setSeasonBoard] = useState<SeasonBoard | null>(null);
     const [isLoadingSeason, setIsLoadingSeason] = useState(false);
     const [seasonError, setSeasonError] = useState<string | null>(null);
     const [seasonLabel] = useState(() => formatSeason(seasonOf(new Date())));
+
+    const loadPoints = async () => {
+        setIsLoadingPoints(true);
+        setPointsError(null);
+        try {
+            setPoints(await fetchPointsLeaderboard(locale));
+        } catch (error) {
+            console.error('[TabbedLeaderboardView] Error fetching the points leaderboard:', error);
+            setPointsError(tRankings('loadError'));
+        } finally {
+            setIsLoadingPoints(false);
+        }
+    };
 
     // Task T-12: the season's board is loaded the first time it is chosen.
     const loadSeason = async () => {
@@ -94,20 +121,27 @@ export function TabbedLeaderboardView({
 
     const handleScopeChange = (next: LeaderboardScope) => {
         setScope(next);
-        if (next === 'season' && !seasonBoard && !isLoadingSeason) {
-            void loadSeason();
-        }
+        onViewChange?.(next === 'season' ? 'season' : 'points');
     };
+
+    // Each board is asked for the first time it is in view.
+    useEffect(() => {
+        if (activeTab === 'institutions') void fetchInstitutionRankings();
+        else if (activeTab === 'countries') void fetchCountryRankings();
+        else if (scope === 'season') {
+            if (!seasonBoard && !isLoadingSeason) void loadSeason();
+        } else if (points === null && !isLoadingPoints) void loadPoints();
+    }, [activeTab, scope]);
 
     useEffect(() => {
         if (hasTrackedInitialView.current) return;
 
-        trackLeaderboard('view', 'users', {
-            entryCount: initialUserLeaderboard.length,
-            isCompetition,
+        trackLeaderboard('view', activeTab, {
+            entryCount: points?.length,
+            isCompetition: false,
         });
         hasTrackedInitialView.current = true;
-    }, [initialUserLeaderboard.length, isCompetition, trackLeaderboard]);
+    }, [activeTab, points?.length, trackLeaderboard]);
 
     const fetchInstitutionRankings = async () => {
         if (hasLoadedInstitutions.current || isLoadingInstitutions) return;
@@ -219,22 +253,15 @@ export function TabbedLeaderboardView({
         const previousTab = activeTab;
         scrollPositionRef.current[activeTab] = window.scrollY;
         setActiveTab(newTab);
+        onViewChange?.(newTab === 'users' ? (scope === 'season' ? 'season' : 'points') : newTab);
 
         // `selectedTab` is the name Analytics has a dimension for ("Selected tab").
         trackLeaderboard('tab_change', newTab, {
             selectedTab: newTab,
             previousTab,
-            isCompetition,
+            isCompetition: false,
         });
-        trackLeaderboard('view', newTab, { isCompetition });
-
-        if (newTab === 'institutions' && !hasLoadedInstitutions.current) {
-            void fetchInstitutionRankings();
-        }
-
-        if (newTab === 'countries' && !hasLoadedCountries.current) {
-            void fetchCountryRankings();
-        }
+        trackLeaderboard('view', newTab, { isCompetition: false });
 
         const savedPosition = scrollPositionRef.current[newTab];
         if (savedPosition !== undefined) {
@@ -242,12 +269,14 @@ export function TabbedLeaderboardView({
         }
     };
 
+    const shownEntries = scope === 'season' ? seasonBoard?.entries : points;
+
     const tabs: TabConfig[] = [
         {
             id: 'users',
             label: t('tabs.users'),
             icon: Users,
-            count: initialUserLeaderboard.length,
+            count: points?.length,
             ariaLabel: t('tabs.usersAriaLabel'),
         },
         {
@@ -284,40 +313,41 @@ export function TabbedLeaderboardView({
                         tabIndex={0}
                         className="focus:outline-none"
                     >
-                        {!isCompetition ? (
-                            <div className="mb-6">
-                                <LeaderboardScopeToggle
-                                    scope={scope}
-                                    season={
-                                        seasonBoard ? formatSeason(seasonBoard.season) : seasonLabel
-                                    }
-                                    onChange={handleScopeChange}
-                                />
-                            </div>
-                        ) : null}
-                        {scope === 'season' && !isCompetition ? (
+                        <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                            <LeaderboardScopeToggle
+                                scope={scope}
+                                season={
+                                    seasonBoard ? formatSeason(seasonBoard.season) : seasonLabel
+                                }
+                                onChange={handleScopeChange}
+                            />
+                            {shownEntries ? (
+                                <span className="text-sm font-semibold tabular-nums text-[var(--platform-ink-muted-strong)]">
+                                    {tRankings('resultsCount', { count: shownEntries.length })}
+                                </span>
+                            ) : null}
+                        </div>
+                        {scope === 'season' ? (
                             <LeaderboardView
                                 key="season"
                                 leaderboard={seasonBoard?.entries ?? []}
                                 identitySurface="GLOBAL_LEADERBOARD"
-                                isLoading={isLoadingSeason}
+                                isLoading={!seasonBoard && !seasonError}
                                 error={seasonError}
                                 onRetry={() => void loadSeason()}
+                                showHeading={false}
                                 showRating
                             />
                         ) : (
                             <LeaderboardView
                                 key="all"
-                                leaderboard={initialUserLeaderboard}
-                                simple={isCompetition}
-                                identitySurface={
-                                    isCompetition
-                                        ? 'RESTRICTED_COMPETITION_LEADERBOARD'
-                                        : 'GLOBAL_LEADERBOARD'
-                                }
-                                error={initialUserError}
-                                onRetry={() => router.refresh()}
-                                showRating={!isCompetition}
+                                leaderboard={points ?? []}
+                                identitySurface="GLOBAL_LEADERBOARD"
+                                isLoading={!points && !pointsError}
+                                error={pointsError}
+                                onRetry={() => void loadPoints()}
+                                showHeading={false}
+                                showRating
                             />
                         )}
                     </div>

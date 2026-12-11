@@ -15,6 +15,9 @@ import StatusPillInner from '@/components/competition-status-pill';
 import { AntiCheatBadge } from '@/components/anti-cheat-badge';
 import { AntiCheatRulesSection } from '@/components/anti-cheat-rules-section';
 import { SebRequiredBadge } from '@/components/seb-required-badge';
+import { RatedRoundBadge } from '@/components/rating/rated-round-badge';
+import { useRoundRatingChanges } from '@/hooks/use-round-rating-changes';
+import type { RoundRatingChange } from '@/lib/rating';
 import { SebDownloadSection } from '@/components/seb-download-section';
 import {
     AntiCheatConnectionProvider,
@@ -396,12 +399,15 @@ function TabsInner({
     setForceOpenSelectedSubmissions,
     showFinishConfirm,
     setShowFinishConfirm,
+    ratingChanges,
 }: {
     competition: CompetitionUserResponse;
     leaderboard: {
         partialLeaderboard: GenericLeaderboardEntry[];
         completeLeaderboard: GenericLeaderboardEntry[] | null;
     };
+    /** What the round changed in ratings, by user id, once it counts (task RT-06). */
+    ratingChanges?: ReadonlyMap<string, RoundRatingChange>;
     onLeaderboardView?: () => void;
     onEditorialView?: () => void;
     setForceOpenSelectedSubmissions: (val: boolean) => void;
@@ -875,6 +881,7 @@ function TabsInner({
                         showAwardRank={competition.showAwardRank}
                         simple={true}
                         isLoading={false}
+                        ratingChanges={ratingChanges}
                         identitySurface={
                             competition.competitionType === 'CASUAL'
                                 ? 'CASUAL_COMPETITION_LEADERBOARD'
@@ -1324,6 +1331,8 @@ export function CompetitionDetails({
     const { addDisqualifiedCompetition } = useDisqualificationNotifications();
     const nowMs = useCompetitionBoundaryTime(competition.startTime, competition.endTime);
     const router = useRouter();
+    // Whether the round is rated and, once it counts, what it changed (task RT-06).
+    const { round: ratedRound, byUser: ratingChanges } = useRoundRatingChanges(competition.id);
 
     // Register disqualification status from server response
     useEffect(() => {
@@ -1440,6 +1449,7 @@ export function CompetitionDetails({
             setForceOpenSelectedSubmissions={setForceOpenSelectedSubmissions}
             showFinishConfirm={showFinishConfirm}
             setShowFinishConfirm={setShowFinishConfirm}
+            ratingChanges={ratingChanges}
         />
     );
 
@@ -1509,6 +1519,9 @@ export function CompetitionDetails({
                                     required={competition.sebRequired === true}
                                     size="md"
                                 />
+                                {ratedRound?.rated ? (
+                                    <RatedRoundBadge weight={ratedRound.weight} size="md" />
+                                ) : null}
                             </div>
                             <div className="mt-6 max-w-xl border-t border-[var(--platform-line)] pt-4">
                                 <CompetitionDateDisplayClient

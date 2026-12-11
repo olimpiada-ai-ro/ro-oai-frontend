@@ -1,17 +1,16 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import type React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 
+import enMessages from '@/locales/en.json';
 import roMessages from '@/locales/ro.json';
+import type { RatingChange, RatingProfile } from '@/lib/rating';
 
-const mocks = vi.hoisted(() => ({ fetchRatingProfile: vi.fn() }));
+const mocks = vi.hoisted(() => ({ chart: vi.fn() }));
 
-vi.mock('@/lib/rating', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('@/lib/rating')>()),
-    fetchRatingProfile: mocks.fetchRatingProfile,
-}));
 vi.mock('@/i18n/routing', () => ({
     Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
         <a href={href} {...rest}>
@@ -19,105 +18,154 @@ vi.mock('@/i18n/routing', () => ({
         </a>
     ),
 }));
+// The drawing has no size in tests; its own numbers are in rating-chart.test.ts.
+vi.mock('@/components/rating/rating-chart', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@/components/rating/rating-chart')>()),
+    RatingChart: (props: Record<string, unknown>) => {
+        mocks.chart(props);
+        return <div data-testid="rating-chart" />;
+    },
+}));
 
-import { ProfileRatingCard, yScale } from '@/components/rating/profile-rating-card';
+import { ProfileRatingCard } from '@/components/rating/profile-rating-card';
 
-function renderCard(isOwnProfile = false) {
+const change = (over: Partial<RatingChange>): RatingChange => ({
+    competitionId: 11,
+    competitionName: 'Etapa locală',
+    competitionNameEn: 'Local stage',
+    date: '2026-02-14T10:00:00Z',
+    ratingBefore: 1000,
+    ratingAfter: 1402,
+    delta: 402,
+    rank: 62,
+    fieldSize: 217,
+    performance: 1718,
+    titleBefore: null,
+    titleAfter: 'PRACTITIONER',
+    first: true,
+    low: 1449,
+    high: 1863,
+    weight: 1,
+    score: 200,
+    ...over,
+});
+
+const rated: RatingProfile = {
+    rating: 2113,
+    title: 'CANDIDATE_MASTER',
+    peak: 2140,
+    peakTitle: 'CANDIDATE_MASTER',
+    contests: 3,
+    history: [
+        change({}),
+        change({
+            competitionId: 23,
+            competitionName: 'Lot - Proba 1',
+            competitionNameEn: null,
+            date: '2026-05-23T10:00:00Z',
+            ratingBefore: 1402,
+            ratingAfter: 2140,
+            delta: 738,
+            rank: 2,
+            fieldSize: 31,
+            performance: 2335,
+            titleBefore: 'PRACTITIONER',
+            titleAfter: 'CANDIDATE_MASTER',
+            first: false,
+        }),
+        change({
+            competitionId: 26,
+            competitionName: 'Temă IOAI',
+            competitionNameEn: 'IOAI home task',
+            date: '2026-08-03T10:00:00Z',
+            ratingBefore: 2140,
+            ratingAfter: 2113,
+            delta: -27,
+            rank: 20,
+            fieldSize: 27,
+            performance: 1900,
+            titleBefore: 'CANDIDATE_MASTER',
+            titleAfter: 'CANDIDATE_MASTER',
+            first: false,
+            weight: 0.5,
+        }),
+    ],
+    place: 5,
+    ratedStudents: 357,
+    low: 2041,
+    high: 2217,
+    bestPerformance: 2335,
+    start: 1000,
+    nextRound: null,
+};
+
+function renderCard({
+    profile = rated,
+    locale = 'ro',
+}: { profile?: RatingProfile; locale?: 'ro' | 'en' } = {}) {
     return render(
-        <NextIntlClientProvider locale="ro" messages={roMessages} timeZone="Europe/Bucharest">
-            <ProfileRatingCard profileIdentifier="ana" isOwnProfile={isOwnProfile} />
+        <NextIntlClientProvider
+            locale={locale}
+            messages={locale === 'ro' ? roMessages : enMessages}
+            timeZone="Europe/Bucharest"
+        >
+            <ProfileRatingCard profile={profile} />
         </NextIntlClientProvider>,
     );
 }
 
 describe('ProfileRatingCard', () => {
-    beforeEach(() => mocks.fetchRatingProfile.mockReset());
+    beforeEach(() => mocks.chart.mockReset());
 
-    it('shows the rating, its tier, the next tier and every rated round', async () => {
-        mocks.fetchRatingProfile.mockResolvedValue({
-            rating: 862,
-            tier: 'NETWORK',
-            peak: 874,
-            contests: 2,
-            history: [
-                {
-                    competitionId: 11,
-                    competitionName: 'Etapa locală',
-                    competitionNameEn: 'Local stage',
-                    date: '2026-01-24T10:00:00Z',
-                    ratingBefore: 800,
-                    ratingAfter: 874,
-                    delta: 74,
-                    rank: 3,
-                    fieldSize: 41,
-                },
-                {
-                    competitionId: 14,
-                    competitionName: 'Etapa județeană',
-                    competitionNameEn: null,
-                    date: '2026-03-07T10:00:00Z',
-                    ratingBefore: 874,
-                    ratingAfter: 862,
-                    delta: -12,
-                    rank: 20,
-                    fieldSize: 60,
-                },
-            ],
-        });
-
+    it('lists the rounds, newest first, with what each changed', () => {
         renderCard();
 
-        expect(await screen.findByText('Încă 38 puncte până la Ansamblu.')).toBeInTheDocument();
-        const current = screen.getByText('Rating actual').parentElement as HTMLElement;
-        expect(current).toHaveTextContent('862');
-        expect(current).toHaveTextContent('Rețea');
-        expect(screen.getByText('Maxim').parentElement).toHaveTextContent('874');
-        expect(screen.getByText('2 runde')).toBeInTheDocument();
-        const rounds = within(screen.getByRole('list')).getAllByRole('listitem');
-        expect(rounds).toHaveLength(2);
-        expect(rounds[0]).toHaveTextContent('Etapa județeană');
-        expect(rounds[0]).toHaveTextContent('locul 20 din 60');
-        expect(rounds[0]).toHaveTextContent('−12');
-        expect(rounds[1]).toHaveTextContent('+74');
-        expect(within(rounds[1]).getByRole('link')).toHaveAttribute('href', '/competitions/11');
+        const rows = within(screen.getByRole('table')).getAllByRole('row').slice(1);
+        expect(rows).toHaveLength(3);
+        expect(rows[0]).toHaveTextContent('Temă IOAI');
+        expect(rows[0]).toHaveTextContent('contează pe jumătate');
+        expect(rows[0]).toHaveTextContent('20 din 27');
+        expect(rows[0]).toHaveTextContent('−27');
+        expect(rows[0]).not.toHaveTextContent('a devenit');
+        expect(rows[1]).toHaveTextContent('+738');
+        expect(rows[1]).toHaveTextContent('a devenit Candidat Maestru');
+        expect(rows[1]).not.toHaveTextContent('contează pe jumătate');
+        // A first rating is a starting point, not a gain.
+        expect(rows[2]).toHaveTextContent('primul rating');
+        expect(rows[2]).toHaveTextContent('pornește ca Practician');
+        expect(rows[2]).not.toHaveTextContent('+402');
+        expect(within(rows[2]).getByRole('link')).toHaveAttribute('href', '/competitions/11');
     });
 
-    it('explains a missing rating', async () => {
-        mocks.fetchRatingProfile.mockResolvedValue({
-            rating: null,
-            tier: null,
-            peak: null,
-            contests: 0,
-            history: [],
-        });
-
-        renderCard(true);
-
-        expect(await screen.findByText('Fără rating încă')).toBeInTheDocument();
-        expect(
-            screen.getByText('Ratingul apare după prima rundă cu rating la care participi.'),
-        ).toBeInTheDocument();
-    });
-
-    it('says when the rating cannot be loaded', async () => {
-        mocks.fetchRatingProfile.mockResolvedValue(null);
+    it('draws the rounds from the start value, and hides what is switched off', async () => {
+        const user = userEvent.setup();
         renderCard();
-        await waitFor(() =>
-            expect(screen.getByText('Nu am putut încărca ratingul.')).toBeInTheDocument(),
-        );
-    });
-});
 
-describe('yScale', () => {
-    it('pads the ratings on round steps', () => {
-        expect(yScale([800, 830, 814])).toEqual({
-            domain: [750, 900],
-            ticks: [750, 800, 850, 900],
+        const first = mocks.chart.mock.lastCall?.[0];
+        expect(first.points.map((point: { rating: number }) => point.rating)).toEqual([
+            1000, 1402, 2140, 2113,
+        ]);
+        expect(first).toMatchObject({ showPerformance: true, showRange: true });
+
+        const toggle = screen.getByRole('button', { name: 'Performanța din rundă' });
+        expect(toggle).toHaveAttribute('aria-pressed', 'true');
+        await user.click(toggle);
+        expect(toggle).toHaveAttribute('aria-pressed', 'false');
+        expect(mocks.chart.mock.lastCall?.[0]).toMatchObject({
+            showPerformance: false,
+            showRange: true,
         });
-        expect(yScale([800, 1020])).toEqual({
-            domain: [700, 1100],
-            ticks: [700, 800, 900, 1000, 1100],
-        });
-        expect(yScale([650, 1150])).toEqual({ domain: [600, 1200], ticks: [600, 800, 1000, 1200] });
+    });
+
+    it('names the rounds in English for an English reader, where they have a name', () => {
+        renderCard({ locale: 'en' });
+
+        expect(screen.getByRole('link', { name: 'Local stage' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Lot - Proba 1' })).toBeInTheDocument();
+    });
+
+    it('has nothing to show before the first rated round', () => {
+        const { container } = renderCard({ profile: { ...rated, rating: null, history: [] } });
+        expect(container).toBeEmptyDOMElement();
     });
 });

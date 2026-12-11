@@ -19,6 +19,7 @@ import { getPublishedArticles } from '@/lib/articles';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import { fetchToday } from '@/lib/today';
+import { fetchTopLeaders } from '@/lib/top-leaders';
 import { withMessages } from '@/lib/page-messages';
 
 type Props = {
@@ -85,21 +86,28 @@ async function HomePageFeed({ locale }: { locale: Locale }) {
     competitionsUrl.searchParams.set('page', '0');
     competitionsUrl.searchParams.set('size', '100');
 
-    const [problemsResult, competitionsResult, currentCompetitionState, articlesResult, today] =
-        await Promise.all([
-            loadPage<HomepageProblem>(problemsUrl, 'problems'),
-            loadPage<CompetitionUserListResponse>(competitionsUrl, 'competitions'),
-            getCurrentCompetitionState(),
-            // Publication order, so editing an article doesn't move it to the front.
-            getPublishedArticles({ page: 0, size: 3, locale, sort: 'published' })
-                .then((data) => ({ data, unavailable: false }))
-                .catch((error) => {
-                    console.error('Error loading articles on the homepage:', error);
-                    return { data: null, unavailable: true };
-                }),
-            // "Astăzi" for signed-in students (task T-27); visitors skip the request.
-            getServerSession(authOptions).then((session) => (session ? fetchToday() : null)),
-        ]);
+    const [
+        problemsResult,
+        competitionsResult,
+        currentCompetitionState,
+        articlesResult,
+        today,
+        leaders,
+    ] = await Promise.all([
+        loadPage<HomepageProblem>(problemsUrl, 'problems'),
+        loadPage<CompetitionUserListResponse>(competitionsUrl, 'competitions'),
+        getCurrentCompetitionState(),
+        // Publication order, so editing an article doesn't move it to the front.
+        getPublishedArticles({ page: 0, size: 3, locale, sort: 'published' })
+            .then((data) => ({ data, unavailable: false }))
+            .catch((error) => {
+                console.error('Error loading articles on the homepage:', error);
+                return { data: null, unavailable: true };
+            }),
+        // "Astăzi" for signed-in students (task T-27); visitors skip the request.
+        getServerSession(authOptions).then((session) => (session ? fetchToday() : null)),
+        fetchTopLeaders(),
+    ]);
 
     const competitionPage = competitionsResult.data;
     const publicCompetitionCount = getHomepageCompetitionCount(
@@ -120,6 +128,7 @@ async function HomePageFeed({ locale }: { locale: Locale }) {
             articles={articlesResult.data?.content ?? []}
             articlesUnavailable={articlesResult.unavailable}
             today={today}
+            leaders={leaders}
         />
     );
 }
