@@ -8,13 +8,14 @@ import { Button } from '@/components/ui/button';
 import type { AchievementRarity, UserAchievement } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { getRarityStyles } from './achievement-card';
+import { AchievementIcon } from './achievement-icon';
 
 const raritySurfaceStyles: Record<AchievementRarity, string> = {
     COMMON: 'bg-[var(--platform-paper-strong)]',
     UNCOMMON: 'bg-[color-mix(in_oklch,var(--platform-citron)_18%,var(--platform-paper))]',
     RARE: 'bg-[color-mix(in_oklch,var(--platform-violet)_10%,var(--platform-paper))]',
     EPIC: 'bg-[color-mix(in_oklch,var(--platform-coral)_13%,var(--platform-paper))]',
-    LEGENDARY: 'bg-[var(--platform-citron)] text-[var(--platform-on-accent)]',
+    LEGENDARY: 'bg-amber-100/70 dark:bg-amber-900/20',
 };
 
 export interface AchievementShowcaseProps {
@@ -108,7 +109,7 @@ function ShowcaseSlot({
     if (!achievement) {
         return (
             <div
-                className="grid aspect-square min-h-12 place-items-center border border-dashed border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-[var(--platform-ink-muted)] sm:min-h-24"
+                className="grid aspect-square w-full min-w-0 min-h-12 place-items-center border border-dashed border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-[var(--platform-ink-muted)] sm:min-h-24"
                 role="listitem"
                 aria-label={`${t('noAchievementsSelected')} ${index + 1}`}
             >
@@ -126,35 +127,20 @@ function ShowcaseSlot({
     return (
         <div
             className={cn(
-                'group relative flex aspect-square min-h-12 flex-col items-center justify-center gap-1.5 overflow-hidden border border-[var(--platform-line-strong)] p-1.5 text-center transition-colors hover:border-[var(--platform-violet)] sm:min-h-24 sm:gap-2 sm:p-3',
+                'flex aspect-square w-full min-w-0 min-h-12 flex-col items-center justify-center gap-1 border border-[var(--platform-line-strong)] p-1 text-center transition-colors hover:border-[var(--platform-violet)] sm:min-h-24 sm:p-2',
                 raritySurfaceStyles[achievementDetails.rarity],
             )}
             role="listitem"
             aria-label={`${achievementDetails.name}, ${rarityText}`}
             title={`${achievementDetails.name}, ${rarityText}`}
         >
-            <span className="absolute start-1.5 top-1.5 text-[9px] font-semibold tabular-nums opacity-55 sm:start-2 sm:top-2 sm:text-[10px]">
-                {String(index + 1).padStart(2, '0')}
-            </span>
-            <div className="grid h-7 w-7 place-items-center sm:h-10 sm:w-10">
-                {achievementDetails.iconUrl ? (
-                    <img
-                        src={achievementDetails.iconUrl}
-                        alt=""
-                        className="h-full w-full object-contain"
-                        aria-hidden="true"
-                    />
-                ) : (
-                    <Trophy className="h-5 w-5 sm:h-7 sm:w-7" aria-hidden="true" />
-                )}
-            </div>
-            <span className="hidden max-w-full text-[11px] font-semibold leading-tight text-[var(--platform-ink)] sm:line-clamp-2">
+            <AchievementIcon
+                src={achievementDetails.iconUrl}
+                className="min-h-0 w-full max-w-20 flex-1 sm:max-h-20"
+            />
+            <span className="hidden max-w-full shrink-0 text-[11px] font-semibold leading-tight text-[var(--platform-ink)] sm:line-clamp-2">
                 {achievementDetails.name}
             </span>
-            <span
-                className="absolute bottom-1.5 end-1.5 h-2 w-2 bg-current opacity-55 sm:bottom-2 sm:end-2"
-                aria-hidden="true"
-            />
         </div>
     );
 }

@@ -1,8 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <circle cx="32" cy="32" r="30" fill="#FF7468"/>
-  <path d="M15 17h34v31H15V17Z" fill="#F8F6FF" stroke="#18142B" stroke-width="2"/>
-  <path d="M21 24h7v7h-7zM36 24h7v7h-7zM21 36h7v6h-7zM36 36h7v6h-7z" fill="#6D38D9"/>
-  <path d="M28 27h8M24 31v5M40 31v5M28 39h8" stroke="#18142B" stroke-width="2"/>
-  <circle cx="32" cy="33" r="5" fill="#D9FF63" stroke="#18142B" stroke-width="2"/>
-  <path d="M30 50h4M29 54h6" stroke="#D9FF63" stroke-width="2.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="violet" x2="0" y2="100%"><stop offset="0%" stop-color="#f3eaff"/><stop offset="44%" stop-color="#cfc1ff"/><stop offset="47%" stop-color="#a58af6"/><stop offset="100%" stop-color="#673dda"/></linearGradient>
+<linearGradient id="pearl" x2="0" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="44%" stop-color="#ffffff"/><stop offset="47%" stop-color="#f2f0ff"/><stop offset="100%" stop-color="#ece6ff"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="100%"><stop offset="0%" stop-color="#fff4bf"/><stop offset="44%" stop-color="#ffdc71"/><stop offset="47%" stop-color="#ffb538"/><stop offset="100%" stop-color="#c05a23"/></linearGradient>
+<linearGradient id="silverMetal" x2="70%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#c5e7ff"/><stop offset="41%" stop-color="#c5e7ff"/><stop offset="42%" stop-color="#84aed9"/><stop offset="82%" stop-color="#466393"/><stop offset="100%" stop-color="#84aed9"/></linearGradient>
+</defs>
+<path d="M64 82Q42 68 8 67V110Q37 107 64 120Z" fill="url(#violet)" stroke="#1c1738" stroke-width="4"/>
+<path d="M64 72Q44 57 15 58V102Q40 102 64 113Z" fill="url(#pearl)" stroke="#1c1738" stroke-width="3.4"/>
+<path d="M18 94Q46 94 62 105V109Q45 100 18 100Z" fill="#cfc1ff"/>
+<path d="M23 77Q43 78 54 85M23 86Q43 87 54 94" stroke="#673dda" stroke-width="2.7"/>
+<g transform="translate(128 0) scale(-1 1)"><path d="M64 82Q42 68 8 67V110Q37 107 64 120Z" fill="url(#violet)" stroke="#1c1738" stroke-width="4"/>
+<path d="M64 72Q44 57 15 58V102Q40 102 64 113Z" fill="url(#pearl)" stroke="#1c1738" stroke-width="3.4"/>
+<path d="M18 94Q46 94 62 105V109Q45 100 18 100Z" fill="#cfc1ff"/>
+<path d="M23 77Q43 78 54 85M23 86Q43 87 54 94" stroke="#673dda" stroke-width="2.7"/>
+</g><path d="M64 77V118" stroke="#1c1738" stroke-width="4"/>
+<g transform="rotate(-90 64 43)"><path d="M64 5V11" stroke="#1c1738" stroke-width="7"/>
+<path d="M64 5V11" stroke="#ffca58" stroke-width="3.3"/>
+</g><g transform="rotate(-60 64 43)"><path d="M64 5V11" stroke="#1c1738" stroke-width="7"/>
+<path d="M64 5V11" stroke="#ffca58" stroke-width="3.3"/>
+</g><g transform="rotate(-30 64 43)"><path d="M64 5V11" stroke="#1c1738" stroke-width="7"/>
+<path d="M64 5V11" stroke="#ffca58" stroke-width="3.3"/>
+</g><g transform="rotate(0 64 43)"><path d="M64 5V11" stroke="#1c1738" stroke-width="7"/>
+<path d="M64 5V11" stroke="#ffca58" stroke-width="3.3"/>
+</g><g transform="rotate(30 64 43)"><path d="M64 5V11" stroke="#1c1738" stroke-width="7"/>
+<path d="M64 5V11" stroke="#ffca58" stroke-width="3.3"/>
+</g><g transform="rotate(60 64 43)"><path d="M64 5V11" stroke="#1c1738" stroke-width="7"/>
+<path d="M64 5V11" stroke="#ffca58" stroke-width="3.3"/>
+</g><g transform="rotate(90 64 43)"><path d="M64 5V11" stroke="#1c1738" stroke-width="7"/>
+<path d="M64 5V11" stroke="#ffca58" stroke-width="3.3"/>
+</g><path d="M53 74C51 58 38 59 38 43A26 26 0 0 1 90 43C90 59 77 58 75 74Z" fill="url(#gold)" stroke="#1c1738" stroke-width="4"/>
+<path d="M45 42Q45 30 57 26" stroke="#fffefa" stroke-width="4"/>
+<path d="M60 72L59 53L51 44L57 40L64 47L71 40L77 44L69 53L68 72" stroke="#1c1738" stroke-width="3.3"/>
+<path d="M51 71H77V81L69 88H59L51 81Z" fill="url(#silverMetal)" stroke="#1c1738" stroke-width="3.7"/>
+<path d="M53 79H75" stroke="#1c1738" stroke-width="2.8"/>
+<g transform="translate(87 30) scale(0.7)"><path d="M-2-9H2V-3H4V-2H9V2H3V4H2V9H-2V3H-4V2H-9V-2H-3V-4H-2Z" fill="#fffefa"/>
+</g>
 </svg>

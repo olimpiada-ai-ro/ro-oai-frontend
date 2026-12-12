@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Reorder, useDragControls } from 'framer-motion';
-import { AlertCircle, Check, ChevronDown, ChevronUp, GripVertical, Trophy, X } from 'lucide-react';
+import { AlertCircle, Check, ChevronDown, ChevronUp, GripVertical, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import type { Achievement, UserAchievement } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { getRarityStyles } from './achievement-card';
+import { AchievementIcon } from './achievement-icon';
 
 const MAX_SHOWCASE_ITEMS = 5;
 
@@ -292,7 +293,7 @@ function SelectedAchievementItem({
             value={achievement.id}
             dragListener={false}
             dragControls={dragControls}
-            className="flex items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-2"
+            className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-2 sm:grid-cols-[auto_auto_minmax(0,1fr)_auto]"
             aria-label={`${t('selected')}: ${name}, ${rarityText}, ${index + 1}/${totalItems}`}
         >
             <span
@@ -303,7 +304,7 @@ function SelectedAchievementItem({
                 <GripVertical className="h-4 w-4" aria-hidden="true" />
             </span>
 
-            <AchievementIcon userAchievement={userAchievement} />
+            <AchievementIcon src={achievement.iconUrl} className="h-12 w-12" />
 
             <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold" dir="auto">
@@ -319,7 +320,7 @@ function SelectedAchievementItem({
                 </span>
             </div>
 
-            <div className="flex shrink-0 items-center">
+            <div className="col-span-full flex items-center justify-end sm:col-span-1">
                 <Button
                     type="button"
                     variant="ghost"
@@ -380,7 +381,7 @@ function AvailableAchievementItem({
                 disabled={disabled}
                 aria-label={`${t('availableAchievements')}: ${name}, ${rarityText}. ${description}`}
             >
-                <AchievementIcon userAchievement={userAchievement} />
+                <AchievementIcon src={achievement.iconUrl} className="h-12 w-12 shrink-0" />
                 <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
                         <span className="truncate text-sm font-semibold" dir="auto">
@@ -410,25 +411,6 @@ function AvailableAchievementItem({
                 ) : null}
             </button>
         </li>
-    );
-}
-
-function AchievementIcon({ userAchievement }: { userAchievement: UserAchievement }) {
-    const { achievement } = userAchievement;
-
-    return (
-        <div className="grid h-11 w-11 shrink-0 place-items-center border border-[var(--platform-line)] bg-[var(--platform-paper-strong)]">
-            {achievement.iconUrl ? (
-                <img
-                    src={achievement.iconUrl}
-                    alt=""
-                    className="h-8 w-8 object-contain"
-                    aria-hidden="true"
-                />
-            ) : (
-                <Trophy className="h-5 w-5 text-[var(--platform-violet)]" aria-hidden="true" />
-            )}
-        </div>
     );
 }
 

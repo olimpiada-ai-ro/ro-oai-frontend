@@ -1,16 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="bgSpeed" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#ef4444"/>
-      <stop offset="100%" style="stop-color:#b91c1c"/>
-    </linearGradient>
-  </defs>
-  <circle cx="32" cy="32" r="30" fill="url(#bgSpeed)"/>
-  <circle cx="32" cy="32" r="26" fill="#fff" fill-opacity="0.2"/>
-  <!-- Lightning bolt -->
-  <path d="M36 14L22 34h10l-4 16 18-22H34z" fill="#fef3c7"/>
-  <path d="M34 16L24 32h8l-3 12 14-18H33z" fill="#fcd34d"/>
-  <!-- Speed lines -->
-  <path d="M12 28h6M10 32h8M12 36h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-  <text x="32" y="58" text-anchor="middle" fill="#fff" font-size="6" font-weight="bold">FAST</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="silverMetal" x2="70%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#c5e7ff"/><stop offset="41%" stop-color="#c5e7ff"/><stop offset="42%" stop-color="#84aed9"/><stop offset="82%" stop-color="#466393"/><stop offset="100%" stop-color="#84aed9"/></linearGradient>
+<linearGradient id="red" x2="0" y2="100%"><stop offset="0%" stop-color="#fff3c9"/><stop offset="44%" stop-color="#ffafa1"/><stop offset="47%" stop-color="#ff7967"/><stop offset="100%" stop-color="#d73d50"/></linearGradient>
+<linearGradient id="goldMetal" x2="70%" y2="100%"><stop offset="0%" stop-color="#fff4bf"/><stop offset="34%" stop-color="#ffdc71"/><stop offset="41%" stop-color="#ffdc71"/><stop offset="42%" stop-color="#ffb538"/><stop offset="82%" stop-color="#c05a23"/><stop offset="100%" stop-color="#ffb538"/></linearGradient>
+<linearGradient id="midnight" x2="0" y2="100%"><stop offset="0%" stop-color="#514187"/><stop offset="44%" stop-color="#392c6c"/><stop offset="47%" stop-color="#211a47"/><stop offset="100%" stop-color="#1b1738"/></linearGradient>
+<linearGradient id="lime" x2="0" y2="100%"><stop offset="0%" stop-color="#fbffdd"/><stop offset="44%" stop-color="#e7f996"/><stop offset="47%" stop-color="#cce34e"/><stop offset="100%" stop-color="#82a21a"/></linearGradient>
+</defs>
+<g transform="rotate(12 67 67)"><path d="M61 27V17H55V6H82V17H76V28Z" fill="url(#silverMetal)" stroke="#1c1738" stroke-width="4"/>
+<path d="M97 34L105 23L115 32L105 44Z" fill="url(#red)" stroke="#1c1738" stroke-width="4"/>
+<circle cx="68" cy="69" r="49" fill="url(#goldMetal)" stroke="#1c1738" stroke-width="4.6"/>
+<circle cx="68" cy="69" r="41" fill="url(#midnight)" stroke="#1c1738" stroke-width="3.5"/>
+<g transform="rotate(0 68 69)"><path d="M68 33V41" stroke="#d8f355" stroke-width="4"/>
+</g><g transform="rotate(30 68 69)"><path d="M68 33V37" stroke="#beafff" stroke-width="2.5"/>
+</g><g transform="rotate(60 68 69)"><path d="M68 33V37" stroke="#beafff" stroke-width="2.5"/>
+</g><g transform="rotate(90 68 69)"><path d="M68 33V41" stroke="#d8f355" stroke-width="4"/>
+</g><g transform="rotate(120 68 69)"><path d="M68 33V37" stroke="#beafff" stroke-width="2.5"/>
+</g><g transform="rotate(150 68 69)"><path d="M68 33V37" stroke="#beafff" stroke-width="2.5"/>
+</g><g transform="rotate(180 68 69)"><path d="M68 33V41" stroke="#d8f355" stroke-width="4"/>
+</g><g transform="rotate(210 68 69)"><path d="M68 33V37" stroke="#beafff" stroke-width="2.5"/>
+</g><g transform="rotate(240 68 69)"><path d="M68 33V37" stroke="#beafff" stroke-width="2.5"/>
+</g><g transform="rotate(270 68 69)"><path d="M68 33V41" stroke="#d8f355" stroke-width="4"/>
+</g><g transform="rotate(300 68 69)"><path d="M68 33V37" stroke="#beafff" stroke-width="2.5"/>
+</g><g transform="rotate(330 68 69)"><path d="M68 33V37" stroke="#beafff" stroke-width="2.5"/>
+</g><path d="M68 31A38 38 0 0 1 101 50L93 55A29 29 0 0 0 68 40Z" fill="#ff806f"/>
+</g><path d="M12 49H39M8 64H32M13 79H39" stroke="#1c1738" stroke-width="11"/>
+<path d="M12 49H39M8 64H32M13 79H39" stroke="#f7f4ff" stroke-width="5"/>
+<path d="M80 27L39 74H63L52 112L99 58H74Z" fill="url(#lime)" stroke="#1c1738" stroke-width="4.3"/>
+<path d="M74 38L46 71H68L60 98L80 63H65Z" fill="#fcffcb"/>
+<g transform="translate(104 88) scale(0.7)"><path d="M-2-9H2V-3H4V-2H9V2H3V4H2V9H-2V3H-4V2H-9V-2H-3V-4H-2Z" fill="#fffefa"/>
+</g>
 </svg>
