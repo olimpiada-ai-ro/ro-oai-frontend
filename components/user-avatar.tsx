@@ -93,6 +93,7 @@ export const UserAvatar = React.forwardRef<React.ElementRef<typeof Avatar>, User
                 {!shouldRenderImage ? (
                     <span
                         aria-hidden="true"
+                        translate="no"
                         className={cn(
                             'absolute inset-0 flex items-center justify-center leading-none',
                             toneClassNames[tone],

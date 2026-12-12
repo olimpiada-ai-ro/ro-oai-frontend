@@ -280,7 +280,7 @@ export function CompetitionInvitation({
                                         ) : (
                                             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                                         )}
-                                        {busy ? t('accepting') : t('accept')}
+                                        <span>{busy ? t('accepting') : t('accept')}</span>
                                     </button>
                                 ) : (
                                     <Link

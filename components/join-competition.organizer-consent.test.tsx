@@ -63,11 +63,32 @@ function joinRequestBody(): Record<string, unknown> {
     return JSON.parse(String(init.body)) as Record<string, unknown>;
 }
 
-describe('competition join organizer consent', () => {
+describe('competition registration', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         process.env.NEXT_PUBLIC_API_BASE_URL = 'https://api.example.test';
         mocks.fetchApi.mockResolvedValue(new Response(null, { status: 200 }));
+    });
+
+    it('submits once when browser translation has replaced the button text', async () => {
+        render(<JoinCompetition competition={competition} />);
+        const button = screen.getByRole('button', { name: 'submit' });
+        // Chrome Translate replaces the original text node before a tap triggers the ripple.
+        const label = document.createTreeWalker(button, NodeFilter.SHOW_TEXT).nextNode() as Text;
+        const translation = document.createElement('font');
+        translation.textContent = 'Register';
+        label.replaceWith(translation);
+
+        fireEvent.click(button);
+
+        expect(button).toBeDisabled();
+        expect(button).toHaveTextContent('submitting');
+        await waitFor(() => expect(mocks.push).toHaveBeenCalledWith('/competitions/42'));
+        expect(mocks.fetchApi).toHaveBeenCalledTimes(1);
+        expect(mocks.fetchApi).toHaveBeenCalledWith(
+            'https://api.example.test/competitions/42/join',
+            expect.objectContaining({ method: 'POST' }),
+        );
     });
 
     it('shows the invitation instructions for link-only competition registration', () => {
