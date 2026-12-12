@@ -352,21 +352,17 @@ export function UserComparisonView({
                                                                 achievement.id,
                                                         );
                                                     return (
-                                                        <div
+                                                        <AchievementCard
                                                             key={achievement.id}
-                                                            className="relative"
-                                                        >
-                                                            <AchievementCard
-                                                                achievement={achievement}
-                                                                userAchievement={userAchievement}
-                                                                size="sm"
-                                                            />
-                                                            <div className="absolute start-2 top-2">
+                                                            achievement={achievement}
+                                                            userAchievement={userAchievement}
+                                                            size="sm"
+                                                            footerBadge={
                                                                 <Badge className="bg-green-600 text-white">
                                                                     <Check className="h-3 w-3" />
                                                                 </Badge>
-                                                            </div>
-                                                        </div>
+                                                            }
+                                                        />
                                                     );
                                                 },
                                             )}

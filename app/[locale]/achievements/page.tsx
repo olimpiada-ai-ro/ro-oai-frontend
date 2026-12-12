@@ -472,24 +472,23 @@ function AchievementCardWithUnlockPercentage({
     });
 
     return (
-        <div className="relative">
-            <AchievementCard
-                achievement={achievement}
-                userAchievement={userAchievement}
-                progress={progress}
-                size="md"
-                showProgress
-            />
-            {/* Global unlock percentage badge */}
-            <Badge
-                variant="secondary"
-                className="absolute bottom-3 end-3 rounded-md border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-xs text-[var(--platform-ink)]"
-                title={t('unlockedBy', { percentage: unlockedPercentage })}
-            >
-                <Users className="me-1 h-3 w-3" />
-                {unlockedPercentageWithSymbol}
-            </Badge>
-        </div>
+        <AchievementCard
+            achievement={achievement}
+            userAchievement={userAchievement}
+            progress={progress}
+            size="md"
+            showProgress
+            footerBadge={
+                <Badge
+                    variant="secondary"
+                    className="rounded-md border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-xs text-[var(--platform-ink)]"
+                    title={t('unlockedBy', { percentage: unlockedPercentage })}
+                >
+                    <Users className="me-1 h-3 w-3" />
+                    {unlockedPercentageWithSymbol}
+                </Badge>
+            }
+        />
     );
 }
 

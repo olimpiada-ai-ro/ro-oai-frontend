@@ -1,9 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <circle cx="32" cy="32" r="30" fill="#18142B"/>
-  <path d="M14 19h36v29H14V19Z" fill="#6D38D9" stroke="#D9FF63" stroke-width="2"/>
-  <path d="M20 25h10v17H20V25ZM34 25h10v17H34V25Z" fill="#F8F6FF"/>
-  <path d="M25 25v17M39 25v17" stroke="#FF7468" stroke-width="2"/>
-  <path d="M20 29h10M34 29h10" stroke="#6D38D9" stroke-width="2"/>
-  <circle cx="49" cy="18" r="9" fill="#D9FF63" stroke="#18142B" stroke-width="2"/>
-  <path d="M45 18h8M48 14v8" stroke="#18142B" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="pearl" x2="0" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="44%" stop-color="#ffffff"/><stop offset="47%" stop-color="#f2f0ff"/><stop offset="100%" stop-color="#ece6ff"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="100%"><stop offset="0%" stop-color="#fff4bf"/><stop offset="44%" stop-color="#ffdc71"/><stop offset="47%" stop-color="#ffb538"/><stop offset="100%" stop-color="#c05a23"/></linearGradient>
+<linearGradient id="violet" x2="0" y2="100%"><stop offset="0%" stop-color="#f3eaff"/><stop offset="44%" stop-color="#cfc1ff"/><stop offset="47%" stop-color="#a58af6"/><stop offset="100%" stop-color="#673dda"/></linearGradient>
+<linearGradient id="goldMetal" x2="70%" y2="100%"><stop offset="0%" stop-color="#fff4bf"/><stop offset="34%" stop-color="#ffdc71"/><stop offset="41%" stop-color="#ffdc71"/><stop offset="42%" stop-color="#ffb538"/><stop offset="82%" stop-color="#c05a23"/><stop offset="100%" stop-color="#ffb538"/></linearGradient>
+<linearGradient id="midnight" x2="0" y2="100%"><stop offset="0%" stop-color="#514187"/><stop offset="44%" stop-color="#392c6c"/><stop offset="47%" stop-color="#211a47"/><stop offset="100%" stop-color="#1b1738"/></linearGradient>
+</defs>
+<path d="M35 104Q23 77 24 48Q24 35 17 35V25H81L90 102Z" fill="url(#pearl)" stroke="#1c1738" stroke-width="4"/>
+<path d="M24 50H7V34Q7 24 16 24Q24 24 24 34Z" fill="url(#gold)" stroke="#1c1738" stroke-width="3.8"/>
+<path d="M12 37H22V48H12Z" fill="#c05a23"/>
+<path d="M31 33H52V45H31Z" fill="url(#violet)"/>
+<path d="M31 54H51M32 63H45" stroke="#1c1738" stroke-width="3.5"/>
+<path d="M14 109Q10 100 19 88H92L90 114H24Q17 114 14 109Z" fill="url(#goldMetal)" stroke="#1c1738" stroke-width="4"/>
+<path d="M20 95L45 95" stroke="#fffefa" stroke-width="2"/>
+<path d="M39 85Q38 55 60 35L65 45L69 26Q84 12 116 8L107 33L94 40L104 41Q100 56 84 66L70 68L76 73Q62 83 39 85Z" fill="url(#violet)" stroke="#1c1738" stroke-width="4"/>
+<path d="M41 81L111 12Q90 20 73 36L64 57L60 43Q45 57 41 81Z" fill="#cfc1ff"/>
+<path d="M47 81L95 34L85 52L61 62L69 63L63 74Z" fill="#673dda"/>
+<path d="M32 98Q63 52 102 23" stroke="#1c1738" stroke-width="5.5"/>
+<path d="M32 96Q64 51 98 25" stroke="#f3eaff" stroke-width="2.4"/>
+<path d="M76 30Q86 21 99 18" stroke="#fffefa" stroke-width="3"/>
+<path d="M65 70H98L112 87V110L103 119H55L47 109V87Z" fill="url(#midnight)" stroke="#1c1738" stroke-width="4"/>
+<path d="M61 65H99V76H61Z" fill="url(#goldMetal)" stroke="#1c1738" stroke-width="3.4"/>
+<path d="M55 90V104L60 110M105 90V104L100 110" stroke="#a58af6" stroke-width="2.7"/>
+<g transform="translate(80 96) scale(0.767) translate(-21.5 -15)"><g transform="translate(0 1.6)" stroke="#1c1738" stroke-width="3.5"><g transform="translate(0 0)"><path fill-rule="evenodd" d="M1 6L9 0H15V24H20V30H1V24H8V9L1 13Z"/>
+</g><g transform="translate(23 0)"><path fill-rule="evenodd" d="M5 0H15L20 5V25L15 30H5L0 25V5ZM8 6L7 7V23L8 24H12L13 23V7L12 6Z"/>
+</g></g><g fill="url(#pearl)"><g transform="translate(0 0)"><path fill-rule="evenodd" d="M1 6L9 0H15V24H20V30H1V24H8V9L1 13Z"/>
+</g><g transform="translate(23 0)"><path fill-rule="evenodd" d="M5 0H15L20 5V25L15 30H5L0 25V5ZM8 6L7 7V23L8 24H12L13 23V7L12 6Z"/>
+</g></g></g><g transform="translate(40 13) scale(0.7)"><path d="M-2-9H2V-3H4V-2H9V2H3V4H2V9H-2V3H-4V2H-9V-2H-3V-4H-2Z" fill="#ffdc71" stroke="#1c1738" stroke-width="3"/>
+</g>
 </svg>

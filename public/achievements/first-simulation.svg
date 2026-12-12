@@ -1,7 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <circle cx="32" cy="32" r="30" fill="#18142B"/>
-  <circle cx="32" cy="35" r="16" fill="#F8F6FF" stroke="#D9FF63" stroke-width="3"/>
-  <path d="M27 13h10M32 13v5M46 20l3-3" stroke="#D9FF63" stroke-width="3" stroke-linecap="round"/>
-  <path d="M32 35V25M32 35l7 5" stroke="#6D38D9" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="32" cy="35" r="2.5" fill="#18142B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="violetDark" x2="0" y2="100%"><stop offset="0%" stop-color="#673dda"/><stop offset="50%" stop-color="#371989"/><stop offset="100%" stop-color="#241b4f"/></linearGradient>
+<linearGradient id="ice" x2="0" y2="100%"><stop offset="0%" stop-color="#e5fbff"/><stop offset="44%" stop-color="#82e0ff"/><stop offset="47%" stop-color="#34bcf7"/><stop offset="100%" stop-color="#226fb9"/></linearGradient>
+<linearGradient id="violet" x2="0" y2="100%"><stop offset="0%" stop-color="#f3eaff"/><stop offset="44%" stop-color="#cfc1ff"/><stop offset="47%" stop-color="#a58af6"/><stop offset="100%" stop-color="#673dda"/></linearGradient>
+<linearGradient id="lime" x2="0" y2="100%"><stop offset="0%" stop-color="#fbffdd"/><stop offset="44%" stop-color="#e7f996"/><stop offset="47%" stop-color="#cce34e"/><stop offset="100%" stop-color="#82a21a"/></linearGradient>
+</defs>
+<circle cx="62" cy="65" r="48" fill="url(#violetDark)" stroke="#1c1738" stroke-width="4.2"/>
+<circle cx="62" cy="65" r="42" stroke="#ad96ff" stroke-width="2"/>
+<g transform="rotate(0 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(30 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(60 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(90 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(120 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(150 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(180 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(210 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(240 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(270 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(300 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><g transform="rotate(330 62 65)"><path d="M62 28V32" stroke="#dfd8ff" stroke-width="2"/>
+</g><path d="M9 60A55 55 0 0 1 103 27L116 14V54H76L91 39A39 39 0 0 0 23 61Z" fill="url(#ice)" stroke="#1c1738" stroke-width="4"/>
+<path d="M116 14L97 48H83L94 39L87 32L99 35Z" fill="#dafaff"/>
+<path d="M117 70A55 55 0 0 1 24 102L11 115V75H52L37 90A39 39 0 0 0 103 69Z" fill="url(#violet)" stroke="#1c1738" stroke-width="4"/>
+<path d="M34 99Q72 130 106 88" stroke="#c8b3ff" stroke-width="3"/>
+<path d="M50 40L91 64L50 89Z" fill="url(#lime)" stroke="#1c1738" stroke-width="4"/>
+<path d="M53 45L84 64L53 64Z" fill="#f4ffc0"/>
+
 </svg>
