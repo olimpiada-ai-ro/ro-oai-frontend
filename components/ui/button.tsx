@@ -101,9 +101,18 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 disabled={disabled || loading}
                 {...props}
             >
+                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {/* Translators can replace text nodes. Keep label updates inside a stable
+                    element and append ripples so they never need a translated insertion point. */}
+                {typeof children === 'string' || typeof children === 'number' ? (
+                    <span>{children}</span>
+                ) : (
+                    children
+                )}
                 {ripples.map((ripple) => (
                     <span
                         key={ripple.id}
+                        aria-hidden="true"
                         className="absolute rounded-full bg-white/30 animate-ripple pointer-events-none"
                         style={{
                             left: ripple.x,
@@ -113,8 +122,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                         }}
                     />
                 ))}
-                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {children}
             </button>
         );
     },
