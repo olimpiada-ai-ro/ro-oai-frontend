@@ -3,6 +3,8 @@ import { cache } from 'react';
 import { fetchApi } from '@/lib/api';
 
 export type CurrentCompetitionState = {
+    /** Granted by the server, independently of registration in any round. */
+    testAccess?: boolean;
     /** Whether competition mode closes practice for everyone, including visitors. */
     isAnyCompetitionOngoing: boolean;
     isProfileConfirmed: boolean;
@@ -44,6 +46,7 @@ export async function loadCurrentCompetitionState(): Promise<CurrentCompetitionS
         const data = (await response.json()) as Partial<CurrentCompetitionState>;
 
         return {
+            testAccess: data.testAccess === true,
             isAnyCompetitionOngoing: Boolean(data.isAnyCompetitionOngoing),
             isProfileConfirmed: Boolean(data.isProfileConfirmed),
             participantName: data.participantName ?? null,

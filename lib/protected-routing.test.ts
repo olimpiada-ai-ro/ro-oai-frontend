@@ -4,6 +4,7 @@ import {
     buildLocalePath,
     buildProfileConfirmationPath,
     getProtectedRouteContext,
+    isAdminTestPage,
     isCompetitionRestrictedRoute,
     isProfileConfirmationRoute,
     isProtectedGateAllowlisted,
@@ -38,6 +39,14 @@ describe('profile confirmation return path', () => {
 });
 
 describe('protected route parsing', () => {
+    it('suppresses tracking for privileged competition and problem pages only', () => {
+        expect(isAdminTestPage('/ro/problems/23', true)).toBe(true);
+        expect(isAdminTestPage('/en/competitions/25?tab=problems', true)).toBe(true);
+        expect(isAdminTestPage('/ro/problems/23', false)).toBe(false);
+        expect(isAdminTestPage('/ro/competitions/25')).toBe(false);
+        expect(isAdminTestPage('/en/profile?next=/problems/23', true)).toBe(false);
+    });
+
     it('uses the locale-stripped pathname and ignores query text', () => {
         const context = getProtectedRouteContext(
             'https://platform.example/ro/problems?returnTo=%2Flogin',

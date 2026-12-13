@@ -155,6 +155,7 @@ async function ProblemPage({ params: paramsPromise }: { params: Promise<{ id: st
     let simulation: RunningSimulation | null = null;
     if (
         session &&
+        !problem.testAccess &&
         problem.competitionId &&
         problem.competitionEndTime &&
         Date.parse(problem.competitionEndTime) < Date.now()
@@ -190,7 +191,7 @@ async function ProblemPage({ params: paramsPromise }: { params: Promise<{ id: st
 
     return (
         <>
-            <StructuredData data={[quizSchema, breadcrumbSchema]} />
+            {!problem.testAccess && <StructuredData data={[quizSchema, breadcrumbSchema]} />}
             <ProblemDetails
                 problem={problem}
                 stats={stats}

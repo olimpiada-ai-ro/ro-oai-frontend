@@ -1,6 +1,7 @@
 'use client';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { AdminTestBadge } from '@/components/admin-test-notice';
 import { Button } from '@/components/ui/button';
 import { formatTime } from '@/lib/i18n-formatting';
 import type { Locale, Submission } from '@/lib/types';
@@ -44,6 +45,7 @@ export function SubmissionStatus({ submission, error, onCloseAction }: Submissio
                 <h2 className="text-xl font-bold tracking-[-0.03em]">
                     {isSuccess ? t('success') : t('failed')}
                 </h2>
+                {submission?.adminTest && <AdminTestBadge />}
                 <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
                     {isSuccess ? t('successMessage') : t('failedMessage')}
                 </p>

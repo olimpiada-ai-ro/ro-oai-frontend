@@ -19,9 +19,11 @@ import { RichHtml } from '@/components/rich-html';
 export function ProblemHintsSection({
     problemId,
     initial,
+    testAccess = false,
 }: {
     problemId: number;
     initial: ProblemHints | null;
+    testAccess?: boolean;
 }) {
     const t = useTranslations('problemGuidance.hints');
     const tCommon = useTranslations('common');
@@ -48,12 +50,14 @@ export function ProblemHintsSection({
         try {
             setHints(await revealHints(problemId, hints.revealed + 1));
             // Which hint, of how many: how much help a problem takes.
-            void trackLater('hint_reveal', {
-                eventCategory: 'problem',
-                problemId: String(problemId),
-                hintPosition: hints.revealed + 1,
-                hintsTotal: hints.total,
-            });
+            if (!testAccess) {
+                void trackLater('hint_reveal', {
+                    eventCategory: 'problem',
+                    problemId: String(problemId),
+                    hintPosition: hints.revealed + 1,
+                    hintsTotal: hints.total,
+                });
+            }
         } catch (error) {
             console.error('[Hints] Opening a hint failed:', error);
             setFailed(true);

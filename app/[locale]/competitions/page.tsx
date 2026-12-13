@@ -7,6 +7,8 @@ import { fetchApi } from '@/lib/api';
 import type { CompetitionUserListResponse } from '@/lib/types';
 import { CompetitionsSection } from '@/components/competitions-section';
 import { CompetitionModeNotice } from '@/components/competition-mode-notice';
+import { AdminTestNotice } from '@/components/admin-test-notice';
+import { getCurrentCompetitionState } from '@/lib/current-competition';
 import { LiveCompetitionsBand } from '@/components/live/live-competitions-band';
 import { getRunningCompetitions, toLiveCompetition } from '@/lib/live-competitions-server';
 import {
@@ -66,11 +68,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function CompetitionsPage({ searchParams }: PageProps) {
-    const [t, tHosting, tAll, locale] = await Promise.all([
+    const [t, tHosting, tAll, locale, { testAccess }] = await Promise.all([
         getTranslations('competitions.list'),
         getTranslations('competitionHosting.publicCta'),
         getTranslations(),
         getServerLocale(),
+        getCurrentCompetitionState(),
     ]);
     const resolvedSearchParams = await searchParams;
 
@@ -138,6 +141,7 @@ async function CompetitionsPage({ searchParams }: PageProps) {
         <PageTransition>
             <PlatformPageShell>
                 <div className="mb-8">
+                    {testAccess && <AdminTestNotice />}
                     <CompetitionModeNotice />
                 </div>
                 <ScrollReveal>
@@ -163,7 +167,9 @@ async function CompetitionsPage({ searchParams }: PageProps) {
                                         subtitle: tAll('competitions.live.subtitle'),
                                         badge: tAll('competitionMode.badge'),
                                         ends: tAll('competitions.dates.ends'),
-                                        join: tAll('competitions.details.join'),
+                                        join: testAccess
+                                            ? t('view')
+                                            : tAll('competitions.details.join'),
                                         continue: tAll('common.continue'),
                                         joined: tAll('competitions.status.joined'),
                                         viewAll: tAll('competitions.home.viewAll'),

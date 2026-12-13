@@ -15,6 +15,7 @@ type CompetitionModeBannerProps = {
         joined: boolean;
     };
     serverNow: string;
+    testAccess?: boolean;
 };
 
 function getRemainingTime(endTime: string, now: number) {
@@ -42,7 +43,11 @@ function getRelativeTimeLabel(locale: string, difference: number): string {
     return new Intl.RelativeTimeFormat(locale, { numeric: 'always' }).format(value, selected.unit);
 }
 
-export function CompetitionModeBanner({ competition, serverNow }: CompetitionModeBannerProps) {
+export function CompetitionModeBanner({
+    competition,
+    serverNow,
+    testAccess,
+}: CompetitionModeBannerProps) {
     const tStatus = useTranslations('competitions.status');
     const tDetails = useTranslations('competitions.details');
     const tDates = useTranslations('competitions.dates');
@@ -106,7 +111,7 @@ export function CompetitionModeBanner({ competition, serverNow }: CompetitionMod
                     href={`/competitions/${competition.id}`}
                     className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[var(--home-citron)] px-5 py-3 font-semibold text-[var(--home-on-accent)] outline-none transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[var(--home-coral)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-violet)] active:translate-y-0"
                 >
-                    {competition.joined ? tList('view') : tDetails('join')}
+                    {testAccess || competition.joined ? tList('view') : tDetails('join')}
                     <ArrowUpRight
                         className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-rotate-90"
                         aria-hidden="true"

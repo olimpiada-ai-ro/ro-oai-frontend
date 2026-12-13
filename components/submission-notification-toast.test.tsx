@@ -5,6 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { SubmissionNotificationToast } from '@/components/submission-notification-toast';
 import type { Submission } from '@/lib/types';
 
+vi.mock('@/i18n/routing', () => ({ Link: 'a' }));
+
 const messages = {
     submissionStatus: {
         success: 'Submission evaluated',
@@ -59,6 +61,15 @@ function renderToast(result: Submission) {
 }
 
 describe('SubmissionNotificationToast', () => {
+    it('links admin tests to authenticated history without showing scores on other pages', () => {
+        renderToast({ ...submission, adminTest: true });
+
+        expect(screen.getByText('Admin test')).toBeTruthy();
+        expect(screen.queryByText('Partial score')).toBeNull();
+        expect(screen.queryByText('Final score')).toBeNull();
+        expect(screen.getByRole('link').getAttribute('href')).toBe('/problems/3?tab=submissions');
+    });
+
     it('shows complete evaluator values whenever the backend makes them visible', () => {
         renderToast(submission);
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { Badge } from '@/components/ui/badge';
+import { AdminTestBadge } from '@/components/admin-test-notice';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
@@ -56,7 +57,7 @@ export function SubmissionDetails({ submission, onClose }: SubmissionDetailsProp
         <article className="min-w-0">
             <header className="border-b border-[oklch(0.79_0.04_289)] bg-[oklch(0.952_0.026_292)] px-5 py-5 pe-12 dark:border-[oklch(0.34_0.055_287)] dark:bg-[oklch(0.215_0.046_286)] sm:px-7">
                 <p className="mb-2 font-mono text-xs font-bold tracking-[0.1em] text-[oklch(0.43_0.235_291)] dark:text-[oklch(0.72_0.19_292)]">
-                    #{submission.id}
+                    #{submission.id} {submission.adminTest && <AdminTestBadge />}
                 </p>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0">
