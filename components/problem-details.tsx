@@ -1061,6 +1061,7 @@ export function ProblemDetails({
                                     const maxSubmissions =
                                         problem.maxSubmissionsPerCompetition ?? 0;
                                     const shouldShowAlert =
+                                        requiresSubmissionSelection &&
                                         problem.isInOngoingCompetition &&
                                         submissionCount > 0 &&
                                         dismissedSubmissionCount !== submissionCount &&

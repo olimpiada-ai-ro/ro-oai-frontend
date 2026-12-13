@@ -1151,7 +1151,7 @@ function TabsInner({
 
             {showFinishEarly && (
                 <TabsContent value="finish" className="mt-6 space-y-6">
-                    {(!isHybrid || problems.length > 0) && (
+                    {requiresSubmissionSelection && (!isHybrid || problems.length > 0) && (
                         <DismissibleAlert message={t('finishTabAlert')} dismissible={false} />
                     )}
 
@@ -1426,6 +1426,7 @@ export function CompetitionDetails({
     const start = new Date(competition.startTime);
     const end = new Date(competition.endTime);
     const isOngoing = start < now && now < end;
+    const liveFinalScores = hasLiveFinalScores(competition.competitionType);
     const needsAntiCheatMonitoring =
         isOngoing && competition.antiCheatEnabled === true && competition.joined;
 
@@ -1455,7 +1456,7 @@ export function CompetitionDetails({
 
     return (
         <PlatformPageShell>
-            {isOngoing && competition.joined && (
+            {isOngoing && competition.joined && !liveFinalScores && (
                 <CompetitionWaringDisplay
                     endTime={competition.endTime}
                     hybrid={competition.competitionType === 'HYBRID'}
@@ -1630,7 +1631,7 @@ export function CompetitionDetails({
                     )}
                 </div>
             </div>
-            {!hasLiveFinalScores(competition.competitionType) &&
+            {!liveFinalScores &&
                 (competition.competitionType !== 'HYBRID' ||
                     competition.problems.length > 0 ||
                     forceOpenSelectedSubmissions) && (
