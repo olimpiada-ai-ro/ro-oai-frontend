@@ -219,6 +219,23 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
 
+    it.each([1, 3, 10])(
+        'skips the selection reminder after submission %i in a casual round',
+        async (used) => {
+            renderPage({
+                problem: problem({
+                    competitionType: 'CASUAL',
+                    submissionsUsed: used,
+                    submissionsLeft: 10 - used,
+                }),
+                submissions: submissions([submission(1, 'EVALUATED')], used),
+            });
+
+            await screen.findByText(`Trimiteri rămase ${10 - used}/10`);
+            expect(screen.queryByText(roMessages.problems.competitionSubmissionAlert)).toBeNull();
+        },
+    );
+
     it('says when the round stops taking submissions', async () => {
         renderPage({ problem: problem(), submissions: submissions([], 0) });
 
