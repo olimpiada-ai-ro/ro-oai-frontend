@@ -5,6 +5,7 @@ import type React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { HomeLeadersSection } from '@/components/home-leaders-section';
+import { normalizeIdentityPresentation } from '@/lib/identity-presentation';
 import type { LeadingCompetitor, LeadingSolver } from '@/lib/top-leaders';
 
 vi.mock('next-intl/server', async () => {
@@ -61,6 +62,22 @@ async function renderSection(leaders: {
 const cards = (name: string) => within(screen.getByRole('list', { name })).getAllByRole('listitem');
 
 describe('HomeLeadersSection', () => {
+    it('keeps the rating title and profile link when adding the account title', async () => {
+        const identityPresentation = normalizeIdentityPresentation({
+            title: { name: 'Platform staff' },
+            usernameStyle: { color: 'CYAN' },
+        });
+        await renderSection({
+            competitors: [{ ...competitors[0], identityPresentation }, ...competitors.slice(1)],
+            solvers,
+        });
+        const rated = cards('Top 3 la competiții');
+        expect(rated[0]).toHaveTextContent(/user1.*Platform staff.*Maestru.*2299/);
+        expect(within(rated[0]).getByRole('link')).toHaveAttribute('href', '/profile/user1');
+        expect(within(rated[0]).getByText('user1')).toHaveClass('user-identity-color--cyan');
+        expect(within(rated[1]).queryByTestId('user-identity-title')).toBeNull();
+    });
+
     it('lists the first by rating and the first by points, apart', async () => {
         await renderSection({ competitors, solvers });
 

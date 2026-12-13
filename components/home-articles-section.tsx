@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+import { InlineUserName } from '@/components/inline-user-name';
 import {
     ArrowRight,
     BookOpenText,
@@ -68,15 +70,23 @@ function ArticleMeta({
     authorFallback: string;
 }) {
     const published = formatDate(article.publishedAt, locale);
-    const authors = article.authors
-        .map((author) => getArticleAuthorName(author, authorFallback))
-        .join(', ');
 
     return (
         <div className="mt-4 flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <span className="min-w-0 max-w-full truncate font-semibold">
+            <span className="min-w-0 max-w-full font-semibold home-inverted-byline">
                 <span className="text-[color:var(--home-paper-muted)]">{authorsLabel}: </span>
-                {authors || authorFallback}
+                {article.authors.length
+                    ? article.authors.map((author, index) => (
+                          <Fragment key={author.userId}>
+                              {index > 0 && ', '}
+                              <InlineUserName
+                                  name={getArticleAuthorName(author, authorFallback)}
+                                  identityPresentation={author.identityPresentation}
+                                  surface="AUTHOR"
+                              />
+                          </Fragment>
+                      ))
+                    : authorFallback}
             </span>
             {published ? (
                 <time

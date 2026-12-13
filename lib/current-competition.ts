@@ -1,8 +1,13 @@
 import { cache } from 'react';
 
 import { fetchApi } from '@/lib/api';
+import {
+    normalizeIdentityPresentation,
+    type IdentityPresentation,
+} from '@/lib/identity-presentation';
 
 export type CurrentCompetitionState = {
+    identityPresentation?: IdentityPresentation | null;
     /** Granted by the server, independently of registration in any round. */
     testAccess?: boolean;
     /** Whether competition mode closes practice for everyone, including visitors. */
@@ -47,6 +52,7 @@ export async function loadCurrentCompetitionState(): Promise<CurrentCompetitionS
 
         return {
             testAccess: data.testAccess === true,
+            identityPresentation: normalizeIdentityPresentation(data.identityPresentation),
             isAnyCompetitionOngoing: Boolean(data.isAnyCompetitionOngoing),
             isProfileConfirmed: Boolean(data.isProfileConfirmed),
             participantName: data.participantName ?? null,

@@ -29,12 +29,34 @@ describe('current competition state', () => {
 
         await expect(loadCurrentCompetitionState()).resolves.toEqual({
             testAccess: false,
+            identityPresentation: null,
             isAnyCompetitionOngoing: true,
             isProfileConfirmed: true,
             participantName: null,
             avatar: null,
             username: null,
             unavailable: false,
+        });
+    });
+
+    it('uses the server presentation independently of competition access', async () => {
+        mocks.fetchApi.mockResolvedValue(
+            Response.json({
+                testAccess: false,
+                identityPresentation: {
+                    badgeIcon: 'SHIELD_CHECK',
+                    title: { name: 'Mentor', color: 'GREEN' },
+                    usernameStyle: { color: 'GREEN' },
+                },
+            }),
+        );
+        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
+            identityPresentation: {
+                badgeIcon: 'SHIELD_CHECK',
+                title: { name: 'Mentor' },
+                usernameStyle: { color: 'GREEN' },
+            },
+            testAccess: false,
         });
     });
 
@@ -45,6 +67,7 @@ describe('current competition state', () => {
         await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
             testAccess: true,
             isAnyCompetitionOngoing: true,
+            identityPresentation: null,
         });
     });
 

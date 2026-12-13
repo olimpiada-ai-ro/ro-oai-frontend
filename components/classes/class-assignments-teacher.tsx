@@ -1,5 +1,6 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
 import { useId, useMemo, useState, useTransition } from 'react';
 import { CalendarClock, Loader2, Plus, Trash2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -203,7 +204,12 @@ export function ClassAssignmentsTeacher({
                                                         className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 text-sm"
                                                     >
                                                         <span className="font-semibold text-[var(--platform-ink)]">
-                                                            {studentName(student)}
+                                                            <InlineUserName
+                                                                name={studentName(student)}
+                                                                identityPresentation={
+                                                                    student.identityPresentation
+                                                                }
+                                                            />
                                                         </span>
                                                         <span className="tabular-nums text-[var(--platform-ink-muted-strong)]">
                                                             {t('studentProgress', {

@@ -1,4 +1,8 @@
 import { fetchPublicApi } from '@/lib/public-api';
+import {
+    normalizeIdentityPresentation,
+    type IdentityPresentation,
+} from '@/lib/identity-presentation';
 import { isRatingTitle, type RatingTitle } from '@/lib/rating';
 
 /** Someone among the first of a leaderboard. Mirrors the backend's `TopLeadersDtos`. */
@@ -6,6 +10,7 @@ type Leader = {
     place: number;
     userId: string;
     username: string;
+    identityPresentation?: IdentityPresentation | null;
     avatar: string | null;
     avatarInitials: string | null;
     country: { code: string; name: string } | null;
@@ -34,6 +39,8 @@ function readLeader(value: unknown): Leader | null {
         place,
         userId,
         username,
+        identityPresentation:
+            normalizeIdentityPresentation(value.identityPresentation) ?? undefined,
         avatar: typeof avatar === 'string' ? avatar : null,
         avatarInitials: typeof avatarInitials === 'string' ? avatarInitials : null,
         country:

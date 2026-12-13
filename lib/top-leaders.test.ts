@@ -26,6 +26,24 @@ const three = (make: (place: number, over?: object) => object, over = {}) =>
 describe('the first of the leaderboards', () => {
     beforeEach(() => mocks.fetchPublicApi.mockReset());
 
+    it('carries safe display styles through both lists without accepting arbitrary styles', () => {
+        const identityPresentation = {
+            title: { name: 'Platform staff', color: 'CYAN' },
+            usernameStyle: { color: 'custom-style' },
+            badgeIcon: 'SHIELD_CHECK',
+        };
+        const leaders = parseTopLeaders({
+            competitors: three(competitor, { identityPresentation }),
+            solvers: three(solver, { identityPresentation }),
+        });
+        for (const person of [leaders?.competitors[0], leaders?.solvers[1]]) {
+            expect(person?.identityPresentation).toMatchObject({
+                ...identityPresentation,
+                usernameStyle: { color: 'DEFAULT' },
+            });
+        }
+    });
+
     it('are read with what the home page shows', () => {
         const leaders = parseTopLeaders({
             competitors: three(competitor),

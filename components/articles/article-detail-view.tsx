@@ -2,6 +2,7 @@ import { ArrowLeft, CalendarDays, ExternalLink, UsersRound } from 'lucide-react'
 import { getTranslations } from 'next-intl/server';
 
 import { ArticleAuthors } from '@/components/articles/article-authors';
+import { InlineProblemAuthors } from '@/components/inline-problem-authors';
 import { ArticleContent } from '@/components/articles/article-content';
 import { ArticleKindVisual } from '@/components/articles/article-kind-visual';
 import { EditorialReadTracker } from '@/components/editorial/editorial-read-tracker';
@@ -102,7 +103,13 @@ export async function ArticleDetailView({
                             <p className="mt-2 flex items-start gap-2 text-sm leading-6 text-[var(--platform-ink-muted)]">
                                 <UsersRound className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
                                 <span>
-                                    {t('detail.problemAuthors', { names: problemAuthorNames })}
+                                    <InlineProblemAuthors
+                                        authors={article.problem.authors}
+                                        locale={locale}
+                                        formatNames={(names) =>
+                                            t('detail.problemAuthors', { names })
+                                        }
+                                    />
                                 </span>
                             </p>
                         ) : null}

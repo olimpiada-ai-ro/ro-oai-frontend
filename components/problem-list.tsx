@@ -6,7 +6,8 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/routing';
 import { getProblemContent } from '@/lib/problem-translations';
-import { formatProblemAuthorNames } from '@/lib/problem-authors';
+import { getProblemAuthors } from '@/lib/problem-authors';
+import { InlineProblemAuthors } from '@/components/inline-problem-authors';
 import type { Locale, Problem } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ProblemStatsLine, ProblemStatusBadge } from '@/components/problem-stats';
@@ -120,7 +121,9 @@ export function ProblemList({
                     label: 'border-border bg-muted text-muted-foreground',
                 };
                 const problemContent = getProblemContent(problem, locale);
-                const problemAuthorNames = formatProblemAuthorNames(problem, locale);
+                const problemAuthorNames = (
+                    <InlineProblemAuthors authors={getProblemAuthors(problem)} locale={locale} />
+                );
                 // The API names this lastAttemptedScore, but the backend fills it from the user's
                 // max-scored submission (findUserScoresForProblems): it is the best score.
                 const bestScore = problem.lastAttemptedScore;

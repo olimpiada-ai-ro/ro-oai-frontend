@@ -1,3 +1,4 @@
+import { InlineUserName } from '@/components/inline-user-name';
 import { ArrowRight, ClipboardList, Users } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
@@ -15,7 +16,15 @@ export async function ClassCard({ summary }: { summary: ClassSummary }) {
             className="group flex h-full flex-col border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-5 shadow-[5px_5px_0_var(--platform-line)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2"
         >
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-violet-strong)] dark:text-[var(--platform-violet)]">
-                {teaching ? t('card.teaching') : t('card.teacher', { name: summary.teacherName })}
+                {teaching ? (
+                    t('card.teaching')
+                ) : (
+                    <InlineUserName
+                        name={summary.teacherName}
+                        identityPresentation={summary.teacherIdentityPresentation}
+                        formatName={(name) => t('card.teacher', { name })}
+                    />
+                )}
             </p>
             <h3 className="mt-2 text-lg font-bold tracking-[-0.02em] text-[var(--platform-ink)]">
                 {summary.name}

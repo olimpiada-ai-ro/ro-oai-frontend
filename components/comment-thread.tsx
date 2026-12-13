@@ -1,5 +1,6 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
 import { UserAvatar } from '@/components/user-avatar';
 import { Badge } from '@/components/ui/badge';
 import { LevelBadge } from '@/components/level/level-badge';
@@ -34,7 +35,12 @@ export function CommentThread({ thread, isOwn }: CommentThreadProps) {
                 <header className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
                         {isOwn ? (
-                            <span className="font-semibold">{tCommon('you')}</span>
+                            <span className="font-semibold">
+                                <InlineUserName
+                                    name={tCommon('you')}
+                                    identityPresentation={question.identityPresentation}
+                                />
+                            </span>
                         ) : (
                             <Link
                                 href={getProfileUrl(question.userId, question.username)}
@@ -50,7 +56,10 @@ export function CommentThread({ thread, isOwn }: CommentThreadProps) {
                                     loading="lazy"
                                 />
                                 <span className="max-w-52 truncate" dir="auto">
-                                    {question.username}
+                                    <InlineUserName
+                                        name={question.username}
+                                        identityPresentation={question.identityPresentation}
+                                    />
                                 </span>
                             </Link>
                         )}

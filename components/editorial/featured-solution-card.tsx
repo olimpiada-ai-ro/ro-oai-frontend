@@ -1,5 +1,6 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
 import { useState } from 'react';
 import { Link } from '@/i18n/routing';
 import { UserAvatar } from '@/components/user-avatar';
@@ -60,7 +61,11 @@ export function FeaturedSolutionCard({
                                     className="inline-flex min-h-11 min-w-0 items-center truncate font-semibold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                                     data-testid="solution-author-link"
                                 >
-                                    {solution.username}
+                                    <InlineUserName
+                                        name={solution.username}
+                                        identityPresentation={solution.identityPresentation}
+                                        surface="AUTHOR"
+                                    />
                                 </Link>
 
                                 {/* Rank badge */}

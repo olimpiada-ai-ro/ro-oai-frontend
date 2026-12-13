@@ -68,6 +68,8 @@ vi.mock('@/hooks/use-gtm-tracker', () => ({
 }));
 
 import { SettingsView } from '@/components/settings-view';
+import { ProtectedDataProvider } from '@/components/competition-data-provider';
+import { normalizeIdentityPresentation } from '@/lib/identity-presentation';
 
 const t = messages.settings;
 
@@ -132,6 +134,37 @@ describe('SettingsView - the texts of the profile', () => {
     afterEach(() => {
         cleanup();
         window.sessionStorage.clear();
+    });
+
+    it('decorates both account summaries while keeping the editable username plain', async () => {
+        currentUser = settingsUser();
+        render(
+            <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+                <ProtectedDataProvider
+                    value={{
+                        authenticated: true,
+                        unavailable: false,
+                        isProfileConfirmed: true,
+                        isAnyCompetitionOngoing: false,
+                        avatar: null,
+                        username: currentUser.username,
+                        participantName: null,
+                        identityAccountId: currentUser.userId,
+                        identityPresentation: normalizeIdentityPresentation({
+                            title: { name: 'Administrator', color: 'RED' },
+                            usernameStyle: { color: 'RED' },
+                        }),
+                    }}
+                >
+                    <SettingsView />
+                </ProtectedDataProvider>
+            </NextIntlClientProvider>,
+        );
+        expect(await screen.findAllByText('Administrator')).toHaveLength(2);
+        for (const username of screen.getAllByText('testuser')) {
+            expect(username).toHaveClass('user-identity-color--red');
+        }
+        expect(screen.getByLabelText(t.username)).toHaveValue('testuser');
     });
 
     it('keeps each text within the limits the backend has', () => {

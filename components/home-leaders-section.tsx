@@ -1,3 +1,4 @@
+import { InlineUserName } from '@/components/inline-user-name';
 import type { ReactNode } from 'react';
 import { ArrowRight, Dumbbell, Gauge, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
@@ -204,7 +205,11 @@ function LeaderName({ leader }: { leader: LeadingCompetitor | LeadingSolver }) {
     return (
         <span className="flex min-w-0 items-center gap-1.5">
             <span className="truncate font-semibold text-[var(--home-ink)]" dir="auto">
-                {leader.username}
+                <InlineUserName
+                    name={leader.username}
+                    identityPresentation={leader.identityPresentation}
+                    surface="GLOBAL_LEADERBOARD"
+                />
             </span>
             {leader.country ? (
                 <CountryFlag

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ArrowRight, CornerDownRight, Database } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
@@ -16,7 +16,7 @@ export type HeroSpotlight = {
     description: string;
     status: string;
     metaLabel: string;
-    metaValue: string;
+    metaValue: ReactNode;
     tone: 'easy' | 'medium' | 'hard' | 'neutral';
     previewImage?: ProblemPreviewImageDescriptor | null;
 };
@@ -152,7 +152,9 @@ function SpotlightBoard({ spotlight }: { spotlight: HeroSpotlight | null }) {
                         <p className="text-xs text-[color:var(--home-paper-muted)]">
                             {spotlight.metaLabel}
                         </p>
-                        <p className="mt-1 text-sm font-semibold">{spotlight.metaValue}</p>
+                        <p className="mt-1 text-sm font-semibold home-inverted-byline">
+                            {spotlight.metaValue}
+                        </p>
                     </div>
                     <span className="flex h-11 w-11 items-center justify-center bg-[var(--home-citron)] text-[var(--home-on-accent)] transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
                         <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />

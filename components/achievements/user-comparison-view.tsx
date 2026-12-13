@@ -1,5 +1,6 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
 import * as React from 'react';
 import { Users, Search, Award, ArrowRight, Check, X } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -223,7 +224,10 @@ export function UserComparisonView({
                                     />
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate font-medium text-[var(--platform-ink)]">
-                                            {user.username}
+                                            <InlineUserName
+                                                name={user.username}
+                                                identityPresentation={user.identityPresentation}
+                                            />
                                         </p>
                                         <p className="text-xs text-[var(--platform-ink-muted)]">
                                             {format.number(user.totalAchievements)}{' '}
@@ -249,7 +253,11 @@ export function UserComparisonView({
                             />
                             <div className="min-w-0 flex-1">
                                 <p className="truncate font-medium text-[var(--platform-ink)]">
-                                    {t('comparingWith')} {compareUserInfo.username}
+                                    {t('comparingWith')}{' '}
+                                    <InlineUserName
+                                        name={compareUserInfo.username}
+                                        identityPresentation={compareUserInfo.identityPresentation}
+                                    />
                                 </p>
                                 <p className="text-sm text-[var(--platform-ink-muted)]">
                                     {format.number(compareUserInfo.totalAchievements)}{' '}
@@ -336,9 +344,15 @@ export function UserComparisonView({
                                             </Badge>
                                         </CardTitle>
                                         <CardDescription>
-                                            {t('achievementsYouHave', {
-                                                username: compareUserInfo?.username || '',
-                                            })}
+                                            <InlineUserName
+                                                name={compareUserInfo?.username}
+                                                identityPresentation={
+                                                    compareUserInfo?.identityPresentation
+                                                }
+                                                formatName={(username) =>
+                                                    t('achievementsYouHave', { username })
+                                                }
+                                            />
                                         </CardDescription>
                                     </CardHeader>
                                     <CardContent>
@@ -385,9 +399,15 @@ export function UserComparisonView({
                                             </Badge>
                                         </CardTitle>
                                         <CardDescription>
-                                            {t('achievementsTheyHave', {
-                                                username: compareUserInfo?.username || '',
-                                            })}
+                                            <InlineUserName
+                                                name={compareUserInfo?.username}
+                                                identityPresentation={
+                                                    compareUserInfo?.identityPresentation
+                                                }
+                                                formatName={(username) =>
+                                                    t('achievementsTheyHave', { username })
+                                                }
+                                            />
                                         </CardDescription>
                                     </CardHeader>
                                     <CardContent>

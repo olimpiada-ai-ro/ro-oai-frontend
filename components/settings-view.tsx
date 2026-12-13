@@ -37,6 +37,8 @@ import {
 import { useCurrentUser } from '@/components/providers/current-user-provider';
 import { Button } from '@/components/ui/button';
 import { UserAvatar } from '@/components/user-avatar';
+import { useAccountIdentityPresentation } from '@/components/competition-data-provider';
+import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -517,6 +519,7 @@ export function SettingsView() {
         status,
         sessionId,
     } = useCurrentUser();
+    const presentation = useAccountIdentityPresentation(sessionId);
 
     const initialFormRef = useRef<UserProfileSettingsUpdateRequest | null>(null);
     const [form, setForm] = useState<UserProfileSettingsUpdateRequest | null>(null);
@@ -947,12 +950,14 @@ export function SettingsView() {
                             <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--platform-violet)]">
                                 {t('profile')}
                             </p>
-                            <p
-                                className="mt-1 truncate text-sm font-semibold text-[var(--platform-ink)]"
-                                dir="auto"
-                            >
-                                {form.username}
-                            </p>
+                            <UserIdentityPresentation
+                                username={form.username}
+                                identityPresentation={presentation}
+                                surface="COMMUNITY"
+                                compact
+                                className="mt-1 text-sm font-semibold text-[var(--platform-ink)]"
+                                usernameClassName="truncate"
+                            />
                         </div>
                     </div>
                 }
@@ -1044,12 +1049,13 @@ export function SettingsView() {
                                     fallbackClassName="rounded-none text-2xl font-bold"
                                 />
                                 <div className="min-w-0">
-                                    <p
+                                    <UserIdentityPresentation
+                                        username={form.username}
+                                        identityPresentation={presentation}
+                                        surface="COMMUNITY"
                                         className="font-semibold text-[var(--platform-ink)]"
-                                        dir="auto"
-                                    >
-                                        {form.username}
-                                    </p>
+                                        usernameClassName="break-words"
+                                    />
                                     {!form.avatar && (
                                         <p className="mt-1 text-sm text-[var(--platform-ink-muted)]">
                                             {t('noAvatar')}

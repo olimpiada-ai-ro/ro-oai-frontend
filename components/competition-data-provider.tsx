@@ -6,6 +6,8 @@ import type { LiveCompetition } from '@/lib/live-competitions';
 
 export type CompetitionData = CurrentCompetitionState & {
     authenticated: boolean;
+    /** Account that owned the identity presentation when this layout was rendered. */
+    identityAccountId?: string | null;
     /**
      * The competitions that ran when the page was rendered, the one that closes first
      * leading: the public ones and the ones the caller takes part in. Empty for a caller
@@ -46,4 +48,12 @@ export function useCompetitionData(): CompetitionData {
             serverNow: null,
         }
     );
+}
+
+/** A client-side account switch can outlive the server-rendered layout. */
+export function useAccountIdentityPresentation(accountId: string | null) {
+    const data = useCompetitionData();
+    return accountId && data.authenticated && accountId === data.identityAccountId
+        ? (data.identityPresentation ?? null)
+        : null;
 }

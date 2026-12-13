@@ -1,5 +1,6 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
 import { useEffect, useState } from 'react';
 import { AlertTriangle, ArrowRight, Check, Loader2, LogIn, School, Users, X } from 'lucide-react';
 import { useSession } from 'next-auth/react';
@@ -175,7 +176,13 @@ export function ClassJoin() {
                     {preview.name}
                 </h2>
                 <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--platform-ink-muted-strong)]">
-                    <span>{t('teacher', { name: preview.teacherName })}</span>
+                    <span>
+                        <InlineUserName
+                            name={preview.teacherName}
+                            identityPresentation={preview.teacherIdentityPresentation}
+                            formatName={(name) => t('teacher', { name })}
+                        />
+                    </span>
                     <span className="inline-flex items-center gap-1.5">
                         <Users className="h-4 w-4" aria-hidden="true" />
                         {t('students', { count: preview.memberCount })}

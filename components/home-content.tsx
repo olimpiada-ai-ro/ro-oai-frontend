@@ -2,7 +2,8 @@ import { getTranslations } from 'next-intl/server';
 
 import type { CompetitionUserListResponse, Locale } from '@/lib/types';
 import { getProblemContent } from '@/lib/problem-translations';
-import { formatProblemAuthorNames } from '@/lib/problem-authors';
+import { getProblemAuthors } from '@/lib/problem-authors';
+import { InlineProblemAuthors } from '@/components/inline-problem-authors';
 import {
     getCompetitionContent,
     type TranslatableCompetition,
@@ -142,7 +143,12 @@ export async function HomeContent({
             description: featuredProblemContent.shortDescription,
             status: t(`difficulty.${difficulty}`),
             metaLabel: t('problems.author'),
-            metaValue: formatProblemAuthorNames(featuredProblem, locale),
+            metaValue: (
+                <InlineProblemAuthors
+                    authors={getProblemAuthors(featuredProblem)}
+                    locale={locale}
+                />
+            ),
             previewImage: featuredProblem.previewImage,
             tone:
                 difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard'
@@ -183,7 +189,7 @@ export async function HomeContent({
             description: content.shortDescription,
             difficulty,
             difficultyLabel: t(`difficulty.${difficulty}`),
-            author: formatProblemAuthorNames(problem, locale),
+            author: <InlineProblemAuthors authors={getProblemAuthors(problem)} locale={locale} />,
             previewImage: problem.previewImage,
             score:
                 problem.lastAttemptedScore === null

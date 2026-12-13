@@ -63,6 +63,8 @@ vi.mock('@/i18n/routing', async () => {
 });
 
 import { UserDropdown } from '@/components/user-dropdown';
+import { ProtectedDataProvider } from '@/components/competition-data-provider';
+import { normalizeIdentityPresentation } from '@/lib/identity-presentation';
 
 function expectPageToRemainInteractive() {
     expect(document.body.getAttribute('data-scroll-locked')).toBeNull();
@@ -93,6 +95,43 @@ describe('UserDropdown', () => {
         document.body.removeAttribute('data-scroll-locked');
         document.body.style.pointerEvents = '';
     });
+
+    it.each([
+        ['participant-1', true],
+        ['previous-account', false],
+    ] as const)(
+        'shows server styling only for the current account (%s)',
+        async (identityAccountId, matches) => {
+            const user = userEvent.setup();
+            render(
+                <ProtectedDataProvider
+                    value={{
+                        authenticated: true,
+                        unavailable: false,
+                        isProfileConfirmed: true,
+                        isAnyCompetitionOngoing: false,
+                        avatar: null,
+                        username: 'Participant',
+                        participantName: null,
+                        identityAccountId,
+                        identityPresentation: normalizeIdentityPresentation({
+                            title: { name: 'Mentor', color: 'GREEN' },
+                            usernameStyle: { color: 'PURPLE' },
+                        }),
+                    }}
+                >
+                    <UserDropdown />
+                </ProtectedDataProvider>,
+            );
+            const trigger = screen.getByRole('button', { name: 'User menu' });
+            expect(trigger.title).toBe(matches ? 'Mentor' : '');
+            expect(Boolean(trigger.querySelector('.user-identity-color--purple'))).toBe(matches);
+            await user.click(trigger);
+            const username = await screen.findByText('Participant');
+            expect(username.classList.contains('user-identity-color--purple')).toBe(matches);
+            expect(Boolean(screen.queryByText('Mentor'))).toBe(matches);
+        },
+    );
 
     it('keeps the page interactive while the avatar menu is open', async () => {
         const user = userEvent.setup();

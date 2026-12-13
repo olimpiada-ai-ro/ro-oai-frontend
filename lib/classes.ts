@@ -1,4 +1,5 @@
 import { fetchApi } from '@/lib/api';
+import type { IdentityPresentation } from '@/lib/identity-presentation';
 
 /** Teacher classes (task T-16). Mirrors `ClassroomDtos`. */
 
@@ -10,6 +11,7 @@ export type ClassSummary = {
     description: string | null;
     role: ClassRole;
     teacherName: string;
+    teacherIdentityPresentation?: IdentityPresentation | null;
     memberCount: number;
     /** Assignments whose due date has not passed. */
     openAssignments: number;
@@ -59,6 +61,7 @@ export type ClassPathProgress = {
 export type ClassStudent = {
     userId: string;
     username: string;
+    identityPresentation?: IdentityPresentation | null;
     firstName: string | null;
     lastName: string | null;
     joinedAt: string;
@@ -76,6 +79,7 @@ export type ClassLeaderboardRow = {
     rank: number;
     userId: string;
     username: string;
+    identityPresentation?: IdentityPresentation | null;
     score: number;
     solved: number;
     you: boolean;
@@ -97,6 +101,7 @@ export type ClassJoinPreview = {
     name: string;
     description: string | null;
     teacherName: string;
+    teacherIdentityPresentation?: IdentityPresentation | null;
     memberCount: number;
     alreadyMember: boolean;
     ownClass: boolean;
