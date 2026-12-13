@@ -116,6 +116,7 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
     return renderProtectedContent({
         ...data,
         authenticated: !!session,
+        identityAccountId: session?.id ?? null,
         liveCompetitions,
         serverNow,
     });

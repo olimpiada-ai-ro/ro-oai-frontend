@@ -116,6 +116,7 @@ export function EditorialTab({ editorial }: EditorialTabProps) {
                     setSelectedAuthor(null);
                 }}
                 authorName={selectedAuthor?.username}
+                identityPresentation={selectedAuthor?.identityPresentation}
             />
         </div>
     );

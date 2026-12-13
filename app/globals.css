@@ -2102,6 +2102,13 @@ body:has(.home-page-shell) {
     line-height: 1.08;
 }
 
+/* Keep identity colors legible in bylines printed on the inverted homepage cards. */
+.home-inverted-byline .user-identity-presentation {
+    background-color: var(--home-paper);
+    color: var(--home-ink);
+    padding-inline-start: 0.375rem;
+}
+
 .home-accent-panel {
     --home-ink: var(--home-on-accent);
     --home-ink-muted-strong: oklch(0.34 0.055 282);

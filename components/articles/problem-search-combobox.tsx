@@ -19,6 +19,7 @@ import {
     type ArticleProblemReference,
 } from '@/lib/articles';
 import { formatProblemAuthorList } from '@/lib/problem-authors';
+import { InlineProblemAuthors } from '@/components/inline-problem-authors';
 import { cn } from '@/lib/utils';
 
 type SelectedProblem = (ArticleProblemReference & { isCurrentUserAuthor?: boolean }) | null;
@@ -94,6 +95,14 @@ export function ProblemSearchCombobox({
             <CommandItem
                 key={problem.id}
                 value={`${problem.id} ${problem.title} ${authorNames}`}
+                aria-label={[
+                    `#${problem.id}`,
+                    problem.title,
+                    authorNames && t('authorNames', { names: authorNames }),
+                    problem.isCurrentUserAuthor && t('authoredByYou'),
+                ]
+                    .filter(Boolean)
+                    .join(' ')}
                 onSelect={() => selectProblem(problem)}
                 className={cn(
                     'min-h-16 cursor-pointer rounded-none border border-transparent px-3 py-2.5 data-[selected=true]:border-[var(--platform-violet)] data-[selected=true]:bg-[var(--platform-paper-strong)]',
@@ -110,7 +119,11 @@ export function ProblemSearchCombobox({
                     </span>
                     {authorNames ? (
                         <span className="mt-1 block line-clamp-1 text-xs text-[var(--platform-ink-muted)]">
-                            {t('authorNames', { names: authorNames })}
+                            <InlineProblemAuthors
+                                authors={problem.authors}
+                                locale={locale}
+                                formatNames={(names) => t('authorNames', { names })}
+                            />
                         </span>
                     ) : null}
                 </span>

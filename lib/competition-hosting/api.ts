@@ -1,5 +1,6 @@
 import type { RequiredFieldsUpdateRequest } from '@/lib/types';
 import { fetchApi } from '@/lib/api';
+import { normalizeIdentityPresentation } from '@/lib/identity-presentation';
 import { fetchPublicApi } from '@/lib/public-api';
 import { normalizeProblemProposal } from '@/lib/problem-proposals';
 import type {
@@ -707,6 +708,9 @@ export function normalizeHostedCompetitionParticipant(
     const username = asNullableString(user.username);
     return {
         id: asNumber(row.id ?? row.participantId),
+        identityPresentation:
+            normalizeIdentityPresentation(row.identityPresentation ?? user.identityPresentation) ??
+            undefined,
         username,
         displayName:
             asNullableString(row.displayName ?? user.displayName) ?? username ?? 'Participant',
@@ -754,6 +758,9 @@ export function normalizeCompetitionParticipantInvitation(
         : null;
     return {
         id: asString(row.id ?? row.invitationId),
+        identityPresentation:
+            normalizeIdentityPresentation(row.identityPresentation ?? user?.identityPresentation) ??
+            undefined,
         recipientType: asNullableString(row.recipientUserId ?? row.userId ?? user?.userId)
             ? 'PLATFORM_USER'
             : 'EMAIL',
@@ -830,6 +837,8 @@ export async function searchCompetitionInvitees(
             {
                 userId,
                 username: username ?? '',
+                identityPresentation:
+                    normalizeIdentityPresentation(row.identityPresentation) ?? undefined,
                 displayName:
                     asNullableString(row.displayName) ??
                     ([asString(row.firstName), asString(row.lastName)].filter(Boolean).join(' ') ||

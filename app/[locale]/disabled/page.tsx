@@ -4,6 +4,7 @@ import { AlertOctagon, LogOut, ShieldOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { useCompetitionData } from '@/components/competition-data-provider';
+import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
@@ -44,7 +45,15 @@ export default function DisabledPage() {
                 <div className="flex min-h-72 flex-col justify-between gap-8 bg-[var(--platform-paper)] p-6 sm:p-8 lg:p-10">
                     <div>
                         <h2 className="text-2xl font-bold tracking-[-0.035em] text-[var(--platform-ink)]">
-                            {participantName}
+                            <UserIdentityPresentation
+                                username={participantName}
+                                identityPresentation={
+                                    participantAndCompetitionData.participantName
+                                        ? participantAndCompetitionData.identityPresentation
+                                        : null
+                                }
+                                surface="COMMUNITY"
+                            />
                         </h2>
                         <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--platform-ink-muted)]">
                             {t('accessDisabledMessage', { name: participantName })}

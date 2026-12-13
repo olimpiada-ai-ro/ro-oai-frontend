@@ -1,3 +1,4 @@
+import { InlineUserName } from '@/components/inline-user-name';
 import type { Metadata } from 'next';
 import { notFound, redirect, unstable_rethrow } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -125,9 +126,15 @@ async function ClassPage({ params }: { params: Promise<{ locale: string; id: str
     const header = (
         <PlatformPageHeader
             eyebrow={
-                teaching
-                    ? t('detail.teacherEyebrow')
-                    : t('card.teacher', { name: summary.teacherName })
+                teaching ? (
+                    t('detail.teacherEyebrow')
+                ) : (
+                    <InlineUserName
+                        name={summary.teacherName}
+                        identityPresentation={summary.teacherIdentityPresentation}
+                        formatName={(name) => t('card.teacher', { name })}
+                    />
+                )
             }
             icon={School}
             title={summary.name}
@@ -175,7 +182,11 @@ async function ClassPage({ params }: { params: Promise<{ locale: string; id: str
                         {t('privacy.title')}
                     </h2>
                     <p className="mt-2 text-sm leading-6 text-[var(--platform-ink-muted-strong)]">
-                        {t('privacy.student', { teacher: summary.teacherName })}
+                        <InlineUserName
+                            name={summary.teacherName}
+                            identityPresentation={summary.teacherIdentityPresentation}
+                            formatName={(teacher) => t('privacy.student', { teacher })}
+                        />
                     </p>
                     <div className="mt-4">
                         <ClassLeaveButton classId={summary.id} className={summary.name} />

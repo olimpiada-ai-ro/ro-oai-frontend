@@ -1,3 +1,4 @@
+import { InlineUserName } from '@/components/inline-user-name';
 import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import {
@@ -267,7 +268,10 @@ export async function InstitutionDetailView({
                                     className="truncate font-semibold text-[var(--platform-ink)]"
                                     dir="auto"
                                 >
-                                    {moderator.username}
+                                    <InlineUserName
+                                        name={moderator.username}
+                                        identityPresentation={moderator.identityPresentation}
+                                    />
                                 </span>
                                 <time
                                     dateTime={moderator.assignedAt.toISOString()}

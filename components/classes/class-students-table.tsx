@@ -1,5 +1,6 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
 import { useState, useTransition } from 'react';
 import { Download, Loader2, UserMinus } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -165,7 +166,10 @@ export function ClassStudentsTable({
                                             href={getProfileUrl(student.userId, student.username)}
                                             className="text-xs font-normal text-[var(--platform-ink-muted-strong)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]"
                                         >
-                                            @{student.username}
+                                            <InlineUserName
+                                                name={`@${student.username}`}
+                                                identityPresentation={student.identityPresentation}
+                                            />
                                         </Link>
                                     </th>
                                     <td className="px-4 py-3 text-[var(--platform-ink-muted-strong)]">

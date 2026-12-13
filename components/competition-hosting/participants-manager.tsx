@@ -1,5 +1,6 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
 import { useEffect, useId, useRef, useState } from 'react';
 import {
     AlertCircle,
@@ -481,7 +482,12 @@ export function ParticipantsManager({
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="block truncate text-sm font-bold">
-                                                    {selected.displayName}
+                                                    <InlineUserName
+                                                        name={selected.displayName}
+                                                        identityPresentation={
+                                                            selected.identityPresentation
+                                                        }
+                                                    />
                                                 </span>
                                                 <span className="block truncate text-xs text-[var(--platform-ink-muted)]">
                                                     @{selected.username}
@@ -542,6 +548,7 @@ export function ParticipantsManager({
                                                             >
                                                                 <button
                                                                     type="button"
+                                                                    aria-label={`${initials(user.displayName)} ${user.displayName} @${user.username}`}
                                                                     onClick={() => {
                                                                         setSelected(user);
                                                                         setResults([]);
@@ -554,7 +561,14 @@ export function ParticipantsManager({
                                                                     </span>
                                                                     <span>
                                                                         <span className="block text-sm font-bold">
-                                                                            {user.displayName}
+                                                                            <InlineUserName
+                                                                                name={
+                                                                                    user.displayName
+                                                                                }
+                                                                                identityPresentation={
+                                                                                    user.identityPresentation
+                                                                                }
+                                                                            />
                                                                         </span>
                                                                         <span className="block text-xs text-[var(--platform-ink-muted)]">
                                                                             @{user.username}
@@ -720,9 +734,16 @@ export function ParticipantsManager({
                                             </span>
                                             <div className="min-w-0">
                                                 <p className="truncate text-sm font-bold text-[var(--platform-ink)]">
-                                                    {invitation.displayName ||
-                                                        invitation.maskedEmail ||
-                                                        invitation.username}
+                                                    <InlineUserName
+                                                        name={
+                                                            invitation.displayName ||
+                                                            invitation.maskedEmail ||
+                                                            invitation.username
+                                                        }
+                                                        identityPresentation={
+                                                            invitation.identityPresentation
+                                                        }
+                                                    />
                                                 </p>
                                                 <p className="mt-1 truncate text-xs text-[var(--platform-ink-muted)]">
                                                     {invitation.username
@@ -907,7 +928,12 @@ export function ParticipantsManager({
                                                 </span>
                                                 <div className="min-w-0">
                                                     <p className="truncate text-sm font-bold text-[var(--platform-ink)]">
-                                                        {participant.displayName}
+                                                        <InlineUserName
+                                                            name={participant.displayName}
+                                                            identityPresentation={
+                                                                participant.identityPresentation
+                                                            }
+                                                        />
                                                     </p>
                                                     <p className="mt-1 truncate text-xs text-[var(--platform-ink-muted)]">
                                                         {participant.username

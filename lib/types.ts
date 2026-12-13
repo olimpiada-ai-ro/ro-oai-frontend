@@ -598,6 +598,7 @@ export type Comment = {
     problemId: number;
     userId: string;
     username: string;
+    identityPresentation?: IdentityPresentation | null;
     avatar?: string | null; // User's avatar URL
     content: string;
     isPublic: boolean;
@@ -731,6 +732,7 @@ export type InstitutionResponse = Institution & {
 export type ModeratorResponse = {
     userId: string;
     username: string;
+    identityPresentation?: IdentityPresentation | null;
     assignedAt: Date;
 };
 
@@ -747,6 +749,7 @@ export type MembershipRequest = {
     processedBy?: string;
     /** Public handle of the moderator who processed the request (never an email). */
     processedByUsername?: string | null;
+    processedByIdentityPresentation?: IdentityPresentation | null;
     notes?: string;
 };
 
@@ -1139,6 +1142,7 @@ export type FeaturedSolutionResponse = {
     id: number;
     userId: string;
     username: string;
+    identityPresentation?: IdentityPresentation | null;
     avatar?: string | null;
     competitionRank?: number;
     description: string;

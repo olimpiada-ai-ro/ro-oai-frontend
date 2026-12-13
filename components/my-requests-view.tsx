@@ -1,5 +1,6 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
@@ -290,7 +291,15 @@ export function MyRequestsView() {
                                                 {t('myRequests.processedBy')}
                                             </dt>
                                             <dd className="mt-1 font-semibold text-[var(--platform-ink)]">
-                                                {request.processedByUsername ?? request.processedBy}
+                                                <InlineUserName
+                                                    name={
+                                                        request.processedByUsername ??
+                                                        request.processedBy
+                                                    }
+                                                    identityPresentation={
+                                                        request.processedByIdentityPresentation
+                                                    }
+                                                />
                                             </dd>
                                         </div>
                                     ) : null}

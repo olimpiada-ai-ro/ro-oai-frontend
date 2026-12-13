@@ -1,8 +1,10 @@
+import { ShieldCheck, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import {
     canRenderIdentityPresentation,
     normalizeIdentityPresentation,
+    type IdentityBadgeIcon,
     type IdentityColor,
     type IdentityEffect,
     type IdentityFont,
@@ -22,6 +24,14 @@ const COLOR_CLASSES: Record<IdentityColor, string> = {
     RED: 'user-identity-color--red',
     PINK: 'user-identity-color--pink',
     CYAN: 'user-identity-color--cyan',
+};
+
+export function identityColorClass(color: IdentityColor) {
+    return COLOR_CLASSES[color];
+}
+
+const BADGE_ICONS: Record<IdentityBadgeIcon, LucideIcon> = {
+    SHIELD_CHECK: ShieldCheck,
 };
 
 const FONT_CLASSES: Record<IdentityFont, string> = {
@@ -80,6 +90,7 @@ export function UserIdentityPresentation({
         ? normalizeIdentityPresentation(identityPresentation)
         : null;
     const prefixEmoji = presentation ? PREFIX_EMOJI_GLYPHS[presentation.title.prefixEmoji] : null;
+    const BadgeIcon = presentation?.badgeIcon ? BADGE_ICONS[presentation.badgeIcon] : null;
 
     return (
         <span
@@ -97,7 +108,7 @@ export function UserIdentityPresentation({
             <span
                 className={cn(
                     'user-identity-presentation__username min-w-0 max-w-full',
-                    presentation && COLOR_CLASSES[presentation.usernameStyle.color],
+                    presentation && identityColorClass(presentation.usernameStyle.color),
                     presentation && FONT_CLASSES[presentation.usernameStyle.font],
                     presentation && EFFECT_CLASSES[presentation.usernameStyle.effect],
                     usernameClassName,
@@ -112,7 +123,8 @@ export function UserIdentityPresentation({
                     className={cn(
                         'user-identity-presentation__title inline-flex max-w-full items-center gap-1.5 border px-2 py-0.5 font-semibold leading-5',
                         compact ? 'text-[0.68rem]' : 'text-xs',
-                        COLOR_CLASSES[presentation.title.color],
+                        identityColorClass(presentation.title.color),
+                        BadgeIcon && 'gap-1 whitespace-nowrap rounded-sm tracking-normal',
                         FONT_CLASSES[presentation.title.font],
                         EFFECT_CLASSES[presentation.title.effect],
                         titleClassName,
@@ -120,7 +132,13 @@ export function UserIdentityPresentation({
                     data-testid="user-identity-title"
                     data-identity-effect={presentation.title.effect}
                 >
-                    {prefixEmoji ? (
+                    {BadgeIcon ? (
+                        <BadgeIcon
+                            aria-hidden="true"
+                            className={cn('shrink-0', compact ? 'size-3.5' : 'size-4')}
+                            strokeWidth={2.25}
+                        />
+                    ) : prefixEmoji ? (
                         <bdi aria-hidden="true" className="shrink-0 not-italic" dir="ltr">
                             {prefixEmoji}
                         </bdi>

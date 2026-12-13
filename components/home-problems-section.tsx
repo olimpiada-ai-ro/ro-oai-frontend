@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowRight, Trophy, UserRound } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
@@ -11,7 +12,7 @@ export type HomeProblemItem = {
     description: string;
     difficulty: string;
     difficultyLabel: string;
-    author: string;
+    author: ReactNode;
     previewImage?: ProblemPreviewImageDescriptor | null;
     score: string | null;
 };
@@ -125,7 +126,9 @@ export function HomeProblemsSection({
                                     <span className="text-[color:var(--home-paper-muted)]">
                                         {authorLabel}:
                                     </span>{' '}
-                                    <strong className="font-semibold">{featured.author}</strong>
+                                    <strong className="font-semibold home-inverted-byline">
+                                        {featured.author}
+                                    </strong>
                                 </span>
                                 {featured.score !== null && (
                                     <span className="flex items-center gap-2 sm:justify-self-end">

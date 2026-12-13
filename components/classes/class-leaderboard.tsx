@@ -1,3 +1,4 @@
+import { InlineUserName } from '@/components/inline-user-name';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/routing';
@@ -62,7 +63,10 @@ export async function ClassLeaderboard({
                                     href={getProfileUrl(row.userId, row.username)}
                                     className="text-[var(--platform-ink)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]"
                                 >
-                                    {row.username}
+                                    <InlineUserName
+                                        name={row.username}
+                                        identityPresentation={row.identityPresentation}
+                                    />
                                 </Link>
                                 {row.you && (
                                     <span className="ms-2 text-xs font-bold uppercase tracking-[0.1em] text-[var(--platform-violet-strong)] dark:text-[var(--platform-violet)]">
