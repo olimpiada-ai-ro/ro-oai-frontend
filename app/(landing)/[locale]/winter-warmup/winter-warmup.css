@@ -1,0 +1,993 @@
+@font-face {
+    font-family: WinterMontserrat;
+    src: url(/winter-warmup/montserrat.woff2) format('woff2');
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+}
+html.winter-warmup {
+    color-scheme: dark;
+    --bg: #110b0e;
+    --ink: #fff5ec;
+    --muted: #d0b9ad;
+    --ember: #ff9a50;
+    --red: #ff4c36;
+    --line: #51302b;
+    --mono: ui-monospace, Consolas, monospace;
+}
+:where(.winter-warmup) *,
+:where(.winter-warmup) *::before,
+:where(.winter-warmup) *::after {
+    box-sizing: border-box;
+}
+:where(.winter-warmup) [hidden] {
+    display: none !important;
+}
+html.winter-warmup {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+:where(.winter-warmup) body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+        500 1rem/1.6 WinterMontserrat,
+        system-ui,
+        sans-serif;
+    isolation: isolate;
+}
+:where(.winter-warmup) h1,
+:where(.winter-warmup) h2,
+:where(.winter-warmup) h3,
+:where(.winter-warmup) p,
+:where(.winter-warmup) figure,
+:where(.winter-warmup) ol {
+    margin: 0;
+}
+:where(.winter-warmup) h1,
+:where(.winter-warmup) h2,
+:where(.winter-warmup) h3 {
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+}
+:where(.winter-warmup) img,
+:where(.winter-warmup) canvas {
+    display: block;
+    max-width: 100%;
+}
+:where(.winter-warmup) a {
+    color: inherit;
+    text-decoration: none;
+}
+:where(.winter-warmup) button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+:where(.winter-warmup) :focus-visible {
+    outline: 2px solid #ffd1a7;
+    outline-offset: 4px;
+}
+:where(.winter-warmup) .shell {
+    width: min(1340px, calc(100% - 96px));
+    margin-inline: auto;
+}
+:where(.winter-warmup) .page-world {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+    background: #2b1517 url(/winter-warmup/workshop.webp) 65% 70% / cover;
+}
+:where(.winter-warmup) .page-world::before,
+:where(.winter-warmup) .page-world::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+:where(.winter-warmup) .page-world::before {
+    z-index: 1;
+    background: #10090bd9;
+    opacity: 0;
+    transition: opacity 0.55s;
+}
+:where(.winter-warmup) .page-world::after {
+    background:
+        linear-gradient(
+            90deg,
+            #0d070bea 0%,
+            #12090bdd 22%,
+            #170b119e 40%,
+            #14080c18 63%,
+            #190b101f 100%
+        ),
+        linear-gradient(0deg, #10090dc7, transparent 28%, transparent 87%, #110b0e79),
+        repeating-linear-gradient(180deg, #0f06051c 0 1px, transparent 1px 5px);
+}
+:where(.winter-warmup) .page-world[data-details]::before {
+    opacity: 0.68;
+}
+:where(.winter-warmup) #workshop {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 50%;
+    image-rendering: pixelated;
+    transform: translateY(var(--world-y, 0px)) scale(1.05);
+}
+:where(.winter-warmup) .skip {
+    position: fixed;
+    top: 0.7rem;
+    left: 0.7rem;
+    z-index: 20;
+    padding: 0.65rem 1rem;
+    background: var(--ember);
+    color: var(--bg);
+    transform: translateY(-200%);
+}
+:where(.winter-warmup) .skip:focus {
+    transform: none;
+}
+:where(.winter-warmup) .masthead {
+    background: #110b0ef5;
+    border-bottom: 1px solid #352226;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    backdrop-filter: blur(16px);
+}
+:where(.winter-warmup) .masthead-inner {
+    min-height: 77px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+:where(.winter-warmup) .wordmark {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: -0.025em;
+}
+:where(.winter-warmup) .wordmark img {
+    width: 93px;
+    height: auto;
+}
+:where(.winter-warmup) .wordmark span {
+    border-left: 2px solid var(--red);
+    padding-left: 1rem;
+}
+:where(.winter-warmup) .masthead nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 3vw, 38px);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+:where(.winter-warmup) .masthead nav a:not(.nav-cta) {
+    color: var(--muted);
+}
+:where(.winter-warmup) .masthead .language {
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+    padding: 0.6rem 0.25rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+}
+:where(.winter-warmup) .masthead nav a:hover,
+:where(.winter-warmup) .masthead nav a:focus-visible {
+    color: var(--ink);
+}
+:where(.winter-warmup) .nav-cta {
+    padding: 0.52rem 0.9rem;
+    border: 1px solid #a25437;
+    color: var(--ember);
+    white-space: nowrap;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+:where(.winter-warmup) .nav-cta:hover {
+    background: #49231a;
+}
+:where(.winter-warmup) .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(30px, 5vw, 81px);
+    align-items: center;
+    min-height: calc(100svh - 77px);
+    padding-block: clamp(42px, 6vw, 92px) 2.4rem;
+    position: relative;
+}
+:where(.winter-warmup) .hero-copy {
+    position: relative;
+}
+:where(.winter-warmup) .kicker {
+    color: var(--ember);
+    font: 600 0.88rem/1.45 var(--mono);
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+}
+:where(.winter-warmup) .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.23rem;
+    letter-spacing: 0.025em;
+}
+:where(.winter-warmup) .pixel {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--ember);
+    box-shadow: 0 0 16px #ff9a5059;
+    flex: none;
+}
+:where(.winter-warmup) .hero h1 {
+    font-size: clamp(3.85rem, 8.3vw, 8.75rem);
+    font-weight: 900;
+    line-height: 0.91;
+    letter-spacing: -0.032em;
+    text-shadow: 0 12px 52px #10090d9c;
+}
+:where(.winter-warmup) .hero h1 span {
+    display: block;
+    color: var(--ember);
+}
+:where(.winter-warmup) .hero-lede {
+    max-width: 28rem;
+    margin-top: 1.43rem;
+    font-size: clamp(1.02rem, 1.85vw, 1.27rem);
+    line-height: 1.62;
+    color: var(--muted);
+}
+:where(.winter-warmup) .hero-lede strong {
+    color: var(--ink);
+}
+:where(.winter-warmup) .hero-actions {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-top: 1.7rem;
+}
+:where(.winter-warmup) .button {
+    display: inline-flex;
+    min-height: 50px;
+    justify-content: center;
+    align-items: center;
+    padding: 0.74rem clamp(0.8rem, 1.8vw, 1.42rem);
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+    font-weight: 850;
+    line-height: 1.22;
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+}
+:where(.winter-warmup) .button:hover {
+    transform: translateY(-2px);
+}
+:where(.winter-warmup) .button-primary {
+    background: var(--ember);
+    color: #1b0d0a;
+    border-color: var(--ember);
+    box-shadow: 3px 3px 0 #76371e;
+}
+:where(.winter-warmup) .button-primary:hover {
+    background: #ffb781;
+}
+:where(.winter-warmup) .button-secondary {
+    border-color: var(--line);
+    background: #201215;
+    color: var(--ink);
+}
+:where(.winter-warmup) .button-secondary:hover {
+    border-color: var(--ember);
+    background: #34201d;
+}
+:where(.winter-warmup) .active-round {
+    max-width: 30rem;
+    border-left: 3px solid var(--red);
+    margin-top: 2rem;
+    padding: 0.65rem 0.8rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    background: linear-gradient(90deg, #2c1719, transparent);
+}
+:where(.winter-warmup) .active-round p + p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 0.14rem;
+}
+:where(.winter-warmup) .active-pixel {
+    margin-top: 0.39rem;
+    animation: winterPulse 2.8s steps(5, end) infinite;
+}
+:where(.winter-warmup) .countdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-top: 0.72rem;
+    align-items: center;
+}
+:where(.winter-warmup) .count-label {
+    font-size: 0.73rem;
+    color: var(--muted);
+    font-weight: 750;
+}
+:where(.winter-warmup) .clock {
+    display: flex;
+    gap: 0.35rem;
+}
+:where(.winter-warmup) .clock span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.18rem;
+    padding: 0.2rem 0.35rem;
+    border: 1px solid #6b3f2d;
+    background: #28171b;
+    color: var(--muted);
+}
+:where(.winter-warmup) .clock b {
+    font: 700 0.94rem var(--mono);
+    color: var(--ember);
+    font-variant-numeric: tabular-nums;
+}
+:where(.winter-warmup) .clock small {
+    font-size: 0.64rem;
+    line-height: 1;
+}
+:where(.winter-warmup) .format {
+    border-block: 1px solid #58342d;
+    background: linear-gradient(105deg, #231317e5, #180e11ba);
+    padding-block: clamp(48px, 6vw, 91px);
+}
+:where(.winter-warmup) .format-inner {
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: clamp(25px, 6vw, 90px);
+    align-items: center;
+}
+:where(.winter-warmup) .format-copy h2 {
+    font-size: clamp(2.4rem, 5.1vw, 5.1rem);
+    max-width: 11ch;
+    font-weight: 900;
+    margin: 0.53rem 0 1rem;
+}
+:where(.winter-warmup) .format-copy > p:not(.kicker) {
+    max-width: 35rem;
+    color: var(--muted);
+}
+:where(.winter-warmup) .format-facts {
+    margin: 0;
+    border-top: 1px solid var(--line);
+}
+:where(.winter-warmup) .format-facts div {
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+    border-left: 3px solid #8e4934;
+    background: #1b1115c2;
+}
+:where(.winter-warmup) .format-facts div + div {
+    margin-top: 0.5rem;
+}
+:where(.winter-warmup) .format-facts dt {
+    font-weight: 850;
+    font-size: 1.04rem;
+    color: var(--ink);
+}
+:where(.winter-warmup) .format-facts dd {
+    margin: 0.23rem 0 0;
+    color: var(--muted);
+    line-height: 1.48;
+}
+:where(.winter-warmup) .rounds {
+    padding-block: clamp(49px, 6vw, 91px);
+}
+:where(.winter-warmup) .section-heading {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 1.85rem;
+}
+:where(.winter-warmup) .section-heading h2 {
+    font-size: clamp(2rem, 4.7vw, 4.25rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.044em;
+}
+:where(.winter-warmup) .section-heading .kicker {
+    margin-bottom: 0.55rem;
+}
+:where(.winter-warmup) .section-note {
+    max-width: 330px;
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+:where(.winter-warmup) .schedule {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.45fr) minmax(0, 1.55fr);
+    gap: clamp(16px, 3vw, 39px);
+    align-items: start;
+}
+:where(.winter-warmup) .round-tabs {
+    display: grid;
+    border-top: 1px solid var(--line);
+    background: #180e11df;
+    position: sticky;
+    top: 106px;
+}
+:where(.winter-warmup) .round-tabs a {
+    position: relative;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0.75rem 1rem 1.05rem;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s;
+}
+:where(.winter-warmup) .round-tabs a:hover,
+:where(.winter-warmup) .round-tabs a[aria-current='location'] {
+    background: linear-gradient(90deg, #371c19, #1c1114);
+}
+:where(.winter-warmup) .round-tabs a[aria-current='location']::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--ember);
+}
+:where(.winter-warmup) .round-tabs b {
+    flex: none;
+    white-space: nowrap;
+    font: 700 1rem var(--mono);
+    color: var(--ember);
+    align-self: flex-start;
+    margin-top: 0.1rem;
+}
+:where(.winter-warmup) .round-tabs strong {
+    font-size: 0.95rem;
+    font-weight: 850;
+    display: block;
+    line-height: 1.33;
+}
+:where(.winter-warmup) .round-tabs small {
+    font-size: 0.79rem;
+    line-height: 1.4;
+    color: var(--muted);
+    display: block;
+    margin-top: 0.23rem;
+}
+:where(.winter-warmup) .round-tabs i {
+    width: 6px;
+    height: 6px;
+    background: #79432d;
+    margin-left: auto;
+    flex: none;
+}
+:where(.winter-warmup) .round-tabs [aria-current='location'] i {
+    background: var(--ember);
+}
+:where(.winter-warmup) .round-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    background: #1b1013eb;
+    border: 1px solid var(--line);
+    min-height: clamp(23rem, 32vw, 29rem);
+}
+:where(.winter-warmup) .round-panel + .round-panel {
+    margin-top: clamp(1.5rem, 3vw, 2.7rem);
+}
+:where(.winter-warmup) .round-panel[data-scene-current] {
+    border-color: #a35637;
+}
+:where(.winter-warmup) .round-image {
+    width: 100%;
+    min-width: 0;
+    min-height: 17rem;
+    position: relative;
+    overflow: hidden;
+    background: #3a2020;
+}
+:where(.winter-warmup) .round-image::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+    background: linear-gradient(270deg, #29141c3b, transparent 47%);
+    pointer-events: none;
+}
+:where(.winter-warmup) .round-image img {
+    position: absolute;
+    width: 100%;
+    height: calc(100% + 100px);
+    top: -50px;
+    object-fit: cover;
+    transform: translateY(var(--photo-y, 0px));
+}
+:where(.winter-warmup) .round-panel:first-child .round-image img {
+    object-position: center;
+}
+:where(.winter-warmup) .round-content {
+    padding: clamp(24px, 3vw, 43px);
+    min-width: 0;
+    align-self: center;
+    transform: translateY(var(--copy-y, 0px));
+}
+:where(.winter-warmup) .round-content .kicker {
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.03em;
+}
+:where(.winter-warmup) .round-content h3 {
+    font-size: clamp(1.45rem, 2.7vw, 2.6rem);
+    font-weight: 900;
+    margin-bottom: 0.8rem;
+}
+:where(.winter-warmup) .round-content p:not(.kicker) {
+    color: var(--muted);
+    line-height: 1.58;
+}
+:where(.winter-warmup) .round-content ul {
+    padding: 0 0 0 1rem;
+    list-style-type: square;
+    margin: 0.7rem 0 1rem;
+    font-size: 0.91rem;
+    line-height: 1.56;
+}
+:where(.winter-warmup) .round-content li + li {
+    margin-top: 0.22rem;
+}
+:where(.winter-warmup) .round-content li::marker {
+    color: var(--ember);
+}
+:where(.winter-warmup) .round-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.68rem;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+}
+:where(.winter-warmup) .round-actions .button {
+    min-height: 43px;
+    padding: 0.54rem 0.78rem;
+    font-size: 0.82rem;
+}
+:where(.winter-warmup) .calendar-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 43px;
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+    color: var(--ember);
+    font-size: 0.81rem;
+    font-weight: 750;
+    padding: 0.35rem 0.15rem;
+}
+:where(.winter-warmup) .calendar-link:hover {
+    color: #ffd2af;
+}
+:where(.winter-warmup) .participation {
+    border-block: 1px solid var(--line);
+    background: linear-gradient(110deg, #221316e8, #120c0fce 62%);
+    padding-block: clamp(44px, 6.4vw, 85px);
+}
+:where(.winter-warmup) .join-heading p {
+    color: var(--muted);
+    margin-top: 0.7rem;
+}
+:where(.winter-warmup) .join-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 2.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-block: 1px solid var(--line);
+}
+:where(.winter-warmup) .join-steps li {
+    padding: 1.2rem 1.2rem 1.4rem;
+}
+:where(.winter-warmup) .join-steps li + li {
+    border-left: 1px solid var(--line);
+}
+:where(.winter-warmup) .join-steps span {
+    font: 700 0.88rem var(--mono);
+    color: var(--ember);
+    display: block;
+    margin-bottom: 0.4rem;
+}
+:where(.winter-warmup) .join-steps strong {
+    font-size: 1.17rem;
+    font-weight: 850;
+}
+:where(.winter-warmup) .join-steps p {
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 0.37rem;
+}
+:where(.winter-warmup) .faq {
+    padding-block: clamp(48px, 6vw, 90px) 0;
+}
+:where(.winter-warmup) .faq .section-heading {
+    margin-bottom: 1.2rem;
+}
+:where(.winter-warmup) .faq-list {
+    border-top: 1px solid var(--line);
+    background: #190f13de;
+}
+:where(.winter-warmup) .faq details {
+    border-bottom: 1px solid var(--line);
+}
+:where(.winter-warmup) .faq summary {
+    list-style: none;
+    padding: 1.1rem 1.25rem;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.9rem;
+    cursor: pointer;
+}
+:where(.winter-warmup) .faq summary::-webkit-details-marker {
+    display: none;
+}
+:where(.winter-warmup) .faq summary::after {
+    content: '+';
+    font: 700 1.2rem var(--mono);
+    color: var(--ember);
+}
+:where(.winter-warmup) .faq details[open] summary::after {
+    content: '−';
+}
+:where(.winter-warmup) .faq details[open] summary {
+    color: var(--ember);
+}
+:where(.winter-warmup) .faq details p {
+    padding: 0 1.25rem 1.05rem;
+    max-width: 60rem;
+    color: var(--muted);
+}
+:where(.winter-warmup) .faq details a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    color: var(--ink);
+}
+:where(.winter-warmup) .finale {
+    padding-block: clamp(45px, 6vw, 85px);
+}
+:where(.winter-warmup) .finale-banner {
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #75432e;
+    min-height: 405px;
+    background: #1c0f14;
+    display: grid;
+    align-items: center;
+}
+:where(.winter-warmup) .finale-banner img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 59%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 40%;
+}
+:where(.winter-warmup) .finale-banner::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(90deg, #1b1013 27%, #1b1013e3 42%, #1b10136b 66%, #1b10131f 100%);
+}
+:where(.winter-warmup) .finale-copy {
+    position: relative;
+    z-index: 2;
+    padding: clamp(24px, 5.5vw, 75px);
+}
+:where(.winter-warmup) .finale-copy .kicker {
+    max-width: 505px;
+    margin-bottom: 0.7rem;
+    font-size: 0.78rem;
+}
+:where(.winter-warmup) .finale h2 {
+    font-weight: 900;
+    font-size: clamp(2rem, 7vw, 6.4rem);
+    line-height: 0.9;
+    letter-spacing: -0.044em;
+}
+:where(.winter-warmup) .finale h2 em {
+    font-style: normal;
+    color: var(--ember);
+}
+:where(.winter-warmup) .finale p:not(.kicker) {
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 0.9rem;
+}
+:where(.winter-warmup) .finale .button {
+    margin-top: 1.4rem;
+}
+:where(.winter-warmup) .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.7rem;
+    padding-block: 1rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+    border-top: 1px solid var(--line);
+}
+:where(.winter-warmup) .footer-meta a:hover {
+    text-decoration: underline;
+}
+:where(.winter-warmup) .footer-meta {
+    background: #170d10ae;
+}
+:where(.winter-warmup) .footer-band {
+    background: #fff;
+    border-top: 3px solid var(--red);
+    padding: 0.45rem 1rem;
+}
+:where(.winter-warmup) .footer-band img {
+    width: min(1120px, 100%);
+    height: auto;
+    margin: auto;
+}
+@keyframes winterPulse {
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+@media (max-width: 1050px) {
+    :where(.winter-warmup) .shell {
+        width: calc(100% - 64px);
+    }
+    :where(.winter-warmup) .hero {
+        gap: 32px;
+    }
+    :where(.winter-warmup) .hero h1 {
+        font-size: clamp(3.7rem, 8vw, 6.4rem);
+    }
+    :where(.winter-warmup) .schedule {
+        grid-template-columns: minmax(210px, 0.63fr) minmax(0, 1.37fr);
+    }
+    :where(.winter-warmup) .round-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    :where(.winter-warmup) .round-image {
+        min-height: 185px;
+        max-height: 250px;
+        aspect-ratio: 2.8;
+    }
+}
+@media (max-width: 860px) {
+    :where(.winter-warmup) .wordmark span {
+        display: none;
+    }
+}
+@media (max-width: 720px) {
+    :where(.winter-warmup) .shell {
+        width: calc(100% - 36px);
+    }
+    :where(.winter-warmup) .masthead-inner {
+        min-height: 65px;
+        gap: 0.75rem;
+    }
+    :where(.winter-warmup) .wordmark {
+        gap: 0.65rem;
+    }
+    :where(.winter-warmup) .wordmark img {
+        width: 72px;
+    }
+    :where(.winter-warmup) .wordmark span {
+        display: block;
+        font-size: 0.75rem;
+        padding-left: 0.6rem;
+    }
+    :where(.winter-warmup) .masthead nav {
+        gap: 13px;
+    }
+    :where(.winter-warmup) .masthead nav > a:not(.nav-cta):not(.language) {
+        display: none;
+    }
+    :where(.winter-warmup) .nav-cta {
+        font-size: 0.78rem;
+        padding: 0.43rem 0.62rem;
+    }
+    :where(.winter-warmup) .page-world::after {
+        background:
+            linear-gradient(180deg, #11090cdd 0%, #170b11b6 32%, #170b1171 70%, #10090dc7 100%),
+            repeating-linear-gradient(180deg, #0f06051c 0 1px, transparent 1px 5px);
+    }
+    :where(.winter-warmup) #workshop {
+        object-position: 78% 50%;
+    }
+    :where(.winter-warmup) .hero {
+        display: block;
+        min-height: calc(100svh - 65px);
+        padding-block: 25px 22px;
+    }
+    :where(.winter-warmup) .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: calc(100svh - 112px);
+    }
+    :where(.winter-warmup) .hero-kicker {
+        margin-bottom: 0.9rem;
+        font-size: 0.77rem;
+    }
+    :where(.winter-warmup) .hero h1 {
+        font-size: clamp(3.5rem, 15.2vw, 6.5rem);
+    }
+    :where(.winter-warmup) .hero-lede {
+        margin-top: 1.06rem;
+    }
+    :where(.winter-warmup) .hero-actions {
+        margin-top: 1.14rem;
+        margin-bottom: clamp(2.5rem, 11svh, 8rem);
+    }
+    :where(.winter-warmup) .hero-actions .button {
+        font-size: 0.83rem;
+        padding-inline: 0.7rem;
+        min-height: 46px;
+    }
+    :where(.winter-warmup) .active-round {
+        margin-top: auto;
+        align-self: stretch;
+        background: linear-gradient(90deg, #2c1719, #190f13bb);
+    }
+    :where(.winter-warmup) .format-inner {
+        grid-template-columns: 1fr;
+    }
+    :where(.winter-warmup) .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.55rem;
+        margin-bottom: 1.2rem;
+    }
+    :where(.winter-warmup) .schedule {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    :where(.winter-warmup) .round-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow-wrap: anywhere;
+        border-left: 1px solid var(--line);
+        position: static;
+    }
+    :where(.winter-warmup) .round-tabs a {
+        min-height: 92px;
+        border-right: 1px solid var(--line);
+        gap: 0.56rem;
+        padding: 0.66rem 0.5rem 0.65rem 0.68rem;
+    }
+    :where(.winter-warmup) .round-tabs strong {
+        font-size: 0.82rem;
+    }
+    :where(.winter-warmup) .round-tabs small {
+        font-size: 0.72rem;
+    }
+    :where(.winter-warmup) .round-tabs i {
+        display: none;
+    }
+    :where(.winter-warmup) .section-note {
+        font-size: 0.87rem;
+    }
+    :where(.winter-warmup) .round-image {
+        min-height: 145px;
+        aspect-ratio: 2.5;
+    }
+    :where(.winter-warmup) .join-heading .button {
+        margin-top: 0.7rem;
+    }
+    :where(.winter-warmup) .join-steps {
+        grid-template-columns: 1fr;
+        margin-top: 1.65rem;
+    }
+    :where(.winter-warmup) .join-steps li {
+        padding: 1rem 0;
+    }
+    :where(.winter-warmup) .join-steps li + li {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+    :where(.winter-warmup) .finale h2 {
+        font-size: clamp(2rem, 10vw, 4rem);
+    }
+    :where(.winter-warmup) .finale-banner {
+        min-height: 380px;
+    }
+    :where(.winter-warmup) .finale-banner img {
+        width: 100%;
+        opacity: 0.63;
+    }
+    :where(.winter-warmup) .finale-banner::before {
+        background: linear-gradient(90deg, #1b1013f7, #1b101388 70%, #1b10135c);
+    }
+    :where(.winter-warmup) .footer-meta {
+        align-items: flex-start;
+        flex-direction: column;
+        font-size: 0.78rem;
+    }
+}
+/* Keep the cabin, worker and each week's decorations together on portrait phones. */
+@media (max-width: 720px) and (max-aspect-ratio: 4/5) {
+    :where(.winter-warmup) .page-world {
+        background: linear-gradient(#1b0c13, #532423 55%, #190f13);
+    }
+    :where(.winter-warmup) #workshop {
+        position: absolute;
+        height: min(62svh, 100vw);
+        top: calc(61% - min(31svh, 50vw));
+        object-position: 92% 50%;
+        mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+        -webkit-mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+    }
+    :where(.winter-warmup) .page-world::after {
+        background:
+            linear-gradient(180deg, #11090ca8, #170b1166 33%, transparent 62%, #10090d99 87%),
+            repeating-linear-gradient(180deg, #0f06051c 0 1px, transparent 1px 5px);
+    }
+}
+@media (max-width: 405px) {
+    :where(.winter-warmup) .wordmark span {
+        display: none;
+    }
+}
+@media (max-width: 365px) {
+    :where(.winter-warmup) .wordmark img {
+        width: 60px;
+    }
+    :where(.winter-warmup) .round-tabs {
+        grid-template-columns: 1fr;
+    }
+    :where(.winter-warmup) .round-tabs a {
+        min-height: 64px;
+    }
+    :where(.winter-warmup) .hero-actions {
+        gap: 0.45rem;
+    }
+    :where(.winter-warmup) .hero-actions .button {
+        font-size: 0.77rem;
+        padding-inline: 0.5rem;
+    }
+    :where(.winter-warmup) .nav-cta {
+        padding-inline: 0.43rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :where(.winter-warmup) *,
+    :where(.winter-warmup) *::before,
+    :where(.winter-warmup) *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    :where(.winter-warmup) #workshop,
+    :where(.winter-warmup) .round-content,
+    :where(.winter-warmup) .round-image img {
+        transform: none;
+    }
+    html.winter-warmup {
+        scroll-behavior: auto;
+    }
+}
