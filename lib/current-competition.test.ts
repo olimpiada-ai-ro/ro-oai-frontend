@@ -28,12 +28,23 @@ describe('current competition state', () => {
         );
 
         await expect(loadCurrentCompetitionState()).resolves.toEqual({
+            testAccess: false,
             isAnyCompetitionOngoing: true,
             isProfileConfirmed: true,
             participantName: null,
             avatar: null,
             username: null,
             unavailable: false,
+        });
+    });
+
+    it('keeps test access separate from global competition mode', async () => {
+        mocks.fetchApi.mockResolvedValue(
+            Response.json({ isAnyCompetitionOngoing: true, testAccess: true }),
+        );
+        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
+            testAccess: true,
+            isAnyCompetitionOngoing: true,
         });
     });
 

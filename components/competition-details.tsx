@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LeaderboardView } from '@/components/leaderboard-view';
 import { ProblemList } from '@/components/problem-list';
+import { AdminTestNotice } from '@/components/admin-test-notice';
 import { useEffect, useMemo, useState, useCallback, useRef, type ReactNode } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { CompetitionCountdown } from '@/components/competition-countdown';
@@ -451,15 +452,17 @@ function TabsInner({
     const isPastEightHoursAfterEnd = now > eightHoursAfterEnd;
     const isOngoing = start < now && now < end;
 
+    const testing = competition.testAccess === true;
+    const participating = competition.joined && !testing;
     const needsRefresh =
         isOngoing &&
-        competition.joined &&
+        participating &&
         (competition.anticheatSessionNotOk === true ||
             competition.missingRequiredFields === true ||
             competition.disabled === true);
     const showProblems =
         (isOngoing &&
-            competition.joined &&
+            participating &&
             !needsRefresh &&
             !connection?.isFinished &&
             !competition.disabled) ||
@@ -470,16 +473,17 @@ function TabsInner({
         leaderboard.completeLeaderboard !== null && leaderboard.completeLeaderboard.length > 0;
     const isHybrid = competition.competitionType === 'HYBRID';
     const requiresSubmissionSelection =
+        !testing &&
         !hasLiveFinalScores(competition.competitionType) &&
         (!isHybrid || problems.length > 0 || competition.submissionSelectionNotAcknowledged);
 
     // Disqualification status - show banner only during ongoing competition
-    const isDisqualified = competition.disqualified === true;
+    const isDisqualified = !testing && competition.disqualified === true;
     const showDisqualificationBanner = isDisqualified && isOngoing;
 
     const showFinishEarly =
         isOngoing &&
-        competition.joined &&
+        participating &&
         !competition.disabled &&
         !isDisqualified &&
         !connection?.isFinished;
@@ -503,12 +507,12 @@ function TabsInner({
     const [isSavingRecordingLink, setIsSavingRecordingLink] = useState(false);
 
     const showRecordingTab =
-        competition.joined &&
+        participating &&
         competition.requiredRecordingLink &&
         (recordingLink || hasEnded || competition.disabled) &&
         (!isPastEightHoursAfterEnd || !!recordingLink);
 
-    const showDiplomas = !!competition.diplomaUrl;
+    const showDiplomas = !testing && !!competition.diplomaUrl;
 
     const isRecordingReadOnly = isPastEightHoursAfterEnd;
 
@@ -524,11 +528,14 @@ function TabsInner({
         competition.submissionSelectionNotAcknowledged || competition.sessionNotOk
     );
     const showProblemTab =
-        (showProblems || needsRefresh) &&
-        (!isHybrid || problems.length > 0 || (isOngoing && (needsRefresh || requiresEntryChecks)));
+        testing ||
+        ((showProblems || needsRefresh) &&
+            (!isHybrid ||
+                problems.length > 0 ||
+                (isOngoing && (needsRefresh || requiresEntryChecks))));
     const showHybridTab =
         isHybrid &&
-        competition.joined &&
+        participating &&
         !isDisqualified &&
         (hasEnded ||
             (isOngoing &&
@@ -952,7 +959,8 @@ function TabsInner({
                     ) : ((requiresSubmissionSelection &&
                           competition.submissionSelectionNotAcknowledged) ||
                           competition.sessionNotOk) &&
-                      !hasEnded ? (
+                      !hasEnded &&
+                      !testing ? (
                         <div className="flex flex-col items-center justify-center space-y-4 border border-orange-600/35 bg-orange-400/10 p-8 text-center">
                             <span className="flex h-14 w-14 items-center justify-center bg-[var(--platform-coral)] text-[var(--platform-on-accent)] shadow-[4px_4px_0_var(--platform-violet)]">
                                 <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -987,7 +995,7 @@ function TabsInner({
                             </div>
                         </div>
                     ) : problems.length > 0 ? (
-                        <ProblemList problems={problems} variant="ledger" />
+                        <ProblemList problems={problems} variant="ledger" hideProgress={testing} />
                     ) : (
                         <div className="platform-empty-state">
                             <span className="platform-empty-icon">
@@ -1004,11 +1012,11 @@ function TabsInner({
             <TabsContent value="rules" className="mt-6">
                 <div className="platform-panel p-5 sm:p-8">
                     <AntiCheatRulesSection
-                        enabled={competition.antiCheatEnabled === true}
+                        enabled={!testing && competition.antiCheatEnabled === true}
                         className="mb-6"
                     />
                     <SebDownloadSection
-                        required={competition.sebRequired === true}
+                        required={!testing && competition.sebRequired === true}
                         competitionId={competition.id}
                         className="mb-6"
                     />
@@ -1111,6 +1119,7 @@ function TabsInner({
                     )}
                     {editorial && !editorialLoading && !editorialError && (
                         <EditorialReadTracker
+                            disabled={testing}
                             target={{ kind: 'competition', competitionId: competition.id }}
                         >
                             <EditorialTab editorial={editorial} />
@@ -1326,6 +1335,8 @@ export function CompetitionDetails({
     const t = useTranslations('competitions.details');
     const tList = useTranslations('competitions.list');
     const tSeries = useTranslations('competitionSeries.childBanner');
+    const testing = competition.testAccess === true;
+    const participating = competition.joined && !testing;
     const { trackCompetition } = useGTMTracker();
     const { locale } = useLocale();
     const { addDisqualifiedCompetition } = useDisqualificationNotifications();
@@ -1336,10 +1347,10 @@ export function CompetitionDetails({
 
     // Register disqualification status from server response
     useEffect(() => {
-        if (competition.disqualified === true) {
+        if (!testing && competition.disqualified === true) {
             addDisqualifiedCompetition(competition.id);
         }
-    }, [competition.id, competition.disqualified, addDisqualifiedCompetition]);
+    }, [testing, competition.id, competition.disqualified, addDisqualifiedCompetition]);
 
     // Get translated competition content based on current locale
     const competitionContent = getCompetitionContent(
@@ -1359,11 +1370,12 @@ export function CompetitionDetails({
 
     // Track competition view on mount
     useEffect(() => {
+        if (testing) return;
         trackCompetition('view', String(competition.id), {
             competitionName: competition.name,
             competitionStatus: getCompetitionStatus(),
         });
-    }, [competition.id, competition.name, getCompetitionStatus, trackCompetition]);
+    }, [testing, competition.id, competition.name, getCompetitionStatus, trackCompetition]);
 
     // Handler for join button click
     const handleJoinClick = useCallback(() => {
@@ -1428,14 +1440,14 @@ export function CompetitionDetails({
     const isOngoing = start < now && now < end;
     const liveFinalScores = hasLiveFinalScores(competition.competitionType);
     const needsAntiCheatMonitoring =
-        isOngoing && competition.antiCheatEnabled === true && competition.joined;
+        isOngoing && competition.antiCheatEnabled === true && participating;
 
     // Show DNS blocking info banner when:
     // - DNS blocking is enabled for the competition
     // - User is joined/participating
     // - Competition is ongoing
     const showDnsBlockingBanner =
-        isOngoing && competition.dnsBlockingEnabled === true && competition.joined;
+        isOngoing && competition.dnsBlockingEnabled === true && participating;
 
     // Wrap content with anti-cheat provider if needed
     const [forceOpenSelectedSubmissions, setForceOpenSelectedSubmissions] = useState(false);
@@ -1445,8 +1457,8 @@ export function CompetitionDetails({
         <TabsInner
             competition={competition}
             leaderboard={leaderboard}
-            onLeaderboardView={handleLeaderboardView}
-            onEditorialView={handleEditorialView}
+            onLeaderboardView={testing ? undefined : handleLeaderboardView}
+            onEditorialView={testing ? undefined : handleEditorialView}
             setForceOpenSelectedSubmissions={setForceOpenSelectedSubmissions}
             showFinishConfirm={showFinishConfirm}
             setShowFinishConfirm={setShowFinishConfirm}
@@ -1456,7 +1468,8 @@ export function CompetitionDetails({
 
     return (
         <PlatformPageShell>
-            {isOngoing && competition.joined && !liveFinalScores && (
+            {testing && <AdminTestNotice />}
+            {isOngoing && participating && !liveFinalScores && (
                 <CompetitionWaringDisplay
                     endTime={competition.endTime}
                     hybrid={competition.competitionType === 'HYBRID'}
@@ -1533,16 +1546,18 @@ export function CompetitionDetails({
                             </div>
                         </div>
                         <div className="platform-page-aside lg:justify-end">
-                            <HeaderActionsClient
-                                competition={competition}
-                                onJoinClick={handleJoinClick}
-                                onLeaveClick={handleLeaveClick}
-                                onShareClick={handleShareClick}
-                                onUpdateRequiredFieldsClick={() =>
-                                    onRequiredFieldsDialogOpenChange?.(true)
-                                }
-                                isPreJoinedParticipant={isPreJoinedParticipant}
-                            />
+                            {!testing && (
+                                <HeaderActionsClient
+                                    competition={competition}
+                                    onJoinClick={handleJoinClick}
+                                    onLeaveClick={handleLeaveClick}
+                                    onShareClick={handleShareClick}
+                                    onUpdateRequiredFieldsClick={() =>
+                                        onRequiredFieldsDialogOpenChange?.(true)
+                                    }
+                                    isPreJoinedParticipant={isPreJoinedParticipant}
+                                />
+                            )}
                         </div>
                     </header>
                     {leaderboardUnavailable ? (
@@ -1575,7 +1590,7 @@ export function CompetitionDetails({
                             </Button>
                         </aside>
                     ) : null}
-                    {competition.joined &&
+                    {participating &&
                         competition.appealDeadline &&
                         new Date() > new Date(competition.endTime) &&
                         competition.problems?.some((p) => p.lastAttemptedScore !== null) && (
@@ -1583,11 +1598,11 @@ export function CompetitionDetails({
                         )}
                 </div>
 
-                {showsSimulationCard(simulationState) ? (
+                {!testing && showsSimulationCard(simulationState) ? (
                     <CompetitionSimulationCard initialState={simulationState} signedIn={signedIn} />
                 ) : null}
 
-                {organizerDataConsent ? (
+                {!testing && organizerDataConsent ? (
                     <OrganizerDataConsentSettings
                         competitionId={competition.id}
                         initialConsent={organizerDataConsent}
@@ -1631,7 +1646,8 @@ export function CompetitionDetails({
                     )}
                 </div>
             </div>
-            {!liveFinalScores &&
+            {!testing &&
+                !liveFinalScores &&
                 (competition.competitionType !== 'HYBRID' ||
                     competition.problems.length > 0 ||
                     forceOpenSelectedSubmissions) && (

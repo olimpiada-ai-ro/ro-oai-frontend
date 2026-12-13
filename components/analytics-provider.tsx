@@ -41,6 +41,8 @@ import { takeAuthEvent } from '@/lib/analytics/auth-events';
 import { getContentGroup, getPageTemplate, setEventContext } from '@/lib/analytics/context';
 import { useCurrentUser } from '@/components/providers/current-user-provider';
 import { InteractionTracker } from '@/components/tracking/interaction-tracker';
+import { useCompetitionData } from '@/components/competition-data-provider';
+import { isAdminTestPage } from '@/lib/protected-routing';
 
 // ============================================================================
 // Types
@@ -108,6 +110,7 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
     const searchParams = useSearchParams();
     const { data: session, status: sessionStatus } = useSession();
     const { user: currentUser } = useCurrentUser();
+    const { testAccess } = useCompetitionData();
 
     // Where the visitor is, for every event that follows (see `lib/analytics/context`).
     // Set while rendering, not in an effect: the page below reports its own events in its
@@ -125,10 +128,12 @@ function AnalyticsProviderInner({ children }: AnalyticsProviderProps) {
     const lastTrackedPath = useRef<string | null>(null);
     const lastTrackedUrl = useRef<string | null>(null);
     const lastTrackedTitle = useRef<string | null>(null);
-    const suppressAnalytics = shouldSuppressInvitationAnalytics(
-        pathname,
-        typeof window === 'undefined' ? undefined : window.location.href,
-    );
+    const suppressAnalytics =
+        isAdminTestPage(pathname, testAccess) ||
+        shouldSuppressInvitationAnalytics(
+            pathname,
+            typeof window === 'undefined' ? undefined : window.location.href,
+        );
 
     // ============================================================================
     // Initialization

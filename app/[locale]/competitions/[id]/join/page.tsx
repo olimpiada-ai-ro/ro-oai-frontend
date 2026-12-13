@@ -4,7 +4,8 @@ import { BasicCompetitionUserResponse } from '@/lib/types';
 import { AlertTriangle, Trophy } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { getServerLocale } from '@/lib/i18n-server';
 
 import {
     PlatformEmptyState,
@@ -60,6 +61,11 @@ async function CompetitionJoinPage({ params: paramsPromise }: { params: Promise<
                 <PlatformEmptyState className="mt-8" icon={AlertTriangle} title={t('error')} />
             </PlatformPageShell>
         );
+    }
+
+    // The join form can enroll a signed-in visitor automatically on mount.
+    if (competition.testAccess === true) {
+        redirect(`/${await getServerLocale()}/competitions/${id}?tab=problems`);
     }
 
     return (

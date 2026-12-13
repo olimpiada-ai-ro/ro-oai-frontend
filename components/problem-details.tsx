@@ -66,6 +66,7 @@ import { CommentsSection } from '@/components/comments-section';
 import { CommentsErrorBoundary } from '@/components/comments-error-boundary';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatShortDate, formatTime } from '@/lib/i18n-formatting';
+import { AdminTestBadge, AdminTestNotice } from '@/components/admin-test-notice';
 import { analytics, AnalyticsEvents } from '@/lib/analytics';
 import { trackLater } from '@/lib/analytics/later';
 import { skillTagSlug } from '@/lib/skill-tags';
@@ -222,6 +223,8 @@ export function ProblemDetails({
     hints = null,
     editorial = null,
 }: ProblemDetailsProps) {
+    const testing = problem.testAccess === true;
+    const inCompetition = !testing && problem.isInOngoingCompetition;
     const scrollRef = useTableScroll();
     const searchParams = useSearchParams();
     const pathname = usePathname();
@@ -322,10 +325,10 @@ export function ProblemDetails({
     );
 
     const selectionLimit = problem.selectionLimit ?? 0;
-    const requiresSubmissionSelection = !hasLiveFinalScores(problem.competitionType);
+    const requiresSubmissionSelection = !testing && !hasLiveFinalScores(problem.competitionType);
     const hasReachedLimit =
         requiresSubmissionSelection &&
-        problem.isInOngoingCompetition &&
+        inCompetition &&
         selectedSubmissionIds.length >= selectionLimit;
     const now = new Date();
     const end = problem.competitionEndTime ? new Date(problem.competitionEndTime) : null;
@@ -334,6 +337,7 @@ export function ProblemDetails({
     // A click on the files: recorded for the platform's own funnel (signed-in users,
     // whatever their cookie choice) and, where analytics is allowed, as an event.
     const reportDatasetClick = (elementSection: string) => {
+        if (testing) return;
         void reportDatasetDownload(problem.id);
         void trackLater('dataset_download', {
             eventCategory: 'problem',
@@ -347,7 +351,7 @@ export function ProblemDetails({
         if (!['description', 'leaderboard', 'submissions'].includes(nextTab)) return;
 
         setActiveTab(nextTab);
-        if (nextTab !== activeTab) {
+        if (!testing && nextTab !== activeTab) {
             void trackLater('tab_change', {
                 eventCategory: 'problem',
                 componentType: 'problem_tabs',
@@ -433,17 +437,18 @@ export function ProblemDetails({
 
     // One event for a view of the problem.
     useEffect(() => {
+        if (testing) return;
         try {
             trackProblem('view', String(problem.id), problemEventProperties);
         } catch (error) {
             console.error('[Analytics] Failed to track problem view:', error);
         }
-    }, [problem.id, problemEventProperties, trackProblem]);
+    }, [testing, problem.id, problemEventProperties, trackProblem]);
 
     // Update local submission list when notifications indicate status has finalized
     // Replace any matching submissions for this problem that are no longer in processing
     useEffect(() => {
-        if (!submissionPage || !notifications || notifications.length === 0) return;
+        if (testing || !submissionPage || !notifications || notifications.length === 0) return;
 
         // Build a lookup of finalized notifications for the current problem
         const finalizedUpdates = new Map<number, Submission>();
@@ -481,7 +486,7 @@ export function ProblemDetails({
                 content: updated,
             });
         }
-    }, [notifications, problem.id, setSubmissionPage]);
+    }, [notifications, problem.id, setSubmissionPage, testing]);
 
     const getFileValidationMessage = (error: ProblemUploadValidationError) => {
         if (error.code === 'empty') {
@@ -548,7 +553,7 @@ export function ProblemDetails({
 
         // Selecting a valid artifact is the first strong signal that work has started.
         try {
-            trackProblem('start', String(problem.id), problemEventProperties);
+            if (!testing) trackProblem('start', String(problem.id), problemEventProperties);
         } catch (error) {
             console.error('[Analytics] Failed to track problem start:', error);
         }
@@ -613,7 +618,7 @@ export function ProblemDetails({
     };
 
     const handleUpload = async () => {
-        if (!file || (problem.isInOngoingCompetition && !sourceFile)) return;
+        if (!file || (inCompetition && !sourceFile)) return;
 
         const validationError = validateProblemUploadFiles(file, sourceFile);
         if (validationError) {
@@ -629,13 +634,15 @@ export function ProblemDetails({
 
             // Track solution submit event using GTM tracker
             try {
-                trackProblem('submit', String(problem.id), {
-                    ...problemEventProperties,
-                    hasSourceFile: !!sourceFile,
-                });
+                if (!testing) {
+                    trackProblem('submit', String(problem.id), {
+                        ...problemEventProperties,
+                        hasSourceFile: !!sourceFile,
+                    });
+                }
 
                 // Track competition submission if this is during an ongoing competition
-                if (problem.isInOngoingCompetition && problem.competitionId) {
+                if (inCompetition && problem.competitionId) {
                     analytics.trackEvent({
                         name: AnalyticsEvents.COMPETITION_SUBMISSION,
                         properties: {
@@ -657,7 +664,7 @@ export function ProblemDetails({
             if (sourceFile) {
                 // Attach source code file under a separate field
                 formData.append('source', sourceFile, sourceFile.name);
-            } else if (problem.isInOngoingCompetition) {
+            } else if (inCompetition) {
                 setUploadError(t('sourceFileRequired'));
                 setShowSubmissionStatus(true);
                 setUploading(false);
@@ -705,8 +712,8 @@ export function ProblemDetails({
             setShowSubmissionStatus(true);
             void loadSubmissions(submissionPage?.page.number || 0);
             // The upload counts against the round's limit at once; the server's count follows.
-            setAllowance(countSubmission);
-            if (problem.isInOngoingCompetition) void refreshAllowance();
+            if (!testing) setAllowance(countSubmission);
+            if (inCompetition) void refreshAllowance();
 
             // Clear file selections and reset inputs
             setFile(null);
@@ -846,21 +853,37 @@ export function ProblemDetails({
         [submissionPage],
     );
     const currentSubmissionPage = submissionPage?.page.number ?? 0;
+    const refreshSubmissionPage = useCallback(() => {
+        void getSubmissions(problem.id, currentSubmissionPage)
+            .then((fresh) =>
+                setSubmissionPage((shown) =>
+                    shown && shown.page.number !== fresh.page.number ? shown : fresh,
+                ),
+            )
+            .catch((error) => console.error('Failed to refresh submissions:', error));
+    }, [problem.id, currentSubmissionPage]);
+
+    // The websocket is a completion signal for tests. Only the authenticated history
+    // supplies private scores, even when the signal arrives before the pending row.
+    const completedTestId = testing
+        ? notifications?.find(
+              (notice) =>
+                  notice.problemId === problem.id &&
+                  notice.status !== 'PROCESSING' &&
+                  processingIds.includes(notice.id),
+          )?.id
+        : undefined;
+    useEffect(() => {
+        if (completedTestId !== undefined) refreshSubmissionPage();
+    }, [completedTestId, refreshSubmissionPage]);
+
     const { pending: queuePending, refresh: refreshQueue } = useSubmissionQueue({
         enabled: status === 'authenticated',
         problemId: problem.id,
         processingIds,
         // A missed websocket message leaves a row waiting: read the list again, quietly,
         // and keep it only if the student is still on that page of the list.
-        onSettled: () => {
-            void getSubmissions(problem.id, currentSubmissionPage)
-                .then((fresh) =>
-                    setSubmissionPage((shown) =>
-                        shown && shown.page.number !== fresh.page.number ? shown : fresh,
-                    ),
-                )
-                .catch((error) => console.error('Failed to refresh submissions:', error));
-        },
+        onSettled: refreshSubmissionPage,
     });
     const queuePlaces = useMemo(
         () => new Map((queuePending?.submissions ?? []).map((entry) => [entry.id, entry])),
@@ -868,14 +891,14 @@ export function ProblemDetails({
     );
 
     const currentSubmission =
-        submittedSubmission?.id === currentSubmissionId
-            ? submittedSubmission
-            : submissionPage?.content?.find((submission) => submission.id === currentSubmissionId);
+        submissionPage?.content?.find((submission) => submission.id === currentSubmissionId) ??
+        (submittedSubmission?.id === currentSubmissionId ? submittedSubmission : undefined);
 
     return (
         <>
             <PlatformPageShell contentClassName="!pt-6 sm:!pt-8">
-                {simulation && <SimulationBanner simulation={simulation} />}
+                {testing && <AdminTestNotice />}
+                {!testing && simulation && <SimulationBanner simulation={simulation} />}
                 <div className="space-y-7">
                     <nav aria-label={t('title')}>
                         <Link
@@ -937,7 +960,7 @@ export function ProblemDetails({
                                         })}
                                     </Badge>
                                 )}
-                                {problem.isInOngoingCompetition && (
+                                {inCompetition && (
                                     <CompetitionCountdownClient
                                         endTime={problem.competitionEndTime as string}
                                     />
@@ -956,8 +979,18 @@ export function ProblemDetails({
                             />
                         }
                         aside={
-                            <div className="grid grid-cols-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] shadow-[5px_5px_0_var(--platform-line)]">
-                                <div className="min-w-32 border-e border-[var(--platform-line)] p-3">
+                            <div
+                                className={cn(
+                                    'grid border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] shadow-[5px_5px_0_var(--platform-line)]',
+                                    !testing && 'grid-cols-2',
+                                )}
+                            >
+                                <div
+                                    className={cn(
+                                        'min-w-32 p-3',
+                                        !testing && 'border-e border-[var(--platform-line)]',
+                                    )}
+                                >
                                     <p className="mb-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
                                         {t('difficulty')}
                                     </p>
@@ -971,28 +1004,30 @@ export function ProblemDetails({
                                         {tDifficulty(problem.difficulty.toLowerCase())}
                                     </Badge>
                                 </div>
-                                <div className="min-w-32 p-3">
-                                    <p className="mb-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
-                                        {t('yourBest')}
-                                    </p>
-                                    <p className="flex items-center gap-2 font-mono text-xl font-bold tabular-nums text-[var(--platform-violet)]">
-                                        <TrophyIcon
-                                            className="h-4 w-4 text-[var(--platform-coral)]"
-                                            aria-hidden="true"
-                                        />
-                                        {problem.lastAttemptedScore !== null &&
-                                        problem.lastAttemptedScore !== undefined
-                                            ? `${problem.lastAttemptedScore}%`
-                                            : tCommon('na')}
-                                    </p>
-                                </div>
+                                {!testing && (
+                                    <div className="min-w-32 p-3">
+                                        <p className="mb-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
+                                            {t('yourBest')}
+                                        </p>
+                                        <p className="flex items-center gap-2 font-mono text-xl font-bold tabular-nums text-[var(--platform-violet)]">
+                                            <TrophyIcon
+                                                className="h-4 w-4 text-[var(--platform-coral)]"
+                                                aria-hidden="true"
+                                            />
+                                            {problem.lastAttemptedScore !== null &&
+                                            problem.lastAttemptedScore !== undefined
+                                                ? `${problem.lastAttemptedScore}%`
+                                                : tCommon('na')}
+                                        </p>
+                                    </div>
+                                )}
                             </div>
                         }
                     />
 
                     {stats && <ProblemStatsPanel stats={stats} className="mt-6" />}
                     <SkillTagChips tags={problem.skillTags} linked className="mt-4" />
-                    {!problem.isInOngoingCompetition && (
+                    {!testing && !inCompetition && (
                         <NextProblemCard
                             problemId={problem.id}
                             initiallySolved={isSolvingScore(problem.lastAttemptedScore)}
@@ -1062,7 +1097,7 @@ export function ProblemDetails({
                                         problem.maxSubmissionsPerCompetition ?? 0;
                                     const shouldShowAlert =
                                         requiresSubmissionSelection &&
-                                        problem.isInOngoingCompetition &&
+                                        inCompetition &&
                                         submissionCount > 0 &&
                                         dismissedSubmissionCount !== submissionCount &&
                                         (submissionCount === 1 ||
@@ -1122,9 +1157,11 @@ export function ProblemDetails({
                                                 <ProblemHintsSection
                                                     problemId={problem.id}
                                                     initial={hints}
+                                                    testAccess={testing}
                                                 />
                                                 <ProblemEditorialSection
                                                     problemId={problem.id}
+                                                    testAccess={testing}
                                                     state={editorial}
                                                     articles={relatedArticles}
                                                     articleCount={relatedArticleCount}
@@ -1245,7 +1282,7 @@ export function ProblemDetails({
                                                         </CardDescription>
                                                     </CardHeader>
                                                     <CardContent className="px-0 pb-5 pt-0">
-                                                        {problem.isInOngoingCompetition &&
+                                                        {inCompetition &&
                                                             requiresSubmissionSelection && (
                                                                 <>
                                                                     <div className="flex flex-col gap-3 border-b border-[var(--platform-line)] bg-[color-mix(in_oklch,var(--platform-citron)_16%,var(--platform-paper))] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
@@ -1318,7 +1355,7 @@ export function ProblemDetails({
                                                                     <TableHeader>
                                                                         <TableRow className="border-b border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] hover:bg-[var(--platform-paper-strong)]">
                                                                             {requiresSubmissionSelection &&
-                                                                                (problem.isInOngoingCompetition ||
+                                                                                (inCompetition ||
                                                                                     selectedSubmissionIds.length >
                                                                                         0) && (
                                                                                     <TableHead className="w-[52px]">
@@ -1358,7 +1395,7 @@ export function ProblemDetails({
                                                                                         className="group border-b border-[var(--platform-line)] transition-colors hover:bg-[var(--platform-paper-strong)]"
                                                                                     >
                                                                                         {requiresSubmissionSelection &&
-                                                                                            (problem.isInOngoingCompetition ||
+                                                                                            (inCompetition ||
                                                                                                 selectedSubmissionIds.length >
                                                                                                     0) && (
                                                                                                 <TableCell className="align-middle">
@@ -1377,7 +1414,7 @@ export function ProblemDetails({
                                                                                                                 sub.id,
                                                                                                             ) &&
                                                                                                                 hasReachedLimit) ||
-                                                                                                            !problem.isInOngoingCompetition
+                                                                                                            !inCompetition
                                                                                                         }
                                                                                                         aria-label={
                                                                                                             t(
@@ -1394,7 +1431,10 @@ export function ProblemDetails({
                                                                                                 {
                                                                                                     sub.id
                                                                                                 }
-                                                                                            </span>
+                                                                                            </span>{' '}
+                                                                                            {sub.adminTest && (
+                                                                                                <AdminTestBadge />
+                                                                                            )}
                                                                                         </TableCell>
                                                                                         <TableCell className="text-xs sm:text-sm">
                                                                                             <div className="flex flex-col">
@@ -1681,7 +1721,7 @@ export function ProblemDetails({
                                         <span className="text-base sm:text-lg font-bold">
                                             {t('submitSolution')}
                                         </span>
-                                        {problem.isInOngoingCompetition &&
+                                        {inCompetition &&
                                             !!problem.maxSubmissionsPerCompetition && (
                                                 <SubmissionPillCounter
                                                     submissionsMax={
@@ -1697,7 +1737,7 @@ export function ProblemDetails({
                                     </CardTitle>
                                     <CardDescription className="text-xs leading-5 text-[var(--platform-ink-muted)] sm:text-sm">
                                         <span className="block">
-                                            {problem.isInOngoingCompetition
+                                            {inCompetition
                                                 ? t('submitSolutionAndSourceCodeDesc')
                                                 : t('submitSolutionDesc')}
                                         </span>
@@ -1712,7 +1752,7 @@ export function ProblemDetails({
                                 <CardContent className="space-y-4 p-5">
                                     <SubmissionQueueNotice
                                         problemId={problem.id}
-                                        closeAt={allowance.closeAt}
+                                        closeAt={testing ? null : allowance.closeAt}
                                         pending={queuePending}
                                     />
                                     <div className="space-y-4">
@@ -1806,7 +1846,7 @@ export function ProblemDetails({
                                         </div>
                                         <div>
                                             <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--platform-ink)]">
-                                                {problem.isInOngoingCompetition
+                                                {inCompetition
                                                     ? t('sourceFileRequired')
                                                     : t('sourceFile')}
                                                 {sourceFile && (
@@ -1946,9 +1986,7 @@ export function ProblemDetails({
                                             className="h-12 w-full rounded-none bg-[var(--platform-citron)] text-sm font-bold text-[var(--platform-on-accent)] shadow-[4px_4px_0_var(--platform-violet)] hover:bg-[var(--platform-citron)] hover:brightness-95 active:translate-y-px active:shadow-[2px_2px_0_var(--platform-violet)]"
                                             onClick={handleUpload}
                                             disabled={
-                                                !file ||
-                                                uploading ||
-                                                (problem.isInOngoingCompetition && !sourceFile)
+                                                !file || uploading || (inCompetition && !sourceFile)
                                             }
                                             loading={uploading}
                                         >
@@ -1963,27 +2001,31 @@ export function ProblemDetails({
                                 </CardContent>
                             </Card>
 
-                            <div className="flex items-center gap-3 py-1">
-                                <span
-                                    className="h-px flex-1 bg-[var(--platform-line-strong)]"
-                                    aria-hidden="true"
-                                />
-                                <span className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[var(--platform-ink-muted-strong)]">
-                                    {t('colab.alternativeLabel')}
-                                </span>
-                                <span
-                                    className="h-px flex-1 bg-[var(--platform-line-strong)]"
-                                    aria-hidden="true"
-                                />
-                            </div>
+                            {!testing && (
+                                <>
+                                    <div className="flex items-center gap-3 py-1">
+                                        <span
+                                            className="h-px flex-1 bg-[var(--platform-line-strong)]"
+                                            aria-hidden="true"
+                                        />
+                                        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[var(--platform-ink-muted-strong)]">
+                                            {t('colab.alternativeLabel')}
+                                        </span>
+                                        <span
+                                            className="h-px flex-1 bg-[var(--platform-line-strong)]"
+                                            aria-hidden="true"
+                                        />
+                                    </div>
 
-                            <div id="problem-colab" className="scroll-mt-24">
-                                <ProblemColabWorkspaceCard
-                                    problemId={problem.id}
-                                    problemTitle={problem.title}
-                                    isInOngoingCompetition={Boolean(problem.isInOngoingCompetition)}
-                                />
-                            </div>
+                                    <div id="problem-colab" className="scroll-mt-24">
+                                        <ProblemColabWorkspaceCard
+                                            problemId={problem.id}
+                                            problemTitle={problem.title}
+                                            isInOngoingCompetition={Boolean(inCompetition)}
+                                        />
+                                    </div>
+                                </>
+                            )}
                         </aside>
                     </div>
 
@@ -2026,16 +2068,18 @@ export function ProblemDetails({
                             {t('quickActions.download')}
                         </a>
                     )}
-                    <a
-                        href="#problem-colab"
-                        className={quickActionClassName}
-                        data-track="problem_quick_colab"
-                        data-track-value={String(problem.id)}
-                        data-track-section="quick_actions"
-                    >
-                        <NotebookPenIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        {t('quickActions.colab')}
-                    </a>
+                    {!testing && (
+                        <a
+                            href="#problem-colab"
+                            className={quickActionClassName}
+                            data-track="problem_quick_colab"
+                            data-track-value={String(problem.id)}
+                            data-track-section="quick_actions"
+                        >
+                            <NotebookPenIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            {t('quickActions.colab')}
+                        </a>
+                    )}
                     <a
                         href="#problem-submit"
                         className={cn(

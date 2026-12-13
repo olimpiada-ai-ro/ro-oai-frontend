@@ -59,7 +59,7 @@ function track(section: string, from: string, to: string) {
  */
 export function LiveCompetitionNotice({ labels, initialDismissedIds }: LiveCompetitionNoticeProps) {
     const pathname = usePathname();
-    const { serverNow } = useCompetitionData();
+    const { serverNow, testAccess } = useCompetitionData();
     const { live } = useLiveCompetitions();
     const [dismissedIds, setDismissedIds] = useState(initialDismissedIds);
 
@@ -72,8 +72,8 @@ export function LiveCompetitionNotice({ labels, initialDismissedIds }: LiveCompe
         const ids = [...new Set([...dismissedIds, ...live.map(({ id }) => id)])];
         setDismissedIds(ids);
         rememberDismissal(ids);
-        track('live_notice_dismiss', routePath, routePath);
-    }, [dismissedIds, live, routePath]);
+        if (!testAccess) track('live_notice_dismiss', routePath, routePath);
+    }, [dismissedIds, live, routePath, testAccess]);
 
     if (!notice || !serverNow || isLiveNoticeHiddenOn(routePath)) return null;
 
@@ -93,7 +93,7 @@ export function LiveCompetitionNotice({ labels, initialDismissedIds }: LiveCompe
             <div className="mx-auto flex max-w-[90rem] items-stretch gap-1 ps-3 pe-1 sm:ps-5 sm:pe-3 lg:ps-6 lg:pe-4">
                 <Link
                     href={href}
-                    onClick={() => track('live_notice', routePath, href)}
+                    onClick={testAccess ? undefined : () => track('live_notice', routePath, href)}
                     className="group grid min-h-12 min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-x-2.5 gap-y-0.5 rounded-sm py-2 outline-none focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[var(--header-focus)] sm:flex sm:min-h-11 sm:gap-x-4 sm:py-1.5"
                 >
                     {/* A phone has two short lines: the name, then the mark and the time left. */}
@@ -131,7 +131,7 @@ export function LiveCompetitionNotice({ labels, initialDismissedIds }: LiveCompe
                         closingSoonClassName="font-semibold text-[var(--header-ink)]"
                     />
                     <span className="ms-auto hidden shrink-0 items-center gap-2 rounded-[var(--header-radius)] bg-[var(--header-selected)] px-3 py-1.5 text-xs font-bold leading-none text-[var(--header-selected-ink)] transition-transform duration-150 group-hover:-translate-y-px motion-reduce:transition-none sm:order-4 md:inline-flex">
-                        {competition.joined ? labels.continue : labels.join}
+                        {testAccess || competition.joined ? labels.continue : labels.join}
                         <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
                     </span>
                 </Link>
@@ -139,7 +139,11 @@ export function LiveCompetitionNotice({ labels, initialDismissedIds }: LiveCompe
                 {others > 0 ? (
                     <Link
                         href="/competitions"
-                        onClick={() => track('live_notice_more', routePath, '/competitions')}
+                        onClick={
+                            testAccess
+                                ? undefined
+                                : () => track('live_notice_more', routePath, '/competitions')
+                        }
                         aria-label={`${labels.viewAll} (+${others})`}
                         title={labels.viewAll}
                         className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-sm px-2 font-mono text-xs font-bold tabular-nums text-[var(--header-ink-muted-strong)] underline-offset-4 hover:text-[var(--header-accent-strong)] hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[var(--header-focus)]"

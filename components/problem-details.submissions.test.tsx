@@ -16,6 +16,8 @@ const mocks = vi.hoisted(() => ({
     getSubmissions: vi.fn(),
     fetchPendingSubmissions: vi.fn(),
     fetchSubmissionAllowance: vi.fn(),
+    trackProblem: vi.fn(),
+    notifications: [] as Submission[],
 }));
 
 // The three lazily loaded parts: only the reminder to choose submissions has a message.
@@ -55,9 +57,11 @@ vi.mock('@/lib/analytics', () => ({
     AnalyticsEvents: new Proxy({}, { get: (_target, name) => String(name) }),
 }));
 vi.mock('@/lib/funnel-events', () => ({ reportDatasetDownload: vi.fn() }));
-vi.mock('@/hooks/use-gtm-tracker', () => ({ useGTMTracker: () => ({ trackProblem: vi.fn() }) }));
+vi.mock('@/hooks/use-gtm-tracker', () => ({
+    useGTMTracker: () => ({ trackProblem: mocks.trackProblem }),
+}));
 vi.mock('@/components/submission-notification-provider', () => ({
-    useSubmissionNotifications: () => ({ notifications: [] }),
+    useSubmissionNotifications: () => ({ notifications: mocks.notifications }),
 }));
 // The parts of the page this test is not about.
 vi.mock('@/components/comments-section', () => ({ CommentsSection: () => null }));
@@ -170,9 +174,85 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         mocks.getSubmissions.mockReset();
         mocks.fetchPendingSubmissions.mockReset();
         mocks.fetchSubmissionAllowance.mockReset();
+        mocks.trackProblem.mockReset();
+        mocks.notifications = [];
         mocks.fetchPendingSubmissions.mockResolvedValue(queue([], 0));
         mocks.fetchSubmissionAllowance.mockResolvedValue(null);
         window.localStorage.clear();
+    });
+
+    it('shows both admin test scores before the round without selection controls', async () => {
+        mocks.tab = 'submissions';
+        renderPage({
+            problem: problem({
+                testAccess: true,
+                competitionStartTime: '2099-12-04T08:00:00Z',
+                isInOngoingCompetition: false,
+            }),
+            submissions: submissions(
+                [{ ...submission(41, 'EVALUATED'), adminTest: true, finalScore: 97.5 }],
+                1,
+            ),
+        });
+
+        const row = within((await screen.findByText('41')).closest('tr')!);
+        expect(row.getByText('Test ADMIN')).toBeInTheDocument();
+        expect(row.getByText('80.00')).toBeInTheDocument();
+        expect(row.getByText('97.50')).toBeInTheDocument();
+        expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+        expect(mocks.trackProblem).not.toHaveBeenCalled();
+    });
+
+    it('refreshes admin test results from personal history on a scoreless socket update', async () => {
+        mocks.tab = 'submissions';
+        mocks.fetchPendingSubmissions.mockResolvedValue(
+            queue([{ id: 41, position: 1, etaSeconds: 30 }]),
+        );
+        mocks.notifications = [{ ...submission(41, 'EVALUATED'), adminTest: true, score: null }];
+        mocks.getSubmissions.mockResolvedValue(
+            submissions([{ ...submission(41, 'EVALUATED'), adminTest: true, finalScore: 97.5 }], 1),
+        );
+        renderPage({
+            problem: problem({ testAccess: true }),
+            submissions: submissions([{ ...submission(41, 'PROCESSING'), adminTest: true }], 1),
+        });
+
+        expect(await screen.findByText('97.50')).toBeInTheDocument();
+        expect(screen.getByText('80.00')).toBeInTheDocument();
+        expect(mocks.getSubmissions).toHaveBeenCalledWith(203, 0);
+        expect(mocks.getSubmissions).toHaveBeenCalledTimes(1);
+        expect(mocks.trackProblem).not.toHaveBeenCalled();
+    });
+
+    it('uploads an admin test without source, quotas, participation flags or tracking', async () => {
+        const user = userEvent.setup();
+        mocks.fetchApi.mockResolvedValue(
+            Response.json({ ...submission(41, 'PROCESSING'), adminTest: true }),
+        );
+        mocks.getSubmissions.mockResolvedValue(submissions([], 0));
+        renderPage({
+            problem: problem({ testAccess: true, submissionsUsed: 3 }),
+            submissions: submissions([], 0),
+        });
+
+        expect(await screen.findByText('Test ADMIN')).toBeInTheDocument();
+        expect(screen.queryByText(/Trimiteri rămase/)).not.toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+        await user.upload(
+            document.getElementById('dropzone-file') as HTMLInputElement,
+            new File(['PK'], 'predictii.zip', { type: 'application/zip' }),
+        );
+        await user.click(
+            await screen.findByRole('button', { name: /Trimite pentru evaluare|Trimite oricum/ }),
+        );
+        expect(await screen.findByText('Trimitere primită')).toBeInTheDocument();
+        expect(mocks.fetchApi).toHaveBeenCalledWith(
+            expect.stringMatching(/\/problems\/203\/submissions$/),
+            { method: 'POST', body: expect.any(FormData) },
+        );
+        expect([...mocks.fetchApi.mock.calls[0][1].body.keys()]).toEqual(['file']);
+        expect(mocks.fetchSubmissionAllowance).not.toHaveBeenCalled();
+        expect(mocks.trackProblem).not.toHaveBeenCalled();
     });
 
     it("counts the submissions left from the round's own count", async () => {

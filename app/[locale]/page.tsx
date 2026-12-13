@@ -125,6 +125,7 @@ async function HomePageFeed({ locale }: { locale: Locale }) {
             problemsUnavailable={problemsResult.unavailable}
             competitionsUnavailable={competitionsResult.unavailable}
             authoritativeCompetitionMode={currentCompetitionState.isAnyCompetitionOngoing}
+            testAccess={currentCompetitionState.testAccess}
             articles={articlesResult.data?.content ?? []}
             articlesUnavailable={articlesResult.unavailable}
             today={today}

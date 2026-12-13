@@ -4,12 +4,15 @@ const mocks = vi.hoisted(() => ({
     fetch: vi.fn(),
     fetchApi: vi.fn(),
     consent: vi.fn(),
+    redirect: vi.fn((url: string) => {
+        throw new Error(`NEXT_REDIRECT ${url}`);
+    }),
     notFound: vi.fn(() => {
         throw new Error('NEXT_NOT_FOUND');
     }),
 }));
 
-vi.mock('next/navigation', () => ({ notFound: mocks.notFound }));
+vi.mock('next/navigation', () => ({ notFound: mocks.notFound, redirect: mocks.redirect }));
 vi.mock('next/dynamic', () => ({ default: () => () => null }));
 vi.mock('next-intl/server', () => ({
     getTranslations: vi.fn(async () => (key: string) => key),
@@ -88,6 +91,17 @@ describe('competition route ID validation', () => {
         expect(mocks.fetchApi).not.toHaveBeenCalled();
         expect(mocks.consent).not.toHaveBeenCalled();
         expect(console.error).not.toHaveBeenCalled();
+    });
+
+    it('never mounts the auto-join form for a private tester', async () => {
+        mocks.fetchApi.mockResolvedValueOnce(Response.json({ testAccess: true, joined: false }));
+        await expect(
+            CompetitionJoinPage({ params: Promise.resolve({ id: '374' }) }),
+        ).rejects.toThrow('NEXT_REDIRECT /ro/competitions/374?tab=problems');
+        expect(mocks.fetchApi).toHaveBeenCalledTimes(1);
+        expect(mocks.fetchApi).toHaveBeenCalledWith(
+            'https://api.example.test/competitions/374/basic',
+        );
     });
 
     it.each(['1', '374', '9007199254740993', '9223372036854775807'])(

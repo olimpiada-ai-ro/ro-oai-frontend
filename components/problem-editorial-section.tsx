@@ -19,11 +19,13 @@ import { hasEditorialContent, type ProblemEditorialState } from '@/lib/problem-g
  */
 export function ProblemEditorialSection({
     problemId,
+    testAccess = false,
     state,
     articles,
     articleCount,
 }: {
     problemId: number;
+    testAccess?: boolean;
     state: ProblemEditorialState | null;
     articles: ArticleSummary[];
     articleCount: number;
@@ -98,6 +100,7 @@ export function ProblemEditorialSection({
                         {t('officialTitle', { competition: state.official.competitionName })}
                     </h2>
                     <EditorialReadTracker
+                        disabled={testAccess}
                         target={{
                             kind: 'competition',
                             competitionId: state.official.competitionId,

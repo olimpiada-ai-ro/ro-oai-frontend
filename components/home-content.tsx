@@ -48,6 +48,7 @@ type HomeContentProps = {
     problemsUnavailable: boolean;
     competitionsUnavailable: boolean;
     authoritativeCompetitionMode: boolean;
+    testAccess?: boolean;
     articles: ArticleSummary[];
     articlesUnavailable: boolean;
     /** The signed-in student's "Astăzi" panel (task T-27); null for visitors. */
@@ -68,6 +69,7 @@ export async function HomeContent({
     problemsUnavailable,
     competitionsUnavailable,
     authoritativeCompetitionMode,
+    testAccess = false,
     articles,
     articlesUnavailable,
     today = null,
@@ -226,7 +228,7 @@ export async function HomeContent({
           ? '/competitions'
           : '/problems';
     const primaryLabel = primaryOngoingCompetition
-        ? primaryOngoingCompetition.joined
+        ? testAccess || primaryOngoingCompetition.joined
             ? t('competitions.list.view')
             : t('competitions.details.join')
         : isCompetitionMode
@@ -276,6 +278,7 @@ export async function HomeContent({
             {primaryOngoingCompetition && featuredCompetitionContent && (
                 <CompetitionModeBanner
                     serverNow={serverNow}
+                    testAccess={testAccess}
                     competition={{
                         id: primaryOngoingCompetition.id,
                         name: featuredCompetitionContent.name,
@@ -297,7 +300,7 @@ export async function HomeContent({
                     subtitle: t('competitions.live.subtitle'),
                     badge: t('competitionMode.badge'),
                     ends: t('competitions.dates.ends'),
-                    join: t('competitions.details.join'),
+                    join: testAccess ? t('competitions.list.view') : t('competitions.details.join'),
                     continue: t('common.continue'),
                     joined: t('competitions.status.joined'),
                     viewAll: t('competitions.home.viewAll'),

@@ -19,10 +19,12 @@ export const EDITORIAL_READ_DWELL_MS = 15_000;
 export function EditorialReadTracker({
     target,
     children,
+    disabled = false,
     dwellMs = EDITORIAL_READ_DWELL_MS,
 }: {
     target: EditorialReadTarget;
     children: ReactNode;
+    disabled?: boolean;
     dwellMs?: number;
 }) {
     const { status } = useSession();
@@ -33,7 +35,7 @@ export function EditorialReadTracker({
 
     useEffect(() => {
         const element = ref.current;
-        if (status !== 'authenticated' || !element) return;
+        if (disabled || status !== 'authenticated' || !element) return;
         const storageKey = `editorial-read:${key}`;
         if (readStored(storageKey)) return;
 
@@ -80,7 +82,7 @@ export function EditorialReadTracker({
             document.removeEventListener('visibilitychange', onVisibility);
             stop();
         };
-    }, [status, key, dwellMs]);
+    }, [disabled, status, key, dwellMs]);
 
     return <div ref={ref}>{children}</div>;
 }

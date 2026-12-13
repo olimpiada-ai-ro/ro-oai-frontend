@@ -155,6 +155,8 @@ export type ProblemRanking = {
 
 export type Problem = {
     id: number;
+    /** The server evaluates submissions privately for this viewer. */
+    testAccess?: boolean;
     title: string;
     shortDescription: string;
     longDescription?: string;
@@ -260,6 +262,7 @@ export type RawSubmission = {
 
 export type Submission = {
     id: number;
+    adminTest?: boolean;
     submittedAt: Date;
     score: number | null;
     finalScore: number | null;
@@ -378,6 +381,8 @@ export type CompetitionUserListResponse = {
 
 export type CompetitionUserResponse = {
     id: number;
+    /** Access to test the problems, independent of actual enrollment. */
+    testAccess?: boolean;
     name: string;
     startTime: string;
     endTime: string;
@@ -447,6 +452,7 @@ export type CompetitionUserResponse = {
 };
 
 export type BasicCompetitionUserResponse = {
+    testAccess?: boolean;
     inviteLinkOnly?: boolean;
     id: number;
     name: string;

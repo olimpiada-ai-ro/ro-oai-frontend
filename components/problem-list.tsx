@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 type ProblemListProps = {
     problems: Problem[];
     isLoading?: boolean;
+    hideProgress?: boolean;
     startIndex?: number;
     variant?: 'cards' | 'ledger';
 };
@@ -87,6 +88,7 @@ function ProblemListSkeleton({ variant }: { variant: 'cards' | 'ledger' }) {
 export function ProblemList({
     problems,
     isLoading = false,
+    hideProgress = false,
     startIndex = 0,
     variant = 'cards',
 }: ProblemListProps) {
@@ -128,7 +130,7 @@ export function ProblemList({
                     `${idBase}-description`,
                     problem.stats ? `${idBase}-stats` : null,
                     `${idBase}-author`,
-                    `${idBase}-score`,
+                    hideProgress ? null : `${idBase}-score`,
                 ]
                     .filter(Boolean)
                     .join(' ');
@@ -175,7 +177,9 @@ export function ProblemList({
                                         <span className="font-mono text-xs tabular-nums text-[var(--platform-ink-muted)]">
                                             #{problem.id}
                                         </span>
-                                        <ProblemStatusBadge status={problem.progressStatus} />
+                                        {!hideProgress && (
+                                            <ProblemStatusBadge status={problem.progressStatus} />
+                                        )}
                                     </div>
 
                                     <h2
@@ -221,36 +225,40 @@ export function ProblemList({
                                                 </strong>
                                             </span>
                                         </span>
-                                        <span className="flex shrink-0 items-center gap-2">
-                                            <Trophy
-                                                className={cn(
-                                                    'h-3.5 w-3.5',
-                                                    hasScore
-                                                        ? 'text-amber-600 dark:text-amber-300'
-                                                        : 'text-[var(--platform-ink-muted)]',
-                                                )}
-                                                aria-hidden="true"
-                                            />
-                                            <span>{t('yourBest')}:</span>
-                                            <strong
-                                                id={`${idBase}-score`}
-                                                className={cn(
-                                                    'font-mono font-bold tabular-nums',
-                                                    hasScore
-                                                        ? 'text-[var(--platform-violet)]'
-                                                        : 'text-[var(--platform-ink-muted)]',
-                                                )}
-                                                aria-label={
-                                                    hasScore
-                                                        ? tAccessibility('bestScoreLabel', {
-                                                              score: bestScore,
-                                                          })
-                                                        : tAccessibility('bestScoreNone')
-                                                }
-                                            >
-                                                {hasScore ? bestScore.toFixed(2) : tCommon('na')}
-                                            </strong>
-                                        </span>
+                                        {!hideProgress && (
+                                            <span className="flex shrink-0 items-center gap-2">
+                                                <Trophy
+                                                    className={cn(
+                                                        'h-3.5 w-3.5',
+                                                        hasScore
+                                                            ? 'text-amber-600 dark:text-amber-300'
+                                                            : 'text-[var(--platform-ink-muted)]',
+                                                    )}
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{t('yourBest')}:</span>
+                                                <strong
+                                                    id={`${idBase}-score`}
+                                                    className={cn(
+                                                        'font-mono font-bold tabular-nums',
+                                                        hasScore
+                                                            ? 'text-[var(--platform-violet)]'
+                                                            : 'text-[var(--platform-ink-muted)]',
+                                                    )}
+                                                    aria-label={
+                                                        hasScore
+                                                            ? tAccessibility('bestScoreLabel', {
+                                                                  score: bestScore,
+                                                              })
+                                                            : tAccessibility('bestScoreNone')
+                                                    }
+                                                >
+                                                    {hasScore
+                                                        ? bestScore.toFixed(2)
+                                                        : tCommon('na')}
+                                                </strong>
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
 
@@ -301,7 +309,9 @@ export function ProblemList({
                                         />
                                         {tDifficulty(difficultyKey)}
                                     </span>
-                                    <ProblemStatusBadge status={problem.progressStatus} />
+                                    {!hideProgress && (
+                                        <ProblemStatusBadge status={problem.progressStatus} />
+                                    )}
                                 </div>
                                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-background text-muted-foreground transition-[transform,color,border-color,background-color] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-primary/30 group-hover:bg-primary group-hover:text-primary-foreground">
                                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -353,34 +363,36 @@ export function ProblemList({
                                         </strong>
                                     </span>
                                 </span>
-                                <span className="flex shrink-0 items-center gap-2">
-                                    <Trophy
-                                        className={cn(
-                                            'h-3.5 w-3.5',
-                                            hasScore
-                                                ? 'text-amber-500'
-                                                : 'text-muted-foreground/70',
-                                        )}
-                                        aria-hidden="true"
-                                    />
-                                    <span>{t('yourBest')}:</span>
-                                    <strong
-                                        id={`${idBase}-score`}
-                                        className={cn(
-                                            'font-mono font-semibold tabular-nums',
-                                            hasScore ? 'text-primary' : 'text-muted-foreground',
-                                        )}
-                                        aria-label={
-                                            hasScore
-                                                ? tAccessibility('bestScoreLabel', {
-                                                      score: bestScore,
-                                                  })
-                                                : tAccessibility('bestScoreNone')
-                                        }
-                                    >
-                                        {hasScore ? bestScore.toFixed(2) : tCommon('na')}
-                                    </strong>
-                                </span>
+                                {!hideProgress && (
+                                    <span className="flex shrink-0 items-center gap-2">
+                                        <Trophy
+                                            className={cn(
+                                                'h-3.5 w-3.5',
+                                                hasScore
+                                                    ? 'text-amber-500'
+                                                    : 'text-muted-foreground/70',
+                                            )}
+                                            aria-hidden="true"
+                                        />
+                                        <span>{t('yourBest')}:</span>
+                                        <strong
+                                            id={`${idBase}-score`}
+                                            className={cn(
+                                                'font-mono font-semibold tabular-nums',
+                                                hasScore ? 'text-primary' : 'text-muted-foreground',
+                                            )}
+                                            aria-label={
+                                                hasScore
+                                                    ? tAccessibility('bestScoreLabel', {
+                                                          score: bestScore,
+                                                      })
+                                                    : tAccessibility('bestScoreNone')
+                                            }
+                                        >
+                                            {hasScore ? bestScore.toFixed(2) : tCommon('na')}
+                                        </strong>
+                                    </span>
+                                )}
                             </div>
                             <span className="sr-only">{t('viewProblem')}</span>
                         </Link>

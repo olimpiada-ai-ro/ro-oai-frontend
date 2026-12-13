@@ -27,6 +27,8 @@ import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { analytics, AnalyticsEvents, consentManager } from '@/lib/analytics';
 import { sanitizeEventProperties } from '@/lib/analytics/events';
+import { useCompetitionData } from '@/components/competition-data-provider';
+import { isAdminTestPage } from '@/lib/protected-routing';
 
 // ============================================================================
 // Types
@@ -120,6 +122,8 @@ export interface UseGTMTrackerReturn {
  */
 export function useGTMTracker(): UseGTMTrackerReturn {
     const pathname = usePathname();
+    const { testAccess } = useCompetitionData();
+    const testing = isAdminTestPage(pathname, testAccess);
     const { data: session, status } = useSession();
 
     const isAuthenticated = status === 'authenticated';
@@ -141,8 +145,8 @@ export function useGTMTracker(): UseGTMTrackerReturn {
      * Check if tracking is allowed based on consent
      */
     const canTrack = useCallback(() => {
-        return consentManager.hasConsent('analytics');
-    }, []);
+        return !testing && consentManager.hasConsent('analytics');
+    }, [testing]);
 
     /**
      * Hands the event to the analytics tracker, which adds where it happened and for

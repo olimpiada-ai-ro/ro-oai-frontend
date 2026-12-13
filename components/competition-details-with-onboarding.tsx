@@ -47,7 +47,12 @@ export interface CompetitionDetailsWithOnboardingProps {
  * - Display "Setup Required" status indicator for incomplete onboarding
  * - Auto-show onboarding dialog on first access
  */
-export function CompetitionDetailsWithOnboarding({
+export function CompetitionDetailsWithOnboarding(props: CompetitionDetailsWithOnboardingProps) {
+    if (props.competition.testAccess === true) return <CompetitionDetails {...props} />;
+    return <ParticipantCompetitionDetails {...props} />;
+}
+
+function ParticipantCompetitionDetails({
     competition,
     leaderboard,
     leaderboardUnavailable = false,

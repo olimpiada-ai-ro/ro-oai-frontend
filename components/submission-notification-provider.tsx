@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Submission, SubmissionNotification } from '@/lib/types';
+import { useCompetitionData } from '@/components/competition-data-provider';
 import { AnalyticsEvents } from '@/lib/analytics/events';
 import { trackEventLater } from '@/lib/analytics/later';
 import { useSession } from 'next-auth/react';
@@ -72,6 +73,7 @@ interface SubmissionNotificationProviderProps {
  */
 export function SubmissionNotificationProvider({ children }: SubmissionNotificationProviderProps) {
     const { data: session, status: sessionStatus } = useSession();
+    const { testAccess } = useCompetitionData();
     const isAuthenticated = sessionStatus === 'authenticated' && !!session;
     const accessToken = session?.accessToken as string | undefined;
     const userId = String((session as any)?.id ?? session?.user?.email ?? '');
@@ -177,7 +179,7 @@ export function SubmissionNotificationProvider({ children }: SubmissionNotificat
             addNotification(notification);
 
             // Track solution success event if submission was evaluated successfully
-            if (notification.status === 'EVALUATED') {
+            if (notification.status === 'EVALUATED' && !testAccess && !notification.adminTest) {
                 try {
                     trackEventLater({
                         name: AnalyticsEvents.SOLUTION_SUCCESS,
@@ -194,7 +196,7 @@ export function SubmissionNotificationProvider({ children }: SubmissionNotificat
                 }
             }
         },
-        [addNotification],
+        [addNotification, testAccess],
     );
 
     useEffect(() => {
