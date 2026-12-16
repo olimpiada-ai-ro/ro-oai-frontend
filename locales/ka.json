@@ -1111,11 +1111,15 @@
             "saveError": "შენახვა ვერ მოხერხდა. სცადეთ ხელახლა."
         },
         "discord": {
-            "description": "MLCompete ინახავს შენს Discord ID-ს, სანამ ანგარიშები დაკავშირებულია. ONIA-ს სერვერზე ბრძანება <command>/progress</command> პირად პასუხში გაჩვენებს XP-ს, დონეს, მიღწევებს, სერიას და ელოს რეიტინგს.",
+            "generate": "შექმენი კოდი აქ, MLCompete-ზე და დააკოპირე. კოდი ხუთი წუთი მოქმედებს.",
+            "expiresAt": "დააკოპირე ქვემოთ მოცემული კოდი. ის მოქმედებს {time}-მდე.",
+            "instructions": "არხში #mlcompete აკრიფე <command>/link</command> და აირჩიე ONIA-ს ბრძანება. ჩასვი კოდი ველში <field>code</field> და დააჭირე Enter-ს. კოდს ჩატში ნუ გაგზავნი.",
+            "description": "<command>/progress</command> შენს შედეგებს არხში აქვეყნებს. აირჩიე <command>private:True</command>, რომ შედეგები მხოლოდ შენ ნახო. შემდეგ მათი გამოქვეყნება ღილაკით <share>Share</share> შეგიძლია.",
+            "commands": "<command>/challenge</command> და <command>/help</command> ბრძანებების პასუხები საჯაროა. ანგარიშების კავშირის გასაუქმებლად გამოიყენე <command>/unlink</command>.",
+            "retention": "MLCompete ინახავს შენს Discord ID-ს, სანამ ანგარიშები დაკავშირებულია.",
             "join": "შეუერთდი ONIA-ს სერვერს",
             "guide": "MLCompete-ისა და Academia AI-ის გზამკვლევი",
             "create": "კოდის შექმნა",
-            "instructions": "ONIA-ს სერვერის #general არხში აირჩიე <command>/link</command> და ჩასვი ეს კოდი ველში <field>code</field>. კოდი საიდუმლოდ შეინახე. ის მოქმედებს {time}-მდე.",
             "check": "სტატუსის შემოწმება",
             "linked": "დაკავშირებულია",
             "unlinked": "არ არის დაკავშირებული",

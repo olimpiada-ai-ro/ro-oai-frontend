@@ -1111,11 +1111,15 @@
             "saveError": "تعذّر علينا الحفظ. حاول مرة أخرى."
         },
         "discord": {
-            "description": "يحتفظ MLCompete بمعرّف Discord الخاص بك ما دام الحسابان مرتبطين. استخدم <command>/progress</command> في خادم ONIA لعرض نقاط الخبرة والمستوى والإنجازات وسلسلة التمرين وتصنيف إيلو في ردّ خاص بك.",
+            "generate": "أنشئ رمزًا هنا على MLCompete وانسخه. تنتهي صلاحيته بعد خمس دقائق.",
+            "expiresAt": "انسخ الرمز أدناه. تنتهي صلاحيته الساعة {time}.",
+            "instructions": "في قناة #mlcompete اكتب <command>/link</command> واختر أمر ONIA. الصق الرمز في حقل <field>code</field> واضغط على Enter. لا ترسل الرمز في الدردشة.",
+            "description": "ينشر <command>/progress</command> إحصاءاتك في القناة. اختر <command>private:True</command> لعرضها لك وحدك. يمكنك نشرها لاحقًا بالضغط على <share>Share</share>.",
+            "commands": "ردود <command>/challenge</command> و<command>/help</command> عامة. استخدم <command>/unlink</command> لإلغاء الربط.",
+            "retention": "يحتفظ MLCompete بمعرّف Discord الخاص بك ما دام الحسابان مرتبطين.",
             "join": "انضم إلى خادم ONIA",
             "guide": "دليل MLCompete وAcademia AI",
             "create": "إنشاء رمز",
-            "instructions": "اختر <command>/link</command> في قناة #general على خادم ONIA والصق هذا الرمز في حقل <field>code</field>. احتفظ بالرمز سرًا. تنتهي صلاحيته الساعة {time}.",
             "check": "التحقق من الحالة",
             "linked": "مرتبط",
             "unlinked": "غير مرتبط",

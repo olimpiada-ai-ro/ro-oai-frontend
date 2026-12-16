@@ -1111,11 +1111,15 @@
             "saveError": "We konden dit niet opslaan. Probeer het opnieuw."
         },
         "discord": {
-            "description": "MLCompete bewaart je Discord-ID zolang je accounts gekoppeld zijn. Op ONIA toont <command>/progress</command> je XP, niveau, prestaties, reeks en Elo-rating in een privéantwoord.",
+            "generate": "Maak hier op MLCompete een code en kopieer die. De code is vijf minuten geldig.",
+            "expiresAt": "Kopieer de code hieronder. Hij verloopt om {time}.",
+            "instructions": "Typ <command>/link</command> in #mlcompete en kies de opdracht van ONIA. Plak de code in het veld <field>code</field> en druk op Enter. Stuur de code nooit in de chat.",
+            "description": "<command>/progress</command> plaatst je resultaten in het kanaal. Kies <command>private:True</command> om ze alleen zelf te zien. Je kunt ze daarna delen via <share>Share</share>.",
+            "commands": "Antwoorden op <command>/challenge</command> en <command>/help</command> zijn openbaar. Met <command>/unlink</command> ontkoppel je de accounts.",
+            "retention": "MLCompete bewaart je Discord-ID zolang je accounts gekoppeld zijn.",
             "join": "Word lid van de ONIA-server",
             "guide": "Gids voor MLCompete en Academia AI",
             "create": "Code maken",
-            "instructions": "Kies in #general op de ONIA-server <command>/link</command> en plak deze code in het veld <field>code</field>. Houd de code geheim. Hij verloopt om {time}.",
             "check": "Status controleren",
             "linked": "Gekoppeld",
             "unlinked": "Niet gekoppeld",

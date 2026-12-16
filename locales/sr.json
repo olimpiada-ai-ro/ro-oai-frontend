@@ -1111,11 +1111,15 @@
             "saveError": "Нисмо успели да сачувамо. Покушајте поново."
         },
         "discord": {
-            "description": "MLCompete чува твој Discord ID док су налози повезани. На серверу ONIA команда <command>/progress</command> у приватном одговору приказује XP, ниво, достигнућа, низ и Ело рејтинг.",
+            "generate": "Направи код овде на MLCompete и копирај га. Важи пет минута.",
+            "expiresAt": "Копирај код испод. Важи до {time}.",
+            "instructions": "На каналу #mlcompete упиши <command>/link</command> и изабери команду апликације ONIA. Налепи код у поље <field>code</field> и притисни Enter. Не шаљи код у ћаскање.",
+            "description": "<command>/progress</command> објављује твоје резултате на каналу. Изабери <command>private:True</command> да их видиш само ти. Касније их можеш објавити дугметом <share>Share</share>.",
+            "commands": "Одговори на <command>/challenge</command> и <command>/help</command> су јавни. За прекид везе између налога користи <command>/unlink</command>.",
+            "retention": "MLCompete чува твој Discord ID док су налози повезани.",
             "join": "Придружи се серверу ONIA",
             "guide": "Водич за MLCompete и Academia AI",
             "create": "Направи код",
-            "instructions": "На каналу #general сервера ONIA изабери <command>/link</command> и налепи овај код у поље <field>code</field>. Чувај га у тајности. Важи до {time}.",
             "check": "Провери статус",
             "linked": "Повезано",
             "unlinked": "Није повезано",

@@ -1111,11 +1111,15 @@
             "saveError": "Neizdevās saglabāt. Mēģiniet vēlreiz."
         },
         "discord": {
-            "description": "MLCompete saglabā tavu Discord ID, kamēr konti ir saistīti. ONIA serverī komanda <command>/progress</command> privātā atbildē parāda tavus XP, līmeni, sasniegumus, sēriju un Elo reitingu.",
+            "generate": "Šeit, MLCompete, izveido kodu un nokopē to. Tas ir derīgs piecas minūtes.",
+            "expiresAt": "Nokopē tālāk redzamo kodu. Tas ir derīgs līdz {time}.",
+            "instructions": "Kanālā #mlcompete ieraksti <command>/link</command> un izvēlies ONIA komandu. Ielīmē kodu laukā <field>code</field> un nospied Enter. Nesūti kodu tērzēšanā.",
+            "description": "<command>/progress</command> publicē tavus rezultātus kanālā. Izvēlies <command>private:True</command>, lai tos redzētu tikai tu. Vēlāk tos var publicēt ar pogu <share>Share</share>.",
+            "commands": "Atbildes uz <command>/challenge</command> un <command>/help</command> ir publiskas. Lai atsaistītu kontus, izmanto <command>/unlink</command>.",
+            "retention": "MLCompete saglabā tavu Discord ID, kamēr konti ir saistīti.",
             "join": "Pievienoties ONIA serverim",
             "guide": "MLCompete un Academia AI ceļvedis",
             "create": "Ģenerēt kodu",
-            "instructions": "ONIA servera kanālā #general izvēlies <command>/link</command> un ielīmē šo kodu laukā <field>code</field>. Glabā kodu noslēpumā. Tas ir derīgs līdz {time}.",
             "check": "Pārbaudīt statusu",
             "linked": "Savienots",
             "unlinked": "Nav savienots",

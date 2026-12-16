@@ -1111,11 +1111,15 @@
             "saveError": "We couldn't save that. Try again."
         },
         "discord": {
-            "description": "Run <command>/progress</command> on the ONIA server to see your MLCompete level, XP, achievements, streak and Elo rating. Only you can see the reply. We store your Discord ID while your accounts are linked.",
+            "generate": "Generate a code here on MLCompete and copy it. It expires in five minutes.",
+            "expiresAt": "Copy the code below. It expires at {time}.",
+            "instructions": "In #mlcompete on the ONIA server, type <command>/link</command> and select the ONIA command. Paste the code into the <field>code</field> field and press Enter. Never post the code in chat.",
+            "description": "<command>/progress</command> posts your stats in the channel. Choose <command>private:True</command> for a private preview. You can then use <share>Share</share> to post it.",
+            "commands": "<command>/challenge</command> and <command>/help</command> reply publicly. Use <command>/unlink</command> to disconnect.",
+            "retention": "MLCompete stores your Discord ID while your accounts are linked.",
             "join": "Join the ONIA server",
             "guide": "Guide to MLCompete and Academia AI",
             "create": "Generate a link code",
-            "instructions": "In #general on the ONIA server, select <command>/link</command>. Paste the code into the <field>code</field> field. Never send it as a chat message. It expires at {time}.",
             "check": "Check connection",
             "linked": "Connected",
             "unlinked": "Not connected",

@@ -1111,11 +1111,15 @@
             "saveError": "Não foi possível guardar. Tenta novamente."
         },
         "discord": {
-            "description": "O MLCompete guarda o teu ID do Discord enquanto as contas estiverem associadas. No ONIA, <command>/progress</command> mostra os teus XP, nível, conquistas, sequência e classificação Elo numa resposta privada.",
+            "generate": "Gera um código aqui no MLCompete e copia-o. É válido durante cinco minutos.",
+            "expiresAt": "Copia o código abaixo. Expira às {time}.",
+            "instructions": "Em #mlcompete, escreve <command>/link</command> e escolhe o comando da ONIA. Cola o código no campo <field>code</field> e prime Enter. Nunca envies o código no chat.",
+            "description": "<command>/progress</command> publica os teus resultados no canal. Escolhe <command>private:True</command> para os veres em privado. Depois podes publicá-los com <share>Share</share>.",
+            "commands": "As respostas a <command>/challenge</command> e <command>/help</command> são públicas. Usa <command>/unlink</command> para desassociar as contas.",
+            "retention": "O MLCompete guarda o teu ID do Discord enquanto as contas estiverem associadas.",
             "join": "Junta-te ao servidor ONIA",
             "guide": "Guia do MLCompete e da Academia AI",
             "create": "Gerar código",
-            "instructions": "No canal #general do servidor ONIA, escolhe <command>/link</command> e cola este código no campo <field>code</field>. Mantém o código em segredo. Expira às {time}.",
             "check": "Verificar estado",
             "linked": "Associado",
             "unlinked": "Não associado",
