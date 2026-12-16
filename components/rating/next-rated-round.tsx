@@ -1,11 +1,13 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useId, useState } from 'react';
 import { ArrowRight, CalendarClock } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/routing';
 import type { RatedRound } from '@/lib/rating';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 
 /** The rated round to take part in next (task RT-10): under way now, or the next to start. */
@@ -14,6 +16,8 @@ export function NextRatedRound({ round, className }: { round: RatedRound; classN
     const locale = useLocale();
     const format = useFormatter();
     const headingId = useId();
+    const name = locale === 'en' && round.nameEn ? round.nameEn : round.name;
+    const page = useDirection();
     const [now] = useState(() => Date.now());
     const running = new Date(round.start).getTime() <= now;
     const date = format.dateTime(new Date(running ? round.end : round.start), {
@@ -37,8 +41,11 @@ export function NextRatedRound({ round, className }: { round: RatedRound; classN
                     >
                         {t(running ? 'nextRound.running' : 'nextRound.upcoming')}
                     </h3>
-                    <p className="mt-1 font-semibold text-[var(--platform-ink)]">
-                        {locale === 'en' && round.nameEn ? round.nameEn : round.name}
+                    <p
+                        dir={textDirection(name, page)}
+                        className="mt-1 font-semibold text-[var(--platform-ink)]"
+                    >
+                        {name}
                     </p>
                     <p className="text-sm text-[var(--platform-ink-muted)]">
                         {t(running ? 'nextRound.ends' : 'nextRound.starts', { date })}

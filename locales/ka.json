@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "რედაქტირებადი Markdown ტექსტი"
+        },
+        "toolbar": {
+            "undo": "მოქმედების გაუქმება ({shortcut})",
+            "redo": "მოქმედების გამეორება ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "ბლოკის ტიპი",
+                "selectBlockTypeTooltip": "ბლოკის ტიპის არჩევა"
+            },
+            "blockTypes": {
+                "paragraph": "აბზაცი",
+                "quote": "ციტატა",
+                "heading": "სათაური {level}"
+            },
+            "bold": "მუქი",
+            "removeBold": "მუქი შრიფტის მოხსნა",
+            "italic": "დახრილი",
+            "removeItalic": "დახრილი შრიფტის მოხსნა",
+            "underline": "ხაზგასმული",
+            "removeUnderline": "ხაზგასმის მოხსნა",
+            "strikethrough": "გადახაზული",
+            "removeStrikethrough": "გადახაზვის მოხსნა",
+            "inlineCode": "კოდი ტექსტში",
+            "removeInlineCode": "კოდის ფორმატის მოხსნა",
+            "toggleGroup": "ღილაკების ჯგუფი",
+            "bulletedList": "მარკირებული სია",
+            "numberedList": "დანომრილი სია",
+            "checkList": "საკონტროლო სია",
+            "richText": "ვიზუალური რედაქტორი",
+            "source": "Markdown",
+            "image": "სურათის ჩასმა",
+            "link": "ბმულის ჩასმა",
+            "table": "ცხრილის ჩასმა",
+            "codeBlock": "კოდის ბლოკის ჩასმა",
+            "thematicBreak": "გამყოფი ხაზის ჩასმა"
+        },
+        "codeBlock": {
+            "language": "კოდის ბლოკის ენა",
+            "selectLanguage": "კოდის ბლოკის ენის არჩევა",
+            "inlineLanguage": "ენა"
+        },
+        "codeblock": {
+            "delete": "კოდის ბლოკის წაშლა",
+            "continueAfter": "გაგრძელება კოდის ბლოკის შემდეგ",
+            "continueAfterHint": "ქმნის აბზაცს კოდის ბლოკის შემდეგ. ასევე შეგიძლიათ დააჭიროთ Ctrl ან Command + Enter."
+        },
+        "createLink": {
+            "url": "ვებმისამართი (URL)",
+            "urlPlaceholder": "აირჩიეთ ან ჩასვით ვებმისამართი",
+            "text": "ბმულის ტექსტი",
+            "textTooltip": "ტექსტი, რომელიც მისამართის ნაცვლად ჩანს",
+            "title": "ბმულის სათაური",
+            "titleTooltip": "სათაური, რომელიც ბმულზე კურსორის მიტანისას ჩნდება",
+            "saveTooltip": "ბმულის შენახვა",
+            "cancelTooltip": "ცვლილების გაუქმება"
+        },
+        "linkPreview": {
+            "open": "{url}-ის გახსნა ახალ ჩანართში",
+            "edit": "ბმულის რედაქტირება",
+            "copyToClipboard": "ბმულის კოპირება",
+            "copied": "დაკოპირებულია!",
+            "remove": "ბმულის მოხსნა"
+        },
+        "imageEditor": {
+            "deleteImage": "სურათის ამოღება",
+            "editImage": "სურათის რედაქტირება"
+        },
+        "uploadImage": {
+            "dialogTitle": "სურათის ატვირთვა",
+            "description": "აირჩიეთ PNG ან JPEG ფაილი, მაქსიმუმ 1 MB.",
+            "uploadInstructions": "ატვირთეთ PNG ან JPEG სურათი თქვენი მოწყობილობიდან",
+            "alt": "ალტერნატიული ტექსტი",
+            "title": "სათაური (არასავალდებულო)",
+            "fileRequired": "გაგრძელებამდე აირჩიეთ სურათი.",
+            "uploadError": "სურათის ატვირთვა ვერ მოხერხდა.",
+            "uploading": "იტვირთება...",
+            "add": "სურათის დამატება"
+        },
+        "table": {
+            "deleteTable": "ცხრილის წაშლა",
+            "columnMenu": "სვეტის მენიუ",
+            "textAlignment": "ტექსტის სწორება",
+            "alignLeft": "მარცხნივ სწორება",
+            "alignCenter": "ცენტრში სწორება",
+            "alignRight": "მარჯვნივ სწორება",
+            "insertColumnLeft": "სვეტის ჩასმა მარცხნივ",
+            "insertColumnRight": "სვეტის ჩასმა მარჯვნივ",
+            "deleteColumn": "ამ სვეტის წაშლა",
+            "rowMenu": "სტრიქონის მენიუ",
+            "insertRowAbove": "სტრიქონის ჩასმა ზემოთ",
+            "insertRowBelow": "სტრიქონის ჩასმა ქვემოთ",
+            "deleteRow": "ამ სტრიქონის წაშლა",
+            "addColumn": "სვეტის დამატება",
+            "addRow": "სტრიქონის დამატება"
+        },
+        "dialogControls": {
+            "save": "შენახვა",
+            "cancel": "გაუქმება"
+        },
+        "code": {
+            "area": "კოდი",
+            "find": "ძიება",
+            "replaceWith": "შემცვლელი ტექსტი",
+            "next": "შემდეგი",
+            "previous": "წინა",
+            "all": "ყველა",
+            "matchCase": "დიდი და პატარა ასოების გარჩევა",
+            "regexp": "regex",
+            "byWord": "მთლიანი სიტყვები",
+            "replace": "ჩანაცვლება",
+            "replaceAll": "ყველას ჩანაცვლება",
+            "close": "დახურვა",
+            "currentMatch": "მიმდინარე შედეგი",
+            "onLine": "სტრიქონი",
+            "replacedMatch": "შედეგი ჩანაცვლდა, სტრიქონი {line}",
+            "replacedMatches": "ჩანაცვლებული შედეგები: {count}",
+            "goToLine": "სტრიქონზე გადასვლა",
+            "go": "OK",
+            "foldLine": "სტრიქონის ჩაკეცვა",
+            "unfoldLine": "სტრიქონის გაშლა",
+            "foldedCode": "ჩაკეცილი კოდი",
+            "unfold": "გაშლა",
+            "foldedLines": "ჩაკეცილი სტრიქონები, დასაწყისი",
+            "unfoldedLines": "გაშლილი სტრიქონები, დასაწყისი",
+            "to": "დასასრული",
+            "selectionDeleted": "მონიშნული ტექსტი წაიშალა",
+            "completions": "შემოთავაზებები",
+            "controlCharacter": "მართვის სიმბოლო",
+            "diagnostics": "პრობლემები",
+            "noDiagnostics": "პრობლემები არ არის"
+        }
+    },
     "header": {
         "openMenu": "მენიუს გახსნა",
         "closeMenu": "მენიუს დახურვა",
@@ -998,7 +1132,7 @@
             "enabledSince": "ჩართულია {date}-დან",
             "resend": "ბმულის ხელახლა გაგზავნა",
             "resent": "დადასტურების ახალი ბმული გავგზავნეთ.",
-            "tooSoon": "ახალი წერილის გაგზავნამდე ერთი წუთი დაელოდეთ.",
+            "tooSoon": "შეგიძლიათ გაგზავნოთ წუთში ერთი წერილი და 24 საათში მაქსიმუმ 10 წერილი. სცადეთ მოგვიანებით.",
             "saveError": "ელფოსტის ხილვადობის შენახვა ვერ მოხერხდა. სცადეთ ხელახლა."
         },
         "consentGeneralAnouncements": "ზოგადი განცხადებები",

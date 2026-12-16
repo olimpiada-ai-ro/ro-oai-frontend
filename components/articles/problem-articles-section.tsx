@@ -1,11 +1,13 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { ArrowRight, BookOpenText } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { ArticleAuthors } from '@/components/articles/article-authors';
 import { Link } from '@/i18n/routing';
 import type { ArticleSummary } from '@/lib/articles';
+import { textDirection } from '@/lib/text-direction';
 
 export function ProblemArticlesSection({
     articles,
@@ -17,6 +19,7 @@ export function ProblemArticlesSection({
     problemId: number;
 }) {
     const t = useTranslations('articles');
+    const page = useDirection();
     if (articles.length === 0) return null;
 
     return (
@@ -59,10 +62,16 @@ export function ProblemArticlesSection({
                                         ? t('kinds.problemEditorial')
                                         : t('kinds.general')}
                                 </p>
-                                <h3 className="mt-2 text-pretty text-lg font-bold tracking-[-0.02em] text-[var(--platform-ink)] transition-colors group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)] sm:text-xl">
+                                <h3
+                                    dir={textDirection(article.title, page)}
+                                    className="mt-2 text-pretty text-lg font-bold tracking-[-0.02em] text-[var(--platform-ink)] transition-colors group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)] sm:text-xl"
+                                >
                                     {article.title}
                                 </h3>
-                                <p className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--platform-ink-muted)]">
+                                <p
+                                    dir={textDirection(article.excerpt, page)}
+                                    className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--platform-ink-muted)]"
+                                >
                                     {article.excerpt}
                                 </p>
                                 <ArticleAuthors

@@ -30,7 +30,7 @@ type SourceCodeModalProps = {
 };
 
 const portalPlatformThemeClassName =
-    '[--platform-paper:oklch(0.978_0.014_292)] [--platform-paper-strong:oklch(0.952_0.026_292)] [--platform-ink:oklch(0.22_0.055_282)] [--platform-ink-muted:oklch(0.46_0.044_282)] [--platform-violet:oklch(0.43_0.235_291)] [--platform-violet-strong:oklch(0.36_0.22_291)] [--platform-citron:oklch(0.89_0.185_116)] [--platform-coral:oklch(0.72_0.18_32)] [--platform-on-accent:oklch(0.2_0.045_282)] [--platform-line:oklch(0.79_0.04_289)] [--platform-line-strong:oklch(0.62_0.06_287)] dark:[--platform-paper:oklch(0.18_0.038_286)] dark:[--platform-paper-strong:oklch(0.215_0.046_286)] dark:[--platform-ink:oklch(0.94_0.016_292)] dark:[--platform-ink-muted:oklch(0.73_0.034_290)] dark:[--platform-violet:oklch(0.72_0.19_292)] dark:[--platform-violet-strong:oklch(0.77_0.17_292)] dark:[--platform-citron:oklch(0.86_0.17_116)] dark:[--platform-coral:oklch(0.74_0.17_32)] dark:[--platform-line:oklch(0.34_0.055_287)] dark:[--platform-line-strong:oklch(0.5_0.07_287)]';
+    '[--platform-paper:oklch(0.978_0.014_292)] [--platform-paper-strong:oklch(0.952_0.026_292)] [--platform-ink:oklch(0.22_0.055_282)] [--platform-ink-muted:oklch(0.46_0.044_282)] [--platform-violet:oklch(0.43_0.235_291)] [--platform-violet-strong:oklch(0.36_0.22_291)] [--platform-citron:oklch(0.89_0.185_116)] [--platform-coral:oklch(0.72_0.18_32)] [--platform-focus:oklch(0.58_0.19_32)] [--platform-on-accent:oklch(0.2_0.045_282)] [--platform-line:oklch(0.79_0.04_289)] [--platform-line-strong:oklch(0.62_0.06_287)] dark:[--platform-paper:oklch(0.18_0.038_286)] dark:[--platform-paper-strong:oklch(0.215_0.046_286)] dark:[--platform-ink:oklch(0.94_0.016_292)] dark:[--platform-ink-muted:oklch(0.73_0.034_290)] dark:[--platform-violet:oklch(0.72_0.19_292)] dark:[--platform-violet-strong:oklch(0.77_0.17_292)] dark:[--platform-citron:oklch(0.86_0.17_116)] dark:[--platform-coral:oklch(0.74_0.17_32)] dark:[--platform-focus:oklch(0.74_0.17_32)] dark:[--platform-line:oklch(0.34_0.055_287)] dark:[--platform-line-strong:oklch(0.5_0.07_287)]';
 
 /** Displays downloadable source files without implying that file contents are loaded. */
 export function SourceCodeModal({
@@ -117,7 +117,7 @@ export function SourceCodeModal({
                                     className="min-h-11 shrink-0 rounded-none border border-transparent px-3 text-[var(--platform-ink-muted)] shadow-none data-[state=active]:border-[var(--platform-line-strong)] data-[state=active]:bg-[var(--platform-paper)] data-[state=active]:text-[var(--platform-ink)] data-[state=active]:shadow-none"
                                 >
                                     <CodeIcon className="h-4 w-4" aria-hidden="true" />
-                                    <span className="max-w-48 truncate">
+                                    <span className="max-w-48 truncate" dir="auto">
                                         {file.fileLabel || file.fileName}
                                     </span>
                                 </TabsTrigger>
@@ -158,6 +158,7 @@ function SingleFileView({ file }: { file: SourceFileResponse }) {
                     />
                     <h3
                         id={`source-file-${file.id}`}
+                        dir="auto"
                         className="min-w-0 truncate text-sm font-bold text-[var(--platform-ink)]"
                     >
                         {file.fileLabel || file.fileName}

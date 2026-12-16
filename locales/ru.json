@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "редактируемый текст Markdown"
+        },
+        "toolbar": {
+            "undo": "Отменить ({shortcut})",
+            "redo": "Повторить ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Тип блока",
+                "selectBlockTypeTooltip": "Выбрать тип блока"
+            },
+            "blockTypes": {
+                "paragraph": "Абзац",
+                "quote": "Цитата",
+                "heading": "Заголовок {level}"
+            },
+            "bold": "Жирный",
+            "removeBold": "Убрать жирный шрифт",
+            "italic": "Курсив",
+            "removeItalic": "Убрать курсив",
+            "underline": "Подчёркнутый",
+            "removeUnderline": "Убрать подчёркивание",
+            "strikethrough": "Зачёркнутый",
+            "removeStrikethrough": "Убрать зачёркивание",
+            "inlineCode": "Код в тексте",
+            "removeInlineCode": "Убрать формат кода",
+            "toggleGroup": "Группа кнопок",
+            "bulletedList": "Маркированный список",
+            "numberedList": "Нумерованный список",
+            "checkList": "Контрольный список",
+            "richText": "Визуальный редактор",
+            "source": "Markdown",
+            "image": "Вставить изображение",
+            "link": "Вставить ссылку",
+            "table": "Вставить таблицу",
+            "codeBlock": "Вставить блок кода",
+            "thematicBreak": "Вставить разделитель"
+        },
+        "codeBlock": {
+            "language": "Язык блока кода",
+            "selectLanguage": "Выбрать язык блока кода",
+            "inlineLanguage": "Язык"
+        },
+        "codeblock": {
+            "delete": "Удалить блок кода",
+            "continueAfter": "Продолжить после блока кода",
+            "continueAfterHint": "Создаёт абзац после блока кода. Можно также нажать Ctrl или Command + Enter."
+        },
+        "createLink": {
+            "url": "Веб-адрес (URL)",
+            "urlPlaceholder": "Выберите или вставьте веб-адрес",
+            "text": "Текст ссылки",
+            "textTooltip": "Текст, который показывается вместо адреса",
+            "title": "Название ссылки",
+            "titleTooltip": "Название, которое появляется при наведении на ссылку",
+            "saveTooltip": "Сохранить ссылку",
+            "cancelTooltip": "Отмена изменений"
+        },
+        "linkPreview": {
+            "open": "Открыть {url} в новой вкладке",
+            "edit": "Редактировать ссылку",
+            "copyToClipboard": "Копировать ссылку",
+            "copied": "Скопировано!",
+            "remove": "Убрать ссылку"
+        },
+        "imageEditor": {
+            "deleteImage": "Убрать изображение",
+            "editImage": "Редактировать изображение"
+        },
+        "uploadImage": {
+            "dialogTitle": "Загрузить изображение",
+            "description": "Выберите файл PNG или JPEG размером до 1 МБ.",
+            "uploadInstructions": "Загрузите изображение PNG или JPEG со своего устройства",
+            "alt": "Альтернативный текст",
+            "title": "Название (необязательно)",
+            "fileRequired": "Выберите изображение, прежде чем продолжить.",
+            "uploadError": "Не удалось загрузить изображение.",
+            "uploading": "Загрузка...",
+            "add": "Добавить изображение"
+        },
+        "table": {
+            "deleteTable": "Удалить таблицу",
+            "columnMenu": "Меню столбца",
+            "textAlignment": "Выравнивание текста",
+            "alignLeft": "По левому краю",
+            "alignCenter": "По центру",
+            "alignRight": "По правому краю",
+            "insertColumnLeft": "Вставить столбец слева",
+            "insertColumnRight": "Вставить столбец справа",
+            "deleteColumn": "Удалить этот столбец",
+            "rowMenu": "Меню строки",
+            "insertRowAbove": "Вставить строку выше",
+            "insertRowBelow": "Вставить строку ниже",
+            "deleteRow": "Удалить эту строку",
+            "addColumn": "Добавить столбец",
+            "addRow": "Добавить строку"
+        },
+        "dialogControls": {
+            "save": "Сохранить",
+            "cancel": "Отмена"
+        },
+        "code": {
+            "area": "Код",
+            "find": "Найти",
+            "replaceWith": "Заменить на",
+            "next": "следующее",
+            "previous": "предыдущее",
+            "all": "все",
+            "matchCase": "учитывать регистр",
+            "regexp": "regex",
+            "byWord": "слова целиком",
+            "replace": "заменить",
+            "replaceAll": "заменить все",
+            "close": "закрыть",
+            "currentMatch": "текущее совпадение",
+            "onLine": "в строке",
+            "replacedMatch": "совпадение в строке {line} заменено",
+            "replacedMatches": "заменено совпадений: {count}",
+            "goToLine": "Перейти к строке",
+            "go": "OK",
+            "foldLine": "Свернуть строку",
+            "unfoldLine": "Развернуть строку",
+            "foldedCode": "свёрнутый код",
+            "unfold": "развернуть",
+            "foldedLines": "Свёрнуты строки с",
+            "unfoldedLines": "Развёрнуты строки с",
+            "to": "по",
+            "selectionDeleted": "Выделенный текст удалён",
+            "completions": "Подсказки",
+            "controlCharacter": "Управляющий символ",
+            "diagnostics": "Проблемы",
+            "noDiagnostics": "Проблем нет"
+        }
+    },
     "header": {
         "openMenu": "Открыть меню",
         "closeMenu": "Закрыть меню",
@@ -998,7 +1132,7 @@
             "enabledSince": "Включено с {date}",
             "resend": "Отправить ссылку ещё раз",
             "resent": "Мы отправили новую ссылку для подтверждения.",
-            "tooSoon": "Подождите минуту, прежде чем отправлять ещё одно письмо.",
+            "tooSoon": "Можно отправлять одно письмо в минуту и не более 10 за 24 часа. Попробуйте позже.",
             "saveError": "Не удалось сохранить настройки видимости email. Попробуйте снова."
         },
         "consentGeneralAnouncements": "Общие объявления",

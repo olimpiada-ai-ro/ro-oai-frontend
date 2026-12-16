@@ -17,6 +17,8 @@ import type {
     CompetitionHostingRequest,
     HostedCompetition,
 } from '@/lib/competition-hosting';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 
 function formatDate(value: string, locale: Locale): string {
@@ -97,6 +99,7 @@ export function MyCompetitionsHub({
     locale: Locale;
 }) {
     const t = useTranslations('competitionHosting');
+    const page = getLocaleDirection(locale);
 
     return (
         <PlatformPageShell contentClassName="space-y-12">
@@ -161,10 +164,19 @@ export function MyCompetitionsHub({
                                             ).padStart(2, '0')}
                                         </span>
                                         <span className="min-w-0">
-                                            <span className="block text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)]">
+                                            <span
+                                                dir={textDirection(competition.name, page)}
+                                                className="block text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)]"
+                                            >
                                                 {competition.name}
                                             </span>
-                                            <span className="mt-2 line-clamp-2 block text-sm leading-6 text-[var(--platform-ink-muted)]">
+                                            <span
+                                                dir={textDirection(
+                                                    competition.shortDescription ?? '',
+                                                    page,
+                                                )}
+                                                className="mt-2 line-clamp-2 block text-sm leading-6 text-[var(--platform-ink-muted)]"
+                                            >
                                                 {competition.shortDescription ||
                                                     t('hub.noDescription')}
                                             </span>
@@ -264,7 +276,10 @@ export function MyCompetitionsHub({
                                                 ).padStart(2, '0')}
                                             </span>
                                             <span>
-                                                <span className="block font-bold text-[var(--platform-ink)]">
+                                                <span
+                                                    dir={textDirection(request.name ?? '', page)}
+                                                    className="block font-bold text-[var(--platform-ink)]"
+                                                >
                                                     {request.name || t('requestEditor.untitled')}
                                                 </span>
                                                 <span className="mt-1 block text-xs text-[var(--platform-ink-muted)]">

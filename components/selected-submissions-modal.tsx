@@ -9,13 +9,14 @@ import {
     DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     refreshCompetitionProblems,
     getSubmissions,
     getBasicCompetition,
     getProblem,
 } from '@/lib/api';
+import { formatShortScore } from '@/lib/i18n-formatting';
 import { Problem, Submission } from '@/lib/types';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -74,6 +75,7 @@ export function SelectedSubmissionsModal({
     const tCommon = useTranslations('common');
     const tProblems = useTranslations('problems');
     const tSubmissions = useTranslations('submissionDetails');
+    const locale = useLocale();
     const { status: sessionStatus } = useSession();
 
     const [isOpen, setIsOpen] = useState(false);
@@ -313,7 +315,7 @@ export function SelectedSubmissionsModal({
                                                 {selectedSubmissions.length > 0 ? (
                                                     <Badge
                                                         variant="outline"
-                                                        className="rounded-none border-emerald-700/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
+                                                        className="shrink-0 whitespace-nowrap rounded-none border-emerald-700/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
                                                     >
                                                         {selectedSubmissions.length}{' '}
                                                         {tCommon('selected')}
@@ -342,13 +344,18 @@ export function SelectedSubmissionsModal({
                                                                 {sub.score !== null && (
                                                                     <span>
                                                                         {tSubmissions('score')}:{' '}
-                                                                        <strong>{sub.score}</strong>
+                                                                        <strong>
+                                                                            {formatShortScore(
+                                                                                sub.score,
+                                                                                locale,
+                                                                            )}
+                                                                        </strong>
                                                                     </span>
                                                                 )}
                                                                 {sub.metric !== null && (
                                                                     <span>
                                                                         {tSubmissions('metric')}:{' '}
-                                                                        <strong>
+                                                                        <strong dir="auto">
                                                                             {sub.metric}
                                                                         </strong>
                                                                     </span>

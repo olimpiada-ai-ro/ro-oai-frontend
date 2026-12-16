@@ -210,6 +210,12 @@ describe('competition hosting API adapter', () => {
         expect(url.searchParams.get('size')).toBe('8');
     });
 
+    it('does not look for accounts before the third character', async () => {
+        await expect(searchCompetitionInvitees(42, ' an ')).resolves.toEqual([]);
+
+        expect(mocks.fetchApi).not.toHaveBeenCalled();
+    });
+
     it('preserves hosted competition page metadata and sends bounded paging parameters', async () => {
         mocks.fetchApi.mockResolvedValue(
             Response.json({

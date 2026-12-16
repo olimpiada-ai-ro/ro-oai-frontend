@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import type { ReactNode } from 'react';
 import { ArrowRight, Award } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -19,6 +20,7 @@ import {
     type RatingChange,
     type RatingProfile,
 } from '@/lib/rating';
+import { textDirection } from '@/lib/text-direction';
 import type { UserProfile } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -423,6 +425,7 @@ function Stat({
     value: ReactNode;
     children?: ReactNode;
 }) {
+    const page = useDirection();
     return (
         <div className="min-w-0 bg-[var(--platform-paper)] px-3 py-3">
             <dt className="text-xs font-semibold leading-4 text-[var(--platform-ink-muted)]">
@@ -433,7 +436,12 @@ function Stat({
                     {value}
                 </span>
                 {children ? (
-                    <span className="block truncate text-xs text-[var(--platform-ink-muted)]">
+                    <span
+                        dir={
+                            typeof children === 'string' ? textDirection(children, page) : undefined
+                        }
+                        className="block truncate text-xs text-[var(--platform-ink-muted)]"
+                    >
                         {children}
                     </span>
                 ) : null}

@@ -125,7 +125,7 @@ function EditorialContributionItem({ contribution, index }: EditorialContributio
             </div>
             <span className="inline-flex min-h-11 items-center gap-1.5 ps-2 text-xs font-semibold text-[var(--platform-violet)]">
                 <span className="hidden sm:inline">{t('viewEditorial')}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 rtl:-rotate-90" aria-hidden="true" />
             </span>
         </Link>
     );

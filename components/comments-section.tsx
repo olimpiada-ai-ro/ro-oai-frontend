@@ -10,6 +10,7 @@ import { getComments } from '@/lib/api';
 import type { CommentThread as CommentThreadType } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useCommentNotificationContext } from '@/components/comment-notification-provider';
+import { OwnDirection } from '@/components/own-direction';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { BellIcon, ChevronDownIcon, FilterIcon, MessageSquareIcon } from 'lucide-react';
 import { useSession } from 'next-auth/react';
@@ -212,7 +213,7 @@ export function CommentsSection({ problemId }: CommentsSectionProps) {
                                         {tCommon('error')}
                                     </p>
                                     <p className="mx-auto mt-2 max-w-xl text-xs leading-5 text-muted-foreground">
-                                        {error}
+                                        <OwnDirection>{error}</OwnDirection>
                                     </p>
                                     <Button
                                         onClick={fetchComments}

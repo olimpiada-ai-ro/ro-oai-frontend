@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { OwnDirection } from '@/components/own-direction';
 import { Link, useRouter } from '@/i18n/routing';
 import {
     ArticleApiError,
@@ -20,6 +21,8 @@ import {
     type ArticleInvitationPreview,
 } from '@/lib/articles';
 import type { Locale } from '@/lib/types';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 
 function formatExpiry(value: string | null, locale: Locale): string | null {
     if (!value) return null;
@@ -63,6 +66,7 @@ export function ArticleInvitation({
     authenticated: boolean;
 }) {
     const t = useTranslations('writing.invitation');
+    const page = getLocaleDirection(locale);
     const router = useRouter();
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -137,7 +141,14 @@ export function ArticleInvitation({
                             >
                                 {invitation.valid ? t('title') : t('unavailableTitle')}
                             </h1>
-                            <p className="mt-4 text-pretty text-base leading-7 text-[var(--platform-ink-muted)]">
+                            <p
+                                dir={
+                                    invitation.valid && invitation.message
+                                        ? textDirection(invitation.message, page)
+                                        : undefined
+                                }
+                                className="mt-4 text-pretty text-base leading-7 text-[var(--platform-ink-muted)]"
+                            >
                                 {invitation.valid
                                     ? invitation.message || t('description')
                                     : t('unavailableDescription')}
@@ -150,7 +161,10 @@ export function ArticleInvitation({
                                             <dt className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--platform-ink-muted)]">
                                                 {t('article')}
                                             </dt>
-                                            <dd className="font-semibold text-[var(--platform-ink)]">
+                                            <dd
+                                                dir={textDirection(invitation.article.title, page)}
+                                                className="font-semibold text-[var(--platform-ink)]"
+                                            >
                                                 {invitation.article.title}
                                             </dd>
                                         </div>
@@ -161,7 +175,15 @@ export function ArticleInvitation({
                                                 {t('problem')}
                                             </dt>
                                             <dd className="font-semibold text-[var(--platform-ink)]">
-                                                #{invitation.problem.id} {invitation.problem.title}
+                                                #{invitation.problem.id}{' '}
+                                                <bdi
+                                                    dir={textDirection(
+                                                        invitation.problem.title,
+                                                        page,
+                                                    )}
+                                                >
+                                                    {invitation.problem.title}
+                                                </bdi>
                                             </dd>
                                         </div>
                                     ) : null}
@@ -171,7 +193,10 @@ export function ArticleInvitation({
                                                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                                                 {t('recipient')}
                                             </dt>
-                                            <dd className="font-mono text-sm text-[var(--platform-ink)]">
+                                            <dd
+                                                dir="auto"
+                                                className="font-mono text-sm text-[var(--platform-ink)]"
+                                            >
                                                 {invitation.maskedEmail}
                                             </dd>
                                         </div>
@@ -211,7 +236,7 @@ export function ArticleInvitation({
                                         className="mt-0.5 h-4 w-4 shrink-0"
                                         aria-hidden="true"
                                     />
-                                    {error}
+                                    <OwnDirection>{error}</OwnDirection>
                                 </p>
                             ) : null}
 

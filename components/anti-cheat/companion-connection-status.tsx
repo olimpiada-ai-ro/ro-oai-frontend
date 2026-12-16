@@ -233,10 +233,10 @@ export function CompanionConnectionStatus({
                 <div className={cn('flex items-center', sizes.gap)}>
                     <div className="flex items-center gap-2">
                         <CheckCircle2
-                            className={cn(sizes.icon, 'text-green-600 dark:text-green-400')}
+                            className={cn(sizes.icon, 'text-green-700 dark:text-green-400')}
                         />
                         <Wifi
-                            className={cn(sizeConfig.sm.icon, 'text-green-600 dark:text-green-400')}
+                            className={cn(sizeConfig.sm.icon, 'text-green-700 dark:text-green-400')}
                         />
                     </div>
                     <div className="flex flex-col">
@@ -249,7 +249,7 @@ export function CompanionConnectionStatus({
                             {t('connected')}
                         </span>
                         {modeText && (
-                            <span className="text-xs text-green-600 dark:text-green-400">
+                            <span className="text-xs text-green-700 dark:text-green-400">
                                 {t('modeLabel')}: {t(`modes.${modeText}`)}
                             </span>
                         )}
@@ -276,8 +276,8 @@ export function CompanionConnectionStatus({
         >
             <div className={cn('flex items-center', sizes.gap)}>
                 <div className="flex items-center gap-2">
-                    <XCircle className={cn(sizes.icon, 'text-red-600 dark:text-red-400')} />
-                    <WifiOff className={cn(sizeConfig.sm.icon, 'text-red-600 dark:text-red-400')} />
+                    <XCircle className={cn(sizes.icon, 'text-red-700 dark:text-red-400')} />
+                    <WifiOff className={cn(sizeConfig.sm.icon, 'text-red-700 dark:text-red-400')} />
                 </div>
                 <span className={cn(sizes.text, 'font-medium text-red-700 dark:text-red-300')}>
                     {t('disconnected')}
@@ -290,7 +290,7 @@ export function CompanionConnectionStatus({
                     <p className="text-sm text-red-700 dark:text-red-300 font-medium mb-2">
                         {t('instructions.title')}
                     </p>
-                    <ol className="space-y-1.5 text-sm text-red-600 dark:text-red-400 list-decimal list-inside">
+                    <ol className="space-y-1.5 text-sm text-red-700 dark:text-red-400 list-decimal list-inside">
                         <li className="flex items-start gap-2">
                             <span className="shrink-0">1.</span>
                             <span className="flex items-center gap-1">
@@ -322,7 +322,7 @@ export function CompanionConnectionStatus({
                             >
                                 <RefreshCw
                                     className={cn(
-                                        'h-3.5 w-3.5 mr-1.5',
+                                        'h-3.5 w-3.5 me-1.5',
                                         isRefreshing && 'animate-spin',
                                     )}
                                 />
@@ -339,7 +339,7 @@ export function CompanionConnectionStatus({
                         >
                             {/* Use MSI installer to avoid antivirus false positives */}
                             <a href="/downloads/MLCompete-Companion_x64.msi" download>
-                                <Download className="h-3.5 w-3.5 mr-1.5" />
+                                <Download className="h-3.5 w-3.5 me-1.5" />
                                 {t('instructions.download')}
                             </a>
                         </Button>

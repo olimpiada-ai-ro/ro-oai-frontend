@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "upravitelný text Markdown"
+        },
+        "toolbar": {
+            "undo": "Vrátit zpět ({shortcut})",
+            "redo": "Provést znovu ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Typ bloku",
+                "selectBlockTypeTooltip": "Vybrat typ bloku"
+            },
+            "blockTypes": {
+                "paragraph": "Odstavec",
+                "quote": "Citace",
+                "heading": "Nadpis {level}"
+            },
+            "bold": "Tučné",
+            "removeBold": "Zrušit tučné písmo",
+            "italic": "Kurzíva",
+            "removeItalic": "Zrušit kurzívu",
+            "underline": "Podtržené",
+            "removeUnderline": "Zrušit podtržení",
+            "strikethrough": "Přeškrtnuté",
+            "removeStrikethrough": "Zrušit přeškrtnutí",
+            "inlineCode": "Kód v textu",
+            "removeInlineCode": "Zrušit formát kódu",
+            "toggleGroup": "Skupina tlačítek",
+            "bulletedList": "Seznam s odrážkami",
+            "numberedList": "Číslovaný seznam",
+            "checkList": "Kontrolní seznam",
+            "richText": "Vizuální editor",
+            "source": "Markdown",
+            "image": "Vložit obrázek",
+            "link": "Vložit odkaz",
+            "table": "Vložit tabulku",
+            "codeBlock": "Vložit blok kódu",
+            "thematicBreak": "Vložit oddělovací čáru"
+        },
+        "codeBlock": {
+            "language": "Jazyk bloku kódu",
+            "selectLanguage": "Vybrat jazyk bloku kódu",
+            "inlineLanguage": "Jazyk"
+        },
+        "codeblock": {
+            "delete": "Smazat blok kódu",
+            "continueAfter": "Pokračovat za blokem kódu",
+            "continueAfterHint": "Vytvoří odstavec za blokem kódu. Můžete také stisknout Ctrl nebo Command + Enter."
+        },
+        "createLink": {
+            "url": "Webová adresa (URL)",
+            "urlPlaceholder": "Vyberte nebo vložte webovou adresu",
+            "text": "Text odkazu",
+            "textTooltip": "Text, který se zobrazí místo adresy",
+            "title": "Název odkazu",
+            "titleTooltip": "Název, který se zobrazí po najetí na odkaz",
+            "saveTooltip": "Uložit odkaz",
+            "cancelTooltip": "Zrušit změnu"
+        },
+        "linkPreview": {
+            "open": "Otevřít {url} na nové kartě",
+            "edit": "Upravit odkaz",
+            "copyToClipboard": "Kopírovat odkaz",
+            "copied": "Zkopírováno!",
+            "remove": "Odebrat odkaz"
+        },
+        "imageEditor": {
+            "deleteImage": "Odebrat obrázek",
+            "editImage": "Upravit obrázek"
+        },
+        "uploadImage": {
+            "dialogTitle": "Nahrát obrázek",
+            "description": "Vyberte soubor PNG nebo JPEG do velikosti 1 MB.",
+            "uploadInstructions": "Nahrajte obrázek PNG nebo JPEG ze svého zařízení",
+            "alt": "Alternativní text",
+            "title": "Název (volitelné)",
+            "fileRequired": "Než budete pokračovat, vyberte obrázek.",
+            "uploadError": "Obrázek se nepodařilo nahrát.",
+            "uploading": "Nahrávání...",
+            "add": "Přidat obrázek"
+        },
+        "table": {
+            "deleteTable": "Smazat tabulku",
+            "columnMenu": "Menu sloupce",
+            "textAlignment": "Zarovnání textu",
+            "alignLeft": "Zarovnat doleva",
+            "alignCenter": "Zarovnat na střed",
+            "alignRight": "Zarovnat doprava",
+            "insertColumnLeft": "Vložit sloupec vlevo",
+            "insertColumnRight": "Vložit sloupec vpravo",
+            "deleteColumn": "Smazat tento sloupec",
+            "rowMenu": "Menu řádku",
+            "insertRowAbove": "Vložit řádek nad tento",
+            "insertRowBelow": "Vložit řádek pod tento",
+            "deleteRow": "Smazat tento řádek",
+            "addColumn": "Přidat sloupec",
+            "addRow": "Přidat řádek"
+        },
+        "dialogControls": {
+            "save": "Uložit",
+            "cancel": "Zrušit"
+        },
+        "code": {
+            "area": "Kód",
+            "find": "Najít",
+            "replaceWith": "Nahradit textem",
+            "next": "další",
+            "previous": "předchozí",
+            "all": "vše",
+            "matchCase": "rozlišovat velikost písmen",
+            "regexp": "regex",
+            "byWord": "celá slova",
+            "replace": "nahradit",
+            "replaceAll": "nahradit vše",
+            "close": "zavřít",
+            "currentMatch": "aktuální výskyt",
+            "onLine": "na řádku",
+            "replacedMatch": "výskyt na řádku {line} nahrazen",
+            "replacedMatches": "nahrazené výskyty: {count}",
+            "goToLine": "Přejít na řádek",
+            "go": "OK",
+            "foldLine": "Sbalit řádek",
+            "unfoldLine": "Rozbalit řádek",
+            "foldedCode": "sbalený kód",
+            "unfold": "rozbalit",
+            "foldedLines": "Sbalené řádky",
+            "unfoldedLines": "Rozbalené řádky",
+            "to": "až",
+            "selectionDeleted": "Vybraný text smazán",
+            "completions": "Návrhy",
+            "controlCharacter": "Řídicí znak",
+            "diagnostics": "Problémy",
+            "noDiagnostics": "Žádné problémy"
+        }
+    },
     "header": {
         "openMenu": "Otevřít menu",
         "closeMenu": "Zavřít menu",
@@ -998,7 +1132,7 @@
             "enabledSince": "Zapnuto od {date}",
             "resend": "Poslat odkaz znovu",
             "resent": "Poslali jsme nový potvrzovací odkaz.",
-            "tooSoon": "Před odesláním dalšího e-mailu počkejte minutu.",
+            "tooSoon": "Můžete poslat jeden e-mail za minutu a nejvýše 10 za 24 hodin. Zkuste to později.",
             "saveError": "Viditelnost e-mailu se nepodařilo uložit. Zkuste to znovu."
         },
         "consentGeneralAnouncements": "Obecná oznámení",

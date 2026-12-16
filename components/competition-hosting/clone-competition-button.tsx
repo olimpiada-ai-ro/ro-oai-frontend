@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useState } from 'react';
 import { Copy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -14,6 +15,7 @@ import {
     cloneHostedCompetition,
 } from '@/lib/competition-hosting';
 import { cn } from '@/lib/utils';
+import { isolated } from '@/lib/text-direction';
 
 /**
  * Starts a new competition from an earlier hosting request or from a hosted competition
@@ -31,6 +33,7 @@ export function CloneCompetitionButton({
     className?: string;
 }) {
     const t = useTranslations('competitionHosting.clone');
+    const page = useDirection();
     const router = useRouter();
     const [open, setOpen] = useState(false);
     const [pending, setPending] = useState(false);
@@ -71,7 +74,7 @@ export function CloneCompetitionButton({
             <PlatformConfirmDialog
                 open={open}
                 onOpenChange={setOpen}
-                title={t('dialogTitle', { name })}
+                title={t('dialogTitle', { name: isolated(name, page) })}
                 description={t('dialogDescription')}
                 confirmLabel={t('confirm')}
                 cancelLabel={t('cancel')}

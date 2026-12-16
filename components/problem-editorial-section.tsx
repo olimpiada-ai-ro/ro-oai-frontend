@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { usePathname } from 'next/navigation';
 import { BookOpenCheck, Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -10,6 +11,7 @@ import { EditorialReadTracker } from '@/components/editorial/editorial-read-trac
 import { Link } from '@/i18n/routing';
 import type { ArticleSummary } from '@/lib/articles';
 import { hasEditorialContent, type ProblemEditorialState } from '@/lib/problem-guidance';
+import { isolated } from '@/lib/text-direction';
 
 /**
  * The editorial on a problem page (task T-18): the official editorial of the problem's
@@ -31,6 +33,7 @@ export function ProblemEditorialSection({
     articleCount: number;
 }) {
     const t = useTranslations('problemGuidance.editorial');
+    const page = useDirection();
     const pathname = usePathname();
 
     const community = (
@@ -97,7 +100,9 @@ export function ProblemEditorialSection({
                             className="h-5 w-5 text-[var(--platform-violet)]"
                             aria-hidden="true"
                         />
-                        {t('officialTitle', { competition: state.official.competitionName })}
+                        {t('officialTitle', {
+                            competition: isolated(state.official.competitionName, page),
+                        })}
                     </h2>
                     <EditorialReadTracker
                         disabled={testAccess}

@@ -157,7 +157,7 @@ export function OnboardingProvider({ firstProblemId = null }: { firstProblemId?:
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-start gap-3">
                         <AlertCircle
-                            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral)]"
+                            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral-strong)]"
                             aria-hidden="true"
                         />
                         <div>

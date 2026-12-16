@@ -221,7 +221,7 @@ export function EmailVisibilitySection({
                             <span className="font-semibold">{t('customOption')}</span>
                         </label>
                         {source === 'CUSTOM' ? (
-                            <div className="pl-7">
+                            <div className="ps-7">
                                 <Label htmlFor={customId} className="text-sm font-semibold">
                                     {t('customLabel')}
                                 </Label>
@@ -277,7 +277,7 @@ export function EmailVisibilitySection({
                     {error ? (
                         <p
                             role="alert"
-                            className="text-sm font-semibold text-[var(--platform-coral)]"
+                            className="text-sm font-semibold text-[var(--platform-coral-strong)]"
                         >
                             {error}
                         </p>
@@ -294,15 +294,15 @@ export function EmailVisibilitySection({
                                 variant="outline"
                                 onClick={() => void handleResend()}
                             >
-                                <RefreshCw aria-hidden="true" className="mr-2 size-4" />
+                                <RefreshCw aria-hidden="true" className="me-2 size-4" />
                                 {t('resend')}
                             </Button>
                         ) : null}
                         <Button type="submit" disabled={!dirty || status === 'saving'}>
                             {status === 'saved' && !dirty ? (
-                                <Check aria-hidden="true" className="mr-2 size-4" />
+                                <Check aria-hidden="true" className="me-2 size-4" />
                             ) : (
-                                <AtSign aria-hidden="true" className="mr-2 size-4" />
+                                <AtSign aria-hidden="true" className="me-2 size-4" />
                             )}
                             {status === 'saving'
                                 ? t('saving')

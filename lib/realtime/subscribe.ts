@@ -11,11 +11,15 @@ type Release = () => void;
  *
  * The STOMP client is loaded with the first subscription, so a visitor who is not signed in
  * never downloads it (Q-11). Ending the subscription before the client has loaded cancels it.
+ *
+ * `onReconnect` is called each time the connection comes back after it was lost: what was sent
+ * in between never arrives, and has to be asked for.
  */
 export function subscribeRealtime(
     channel: RealtimeChannel,
     callback: (message: IMessage) => void,
     token: string,
+    onReconnect?: () => void,
 ): Release {
     let active = true;
     let release: Release | undefined;
@@ -29,7 +33,12 @@ export function subscribeRealtime(
                 disqualification: client.setDisqualificationCallback,
                 antiCheat: client.setAntiCheatCallback,
             }[channel];
-            release = subscribe(callback, token);
+            const releaseChannel = subscribe(callback, token);
+            const releaseReconnect = onReconnect && client.onReconnect(onReconnect);
+            release = () => {
+                releaseChannel();
+                releaseReconnect?.();
+            };
         })
         .catch((error) => {
             console.error('[WS] Could not load the realtime client', error);

@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import type React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -33,6 +34,7 @@ import {
     NotebookPenIcon,
     RotateCcwIcon,
 } from 'lucide-react';
+import { isolated, textDirection } from '@/lib/text-direction';
 import type {
     GenericLeaderboardEntry,
     Locale,
@@ -65,7 +67,7 @@ import { useSubmissionNotifications } from '@/components/submission-notification
 import { CommentsSection } from '@/components/comments-section';
 import { CommentsErrorBoundary } from '@/components/comments-error-boundary';
 import { useLocale, useTranslations } from 'next-intl';
-import { formatShortDate, formatTime } from '@/lib/i18n-formatting';
+import { formatScore, formatShortDate, formatShortScore, formatTime } from '@/lib/i18n-formatting';
 import { AdminTestBadge, AdminTestNotice } from '@/components/admin-test-notice';
 import { analytics, AnalyticsEvents } from '@/lib/analytics';
 import { trackLater } from '@/lib/analytics/later';
@@ -226,6 +228,7 @@ export function ProblemDetails({
     const testing = problem.testAccess === true;
     const inCompetition = !testing && problem.isInOngoingCompetition;
     const scrollRef = useTableScroll();
+    const pageDirection = useDirection();
     const searchParams = useSearchParams();
     const pathname = usePathname();
     const router = useRouter();
@@ -924,7 +927,10 @@ export function ProblemDetails({
                                 />
                                 <span>
                                     {t('backToCompetition', {
-                                        competitionName: problem.competitionName as string,
+                                        competitionName: isolated(
+                                            problem.competitionName as string,
+                                            pageDirection,
+                                        ),
                                     })}
                                 </span>
                             </Link>
@@ -956,7 +962,10 @@ export function ProblemDetails({
                                         })}
                                     >
                                         {t('competition', {
-                                            competitionName: problem.competitionName,
+                                            competitionName: isolated(
+                                                problem.competitionName,
+                                                pageDirection,
+                                            ),
                                         })}
                                     </Badge>
                                 )}
@@ -971,7 +980,11 @@ export function ProblemDetails({
                     <PlatformPageHeader
                         eyebrow={`${t('problem')} #${problem.id}`}
                         icon={FileTextIcon}
-                        title={<span dir="auto">{problemContent.title}</span>}
+                        title={
+                            <span dir={textDirection(problemContent.title, pageDirection)}>
+                                {problemContent.title}
+                            </span>
+                        }
                         description={
                             <ProblemAuthors
                                 problem={problem}
@@ -1011,12 +1024,12 @@ export function ProblemDetails({
                                         </p>
                                         <p className="flex items-center gap-2 font-mono text-xl font-bold tabular-nums text-[var(--platform-violet)]">
                                             <TrophyIcon
-                                                className="h-4 w-4 text-[var(--platform-coral)]"
+                                                className="h-4 w-4 text-[var(--platform-coral-strong)]"
                                                 aria-hidden="true"
                                             />
                                             {problem.lastAttemptedScore !== null &&
                                             problem.lastAttemptedScore !== undefined
-                                                ? `${problem.lastAttemptedScore}%`
+                                                ? `${formatShortScore(problem.lastAttemptedScore, locale)}%`
                                                 : tCommon('na')}
                                         </p>
                                     </div>
@@ -1438,13 +1451,19 @@ export function ProblemDetails({
                                                                                         </TableCell>
                                                                                         <TableCell className="text-xs sm:text-sm">
                                                                                             <div className="flex flex-col">
-                                                                                                <span className="font-medium">
+                                                                                                <span
+                                                                                                    dir="auto"
+                                                                                                    className="whitespace-nowrap font-medium"
+                                                                                                >
                                                                                                     {formatShortDate(
                                                                                                         sub.submittedAt,
                                                                                                         locale,
                                                                                                     )}
                                                                                                 </span>
-                                                                                                <span className="text-xs text-[var(--platform-ink-muted)]">
+                                                                                                <span
+                                                                                                    dir="auto"
+                                                                                                    className="text-xs text-[var(--platform-ink-muted)]"
+                                                                                                >
                                                                                                     {formatTime(
                                                                                                         sub.submittedAt,
                                                                                                         locale,
@@ -1468,8 +1487,9 @@ export function ProblemDetails({
                                                                                                               : 'text-red-700 dark:text-red-300'
                                                                                                     }`}
                                                                                                 >
-                                                                                                    {sub.score.toFixed(
-                                                                                                        2,
+                                                                                                    {formatScore(
+                                                                                                        sub.score,
+                                                                                                        locale,
                                                                                                     )}
                                                                                                 </span>
                                                                                             ) : (
@@ -1496,8 +1516,9 @@ export function ProblemDetails({
                                                                                                               : 'text-red-700 dark:text-red-300'
                                                                                                     }`}
                                                                                                 >
-                                                                                                    {sub.finalScore.toFixed(
-                                                                                                        2,
+                                                                                                    {formatScore(
+                                                                                                        sub.finalScore,
+                                                                                                        locale,
                                                                                                     )}
                                                                                                 </span>
                                                                                             ) : (
@@ -1516,7 +1537,7 @@ export function ProblemDetails({
                                                                                                         variant="default"
                                                                                                         className="rounded-none border border-emerald-700/35 bg-emerald-500/10 text-xs text-emerald-800 hover:bg-emerald-500/15 dark:text-emerald-200"
                                                                                                     >
-                                                                                                        <CheckCircle2Icon className="h-3 w-3 mr-1" />
+                                                                                                        <CheckCircle2Icon className="h-3 w-3 me-1" />
                                                                                                         {submissionStatusLabel(
                                                                                                             sub.status,
                                                                                                         )}
@@ -1538,7 +1559,7 @@ export function ProblemDetails({
                                                                                                         variant="destructive"
                                                                                                         className="rounded-none text-xs"
                                                                                                     >
-                                                                                                        <XCircleIcon className="h-3 w-3 mr-1" />
+                                                                                                        <XCircleIcon className="h-3 w-3 me-1" />
                                                                                                         {submissionStatusLabel(
                                                                                                             sub.status,
                                                                                                         )}
@@ -1823,7 +1844,7 @@ export function ProblemDetails({
                                                             )}
                                                         >
                                                             {file
-                                                                ? `${file.name} · ${formatProblemUploadSize(file.size, locale)}`
+                                                                ? `${isolated(file.name, pageDirection)} · ${formatProblemUploadSize(file.size, locale)}`
                                                                 : t('fileTypes')}
                                                         </p>
                                                     </div>
@@ -1913,7 +1934,7 @@ export function ProblemDetails({
                                                             )}
                                                         >
                                                             {sourceFile
-                                                                ? `${sourceFile.name} · ${formatProblemUploadSize(sourceFile.size, locale)}`
+                                                                ? `${isolated(sourceFile.name, pageDirection)} · ${formatProblemUploadSize(sourceFile.size, locale)}`
                                                                 : t('sourceFileTypes')}
                                                         </p>
                                                     </div>

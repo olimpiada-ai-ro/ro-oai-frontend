@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "texto Markdown editable"
+        },
+        "toolbar": {
+            "undo": "Deshacer ({shortcut})",
+            "redo": "Rehacer ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Tipo de bloque",
+                "selectBlockTypeTooltip": "Elegir el tipo de bloque"
+            },
+            "blockTypes": {
+                "paragraph": "Párrafo",
+                "quote": "Cita",
+                "heading": "Título {level}"
+            },
+            "bold": "Negrita",
+            "removeBold": "Quitar negrita",
+            "italic": "Cursiva",
+            "removeItalic": "Quitar cursiva",
+            "underline": "Subrayado",
+            "removeUnderline": "Quitar subrayado",
+            "strikethrough": "Tachado",
+            "removeStrikethrough": "Quitar tachado",
+            "inlineCode": "Código en el texto",
+            "removeInlineCode": "Quitar formato de código",
+            "toggleGroup": "Grupo de botones",
+            "bulletedList": "Lista con viñetas",
+            "numberedList": "Lista numerada",
+            "checkList": "Lista de verificación",
+            "richText": "Editor visual",
+            "source": "Markdown",
+            "image": "Insertar imagen",
+            "link": "Insertar enlace",
+            "table": "Insertar tabla",
+            "codeBlock": "Insertar bloque de código",
+            "thematicBreak": "Insertar separador"
+        },
+        "codeBlock": {
+            "language": "Lenguaje del bloque de código",
+            "selectLanguage": "Elegir el lenguaje del bloque de código",
+            "inlineLanguage": "Lenguaje"
+        },
+        "codeblock": {
+            "delete": "Eliminar bloque de código",
+            "continueAfter": "Continuar después del bloque",
+            "continueAfterHint": "Crea un párrafo después del bloque de código. También puedes pulsar Ctrl o Command + Intro."
+        },
+        "createLink": {
+            "url": "Dirección web (URL)",
+            "urlPlaceholder": "Elige o pega una dirección web",
+            "text": "Texto del enlace",
+            "textTooltip": "El texto que se muestra en lugar de la dirección",
+            "title": "Título del enlace",
+            "titleTooltip": "El título que aparece al pasar el cursor por el enlace",
+            "saveTooltip": "Guardar enlace",
+            "cancelTooltip": "Cancelar el cambio"
+        },
+        "linkPreview": {
+            "open": "Abrir {url} en una pestaña nueva",
+            "edit": "Editar enlace",
+            "copyToClipboard": "Copiar enlace",
+            "copied": "¡Copiado!",
+            "remove": "Quitar enlace"
+        },
+        "imageEditor": {
+            "deleteImage": "Quitar imagen",
+            "editImage": "Editar imagen"
+        },
+        "uploadImage": {
+            "dialogTitle": "Subir una imagen",
+            "description": "Elige un archivo PNG o JPEG de 1 MB como máximo.",
+            "uploadInstructions": "Sube una imagen PNG o JPEG desde tu dispositivo",
+            "alt": "Texto alternativo",
+            "title": "Título (opcional)",
+            "fileRequired": "Elige una imagen antes de continuar.",
+            "uploadError": "No se pudo subir la imagen.",
+            "uploading": "Subiendo...",
+            "add": "Añadir imagen"
+        },
+        "table": {
+            "deleteTable": "Eliminar tabla",
+            "columnMenu": "Menú de la columna",
+            "textAlignment": "Alineación del texto",
+            "alignLeft": "Alinear a la izquierda",
+            "alignCenter": "Centrar",
+            "alignRight": "Alinear a la derecha",
+            "insertColumnLeft": "Insertar columna a la izquierda",
+            "insertColumnRight": "Insertar columna a la derecha",
+            "deleteColumn": "Eliminar esta columna",
+            "rowMenu": "Menú de la fila",
+            "insertRowAbove": "Insertar fila encima",
+            "insertRowBelow": "Insertar fila debajo",
+            "deleteRow": "Eliminar esta fila",
+            "addColumn": "Añadir columna",
+            "addRow": "Añadir fila"
+        },
+        "dialogControls": {
+            "save": "Guardar",
+            "cancel": "Cancelar"
+        },
+        "code": {
+            "area": "Código",
+            "find": "Buscar",
+            "replaceWith": "Reemplazar por",
+            "next": "siguiente",
+            "previous": "anterior",
+            "all": "todos",
+            "matchCase": "distinguir mayúsculas",
+            "regexp": "regex",
+            "byWord": "palabras completas",
+            "replace": "reemplazar",
+            "replaceAll": "reemplazar todo",
+            "close": "cerrar",
+            "currentMatch": "resultado actual",
+            "onLine": "en la línea",
+            "replacedMatch": "resultado de la línea {line} reemplazado",
+            "replacedMatches": "resultados reemplazados: {count}",
+            "goToLine": "Ir a la línea",
+            "go": "Ir",
+            "foldLine": "Contraer línea",
+            "unfoldLine": "Expandir línea",
+            "foldedCode": "código contraído",
+            "unfold": "expandir",
+            "foldedLines": "Líneas contraídas",
+            "unfoldedLines": "Líneas expandidas",
+            "to": "a",
+            "selectionDeleted": "Texto seleccionado eliminado",
+            "completions": "Sugerencias",
+            "controlCharacter": "Carácter de control",
+            "diagnostics": "Problemas en el código",
+            "noDiagnostics": "Ningún problema en el código"
+        }
+    },
     "header": {
         "openMenu": "Abrir menú",
         "closeMenu": "Cerrar menú",
@@ -998,7 +1132,7 @@
             "enabledSince": "Activado desde el {date}",
             "resend": "Enviar el enlace de nuevo",
             "resent": "Hemos enviado un nuevo enlace de confirmación.",
-            "tooSoon": "Espera un minuto antes de enviar otro correo.",
+            "tooSoon": "Puedes enviar un correo por minuto y un máximo de 10 en 24 horas. Inténtalo más tarde.",
             "saveError": "No se pudo guardar la visibilidad de tu correo. Inténtalo de nuevo."
         },
         "consentGeneralAnouncements": "Anuncios generales",

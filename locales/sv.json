@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "redigerbar Markdown-text"
+        },
+        "toolbar": {
+            "undo": "Ångra ({shortcut})",
+            "redo": "Gör om ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Blocktyp",
+                "selectBlockTypeTooltip": "Välj blocktyp"
+            },
+            "blockTypes": {
+                "paragraph": "Stycke",
+                "quote": "Citat",
+                "heading": "Rubrik {level}"
+            },
+            "bold": "Fet",
+            "removeBold": "Ta bort fetstil",
+            "italic": "Kursiv",
+            "removeItalic": "Ta bort kursiv stil",
+            "underline": "Understruken",
+            "removeUnderline": "Ta bort understrykning",
+            "strikethrough": "Genomstruken",
+            "removeStrikethrough": "Ta bort genomstrykning",
+            "inlineCode": "Kod i texten",
+            "removeInlineCode": "Ta bort kodformatering",
+            "toggleGroup": "Knappgrupp",
+            "bulletedList": "Punktlista",
+            "numberedList": "Numrerad lista",
+            "checkList": "Checklista",
+            "richText": "Visuell redigerare",
+            "source": "Markdown",
+            "image": "Infoga bild",
+            "link": "Infoga länk",
+            "table": "Infoga tabell",
+            "codeBlock": "Infoga kodblock",
+            "thematicBreak": "Infoga skiljelinje"
+        },
+        "codeBlock": {
+            "language": "Kodblockets språk",
+            "selectLanguage": "Välj kodblockets språk",
+            "inlineLanguage": "Språk"
+        },
+        "codeblock": {
+            "delete": "Ta bort kodblock",
+            "continueAfter": "Fortsätt efter kodblocket",
+            "continueAfterHint": "Skapar ett stycke efter kodblocket. Du kan också trycka på Ctrl eller Command + Enter."
+        },
+        "createLink": {
+            "url": "Webbadress (URL)",
+            "urlPlaceholder": "Välj eller klistra in en webbadress",
+            "text": "Länktext",
+            "textTooltip": "Texten som visas i länken",
+            "title": "Länkens titel",
+            "titleTooltip": "Titeln som visas när du pekar på länken",
+            "saveTooltip": "Spara länk",
+            "cancelTooltip": "Avbryt ändringen"
+        },
+        "linkPreview": {
+            "open": "Öppna {url} i en ny flik",
+            "edit": "Redigera länk",
+            "copyToClipboard": "Kopiera länk",
+            "copied": "Kopierad!",
+            "remove": "Ta bort länk"
+        },
+        "imageEditor": {
+            "deleteImage": "Ta bort bild",
+            "editImage": "Redigera bild"
+        },
+        "uploadImage": {
+            "dialogTitle": "Ladda upp en bild",
+            "description": "Välj en PNG- eller JPEG-fil på högst 1 MB.",
+            "uploadInstructions": "Ladda upp en PNG- eller JPEG-bild från din enhet",
+            "alt": "Alternativtext",
+            "title": "Titel (valfritt)",
+            "fileRequired": "Välj en bild innan du fortsätter.",
+            "uploadError": "Bilden kunde inte laddas upp.",
+            "uploading": "Laddar upp...",
+            "add": "Lägg till bild"
+        },
+        "table": {
+            "deleteTable": "Ta bort tabell",
+            "columnMenu": "Kolumnmeny",
+            "textAlignment": "Textjustering",
+            "alignLeft": "Vänsterjustera",
+            "alignCenter": "Centrera",
+            "alignRight": "Högerjustera",
+            "insertColumnLeft": "Infoga kolumn till vänster",
+            "insertColumnRight": "Infoga kolumn till höger",
+            "deleteColumn": "Ta bort den här kolumnen",
+            "rowMenu": "Radmeny",
+            "insertRowAbove": "Infoga rad ovanför",
+            "insertRowBelow": "Infoga rad nedanför",
+            "deleteRow": "Ta bort den här raden",
+            "addColumn": "Lägg till kolumn",
+            "addRow": "Lägg till rad"
+        },
+        "dialogControls": {
+            "save": "Spara",
+            "cancel": "Avbryt"
+        },
+        "code": {
+            "area": "Kod",
+            "find": "Sök",
+            "replaceWith": "Ersätt med",
+            "next": "nästa",
+            "previous": "föregående",
+            "all": "alla",
+            "matchCase": "matcha skiftläge",
+            "regexp": "regex",
+            "byWord": "hela ord",
+            "replace": "ersätt",
+            "replaceAll": "ersätt alla",
+            "close": "stäng",
+            "currentMatch": "aktuell träff",
+            "onLine": "på rad",
+            "replacedMatch": "träffen på rad {line} har ersatts",
+            "replacedMatches": "ersatta träffar: {count}",
+            "goToLine": "Gå till rad",
+            "go": "OK",
+            "foldLine": "Fäll ihop raden",
+            "unfoldLine": "Fäll ut raden",
+            "foldedCode": "hopfälld kod",
+            "unfold": "fäll ut",
+            "foldedLines": "Hopfällda rader",
+            "unfoldedLines": "Utfällda rader",
+            "to": "till",
+            "selectionDeleted": "Den markerade texten har tagits bort",
+            "completions": "Förslag",
+            "controlCharacter": "Styrtecken",
+            "diagnostics": "Problem i koden",
+            "noDiagnostics": "Inga problem i koden"
+        }
+    },
     "header": {
         "openMenu": "Öppna meny",
         "closeMenu": "Stäng meny",
@@ -998,7 +1132,7 @@
             "enabledSince": "Aktiverad sedan {date}",
             "resend": "Skicka länken igen",
             "resent": "Vi har skickat en ny bekräftelselänk.",
-            "tooSoon": "Vänta en minut innan du skickar ett nytt e-postmeddelande.",
+            "tooSoon": "Du kan skicka ett e-postmeddelande i minuten och högst 10 på 24 timmar. Försök igen senare.",
             "saveError": "Det gick inte att spara synligheten för din e-post. Försök igen."
         },
         "consentGeneralAnouncements": "Allmänna meddelanden",

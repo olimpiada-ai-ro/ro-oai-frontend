@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useMemo } from 'react';
 import { ListTree } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -9,6 +10,7 @@ import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components
 import { RichHtml } from '@/components/rich-html';
 import { rewriteHeadings } from '@/lib/html-tokens';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
+import { textDirection } from '@/lib/text-direction';
 
 type Heading = { id: string; level: number; text: string };
 
@@ -64,6 +66,7 @@ export function prepareArticleHtml(source: string): { html: string; headings: He
 export function ArticleContent({ html, language }: { html: string; language?: string }) {
     const t = useTranslations('articles');
     const tCommon = useTranslations('common');
+    const page = useDirection();
     const prepared = useMemo(() => prepareArticleHtml(html), [html]);
     const articleHtml = useMemo(
         () => normalizeAuthoredHtmlAnchorTargets(prepared.html),
@@ -120,7 +123,9 @@ export function ArticleContent({ html, language }: { html: string; language?: st
                                         href={`#${heading.id}`}
                                         className="flex min-h-11 items-center px-2 py-2 text-sm leading-5 text-[var(--platform-ink-muted)] transition-colors hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:hover:text-[var(--platform-violet)]"
                                     >
-                                        {heading.text}
+                                        <bdi dir={textDirection(heading.text, page)}>
+                                            {heading.text}
+                                        </bdi>
                                     </a>
                                 </li>
                             ))}

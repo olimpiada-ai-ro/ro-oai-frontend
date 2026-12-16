@@ -2,9 +2,10 @@ import '@testing-library/jest-dom/vitest';
 
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
+    locale: 'en',
     trackLeaderboard: vi.fn(),
     trackEvent: vi.fn(),
 }));
@@ -19,7 +20,7 @@ vi.mock('next/font/google', () => ({
 }));
 
 vi.mock('next-intl', () => ({
-    useLocale: () => 'en',
+    useLocale: () => mocks.locale,
     useTranslations:
         (namespace: string) => (key: string, values?: Record<string, number | string>) => {
             if (namespace === 'problems' && key === 'loadMore') return 'Load more';
@@ -319,5 +320,49 @@ describe('LeaderboardView after a rated round', () => {
             />,
         );
         expect(screen.queryByText('round.colChange')).not.toBeInTheDocument();
+    });
+});
+
+describe('LeaderboardView dates', () => {
+    afterEach(() => {
+        mocks.locale = 'en';
+    });
+
+    /** The date and the time of the only result on a board that says when it was reached. */
+    const attained = (locale: string) => {
+        mocks.locale = locale;
+        render(
+            <LeaderboardView
+                leaderboard={[
+                    {
+                        ...leaderboard[0],
+                        attainedAt: new Date(2026, 11, 11, 17, 40).toISOString(),
+                    },
+                ]}
+                simple
+                showAttainedAt
+            />,
+        );
+        return [...screen.getAllByRole('cell').at(-1)!.children] as HTMLElement[];
+    };
+
+    it.each([
+        ['ro', '11.12.2026', '17:40'],
+        ['en', '12/11/26', '5:40 PM'],
+        ['de', '11.12.26', '17:40'],
+        ['ka', '11.12.26', '17:40'],
+        ['ar', '11/12/2026', '5:40 م'],
+    ])('are written the way %s readers write them', (locale, date, time) => {
+        const texts = attained(locale).map((line) =>
+            line.textContent!.replace(/\p{Cf}/gu, '').replace(/\s/gu, ' '),
+        );
+        expect(texts).toEqual([date, time]);
+    });
+
+    it('run in their own direction, and a date with spaces stays on one line', () => {
+        const [date, time] = attained('ar');
+        expect(date.querySelector('bdi')).toHaveTextContent(date.textContent!.trim());
+        expect(time.querySelector('bdi')).toHaveTextContent(time.textContent!.trim());
+        expect(date).toHaveClass('whitespace-nowrap');
     });
 });

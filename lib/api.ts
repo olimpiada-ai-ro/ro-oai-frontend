@@ -36,8 +36,14 @@ function fetchApiRequest(input: string | URL, init: RequestInit): Promise<Respon
  * - On the server: uses getServerSession to ensure token refresh and adds Authorization.
  * - On the client: uses next-auth/react getSession to read the token and adds Authorization.
  * - Defaults to no-store cache and includes Accept header.
+ * - `background` is for what a page asks for by itself. When the session has ended, the 401 is
+ *   the answer: nobody is logged out, and taken away, from a page they are only reading.
  */
-export async function fetchApi(input: string | URL, init?: RequestInit): Promise<Response> {
+export async function fetchApi(
+    input: string | URL,
+    init?: RequestInit,
+    { background = false }: { background?: boolean } = {},
+): Promise<Response> {
     // Client-side branch: avoid calling server-only APIs
     if (typeof window !== 'undefined') {
         const url = input.toString();
@@ -82,7 +88,7 @@ export async function fetchApi(input: string | URL, init?: RequestInit): Promise
                 const refreshedSession = await getClientSession();
                 // Retry once with possibly refreshed token
                 response = await doFetch(refreshedSession);
-                if (response.status === 401) {
+                if (response.status === 401 && !background) {
                     // Still unauthorized: the shared logout latch prevents concurrent requests
                     // from starting competing navigation flows.
                     await handleLogout();
@@ -3120,9 +3126,14 @@ export async function createAppeals(
     return results;
 }
 
-export async function getMyAppeals(competitionId: number): Promise<AppealResponse[]> {
+export async function getMyAppeals(
+    competitionId: number,
+    options?: { background?: boolean },
+): Promise<AppealResponse[]> {
     const response = await fetchApi(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/competitions/${competitionId}/appeals/mine`,
+        undefined,
+        options,
     );
     if (response.status === 204) return [];
     if (!response.ok) throw new Error('Failed to fetch appeals');

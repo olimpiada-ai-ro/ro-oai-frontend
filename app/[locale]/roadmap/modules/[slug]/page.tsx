@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 import { authOptions } from '@/lib/auth';
-import { getServerLocale } from '@/lib/i18n-server';
+import { getServerLocale, getServerLocaleDirection } from '@/lib/i18n-server';
 import {
     fetchPathModule,
     isPathModuleSlug,
@@ -26,8 +26,10 @@ import {
     localizedTitle,
     progressPercent,
 } from '@/lib/onia-path';
+import { formatShortScore } from '@/lib/i18n-formatting';
 import { getProblemContent } from '@/lib/problem-translations';
 import { generatePathModuleMetadata } from '@/lib/seo/page-metadata';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 import {
     PlatformEmptyState,
@@ -121,6 +123,7 @@ export default async function PathModulePage({ params }: PageProps) {
     const { module } = result;
     const signedIn = !!session;
     const { title, summary } = localizePath(module, locale);
+    const page = getServerLocaleDirection(locale);
     const percent = progressPercent(module.progress);
 
     return (
@@ -134,7 +137,10 @@ export default async function PathModulePage({ params }: PageProps) {
                 })}
                 icon={Route}
                 title={title}
-                description={summary ?? undefined}
+                titleDir={textDirection(title, page)}
+                description={
+                    summary ? <bdi dir={textDirection(summary, page)}>{summary}</bdi> : undefined
+                }
                 aside={
                     <div className="w-full space-y-3 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-4 shadow-[5px_5px_0_var(--platform-line)] sm:w-80">
                         {signedIn ? (
@@ -197,24 +203,30 @@ export default async function PathModulePage({ params }: PageProps) {
                         {t('module.lessonsHint')}
                     </p>
                     <ol>
-                        {module.lessons.map((lesson) => (
-                            <li key={lesson.id} className={rowClassName}>
-                                <DoneMark done={lesson.done} label={t('module.done')} />
-                                <span className="min-w-0 text-pretty font-semibold text-[var(--platform-ink)]">
-                                    {localizedTitle(lesson, locale) ?? lesson.lessonId}
-                                </span>
-                                <a
-                                    href={lesson.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={actionClassName}
-                                >
-                                    {t('module.openLesson')}
-                                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                                    <span className="sr-only">{t('next.opensAcademy')}</span>
-                                </a>
-                            </li>
-                        ))}
+                        {module.lessons.map((lesson) => {
+                            const name = localizedTitle(lesson, locale) ?? lesson.lessonId;
+                            return (
+                                <li key={lesson.id} className={rowClassName}>
+                                    <DoneMark done={lesson.done} label={t('module.done')} />
+                                    <span
+                                        dir={textDirection(name, page)}
+                                        className="min-w-0 text-pretty font-semibold text-[var(--platform-ink)]"
+                                    >
+                                        {name}
+                                    </span>
+                                    <a
+                                        href={lesson.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={actionClassName}
+                                    >
+                                        {t('module.openLesson')}
+                                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                                        <span className="sr-only">{t('next.opensAcademy')}</span>
+                                    </a>
+                                </li>
+                            );
+                        })}
                     </ol>
                 </section>
             )}
@@ -237,7 +249,10 @@ export default async function PathModulePage({ params }: PageProps) {
                                 <li key={step.id} className={rowClassName}>
                                     <DoneMark done={step.done} label={t('module.done')} />
                                     <div className="min-w-0">
-                                        <p className="text-pretty font-semibold text-[var(--platform-ink)]">
+                                        <p
+                                            dir={textDirection(name, page)}
+                                            className="text-pretty font-semibold text-[var(--platform-ink)]"
+                                        >
                                             {name}
                                         </p>
                                         <p className="mt-1 text-sm text-[var(--platform-ink-muted)]">
@@ -249,7 +264,9 @@ export default async function PathModulePage({ params }: PageProps) {
                                             {signedIn && best !== null && (
                                                 <>
                                                     {' · '}
-                                                    {t('module.best', { score: best })}
+                                                    {t('module.best', {
+                                                        score: formatShortScore(best, locale),
+                                                    })}
                                                 </>
                                             )}
                                         </p>
@@ -299,7 +316,10 @@ export default async function PathModulePage({ params }: PageProps) {
                                 <li key={round.competitionId} className={rowClassName}>
                                     <DoneMark done={round.done} label={t('module.done')} />
                                     <div className="min-w-0">
-                                        <p className="text-pretty font-semibold text-[var(--platform-ink)]">
+                                        <p
+                                            dir={textDirection(roundName, page)}
+                                            className="text-pretty font-semibold text-[var(--platform-ink)]"
+                                        >
                                             {roundName}
                                         </p>
                                         <p className="mt-1 text-sm text-[var(--platform-ink-muted)]">
@@ -333,36 +353,43 @@ export default async function PathModulePage({ params }: PageProps) {
                         {t('module.readings')}
                     </h2>
                     <ul>
-                        {module.readings.map((reading) => (
-                            <li
-                                key={reading.id}
-                                className="border-b border-[var(--platform-line)] px-5 py-3 last:border-b-0 sm:px-7"
-                            >
-                                {reading.librarySlug ? (
-                                    <Link
-                                        href={`/roadmap/${reading.librarySlug}`}
-                                        className="inline-flex min-h-9 items-center font-semibold text-[var(--platform-violet-strong)] underline-offset-4 hover:underline dark:text-[var(--platform-violet)]"
-                                    >
-                                        {localizedTitle(reading, locale) ?? reading.librarySlug}
-                                    </Link>
-                                ) : (
-                                    reading.url && (
-                                        <a
-                                            href={reading.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex min-h-9 items-center gap-1 font-semibold text-[var(--platform-violet-strong)] underline-offset-4 hover:underline dark:text-[var(--platform-violet)]"
+                        {module.readings.map((reading) => {
+                            const name =
+                                localizedTitle(reading, locale) ??
+                                reading.librarySlug ??
+                                reading.url ??
+                                '';
+                            return (
+                                <li
+                                    key={reading.id}
+                                    className="border-b border-[var(--platform-line)] px-5 py-3 last:border-b-0 sm:px-7"
+                                >
+                                    {reading.librarySlug ? (
+                                        <Link
+                                            href={`/roadmap/${reading.librarySlug}`}
+                                            className="inline-flex min-h-9 items-center font-semibold text-[var(--platform-violet-strong)] underline-offset-4 hover:underline dark:text-[var(--platform-violet)]"
                                         >
-                                            {localizedTitle(reading, locale) ?? reading.url}
-                                            <ExternalLink
-                                                className="h-3.5 w-3.5"
-                                                aria-hidden="true"
-                                            />
-                                        </a>
-                                    )
-                                )}
-                            </li>
-                        ))}
+                                            <bdi dir={textDirection(name, page)}>{name}</bdi>
+                                        </Link>
+                                    ) : (
+                                        reading.url && (
+                                            <a
+                                                href={reading.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex min-h-9 items-center gap-1 font-semibold text-[var(--platform-violet-strong)] underline-offset-4 hover:underline dark:text-[var(--platform-violet)]"
+                                            >
+                                                <bdi dir={textDirection(name, page)}>{name}</bdi>
+                                                <ExternalLink
+                                                    className="h-3.5 w-3.5"
+                                                    aria-hidden="true"
+                                                />
+                                            </a>
+                                        )
+                                    )}
+                                </li>
+                            );
+                        })}
                     </ul>
                 </section>
             )}

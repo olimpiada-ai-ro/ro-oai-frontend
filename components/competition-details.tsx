@@ -1,7 +1,9 @@
 'use client';
 
 import { Link } from '@/i18n/routing';
+import { isolated, textDirection } from '@/lib/text-direction';
 import { CompetitionUserResponse, GenericLeaderboardEntry, EditorialResponse } from '@/lib/types';
+import { useDirection } from '@radix-ui/react-direction';
 import { useTranslations } from 'next-intl';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LeaderboardView } from '@/components/leaderboard-view';
@@ -92,6 +94,7 @@ import { scrollActiveTabIntoView } from '@/lib/scroll-active-tab';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
 import { hasLiveFinalScores } from '@/lib/competition-utils';
 import { OrganizerDataConsentSettings } from '@/components/competition-organizer-data-consent';
+import { OwnDirection } from '@/components/own-direction';
 import type { CompetitionOrganizerDataConsent } from '@/lib/competition-hosting';
 
 const competitionDialogClassName = cn(
@@ -308,7 +311,7 @@ function HeaderActionsInner({
                             variant="outline"
                             className="min-h-11 rounded-none border-lime-600/35 bg-lime-300/45 px-3 text-sm font-semibold text-lime-950 shadow-none dark:border-lime-400/40 dark:bg-lime-400/20 dark:text-lime-100"
                         >
-                            <CheckCircle2 className="w-4 h-4 mr-1.5" />
+                            <CheckCircle2 className="w-4 h-4 me-1.5" />
                             {t('joinedBadge')}
                         </Badge>
 
@@ -330,16 +333,16 @@ function HeaderActionsInner({
                                             className="cursor-pointer"
                                             onClick={onUpdateRequiredFieldsClick}
                                         >
-                                            <UserCircle className="w-4 h-4 mr-2" />
+                                            <UserCircle className="w-4 h-4 me-2" />
                                             {tRequired('updateValues')}
                                         </DropdownMenuItem>
                                     )}
                                     {canLeave && (
                                         <DropdownMenuItem
-                                            className="text-red-600 dark:text-red-400 focus:text-red-600 dark:focus:text-red-400 cursor-pointer"
+                                            className="text-red-600 dark:text-red-400 focus:bg-red-50 focus:text-red-800 dark:focus:bg-red-950/40 dark:focus:text-red-200 cursor-pointer"
                                             onClick={() => setShowLeaveDialog(true)}
                                         >
-                                            <LogOut className="w-4 h-4 mr-2" />
+                                            <LogOut className="w-4 h-4 me-2" />
                                             {t('leaveCompetition')}
                                         </DropdownMenuItem>
                                     )}
@@ -365,7 +368,7 @@ function HeaderActionsInner({
                 <AlertDialogContent className={competitionDialogClassName}>
                     <AlertDialogHeader>
                         <AlertDialogTitle className="flex items-center gap-2">
-                            <AlertCircle className="w-5 h-5 text-amber-500" />
+                            <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-500" />
                             {t('leaveDialogTitle')}
                         </AlertDialogTitle>
                         <AlertDialogDescription>
@@ -379,7 +382,7 @@ function HeaderActionsInner({
                         <AlertDialogAction
                             onClick={handleLeaveCompetition}
                             disabled={isLeaving}
-                            className="min-h-11 rounded-none bg-red-600 hover:bg-red-700 focus:ring-red-600"
+                            className="min-h-11 rounded-none bg-red-600 text-white hover:bg-red-700 focus:ring-red-600"
                         >
                             {isLeaving ? t('leaveDialogLeaving') : t('leaveDialogConfirm')}
                         </AlertDialogAction>
@@ -1084,7 +1087,7 @@ function TabsInner({
                                     className="min-h-11 w-full rounded-none bg-[var(--platform-violet)] text-[var(--platform-paper)] shadow-none hover:bg-[var(--platform-violet-strong)] sm:w-auto"
                                 >
                                     {isSavingRecordingLink && (
-                                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                        <Loader2 className="w-4 h-4 me-2 animate-spin" />
                                     )}
                                     {t('recording.saveButton')}
                                 </Button>
@@ -1113,7 +1116,7 @@ function TabsInner({
                         <div className="platform-empty-state border border-red-500/35">
                             <AlertCircle className="mb-2 h-8 w-8 text-red-600 dark:text-red-400" />
                             <p className="text-sm text-[var(--platform-ink-muted)]">
-                                {editorialError}
+                                <OwnDirection>{editorialError}</OwnDirection>
                             </p>
                         </div>
                     )}
@@ -1198,7 +1201,7 @@ function TabsInner({
                         <AlertDialogContent className={competitionDialogClassName}>
                             <AlertDialogHeader>
                                 <AlertDialogTitle className="flex items-center gap-2">
-                                    <AlertCircle className="w-5 h-5 text-amber-500" />
+                                    <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-500" />
                                     {t('finishEarly.confirmTitle')}
                                 </AlertDialogTitle>
                                 <AlertDialogDescription>
@@ -1219,10 +1222,10 @@ function TabsInner({
                                 <AlertDialogAction
                                     onClick={handleFinishCompetitionEarly}
                                     disabled={isFinishingEarly}
-                                    className="min-h-11 rounded-none bg-primary hover:bg-primary/90"
+                                    className="min-h-11 rounded-none"
                                 >
                                     {isFinishingEarly ? (
-                                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                        <Loader2 className="w-4 h-4 me-2 animate-spin" />
                                     ) : null}
                                     {t('finishEarly.confirmButton')}
                                 </AlertDialogAction>
@@ -1243,7 +1246,7 @@ function TabsInner({
                     <AlertDialogContent className={competitionDialogClassName}>
                         <AlertDialogHeader>
                             <AlertDialogTitle className="flex items-center gap-2">
-                                <AlertCircle className="w-5 h-5 text-amber-500" />
+                                <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-500" />
                                 {t('submissionSelection.confirmTitle')}
                             </AlertDialogTitle>
                             <AlertDialogDescription>
@@ -1255,7 +1258,9 @@ function TabsInner({
                             {acknowledgeError && (
                                 <div className="flex items-start gap-2 border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">
                                     <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-                                    <span>{acknowledgeError}</span>
+                                    <span>
+                                        <OwnDirection>{acknowledgeError}</OwnDirection>
+                                    </span>
                                 </div>
                             )}
                             {competition.validationRequired && (
@@ -1289,10 +1294,10 @@ function TabsInner({
                                     isAcknowledging ||
                                     (competition.validationRequired && !acknowledgePassword)
                                 }
-                                className="min-h-11 rounded-none bg-amber-600 text-white hover:bg-amber-700"
+                                className="min-h-11 rounded-none bg-amber-700 text-white hover:bg-amber-800"
                             >
                                 {isAcknowledging ? (
-                                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                                    <Loader2 className="w-4 h-4 animate-spin me-2" />
                                 ) : null}
                                 {t('submissionSelection.confirmButton')}
                             </AlertDialogAction>
@@ -1342,6 +1347,7 @@ export function CompetitionDetails({
     const { addDisqualifiedCompetition } = useDisqualificationNotifications();
     const nowMs = useCompetitionBoundaryTime(competition.startTime, competition.endTime);
     const router = useRouter();
+    const page = useDirection();
     // Whether the round is rated and, once it counts, what it changed (task RT-06).
     const { round: ratedRound, byUser: ratingChanges } = useRoundRatingChanges(competition.id);
 
@@ -1494,7 +1500,9 @@ export function CompetitionDetails({
                             )}
                         </span>
                         <span className="mt-0.5 block truncate text-sm font-semibold group-hover:text-[var(--platform-violet)]">
-                            {tSeries('backToSeries', { name: competition.parentSeries.name })}
+                            {tSeries('backToSeries', {
+                                name: isolated(competition.parentSeries.name, page),
+                            })}
                         </span>
                     </span>
                     <ArrowUpRight
@@ -1513,7 +1521,10 @@ export function CompetitionDetails({
                                 <span>{tList('title')}</span>
                             </p>
                             {/* A competition's name stays on one line wherever it can. */}
-                            <PlatformPageTitle fit="line">
+                            <PlatformPageTitle
+                                fit="line"
+                                dir={textDirection(competitionContent.name, page)}
+                            >
                                 {competitionContent.name}
                             </PlatformPageTitle>
                             <div className="mt-5 flex flex-wrap items-center gap-2">

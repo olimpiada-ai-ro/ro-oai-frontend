@@ -283,7 +283,7 @@ describe('a timed simulation (T-17)', () => {
         expect(api.answerTheoryQuestion).toHaveBeenCalledWith(9, 1, 1);
         expect(await screen.findByText('1/3 răspunse')).toBeInTheDocument();
         expect(
-            screen.getByText('Răspuns salvat. Îl poți schimba până la predare.'),
+            await screen.findByText('Răspuns salvat. Îl poți schimba până la predare.'),
         ).toBeInTheDocument();
         // No verdict and no explanation while the paper runs.
         expect(screen.queryByText('Explicație')).not.toBeInTheDocument();

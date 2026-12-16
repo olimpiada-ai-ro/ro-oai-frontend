@@ -52,6 +52,31 @@ describe('solve statistics (task T-09)', () => {
         expect(screen.getByText('Încă prea puține rezolvări cronometrate')).toBeInTheDocument();
     });
 
+    it.each([
+        ['ro', '12.345', '1.234'],
+        ['en', '12,345', '1,234'],
+        ['uk', '12\u00a0345', '1\u00a0234'],
+        ['ka', '12\u00a0345', '1234'],
+    ])(
+        'writes its numbers in the language of the page, not of the browser: %s',
+        (locale, attempted, solved) => {
+            render(
+                <NextIntlClientProvider locale={locale} messages={roMessages}>
+                    <ProblemStatsPanel
+                        stats={{
+                            attemptedCount: 12345,
+                            solvedCount: 1234,
+                            typicalSolveMinutes: null,
+                        }}
+                    />
+                </NextIntlClientProvider>,
+            );
+            const asWritten = { normalizer: (text: string) => text };
+            expect(screen.getByText(attempted, asWritten)).toBeInTheDocument();
+            expect(screen.getByText(solved, asWritten)).toBeInTheDocument();
+        },
+    );
+
     it('shows the student status only once they submitted', () => {
         const { container } = inRomanian(<ProblemStatusBadge status="UNATTEMPTED" />);
         expect(container).toBeEmptyDOMElement();

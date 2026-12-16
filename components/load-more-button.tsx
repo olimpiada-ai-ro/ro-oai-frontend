@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Loader2 } from 'lucide-react';
+import { OwnDirection } from '@/components/own-direction';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
@@ -79,7 +80,9 @@ export function LoadMoreButton({
             {/* Error State with Retry */}
             {hasError && (
                 <div className="text-center py-2 w-full" role="alert" aria-live="assertive">
-                    <p className="text-sm text-destructive mb-2">{error}</p>
+                    <p className="text-sm text-destructive mb-2">
+                        <OwnDirection>{error}</OwnDirection>
+                    </p>
                     {onRetry && (
                         <Button
                             variant="outline"

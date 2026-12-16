@@ -2,7 +2,10 @@ import { ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
 import { localizePath, progressPercent, type PathModuleSummary } from '@/lib/onia-path';
+import { textDirection } from '@/lib/text-direction';
+import type { Locale } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 /** One module on the Path page: its weeks, summary and the student's progress (T-10). */
@@ -17,6 +20,7 @@ export async function PathModuleCard({
 }) {
     const t = await getTranslations('path');
     const { title, summary } = localizePath(module, locale);
+    const page = getLocaleDirection(locale as Locale);
     const percent = progressPercent(module.progress);
     const done = module.status === 'DONE';
 
@@ -62,11 +66,17 @@ export async function PathModuleCard({
                             </span>
                         )}
                     </div>
-                    <h3 className="mt-1 text-pretty text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)]">
+                    <h3
+                        dir={textDirection(title, page)}
+                        className="mt-1 text-pretty text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)]"
+                    >
                         {title}
                     </h3>
                     {summary && (
-                        <p className="mt-2 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink-muted)]">
+                        <p
+                            dir={textDirection(summary, page)}
+                            className="mt-2 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink-muted)]"
+                        >
                             {summary}
                         </p>
                     )}

@@ -3,6 +3,8 @@ import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/routing';
 import { formatRomanianDateTime, type ClassAssignment } from '@/lib/classes';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 
 type Status = 'DONE_ON_TIME' | 'DONE_LATE' | 'IN_PROGRESS' | 'NOT_STARTED' | 'OVERDUE';
@@ -40,6 +42,7 @@ export async function ClassAssignmentsStudent({
     locale: Locale;
 }) {
     const t = await getTranslations('classes.assignments');
+    const page = getLocaleDirection(locale);
     const now = Date.now();
 
     if (assignments.length === 0) {
@@ -59,7 +62,10 @@ export async function ClassAssignmentsStudent({
                     >
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                             <div className="min-w-0">
-                                <h3 className="text-base font-bold text-[var(--platform-ink)]">
+                                <h3
+                                    dir={textDirection(title, page)}
+                                    className="text-base font-bold text-[var(--platform-ink)]"
+                                >
                                     {title}
                                 </h3>
                                 <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--platform-ink-muted-strong)]">
@@ -81,7 +87,10 @@ export async function ClassAssignmentsStudent({
                             </span>
                         </div>
                         {assignment.note && (
-                            <p className="mt-3 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink)]">
+                            <p
+                                dir={textDirection(assignment.note, page)}
+                                className="mt-3 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink)]"
+                            >
                                 {assignment.note}
                             </p>
                         )}
@@ -117,7 +126,7 @@ export async function ClassAssignmentsStudent({
                                 className="inline-flex min-h-11 items-center justify-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-violet)] px-5 text-sm font-bold text-white shadow-[3px_3px_0_var(--platform-line)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2 dark:text-[var(--platform-on-accent)]"
                             >
                                 {t('openSet')}
-                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                             </Link>
                         </div>
                     </li>

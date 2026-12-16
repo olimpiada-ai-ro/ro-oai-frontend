@@ -5,22 +5,15 @@
  * Requirements: 3.4, 8.5
  */
 
+import { render, screen } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
 import { describe, it, expect } from 'vitest';
 
+import { CountryFlag } from '@/components/country-flag';
+
 describe('Country Accessibility Tests', () => {
+    // What a flag is read as has its tests in country-flag.test.tsx.
     describe('CountryFlag Component - ARIA Labels', () => {
-        it('should generate proper ARIA label with country name', () => {
-            const countryName = 'Romania';
-            const ariaLabel = `${countryName} flag`;
-            expect(ariaLabel).toBe('Romania flag');
-        });
-
-        it('should generate proper ARIA label with country code fallback', () => {
-            const countryCode = 'RO';
-            const ariaLabel = `${countryCode} flag`;
-            expect(ariaLabel).toBe('RO flag');
-        });
-
         it('should support role="img" for screen readers', () => {
             const role = 'img';
             expect(role).toBe('img');
@@ -29,15 +22,6 @@ describe('Country Accessibility Tests', () => {
         it('should support aria-hidden="true" for flag emoji', () => {
             const ariaHidden = 'true';
             expect(ariaHidden).toBe('true');
-        });
-
-        it('should handle all size variants with accessibility', () => {
-            const sizes: Array<'sm' | 'md' | 'lg'> = ['sm', 'md', 'lg'];
-            sizes.forEach((size) => {
-                const ariaLabel = `Romania flag`;
-                expect(ariaLabel).toBeTruthy();
-                expect(ariaLabel).toContain('flag');
-            });
         });
 
         it('should return null for invalid country codes (no accessibility issues)', () => {
@@ -251,18 +235,13 @@ describe('Country Accessibility Tests', () => {
             { code: 'FR', name: 'France' },
         ];
 
-        it.each(countryCodes)('should generate proper ARIA label for $name', ({ code, name }) => {
-            const ariaLabel = `${name} flag`;
-            expect(ariaLabel).toBe(`${name} flag`);
-            expect(ariaLabel).toContain('flag');
-        });
-
-        it('should handle all country codes consistently', () => {
-            countryCodes.forEach(({ code, name }) => {
-                const ariaLabel = `${name} flag`;
-                expect(ariaLabel).toBeTruthy();
-                expect(ariaLabel.length).toBeGreaterThan(0);
-            });
+        it.each(countryCodes)('reads the flag of $name as the country', ({ code, name }) => {
+            render(
+                <NextIntlClientProvider locale="en" messages={{}}>
+                    <CountryFlag countryCode={code} countryName={name} />
+                </NextIntlClientProvider>,
+            );
+            expect(screen.getByRole('img', { name })).toBeTruthy();
         });
     });
 

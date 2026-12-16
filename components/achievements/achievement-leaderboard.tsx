@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import { fetchAchievementLeaderboard } from '@/lib/api';
 import type { AchievementLeaderboardEntry } from '@/lib/types';
 import { LevelBadge } from '@/components/level/level-badge';
+import { OwnDirection } from '@/components/own-direction';
 import type { LevelTier } from '@/lib/level/types';
 import { PlatformEmptyState, PlatformSectionHeading } from '@/components/platform-page-shell';
 import { UserIdentityPresentation } from '@/components/user-identity-presentation';
@@ -91,7 +92,7 @@ export function AchievementLeaderboard({
                 className={className}
                 icon={Trophy}
                 title={t('errorLoading')}
-                description={error}
+                description={<OwnDirection>{error}</OwnDirection>}
             />
         );
     }
@@ -202,11 +203,11 @@ function LeaderboardRow({
     const getRankIcon = (rank: number) => {
         switch (rank) {
             case 1:
-                return <Medal className="h-5 w-5 text-yellow-500" />;
+                return <Medal className="h-5 w-5 text-yellow-700 dark:text-yellow-500" />;
             case 2:
-                return <Medal className="h-5 w-5 text-gray-400" />;
+                return <Medal className="h-5 w-5 text-gray-500 dark:text-gray-400" />;
             case 3:
-                return <Medal className="h-5 w-5 text-amber-600" />;
+                return <Medal className="h-5 w-5 text-orange-700 dark:text-amber-600" />;
             default:
                 return (
                     <span className="w-5 text-center font-mono text-muted-foreground">
@@ -281,7 +282,7 @@ function LeaderboardRow({
                         sortBy === 'xp' && 'font-semibold text-[var(--platform-violet)]',
                     )}
                 >
-                    <span>{format.number(entry.totalXp)} XP</span>
+                    <span dir="ltr">{format.number(entry.totalXp)} XP</span>
                 </div>
             </div>
         </>

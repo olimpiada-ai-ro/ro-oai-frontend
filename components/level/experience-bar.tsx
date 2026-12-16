@@ -135,7 +135,9 @@ export function ExperienceBar({
                     </>
                 )}
                 {isMaxLevel && (
-                    <div className="text-yellow-500 font-medium">{t('maxLevelAchieved')} 🎉</div>
+                    <div className="text-yellow-800 dark:text-yellow-500 font-medium">
+                        {t('maxLevelAchieved')} 🎉
+                    </div>
                 )}
             </div>
         </div>
@@ -247,7 +249,7 @@ export function ExperienceBar({
                     </div>
                     <div className="w-full sm:w-auto text-right">
                         {isMaxLevel ? (
-                            <span className="font-medium text-yellow-500">
+                            <span className="font-medium text-yellow-800 dark:text-yellow-500">
                                 {t('totalXpMaxLevel', { xp: formattedTotalXp })}
                             </span>
                         ) : (

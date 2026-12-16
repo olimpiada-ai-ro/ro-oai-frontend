@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useEffect, useState } from 'react';
 import { ArrowRight, PartyPopper } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -9,6 +10,7 @@ import { useSubmissionNotifications } from '@/components/submission-notification
 import { Link } from '@/i18n/routing';
 import { fetchNextProblem, isSolvingScore, type NextProblem } from '@/lib/problem-guidance';
 import { getProblemContent } from '@/lib/problem-translations';
+import { isolated } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 
 /**
@@ -25,6 +27,7 @@ export function NextProblemCard({
     initiallySolved: boolean;
 }) {
     const t = useTranslations('problemGuidance.next');
+    const page = useDirection();
     const tDifficulty = useTranslations('difficulty');
     const locale = useLocale() as Locale;
     const { notifications } = useSubmissionNotifications();
@@ -57,7 +60,7 @@ export function NextProblemCard({
         next.reason === 'SAME_TAG_HARDER'
             ? t('reasonSameTagHarder')
             : next.reason === 'PATH'
-              ? t('reasonPath', { module: moduleTitle ?? '' })
+              ? t('reasonPath', { module: isolated(moduleTitle ?? '', page) })
               : t('reasonRecommended');
 
     return (
@@ -74,7 +77,7 @@ export function NextProblemCard({
                     id="next-problem-heading"
                     className="mt-2 text-pretty text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)]"
                 >
-                    {t('title', { title: content.title })}
+                    {t('title', { title: isolated(content.title, page) })}
                 </h2>
                 <p className="mt-1 text-sm text-[var(--platform-ink-muted-strong)]">
                     {reason}{' '}

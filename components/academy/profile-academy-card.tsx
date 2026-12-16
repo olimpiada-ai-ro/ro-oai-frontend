@@ -4,6 +4,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { AcademyProgressView } from '@/lib/academy-progress';
 import { formatRomanianDate } from '@/lib/classes';
 import { ACADEMY_SITE_URL } from '@/lib/sister-sites';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import type { Locale } from '@/lib/types';
+import { textDirection } from '@/lib/text-direction';
 
 /**
  * Academia AI progress on the student's own profile (task T-22). Only they see it, and
@@ -90,6 +93,10 @@ export function ProfileAcademyCard({ progress }: { progress: AcademyProgressView
                                         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                                             <a
                                                 href={course.url}
+                                                dir={textDirection(
+                                                    course.title,
+                                                    getLocaleDirection(locale as Locale),
+                                                )}
                                                 className="text-sm font-semibold text-[var(--platform-ink)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]"
                                             >
                                                 {course.title}
@@ -132,7 +139,7 @@ export function ProfileAcademyCard({ progress }: { progress: AcademyProgressView
                     className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--platform-violet-strong)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                 >
                     {started ? t('continue') : t('start')}
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 rtl:-rotate-90" aria-hidden="true" />
                 </a>
             </div>
         </section>

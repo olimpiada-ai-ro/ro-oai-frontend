@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "өңделетін Markdown мәтіні"
+        },
+        "toolbar": {
+            "undo": "Әрекетті болдырмау ({shortcut})",
+            "redo": "Әрекетті қайталау ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Блок түрі",
+                "selectBlockTypeTooltip": "Блок түрін таңдау"
+            },
+            "blockTypes": {
+                "paragraph": "Абзац",
+                "quote": "Дәйексөз",
+                "heading": "{level}-тақырып"
+            },
+            "bold": "Қалың",
+            "removeBold": "Қалың пішімді алып тастау",
+            "italic": "Көлбеу",
+            "removeItalic": "Көлбеу пішімді алып тастау",
+            "underline": "Асты сызылған",
+            "removeUnderline": "Астын сызуды алып тастау",
+            "strikethrough": "Сызылған",
+            "removeStrikethrough": "Сызылған пішімді алып тастау",
+            "inlineCode": "Мәтін ішіндегі код",
+            "removeInlineCode": "Код пішімін алып тастау",
+            "toggleGroup": "Түймелер тобы",
+            "bulletedList": "Таңбаланған тізім",
+            "numberedList": "Нөмірленген тізім",
+            "checkList": "Тексеру тізімі",
+            "richText": "Визуалды редактор",
+            "source": "Markdown",
+            "image": "Сурет кірістіру",
+            "link": "Сілтеме кірістіру",
+            "table": "Кесте кірістіру",
+            "codeBlock": "Код блогын кірістіру",
+            "thematicBreak": "Бөлгіш сызық кірістіру"
+        },
+        "codeBlock": {
+            "language": "Код блогының тілі",
+            "selectLanguage": "Код блогының тілін таңдау",
+            "inlineLanguage": "Тіл"
+        },
+        "codeblock": {
+            "delete": "Код блогын жою",
+            "continueAfter": "Код блогынан кейін жалғастыру",
+            "continueAfterHint": "Код блогынан кейін абзац жасайды. Ctrl немесе Command + Enter пернелерін де басуға болады."
+        },
+        "createLink": {
+            "url": "Веб-мекенжай (URL)",
+            "urlPlaceholder": "Веб-мекенжайды таңдаңыз немесе қойыңыз",
+            "text": "Сілтеме мәтіні",
+            "textTooltip": "Мекенжайдың орнына көрінетін мәтін",
+            "title": "Сілтеме атауы",
+            "titleTooltip": "Меңзерді сілтемеге апарғанда шығатын атау",
+            "saveTooltip": "Сілтемені сақтау",
+            "cancelTooltip": "Өзгерісті болдырмау"
+        },
+        "linkPreview": {
+            "open": "{url} мекенжайын жаңа қойындыда ашу",
+            "edit": "Сілтемені өңдеу",
+            "copyToClipboard": "Сілтемені көшіру",
+            "copied": "Көшірілді!",
+            "remove": "Сілтемені алып тастау"
+        },
+        "imageEditor": {
+            "deleteImage": "Суретті алып тастау",
+            "editImage": "Суретті өңдеу"
+        },
+        "uploadImage": {
+            "dialogTitle": "Сурет жүктеу",
+            "description": "Көлемі 1 МБ-тан аспайтын PNG немесе JPEG файлын таңдаңыз.",
+            "uploadInstructions": "Құрылғыңыздан PNG немесе JPEG суретін жүктеңіз",
+            "alt": "Балама мәтін",
+            "title": "Атауы (міндетті емес)",
+            "fileRequired": "Жалғастырмас бұрын суретті таңдаңыз.",
+            "uploadError": "Суретті жүктеу мүмкін болмады.",
+            "uploading": "Жүктелуде...",
+            "add": "Суретті қосу"
+        },
+        "table": {
+            "deleteTable": "Кестені жою",
+            "columnMenu": "Баған мәзірі",
+            "textAlignment": "Мәтінді туралау",
+            "alignLeft": "Сол жаққа туралау",
+            "alignCenter": "Ортаға туралау",
+            "alignRight": "Оң жаққа туралау",
+            "insertColumnLeft": "Сол жағына баған кірістіру",
+            "insertColumnRight": "Оң жағына баған кірістіру",
+            "deleteColumn": "Осы бағанды жою",
+            "rowMenu": "Жол мәзірі",
+            "insertRowAbove": "Жоғарысына жол кірістіру",
+            "insertRowBelow": "Төменіне жол кірістіру",
+            "deleteRow": "Осы жолды жою",
+            "addColumn": "Баған қосу",
+            "addRow": "Жол қосу"
+        },
+        "dialogControls": {
+            "save": "Сақтау",
+            "cancel": "Болдырмау"
+        },
+        "code": {
+            "area": "Код",
+            "find": "Іздеу",
+            "replaceWith": "Алмастыратын мәтін",
+            "next": "келесі",
+            "previous": "алдыңғы",
+            "all": "барлығы",
+            "matchCase": "регистрді ескеру",
+            "regexp": "regex",
+            "byWord": "тұтас сөздер",
+            "replace": "алмастыру",
+            "replaceAll": "барлығын алмастыру",
+            "close": "жабу",
+            "currentMatch": "ағымдағы сәйкестік",
+            "onLine": "жол:",
+            "replacedMatch": "{line}-жолдағы сәйкестік алмастырылды",
+            "replacedMatches": "алмастырылған сәйкестіктер: {count}",
+            "goToLine": "Жолға өту",
+            "go": "OK",
+            "foldLine": "Жолды жию",
+            "unfoldLine": "Жолды жаю",
+            "foldedCode": "жиылған код",
+            "unfold": "жаю",
+            "foldedLines": "Жиылған жолдар, біріншісі",
+            "unfoldedLines": "Жайылған жолдар, біріншісі",
+            "to": "соңғысы",
+            "selectionDeleted": "Таңдалған мәтін жойылды",
+            "completions": "Ұсыныстар",
+            "controlCharacter": "Басқару таңбасы",
+            "diagnostics": "Мәселелер",
+            "noDiagnostics": "Мәселе жоқ"
+        }
+    },
     "header": {
         "openMenu": "Мәзірді ашу",
         "closeMenu": "Мәзірді жабу",
@@ -998,7 +1132,7 @@
             "enabledSince": "{date} бастап қосулы",
             "resend": "Сілтемені қайта жіберу",
             "resent": "Жаңа растау сілтемесін жібердік.",
-            "tooSoon": "Басқа хат жібермес бұрын бір минут күтіңіз.",
+            "tooSoon": "Минутына бір хат, ал 24 сағат ішінде ең көбі 10 хат жібере аласыз. Кейінірек қайталап көріңіз.",
             "saveError": "Электрондық пошта көрінуін сақтау мүмкін болмады. Қайталап көріңіз."
         },
         "consentGeneralAnouncements": "Жалпы хабарландырулар",

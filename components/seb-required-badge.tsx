@@ -55,7 +55,7 @@ export function SebRequiredBadge({
             `}
             aria-label={t('badge.ariaLabel')}
         >
-            <ShieldAlert className={`${iconSize} mr-1`} aria-hidden="true" />
+            <ShieldAlert className={`${iconSize} me-1`} aria-hidden="true" />
             {t('badge.label')}
         </Badge>
     );

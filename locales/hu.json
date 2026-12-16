@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "szerkeszthető Markdown-szöveg"
+        },
+        "toolbar": {
+            "undo": "Visszavonás ({shortcut})",
+            "redo": "Újra ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Blokktípus",
+                "selectBlockTypeTooltip": "Blokktípus kiválasztása"
+            },
+            "blockTypes": {
+                "paragraph": "Bekezdés",
+                "quote": "Idézet",
+                "heading": "Címsor {level}"
+            },
+            "bold": "Félkövér",
+            "removeBold": "Félkövér kikapcsolása",
+            "italic": "Dőlt",
+            "removeItalic": "Dőlt kikapcsolása",
+            "underline": "Aláhúzott",
+            "removeUnderline": "Aláhúzás kikapcsolása",
+            "strikethrough": "Áthúzott",
+            "removeStrikethrough": "Áthúzás kikapcsolása",
+            "inlineCode": "Kód a szövegben",
+            "removeInlineCode": "Kódformázás kikapcsolása",
+            "toggleGroup": "Gombcsoport",
+            "bulletedList": "Felsorolás",
+            "numberedList": "Számozott lista",
+            "checkList": "Ellenőrzőlista",
+            "richText": "Vizuális szerkesztő",
+            "source": "Markdown",
+            "image": "Kép beszúrása",
+            "link": "Link beszúrása",
+            "table": "Táblázat beszúrása",
+            "codeBlock": "Kódblokk beszúrása",
+            "thematicBreak": "Elválasztó vonal beszúrása"
+        },
+        "codeBlock": {
+            "language": "A kódblokk nyelve",
+            "selectLanguage": "A kódblokk nyelvének kiválasztása",
+            "inlineLanguage": "Nyelv"
+        },
+        "codeblock": {
+            "delete": "Kódblokk törlése",
+            "continueAfter": "Folytatás a kódblokk után",
+            "continueAfterHint": "Új bekezdést hoz létre a kódblokk után. A Ctrl + Enter vagy a Command + Enter billentyűkombinációt is használhatja."
+        },
+        "createLink": {
+            "url": "Webcím (URL)",
+            "urlPlaceholder": "Válasszon ki vagy illesszen be egy webcímet",
+            "text": "Megjelenő szöveg",
+            "textTooltip": "A szöveg, amely a cím helyett látszik",
+            "title": "Buborékszöveg",
+            "titleTooltip": "Ez a szöveg jelenik meg, ha az egérmutató a link fölött van",
+            "saveTooltip": "Link mentése",
+            "cancelTooltip": "Mégse, a módosítás elvetése"
+        },
+        "linkPreview": {
+            "open": "{url} megnyitása új lapon",
+            "edit": "Link szerkesztése",
+            "copyToClipboard": "Link másolása",
+            "copied": "Másolva!",
+            "remove": "Link eltávolítása"
+        },
+        "imageEditor": {
+            "deleteImage": "Kép eltávolítása",
+            "editImage": "Kép szerkesztése"
+        },
+        "uploadImage": {
+            "dialogTitle": "Kép feltöltése",
+            "description": "Válasszon egy legfeljebb 1 MB-os PNG- vagy JPEG-fájlt.",
+            "uploadInstructions": "PNG- vagy JPEG-kép feltöltése az eszközéről",
+            "alt": "Helyettesítő szöveg",
+            "title": "Cím (nem kötelező)",
+            "fileRequired": "A folytatás előtt válasszon egy képet.",
+            "uploadError": "A képet nem sikerült feltölteni.",
+            "uploading": "Feltöltés...",
+            "add": "Kép hozzáadása"
+        },
+        "table": {
+            "deleteTable": "Táblázat törlése",
+            "columnMenu": "Oszlop menüje",
+            "textAlignment": "Szöveg igazítása",
+            "alignLeft": "Balra igazítás",
+            "alignCenter": "Középre igazítás",
+            "alignRight": "Jobbra igazítás",
+            "insertColumnLeft": "Oszlop beszúrása balra",
+            "insertColumnRight": "Oszlop beszúrása jobbra",
+            "deleteColumn": "Ennek az oszlopnak a törlése",
+            "rowMenu": "Sor menüje",
+            "insertRowAbove": "Sor beszúrása fölé",
+            "insertRowBelow": "Sor beszúrása alá",
+            "deleteRow": "Ennek a sornak a törlése",
+            "addColumn": "Oszlop hozzáadása",
+            "addRow": "Sor hozzáadása"
+        },
+        "dialogControls": {
+            "save": "Mentés",
+            "cancel": "Mégse"
+        },
+        "code": {
+            "area": "Kód",
+            "find": "Keresés",
+            "replaceWith": "Csere erre",
+            "next": "következő",
+            "previous": "előző",
+            "all": "összes",
+            "matchCase": "kis- és nagybetűk megkülönböztetése",
+            "regexp": "regex",
+            "byWord": "teljes szavak",
+            "replace": "csere",
+            "replaceAll": "összes cseréje",
+            "close": "bezárás",
+            "currentMatch": "aktuális találat",
+            "onLine": "sor:",
+            "replacedMatch": "találat lecserélve, sor: {line}",
+            "replacedMatches": "lecserélt találatok: {count}",
+            "goToLine": "Ugrás a sorra",
+            "go": "OK",
+            "foldLine": "Sor összecsukása",
+            "unfoldLine": "Sor kibontása",
+            "foldedCode": "összecsukott kód",
+            "unfold": "kibontás",
+            "foldedLines": "Összecsukott sorok, ettől:",
+            "unfoldedLines": "Kibontott sorok, ettől:",
+            "to": "eddig:",
+            "selectionDeleted": "A kijelölt szöveg törölve",
+            "completions": "Javaslatok",
+            "controlCharacter": "Vezérlőkarakter",
+            "diagnostics": "Problémák",
+            "noDiagnostics": "Nincs probléma"
+        }
+    },
     "header": {
         "openMenu": "Menü megnyitása",
         "closeMenu": "Menü bezárása",
@@ -998,7 +1132,7 @@
             "enabledSince": "{date} óta bekapcsolva",
             "resend": "Link újraküldése",
             "resent": "Új megerősítő linket küldtünk.",
-            "tooSoon": "Várjon egy percet, mielőtt újabb e-mailt küld.",
+            "tooSoon": "Percenként egy, 24 óra alatt pedig legfeljebb 10 e-mailt küldhet. Próbálja újra később.",
             "saveError": "Nem sikerült menteni az e-mail láthatóságát. Próbálja újra."
         },
         "consentGeneralAnouncements": "Általános bejelentések",

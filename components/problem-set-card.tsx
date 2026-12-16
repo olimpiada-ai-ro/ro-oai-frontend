@@ -2,12 +2,15 @@ import { ArrowRight, Layers } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
 import {
     localizeProblemSet,
     solvedPercent,
     type ProblemSetProgress,
     type ProblemSetSummary,
 } from '@/lib/problem-sets';
+import { textDirection } from '@/lib/text-direction';
+import type { Locale } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 type ProblemSetProgressBarProps = {
@@ -76,6 +79,7 @@ export async function ProblemSetCard({
 }: ProblemSetCardProps) {
     const t = await getTranslations('problemSets');
     const { title, description } = localizeProblemSet(set, locale);
+    const page = getLocaleDirection(locale as Locale);
 
     return (
         <Link
@@ -90,6 +94,7 @@ export async function ProblemSetCard({
                 {t('problemCount', { count: set.progress.total })}
             </span>
             <span
+                dir={textDirection(title, page)}
                 className={cn(
                     'text-pretty font-semibold leading-snug tracking-[-0.02em] group-hover:text-[var(--platform-violet)]',
                     compact ? 'text-base' : 'text-xl',
@@ -99,6 +104,7 @@ export async function ProblemSetCard({
             </span>
             {description && (
                 <span
+                    dir={textDirection(description, page)}
                     className={cn(
                         'text-pretty text-sm leading-6 text-[var(--platform-ink-muted)]',
                         compact && 'line-clamp-2',

@@ -97,7 +97,7 @@ export function ProblemsSection({
                                     strokeWidth="2"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    className="mr-2"
+                                    className="me-2 rtl:rotate-180"
                                 >
                                     <polyline points="15 18 9 12 15 6"></polyline>
                                 </svg>
@@ -115,7 +115,7 @@ export function ProblemsSection({
                                     strokeWidth="2"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    className="mr-2"
+                                    className="me-2 rtl:rotate-180"
                                 >
                                     <polyline points="15 18 9 12 15 6"></polyline>
                                 </svg>
@@ -141,7 +141,7 @@ export function ProblemsSection({
                                     strokeWidth="2"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    className="ml-2"
+                                    className="ms-2 rtl:rotate-180"
                                 >
                                     <polyline points="9 18 15 12 9 6"></polyline>
                                 </svg>
@@ -159,7 +159,7 @@ export function ProblemsSection({
                                     strokeWidth="2"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    className="ml-2"
+                                    className="ms-2 rtl:rotate-180"
                                 >
                                     <polyline points="9 18 15 12 9 6"></polyline>
                                 </svg>

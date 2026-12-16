@@ -15,6 +15,7 @@ import {
     Users,
 } from 'lucide-react';
 
+import { OwnDirection } from '@/components/own-direction';
 import {
     PlatformEmptyState,
     PlatformPageHeader,
@@ -138,7 +139,7 @@ export function CountyDetailView({ countyId, countryCode = 'RO' }: CountyDetailV
                     className="mt-8"
                     icon={AlertTriangle}
                     title={t('counties.loadError')}
-                    description={loadError}
+                    description={loadError && <OwnDirection>{loadError}</OwnDirection>}
                     action={
                         <div className="flex flex-wrap justify-center gap-3">
                             <Button

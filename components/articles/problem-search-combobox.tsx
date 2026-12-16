@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useEffect, useMemo, useState } from 'react';
 import { BadgeCheck, Check, ChevronsUpDown, RefreshCw, SearchX } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -20,6 +21,7 @@ import {
 } from '@/lib/articles';
 import { formatProblemAuthorList } from '@/lib/problem-authors';
 import { InlineProblemAuthors } from '@/components/inline-problem-authors';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 
 type SelectedProblem = (ArticleProblemReference & { isCurrentUserAuthor?: boolean }) | null;
@@ -34,6 +36,7 @@ export function ProblemSearchCombobox({
     disabled?: boolean;
 }) {
     const t = useTranslations('writing.fields.problem');
+    const page = useDirection();
     const locale = useLocale();
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
@@ -114,7 +117,10 @@ export function ProblemSearchCombobox({
                     #{problem.id}
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 font-semibold leading-5 text-[var(--platform-ink)]">
+                    <span
+                        dir={textDirection(problem.title, page)}
+                        className="line-clamp-2 font-semibold leading-5 text-[var(--platform-ink)]"
+                    >
                         {problem.title}
                     </span>
                     {authorNames ? (
@@ -160,6 +166,7 @@ export function ProblemSearchCombobox({
                 >
                     <span className="min-w-0 flex-1">
                         <span
+                            dir={selected ? textDirection(selected.title, page) : undefined}
                             className={cn(
                                 'block truncate font-semibold',
                                 !selected && 'font-normal text-[var(--platform-ink-muted)]',
@@ -174,7 +181,7 @@ export function ProblemSearchCombobox({
                             </span>
                         ) : null}
                     </span>
-                    <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-55" aria-hidden="true" />
+                    <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-75" aria-hidden="true" />
                 </button>
             </PopoverTrigger>
             <PopoverContent

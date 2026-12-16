@@ -2,7 +2,9 @@ import { ArrowRight, Sprout } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
 import { getProblemContent } from '@/lib/problem-translations';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale, Problem } from '@/lib/types';
 
 type ProblemStarterRowProps = {
@@ -52,6 +54,7 @@ export async function ProblemStarterRow({ problems, locale }: ProblemStarterRowP
             <ul className="mt-5 grid gap-3 md:grid-cols-3">
                 {problems.map((problem) => {
                     const content = getProblemContent(problem, locale);
+                    const page = getLocaleDirection(locale);
 
                     return (
                         <li key={problem.id}>
@@ -62,10 +65,16 @@ export async function ProblemStarterRow({ problems, locale }: ProblemStarterRowP
                                 <span className="inline-flex w-fit items-center rounded-md bg-[var(--platform-citron)] px-2 py-0.5 text-xs font-bold text-[var(--platform-on-accent)]">
                                     {tDifficulty('easy')}
                                 </span>
-                                <span className="line-clamp-2 font-semibold leading-snug group-hover:text-[var(--platform-violet)]">
+                                <span
+                                    dir={textDirection(content.title, page)}
+                                    className="line-clamp-2 font-semibold leading-snug group-hover:text-[var(--platform-violet)]"
+                                >
                                     {content.title}
                                 </span>
-                                <span className="line-clamp-2 text-sm leading-6 text-[var(--platform-ink-muted)]">
+                                <span
+                                    dir={textDirection(content.shortDescription, page)}
+                                    className="line-clamp-2 text-sm leading-6 text-[var(--platform-ink-muted)]"
+                                >
                                     {content.shortDescription}
                                 </span>
                             </Link>

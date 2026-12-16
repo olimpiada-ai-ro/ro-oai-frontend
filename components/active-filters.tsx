@@ -2,12 +2,14 @@
 
 import * as React from 'react';
 import { X } from 'lucide-react';
+import { useDirection } from '@radix-ui/react-direction';
 import { useTranslations } from 'next-intl';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { Difficulty, ProblemFilters } from '@/hooks/use-problem-filters';
+import { textDirection } from '@/lib/text-direction';
 import type { Category, CompetitionFilterOption, ProblemFilterType } from '@/lib/types';
 
 /**
@@ -63,6 +65,7 @@ export function ActiveFilters({
     isLoading = false,
 }: ActiveFiltersProps) {
     const t = useTranslations();
+    const page = useDirection();
     const containerRef = React.useRef<HTMLDivElement>(null);
 
     // Check if there are any active filters
@@ -140,7 +143,7 @@ export function ActiveFilters({
                 <Badge
                     variant="secondary"
                     className={cn(
-                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pr-2 shadow-none hover:bg-[var(--platform-paper-strong)]',
+                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pe-2 shadow-none hover:bg-[var(--platform-paper-strong)]',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     )}
                     onClick={() => onRemoveFilter('search')}
@@ -149,12 +152,17 @@ export function ActiveFilters({
                     tabIndex={0}
                     aria-label={`${t('filters.removeFilter')}: ${t('filters.search')} "${filters.search}"`}
                 >
-                    <span className="text-muted-foreground mr-1" aria-hidden="true">
+                    <span className="text-muted-foreground me-1" aria-hidden="true">
                         {t('filters.search')}:
                     </span>
-                    <span className="max-w-[150px] truncate">{filters.search}</span>
                     <span
-                        className="ml-1 inline-flex items-center justify-center p-1 hover:bg-[var(--platform-line)]"
+                        dir={textDirection(filters.search, page)}
+                        className="max-w-[150px] truncate"
+                    >
+                        {filters.search}
+                    </span>
+                    <span
+                        className="ms-1 inline-flex items-center justify-center p-1 hover:bg-[var(--platform-line)]"
                         aria-hidden="true"
                     >
                         <X className="h-3 w-3" />
@@ -168,7 +176,7 @@ export function ActiveFilters({
                     key={`difficulty-${difficulty}`}
                     variant="outline"
                     className={cn(
-                        'min-h-11 cursor-pointer gap-1 rounded-none pr-2 shadow-none',
+                        'min-h-11 cursor-pointer gap-1 rounded-none pe-2 shadow-none',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                         getDifficultyColorClass(difficulty),
                     )}
@@ -180,7 +188,7 @@ export function ActiveFilters({
                 >
                     {t(`difficulty.${difficulty.toLowerCase()}`)}
                     <span
-                        className="ml-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
+                        className="ms-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
                         aria-hidden="true"
                     >
                         <X className="h-3 w-3" />
@@ -194,7 +202,7 @@ export function ActiveFilters({
                     key={`category-${categoryId}`}
                     variant="secondary"
                     className={cn(
-                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pr-2 shadow-none hover:bg-[var(--platform-paper-strong)]',
+                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pe-2 shadow-none hover:bg-[var(--platform-paper-strong)]',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     )}
                     onClick={() => onRemoveFilter('category', categoryId)}
@@ -203,9 +211,14 @@ export function ActiveFilters({
                     tabIndex={0}
                     aria-label={`${t('filters.removeFilter')}: ${getCategoryName(categoryId)}`}
                 >
-                    <span className="max-w-[150px] truncate">{getCategoryName(categoryId)}</span>
                     <span
-                        className="ml-1 inline-flex items-center justify-center p-1 hover:bg-[var(--platform-line)]"
+                        dir={textDirection(getCategoryName(categoryId), page)}
+                        className="max-w-[150px] truncate"
+                    >
+                        {getCategoryName(categoryId)}
+                    </span>
+                    <span
+                        className="ms-1 inline-flex items-center justify-center p-1 hover:bg-[var(--platform-line)]"
                         aria-hidden="true"
                     >
                         <X className="h-3 w-3" />
@@ -219,7 +232,7 @@ export function ActiveFilters({
                     key={`competition-${competitionId}`}
                     variant="secondary"
                     className={cn(
-                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pr-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
+                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pe-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     )}
                     onClick={() => onRemoveFilter('competition', competitionId)}
@@ -228,11 +241,14 @@ export function ActiveFilters({
                     tabIndex={0}
                     aria-label={`${t('filters.removeFilter')}: ${getCompetitionName(competitionId)}`}
                 >
-                    <span className="max-w-[150px] truncate">
+                    <span
+                        dir={textDirection(getCompetitionName(competitionId), page)}
+                        className="max-w-[150px] truncate"
+                    >
                         {getCompetitionName(competitionId)}
                     </span>
                     <span
-                        className="ml-1 inline-flex items-center justify-center rounded p-0.5 hover:bg-muted"
+                        className="ms-1 inline-flex items-center justify-center rounded p-0.5 hover:bg-muted"
                         aria-hidden="true"
                     >
                         <X className="h-3 w-3" />
@@ -246,7 +262,7 @@ export function ActiveFilters({
                     key={`source-${source}`}
                     variant="secondary"
                     className={cn(
-                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pr-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
+                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pe-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     )}
                     onClick={() => onRemoveFilter('source', source)}
@@ -257,7 +273,7 @@ export function ActiveFilters({
                 >
                     {t(`filters.sourceOptions.${source}`)}
                     <span
-                        className="ml-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
+                        className="ms-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
                         aria-hidden="true"
                     >
                         <X className="h-3 w-3" />
@@ -271,7 +287,7 @@ export function ActiveFilters({
                     key={`tag-${tag}`}
                     variant="secondary"
                     className={cn(
-                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pr-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
+                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pe-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     )}
                     onClick={() => onRemoveFilter('tag', tag)}
@@ -282,7 +298,7 @@ export function ActiveFilters({
                 >
                     {t(`skillTags.tags.${tag}`)}
                     <span
-                        className="ml-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
+                        className="ms-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
                         aria-hidden="true"
                     >
                         <X className="h-3 w-3" />
@@ -295,7 +311,7 @@ export function ActiveFilters({
                 <Badge
                     variant="secondary"
                     className={cn(
-                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pr-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
+                        'min-h-11 cursor-pointer gap-1 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] pe-2 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper-strong)]',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     )}
                     onClick={() => onRemoveFilter('status')}
@@ -306,7 +322,7 @@ export function ActiveFilters({
                 >
                     {t(`filters.statusOptions.${filters.status}`)}
                     <span
-                        className="ml-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
+                        className="ms-1 inline-flex items-center justify-center p-1 hover:bg-black/10 dark:hover:bg-white/10"
                         aria-hidden="true"
                     >
                         <X className="h-3 w-3" />
@@ -324,7 +340,7 @@ export function ActiveFilters({
                     className="min-h-11 rounded-none px-3 text-xs text-[var(--platform-ink-muted)] hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-ink)] focus-visible:ring-2 focus-visible:ring-[var(--platform-violet)] focus-visible:ring-offset-2"
                     aria-label={t('filters.clearAllAriaLabel')}
                 >
-                    <X className="h-3 w-3 mr-1" aria-hidden="true" />
+                    <X className="h-3 w-3 me-1" aria-hidden="true" />
                     {t('filters.clearAll')}
                 </Button>
             )}

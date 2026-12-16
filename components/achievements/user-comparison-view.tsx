@@ -1,6 +1,8 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { InlineUserName } from '@/components/inline-user-name';
+import { OwnDirection } from '@/components/own-direction';
 import * as React from 'react';
 import { Users, Search, Award, ArrowRight, Check, X } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,6 +17,7 @@ import { fetchUserAchievements, fetchAchievementLeaderboard } from '@/lib/api';
 import type { Achievement, UserAchievement, AchievementLeaderboardEntry } from '@/lib/types';
 import { useFormatter, useTranslations } from 'next-intl';
 import { PlatformEmptyState } from '@/components/platform-page-shell';
+import { isolated } from '@/lib/text-direction';
 
 const comparisonSurface =
     'rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] shadow-none';
@@ -46,6 +49,7 @@ export function UserComparisonView({
     className,
 }: UserComparisonViewProps) {
     const t = useTranslations('achievements');
+    const page = useDirection();
     const format = useFormatter();
     const [searchQuery, setSearchQuery] = React.useState('');
     const [searchResults, setSearchResults] = React.useState<AchievementLeaderboardEntry[]>([]);
@@ -224,15 +228,17 @@ export function UserComparisonView({
                                     />
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate font-medium text-[var(--platform-ink)]">
-                                            <InlineUserName
-                                                name={user.username}
-                                                identityPresentation={user.identityPresentation}
-                                            />
+                                            <bdi>
+                                                <InlineUserName
+                                                    name={user.username}
+                                                    identityPresentation={user.identityPresentation}
+                                                />
+                                            </bdi>
                                         </p>
                                         <p className="text-xs text-[var(--platform-ink-muted)]">
                                             {format.number(user.totalAchievements)}{' '}
                                             {t('title').toLowerCase()} •{' '}
-                                            {format.number(user.totalXp)} XP
+                                            <bdi>{format.number(user.totalXp)} XP</bdi>
                                         </p>
                                     </div>
                                     <ArrowRight className="h-4 w-4 text-[var(--platform-violet)] rtl:rotate-180" />
@@ -252,17 +258,21 @@ export function UserComparisonView({
                                 loading="lazy"
                             />
                             <div className="min-w-0 flex-1">
-                                <p className="truncate font-medium text-[var(--platform-ink)]">
+                                <p className="truncate font-medium text-[var(--platform-ink)] rtl:whitespace-normal">
                                     {t('comparingWith')}{' '}
-                                    <InlineUserName
-                                        name={compareUserInfo.username}
-                                        identityPresentation={compareUserInfo.identityPresentation}
-                                    />
+                                    <bdi>
+                                        <InlineUserName
+                                            name={compareUserInfo.username}
+                                            identityPresentation={
+                                                compareUserInfo.identityPresentation
+                                            }
+                                        />
+                                    </bdi>
                                 </p>
                                 <p className="text-sm text-[var(--platform-ink-muted)]">
                                     {format.number(compareUserInfo.totalAchievements)}{' '}
                                     {t('title').toLowerCase()} •{' '}
-                                    {format.number(compareUserInfo.totalXp)} XP
+                                    <bdi>{format.number(compareUserInfo.totalXp)} XP</bdi>
                                 </p>
                             </div>
                             <Button
@@ -287,7 +297,9 @@ export function UserComparisonView({
                     ) : error ? (
                         <Card className={cn(comparisonSurface, 'border-destructive')}>
                             <CardContent className="pt-6">
-                                <p className="text-destructive">{error}</p>
+                                <p className="text-destructive">
+                                    <OwnDirection>{error}</OwnDirection>
+                                </p>
                             </CardContent>
                         </Card>
                     ) : (
@@ -296,13 +308,13 @@ export function UserComparisonView({
                             <div className="grid grid-cols-1 gap-0 border-y border-[var(--platform-line-strong)] sm:grid-cols-3">
                                 <Card className="rounded-none border-0 border-b border-[var(--platform-line)] bg-emerald-50 shadow-none dark:bg-emerald-950/20 sm:border-b-0 sm:border-e">
                                     <CardContent className="pt-4 pb-4 text-center">
-                                        <Check className="mx-auto mb-2 h-6 w-6 text-green-600 dark:text-green-400" />
+                                        <Check className="mx-auto mb-2 h-6 w-6 text-green-700 dark:text-green-400" />
                                         <p className="text-2xl font-bold text-green-700 dark:text-green-300">
                                             {format.number(
                                                 comparisonData.uniqueToCurrentUser.length,
                                             )}
                                         </p>
-                                        <p className="text-sm text-green-600 dark:text-green-400">
+                                        <p className="text-sm text-green-700 dark:text-green-400">
                                             {t('youHaveTheyDont')}
                                         </p>
                                     </CardContent>
@@ -320,13 +332,13 @@ export function UserComparisonView({
                                 </Card>
                                 <Card className="rounded-none border-0 bg-orange-50 shadow-none dark:bg-orange-950/20">
                                     <CardContent className="pt-4 pb-4 text-center">
-                                        <X className="mx-auto mb-2 h-6 w-6 text-orange-600 dark:text-orange-400" />
+                                        <X className="mx-auto mb-2 h-6 w-6 text-orange-700 dark:text-orange-400" />
                                         <p className="text-2xl font-bold text-orange-700 dark:text-orange-300">
                                             {format.number(
                                                 comparisonData.uniqueToCompareUser.length,
                                             )}
                                         </p>
-                                        <p className="text-sm text-orange-600 dark:text-orange-400">
+                                        <p className="text-sm text-orange-700 dark:text-orange-400">
                                             {t('theyHaveYouDont')}
                                         </p>
                                     </CardContent>
@@ -350,7 +362,9 @@ export function UserComparisonView({
                                                     compareUserInfo?.identityPresentation
                                                 }
                                                 formatName={(username) =>
-                                                    t('achievementsYouHave', { username })
+                                                    t('achievementsYouHave', {
+                                                        username: isolated(username, page),
+                                                    })
                                                 }
                                             />
                                         </CardDescription>
@@ -392,7 +406,7 @@ export function UserComparisonView({
                                         <CardTitle className="text-lg flex items-center gap-2">
                                             <Badge
                                                 variant="outline"
-                                                className="border-orange-400 text-orange-600"
+                                                className="border-orange-400 text-orange-700 dark:text-orange-400"
                                             >
                                                 <Award className="me-1 h-3 w-3" />
                                                 {t('achievementsToEarn')}
@@ -405,7 +419,9 @@ export function UserComparisonView({
                                                     compareUserInfo?.identityPresentation
                                                 }
                                                 formatName={(username) =>
-                                                    t('achievementsTheyHave', { username })
+                                                    t('achievementsTheyHave', {
+                                                        username: isolated(username, page),
+                                                    })
                                                 }
                                             />
                                         </CardDescription>

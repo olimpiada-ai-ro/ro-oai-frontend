@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "текст Markdown для редагування"
+        },
+        "toolbar": {
+            "undo": "Скасувати дію ({shortcut})",
+            "redo": "Повторити дію ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Тип блоку",
+                "selectBlockTypeTooltip": "Вибрати тип блоку"
+            },
+            "blockTypes": {
+                "paragraph": "Абзац",
+                "quote": "Цитата",
+                "heading": "Заголовок {level}"
+            },
+            "bold": "Жирний",
+            "removeBold": "Прибрати жирний шрифт",
+            "italic": "Курсив",
+            "removeItalic": "Прибрати курсив",
+            "underline": "Підкреслений",
+            "removeUnderline": "Прибрати підкреслення",
+            "strikethrough": "Закреслений",
+            "removeStrikethrough": "Прибрати закреслення",
+            "inlineCode": "Код у тексті",
+            "removeInlineCode": "Прибрати формат коду",
+            "toggleGroup": "Група кнопок",
+            "bulletedList": "Маркований список",
+            "numberedList": "Нумерований список",
+            "checkList": "Контрольний список",
+            "richText": "Візуальний редактор",
+            "source": "Markdown",
+            "image": "Вставити зображення",
+            "link": "Вставити посилання",
+            "table": "Вставити таблицю",
+            "codeBlock": "Вставити блок коду",
+            "thematicBreak": "Вставити роздільник"
+        },
+        "codeBlock": {
+            "language": "Мова блоку коду",
+            "selectLanguage": "Вибрати мову блоку коду",
+            "inlineLanguage": "Мова"
+        },
+        "codeblock": {
+            "delete": "Видалити блок коду",
+            "continueAfter": "Продовжити після блоку коду",
+            "continueAfterHint": "Створює абзац після блоку коду. Можна також натиснути Ctrl або Command + Enter."
+        },
+        "createLink": {
+            "url": "Вебадреса (URL)",
+            "urlPlaceholder": "Виберіть або вставте вебадресу",
+            "text": "Текст посилання",
+            "textTooltip": "Текст, який показується замість адреси",
+            "title": "Назва посилання",
+            "titleTooltip": "Назва, яка з’являється, коли навести вказівник на посилання",
+            "saveTooltip": "Зберегти посилання",
+            "cancelTooltip": "Скасувати зміну"
+        },
+        "linkPreview": {
+            "open": "Відкрити {url} у новій вкладці",
+            "edit": "Редагувати посилання",
+            "copyToClipboard": "Копіювати посилання",
+            "copied": "Скопійовано!",
+            "remove": "Прибрати посилання"
+        },
+        "imageEditor": {
+            "deleteImage": "Прибрати зображення",
+            "editImage": "Редагувати зображення"
+        },
+        "uploadImage": {
+            "dialogTitle": "Завантажити зображення",
+            "description": "Виберіть файл PNG або JPEG розміром до 1 МБ.",
+            "uploadInstructions": "Завантажте зображення PNG або JPEG зі свого пристрою",
+            "alt": "Альтернативний текст",
+            "title": "Назва (необов’язково)",
+            "fileRequired": "Виберіть зображення, перш ніж продовжити.",
+            "uploadError": "Не вдалося завантажити зображення.",
+            "uploading": "Завантаження...",
+            "add": "Додати зображення"
+        },
+        "table": {
+            "deleteTable": "Видалити таблицю",
+            "columnMenu": "Меню стовпця",
+            "textAlignment": "Вирівнювання тексту",
+            "alignLeft": "За лівим краєм",
+            "alignCenter": "По центру",
+            "alignRight": "За правим краєм",
+            "insertColumnLeft": "Вставити стовпець ліворуч",
+            "insertColumnRight": "Вставити стовпець праворуч",
+            "deleteColumn": "Видалити цей стовпець",
+            "rowMenu": "Меню рядка",
+            "insertRowAbove": "Вставити рядок вище",
+            "insertRowBelow": "Вставити рядок нижче",
+            "deleteRow": "Видалити цей рядок",
+            "addColumn": "Додати стовпець",
+            "addRow": "Додати рядок"
+        },
+        "dialogControls": {
+            "save": "Зберегти",
+            "cancel": "Скасувати"
+        },
+        "code": {
+            "area": "Код",
+            "find": "Знайти",
+            "replaceWith": "Замінити на",
+            "next": "наступний",
+            "previous": "попередній",
+            "all": "усі",
+            "matchCase": "враховувати регістр",
+            "regexp": "regex",
+            "byWord": "цілі слова",
+            "replace": "замінити",
+            "replaceAll": "замінити всі",
+            "close": "закрити",
+            "currentMatch": "поточний збіг",
+            "onLine": "у рядку",
+            "replacedMatch": "збіг у рядку {line} замінено",
+            "replacedMatches": "замінено збігів: {count}",
+            "goToLine": "Перейти до рядка",
+            "go": "OK",
+            "foldLine": "Згорнути рядок",
+            "unfoldLine": "Розгорнути рядок",
+            "foldedCode": "згорнутий код",
+            "unfold": "розгорнути",
+            "foldedLines": "Згорнуто рядки з",
+            "unfoldedLines": "Розгорнуто рядки з",
+            "to": "по",
+            "selectionDeleted": "Виділений текст видалено",
+            "completions": "Підказки",
+            "controlCharacter": "Керівний символ",
+            "diagnostics": "Проблеми",
+            "noDiagnostics": "Проблем немає"
+        }
+    },
     "header": {
         "openMenu": "Відкрити меню",
         "closeMenu": "Закрити меню",
@@ -998,7 +1132,7 @@
             "enabledSince": "Увімкнено з {date}",
             "resend": "Надіслати посилання ще раз",
             "resent": "Ми надіслали нове посилання для підтвердження.",
-            "tooSoon": "Зачекайте хвилину, перш ніж надсилати ще один лист.",
+            "tooSoon": "Можна надсилати один лист на хвилину й не більше 10 за 24 години. Спробуйте пізніше.",
             "saveError": "Не вдалося зберегти видимість пошти. Спробуйте ще раз."
         },
         "consentGeneralAnouncements": "Загальні оголошення",

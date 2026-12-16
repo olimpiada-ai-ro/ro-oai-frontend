@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "Markdown tekst koji se može uređivati"
+        },
+        "toolbar": {
+            "undo": "Poništi ({shortcut})",
+            "redo": "Ponovi ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Vrsta bloka",
+                "selectBlockTypeTooltip": "Odaberi vrstu bloka"
+            },
+            "blockTypes": {
+                "paragraph": "Odlomak",
+                "quote": "Citat",
+                "heading": "Naslov {level}"
+            },
+            "bold": "Podebljano",
+            "removeBold": "Ukloni podebljanje",
+            "italic": "Kurziv",
+            "removeItalic": "Ukloni kurziv",
+            "underline": "Podcrtano",
+            "removeUnderline": "Ukloni podcrtavanje",
+            "strikethrough": "Precrtano",
+            "removeStrikethrough": "Ukloni precrtavanje",
+            "inlineCode": "Kod u tekstu",
+            "removeInlineCode": "Ukloni oblikovanje koda",
+            "toggleGroup": "Skupina gumba",
+            "bulletedList": "Popis s grafičkim oznakama",
+            "numberedList": "Numerirani popis",
+            "checkList": "Kontrolni popis",
+            "richText": "Vizualni uređivač",
+            "source": "Markdown",
+            "image": "Umetni sliku",
+            "link": "Umetni poveznicu",
+            "table": "Umetni tablicu",
+            "codeBlock": "Umetni blok koda",
+            "thematicBreak": "Umetni razdjelnu crtu"
+        },
+        "codeBlock": {
+            "language": "Jezik bloka koda",
+            "selectLanguage": "Odaberi jezik bloka koda",
+            "inlineLanguage": "Jezik"
+        },
+        "codeblock": {
+            "delete": "Obriši blok koda",
+            "continueAfter": "Nastavi nakon bloka koda",
+            "continueAfterHint": "Stvara odlomak nakon bloka koda. Možete pritisnuti i Ctrl ili Command + Enter."
+        },
+        "createLink": {
+            "url": "Web adresa (URL)",
+            "urlPlaceholder": "Odaberite ili zalijepite web adresu",
+            "text": "Tekst poveznice",
+            "textTooltip": "Tekst koji se prikazuje umjesto adrese",
+            "title": "Naslov poveznice",
+            "titleTooltip": "Naslov koji se prikaže kad pokazivač zadržite na poveznici",
+            "saveTooltip": "Spremi poveznicu",
+            "cancelTooltip": "Odustani od promjene"
+        },
+        "linkPreview": {
+            "open": "Otvori {url} u novoj kartici",
+            "edit": "Uredi poveznicu",
+            "copyToClipboard": "Kopiraj poveznicu",
+            "copied": "Kopirano!",
+            "remove": "Ukloni poveznicu"
+        },
+        "imageEditor": {
+            "deleteImage": "Ukloni sliku",
+            "editImage": "Uredi sliku"
+        },
+        "uploadImage": {
+            "dialogTitle": "Prenesi sliku",
+            "description": "Odaberite PNG ili JPEG datoteku veličine do 1 MB.",
+            "uploadInstructions": "Prenesite PNG ili JPEG sliku sa svojeg uređaja",
+            "alt": "Zamjenski tekst",
+            "title": "Naslov (nije obavezno)",
+            "fileRequired": "Prije nastavka odaberite sliku.",
+            "uploadError": "Sliku nije bilo moguće prenijeti.",
+            "uploading": "Prijenos...",
+            "add": "Dodaj sliku"
+        },
+        "table": {
+            "deleteTable": "Obriši tablicu",
+            "columnMenu": "Izbornik stupca",
+            "textAlignment": "Poravnanje teksta",
+            "alignLeft": "Poravnaj lijevo",
+            "alignCenter": "Poravnaj po sredini",
+            "alignRight": "Poravnaj desno",
+            "insertColumnLeft": "Umetni stupac lijevo",
+            "insertColumnRight": "Umetni stupac desno",
+            "deleteColumn": "Obriši ovaj stupac",
+            "rowMenu": "Izbornik retka",
+            "insertRowAbove": "Umetni redak iznad",
+            "insertRowBelow": "Umetni redak ispod",
+            "deleteRow": "Obriši ovaj redak",
+            "addColumn": "Dodaj stupac",
+            "addRow": "Dodaj redak"
+        },
+        "dialogControls": {
+            "save": "Spremi",
+            "cancel": "Odustani"
+        },
+        "code": {
+            "area": "Kod",
+            "find": "Pronađi",
+            "replaceWith": "Zamijeni s",
+            "next": "sljedeće",
+            "previous": "prethodno",
+            "all": "sve",
+            "matchCase": "razlikuj velika i mala slova",
+            "regexp": "regex",
+            "byWord": "cijele riječi",
+            "replace": "zamijeni",
+            "replaceAll": "zamijeni sve",
+            "close": "zatvori",
+            "currentMatch": "trenutačni rezultat",
+            "onLine": "u retku",
+            "replacedMatch": "zamijenjen je rezultat u retku {line}",
+            "replacedMatches": "zamijenjeni rezultati: {count}",
+            "goToLine": "Idi na redak",
+            "go": "U redu",
+            "foldLine": "Sažmi redak",
+            "unfoldLine": "Proširi redak",
+            "foldedCode": "sažeti kod",
+            "unfold": "proširi",
+            "foldedLines": "Sažeti redci od",
+            "unfoldedLines": "Prošireni redci od",
+            "to": "do",
+            "selectionDeleted": "Odabrani tekst je obrisan",
+            "completions": "Prijedlozi",
+            "controlCharacter": "Kontrolni znak",
+            "diagnostics": "Problemi",
+            "noDiagnostics": "Nema problema"
+        }
+    },
     "header": {
         "openMenu": "Otvori izbornik",
         "closeMenu": "Zatvori izbornik",
@@ -998,7 +1132,7 @@
             "enabledSince": "Uključeno od {date}",
             "resend": "Ponovno pošalji poveznicu",
             "resent": "Poslali smo novu poveznicu za potvrdu.",
-            "tooSoon": "Pričekajte minutu prije slanja nove poruke.",
+            "tooSoon": "Možete poslati jednu poruku e-pošte u minuti i najviše 10 u 24 sata. Pokušajte ponovno kasnije.",
             "saveError": "Vidljivost e-pošte nije bilo moguće spremiti. Pokušajte ponovno."
         },
         "consentGeneralAnouncements": "Opće obavijesti",

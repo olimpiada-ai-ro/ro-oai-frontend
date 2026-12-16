@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSession } from 'next-auth/react';
@@ -28,6 +29,7 @@ import {
 import { platformSans } from '@/lib/platform-fonts';
 import type { MembershipRequest } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { isolated } from '@/lib/text-direction';
 
 type MembershipAction = 'join' | 'leave' | null;
 
@@ -65,6 +67,7 @@ export function InstitutionMembership({
     children,
 }: InstitutionMembershipProps) {
     const t = useTranslations();
+    const page = useDirection();
     const router = useRouter();
     const { toast } = useToast();
     const { data: session } = useSession();
@@ -237,7 +240,7 @@ export function InstitutionMembership({
                         </AlertDialogTitle>
                         <AlertDialogDescription className="text-[oklch(0.46_0.044_282)] dark:text-[oklch(0.73_0.034_290)]">
                             {t('institutions.requestDialog.description', {
-                                institution: institutionName,
+                                institution: isolated(institutionName, page),
                             })}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
@@ -272,7 +275,7 @@ export function InstitutionMembership({
                         </AlertDialogTitle>
                         <AlertDialogDescription className="text-[oklch(0.46_0.044_282)] dark:text-[oklch(0.73_0.034_290)]">
                             {t('institutions.leaveInstitutionConfirmDescription', {
-                                name: institutionName,
+                                name: isolated(institutionName, page),
                             })}
                         </AlertDialogDescription>
                     </AlertDialogHeader>

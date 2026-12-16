@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "bewerkbare Markdown-tekst"
+        },
+        "toolbar": {
+            "undo": "Ongedaan maken ({shortcut})",
+            "redo": "Opnieuw uitvoeren ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Bloktype",
+                "selectBlockTypeTooltip": "Bloktype kiezen"
+            },
+            "blockTypes": {
+                "paragraph": "Alinea",
+                "quote": "Citaat",
+                "heading": "Kop {level}"
+            },
+            "bold": "Vet",
+            "removeBold": "Vette opmaak verwijderen",
+            "italic": "Cursief",
+            "removeItalic": "Cursieve opmaak verwijderen",
+            "underline": "Onderstreept",
+            "removeUnderline": "Onderstreping verwijderen",
+            "strikethrough": "Doorgehaald",
+            "removeStrikethrough": "Doorhaling verwijderen",
+            "inlineCode": "Code in de tekst",
+            "removeInlineCode": "Code-opmaak verwijderen",
+            "toggleGroup": "Knoppengroep",
+            "bulletedList": "Lijst met opsommingstekens",
+            "numberedList": "Genummerde lijst",
+            "checkList": "Checklist",
+            "richText": "Visuele editor",
+            "source": "Markdown",
+            "image": "Afbeelding invoegen",
+            "link": "Link invoegen",
+            "table": "Tabel invoegen",
+            "codeBlock": "Codeblok invoegen",
+            "thematicBreak": "Scheidingslijn invoegen"
+        },
+        "codeBlock": {
+            "language": "Taal van het codeblok",
+            "selectLanguage": "Taal van het codeblok kiezen",
+            "inlineLanguage": "Taal"
+        },
+        "codeblock": {
+            "delete": "Codeblok verwijderen",
+            "continueAfter": "Verder na het codeblok",
+            "continueAfterHint": "Maakt een alinea na het codeblok. Je kunt ook op Ctrl of Command + Enter drukken."
+        },
+        "createLink": {
+            "url": "Webadres (URL)",
+            "urlPlaceholder": "Kies of plak een webadres",
+            "text": "Linktekst",
+            "textTooltip": "De tekst die als link wordt weergegeven",
+            "title": "Titel van de link",
+            "titleTooltip": "Titel die verschijnt als je de link aanwijst",
+            "saveTooltip": "Link opslaan",
+            "cancelTooltip": "Wijziging annuleren"
+        },
+        "linkPreview": {
+            "open": "{url} openen in een nieuw tabblad",
+            "edit": "Link bewerken",
+            "copyToClipboard": "Link kopiëren",
+            "copied": "Gekopieerd!",
+            "remove": "Link verwijderen"
+        },
+        "imageEditor": {
+            "deleteImage": "Afbeelding verwijderen",
+            "editImage": "Afbeelding bewerken"
+        },
+        "uploadImage": {
+            "dialogTitle": "Afbeelding uploaden",
+            "description": "Kies een PNG- of JPEG-bestand van maximaal 1 MB.",
+            "uploadInstructions": "Upload een PNG- of JPEG-afbeelding vanaf je apparaat",
+            "alt": "Alternatieve tekst",
+            "title": "Titel (optioneel)",
+            "fileRequired": "Kies een afbeelding voordat je verdergaat.",
+            "uploadError": "De afbeelding kon niet worden geüpload.",
+            "uploading": "Uploaden...",
+            "add": "Afbeelding toevoegen"
+        },
+        "table": {
+            "deleteTable": "Tabel verwijderen",
+            "columnMenu": "Kolommenu",
+            "textAlignment": "Tekstuitlijning",
+            "alignLeft": "Links uitlijnen",
+            "alignCenter": "Centreren",
+            "alignRight": "Rechts uitlijnen",
+            "insertColumnLeft": "Kolom links invoegen",
+            "insertColumnRight": "Kolom rechts invoegen",
+            "deleteColumn": "Deze kolom verwijderen",
+            "rowMenu": "Rijmenu",
+            "insertRowAbove": "Rij erboven invoegen",
+            "insertRowBelow": "Rij eronder invoegen",
+            "deleteRow": "Deze rij verwijderen",
+            "addColumn": "Kolom toevoegen",
+            "addRow": "Rij toevoegen"
+        },
+        "dialogControls": {
+            "save": "Opslaan",
+            "cancel": "Annuleren"
+        },
+        "code": {
+            "area": "Code",
+            "find": "Zoeken",
+            "replaceWith": "Vervangen door",
+            "next": "volgende",
+            "previous": "vorige",
+            "all": "alle",
+            "matchCase": "hoofdlettergevoelig",
+            "regexp": "regex",
+            "byWord": "hele woorden",
+            "replace": "vervangen",
+            "replaceAll": "alles vervangen",
+            "close": "sluiten",
+            "currentMatch": "huidig resultaat",
+            "onLine": "op regel",
+            "replacedMatch": "resultaat op regel {line} is vervangen",
+            "replacedMatches": "vervangen resultaten: {count}",
+            "goToLine": "Ga naar regel",
+            "go": "OK",
+            "foldLine": "Regel inklappen",
+            "unfoldLine": "Regel uitklappen",
+            "foldedCode": "ingeklapte code",
+            "unfold": "uitklappen",
+            "foldedLines": "Ingeklapte regels",
+            "unfoldedLines": "Uitgeklapte regels",
+            "to": "tot en met",
+            "selectionDeleted": "Geselecteerde tekst verwijderd",
+            "completions": "Suggesties",
+            "controlCharacter": "Besturingsteken",
+            "diagnostics": "Problemen in de code",
+            "noDiagnostics": "Geen problemen in de code"
+        }
+    },
     "header": {
         "openMenu": "Menu openen",
         "closeMenu": "Menu sluiten",
@@ -998,7 +1132,7 @@
             "enabledSince": "Aan sinds {date}",
             "resend": "Link opnieuw versturen",
             "resent": "We hebben een nieuwe bevestigingslink gestuurd.",
-            "tooSoon": "Wacht een minuut voordat je nog een e-mail verstuurt.",
+            "tooSoon": "Je kunt één e-mail per minuut versturen en maximaal 10 in 24 uur. Probeer het later opnieuw.",
             "saveError": "Kon de zichtbaarheid van je e-mailadres niet opslaan. Probeer het opnieuw."
         },
         "consentGeneralAnouncements": "Algemene mededelingen",

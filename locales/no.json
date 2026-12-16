@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "redigerbar Markdown-tekst"
+        },
+        "toolbar": {
+            "undo": "Angre ({shortcut})",
+            "redo": "Gjør om ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Blokktype",
+                "selectBlockTypeTooltip": "Velg blokktype"
+            },
+            "blockTypes": {
+                "paragraph": "Avsnitt",
+                "quote": "Sitat",
+                "heading": "Overskrift {level}"
+            },
+            "bold": "Fet",
+            "removeBold": "Fjern fet skrift",
+            "italic": "Kursiv",
+            "removeItalic": "Fjern kursiv",
+            "underline": "Understreket",
+            "removeUnderline": "Fjern understreking",
+            "strikethrough": "Gjennomstreket",
+            "removeStrikethrough": "Fjern gjennomstreking",
+            "inlineCode": "Kode i teksten",
+            "removeInlineCode": "Fjern kodeformatering",
+            "toggleGroup": "Knappegruppe",
+            "bulletedList": "Punktliste",
+            "numberedList": "Nummerert liste",
+            "checkList": "Sjekkliste",
+            "richText": "Visuell redigering",
+            "source": "Markdown",
+            "image": "Sett inn bilde",
+            "link": "Sett inn lenke",
+            "table": "Sett inn tabell",
+            "codeBlock": "Sett inn kodeblokk",
+            "thematicBreak": "Sett inn skillelinje"
+        },
+        "codeBlock": {
+            "language": "Språk i kodeblokken",
+            "selectLanguage": "Velg språk i kodeblokken",
+            "inlineLanguage": "Språk"
+        },
+        "codeblock": {
+            "delete": "Slett kodeblokk",
+            "continueAfter": "Fortsett etter kodeblokken",
+            "continueAfterHint": "Lager et avsnitt etter kodeblokken. Du kan også trykke på Ctrl eller Command + Enter."
+        },
+        "createLink": {
+            "url": "Nettadresse (URL)",
+            "urlPlaceholder": "Velg eller lim inn en nettadresse",
+            "text": "Lenketekst",
+            "textTooltip": "Teksten som vises i lenken",
+            "title": "Tittel på lenken",
+            "titleTooltip": "Tittelen som vises når du holder musepekeren over lenken",
+            "saveTooltip": "Lagre lenke",
+            "cancelTooltip": "Avbryt endringen"
+        },
+        "linkPreview": {
+            "open": "Åpne {url} i en ny fane",
+            "edit": "Rediger lenke",
+            "copyToClipboard": "Kopier lenke",
+            "copied": "Kopiert!",
+            "remove": "Fjern lenke"
+        },
+        "imageEditor": {
+            "deleteImage": "Fjern bilde",
+            "editImage": "Rediger bilde"
+        },
+        "uploadImage": {
+            "dialogTitle": "Last opp et bilde",
+            "description": "Velg en PNG- eller JPEG-fil på maks. 1 MB.",
+            "uploadInstructions": "Last opp et PNG- eller JPEG-bilde fra enheten din",
+            "alt": "Alternativ tekst",
+            "title": "Tittel (valgfritt)",
+            "fileRequired": "Velg et bilde før du fortsetter.",
+            "uploadError": "Bildet kunne ikke lastes opp.",
+            "uploading": "Laster opp...",
+            "add": "Legg til bilde"
+        },
+        "table": {
+            "deleteTable": "Slett tabell",
+            "columnMenu": "Kolonnemeny",
+            "textAlignment": "Tekstjustering",
+            "alignLeft": "Venstrejuster",
+            "alignCenter": "Midtstill",
+            "alignRight": "Høyrejuster",
+            "insertColumnLeft": "Sett inn kolonne til venstre",
+            "insertColumnRight": "Sett inn kolonne til høyre",
+            "deleteColumn": "Slett denne kolonnen",
+            "rowMenu": "Radmeny",
+            "insertRowAbove": "Sett inn rad over",
+            "insertRowBelow": "Sett inn rad under",
+            "deleteRow": "Slett denne raden",
+            "addColumn": "Legg til kolonne",
+            "addRow": "Legg til rad"
+        },
+        "dialogControls": {
+            "save": "Lagre",
+            "cancel": "Avbryt"
+        },
+        "code": {
+            "area": "Kode",
+            "find": "Søk",
+            "replaceWith": "Erstatt med",
+            "next": "neste",
+            "previous": "forrige",
+            "all": "alle",
+            "matchCase": "skill mellom store/små bokstaver",
+            "regexp": "regex",
+            "byWord": "hele ord",
+            "replace": "erstatt",
+            "replaceAll": "erstatt alle",
+            "close": "lukk",
+            "currentMatch": "gjeldende treff",
+            "onLine": "på linje",
+            "replacedMatch": "treffet på linje {line} er erstattet",
+            "replacedMatches": "erstattede treff: {count}",
+            "goToLine": "Gå til linje",
+            "go": "OK",
+            "foldLine": "Fold sammen linjen",
+            "unfoldLine": "Fold ut linjen",
+            "foldedCode": "sammenfoldet kode",
+            "unfold": "fold ut",
+            "foldedLines": "Sammenfoldede linjer",
+            "unfoldedLines": "Utfoldede linjer",
+            "to": "til",
+            "selectionDeleted": "Merket tekst er slettet",
+            "completions": "Forslag",
+            "controlCharacter": "Kontrolltegn",
+            "diagnostics": "Problemer",
+            "noDiagnostics": "Ingen problemer"
+        }
+    },
     "header": {
         "openMenu": "Åpne meny",
         "closeMenu": "Lukk meny",
@@ -998,7 +1132,7 @@
             "enabledSince": "Slått på siden {date}",
             "resend": "Send lenken på nytt",
             "resent": "Vi har sendt en ny bekreftelseslenke.",
-            "tooSoon": "Vent et minutt før du sender en ny e-post.",
+            "tooSoon": "Du kan sende én e-post i minuttet og høyst 10 på 24 timer. Prøv igjen senere.",
             "saveError": "Kunne ikke lagre synligheten for e-post. Prøv igjen."
         },
         "consentGeneralAnouncements": "Generelle kunngjøringer",

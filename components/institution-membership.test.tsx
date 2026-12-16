@@ -117,8 +117,11 @@ describe('joining and leaving a school from its server-rendered page', () => {
 
         await waitFor(() => expect(mocks.refresh).toHaveBeenCalledTimes(1));
         expect(mocks.createMembershipRequest).toHaveBeenCalledWith(SCHOOL);
-        expect(screen.getByText('Already a Member')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Leave Institution' })).toBeInTheDocument();
+        expect(await screen.findByText('Already a Member')).toBeInTheDocument();
+        // Out of reach until the dialog has closed, too.
+        expect(
+            await screen.findByRole('button', { name: 'Leave Institution' }),
+        ).toBeInTheDocument();
         expect(mocks.trackProfile).toHaveBeenCalledWith('institution_membership', {
             actionType: 'join',
             institutionId: SCHOOL,

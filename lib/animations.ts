@@ -44,6 +44,9 @@ export const prefersReducedMotion = (): boolean => {
 
 /**
  * Get animation configuration respecting user's motion preferences
+ *
+ * Only for what the server already sends in sight. The server does not know the preference,
+ * and with `animate: false` nothing in the browser undoes a hidden style in its HTML.
  * @param animation - The animation configuration
  * @returns Animation config or disabled animation if user prefers reduced motion
  */

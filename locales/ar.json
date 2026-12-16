@@ -393,7 +393,7 @@
             "markdown": {
                 "label": "نص المقال",
                 "placeholder": "ابدأ بالفكرة الأساسية، ثم ابنِ الشرح خطوة بخطوة...",
-                "help": "اكتب في المحرر المرئي أو انتقل إلى Markdown لتتحكم بدقة. يدعم المحرر كتل الشيفرة والروابط والجداول والصور والقوائم وصيغ LaTeX."
+                "help": "اكتب في المحرر المرئي أو انتقل إلى Markdown لتتحكم بدقة. يدعم المحرر كتل الكود والروابط والجداول والصور والقوائم وصيغ LaTeX."
             }
         },
         "images": {
@@ -503,6 +503,140 @@
                 "accountMismatch": "هذه الدعوة مرتبطة بحساب آخر. سجّل الدخول بعنوان البريد الإلكتروني المدعو.",
                 "generic": "تعذّر قبول الدعوة. يُرجى المحاولة مجددًا."
             }
+        }
+    },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "نص Markdown قابل للتعديل"
+        },
+        "toolbar": {
+            "undo": "تراجع ({shortcut})",
+            "redo": "إعادة ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "نوع الكتلة",
+                "selectBlockTypeTooltip": "اختيار نوع الكتلة"
+            },
+            "blockTypes": {
+                "paragraph": "فقرة",
+                "quote": "اقتباس",
+                "heading": "عنوان {level}"
+            },
+            "bold": "عريض",
+            "removeBold": "إزالة الخط العريض",
+            "italic": "مائل",
+            "removeItalic": "إزالة الخط المائل",
+            "underline": "تحته خط",
+            "removeUnderline": "إزالة الخط السفلي",
+            "strikethrough": "يتوسطه خط",
+            "removeStrikethrough": "إزالة الشطب",
+            "inlineCode": "كود داخل النص",
+            "removeInlineCode": "إزالة تنسيق الكود",
+            "toggleGroup": "مجموعة أزرار",
+            "bulletedList": "قائمة نقطية",
+            "numberedList": "قائمة مرقّمة",
+            "checkList": "قائمة تحقّق",
+            "richText": "المحرر المرئي",
+            "source": "Markdown",
+            "image": "إدراج صورة",
+            "link": "إدراج رابط",
+            "table": "إدراج جدول",
+            "codeBlock": "إدراج كتلة كود",
+            "thematicBreak": "إدراج خط فاصل"
+        },
+        "codeBlock": {
+            "language": "لغة كتلة الكود",
+            "selectLanguage": "اختيار لغة كتلة الكود",
+            "inlineLanguage": "اللغة"
+        },
+        "codeblock": {
+            "delete": "حذف كتلة الكود",
+            "continueAfter": "المتابعة بعد كتلة الكود",
+            "continueAfterHint": "ينشئ فقرة بعد كتلة الكود. يمكنك أيضًا الضغط على Ctrl أو Command + Enter."
+        },
+        "createLink": {
+            "url": "عنوان الويب (URL)",
+            "urlPlaceholder": "اختر عنوان ويب أو الصقه",
+            "text": "نص الرابط",
+            "textTooltip": "النص الذي يظهر بدلًا من عنوان الويب",
+            "title": "تلميح الرابط",
+            "titleTooltip": "النص الذي يظهر عند تمرير المؤشر فوق الرابط",
+            "saveTooltip": "حفظ الرابط",
+            "cancelTooltip": "إلغاء التغيير"
+        },
+        "linkPreview": {
+            "open": "فتح {url} في علامة تبويب جديدة",
+            "edit": "تعديل الرابط",
+            "copyToClipboard": "نسخ الرابط",
+            "copied": "تم النسخ!",
+            "remove": "إزالة الرابط"
+        },
+        "imageEditor": {
+            "deleteImage": "إزالة الصورة",
+            "editImage": "تعديل الصورة"
+        },
+        "uploadImage": {
+            "dialogTitle": "رفع صورة",
+            "description": "اختر ملف PNG أو JPEG بحجم لا يتجاوز 1 ميجابايت.",
+            "uploadInstructions": "ارفع صورة PNG أو JPEG من جهازك",
+            "alt": "النص البديل",
+            "title": "العنوان (اختياري)",
+            "fileRequired": "اختر صورة قبل المتابعة.",
+            "uploadError": "تعذّر رفع الصورة.",
+            "uploading": "جارٍ الرفع...",
+            "add": "إضافة الصورة"
+        },
+        "table": {
+            "deleteTable": "حذف الجدول",
+            "columnMenu": "قائمة العمود",
+            "textAlignment": "محاذاة النص",
+            "alignLeft": "محاذاة إلى اليسار",
+            "alignCenter": "توسيط",
+            "alignRight": "محاذاة إلى اليمين",
+            "insertColumnLeft": "إدراج عمود إلى اليسار",
+            "insertColumnRight": "إدراج عمود إلى اليمين",
+            "deleteColumn": "حذف هذا العمود",
+            "rowMenu": "قائمة الصف",
+            "insertRowAbove": "إدراج صف أعلاه",
+            "insertRowBelow": "إدراج صف أدناه",
+            "deleteRow": "حذف هذا الصف",
+            "addColumn": "إضافة عمود",
+            "addRow": "إضافة صف"
+        },
+        "dialogControls": {
+            "save": "حفظ",
+            "cancel": "إلغاء"
+        },
+        "code": {
+            "area": "الكود",
+            "find": "بحث",
+            "replaceWith": "استبدال بـ",
+            "next": "التالي",
+            "previous": "السابق",
+            "all": "الكل",
+            "matchCase": "مطابقة حالة الأحرف",
+            "regexp": "regex",
+            "byWord": "كلمات كاملة",
+            "replace": "استبدال",
+            "replaceAll": "استبدال الكل",
+            "close": "إغلاق",
+            "currentMatch": "النتيجة الحالية",
+            "onLine": "في السطر",
+            "replacedMatch": "تم استبدال النتيجة في السطر {line}",
+            "replacedMatches": "النتائج المستبدلة: {count}",
+            "goToLine": "الانتقال إلى السطر",
+            "go": "موافق",
+            "foldLine": "طي السطر",
+            "unfoldLine": "توسيع السطر",
+            "foldedCode": "كود مطوي",
+            "unfold": "توسيع",
+            "foldedLines": "الأسطر المطوية من",
+            "unfoldedLines": "الأسطر الموسّعة من",
+            "to": "إلى",
+            "selectionDeleted": "تم حذف النص المحدد",
+            "completions": "الاقتراحات",
+            "controlCharacter": "محرف تحكم",
+            "diagnostics": "المشكلات",
+            "noDiagnostics": "لا توجد مشكلات"
         }
     },
     "header": {
@@ -998,7 +1132,7 @@
             "enabledSince": "مفعّل منذ {date}",
             "resend": "إعادة إرسال الرابط",
             "resent": "أرسلنا رابط تأكيد جديدًا.",
-            "tooSoon": "انتظر دقيقة قبل إرسال رسالة أخرى.",
+            "tooSoon": "يمكنك إرسال رسالة واحدة في الدقيقة و10 رسائل كحد أقصى خلال 24 ساعة. حاول مرة أخرى لاحقًا.",
             "saveError": "تعذّر حفظ إعداد ظهور بريدك الإلكتروني. حاول مرة أخرى."
         },
         "consentGeneralAnouncements": "إعلانات عامة",

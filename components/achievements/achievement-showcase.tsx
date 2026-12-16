@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import * as React from 'react';
 import { Edit2, Plus, Trophy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -7,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import type { AchievementRarity, UserAchievement } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { textDirection } from '@/lib/text-direction';
 import { getRarityStyles } from './achievement-card';
 import { AchievementIcon } from './achievement-icon';
 
@@ -105,6 +107,7 @@ function ShowcaseSlot({
     index: number;
 }) {
     const t = useTranslations('achievements');
+    const page = useDirection();
 
     if (!achievement) {
         return (
@@ -138,7 +141,10 @@ function ShowcaseSlot({
                 src={achievementDetails.iconUrl}
                 className="min-h-0 w-full max-w-20 flex-1 sm:max-h-20"
             />
-            <span className="hidden max-w-full shrink-0 text-[11px] font-semibold leading-tight text-[var(--platform-ink)] sm:line-clamp-2">
+            <span
+                dir={textDirection(achievementDetails.name, page)}
+                className="hidden max-w-full shrink-0 text-[11px] font-semibold leading-tight text-[var(--platform-ink)] sm:line-clamp-2"
+            >
                 {achievementDetails.name}
             </span>
         </div>

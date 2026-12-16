@@ -1,5 +1,7 @@
 import { fetchApi } from '@/lib/api';
+import { getLocaleString } from '@/lib/i18n-formatting';
 import type { IdentityPresentation } from '@/lib/identity-presentation';
+import type { Locale } from '@/lib/types';
 
 /** Teacher classes (task T-16). Mirrors `ClassroomDtos`. */
 
@@ -270,11 +272,16 @@ export function romanianDay(now: Date, daysAhead = 0): string {
     }).format(shifted);
 }
 
+/** Each language in its own format; English keeps its British day-month order here. */
+function formatOf(locale: string): string {
+    return locale === 'en' ? 'en-GB' : getLocaleString(locale as Locale);
+}
+
 /** A date and time in Romania, the same on the server and in the browser. */
 export function formatRomanianDateTime(value: string, locale: string): string {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'ro-RO', {
+    return new Intl.DateTimeFormat(formatOf(locale), {
         timeZone: ROMANIA,
         day: 'numeric',
         month: 'short',
@@ -287,7 +294,7 @@ export function formatRomanianDateTime(value: string, locale: string): string {
 export function formatRomanianDate(value: string, locale: string): string {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'ro-RO', {
+    return new Intl.DateTimeFormat(formatOf(locale), {
         timeZone: ROMANIA,
         day: 'numeric',
         month: 'short',
@@ -317,7 +324,5 @@ export function assignmentCompletion(
 
 /** Season points, with at most two decimals. */
 export function formatPoints(value: number, locale: string): string {
-    return new Intl.NumberFormat(locale === 'en' ? 'en-GB' : 'ro-RO', {
-        maximumFractionDigits: 2,
-    }).format(value);
+    return new Intl.NumberFormat(formatOf(locale), { maximumFractionDigits: 2 }).format(value);
 }

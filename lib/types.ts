@@ -481,7 +481,9 @@ export type NotificationType =
     /** A round's recap for a participant (task R-06); leads to the competition. */
     | 'COMPETITION_RECAP'
     /** An editorial to write after a round (task R-06); leads to the writing desk. */
-    | 'EDITORIAL_TASK';
+    | 'EDITORIAL_TASK'
+    /** The committee answered an appeal, or changed its answer; leads to the round. */
+    | 'APPEAL_REVIEWED';
 
 export type Notification = {
     id: number;

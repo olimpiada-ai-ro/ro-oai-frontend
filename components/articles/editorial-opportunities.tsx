@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useEffect, useState } from 'react';
 import {
     ArrowRight,
@@ -18,6 +19,7 @@ import {
     type EditorialOpportunityOverview,
     type EditorialOpportunityProblem,
 } from '@/lib/articles';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 
 const INITIAL_VISIBLE_PROBLEMS = 4;
@@ -286,6 +288,7 @@ function ProblemWithEditorial({
     locale: Locale;
 }) {
     const t = useTranslations('articles.editorialOpportunities');
+    const page = useDirection();
 
     return (
         <div className="p-4 sm:px-5">
@@ -298,7 +301,10 @@ function ProblemWithEditorial({
                             locale={editorial.language}
                             className="group inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-semibold text-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                         >
-                            <span className="truncate underline decoration-[var(--platform-line-strong)] underline-offset-4 group-hover:decoration-[var(--platform-coral)]">
+                            <span
+                                dir={textDirection(editorial.title, page)}
+                                className="truncate underline decoration-[var(--platform-line-strong)] underline-offset-4 group-hover:decoration-[var(--platform-coral)]"
+                            >
                                 {editorial.title}
                             </span>
                             {formatEditorialDate(editorial.publishedAt, locale) ? (
@@ -319,6 +325,7 @@ function ProblemWithEditorial({
 }
 
 function ProblemLink({ problem, label }: { problem: EditorialOpportunityProblem; label: string }) {
+    const page = useDirection();
     return (
         <Link
             href={`/problems/${problem.id}`}
@@ -328,7 +335,10 @@ function ProblemLink({ problem, label }: { problem: EditorialOpportunityProblem;
             <span className="font-mono text-xs font-bold tabular-nums text-[var(--platform-violet)]">
                 #{problem.id}
             </span>
-            <span className="line-clamp-2 font-bold leading-5 text-[var(--platform-ink)] underline decoration-transparent underline-offset-4 group-hover:decoration-[var(--platform-coral)]">
+            <span
+                dir={textDirection(problem.title, page)}
+                className="line-clamp-2 font-bold leading-5 text-[var(--platform-ink)] underline decoration-transparent underline-offset-4 group-hover:decoration-[var(--platform-coral)]"
+            >
                 {problem.title}
             </span>
         </Link>

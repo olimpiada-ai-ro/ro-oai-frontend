@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "Text Markdown editabil"
+        },
+        "toolbar": {
+            "undo": "Anulează ({shortcut})",
+            "redo": "Refă ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Tipul blocului",
+                "selectBlockTypeTooltip": "Alege tipul blocului"
+            },
+            "blockTypes": {
+                "paragraph": "Paragraf",
+                "quote": "Citat",
+                "heading": "Titlu {level}"
+            },
+            "bold": "Aldin",
+            "removeBold": "Elimină formatarea aldină",
+            "italic": "Cursiv",
+            "removeItalic": "Elimină formatarea cursivă",
+            "underline": "Subliniat",
+            "removeUnderline": "Elimină sublinierea",
+            "strikethrough": "Tăiat",
+            "removeStrikethrough": "Elimină tăierea",
+            "inlineCode": "Cod în text",
+            "removeInlineCode": "Elimină formatarea de cod",
+            "toggleGroup": "Grup de butoane",
+            "bulletedList": "Listă cu marcatori",
+            "numberedList": "Listă numerotată",
+            "checkList": "Listă de verificare",
+            "richText": "Editor vizual",
+            "source": "Markdown",
+            "image": "Adaugă imagine",
+            "link": "Adaugă link",
+            "table": "Adaugă tabel",
+            "codeBlock": "Adaugă bloc de cod",
+            "thematicBreak": "Adaugă separator"
+        },
+        "codeBlock": {
+            "language": "Limbajul blocului de cod",
+            "selectLanguage": "Alege limbajul blocului de cod",
+            "inlineLanguage": "Limbaj"
+        },
+        "codeblock": {
+            "delete": "Șterge blocul de cod",
+            "continueAfter": "Continuă după bloc",
+            "continueAfterHint": "Creează un paragraf după blocul de cod. Poți folosi și Ctrl sau Command + Enter."
+        },
+        "createLink": {
+            "url": "Adresa web (URL)",
+            "urlPlaceholder": "Alege sau lipește o adresă web",
+            "text": "Textul linkului",
+            "textTooltip": "Textul afișat în locul adresei",
+            "title": "Titlul linkului",
+            "titleTooltip": "Titlul care apare când ții cursorul pe link",
+            "saveTooltip": "Salvează linkul",
+            "cancelTooltip": "Anulează modificarea"
+        },
+        "linkPreview": {
+            "open": "Deschide {url} într-o filă nouă",
+            "edit": "Editează linkul",
+            "copyToClipboard": "Copiază linkul",
+            "copied": "Copiat!",
+            "remove": "Elimină linkul"
+        },
+        "imageEditor": {
+            "deleteImage": "Elimină imaginea",
+            "editImage": "Editează imaginea"
+        },
+        "uploadImage": {
+            "dialogTitle": "Adaugă o imagine",
+            "description": "Alege un fișier PNG sau JPEG de maximum 1 MB.",
+            "uploadInstructions": "Încarcă o imagine de pe dispozitiv",
+            "alt": "Text alternativ",
+            "title": "Titlu opțional",
+            "fileRequired": "Alege o imagine înainte de a continua.",
+            "uploadError": "Imaginea nu a putut fi încărcată.",
+            "uploading": "Se încarcă...",
+            "add": "Adaugă imaginea"
+        },
+        "table": {
+            "deleteTable": "Șterge tabelul",
+            "columnMenu": "Meniul coloanei",
+            "textAlignment": "Alinierea textului",
+            "alignLeft": "Aliniază la stânga",
+            "alignCenter": "Aliniază la centru",
+            "alignRight": "Aliniază la dreapta",
+            "insertColumnLeft": "Adaugă o coloană la stânga",
+            "insertColumnRight": "Adaugă o coloană la dreapta",
+            "deleteColumn": "Șterge această coloană",
+            "rowMenu": "Meniul rândului",
+            "insertRowAbove": "Adaugă un rând deasupra",
+            "insertRowBelow": "Adaugă un rând dedesubt",
+            "deleteRow": "Șterge acest rând",
+            "addColumn": "Adaugă o coloană",
+            "addRow": "Adaugă un rând"
+        },
+        "dialogControls": {
+            "save": "Salvează",
+            "cancel": "Anulează"
+        },
+        "code": {
+            "area": "Cod",
+            "find": "Caută",
+            "replaceWith": "Înlocuiește cu",
+            "next": "următoarea",
+            "previous": "precedenta",
+            "all": "toate",
+            "matchCase": "diferențiază majusculele",
+            "regexp": "regex",
+            "byWord": "cuvinte întregi",
+            "replace": "înlocuiește",
+            "replaceAll": "înlocuiește tot",
+            "close": "închide",
+            "currentMatch": "potrivirea curentă",
+            "onLine": "pe linia",
+            "replacedMatch": "potrivirea de pe linia {line} a fost înlocuită",
+            "replacedMatches": "potriviri înlocuite: {count}",
+            "goToLine": "Mergi la linia",
+            "go": "OK",
+            "foldLine": "Restrânge linia",
+            "unfoldLine": "Extinde linia",
+            "foldedCode": "cod restrâns",
+            "unfold": "extinde",
+            "foldedLines": "Linii restrânse: de la",
+            "unfoldedLines": "Linii extinse: de la",
+            "to": "până la",
+            "selectionDeleted": "Textul selectat a fost șters",
+            "completions": "Sugestii",
+            "controlCharacter": "Caracter de control",
+            "diagnostics": "Probleme în cod",
+            "noDiagnostics": "Nicio problemă în cod"
+        }
+    },
     "header": {
         "openMenu": "Deschide meniul",
         "closeMenu": "Închide meniul",
@@ -950,7 +1084,7 @@
             "enabledSince": "Activat din {date}",
             "resend": "Trimite din nou linkul",
             "resent": "Am trimis un nou link de confirmare.",
-            "tooSoon": "Așteaptă un minut înainte să trimiți alt email.",
+            "tooSoon": "Poți trimite un email pe minut și cel mult 10 în 24 de ore. Încearcă mai târziu.",
             "saveError": "Nu am putut salva vizibilitatea emailului. Încearcă din nou."
         },
         "consentGeneralAnouncements": "Anunțuri Generale",

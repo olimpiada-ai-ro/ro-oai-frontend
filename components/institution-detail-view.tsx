@@ -88,6 +88,7 @@ export async function InstitutionDetailView({
                 </Link>
                 <ChevronRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
                 <span
+                    dir="auto"
                     className="truncate font-medium text-[var(--platform-ink)]"
                     aria-current="page"
                 >
@@ -220,6 +221,7 @@ export async function InstitutionDetailView({
                                 </p>
                                 <a
                                     href={institution.website}
+                                    dir="ltr"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="mt-1 inline-flex min-h-11 max-w-full items-center break-all text-sm font-semibold text-[var(--platform-violet)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4"

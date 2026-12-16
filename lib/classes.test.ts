@@ -6,6 +6,7 @@ import {
     assignmentCompletion,
     forgetJoinToken,
     formatPoints,
+    formatRomanianDate,
     formatRomanianDateTime,
     readJoinToken,
     rememberJoinToken,
@@ -13,6 +14,7 @@ import {
     romanianDayEnd,
     studentName,
 } from '@/lib/classes';
+import { SUPPORTED_LOCALES } from '@/lib/types';
 
 function memoryStorage(initial: Record<string, string> = {}) {
     const values = new Map(Object.entries(initial));
@@ -81,6 +83,55 @@ describe('homework days in Romanian time (T-16)', () => {
     it('shows a due time in Romanian time whatever the device zone', () => {
         expect(formatRomanianDateTime('2026-12-10T21:59:00.000Z', 'ro')).toContain('23:59');
         expect(formatRomanianDateTime('not a date', 'ro')).toBe('');
+    });
+});
+
+describe('dates and points on class, theory and academy pages', () => {
+    const written = (locale: string) => [
+        formatRomanianDate('2026-12-10T22:30:00.000Z', locale),
+        formatRomanianDateTime('2026-12-10T21:59:00.000Z', locale),
+        formatPoints(12345.678, locale),
+    ];
+
+    it('stay as they were in Romanian and in English', () => {
+        expect(written('ro')).toEqual(['11 dec. 2026', '10 dec. 2026, 23:59', '12.345,68']);
+        expect(written('en')).toEqual(['11 Dec 2026', '10 Dec 2026, 23:59', '12,345.68']);
+    });
+
+    it.each([
+        ['de', '11. Dez. 2026', '10. Dez. 2026, 23:59', '12.345,68'],
+        ['uk', '11 груд. 2026 р.', '10 груд. 2026 р., 23:59', '12\u00a0345,68'],
+        ['pt', '11 de dez. de 2026', '10 de dez. de 2026, 23:59', '12.345,68'],
+        ['lt', '2026-12-11', '2026-12-10 23:59', '12\u00a0345,68'],
+        ['ka', '11 დეკ. 2026', '10 დეკ. 2026, 23:59', '12\u00a0345,68'],
+        ['kk', '2026 ж. 11 жел.', '2026 ж. 10 жел., 23:59', '12\u00a0345,68'],
+        ['zh-CN', '2026年12月11日', '2026年12月10日 23:59', '12,345.68'],
+        ['he', '11 בדצמ׳ 2026', '10 בדצמ׳ 2026, 23:59', '12,345.68'],
+    ])('are written as %s readers write them, in Romanian time', (locale, ...expected) => {
+        expect(written(locale)).toEqual(expected);
+    });
+
+    it.each(SUPPORTED_LOCALES)('follow the conventions of the language: %s', (locale) => {
+        // Arabic with the Latin digits that the rest of the page has.
+        const own = { ro: 'ro-RO', en: 'en-GB', ar: 'ar-u-nu-latn' }[locale as string] ?? locale;
+        const day = new Date('2026-05-03T21:30:00.000Z');
+        const date = { day: 'numeric', month: 'short', year: 'numeric' } as const;
+        const inRomania = { ...date, timeZone: 'Europe/Bucharest' };
+        expect(formatRomanianDate(day.toISOString(), locale)).toBe(
+            new Intl.DateTimeFormat(own, inRomania).format(day),
+        );
+        expect(formatRomanianDateTime(day.toISOString(), locale)).toBe(
+            new Intl.DateTimeFormat(own, {
+                ...inRomania,
+                hour: '2-digit',
+                minute: '2-digit',
+            }).format(day),
+        );
+        expect(formatPoints(1234.5, locale)).toBe(new Intl.NumberFormat(own).format(1234.5));
+    });
+
+    it('say nothing for what is not a date', () => {
+        expect(formatRomanianDate('not a date', 'de')).toBe('');
     });
 });
 

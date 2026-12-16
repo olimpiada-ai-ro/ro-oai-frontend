@@ -1,5 +1,5 @@
 import { fetchApi } from '@/lib/api';
-import { getServerLocale } from '@/lib/i18n-server';
+import { getServerLocale, getServerLocaleDirection } from '@/lib/i18n-server';
 import RoadmapDetails, {
     RoadmapPagePublicResponse,
     RoadmapTreeEntry,
@@ -27,6 +27,7 @@ import { Link } from '@/i18n/routing';
 import { generateRoadmapMetadata } from '@/lib/seo/page-metadata';
 import { htmlToDescription } from '@/lib/seo/html-description';
 import { withMessages } from '@/lib/page-messages';
+import { textDirection } from '@/lib/text-direction';
 
 export async function generateMetadata({
     params,
@@ -159,6 +160,7 @@ async function RoadmapPage({ params }: { params: Promise<{ slug: string }> }) {
                 eyebrow={t('path.library.title')}
                 icon={BookOpen}
                 title={page.title}
+                titleDir={textDirection(page.title, getServerLocaleDirection(locale))}
                 description={t('roadmap.description')}
             />
             <RoadmapDetails page={page} tree={tree} showTitle={false} />

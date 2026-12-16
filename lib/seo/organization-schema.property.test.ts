@@ -154,7 +154,7 @@ describe('Organization Schema Property Tests', () => {
                     const jsonString = JSON.stringify(sanitized);
                     expect(jsonString).not.toMatch(/<script/i);
                     expect(jsonString).not.toMatch(/javascript:/i);
-                    expect(jsonString).not.toMatch(/on\w+\s*=/i);
+                    expect(jsonString).not.toMatch(/\bon\w+\s*=/i);
                 }),
                 { numRuns: 100 },
             );

@@ -33,4 +33,4 @@ async function SettingsPage() {
     return <SettingsViewNoSsr />;
 }
 
-export default withMessages(['auth'], SettingsPage);
+export default withMessages(['auth', 'profileConfirmation'], SettingsPage);

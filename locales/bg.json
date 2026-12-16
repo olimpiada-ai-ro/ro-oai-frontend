@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "Markdown текст за редактиране"
+        },
+        "toolbar": {
+            "undo": "Отмени ({shortcut})",
+            "redo": "Повтори ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Вид на блока",
+                "selectBlockTypeTooltip": "Избери вид на блока"
+            },
+            "blockTypes": {
+                "paragraph": "Абзац",
+                "quote": "Цитат",
+                "heading": "Заглавие {level}"
+            },
+            "bold": "Удебелен",
+            "removeBold": "Премахни удебеляването",
+            "italic": "Курсив",
+            "removeItalic": "Премахни курсива",
+            "underline": "Подчертан",
+            "removeUnderline": "Премахни подчертаването",
+            "strikethrough": "Зачертан",
+            "removeStrikethrough": "Премахни зачертаването",
+            "inlineCode": "Код в текста",
+            "removeInlineCode": "Премахни форматирането като код",
+            "toggleGroup": "Група бутони",
+            "bulletedList": "Списък с водещи символи",
+            "numberedList": "Номериран списък",
+            "checkList": "Контролен списък",
+            "richText": "Визуален редактор",
+            "source": "Markdown",
+            "image": "Вмъкни изображение",
+            "link": "Вмъкни връзка",
+            "table": "Вмъкни таблица",
+            "codeBlock": "Вмъкни блок с код",
+            "thematicBreak": "Вмъкни разделителна линия"
+        },
+        "codeBlock": {
+            "language": "Език на блока с код",
+            "selectLanguage": "Избери език на блока с код",
+            "inlineLanguage": "Език"
+        },
+        "codeblock": {
+            "delete": "Изтрий блока с код",
+            "continueAfter": "Продължи след блока с код",
+            "continueAfterHint": "Създава абзац след блока с код. Можете да натиснете и Ctrl или Command + Enter."
+        },
+        "createLink": {
+            "url": "Уеб адрес (URL)",
+            "urlPlaceholder": "Изберете или поставете уеб адрес",
+            "text": "Текст на връзката",
+            "textTooltip": "Текстът, който се показва вместо адреса",
+            "title": "Заглавие на връзката",
+            "titleTooltip": "Заглавието, което се появява, когато посочите връзката",
+            "saveTooltip": "Запази връзката",
+            "cancelTooltip": "Отказ от промяната"
+        },
+        "linkPreview": {
+            "open": "Отвори {url} в нов раздел",
+            "edit": "Редактирай връзката",
+            "copyToClipboard": "Копирай връзката",
+            "copied": "Копирано!",
+            "remove": "Премахни връзката"
+        },
+        "imageEditor": {
+            "deleteImage": "Премахни изображението",
+            "editImage": "Редактирай изображението"
+        },
+        "uploadImage": {
+            "dialogTitle": "Качи изображение",
+            "description": "Изберете PNG или JPEG файл до 1 MB.",
+            "uploadInstructions": "Качете PNG или JPEG изображение от устройството си",
+            "alt": "Алтернативен текст",
+            "title": "Заглавие (по избор)",
+            "fileRequired": "Изберете изображение, преди да продължите.",
+            "uploadError": "Изображението не можа да бъде качено.",
+            "uploading": "Качване...",
+            "add": "Добави изображението"
+        },
+        "table": {
+            "deleteTable": "Изтрий таблицата",
+            "columnMenu": "Меню на колоната",
+            "textAlignment": "Подравняване на текста",
+            "alignLeft": "Подравни вляво",
+            "alignCenter": "Центрирай",
+            "alignRight": "Подравни вдясно",
+            "insertColumnLeft": "Вмъкни колона вляво",
+            "insertColumnRight": "Вмъкни колона вдясно",
+            "deleteColumn": "Изтрий тази колона",
+            "rowMenu": "Меню на реда",
+            "insertRowAbove": "Вмъкни ред отгоре",
+            "insertRowBelow": "Вмъкни ред отдолу",
+            "deleteRow": "Изтрий този ред",
+            "addColumn": "Добави колона",
+            "addRow": "Добави ред"
+        },
+        "dialogControls": {
+            "save": "Запази",
+            "cancel": "Отказ"
+        },
+        "code": {
+            "area": "Код",
+            "find": "Търсене",
+            "replaceWith": "Замяна с",
+            "next": "следващо",
+            "previous": "предишно",
+            "all": "всички",
+            "matchCase": "различавай главни и малки букви",
+            "regexp": "regex",
+            "byWord": "цели думи",
+            "replace": "замени",
+            "replaceAll": "замени всички",
+            "close": "затвори",
+            "currentMatch": "текущо съвпадение",
+            "onLine": "на ред",
+            "replacedMatch": "съвпадението на ред {line} е заменено",
+            "replacedMatches": "заменени съвпадения: {count}",
+            "goToLine": "Отиди на ред",
+            "go": "OK",
+            "foldLine": "Свий реда",
+            "unfoldLine": "Разгъни реда",
+            "foldedCode": "свит код",
+            "unfold": "разгъни",
+            "foldedLines": "Свити редове от",
+            "unfoldedLines": "Разгънати редове от",
+            "to": "до",
+            "selectionDeleted": "Избраният текст е изтрит",
+            "completions": "Предложения",
+            "controlCharacter": "Контролен знак",
+            "diagnostics": "Проблеми",
+            "noDiagnostics": "Няма проблеми"
+        }
+    },
     "header": {
         "openMenu": "Отвори меню",
         "closeMenu": "Затвори меню",
@@ -998,7 +1132,7 @@
             "enabledSince": "Включено от {date}",
             "resend": "Изпрати връзката отново",
             "resent": "Изпратихме нова връзка за потвърждение.",
-            "tooSoon": "Изчакайте една минута, преди да изпратите друг имейл.",
+            "tooSoon": "Можете да изпращате по един имейл на минута и най-много 10 за 24 часа. Опитайте отново по-късно.",
             "saveError": "Видимостта на имейла не можа да бъде запазена. Опитайте отново."
         },
         "consentGeneralAnouncements": "Общи съобщения",

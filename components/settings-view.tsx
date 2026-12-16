@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type Ref } from 'react';
+import { flushSync } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
@@ -38,6 +39,7 @@ import { useCurrentUser } from '@/components/providers/current-user-provider';
 import { Button } from '@/components/ui/button';
 import { UserAvatar } from '@/components/user-avatar';
 import { useAccountIdentityPresentation } from '@/components/competition-data-provider';
+import { OwnDirection } from '@/components/own-direction';
 import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import {
     AlertDialog,
@@ -65,6 +67,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { Link } from '@/i18n/routing';
 import { fetchApi } from '@/lib/api';
+import { getCountryDisplayName } from '@/lib/country-display';
 import { platformSans } from '@/lib/platform-fonts';
 import { limitProfileBio, PROFILE_BIO_MAX_LENGTH } from '@/lib/profile-bio';
 import {
@@ -94,7 +97,57 @@ const secondaryButtonClassName =
 const primaryButtonClassName =
     'min-h-11 rounded-none bg-[var(--platform-violet)] px-5 text-white shadow-[4px_4px_0_var(--platform-coral)] hover:-translate-y-0.5 hover:bg-[var(--platform-violet-strong)] active:translate-y-0 active:scale-[0.98] dark:text-[var(--platform-on-accent)]';
 
-const SETTINGS_DRAFT_VERSION = 1;
+const profileFields = [
+    'username',
+    'firstName',
+    'lastName',
+    'location',
+    'website',
+    'github',
+    'bio',
+    'countryCode',
+] as const satisfies ReadonlyArray<keyof UserProfileSettingsUpdateRequest>;
+
+const privacyFields = [
+    'isPublic',
+    'searchEngineIndexing',
+    'visibleInLeaderboards',
+    'publicSubmissionHistory',
+    'namePublic',
+    'consentGeneralAnouncements',
+    'consentOlympiadAnouncements',
+] as const satisfies ReadonlyArray<keyof UserProfileSettingsUpdateRequest>;
+
+/**
+ * What this form edits, and so all that a save may send. Email visibility is not here: it
+ * has its own section and endpoint (consent and address confirmation), and a stale value
+ * from this form must never change it.
+ */
+const settingsFields = [...profileFields, ...privacyFields] as const;
+
+type SettingsChanges = Pick<UserProfileSettingsUpdateRequest, (typeof settingsFields)[number]>;
+
+/**
+ * The fields whose value is not the one the form started with. The others may have changed
+ * elsewhere since the page was opened (an unsubscribe link, an administrator, another tab),
+ * and sending them back would undo that. An empty text comes as null from the server and is
+ * '' once somebody typed in it, which is no change.
+ */
+function changedSettings(
+    form: UserProfileSettingsUpdateRequest,
+    initial: UserProfileSettingsUpdateRequest,
+): SettingsChanges {
+    const changes: SettingsChanges = {};
+    for (const field of settingsFields) {
+        if ((form[field] ?? '') !== (initial[field] ?? '')) {
+            Object.assign(changes, { [field]: form[field] });
+        }
+    }
+    return changes;
+}
+
+// Version 1 kept the whole form, so a restored draft brought its old values back.
+const SETTINGS_DRAFT_VERSION = 2;
 const SETTINGS_DRAFT_PREFIX = 'mlcompete:settings-draft:';
 const MAX_SETTINGS_DRAFT_STORAGE_LENGTH = 128_000;
 
@@ -102,7 +155,7 @@ function settingsDraftKey(accountId: string) {
     return `${SETTINGS_DRAFT_PREFIX}${accountId}`;
 }
 
-function readSettingsDraft(accountId: string): Partial<UserProfileSettingsUpdateRequest> | null {
+function readSettingsDraft(accountId: string): SettingsChanges | null {
     try {
         const stored = window.sessionStorage.getItem(settingsDraftKey(accountId));
         if (!stored) return null;
@@ -117,29 +170,63 @@ function readSettingsDraft(accountId: string): Partial<UserProfileSettingsUpdate
             parsed === null ||
             !('version' in parsed) ||
             parsed.version !== SETTINGS_DRAFT_VERSION ||
-            !('form' in parsed) ||
-            typeof parsed.form !== 'object' ||
-            parsed.form === null ||
-            Array.isArray(parsed.form)
+            !('changes' in parsed) ||
+            typeof parsed.changes !== 'object' ||
+            parsed.changes === null ||
+            Array.isArray(parsed.changes)
         ) {
             clearSettingsDraft(accountId);
             return null;
         }
 
-        const parsedForm = parsed.form as Partial<UserProfileSettingsUpdateRequest>;
-        if (parsedForm.bio !== undefined && typeof parsedForm.bio !== 'string') {
+        const changes = parsed.changes as SettingsChanges;
+        if (changes.bio !== undefined && typeof changes.bio !== 'string') {
             clearSettingsDraft(accountId);
             return null;
         }
 
         return {
-            ...parsedForm,
-            ...(parsedForm.bio === undefined ? {} : { bio: limitProfileBio(parsedForm.bio) ?? '' }),
+            ...changes,
+            ...(changes.bio === undefined ? {} : { bio: limitProfileBio(changes.bio) ?? '' }),
         };
     } catch {
         clearSettingsDraft(accountId);
         return null;
     }
+}
+
+/** Keeps unsaved changes for a reload of this tab. Without any, the draft goes. */
+function storeSettingsDraft(accountId: string, changes: SettingsChanges) {
+    if (Object.keys(changes).length === 0) {
+        clearSettingsDraft(accountId);
+        return;
+    }
+
+    try {
+        window.sessionStorage.setItem(
+            settingsDraftKey(accountId),
+            JSON.stringify({ version: SETTINGS_DRAFT_VERSION, changes }),
+        );
+    } catch {
+        // The visible navigation guard and beforeunload prompt remain active
+        // when session storage is unavailable.
+    }
+}
+
+/**
+ * Takes out of the stored draft what a save has just sent, or what the server has by now. If
+ * the page was left before the answer, no effect does it: a draft of what is saved would
+ * later bring it back over a newer change. The rest stays, for it may have been edited since,
+ * also on this page opened again.
+ */
+function dropSavedFromDraft(accountId: string, sent: SettingsChanges, saved: SettingsChanges) {
+    const draft = readSettingsDraft(accountId);
+    if (!draft) return;
+
+    for (const field of settingsFields) {
+        if (draft[field] === sent[field] || draft[field] === saved[field]) delete draft[field];
+    }
+    storeSettingsDraft(accountId, draft);
 }
 
 function clearSettingsDraft(accountId: string | null) {
@@ -230,8 +317,12 @@ type SaveActionProps = {
     successLabel: string;
     savingLabel: string;
     dirty: boolean;
+    /** Why the last save did not go through. */
+    error: string | null;
+    errorRef: Ref<HTMLDivElement>;
 };
 
+/** The end of a form: its Save button, with what went wrong next to it. */
 function SaveAction({
     label,
     saving,
@@ -239,24 +330,49 @@ function SaveAction({
     successLabel,
     savingLabel,
     dirty,
+    error,
+    errorRef,
 }: SaveActionProps) {
     return (
-        <Button
-            type="submit"
-            loading={saving}
-            disabled={saving || !dirty}
-            className={cn(primaryButtonClassName, 'w-full sm:w-auto')}
-        >
-            {!saving &&
-                (succeeded ? (
-                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                    <Save className="h-4 w-4" aria-hidden="true" />
-                ))}
-            <span aria-live="polite">
-                {saving ? savingLabel : succeeded ? successLabel : label}
-            </span>
-        </Button>
+        <div className="flex flex-col gap-3 border-t border-[var(--platform-line)] bg-[var(--platform-paper-strong)] p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-4 sm:p-6">
+            {/* The margins count when it is scrolled to: room for the site's header, and for the
+                button, which is under it on a phone. */}
+            {error && (
+                <div
+                    ref={errorRef}
+                    role="alert"
+                    className="flex scroll-mb-20 scroll-mt-20 items-start gap-3 border border-[var(--platform-coral)] bg-[color-mix(in_oklch,var(--platform-coral)_12%,var(--platform-paper))] px-4 py-2 text-sm leading-6 text-[var(--platform-ink)] sm:scroll-mb-2"
+                >
+                    <AlertCircle
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral-strong)]"
+                        aria-hidden="true"
+                    />
+                    <span>
+                        <OwnDirection>{error}</OwnDirection>
+                    </span>
+                </div>
+            )}
+            <Button
+                type="submit"
+                loading={saving}
+                disabled={saving || !dirty}
+                // A long text may take two lines on a phone rather than run off the button.
+                className={cn(
+                    primaryButtonClassName,
+                    'h-auto w-full whitespace-normal text-balance text-center sm:w-auto',
+                )}
+            >
+                {!saving &&
+                    (succeeded ? (
+                        <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                        <Save className="h-4 w-4" aria-hidden="true" />
+                    ))}
+                <span aria-live="polite">
+                    {saving ? savingLabel : succeeded ? successLabel : label}
+                </span>
+            </Button>
+        </div>
     );
 }
 
@@ -285,8 +401,8 @@ function ThemePreview({ mode }: ThemePreviewProps) {
 
     return (
         <span className="relative grid h-20 w-full place-items-center overflow-hidden border border-[var(--platform-line-strong)]">
-            <span className="absolute inset-y-0 inset-inline-start-0 w-1/2 bg-[oklch(0.978_0.014_292)]" />
-            <span className="absolute inset-y-0 inset-inline-end-0 w-1/2 bg-[oklch(0.18_0.038_286)]" />
+            <span className="absolute inset-y-0 start-0 w-1/2 bg-[oklch(0.978_0.014_292)]" />
+            <span className="absolute inset-y-0 end-0 w-1/2 bg-[oklch(0.18_0.038_286)]" />
             <span className="relative grid h-11 w-11 place-items-center bg-[var(--platform-citron)] text-[var(--platform-on-accent)] shadow-[3px_3px_0_var(--platform-violet)]">
                 <MonitorCog className="h-5 w-5" aria-hidden="true" />
             </span>
@@ -482,6 +598,8 @@ export function SettingsView() {
     const t = useTranslations('settings');
     const tCommon = useTranslations('common');
     const tAuth = useTranslations('auth');
+    const tProfileSetup = useTranslations('onboarding.profileSetup');
+    const tProfileConfirmation = useTranslations('profileConfirmation');
     const locale = useLocale();
     const router = useRouter();
     const {
@@ -493,7 +611,10 @@ export function SettingsView() {
     } = useAppearance();
     const [saving, setSaving] = useState(false);
     const [saveSucceeded, setSaveSucceeded] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    // Why the last save did not go through, and what it was to save.
+    const [saveError, setSaveError] = useState<{ message: string; sent: SettingsChanges } | null>(
+        null,
+    );
     const [avatarDialogOpen, setAvatarDialogOpen] = useState(false);
     const [avatarUploading, setAvatarUploading] = useState(false);
     const [avatarRemoving, setAvatarRemoving] = useState(false);
@@ -504,6 +625,7 @@ export function SettingsView() {
     const [countriesError, setCountriesError] = useState<string | null>(null);
     const [institutionCountryCode, setInstitutionCountryCode] = useState<string | null>(null);
     const [usernameSuggestion, setUsernameSuggestion] = useState<string | null>(null);
+    const [usernameError, setUsernameError] = useState<string | null>(null);
     const [loadTimedOut, setLoadTimedOut] = useState(false);
     const [countryLoadAttempt, setCountryLoadAttempt] = useState(0);
     const [activeTab, setActiveTab] = useState('profile');
@@ -521,13 +643,24 @@ export function SettingsView() {
     } = useCurrentUser();
     const presentation = useAccountIdentityPresentation(sessionId);
 
+    const usernameRef = useRef<HTMLInputElement>(null);
+    const saveErrorRef = useRef<HTMLDivElement>(null);
     const initialFormRef = useRef<UserProfileSettingsUpdateRequest | null>(null);
+    // What was edited since the last save was sent, so that its answer does not undo it.
+    const editedSinceSaveRef = useRef<SettingsChanges>({});
     const [form, setForm] = useState<UserProfileSettingsUpdateRequest | null>(null);
     const [formAccountId, setFormAccountId] = useState<string | null>(null);
-    const isDirty = useMemo(() => {
-        if (!form || !initialFormRef.current) return false;
-        return JSON.stringify(form) !== JSON.stringify(initialFormRef.current);
+    const changes = useMemo<SettingsChanges>(() => {
+        if (!form || !initialFormRef.current) return {};
+        return changedSettings(form, initialFormRef.current);
     }, [form]);
+    const isDirty = Object.keys(changes).length > 0;
+
+    // Once nothing is left of what could not be saved, because it was put back or discarded,
+    // the message goes for good. Only hidden, it would return with the next change.
+    if (saveError && !Object.keys(saveError.sent).some((field) => field in changes)) {
+        setSaveError(null);
+    }
 
     useEffect(() => {
         if (status === 'unauthenticated') {
@@ -550,12 +683,19 @@ export function SettingsView() {
                 bio: limitProfileBio(user.bio) ?? '',
             };
             initialFormRef.current = initialForm;
-            const draft = readSettingsDraft(sessionId);
-            setForm(draft ? { ...initialForm, ...draft } : initialForm);
+            const restoredForm = { ...initialForm, ...readSettingsDraft(sessionId) };
+            const restored = Object.keys(changedSettings(restoredForm, initialForm));
+            setForm(restoredForm);
+            if (restored.length > 0) {
+                // The next save sends what was restored, so it has to be in view.
+                const inPrivacy = privacyFields.some((field) => restored.includes(field));
+                setActiveTab(inPrivacy ? 'privacy' : 'profile');
+            }
             setFormAccountId(sessionId);
             setInstitutionCountryCode(user.institutionCountryCode ?? null);
             setUsernameSuggestion(null);
-            setError(null);
+            setUsernameError(null);
+            setSaveError(null);
             setLoadTimedOut(false);
         }
     }, [formAccountId, isLoading, sessionId, status, user]);
@@ -563,20 +703,11 @@ export function SettingsView() {
     useEffect(() => {
         if (!form || !formAccountId || formAccountId !== sessionId) return;
 
-        try {
-            if (isDirty) {
-                window.sessionStorage.setItem(
-                    settingsDraftKey(formAccountId),
-                    JSON.stringify({ version: SETTINGS_DRAFT_VERSION, form }),
-                );
-            } else {
-                window.sessionStorage.removeItem(settingsDraftKey(formAccountId));
-            }
-        } catch {
-            // The visible navigation guard and beforeunload prompt remain active
-            // when session storage is unavailable.
-        }
-    }, [form, formAccountId, isDirty, sessionId]);
+        // While a save runs, the server is getting new values. Whatever was edited since is a
+        // change then, even if it puts a field back as it was.
+        const unsaved = saving ? { ...changes, ...editedSinceSaveRef.current } : changes;
+        storeSettingsDraft(formAccountId, unsaved);
+    }, [changes, form, formAccountId, saving, sessionId]);
 
     useEffect(() => {
         setLoadTimedOut(false);
@@ -674,21 +805,22 @@ export function SettingsView() {
     }, [countryLoadAttempt, t]);
 
     function updateForm(patch: Partial<UserProfileSettingsUpdateRequest>) {
-        setError(null);
+        if (patch.username !== undefined) setUsernameError(null);
         setSaveSucceeded(false);
+        Object.assign(editedSinceSaveRef.current, patch);
         setForm((previous) => (previous ? { ...previous, ...patch } : previous));
     }
 
+    /** Whether the picture could be uploaded. Its dialog stays open and says so if not. */
     async function uploadAvatar(dataUrl: string) {
         try {
             setAvatarUploading(true);
-            setError(null);
             const resp = await fetchApi(`${process.env.NEXT_PUBLIC_API_BASE_URL}/profile/avatar`, {
                 method: 'POST',
                 headers: { 'content-type': 'application/json' },
                 body: JSON.stringify({ avatar: dataUrl }),
             });
-            if (!resp.ok) throw new Error(t('errorUploadingAvatar'));
+            if (!resp.ok) throw new Error(`Uploading the picture failed: ${resp.status}`);
             const data = await resp.json();
             setForm((previous) => (previous ? { ...previous, avatar: data.avatar } : previous));
             if (initialFormRef.current) {
@@ -701,9 +833,10 @@ export function SettingsView() {
             trackProfile('avatar_change', {
                 action: 'upload',
             });
-        } catch (uploadError: any) {
+            return true;
+        } catch (uploadError) {
             console.error(uploadError);
-            setError(uploadError?.message ?? t('errorUploadingAvatar'));
+            return false;
         } finally {
             setAvatarUploading(false);
         }
@@ -713,11 +846,10 @@ export function SettingsView() {
         try {
             setAvatarRemoving(true);
             setAvatarRemoveError(null);
-            setError(null);
             const resp = await fetchApi(`${process.env.NEXT_PUBLIC_API_BASE_URL}/profile/avatar`, {
                 method: 'DELETE',
             });
-            if (!resp.ok) throw new Error(t('errorRemovingAvatar'));
+            if (!resp.ok) throw new Error(`Removing the picture failed: ${resp.status}`);
             setForm((previous) => (previous ? { ...previous, avatar: '' } : previous));
             if (initialFormRef.current) {
                 initialFormRef.current = { ...initialFormRef.current, avatar: '' };
@@ -729,9 +861,9 @@ export function SettingsView() {
             trackProfile('avatar_change', {
                 action: 'remove',
             });
-        } catch (removeError: any) {
+        } catch (removeError) {
             console.error(removeError);
-            setAvatarRemoveError(removeError?.message ?? t('errorRemovingAvatar'));
+            setAvatarRemoveError(t('errorRemovingAvatar'));
         } finally {
             setAvatarRemoving(false);
         }
@@ -765,54 +897,63 @@ export function SettingsView() {
     }
 
     async function handleSave() {
+        const focusedAtSave = document.activeElement;
+        const scrollAtSave = window.scrollY;
+
+        /**
+         * Whether a message may be brought into view. Not once somebody has gone on to
+         * something else: the page would move away from under them, and their next letters
+         * would end up in the username.
+         */
+        function stillWaiting() {
+            const focused = document.activeElement;
+            return (
+                Object.keys(editedSinceSaveRef.current).length === 0 &&
+                (focused === focusedAtSave || focused === document.body) &&
+                // The page moves a little by itself when a message further up comes or goes.
+                Math.abs(window.scrollY - scrollAtSave) <= 100
+            );
+        }
+
+        /** Says at the username why it was not saved. The Save button is far below it. */
+        function refuseUsername(reason: string) {
+            setUsernameError(reason);
+            if (stillWaiting()) usernameRef.current?.focus();
+        }
+
+        /**
+         * Says at the Save button that nothing was saved. Enter saves from any field, so the
+         * button may be out of view.
+         */
+        function refuseSave(reason: string) {
+            flushSync(() => setSaveError({ message: reason, sent: changes }));
+            if (stillWaiting()) saveErrorRef.current?.scrollIntoView({ block: 'nearest' });
+        }
+
         try {
             if (form === null) return;
 
             setSaving(true);
             setSaveSucceeded(false);
-            setError(null);
+            setSaveError(null);
+            setUsernameError(null);
+            editedSinceSaveRef.current = {};
 
-            const originalUsername = initialFormRef.current?.username || '';
-            if (form.username && form.username !== originalUsername) {
-                if (!isUsernameSlugFriendly(form.username)) {
-                    const slug = toProfileSlug(form.username);
-                    setError(t('usernameInvalid', { suggestion: slug }));
+            if (changes.username !== undefined) {
+                // The API reads an empty username as "none": the account would have to
+                // choose one again, and anybody could take the old one meanwhile.
+                if (!changes.username.trim()) {
+                    refuseUsername(tProfileSetup('validation.required', { field: t('username') }));
+                    return;
+                }
+                if (!isUsernameSlugFriendly(changes.username)) {
+                    const slug = toProfileSlug(changes.username);
+                    refuseUsername(t('usernameInvalid', { suggestion: slug }));
                     return;
                 }
             }
 
-            const changedFields: string[] = [];
-            if (initialFormRef.current) {
-                const initial = initialFormRef.current;
-                if (form.username !== initial.username) changedFields.push('username');
-                if (form.firstName !== initial.firstName) changedFields.push('firstName');
-                if (form.lastName !== initial.lastName) changedFields.push('lastName');
-                if (form.location !== initial.location) changedFields.push('location');
-                if (form.website !== initial.website) changedFields.push('website');
-                if (form.github !== initial.github) changedFields.push('github');
-                if (form.bio !== initial.bio) changedFields.push('bio');
-                if (form.countryCode !== initial.countryCode) changedFields.push('country');
-                if (form.isPublic !== initial.isPublic) changedFields.push('isPublic');
-                if (form.searchEngineIndexing !== initial.searchEngineIndexing)
-                    changedFields.push('searchEngineIndexing');
-                if (form.visibleInLeaderboards !== initial.visibleInLeaderboards)
-                    changedFields.push('visibleInLeaderboards');
-                if (form.publicSubmissionHistory !== initial.publicSubmissionHistory)
-                    changedFields.push('publicSubmissionHistory');
-                if (form.namePublic !== initial.namePublic) changedFields.push('namePublic');
-                if (form.consentGeneralAnouncements !== initial.consentGeneralAnouncements)
-                    changedFields.push('consentGeneralAnouncements');
-                if (form.consentOlympiadAnouncements !== initial.consentOlympiadAnouncements)
-                    changedFields.push('consentOlympiadAnouncements');
-            }
-
-            // Email visibility has its own section and endpoint (consent and address
-            // confirmation); a stale value from this form must never change it.
-            const {
-                emailPublic: _emailPublic,
-                emailVisibility: _emailVisibility,
-                ...settingsBody
-            } = form as UserProfileSettingsUpdateRequest & { emailVisibility?: unknown };
+            const settingsBody = { ...changes };
             // The form keeps "no country" as null so the selector shows none, but the API
             // reads a null countryCode as "leave unchanged" (partial updates such as the
             // onboarding language sync rely on that) and only a blank one as "clear".
@@ -825,19 +966,33 @@ export function SettingsView() {
                     body: JSON.stringify(settingsBody),
                 },
             );
+            if (
+                resp.status === 409 &&
+                changes.username !== undefined &&
+                // The answer is about the name that was sent, which may have been replaced.
+                changes.username === usernameRef.current?.value
+            ) {
+                refuseUsername(tProfileConfirmation('taken'));
+                return;
+            }
             if (!resp.ok) {
                 const data = await resp.json().catch(() => ({}));
-                throw new Error(data.message || t('errorSavingSettings'));
+                refuseSave(data.message || t('errorSavingSettings'));
+                return;
             }
 
             const saved: UserProfileSettingsResponse = await resp.json();
-            setForm(saved);
+            if (formAccountId) dropSavedFromDraft(formAccountId, changes, saved);
+            setForm({ ...saved, ...editedSinceSaveRef.current });
             setFormAccountId(sessionId);
             initialFormRef.current = { ...saved };
             setInstitutionCountryCode(saved.institutionCountryCode ?? null);
 
             await refetchUser();
 
+            const changedFields = Object.keys(changes).map((field) =>
+                field === 'countryCode' ? 'country' : field,
+            );
             if (changedFields.length > 0) {
                 trackProfile('settings_update', {
                     changedFields: changedFields.join(','),
@@ -846,9 +1001,10 @@ export function SettingsView() {
             }
 
             setSaveSucceeded(true);
-        } catch (saveError: any) {
-            console.error(saveError);
-            setError(saveError?.message ?? t('errorSavingSettings'));
+        } catch (requestError) {
+            console.error(requestError);
+            // Not its own message: without a connection that is the browser's, in English.
+            refuseSave(t('errorSavingSettings'));
         } finally {
             setSaving(false);
         }
@@ -964,16 +1120,7 @@ export function SettingsView() {
             />
 
             <div aria-live="polite" aria-atomic="true">
-                {error && (
-                    <div
-                        role="alert"
-                        className="flex items-start gap-3 border border-[var(--platform-coral)] bg-[color-mix(in_oklch,var(--platform-coral)_12%,var(--platform-paper))] px-4 py-3 text-sm leading-6 text-[var(--platform-ink)]"
-                    >
-                        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral)]" />
-                        <span>{error}</span>
-                    </div>
-                )}
-                {!error && saveSucceeded && (
+                {saveSucceeded && (
                     <div
                         role="status"
                         className="flex items-center gap-3 border border-[var(--platform-violet)] bg-[color-mix(in_oklch,var(--platform-citron)_18%,var(--platform-paper))] px-4 py-3 text-sm font-semibold text-[var(--platform-ink)]"
@@ -1139,12 +1286,10 @@ export function SettingsView() {
                                             invalidType: t('avatarInvalidType'),
                                             tooLarge: t('avatarTooLarge', { size: 10 }),
                                             loadError: t('avatarLoadError'),
+                                            uploadError: t('errorUploadingAvatar'),
                                         }}
                                         onCancel={() => setAvatarDialogOpen(false)}
-                                        onConfirm={async (dataUrl) => {
-                                            if (avatarUploading) return;
-                                            await uploadAvatar(dataUrl);
-                                        }}
+                                        onConfirm={uploadAvatar}
                                     />
                                 </DialogContent>
                             </Dialog>
@@ -1154,19 +1299,35 @@ export function SettingsView() {
                                     <div className="space-y-2">
                                         <Label htmlFor="username">{t('username')}</Label>
                                         <Input
+                                            ref={usernameRef}
                                             id="username"
                                             name="username"
-                                            className={fieldClassName}
+                                            className={cn(
+                                                fieldClassName,
+                                                'aria-[invalid=true]:border-[var(--platform-coral)]',
+                                            )}
                                             value={form.username || ''}
+                                            aria-invalid={usernameError ? true : undefined}
                                             aria-describedby={
-                                                usernameSuggestion
-                                                    ? 'username-suggestion'
-                                                    : undefined
+                                                usernameError
+                                                    ? 'username-error'
+                                                    : usernameSuggestion
+                                                      ? 'username-suggestion'
+                                                      : undefined
                                             }
                                             onChange={(event) =>
                                                 handleUsernameChange(event.target.value)
                                             }
                                         />
+                                        {usernameError && (
+                                            <p
+                                                id="username-error"
+                                                role="alert"
+                                                className="border-s-4 border-[var(--platform-coral)] ps-3 text-sm leading-6 text-[var(--platform-ink)]"
+                                            >
+                                                {usernameError}
+                                            </p>
+                                        )}
                                         {usernameSuggestion && (
                                             <p
                                                 id="username-suggestion"
@@ -1333,28 +1494,33 @@ export function SettingsView() {
                                         form.countryCode !== institutionCountryCode && (
                                             <p className="text-sm leading-6 text-[var(--platform-ink-muted)]">
                                                 {t('institutionCountryInfo', {
-                                                    country:
+                                                    country: getCountryDisplayName(
                                                         countries.find(
                                                             (country) =>
                                                                 country.code ===
                                                                 institutionCountryCode,
-                                                        )?.name || institutionCountryCode,
+                                                        ) ?? {
+                                                            code: institutionCountryCode,
+                                                            name: institutionCountryCode,
+                                                        },
+                                                        locale,
+                                                    ),
                                                 })}
                                             </p>
                                         )}
                                 </div>
                             </div>
 
-                            <div className="flex justify-end border-t border-[var(--platform-line)] bg-[var(--platform-paper-strong)] p-4 sm:p-6">
-                                <SaveAction
-                                    label={t('saveChanges')}
-                                    saving={saving}
-                                    succeeded={saveSucceeded}
-                                    successLabel={tCommon('success')}
-                                    savingLabel={tCommon('saving')}
-                                    dirty={isDirty}
-                                />
-                            </div>
+                            <SaveAction
+                                label={t('saveChanges')}
+                                saving={saving}
+                                succeeded={saveSucceeded && !isDirty}
+                                successLabel={tCommon('success')}
+                                savingLabel={tCommon('saving')}
+                                dirty={isDirty}
+                                error={saveError?.message ?? null}
+                                errorRef={saveErrorRef}
+                            />
                         </form>
                     </TabsContent>
 
@@ -1440,16 +1606,16 @@ export function SettingsView() {
                                 />
                             </div>
 
-                            <div className="flex justify-end border-t border-[var(--platform-line)] bg-[var(--platform-paper-strong)] p-4 sm:p-6">
-                                <SaveAction
-                                    label={t('updatePrivacySettings')}
-                                    saving={saving}
-                                    succeeded={saveSucceeded}
-                                    successLabel={tCommon('success')}
-                                    savingLabel={tCommon('saving')}
-                                    dirty={isDirty}
-                                />
-                            </div>
+                            <SaveAction
+                                label={t('updatePrivacySettings')}
+                                saving={saving}
+                                succeeded={saveSucceeded && !isDirty}
+                                successLabel={tCommon('success')}
+                                savingLabel={tCommon('saving')}
+                                dirty={isDirty}
+                                error={saveError?.message ?? null}
+                                errorRef={saveErrorRef}
+                            />
                         </form>
 
                         <EmailVisibilitySection
@@ -1553,7 +1719,7 @@ export function SettingsView() {
                                 >
                                     {appearanceSyncStatus === 'error' ? (
                                         <AlertCircle
-                                            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral)]"
+                                            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral-strong)]"
                                             aria-hidden="true"
                                         />
                                     ) : (
@@ -1613,7 +1779,7 @@ export function SettingsView() {
                         </AlertDialogCancel>
                         <AlertDialogAction
                             disabled={avatarRemoving}
-                            className="min-h-11 rounded-none bg-[var(--platform-coral)] px-5 text-[var(--platform-on-accent)] shadow-none hover:bg-[color-mix(in_oklch,var(--platform-coral)_82%,var(--platform-paper))]"
+                            className="min-h-11 rounded-none bg-[var(--platform-coral)] px-5 text-[var(--platform-on-accent)] shadow-none hover:bg-[color-mix(in_oklab,var(--platform-coral)_88%,var(--platform-ink))]"
                             onClick={(event) => {
                                 event.preventDefault();
                                 void removeAvatar();
@@ -1652,15 +1818,16 @@ export function SettingsView() {
                             {t('keepEditing')}
                         </AlertDialogCancel>
                         <AlertDialogAction
-                            className="min-h-11 rounded-none bg-[var(--platform-coral)] px-5 text-[var(--platform-on-accent)] shadow-none hover:bg-[color-mix(in_oklch,var(--platform-coral)_82%,var(--platform-paper))]"
+                            className="min-h-11 rounded-none bg-[var(--platform-coral)] px-5 text-[var(--platform-on-accent)] shadow-none hover:bg-[color-mix(in_oklab,var(--platform-coral)_88%,var(--platform-ink))]"
                             onClick={() => {
                                 const navigationTarget = pendingNavigation;
                                 if (initialFormRef.current) {
                                     setForm({ ...initialFormRef.current });
                                 }
+                                editedSinceSaveRef.current = {};
                                 clearSettingsDraft(formAccountId);
                                 setUsernameSuggestion(null);
-                                setError(null);
+                                setUsernameError(null);
                                 if (pendingTab) setActiveTab(pendingTab);
                                 setPendingTab(null);
                                 setPendingNavigation(null);

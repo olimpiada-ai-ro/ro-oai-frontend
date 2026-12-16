@@ -2,6 +2,7 @@
 
 import { useCallback } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { OwnDirection } from '@/components/own-direction';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -12,7 +13,9 @@ import {
     AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { AlertTriangle, Calendar, Trophy, FileWarning } from 'lucide-react';
+import { formatDate } from '@/lib/i18n-formatting';
 import { platformSans } from '@/lib/platform-fonts';
+import type { Locale } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 /**
@@ -54,10 +57,17 @@ export function DisqualificationModal({
     onAcknowledge,
 }: DisqualificationModalProps) {
     const t = useTranslations('antiCheat.disqualificationModal');
-    const locale = useLocale();
+    const locale = useLocale() as Locale;
 
     // Format the timestamp for display
-    const formattedTimestamp = new Date(timestamp).toLocaleString(locale);
+    const formattedTimestamp = formatDate(timestamp, locale, {
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        second: 'numeric',
+    });
 
     const handleAcknowledge = useCallback(() => {
         onAcknowledge();
@@ -123,7 +133,7 @@ export function DisqualificationModal({
                 <AlertDialogFooter className="border-t border-[oklch(0.79_0.04_289)] bg-[oklch(0.952_0.026_292)] px-5 py-4 dark:border-[oklch(0.34_0.055_287)] dark:bg-[oklch(0.215_0.046_286)] sm:px-6">
                     <AlertDialogAction
                         onClick={handleAcknowledge}
-                        className="min-h-11 w-full rounded-none bg-red-600 font-semibold text-white shadow-none hover:bg-red-700 dark:bg-red-500 dark:text-red-950 dark:hover:bg-red-400"
+                        className="min-h-11 w-full rounded-none bg-red-600 font-semibold text-white shadow-none hover:bg-red-700 dark:bg-red-400 dark:text-red-950 dark:hover:bg-red-300"
                     >
                         {t('acknowledgeButton')}
                     </AlertDialogAction>
@@ -150,7 +160,7 @@ function DetailRow({
                     {label}
                 </dt>
                 <dd className="mt-1 break-words text-sm leading-6 text-[oklch(0.22_0.055_282)] dark:text-[oklch(0.94_0.016_292)]">
-                    {value}
+                    <OwnDirection>{value}</OwnDirection>
                 </dd>
             </div>
         </div>

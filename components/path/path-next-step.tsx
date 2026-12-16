@@ -2,7 +2,10 @@ import { ArrowRight, BookOpen, ExternalLink, FlaskConical, Timer } from 'lucide-
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
 import { localizedTitle, nextStepHref, type PathNextStep } from '@/lib/onia-path';
+import { textDirection } from '@/lib/text-direction';
+import type { Locale } from '@/lib/types';
 
 const buttonClassName =
     'inline-flex min-h-11 items-center justify-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-violet)] px-5 text-sm font-bold text-white shadow-[3px_3px_0_var(--platform-line)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2 dark:text-[var(--platform-on-accent)]';
@@ -30,7 +33,10 @@ export async function PathNextStepLink({ step, locale }: { step: PathNextStep; l
                     <Icon className="h-4 w-4 text-[var(--platform-violet)]" aria-hidden="true" />
                     {t(`kind.${step.kind}`)}
                 </p>
-                <p className="mt-1 text-pretty text-lg font-bold text-[var(--platform-ink)]">
+                <p
+                    dir={textDirection(title, getLocaleDirection(locale as Locale))}
+                    className="mt-1 text-pretty text-lg font-bold text-[var(--platform-ink)]"
+                >
                     {title}
                 </p>
             </div>

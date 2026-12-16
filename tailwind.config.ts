@@ -156,9 +156,6 @@ const config: Config = {
                 popover: '1500',
                 tooltip: '1600',
             },
-            maxWidth: {
-                ...designTokens.containers,
-            },
             transitionDuration: {
                 fast: `${designTokens.animation.duration.fast}ms`,
                 normal: `${designTokens.animation.duration.normal}ms`,

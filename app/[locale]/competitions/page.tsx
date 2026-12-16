@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import type { Metadata } from 'next';
 import { AlertTriangle, ArrowRight, Trophy } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
@@ -20,20 +19,7 @@ import { getServerLocale } from '@/lib/i18n-server';
 import { generateCompetitionsListMetadata } from '@/lib/seo/page-metadata';
 import { Link } from '@/i18n/routing';
 import { withMessages } from '@/lib/page-messages';
-
-const ScrollReveal = dynamic(
-    () => import('@/components/scroll-reveal').then((mod) => ({ default: mod.ScrollReveal })),
-    {
-        loading: () => <div />,
-    },
-);
-
-const PageTransition = dynamic(
-    () => import('@/components/page-transition').then((mod) => ({ default: mod.PageTransition })),
-    {
-        loading: () => <div />,
-    },
-);
+import { WithoutEntranceAnimations } from '@/components/without-entrance-animations';
 
 type PageProps = {
     searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -112,7 +98,7 @@ async function CompetitionsPage({ searchParams }: PageProps) {
     } catch (error) {
         console.error('[Competitions] Failed to load competition list:', error);
         return (
-            <PageTransition>
+            <WithoutEntranceAnimations>
                 <PlatformPageShell>
                     <PlatformPageHeader
                         eyebrow={t('title')}
@@ -122,7 +108,7 @@ async function CompetitionsPage({ searchParams }: PageProps) {
                     />
                     <PlatformEmptyState className="mt-8" icon={AlertTriangle} title={t('error')} />
                 </PlatformPageShell>
-            </PageTransition>
+            </WithoutEntranceAnimations>
         );
     }
 
@@ -138,48 +124,46 @@ async function CompetitionsPage({ searchParams }: PageProps) {
     const competitions = json.content.filter((competition) => !liveIds.has(competition.id));
 
     return (
-        <PageTransition>
+        <WithoutEntranceAnimations>
             <PlatformPageShell>
                 <div className="mb-8">
                     {testAccess && <AdminTestNotice />}
                     <CompetitionModeNotice />
                 </div>
-                <ScrollReveal>
-                    <CompetitionsSection
-                        title={'title'}
-                        subtitle={'subtitle'}
-                        competitions={competitions}
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        size={size}
-                        basePath="/competitions"
-                        showNavigation={true}
-                        sectionId="competitions-list"
-                        beforeList={
-                            currentPage === 0 ? (
-                                <LiveCompetitionsBand
-                                    variant="page"
-                                    competitions={liveCompetitions}
-                                    serverNow={serverNow}
-                                    limit={liveCompetitions.length}
-                                    labels={{
-                                        title: tAll('competitions.live.title'),
-                                        subtitle: tAll('competitions.live.subtitle'),
-                                        badge: tAll('competitionMode.badge'),
-                                        ends: tAll('competitions.dates.ends'),
-                                        join: testAccess
-                                            ? t('view')
-                                            : tAll('competitions.details.join'),
-                                        continue: tAll('common.continue'),
-                                        joined: tAll('competitions.status.joined'),
-                                        viewAll: tAll('competitions.home.viewAll'),
-                                    }}
-                                />
-                            ) : null
-                        }
-                        hasLiveCompetitions={liveCompetitions.length > 0}
-                    />
-                </ScrollReveal>
+                <CompetitionsSection
+                    title={'title'}
+                    subtitle={'subtitle'}
+                    competitions={competitions}
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    size={size}
+                    basePath="/competitions"
+                    showNavigation={true}
+                    sectionId="competitions-list"
+                    beforeList={
+                        currentPage === 0 ? (
+                            <LiveCompetitionsBand
+                                variant="page"
+                                competitions={liveCompetitions}
+                                serverNow={serverNow}
+                                limit={liveCompetitions.length}
+                                labels={{
+                                    title: tAll('competitions.live.title'),
+                                    subtitle: tAll('competitions.live.subtitle'),
+                                    badge: tAll('competitionMode.badge'),
+                                    ends: tAll('competitions.dates.ends'),
+                                    join: testAccess
+                                        ? t('view')
+                                        : tAll('competitions.details.join'),
+                                    continue: tAll('common.continue'),
+                                    joined: tAll('competitions.status.joined'),
+                                    viewAll: tAll('competitions.home.viewAll'),
+                                }}
+                            />
+                        ) : null
+                    }
+                    hasLiveCompetitions={liveCompetitions.length > 0}
+                />
                 <section className="mt-12 grid gap-5 border-y border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6">
                     <div>
                         <h2 className="text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)]">
@@ -198,7 +182,7 @@ async function CompetitionsPage({ searchParams }: PageProps) {
                     </Link>
                 </section>
             </PlatformPageShell>
-        </PageTransition>
+        </WithoutEntranceAnimations>
     );
 }
 

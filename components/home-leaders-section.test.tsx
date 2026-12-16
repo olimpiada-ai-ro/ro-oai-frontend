@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 
 import { render, screen, within } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
 import type React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -38,7 +39,7 @@ const person = (place: number) => ({
     username: `user${place}`,
     avatar: null,
     avatarInitials: 'U',
-    country: { code: 'RO', name: 'România' },
+    country: { code: 'RO', name: 'Romania' },
 });
 const competitors: LeadingCompetitor[] = [1, 2, 3].map((place) => ({
     ...person(place),
@@ -56,7 +57,12 @@ async function renderSection(leaders: {
     competitors: LeadingCompetitor[];
     solvers: LeadingSolver[];
 }) {
-    render(await HomeLeadersSection({ leaders, locale: 'ro' }));
+    const section = await HomeLeadersSection({ leaders, locale: 'ro' });
+    render(
+        <NextIntlClientProvider locale="ro" messages={{}}>
+            {section}
+        </NextIntlClientProvider>,
+    );
 }
 
 const cards = (name: string) => within(screen.getByRole('list', { name })).getAllByRole('listitem');
@@ -87,6 +93,7 @@ describe('HomeLeadersSection', () => {
         expect(rated[0]).toHaveTextContent(/Locul 1:.*user1.*Maestru.*2299.*Rating/);
         expect(rated[1]).toHaveTextContent(/Locul 2:.*user2.*Candidat Maestru.*2298/);
         expect(within(rated[0]).getByRole('link')).toHaveAttribute('href', '/profile/user1');
+        expect(within(rated[0]).getByRole('img', { name: 'România' })).toBeInTheDocument();
 
         const solving = cards('Top 3 la probleme');
         expect(solving[0]).toHaveTextContent(/Locul 1:.*user11.*1 problemă rezolvată.*10\.681/);

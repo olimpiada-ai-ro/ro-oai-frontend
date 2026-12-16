@@ -1,11 +1,13 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useMemo } from 'react';
 import { ListIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { createLatexClickHandler } from '@/components/latex-content';
 import { RichHtml } from '@/components/rich-html';
 import { rewriteHeadings } from '@/lib/html-tokens';
+import { textDirection } from '@/lib/text-direction';
 
 /**
  * Represents a heading extracted from HTML content for table of contents.
@@ -121,6 +123,7 @@ type TableOfContentsProps = {
  */
 function TableOfContents({ headings }: TableOfContentsProps) {
     const t = useTranslations('editorial');
+    const page = useDirection();
     const minimumLevel = Math.min(...headings.map((heading) => heading.level));
 
     if (headings.length === 0) {
@@ -154,7 +157,7 @@ function TableOfContents({ headings }: TableOfContentsProps) {
                             className="flex min-h-11 items-center border border-transparent px-2 py-2 leading-5 text-[var(--platform-ink-muted)] transition-colors duration-200 hover:border-[var(--platform-line)] hover:bg-[var(--platform-paper)] hover:text-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:hover:text-[var(--platform-violet)]"
                             data-testid="toc-link"
                         >
-                            {heading.text}
+                            <bdi dir={textDirection(heading.text, page)}>{heading.text}</bdi>
                         </a>
                     </li>
                 ))}

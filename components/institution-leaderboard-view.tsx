@@ -173,7 +173,7 @@ export function InstitutionLeaderboardView({
                                                 )
                                             }
                                         >
-                                            <span className="line-clamp-2">
+                                            <span dir="auto" className="line-clamp-2">
                                                 {entry.institution.name}
                                             </span>
                                         </Link>
@@ -314,7 +314,7 @@ export function InstitutionLeaderboardView({
                                                             )
                                                         }
                                                     >
-                                                        <span className="line-clamp-2">
+                                                        <span dir="auto" className="line-clamp-2">
                                                             {entry.institution.name}
                                                         </span>
                                                     </Link>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
@@ -27,9 +28,10 @@ import { RequiredFieldsStatusResponse, RequiredFieldsUpdateRequest } from '@/lib
 import { toast } from 'sonner';
 import { platformSans } from '@/lib/platform-fonts';
 import { cn } from '@/lib/utils';
+import { isolated } from '@/lib/text-direction';
 
 const platformPortalTokensClassName =
-    '[--platform-paper:oklch(0.978_0.014_292)] [--platform-paper-strong:oklch(0.952_0.026_292)] [--platform-ink:oklch(0.22_0.055_282)] [--platform-ink-muted:oklch(0.46_0.044_282)] [--platform-violet:oklch(0.43_0.235_291)] [--platform-violet-strong:oklch(0.36_0.22_291)] [--platform-coral:oklch(0.72_0.18_32)] [--platform-on-accent:oklch(0.2_0.045_282)] [--platform-line:oklch(0.79_0.04_289)] [--platform-line-strong:oklch(0.62_0.06_287)] dark:[--platform-paper:oklch(0.18_0.038_286)] dark:[--platform-paper-strong:oklch(0.215_0.046_286)] dark:[--platform-ink:oklch(0.94_0.016_292)] dark:[--platform-ink-muted:oklch(0.73_0.034_290)] dark:[--platform-violet:oklch(0.72_0.19_292)] dark:[--platform-violet-strong:oklch(0.77_0.17_292)] dark:[--platform-coral:oklch(0.74_0.17_32)] dark:[--platform-line:oklch(0.34_0.055_287)] dark:[--platform-line-strong:oklch(0.5_0.07_287)]';
+    '[--platform-paper:oklch(0.978_0.014_292)] [--platform-paper-strong:oklch(0.952_0.026_292)] [--platform-ink:oklch(0.22_0.055_282)] [--platform-ink-muted:oklch(0.46_0.044_282)] [--platform-violet:oklch(0.43_0.235_291)] [--platform-violet-strong:oklch(0.36_0.22_291)] [--platform-coral:oklch(0.72_0.18_32)] [--platform-coral-strong:oklch(0.53_0.19_32)] [--platform-on-accent:oklch(0.2_0.045_282)] [--platform-line:oklch(0.79_0.04_289)] [--platform-line-strong:oklch(0.62_0.06_287)] dark:[--platform-paper:oklch(0.18_0.038_286)] dark:[--platform-paper-strong:oklch(0.215_0.046_286)] dark:[--platform-ink:oklch(0.94_0.016_292)] dark:[--platform-ink-muted:oklch(0.73_0.034_290)] dark:[--platform-violet:oklch(0.72_0.19_292)] dark:[--platform-violet-strong:oklch(0.77_0.17_292)] dark:[--platform-coral:oklch(0.74_0.17_32)] dark:[--platform-coral-strong:oklch(0.74_0.17_32)] dark:[--platform-line:oklch(0.34_0.055_287)] dark:[--platform-line-strong:oklch(0.5_0.07_287)]';
 
 const fieldClassName =
     'h-11 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)] shadow-none focus-visible:scale-100 focus-visible:border-[var(--platform-violet)] focus-visible:ring-2 focus-visible:ring-[var(--platform-violet)] focus-visible:ring-offset-2 read-only:cursor-default read-only:bg-[var(--platform-paper-strong)] read-only:text-[var(--platform-ink-muted)] disabled:bg-[var(--platform-paper-strong)] disabled:text-[var(--platform-ink-muted)]';
@@ -66,6 +68,7 @@ export function RequiredFieldsGate({
 }: RequiredFieldsGateProps) {
     const t = useTranslations('requiredFields');
     const tCommon = useTranslations('common');
+    const page = useDirection();
     const [status, setStatus] = useState<RequiredFieldsStatusResponse | null>(null);
     const [isLoading, setIsLoading] = useState(joined);
     const [loadError, setLoadError] = useState(false);
@@ -213,7 +216,7 @@ export function RequiredFieldsGate({
                     )}
                 >
                     <div className="grid gap-4 p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-5">
-                        <span className="grid h-11 w-11 place-items-center border border-[var(--platform-coral)] bg-[var(--platform-paper)] text-[var(--platform-coral)]">
+                        <span className="grid h-11 w-11 place-items-center border border-[var(--platform-coral)] bg-[var(--platform-paper)] text-[var(--platform-coral-strong)]">
                             <AlertCircle className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
@@ -311,7 +314,9 @@ export function RequiredFieldsGate({
                                         {t('dialog.title')}
                                     </DialogTitle>
                                     <DialogDescription className="mt-1 max-w-xl text-sm leading-6 text-[var(--platform-ink-muted)]">
-                                        {t('dialog.description', { competitionName })}
+                                        {t('dialog.description', {
+                                            competitionName: isolated(competitionName, page),
+                                        })}
                                     </DialogDescription>
                                 </div>
                             </div>
@@ -395,7 +400,7 @@ export function RequiredFieldsGate({
                                                     <SelectItem
                                                         key={grade}
                                                         value={grade}
-                                                        className="min-h-11 rounded-none ps-8 pe-3 focus:bg-[var(--platform-paper-strong)] focus:text-[var(--platform-ink)] [&>span]:start-2 [&>span]:left-auto"
+                                                        className="min-h-11 rounded-none ps-8 focus:bg-[var(--platform-paper-strong)] focus:text-[var(--platform-ink)] [&>span]:start-2 [&>span]:left-auto"
                                                     >
                                                         {grade}
                                                     </SelectItem>
@@ -518,7 +523,7 @@ export function RequiredFieldsGate({
                                 className="mx-5 mb-5 flex items-start gap-3 border border-[var(--platform-coral)] bg-[color-mix(in_oklch,var(--platform-coral)_9%,var(--platform-paper))] p-3 text-sm leading-6 text-[var(--platform-ink)] sm:mx-6 sm:mb-6"
                             >
                                 <AlertCircle
-                                    className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral)]"
+                                    className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral-strong)]"
                                     aria-hidden="true"
                                 />
                                 <span>{t('error')}</span>

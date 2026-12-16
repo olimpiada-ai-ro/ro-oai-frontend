@@ -302,7 +302,7 @@ export function InstitutionSearchSelect({
                     >
                         <span className="flex items-start gap-2 text-sm text-[var(--platform-ink)]">
                             <AlertCircle
-                                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--platform-coral)]"
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--platform-coral-strong)]"
                                 aria-hidden="true"
                             />
                             {countiesError}
@@ -347,7 +347,7 @@ export function InstitutionSearchSelect({
                                 role="alert"
                             >
                                 <AlertCircle
-                                    className="mb-3 h-8 w-8 text-[var(--platform-coral)]"
+                                    className="mb-3 h-8 w-8 text-[var(--platform-coral-strong)]"
                                     aria-hidden="true"
                                 />
                                 <p className="text-sm font-bold text-[var(--platform-ink)]">
@@ -399,7 +399,10 @@ export function InstitutionSearchSelect({
                                                         decorative
                                                         className="mt-0.5 shrink-0"
                                                     />
-                                                    <h4 className="font-medium text-sm line-clamp-2 flex-1">
+                                                    <h4
+                                                        dir="auto"
+                                                        className="font-medium text-sm line-clamp-2 flex-1"
+                                                    >
                                                         {institution.name}
                                                     </h4>
                                                     {selectedInstitutionId === institution.id && (
@@ -451,7 +454,7 @@ export function InstitutionSearchSelect({
                     >
                         {submitting ? (
                             <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                <Loader2 className="me-2 h-4 w-4 animate-spin" />
                                 {t('institutions.submitting')}
                             </>
                         ) : (

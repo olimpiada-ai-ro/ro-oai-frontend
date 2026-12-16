@@ -1,5 +1,5 @@
 import { CheckCircle2, Clock3, Users } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { splitTypicalMinutes } from '@/lib/problem-catalog';
 import type { ProblemProgressStatus, ProblemStats } from '@/lib/types';
@@ -121,11 +121,12 @@ export function ProblemStatsPanel({
     className?: string;
 }) {
     const t = useTranslations('problems.stats');
+    const number = new Intl.NumberFormat(useLocale());
     const typical =
         stats.typicalSolveMinutes === null ? null : formatTypicalTime(t, stats.typicalSolveMinutes);
     const facts = [
-        { label: t('attemptedTitle'), value: stats.attemptedCount.toLocaleString(), icon: Users },
-        { label: t('solvedTitle'), value: stats.solvedCount.toLocaleString(), icon: CheckCircle2 },
+        { label: t('attemptedTitle'), value: number.format(stats.attemptedCount), icon: Users },
+        { label: t('solvedTitle'), value: number.format(stats.solvedCount), icon: CheckCircle2 },
         {
             label: t('typicalTitle'),
             value: typical ? t('typical', { time: typical }) : null,

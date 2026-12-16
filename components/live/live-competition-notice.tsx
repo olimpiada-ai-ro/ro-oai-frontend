@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useCallback, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 
@@ -20,6 +21,7 @@ import {
 } from '@/lib/live-competitions';
 import type { LiveNoticeLabels } from '@/lib/live-notice-labels';
 import { platformSans } from '@/lib/platform-fonts';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 
 type LiveCompetitionNoticeProps = {
@@ -59,6 +61,7 @@ function track(section: string, from: string, to: string) {
  */
 export function LiveCompetitionNotice({ labels, initialDismissedIds }: LiveCompetitionNoticeProps) {
     const pathname = usePathname();
+    const page = useDirection();
     const { serverNow, testAccess } = useCompetitionData();
     const { live } = useLiveCompetitions();
     const [dismissedIds, setDismissedIds] = useState(initialDismissedIds);
@@ -99,7 +102,10 @@ export function LiveCompetitionNotice({ labels, initialDismissedIds }: LiveCompe
                     {/* A phone has two short lines: the name, then the mark and the time left. */}
                     <LiveDot pulse className="sm:hidden" />
                     <span className="flex min-w-0 items-center gap-1.5 sm:order-2">
-                        <span className="min-w-0 truncate text-sm font-semibold leading-5 text-[var(--header-ink)] underline-offset-4 group-hover:underline">
+                        <span
+                            dir={textDirection(competition.name, page)}
+                            className="min-w-0 truncate text-sm font-semibold leading-5 text-[var(--header-ink)] underline-offset-4 group-hover:underline"
+                        >
                             {competition.name}
                         </span>
                         <ArrowRight
@@ -148,7 +154,7 @@ export function LiveCompetitionNotice({ labels, initialDismissedIds }: LiveCompe
                         title={labels.viewAll}
                         className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-sm px-2 font-mono text-xs font-bold tabular-nums text-[var(--header-ink-muted-strong)] underline-offset-4 hover:text-[var(--header-accent-strong)] hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[var(--header-focus)]"
                     >
-                        +{others}
+                        <bdi dir="ltr">+{others}</bdi>
                     </Link>
                 ) : null}
 

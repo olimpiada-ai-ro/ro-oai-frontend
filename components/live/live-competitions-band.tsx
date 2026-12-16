@@ -1,10 +1,14 @@
 import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { useLocale } from 'next-intl';
 
 import { LiveDot } from '@/components/live/live-dot';
 import { LiveTimeLeft } from '@/components/live/live-time-left';
 import { TitleText } from '@/components/title-text';
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
 import { getElapsedShare, type LiveCompetition } from '@/lib/live-competitions';
+import { textDirection } from '@/lib/text-direction';
+import type { Locale } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 export type LiveCompetitionsBandLabels = {
@@ -49,6 +53,7 @@ function LiveCard({
     serverNow: string;
     labels: LiveCompetitionsBandLabels;
 }) {
+    const page = getLocaleDirection(useLocale() as Locale);
     const elapsed = getElapsedShare(
         competition.startTime,
         competition.endTime,
@@ -91,15 +96,19 @@ function LiveCard({
                 ) : null}
             </div>
 
-            <h3 className="mt-4 line-clamp-3 text-pretty text-xl font-semibold leading-tight tracking-[-0.025em] sm:text-2xl">
+            <h3
+                dir={textDirection(competition.name, page)}
+                className="mt-4 line-clamp-3 text-pretty text-xl font-semibold leading-tight tracking-[-0.025em] sm:text-2xl"
+            >
                 <TitleText text={competition.name} />
             </h3>
             {competition.description ? (
                 <p
+                    dir={textDirection(competition.description, page)}
                     className={cn(
                         'mt-2 line-clamp-2 text-sm leading-6',
                         featured
-                            ? 'text-[color-mix(in_oklch,var(--live-paper)_82%,transparent)]'
+                            ? 'text-[var(--live-on-violet-muted)]'
                             : 'text-[var(--live-ink-muted)]',
                     )}
                 >
@@ -133,7 +142,7 @@ function LiveCard({
                         className={cn(
                             'text-sm font-medium',
                             featured
-                                ? 'text-[color-mix(in_oklch,var(--live-paper)_88%,transparent)]'
+                                ? 'text-[var(--live-on-violet-muted)]'
                                 : 'text-[var(--live-ink-muted-strong)]',
                         )}
                         closingSoonClassName={cn(

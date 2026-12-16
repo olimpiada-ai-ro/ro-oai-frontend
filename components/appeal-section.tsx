@@ -1,9 +1,10 @@
 'use client';
 
 import { AnimatePresence, m } from 'framer-motion';
+import { useDirection } from '@radix-ui/react-direction';
 import { useEffect, useMemo, useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     AlertCircle,
     Check,
@@ -46,10 +47,13 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { createAppeals, getMyAppeals, type AppealResponse } from '@/lib/api';
+import { formatShortScore } from '@/lib/i18n-formatting';
 import { platformSans } from '@/lib/platform-fonts';
+import { textDirection } from '@/lib/text-direction';
 import type { CompetitionUserResponse } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { subscribeToMediaQuery } from '@/lib/media-query';
+import { useAppealAnswers } from '@/hooks/use-appeal-answers';
 
 interface AppealSectionProps {
     competition: CompetitionUserResponse;
@@ -71,7 +75,7 @@ const secondaryButtonClassName =
     'min-h-11 rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-4 text-[var(--platform-ink)] shadow-none hover:-translate-y-0.5 hover:bg-[var(--platform-paper-strong)] active:translate-y-0 active:scale-[0.98]';
 
 const portalPlatformThemeClassName =
-    '[--platform-paper:oklch(0.978_0.014_292)] [--platform-paper-strong:oklch(0.952_0.026_292)] [--platform-ink:oklch(0.22_0.055_282)] [--platform-ink-muted:oklch(0.46_0.044_282)] [--platform-ink-muted-strong:oklch(0.34_0.047_282)] [--platform-violet:oklch(0.43_0.235_291)] [--platform-violet-strong:oklch(0.36_0.22_291)] [--platform-citron:oklch(0.89_0.185_116)] [--platform-coral:oklch(0.72_0.18_32)] [--platform-on-accent:oklch(0.2_0.045_282)] [--platform-line:oklch(0.79_0.04_289)] [--platform-line-strong:oklch(0.62_0.06_287)] dark:[--platform-paper:oklch(0.18_0.038_286)] dark:[--platform-paper-strong:oklch(0.215_0.046_286)] dark:[--platform-ink:oklch(0.94_0.016_292)] dark:[--platform-ink-muted:oklch(0.73_0.034_290)] dark:[--platform-ink-muted-strong:oklch(0.82_0.026_290)] dark:[--platform-violet:oklch(0.72_0.19_292)] dark:[--platform-violet-strong:oklch(0.77_0.17_292)] dark:[--platform-citron:oklch(0.86_0.17_116)] dark:[--platform-coral:oklch(0.74_0.17_32)] dark:[--platform-line:oklch(0.34_0.055_287)] dark:[--platform-line-strong:oklch(0.5_0.07_287)]';
+    '[--platform-paper:oklch(0.978_0.014_292)] [--platform-paper-strong:oklch(0.952_0.026_292)] [--platform-ink:oklch(0.22_0.055_282)] [--platform-ink-muted:oklch(0.46_0.044_282)] [--platform-ink-muted-strong:oklch(0.34_0.047_282)] [--platform-violet:oklch(0.43_0.235_291)] [--platform-violet-strong:oklch(0.36_0.22_291)] [--platform-citron:oklch(0.89_0.185_116)] [--platform-coral:oklch(0.72_0.18_32)] [--platform-focus:oklch(0.58_0.19_32)] [--platform-on-accent:oklch(0.2_0.045_282)] [--platform-line:oklch(0.79_0.04_289)] [--platform-line-strong:oklch(0.62_0.06_287)] dark:[--platform-paper:oklch(0.18_0.038_286)] dark:[--platform-paper-strong:oklch(0.215_0.046_286)] dark:[--platform-ink:oklch(0.94_0.016_292)] dark:[--platform-ink-muted:oklch(0.73_0.034_290)] dark:[--platform-ink-muted-strong:oklch(0.82_0.026_290)] dark:[--platform-violet:oklch(0.72_0.19_292)] dark:[--platform-violet-strong:oklch(0.77_0.17_292)] dark:[--platform-citron:oklch(0.86_0.17_116)] dark:[--platform-coral:oklch(0.74_0.17_32)] dark:[--platform-focus:oklch(0.74_0.17_32)] dark:[--platform-line:oklch(0.34_0.055_287)] dark:[--platform-line-strong:oklch(0.5_0.07_287)]';
 
 const portalSurfaceClassName =
     'rounded-none border-2 border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)] shadow-[8px_8px_0_color-mix(in_oklch,var(--platform-violet)_24%,transparent)] sm:rounded-none';
@@ -229,6 +233,8 @@ function SubmittedAppealRow({
     reducedMotion: boolean;
 }) {
     const t = useTranslations('appeals');
+    const page = useDirection();
+    const problemTitle = appeal.problemTitle ?? t('problemFallback', { id: appeal.problemId });
     const [expanded, setExpanded] = useState(false);
     const config = STATUS_CONFIG[appeal.status];
     const StatusIcon = config.icon;
@@ -254,8 +260,11 @@ function SubmittedAppealRow({
                     <StatusIcon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold text-[var(--platform-ink)] sm:text-base">
-                        {appeal.problemTitle ?? t('problemFallback', { id: appeal.problemId })}
+                    <span
+                        dir={textDirection(problemTitle, page)}
+                        className="block truncate text-sm font-semibold text-[var(--platform-ink)] sm:text-base"
+                    >
+                        {problemTitle}
                     </span>
                     <span className={cn('mt-1 block text-xs font-semibold', config.tone)}>
                         {t(`status.${config.labelKey}`)}
@@ -328,6 +337,7 @@ function DraftProblemRow({
     reducedMotion: boolean;
 }) {
     const t = useTranslations('appeals');
+    const page = useDirection();
     const characterCount = explanation.trim().length;
     const isValid = characterCount >= MIN_EXPLANATION_LENGTH;
     const showError = characterCount > 0 && !isValid;
@@ -347,7 +357,10 @@ function DraftProblemRow({
                 <span className="grid h-8 w-8 shrink-0 place-items-center bg-[var(--platform-citron)] text-xs font-bold tabular-nums text-[var(--platform-on-accent)] shadow-[2px_2px_0_var(--platform-violet)]">
                     {index + 1}
                 </span>
-                <h4 className="min-w-0 truncate text-sm font-semibold text-[var(--platform-ink)]">
+                <h4
+                    dir={textDirection(problemTitle, page)}
+                    className="min-w-0 truncate text-sm font-semibold text-[var(--platform-ink)]"
+                >
                     {problemTitle}
                 </h4>
                 <TooltipProvider delayDuration={200}>
@@ -425,7 +438,9 @@ function DraftProblemRow({
 
 export function AppealSection({ competition }: AppealSectionProps) {
     const t = useTranslations('appeals');
+    const page = useDirection();
     const { status } = useSession();
+    const locale = useLocale();
     const reducedMotion = useReducedMotion();
     const [appeals, setAppeals] = useState<AppealResponse[]>([]);
     const [loading, setLoading] = useState(true);
@@ -515,6 +530,16 @@ export function AppealSection({ competition }: AppealSectionProps) {
         };
     }, [competition.appealDeadline, competition.id, isAuthenticated, loadRevision, status]);
 
+    // The window in which another appeal is written stays as it is, and so does the page under
+    // it: an answer that arrives meanwhile shows once the window is closed.
+    const isWriting = submitting || (dialogOpen && !isExpired);
+    useAppealAnswers({
+        competitionId: competition.id,
+        waiting: appeals.some((appeal) => appeal.status === 'PENDING'),
+        paused: !isAuthenticated || loading || loadError || isWriting,
+        onAnswer: setAppeals,
+    });
+
     useEffect(() => {
         if (!showCelebration) return;
         const timeout = window.setTimeout(() => setShowCelebration(false), 2000);
@@ -571,7 +596,9 @@ export function AppealSection({ competition }: AppealSectionProps) {
         );
     }
 
-    const canSubmitNew = !isExpired && addableProblems.length > 0;
+    // Problems already chosen in the window count too: otherwise choosing the last one takes
+    // away the window in which its appeal is written, and the button that opens it.
+    const canSubmitNew = !isExpired && availableProblems.length > 0;
     const hasSubmitted = appeals.length > 0 || competition.hasAppeal;
 
     const addProblem = (problemId: number) => {
@@ -616,7 +643,9 @@ export function AppealSection({ competition }: AppealSectionProps) {
             );
             setSubmitSuccess(true);
             await new Promise((resolve) => window.setTimeout(resolve, 1200));
-            setAppeals((previous) => [...previous, ...results]);
+            // They are sent side by side and may be stored in another order. The page lists them
+            // as the server does, so that none changes its place when it asks for them again.
+            setAppeals((previous) => [...previous, ...results].sort((a, b) => a.id - b.id));
             setDrafts([]);
             setSubmitSuccess(false);
             setDialogOpen(false);
@@ -796,12 +825,15 @@ export function AppealSection({ competition }: AppealSectionProps) {
                                                     />
                                                 )}
                                             </span>
-                                            <span className="min-w-0 truncate text-sm font-semibold">
+                                            <span
+                                                dir={textDirection(problem.title, page)}
+                                                className="min-w-0 truncate text-sm font-semibold"
+                                            >
                                                 {problem.title}
                                             </span>
                                             {problem.lastAttemptedScore !== null && (
                                                 <span className="text-xs font-semibold tabular-nums text-[var(--platform-ink-muted)]">
-                                                    ({problem.lastAttemptedScore}p)
+                                                    {`(${formatShortScore(problem.lastAttemptedScore, locale)}p)`}
                                                 </span>
                                             )}
                                         </m.button>
@@ -944,7 +976,9 @@ export function AppealSection({ competition }: AppealSectionProps) {
     const submittedView =
         appeals.length > 0 ? (
             <div className="relative">
-                {showCelebration && <ConfettiCelebration />}
+                {/* Its own AnimatePresence, because the one around the page skips first animations:
+                    each piece would start at the end of its flight, where it is transparent. */}
+                <AnimatePresence>{showCelebration && <ConfettiCelebration />}</AnimatePresence>
                 <section className="platform-panel overflow-hidden" aria-labelledby="appeals-title">
                     <header className="flex flex-col gap-4 border-b border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                         <div className="flex min-w-0 items-center gap-3">
@@ -1100,7 +1134,7 @@ export function AppealSection({ competition }: AppealSectionProps) {
                         </AlertDialogCancel>
                         <AlertDialogAction
                             onClick={confirmDiscard}
-                            className="min-h-11 rounded-none bg-red-700 text-white hover:bg-red-800 active:scale-[0.98] dark:bg-red-500 dark:text-red-950 dark:hover:bg-red-400"
+                            className="min-h-11 rounded-none bg-red-700 text-white hover:bg-red-800 active:scale-[0.98] dark:bg-red-400 dark:text-red-950 dark:hover:bg-red-300"
                         >
                             {t('discard')}
                         </AlertDialogAction>

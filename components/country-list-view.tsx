@@ -12,15 +12,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/i18n/routing';
 import { getCountryOverviews } from '@/lib/api';
 import { getCountryDisplayName } from '@/lib/country-display';
+import { getCountrySearchTexts } from '@/lib/country-search';
+import { filterBySearch } from '@/lib/search-text';
 import type { CountryOverview } from '@/lib/types';
-
-function normalizeSearchValue(value: string, locale: string) {
-    return value
-        .normalize('NFD')
-        .replace(/\p{Mark}/gu, '')
-        .toLocaleLowerCase(locale)
-        .trim();
-}
 
 export function CountryListView() {
     const t = useTranslations();
@@ -51,23 +45,16 @@ export function CountryListView() {
 
     const filteredCountries = useMemo(() => {
         const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-        const normalizedQuery = normalizeSearchValue(searchQuery, locale);
+        const found = filterBySearch(countries, searchQuery, locale, ({ country }) =>
+            getCountrySearchTexts(country, locale),
+        );
 
-        return countries
-            .filter(({ country }) => {
-                if (!normalizedQuery) return true;
-                const displayName = getCountryDisplayName(country, locale);
-                return (
-                    normalizeSearchValue(displayName, locale).includes(normalizedQuery) ||
-                    normalizeSearchValue(country.code, locale).includes(normalizedQuery)
-                );
-            })
-            .sort((first, second) =>
-                collator.compare(
-                    getCountryDisplayName(first.country, locale),
-                    getCountryDisplayName(second.country, locale),
-                ),
-            );
+        return found.sort((first, second) =>
+            collator.compare(
+                getCountryDisplayName(first.country, locale),
+                getCountryDisplayName(second.country, locale),
+            ),
+        );
     }, [countries, locale, searchQuery]);
 
     const numberFormatter = useMemo(() => new Intl.NumberFormat(locale), [locale]);

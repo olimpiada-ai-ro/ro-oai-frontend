@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "bearbeitbarer Markdown-Text"
+        },
+        "toolbar": {
+            "undo": "Rückgängig ({shortcut})",
+            "redo": "Wiederholen ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Blocktyp",
+                "selectBlockTypeTooltip": "Blocktyp wählen"
+            },
+            "blockTypes": {
+                "paragraph": "Absatz",
+                "quote": "Zitat",
+                "heading": "Überschrift {level}"
+            },
+            "bold": "Fett",
+            "removeBold": "Fettschrift entfernen",
+            "italic": "Kursiv",
+            "removeItalic": "Kursivschrift entfernen",
+            "underline": "Unterstrichen",
+            "removeUnderline": "Unterstreichung entfernen",
+            "strikethrough": "Durchgestrichen",
+            "removeStrikethrough": "Durchstreichung entfernen",
+            "inlineCode": "Code im Text",
+            "removeInlineCode": "Code-Format entfernen",
+            "toggleGroup": "Schaltflächengruppe",
+            "bulletedList": "Aufzählung",
+            "numberedList": "Nummerierte Liste",
+            "checkList": "Checkliste",
+            "richText": "Visueller Editor",
+            "source": "Markdown",
+            "image": "Bild einfügen",
+            "link": "Link einfügen",
+            "table": "Tabelle einfügen",
+            "codeBlock": "Codeblock einfügen",
+            "thematicBreak": "Trennlinie einfügen"
+        },
+        "codeBlock": {
+            "language": "Sprache des Codeblocks",
+            "selectLanguage": "Sprache des Codeblocks wählen",
+            "inlineLanguage": "Sprache"
+        },
+        "codeblock": {
+            "delete": "Codeblock löschen",
+            "continueAfter": "Nach dem Codeblock weiterschreiben",
+            "continueAfterHint": "Erstellt einen Absatz nach dem Codeblock. Tastenkürzel: Ctrl oder Command + Enter."
+        },
+        "createLink": {
+            "url": "Webadresse (URL)",
+            "urlPlaceholder": "Webadresse auswählen oder einfügen",
+            "text": "Linktext",
+            "textTooltip": "Der Text, der anstelle der Adresse angezeigt wird",
+            "title": "Titel des Links",
+            "titleTooltip": "Titel, der erscheint, wenn der Mauszeiger auf dem Link steht",
+            "saveTooltip": "Link speichern",
+            "cancelTooltip": "Änderung abbrechen"
+        },
+        "linkPreview": {
+            "open": "{url} in einem neuen Tab öffnen",
+            "edit": "Link bearbeiten",
+            "copyToClipboard": "Link kopieren",
+            "copied": "Kopiert!",
+            "remove": "Link entfernen"
+        },
+        "imageEditor": {
+            "deleteImage": "Bild entfernen",
+            "editImage": "Bild bearbeiten"
+        },
+        "uploadImage": {
+            "dialogTitle": "Bild hochladen",
+            "description": "Wählen Sie eine PNG- oder JPEG-Datei mit höchstens 1 MB.",
+            "uploadInstructions": "PNG- oder JPEG-Bild von Ihrem Gerät hochladen",
+            "alt": "Alternativtext",
+            "title": "Titel (optional)",
+            "fileRequired": "Wählen Sie ein Bild aus, bevor Sie fortfahren.",
+            "uploadError": "Das Bild konnte nicht hochgeladen werden.",
+            "uploading": "Wird hochgeladen...",
+            "add": "Bild hinzufügen"
+        },
+        "table": {
+            "deleteTable": "Tabelle löschen",
+            "columnMenu": "Spaltenmenü",
+            "textAlignment": "Textausrichtung",
+            "alignLeft": "Linksbündig",
+            "alignCenter": "Zentriert",
+            "alignRight": "Rechtsbündig",
+            "insertColumnLeft": "Spalte links einfügen",
+            "insertColumnRight": "Spalte rechts einfügen",
+            "deleteColumn": "Diese Spalte löschen",
+            "rowMenu": "Zeilenmenü",
+            "insertRowAbove": "Zeile darüber einfügen",
+            "insertRowBelow": "Zeile darunter einfügen",
+            "deleteRow": "Diese Zeile löschen",
+            "addColumn": "Spalte hinzufügen",
+            "addRow": "Zeile hinzufügen"
+        },
+        "dialogControls": {
+            "save": "Speichern",
+            "cancel": "Abbrechen"
+        },
+        "code": {
+            "area": "Code",
+            "find": "Suchen",
+            "replaceWith": "Ersetzen durch",
+            "next": "nächster",
+            "previous": "vorheriger",
+            "all": "alle",
+            "matchCase": "Groß-/Kleinschreibung beachten",
+            "regexp": "Regex",
+            "byWord": "ganze Wörter",
+            "replace": "ersetzen",
+            "replaceAll": "alle ersetzen",
+            "close": "schließen",
+            "currentMatch": "aktueller Treffer",
+            "onLine": "in Zeile",
+            "replacedMatch": "Treffer in Zeile {line} ersetzt",
+            "replacedMatches": "ersetzte Treffer: {count}",
+            "goToLine": "Gehe zu Zeile",
+            "go": "OK",
+            "foldLine": "Zeile einklappen",
+            "unfoldLine": "Zeile ausklappen",
+            "foldedCode": "eingeklappter Code",
+            "unfold": "ausklappen",
+            "foldedLines": "Eingeklappte Zeilen",
+            "unfoldedLines": "Ausgeklappte Zeilen",
+            "to": "bis",
+            "selectionDeleted": "Markierter Text gelöscht",
+            "completions": "Vorschläge",
+            "controlCharacter": "Steuerzeichen",
+            "diagnostics": "Probleme",
+            "noDiagnostics": "Keine Probleme"
+        }
+    },
     "header": {
         "openMenu": "Menü öffnen",
         "closeMenu": "Menü schließen",
@@ -998,7 +1132,7 @@
             "enabledSince": "Aktiviert seit {date}",
             "resend": "Link erneut senden",
             "resent": "Wir haben einen neuen Bestätigungslink gesendet.",
-            "tooSoon": "Warte eine Minute, bevor du eine weitere E-Mail sendest.",
+            "tooSoon": "Du kannst eine E-Mail pro Minute und höchstens 10 in 24 Stunden senden. Versuche es später erneut.",
             "saveError": "Die E-Mail-Sichtbarkeit konnte nicht gespeichert werden. Versuche es erneut."
         },
         "consentGeneralAnouncements": "Allgemeine Ankündigungen",

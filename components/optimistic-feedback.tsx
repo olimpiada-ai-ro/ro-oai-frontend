@@ -86,7 +86,7 @@ export function OptimisticFeedback({
             {children}
 
             {showIndicator && (
-                <div className="absolute -right-8 top-1/2 -translate-y-1/2">
+                <div className="absolute -end-8 top-1/2 -translate-y-1/2">
                     {(isPending || isOptimistic) && (
                         <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
                     )}

@@ -299,16 +299,16 @@
         --secondary-foreground: 222 47% 11%;
 
         /* Muted - For less prominent text and backgrounds */
-        /* Contrast ratio: 5.2:1 (Exceeds WCAG AA requirement of 4.5:1) */
+        /* Contrast ratio 5.7:1 on white, 4.9:1 on the platform's paper-strong */
         --muted: 210 40% 96%;
-        --muted-foreground: 215 16% 47%;
+        --muted-foreground: 215 16% 42%;
 
         /* Accent - Complementary purple for highlights */
         --accent: 262 83% 58%;
         --accent-foreground: 0 0% 100%;
 
-        /* Destructive - Clear red for errors */
-        --destructive: 0 84% 60%;
+        /* Destructive - Clear red for errors: 6.4:1 under white text, 5.5:1 as text on paper */
+        --destructive: 0 74% 42%;
         --destructive-foreground: 0 0% 100%;
 
         /* Semantic colors */
@@ -413,13 +413,13 @@
         --muted: 215 28% 17%;
         --muted-foreground: 217 10% 64%;
 
-        /* Accent - Slightly desaturated purple for dark mode comfort */
+        /* Accent - Slightly desaturated purple for dark mode comfort; its text 4.6:1 */
         --accent: 262 73% 63%;
-        --accent-foreground: 222 47% 11%;
+        --accent-foreground: 222 47% 4%;
 
-        /* Destructive */
-        --destructive: 0 72% 51%;
-        --destructive-foreground: 210 40% 98%;
+        /* Destructive: 6.5:1 under dark text, 5.4:1 as text on a card */
+        --destructive: 0 90% 71%;
+        --destructive-foreground: 222 47% 11%;
 
         /* Semantic colors - Adjusted for dark mode */
         /* Success contrast ratio: 6.5:1 (Exceeds WCAG AA requirement) */
@@ -556,6 +556,25 @@
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
+    }
+
+    /*
+     * A box that scrolls holds everything inside it. Texts for screen readers (`sr-only`) are
+     * positioned absolutely, and a box without a position of its own neither scrolls nor cuts
+     * those: they stayed where the full width and length of a table put them, and a phone could
+     * be swiped off the page onto an empty one. Tailwind writes this for variants such as
+     * `md:overflow-x-auto` too. `:where` gives it no weight, so that `sticky`, `fixed` or
+     * `absolute` on the same box wins.
+     */
+    :where(
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto,
+        .overflow-scroll,
+        .overflow-x-scroll,
+        .overflow-y-scroll
+    ) {
+        position: relative;
     }
 
     /* Optimal line length for readability */
@@ -1168,13 +1187,13 @@
 
 .themed-html :where(ul) {
     list-style-type: disc;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
     margin: 0.75rem 0;
 }
 
 .themed-html :where(ol) {
     list-style-type: decimal;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
     margin: 0.75rem 0;
 }
 
@@ -1183,8 +1202,8 @@
 }
 
 .themed-html :where(blockquote) {
-    border-left: 3px solid hsl(var(--border));
-    padding-left: 1rem;
+    border-inline-start: 3px solid hsl(var(--border));
+    padding-inline-start: 1rem;
     color: hsl(var(--muted-foreground));
     margin: 1rem 0;
 }
@@ -1209,7 +1228,7 @@
 .themed-html :where(th) {
     background-color: hsl(var(--muted));
     color: hsl(var(--foreground));
-    text-align: left;
+    text-align: start;
 }
 
 .themed-html :first-child {
@@ -1226,18 +1245,16 @@
  */
 
 /* RTL base styles */
-[dir='rtl'] {
-    /* Ensure text alignment follows direction */
+html[dir='rtl'] {
+    /* Texts begin on the right, but for those in the middle of their box */
     text-align: right;
 }
 
-/* RTL-aware flexbox utilities */
-[dir='rtl'] .flex-row {
-    flex-direction: row-reverse;
-}
-
-[dir='rtl'] .flex-row-reverse {
-    flex-direction: row;
+/* A title in Arabic on a left-to-right page stays on the left with the others, as one in English
+   stays on the right on an Arabic page. Only a whole document goes to its own side (text-start),
+   what its author marked inside it, and what is being typed. */
+:where(html[dir='ltr'] [dir='rtl']:not(textarea, .themed-html *)) {
+    text-align: left;
 }
 
 /* RTL-aware spacing - swap left/right margins and paddings */
@@ -1279,46 +1296,34 @@
     border-bottom-left-radius: var(--radius);
 }
 
-/* RTL-aware borders */
-[dir='rtl'] .border-l {
-    border-left-width: 0;
-    border-right-width: 1px;
-}
-
-[dir='rtl'] .border-r {
-    border-right-width: 0;
-    border-left-width: 1px;
-}
-
-/* RTL-aware positioning */
-[dir='rtl'] .left-0 {
-    left: auto;
-    right: 0;
-}
-
-[dir='rtl'] .right-0 {
-    right: auto;
-    left: 0;
-}
-
 /* RTL-aware transforms for icons and arrows */
 [dir='rtl'] .rtl-flip {
     transform: scaleX(-1);
 }
 
-/* RTL-aware list styles */
-[dir='rtl'] .themed-html :where(ul),
-[dir='rtl'] .themed-html :where(ol) {
-    padding-left: 0;
-    padding-right: 1.25rem;
+/* The title stands after the name as the page reads, whichever way the name itself is written */
+[dir='rtl'] .user-identity-presentation {
+    direction: rtl;
 }
 
-/* RTL-aware blockquote */
-[dir='rtl'] .themed-html :where(blockquote) {
-    border-left: none;
-    border-right: 3px solid hsl(var(--border));
-    padding-left: 0;
-    padding-right: 1rem;
+/* A text cut to a few lines ends in dots. One that runs against the page ends at the edge it is
+   aligned to, and the dots come beyond that edge: this leaves them room, outside the text. */
+[dir='rtl'] [class*='line-clamp-']:is([dir='ltr'], [dir='auto']),
+html[dir='ltr'] [class*='line-clamp-'][dir='rtl'] {
+    box-sizing: content-box;
+    margin-inline-end: -1em;
+    padding-inline-end: 1em;
+}
+
+/* Code and formulas are written from left to right here too */
+[dir='rtl'] :where(pre, code),
+[dir='rtl'] .katex {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+[dir='rtl'] :where(pre) {
+    text-align: left;
 }
 
 /* RTL-aware table scroll indicators */
@@ -1354,6 +1359,14 @@
 [dir='rtl'] textarea,
 [dir='rtl'] select {
     text-align: right;
+}
+
+/* What is typed on a line keeps its own direction: an address or a username is Latin here too.
+   Not by its first letter in a textarea, where an Arabic paragraph may well begin with a Latin
+   name: ui/textarea.tsx gives it the direction of its words. */
+[dir='rtl'] input:not([type]),
+[dir='rtl'] input:is([type='text'], [type='search'], [type='email'], [type='url'], [type='tel']) {
+    unicode-bidi: plaintext;
 }
 
 [dir='rtl'] input[type='number'] {
@@ -1462,6 +1475,32 @@ div.latex-display {
  * over Tailwind Typography defaults.
  * ========================================================================== */
 
+/* Syntax colours: GitHub's, with the comments, keywords and function names of light mode a
+   little darker, for 4.5:1 on the violet paper too. The article editor writes with them as well. */
+.themed-html .code-block,
+.article-rich-editor__root .cm-editor {
+    --hl-base: #1f2328;
+    --hl-comment: #59636e;
+    --hl-keyword: #c51f2b;
+    --hl-string: #0a3069;
+    --hl-number: #0550ae;
+    --hl-func: #7742d1;
+    --hl-tag: #116329;
+    --hl-meta: #953800;
+}
+
+.dark .themed-html .code-block,
+.dark .article-rich-editor__root .cm-editor {
+    --hl-base: #e6edf3;
+    --hl-comment: #8b949e;
+    --hl-keyword: #ff7b72;
+    --hl-string: #a5d6ff;
+    --hl-number: #79c0ff;
+    --hl-func: #d2a8ff;
+    --hl-tag: #7ee787;
+    --hl-meta: #ffa657;
+}
+
 .themed-html .code-block {
     /* ── Light theme (default) ─────────────────────────────────── */
     --code-accent: #0969da;
@@ -1471,7 +1510,6 @@ div.latex-display {
     --code-border-soft: #eaeef2;
     --code-fg: #1f2328;
     --code-fg-muted: #59636e;
-    --code-fg-subtle: #818b98;
     --code-chrome-idle: #d0d7de;
     --code-gutter-bg: rgba(175, 184, 193, 0.08);
     --code-row-hover: rgba(175, 184, 193, 0.12);
@@ -1482,16 +1520,6 @@ div.latex-display {
     --code-copied-bg: rgba(26, 127, 55, 0.1);
     --code-copied-border: rgba(26, 127, 55, 0.4);
     --code-copied-fg: #1a7f37;
-
-    /* ── Syntax tokens — GitHub Light ─────────────────────────── */
-    --hl-base: #1f2328;
-    --hl-comment: #6e7781;
-    --hl-keyword: #cf222e;
-    --hl-string: #0a3069;
-    --hl-number: #0550ae;
-    --hl-func: #8250df;
-    --hl-tag: #116329;
-    --hl-meta: #953800;
 
     position: relative;
     margin: 1.5rem 0;
@@ -1520,7 +1548,6 @@ div.latex-display {
     --code-border-soft: rgba(240, 246, 252, 0.08);
     --code-fg: #e6edf3;
     --code-fg-muted: #8b949e;
-    --code-fg-subtle: rgba(139, 148, 158, 0.65);
     --code-chrome-idle: rgba(139, 148, 158, 0.3);
     --code-gutter-bg: rgba(110, 118, 129, 0.08);
     --code-row-hover: rgba(240, 246, 252, 0.04);
@@ -1531,15 +1558,6 @@ div.latex-display {
     --code-copied-bg: rgba(46, 160, 67, 0.18);
     --code-copied-border: rgba(46, 160, 67, 0.5);
     --code-copied-fg: #7ee787;
-
-    --hl-base: #e6edf3;
-    --hl-comment: #8b949e;
-    --hl-keyword: #ff7b72;
-    --hl-string: #a5d6ff;
-    --hl-number: #79c0ff;
-    --hl-func: #d2a8ff;
-    --hl-tag: #7ee787;
-    --hl-meta: #ffa657;
 
     box-shadow:
         0 1px 2px 0 rgba(0, 0, 0, 0.3),
@@ -1775,18 +1793,17 @@ div.latex-display {
 .themed-html .code-block__lineno {
     text-align: right;
     padding-right: 1rem;
-    color: var(--code-fg-subtle);
+    color: var(--code-fg-muted);
     font-variant-numeric: tabular-nums;
     user-select: none;
     -webkit-user-select: none;
     font-size: 0.8125rem;
-    opacity: 0.6;
-    transition: opacity 150ms ease;
+    transition: color 150ms ease;
     background: var(--code-gutter-bg);
 }
 
 .themed-html .code-block__line:hover .code-block__lineno {
-    opacity: 1;
+    color: var(--code-fg);
 }
 
 .themed-html .code-block__linecode {
@@ -2021,10 +2038,14 @@ div.latex-display {
     --home-paper-muted: oklch(0.88 0.03 292);
     --home-paper-line: oklch(0.67 0.12 291);
     --home-on-ink-accent: var(--home-citron);
+    /* The highlight for icons on the violet card. */
+    --home-on-violet-accent: var(--home-citron);
 
     width: 100vw;
     margin-inline: calc(50% - 50vw);
     margin-block: -1rem;
+    /* Without a position it would not cut what is positioned inside it. */
+    position: relative;
     overflow: clip;
     background: var(--home-paper);
     color: var(--home-ink);
@@ -2052,6 +2073,8 @@ body:has(.home-page-shell) {
     --home-paper-line: oklch(0.48 0.1 290);
     /* Dark mode reverses --home-ink to a light surface; keep accent text AA-safe. */
     --home-on-ink-accent: oklch(0.43 0.15 291);
+    /* Dark mode's violet is light: citron has 1.8:1 on it. */
+    --home-on-violet-accent: var(--home-on-accent);
 }
 
 .home-display {
@@ -2179,6 +2202,10 @@ body:has(.home-page-shell) {
     --platform-violet-strong: oklch(0.36 0.22 291);
     --platform-citron: oklch(0.89 0.185 116);
     --platform-coral: oklch(0.72 0.18 32);
+    /* Coral as a text or an icon on paper: the fill itself has 2.5:1 there. */
+    --platform-coral-strong: oklch(0.53 0.19 32);
+    /* The highlight for small texts on a violet panel. */
+    --platform-on-violet-accent: var(--platform-citron);
     /* Focus indicators need >= 3:1 against paper; light coral is ~2.5:1. */
     --platform-focus: oklch(0.58 0.19 32);
     --platform-on-accent: oklch(0.2 0.045 282);
@@ -2189,6 +2216,8 @@ body:has(.home-page-shell) {
     min-height: calc(100dvh - 5rem);
     margin-inline: calc(50% - 50vw);
     margin-block: -1rem;
+    /* Without a position it would not cut what is positioned inside it. */
+    position: relative;
     overflow: clip;
     background-color: var(--platform-paper);
     background-image:
@@ -2221,6 +2250,9 @@ body:has(.platform-page-shell) {
     --platform-violet-strong: oklch(0.77 0.17 292);
     --platform-citron: oklch(0.86 0.17 116);
     --platform-coral: oklch(0.74 0.17 32);
+    --platform-coral-strong: var(--platform-coral);
+    /* Dark mode's violet is light: citron has 1.5:1 on it. */
+    --platform-on-violet-accent: var(--platform-on-accent);
     --platform-focus: var(--platform-coral);
     --platform-line: oklch(0.34 0.055 287);
     --platform-line-strong: oklch(0.5 0.07 287);
@@ -2237,6 +2269,10 @@ body:has(.platform-page-shell) {
     --platform-violet-strong: oklch(0.36 0.22 291);
     --platform-citron: oklch(0.89 0.185 116);
     --platform-coral: oklch(0.72 0.18 32);
+    /* Coral as a text or an icon on paper: the fill itself has 2.5:1 there. */
+    --platform-coral-strong: oklch(0.53 0.19 32);
+    /* The highlight for small texts on a violet panel. */
+    --platform-on-violet-accent: var(--platform-citron);
     /* Focus indicators need >= 3:1 against paper; light coral is ~2.5:1. */
     --platform-focus: oklch(0.58 0.19 32);
     --platform-on-accent: oklch(0.2 0.045 282);
@@ -2254,6 +2290,9 @@ body:has(.platform-page-shell) {
     --platform-violet-strong: oklch(0.77 0.17 292);
     --platform-citron: oklch(0.86 0.17 116);
     --platform-coral: oklch(0.74 0.17 32);
+    --platform-coral-strong: var(--platform-coral);
+    /* Dark mode's violet is light: citron has 1.5:1 on it. */
+    --platform-on-violet-accent: var(--platform-on-accent);
     --platform-focus: var(--platform-coral);
     --platform-line: oklch(0.34 0.055 287);
     --platform-line-strong: oklch(0.5 0.07 287);
@@ -2739,9 +2778,12 @@ html[data-interface-theme='onia-v1'] :where(.platform-page-shell, .platform-over
     --platform-violet: hsl(var(--primary));
     --platform-violet-strong: hsl(var(--primary-hover));
     --platform-citron: hsl(var(--accent));
-    --platform-coral: hsl(var(--info));
+    /* `--info` itself has 2.9:1 under white text and as a text on white. */
+    --platform-coral: hsl(199 89% 35%);
+    --platform-coral-strong: var(--platform-coral);
+    --platform-on-violet-accent: var(--platform-paper);
     --platform-focus: var(--platform-coral);
-    --platform-on-accent: hsl(var(--primary-foreground));
+    --platform-on-accent: hsl(var(--accent-foreground));
     --platform-line: hsl(var(--border));
     --platform-line-strong: color-mix(in oklch, hsl(var(--border)) 78%, hsl(var(--foreground)));
 }
@@ -2867,13 +2909,18 @@ html[data-interface-theme='onia-v1'] .home-page-shell {
     --home-violet: hsl(var(--primary));
     --home-violet-strong: hsl(var(--primary-hover));
     --home-citron: hsl(var(--accent));
-    --home-coral: hsl(var(--info));
-    --home-on-accent: hsl(var(--primary-foreground));
+    /* As for the platform's coral: `--info` itself has 2.9:1 under white text. */
+    --home-coral: hsl(199 89% 35%);
+    --home-on-accent: hsl(var(--accent-foreground));
     --home-line: hsl(var(--border));
     --home-line-strong: color-mix(in oklch, hsl(var(--border)) 78%, hsl(var(--foreground)));
-    --home-paper-muted: hsl(var(--muted-foreground));
+    /* A paper tone for texts on the ink-coloured bands, as in the default style: not a text grey. */
+    --home-paper-muted: hsl(var(--muted));
     --home-paper-line: hsl(var(--border));
-    --home-on-ink-accent: hsl(var(--primary));
+    /* Blue on the ink-coloured bands, mixed towards the paper: lighter on the dark ink of
+       light mode, darker on the light ink of dark mode. */
+    --home-on-ink-accent: color-mix(in oklab, hsl(var(--primary)) 70%, hsl(var(--background)));
+    --home-on-violet-accent: var(--home-paper);
 
     width: 100%;
     margin: 0;
@@ -2881,6 +2928,19 @@ html[data-interface-theme='onia-v1'] .home-page-shell {
     background: hsl(var(--background));
     color: hsl(var(--foreground));
     font-family: inherit;
+}
+
+html.dark[data-interface-theme='onia-v1'] .home-page-shell {
+    /* A step lighter than `--primary`: as a text on the raised dark surface that has 4.2:1,
+       and the muted dark texts on it 4.1:1. */
+    --home-violet: hsl(221 83% 68%);
+    --home-coral: hsl(var(--info));
+}
+
+/* The accent panels are purple in this style, not citron: their texts take the text colour
+   for the accent, without a dark grey beside it. */
+html[data-interface-theme='onia-v1'] .home-accent-panel {
+    --home-ink-muted-strong: var(--home-on-accent);
 }
 
 html[data-interface-theme='onia-v1'] .home-grid-paper {
@@ -2998,8 +3058,9 @@ html[data-interface-theme='onia-v1'] .site-footer a:hover {
  * ========================================================================== */
 
 :root {
-    /* The coral of the palette, darkened until it holds 3:1 against the light papers. */
-    --live-signal: oklch(0.6 0.2 32);
+    /* The coral of the palette, darkened until it holds 3:1 against the light papers and its
+       own label 4.5:1. */
+    --live-signal: oklch(0.57 0.2 32);
     --live-on-signal: oklch(0.99 0.008 32);
 }
 
@@ -3045,6 +3106,8 @@ html[data-interface-theme='onia-v1'] .site-footer a:hover {
     --live-violet: var(--home-violet, var(--platform-violet));
     --live-citron: var(--home-citron, var(--platform-citron));
     --live-on-accent: var(--home-on-accent, var(--platform-on-accent));
+    /* The quieter texts on the violet card. */
+    --live-on-violet-muted: color-mix(in oklch, var(--live-paper) 85%, transparent);
     --live-line: var(--home-line, var(--platform-line));
     --live-line-strong: var(--home-line-strong, var(--platform-line-strong));
     --live-focus: var(--home-coral, var(--platform-focus));
@@ -3053,6 +3116,8 @@ html[data-interface-theme='onia-v1'] .site-footer a:hover {
 }
 
 html[data-interface-theme='onia-v1'] .live-band {
+    /* This style's blue is lighter than the violet: a see-through white has 4:1 on it. */
+    --live-on-violet-muted: var(--live-paper);
     --live-card-radius: var(--radius);
     --live-card-shadow: 0 12px 30px hsl(var(--foreground) / 0.12);
 }
@@ -3069,7 +3134,14 @@ html[data-interface-theme='onia-v1'] .live-band {
     outline-offset: 2px;
 }
 
-.article-rich-editor__root {
+/*
+ * The editor's colours. Its own style sheet arrives later than this one and sets the same
+ * variables on one class, so it takes two classes to win; without that, dark mode shows the
+ * article itself in black. The editor's menus and windows carry the same classes, but stand
+ * outside the page, where `platform-overlay-surface` gives them the platform's colours.
+ */
+.mdxeditor.article-rich-editor__root,
+.mdxeditor-popup-container.article-rich-editor__root {
     --basePageBg: var(--platform-paper);
     --baseBase: var(--platform-paper);
     --baseBgSubtle: var(--platform-paper-strong);
@@ -3078,7 +3150,8 @@ html[data-interface-theme='onia-v1'] .live-band {
     --baseBgActive: var(--platform-line-strong);
     --baseLine: var(--platform-line);
     --baseBorder: var(--platform-line-strong);
-    --baseBorderHover: var(--platform-violet);
+    /* Used by the placeholder of a list and by the icons of disabled buttons. */
+    --baseBorderHover: var(--platform-ink-muted);
     --baseSolid: var(--platform-ink-muted);
     --baseSolidHover: var(--platform-ink);
     --baseText: var(--platform-ink-muted);
@@ -3095,12 +3168,28 @@ html[data-interface-theme='onia-v1'] .live-band {
     --accentSolidHover: var(--platform-violet-strong);
     --accentText: var(--platform-violet-strong);
     --accentTextContrast: white;
+}
+
+.article-rich-editor__root {
     --font-body: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
     --font-mono: var(--font-mono, ui-monospace, monospace);
     --radius-small: 0;
     --radius-medium: 0;
     --radius-large: 0;
     --radius-extra-large: 0;
+}
+
+/* Above the page's sticky bars: the editor's own toolbar covered a field of the image window. */
+.mdxeditor-popup-container.article-rich-editor__root {
+    z-index: 50;
+}
+
+.article-rich-editor__root :where(input, textarea)::placeholder {
+    color: var(--platform-ink-muted);
+}
+
+.article-rich-editor__root [role='toolbar'] :where(button, [role='radio'])[data-disabled] svg {
+    opacity: 0.5;
 }
 
 .article-rich-editor__root [role='toolbar'] {
@@ -3169,6 +3258,31 @@ html[data-interface-theme='onia-v1'] .live-band {
 .article-rich-editor__root .mdxeditor-source-editor > .cm-editor,
 .article-rich-editor__root .mdxeditor-diff-editor .cm-editor {
     min-height: 38rem;
+}
+
+/* On an Arabic or Hebrew page a line begins on the side its own text does, so code on the left. */
+[dir='rtl'] .article-rich-editor__root .cm-line {
+    text-align: start;
+}
+
+/* The find window speaks the language of the page, in a code block too. */
+[dir='rtl'] .article-rich-editor__root .cm-panels {
+    direction: rtl;
+}
+
+[dir='rtl'] .article-rich-editor__root .cm-panel.cm-search [name='close'] {
+    right: auto;
+    left: 4px;
+}
+
+/*
+ * The library lays the list of languages over the end of the first line of code. Here it has a row
+ * of its own, in the same corner: the margins take back the padding of the box around it.
+ */
+.article-code-block [class*='codeMirrorToolbar'] {
+    position: static;
+    justify-content: flex-end;
+    margin: -0.8rem -0.8rem 0;
 }
 
 .article-code-block .cm-editor {
