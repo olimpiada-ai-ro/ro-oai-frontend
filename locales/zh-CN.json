@@ -1110,6 +1110,20 @@
             "saved": "已保存。",
             "saveError": "无法保存，请重试。"
         },
+        "discord": {
+            "description": "账号关联期间，MLCompete 会保存你的 Discord ID。在 ONIA 服务器中使用 <command>/progress</command>，即可在仅自己可见的回复中查看经验值、等级、成就、连续练习记录和 Elo 评分。",
+            "join": "加入 ONIA 服务器",
+            "guide": "MLCompete 和 Academia AI 使用指南",
+            "create": "生成验证码",
+            "instructions": "在 ONIA 服务器的 #general 频道中选择 <command>/link</command>，将此验证码粘贴到 <field>code</field> 字段。请对验证码保密。验证码将在 {time} 失效。",
+            "check": "检查状态",
+            "linked": "已关联",
+            "unlinked": "未关联",
+            "unlink": "解除关联",
+            "expired": "验证码已过期。请检查关联状态或生成新验证码。",
+            "copyFailed": "请选中验证码并手动复制。",
+            "error": "无法更新 Discord 关联状态。请重试。"
+        },
         "emailVisibility": {
             "title": "个人资料中的电子邮件",
             "description": "默认情况下，其他用户看不到您的电子邮件。仅当您希望查看您个人资料的人看到联系邮箱时，才开启此项。",

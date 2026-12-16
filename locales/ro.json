@@ -1062,6 +1062,20 @@
             "saved": "Salvat.",
             "saveError": "Nu am putut salva. Încearcă din nou."
         },
+        "discord": {
+            "description": "Pe serverul ONIA, comanda <command>/progress</command> îți arată nivelul, punctele XP, realizările, seria și ratingul Elo de pe MLCompete. Doar tu vezi răspunsul. Păstrăm ID-ul tău de Discord cât timp conturile sunt conectate.",
+            "join": "Intră pe serverul ONIA",
+            "guide": "Ghid pentru MLCompete și Academia AI",
+            "create": "Generează codul de conectare",
+            "instructions": "Pe serverul ONIA, intră pe #general și alege comanda <command>/link</command>. Lipește codul în câmpul <field>code</field>. Nu îl trimite ca mesaj în chat. Codul expiră la {time}.",
+            "check": "Verifică legătura",
+            "linked": "Conturi conectate",
+            "unlinked": "Conturile nu sunt conectate.",
+            "unlink": "Deconectează conturile",
+            "expired": "Codul a expirat. Dacă nu ai conectat conturile, generează un cod nou.",
+            "copyFailed": "Selectează codul și copiază-l manual.",
+            "error": "Nu am putut actualiza legătura dintre conturi. Mai încearcă o dată."
+        },
         "emailVisibility": {
             "title": "Emailul pe profil",
             "description": "Emailul tău este ascuns implicit pentru ceilalți utilizatori. Activează opțiunea doar dacă vrei ca cei care îți deschid profilul să vadă o adresă de contact.",

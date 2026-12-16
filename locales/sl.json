@@ -1110,6 +1110,20 @@
             "saved": "Shranjeno.",
             "saveError": "Tega nismo mogli shraniti. Poskusite znova."
         },
+        "discord": {
+            "description": "MLCompete hrani tvoj Discord ID, dokler sta računa povezana. Na strežniku ONIA ti ukaz <command>/progress</command> v zasebnem odgovoru pokaže XP, raven, dosežke, niz in oceno Elo.",
+            "join": "Pridruži se strežniku ONIA",
+            "guide": "Vodnik za MLCompete in Academia AI",
+            "create": "Ustvari kodo",
+            "instructions": "V kanalu #general na strežniku ONIA izberi <command>/link</command> in prilepi to kodo v polje <field>code</field>. Kodo ohrani zase. Velja do {time}.",
+            "check": "Preveri stanje",
+            "linked": "Povezano",
+            "unlinked": "Ni povezano",
+            "unlink": "Prekini povezavo",
+            "expired": "Koda je potekla. Preveri stanje ali ustvari novo kodo.",
+            "copyFailed": "Označi kodo in jo ročno kopiraj.",
+            "error": "Povezave z Discordom ni bilo mogoče posodobiti. Poskusi znova."
+        },
         "emailVisibility": {
             "title": "E-pošta na vašem profilu",
             "description": "Vaš e-poštni naslov je privzeto skrit pred drugimi uporabniki. To možnost vklopite le, če želite, da osebe, ki odprejo vaš profil, vidijo kontaktni naslov.",

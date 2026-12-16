@@ -1110,6 +1110,20 @@
             "saved": "Uloženo.",
             "saveError": "Nepodařilo se uložit. Zkuste to znovu."
         },
+        "discord": {
+            "description": "Dokud jsou účty propojené, MLCompete uchovává tvé Discord ID. Na serveru ONIA ti <command>/progress</command> v soukromé odpovědi ukáže XP, úroveň, úspěchy, sérii a hodnocení Elo.",
+            "join": "Připojit se k serveru ONIA",
+            "guide": "Průvodce platformami MLCompete a Academia AI",
+            "create": "Vygenerovat kód",
+            "instructions": "V kanálu #general na serveru ONIA vyber <command>/link</command> a vlož tento kód do pole <field>code</field>. Uchovej ho v tajnosti. Platí do {time}.",
+            "check": "Ověřit stav",
+            "linked": "Propojeno",
+            "unlinked": "Nepropojeno",
+            "unlink": "Odpojit",
+            "expired": "Platnost kódu vypršela. Ověř stav nebo vygeneruj nový kód.",
+            "copyFailed": "Označ kód a zkopíruj ho ručně.",
+            "error": "Propojení s Discordem nelze aktualizovat. Zkus to znovu."
+        },
         "emailVisibility": {
             "title": "E-mail na vašem profilu",
             "description": "Váš e-mail je ve výchozím nastavení před ostatními uživateli skrytý. Tuto možnost zapněte, pouze pokud chcete, aby lidé, kteří otevřou váš profil, viděli kontaktní adresu.",

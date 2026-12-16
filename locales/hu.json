@@ -1110,6 +1110,20 @@
             "saved": "Mentve.",
             "saveError": "Nem sikerült menteni. Próbálja újra."
         },
+        "discord": {
+            "description": "Az MLCompete addig tárolja a Discord-azonosítódat, amíg a fiókok össze vannak kapcsolva. Az ONIA szerveren a <command>/progress</command> privát válaszban mutatja meg az XP-det, a szintedet, az eredményeidet, a sorozatodat és az Élő-pontszámodat.",
+            "join": "Csatlakozás az ONIA szerverhez",
+            "guide": "Útmutató az MLCompete és az Academia AI használatához",
+            "create": "Kód létrehozása",
+            "instructions": "Az ONIA szerver #general csatornáján válaszd a <command>/link</command> parancsot, és illeszd be a kódot a <field>code</field> mezőbe. Tartsd titokban. A kód {time} időpontig érvényes.",
+            "check": "Állapot ellenőrzése",
+            "linked": "Összekapcsolva",
+            "unlinked": "Nincs összekapcsolva",
+            "unlink": "Kapcsolat bontása",
+            "expired": "A kód lejárt. Ellenőrizd az állapotot, vagy hozz létre új kódot.",
+            "copyFailed": "Jelöld ki a kódot, és másold ki kézzel.",
+            "error": "Nem sikerült frissíteni a Discord-kapcsolatot. Próbáld újra."
+        },
         "emailVisibility": {
             "title": "E-mail-cím a profilján",
             "description": "E-mail-címe alapértelmezés szerint rejtve van a többi felhasználó elől. Csak akkor kapcsolja be, ha szeretné, hogy a profilját megnyitók lássanak egy kapcsolattartási címet.",
