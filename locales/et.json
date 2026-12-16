@@ -1111,11 +1111,15 @@
             "saveError": "Seda ei õnnestunud salvestada. Proovi uuesti."
         },
         "discord": {
-            "description": "MLCompete säilitab sinu Discordi ID seni, kuni kontod on seotud. ONIA serveris näitab <command>/progress</command> privaatses vastuses sinu XP-d, taset, saavutusi, seeriat ja Elo reitingut.",
+            "generate": "Loo siin MLCompetes kood ja kopeeri see. Kood kehtib viis minutit.",
+            "expiresAt": "Kopeeri allolev kood. See aegub kell {time}.",
+            "instructions": "Kirjuta kanalis #mlcompete <command>/link</command> ja vali ONIA käsk. Kleebi kood väljale <field>code</field> ja vajuta Enter. Ära saada koodi vestlusse.",
+            "description": "<command>/progress</command> avaldab su tulemused kanalis. Valikuga <command>private:True</command> näed neid vaid sina. Hiljem saad need avaldada nupuga <share>Share</share>.",
+            "commands": "Käskude <command>/challenge</command> ja <command>/help</command> vastused on avalikud. Kontode lahtiühendamiseks kasuta käsku <command>/unlink</command>.",
+            "retention": "MLCompete säilitab sinu Discordi ID seni, kuni kontod on seotud.",
             "join": "Liitu ONIA serveriga",
             "guide": "MLCompete’i ja Academia AI juhend",
             "create": "Loo kood",
-            "instructions": "Vali ONIA serveri kanalis #general <command>/link</command> ja kleebi kood väljale <field>code</field>. Hoia koodi saladuses. See aegub kell {time}.",
             "check": "Kontrolli olekut",
             "linked": "Seotud",
             "unlinked": "Sidumata",

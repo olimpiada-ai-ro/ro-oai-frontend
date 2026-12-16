@@ -1111,11 +1111,15 @@
             "saveError": "Nepavyko išsaugoti. Bandykite dar kartą."
         },
         "discord": {
-            "description": "MLCompete saugo tavo „Discord“ ID, kol paskyros susietos. ONIA serveryje komanda <command>/progress</command> privačiame atsakyme parodo tavo XP, lygį, pasiekimus, seriją ir Elo reitingą.",
+            "generate": "Čia, MLCompete platformoje, sukurk kodą ir jį nukopijuok. Jis galioja penkias minutes.",
+            "expiresAt": "Nukopijuok žemiau pateiktą kodą. Jis galioja iki {time}.",
+            "instructions": "Kanale #mlcompete įvesk <command>/link</command> ir pasirink ONIA komandą. Įklijuok kodą į lauką <field>code</field> ir paspausk Enter. Nesiųsk kodo pokalbyje.",
+            "description": "<command>/progress</command> paskelbia tavo rezultatus kanale. Pasirink <command>private:True</command>, kad juos matytum tik tu. Vėliau gali juos paskelbti mygtuku <share>Share</share>.",
+            "commands": "Atsakymai į <command>/challenge</command> ir <command>/help</command> yra vieši. Norėdamas atsieti paskyras, naudok <command>/unlink</command>.",
+            "retention": "MLCompete saugo tavo „Discord“ ID, kol paskyros susietos.",
             "join": "Prisijungti prie ONIA serverio",
             "guide": "MLCompete ir Academia AI vadovas",
             "create": "Sukurti kodą",
-            "instructions": "ONIA serverio kanale #general pasirink <command>/link</command> ir įklijuok šį kodą į lauką <field>code</field>. Laikyk kodą paslaptyje. Jis galioja iki {time}.",
             "check": "Tikrinti būseną",
             "linked": "Susieta",
             "unlinked": "Nesusieta",

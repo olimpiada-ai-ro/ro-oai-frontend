@@ -1063,11 +1063,15 @@
             "saveError": "Nu am putut salva. Încearcă din nou."
         },
         "discord": {
-            "description": "Pe serverul ONIA, comanda <command>/progress</command> îți arată nivelul, punctele XP, realizările, seria și ratingul Elo de pe MLCompete. Doar tu vezi răspunsul. Păstrăm ID-ul tău de Discord cât timp conturile sunt conectate.",
+            "generate": "Generează codul aici, pe MLCompete, și copiază-l. Ai cinci minute să-l folosești.",
+            "expiresAt": "Copiază codul de mai jos. Expiră la {time}.",
+            "instructions": "Pe serverul ONIA, în #mlcompete, scrie <command>/link</command> și alege comanda aplicației ONIA. Lipește codul în câmpul <field>code</field> și apasă Enter. Nu trimite codul în chat.",
+            "description": "<command>/progress</command> îți publică rezultatele în canal. Alege <command>private:True</command> ca să le vezi doar tu. Dacă vrei să le publici apoi, apasă <share>Distribuie</share>.",
+            "commands": "Răspunsurile la <command>/challenge</command> și <command>/help</command> sunt publice. Cu <command>/unlink</command> deconectezi conturile.",
+            "retention": "MLCompete păstrează ID-ul tău de Discord cât timp conturile sunt conectate.",
             "join": "Intră pe serverul ONIA",
             "guide": "Ghid pentru MLCompete și Academia AI",
             "create": "Generează codul de conectare",
-            "instructions": "Pe serverul ONIA, intră pe #general și alege comanda <command>/link</command>. Lipește codul în câmpul <field>code</field>. Nu îl trimite ca mesaj în chat. Codul expiră la {time}.",
             "check": "Verifică legătura",
             "linked": "Conturi conectate",
             "unlinked": "Conturile nu sunt conectate.",

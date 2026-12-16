@@ -1111,11 +1111,15 @@
             "saveError": "Сақтай алмадық. Қайталап көріңіз."
         },
         "discord": {
-            "description": "Тіркелгілер байланыста болғанда MLCompete Discord идентификаторыңды сақтайды. ONIA серверінде <command>/progress</command> пәрмені XP ұпайыңды, деңгейіңді, жетістіктеріңді, серияңды және Эло рейтингіңді тек өзіңе көрінетін жауапта көрсетеді.",
+            "generate": "MLCompete сайтында осы жерден код жасап, оны көшіріп ал. Код бес минут жарамды.",
+            "expiresAt": "Төмендегі кодты көшіріп ал. Ол {time} дейін жарамды.",
+            "instructions": "#mlcompete арнасында <command>/link</command> деп жазып, ONIA пәрменін таңда. Кодты <field>code</field> өрісіне қойып, Enter пернесін бас. Кодты чатқа жіберме.",
+            "description": "<command>/progress</command> нәтижелеріңді арнада жариялайды. Оларды тек өзің көру үшін <command>private:True</command> таңда. Кейін <share>Share</share> түймесімен жариялай аласың.",
+            "commands": "<command>/challenge</command> және <command>/help</command> жауаптары барлығына көрінеді. Тіркелгілерді ажырату үшін <command>/unlink</command> пәрменін қолдан.",
+            "retention": "Тіркелгілер байланыста болғанда MLCompete Discord идентификаторыңды сақтайды.",
             "join": "ONIA серверіне қосылу",
             "guide": "MLCompete және Academia AI нұсқаулығы",
             "create": "Код жасау",
-            "instructions": "ONIA серверінің #general арнасында <command>/link</command> пәрменін таңдап, осы кодты <field>code</field> өрісіне қой. Кодты құпия сақта. Ол {time} дейін жарамды.",
             "check": "Күйін тексеру",
             "linked": "Байланыстырылған",
             "unlinked": "Байланыстырылмаған",

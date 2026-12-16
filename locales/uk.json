@@ -1111,11 +1111,15 @@
             "saveError": "Не вдалося зберегти. Спробуйте ще раз."
         },
         "discord": {
-            "description": "MLCompete зберігає твій Discord ID, поки облікові записи пов’язані. На сервері ONIA команда <command>/progress</command> показує твої XP, рівень, досягнення, серію та рейтинг Ело у відповіді, яку бачиш лише ти.",
+            "generate": "Створи код тут, на MLCompete, і скопіюй його. Він діє п’ять хвилин.",
+            "expiresAt": "Скопіюй код нижче. Він діє до {time}.",
+            "instructions": "У каналі #mlcompete введи <command>/link</command> і вибери команду ONIA. Встав код у поле <field>code</field> й натисни Enter. Не надсилай код у чат.",
+            "description": "<command>/progress</command> публікує твої результати в каналі. Вибери <command>private:True</command>, щоб побачити їх приватно. Потім їх можна опублікувати кнопкою <share>Share</share>.",
+            "commands": "Відповіді на <command>/challenge</command> і <command>/help</command> бачать усі. Щоб від’єднати облікові записи, скористайся <command>/unlink</command>.",
+            "retention": "MLCompete зберігає твій Discord ID, поки облікові записи пов’язані.",
             "join": "Приєднатися до сервера ONIA",
             "guide": "Посібник із MLCompete та Academia AI",
             "create": "Отримати код",
-            "instructions": "У каналі #general на сервері ONIA вибери <command>/link</command> і встав цей код у поле <field>code</field>. Тримай код у таємниці. Він діє до {time}.",
             "check": "Перевірити стан",
             "linked": "Пов’язано",
             "unlinked": "Не пов’язано",

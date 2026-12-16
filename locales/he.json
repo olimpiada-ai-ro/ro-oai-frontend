@@ -1111,11 +1111,15 @@
             "saveError": "לא הצלחנו לשמור. נסו שוב."
         },
         "discord": {
-            "description": "כל עוד החשבונות מקושרים, MLCompete שומר את מזהה ה־Discord שלך. בשרת ONIA הפקודה <command>/progress</command> מציגה את נקודות ה־XP, הרמה, ההישגים, הרצף ודירוג ה־Elo שלך בתגובה פרטית.",
+            "generate": "כאן ב־MLCompete יש ליצור קוד ולהעתיק אותו. הקוד תקף לחמש דקות.",
+            "expiresAt": "יש להעתיק את הקוד למטה. תוקפו יפוג בשעה {time}.",
+            "instructions": "בערוץ #mlcompete יש להקליד <command>/link</command> ולבחור בפקודה של ONIA. יש להדביק את הקוד בשדה <field>code</field> וללחוץ על Enter. אין לשלוח את הקוד בצ׳אט.",
+            "description": "הפקודה <command>/progress</command> מפרסמת את התוצאות שלך בערוץ. לצפייה פרטית יש לבחור <command>private:True</command>. אפשר לפרסם אחר כך בלחיצה על <share>Share</share>.",
+            "commands": "התשובות לפקודות <command>/challenge</command> ו־<command>/help</command> פומביות. להסרת הקישור בין החשבונות יש להשתמש בפקודה <command>/unlink</command>.",
+            "retention": "כל עוד החשבונות מקושרים, MLCompete שומר את מזהה ה־Discord שלך.",
             "join": "הצטרפות לשרת ONIA",
             "guide": "מדריך ל־MLCompete ול־Academia AI",
             "create": "יצירת קוד",
-            "instructions": "בערוץ #general בשרת ONIA יש לבחור בפקודה <command>/link</command> ולהדביק את הקוד בשדה <field>code</field>. יש לשמור את הקוד בסוד. תוקפו יפוג בשעה {time}.",
             "check": "בדיקת מצב",
             "linked": "מקושר",
             "unlinked": "לא מקושר",

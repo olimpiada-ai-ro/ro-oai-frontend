@@ -1111,11 +1111,15 @@
             "saveError": "无法保存，请重试。"
         },
         "discord": {
-            "description": "账号关联期间，MLCompete 会保存你的 Discord ID。在 ONIA 服务器中使用 <command>/progress</command>，即可在仅自己可见的回复中查看经验值、等级、成就、连续练习记录和 Elo 评分。",
+            "generate": "在此处生成 MLCompete 验证码并复制。验证码五分钟内有效。",
+            "expiresAt": "复制下方的验证码。验证码将在 {time} 失效。",
+            "instructions": "在 #mlcompete 频道输入 <command>/link</command>，选择 ONIA 的命令。将验证码粘贴到 <field>code</field> 字段并按回车键。切勿将验证码发送到聊天中。",
+            "description": "<command>/progress</command> 会在频道中公开你的成绩。选择 <command>private:True</command> 可仅自己查看。之后可以点击 <share>Share</share> 公开成绩。",
+            "commands": "<command>/challenge</command> 和 <command>/help</command> 的回复是公开的。使用 <command>/unlink</command> 解除关联。",
+            "retention": "账号关联期间，MLCompete 会保存你的 Discord ID。",
             "join": "加入 ONIA 服务器",
             "guide": "MLCompete 和 Academia AI 使用指南",
             "create": "生成验证码",
-            "instructions": "在 ONIA 服务器的 #general 频道中选择 <command>/link</command>，将此验证码粘贴到 <field>code</field> 字段。请对验证码保密。验证码将在 {time} 失效。",
             "check": "检查状态",
             "linked": "已关联",
             "unlinked": "未关联",

@@ -1111,11 +1111,15 @@
             "saveError": "Tallennus epäonnistui. Yritä uudelleen."
         },
         "discord": {
-            "description": "MLCompete tallentaa Discord-tunnuksesi, kun tilit ovat yhdistettyinä. ONIA-palvelimella <command>/progress</command> näyttää kokemuspisteesi, tasosi, saavutuksesi, putkesi ja Elo-lukusi yksityisessä vastauksessa.",
+            "generate": "Luo koodi täällä MLCompetessa ja kopioi se. Koodi on voimassa viisi minuuttia.",
+            "expiresAt": "Kopioi alla oleva koodi. Se vanhenee klo {time}.",
+            "instructions": "Kirjoita kanavalla #mlcompete <command>/link</command> ja valitse ONIAn komento. Liitä koodi kenttään <field>code</field> ja paina Enter. Älä lähetä koodia keskusteluun.",
+            "description": "<command>/progress</command> julkaisee tuloksesi kanavalla. Asetuksella <command>private:True</command> vain sinä näet ne. Voit julkaista ne myöhemmin painikkeella <share>Share</share>.",
+            "commands": "Komentojen <command>/challenge</command> ja <command>/help</command> vastaukset ovat julkisia. Poista tilien välinen yhteys komennolla <command>/unlink</command>.",
+            "retention": "MLCompete tallentaa Discord-tunnuksesi, kun tilit ovat yhdistettyinä.",
             "join": "Liity ONIA-palvelimelle",
             "guide": "Opas MLCompeten ja Academia AI:n käyttöön",
             "create": "Luo koodi",
-            "instructions": "Valitse ONIA-palvelimen kanavalla #general <command>/link</command> ja liitä tämä koodi kenttään <field>code</field>. Pidä koodi salassa. Se vanhenee klo {time}.",
             "check": "Tarkista tila",
             "linked": "Yhdistetty",
             "unlinked": "Ei yhdistetty",

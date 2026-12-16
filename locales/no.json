@@ -1111,11 +1111,15 @@
             "saveError": "Vi kunne ikke lagre det. Prøv igjen."
         },
         "discord": {
-            "description": "MLCompete lagrer Discord-ID-en din så lenge kontoene er koblet sammen. På ONIA viser <command>/progress</command> XP, nivå, prestasjoner, rekke og Elo-rating i et privat svar.",
+            "generate": "Lag en kode her på MLCompete og kopier den. Den er gyldig i fem minutter.",
+            "expiresAt": "Kopier koden nedenfor. Den utløper kl. {time}.",
+            "instructions": "Skriv <command>/link</command> i #mlcompete og velg kommandoen fra ONIA. Lim koden inn i feltet <field>code</field> og trykk på Enter. Ikke send koden i chatten.",
+            "description": "<command>/progress</command> publiserer resultatene dine i kanalen. Velg <command>private:True</command> for å se dem privat. Du kan dele dem etterpå med <share>Share</share>.",
+            "commands": "Svar på <command>/challenge</command> og <command>/help</command> er offentlige. Bruk <command>/unlink</command> for å koble fra kontoene.",
+            "retention": "MLCompete lagrer Discord-ID-en din så lenge kontoene er koblet sammen.",
             "join": "Bli med på ONIA-serveren",
             "guide": "Veiledning til MLCompete og Academia AI",
             "create": "Lag kode",
-            "instructions": "Velg <command>/link</command> i #general på ONIA og lim inn koden i feltet <field>code</field>. Hold koden hemmelig. Den utløper kl. {time}.",
             "check": "Sjekk status",
             "linked": "Tilkoblet",
             "unlinked": "Ikke tilkoblet",

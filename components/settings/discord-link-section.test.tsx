@@ -58,6 +58,49 @@ describe('DiscordLinkSection', () => {
         expect(api).toHaveBeenCalledTimes(1);
     });
 
+    it.each([
+        [
+            'en',
+            'five minutes',
+            'Never post the code in chat',
+            'posts your stats in the channel',
+            'Share',
+        ],
+        [
+            'ro',
+            'cinci minute',
+            'Nu trimite codul în chat',
+            'îți publică rezultatele în canal',
+            'Distribuie',
+        ],
+    ])(
+        'explains linking and public replies before generating a code in %s',
+        async (locale, validity, warning, visibility, share) => {
+            api.mockResolvedValueOnce(status(false));
+            renderCard(locale);
+            const [generate, instructions] = await screen.findAllByRole('listitem');
+            expect(generate).toHaveTextContent('MLCompete');
+            expect(generate).toHaveTextContent(validity);
+            expect(instructions).toHaveTextContent('ONIA');
+            expect(instructions).toHaveTextContent('#mlcompete');
+            expect(instructions).toHaveTextContent(warning);
+            for (const command of [
+                '/link',
+                'code',
+                '/progress',
+                'private:True',
+                '/challenge',
+                '/help',
+                '/unlink',
+            ]) {
+                expect(screen.getByText(command)).toHaveAttribute('dir', 'ltr');
+            }
+            expect(screen.getByText('/progress').parentElement).toHaveTextContent(visibility);
+            expect(screen.getByText(share)).toBeVisible();
+            expect(api).toHaveBeenCalledTimes(1);
+        },
+    );
+
     it('only creates a code on request, copies just the code and clears it when linked', async () => {
         const user = userEvent.setup();
         const clipboard = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
@@ -74,9 +117,10 @@ describe('DiscordLinkSection', () => {
         expect(api).toHaveBeenLastCalledWith(expect.stringMatching(/\/api\/discord\/link$/), {
             method: 'POST',
         });
-        expect(await screen.findByText('/link')).toBeVisible();
-        expect(screen.getByText(code)).toHaveAttribute('dir', 'ltr');
-        expect(screen.getByText('/link').parentElement).toHaveTextContent('#general');
+        expect(await screen.findByText(code)).toHaveAttribute('dir', 'ltr');
+        expect(screen.getByText(/Copiază codul de mai jos/)).toBeVisible();
+        expect(screen.queryByText(ro.settings.discord.generate)).toBeNull();
+        expect(screen.getByText('/link').parentElement).toHaveTextContent('#mlcompete');
         const guide = screen.getByRole('link', { name: 'Ghid pentru MLCompete și Academia AI' });
         expect(guide).toHaveAttribute(
             'href',
@@ -92,6 +136,9 @@ describe('DiscordLinkSection', () => {
         await user.click(await button(ro.settings.discord.check));
         expect(await screen.findByText(ro.settings.discord.linked)).toBeVisible();
         expect(screen.queryByText(code)).toBeNull();
+        expect(screen.queryByText('/link')).toBeNull();
+        expect(screen.getByText('/progress')).toBeVisible();
+        expect(screen.getByText('/unlink')).toBeVisible();
         await user.click(await button(ro.settings.discord.unlink));
         expect(api).toHaveBeenLastCalledWith(expect.stringMatching(/\/api\/discord\/link$/), {
             method: 'DELETE',

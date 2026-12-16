@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ArrowUpRight, CheckCircle2, Copy, Link2, MessageCircle, RefreshCw } from 'lucide-react';
 
@@ -16,6 +16,14 @@ const secondary = `${button} border-[var(--platform-line-strong)] bg-[var(--plat
 
 type LinkCode = { code: string; expiresAt: number };
 type Action = 'GET' | 'POST' | 'DELETE';
+
+function command(text: ReactNode) {
+    return (
+        <code dir="ltr" className="font-bold text-[var(--platform-violet)]">
+            {text}
+        </code>
+    );
+}
 
 async function readStatus(): Promise<boolean | null> {
     const response = await fetchApi(endpoint, { method: 'GET' }, { background: true });
@@ -159,37 +167,25 @@ export function DiscordLinkSection() {
                             />
                         </a>
                     </div>
-                    <p className="mt-1 max-w-2xl leading-6 text-[var(--platform-ink-muted)]">
-                        {t.rich('description', {
-                            command: (text) => (
-                                <code dir="ltr" className="font-bold text-[var(--platform-violet)]">
-                                    {text}
-                                </code>
-                            ),
-                        })}
-                    </p>
+                    {!linked && (
+                        <ol className="mt-1 max-w-2xl list-decimal ps-5 leading-6 marker:font-bold">
+                            <li aria-live="polite">
+                                {pending
+                                    ? t('expiresAt', {
+                                          time: new Intl.DateTimeFormat(locale, {
+                                              timeStyle: 'medium',
+                                          }).format(pending.expiresAt),
+                                      })
+                                    : t('generate')}
+                            </li>
+                            <li>{t.rich('instructions', { command, field: command })}</li>
+                        </ol>
+                    )}
                 </div>
             </header>
             {pending && (
                 <div className="border-t border-[var(--platform-line)] bg-[var(--platform-paper-strong)] px-4 py-4 sm:px-6">
-                    <p className="max-w-2xl leading-6">
-                        {t.rich('instructions', {
-                            command: (text) => (
-                                <code dir="ltr" className="font-bold">
-                                    {text}
-                                </code>
-                            ),
-                            field: (text) => (
-                                <code dir="ltr" className="font-bold">
-                                    {text}
-                                </code>
-                            ),
-                            time: new Intl.DateTimeFormat(locale, { timeStyle: 'medium' }).format(
-                                pending.expiresAt,
-                            ),
-                        })}
-                    </p>
-                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                         <code
                             dir="ltr"
                             data-sentry-mask=""
@@ -251,6 +247,13 @@ export function DiscordLinkSection() {
                 >
                     {notice}
                 </p>
+            </div>
+            <div className="border-t border-[var(--platform-line)] px-4 py-4 leading-6 text-[var(--platform-ink-muted)] sm:px-6">
+                <p>
+                    {t.rich('description', { command, share: (text) => <strong>{text}</strong> })}
+                </p>
+                <p>{t.rich('commands', { command })}</p>
+                <p className="mt-1 text-xs">{t('retention')}</p>
             </div>
         </section>
     );

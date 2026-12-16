@@ -1111,11 +1111,15 @@
             "saveError": "Nepodarilo sa to uložiť. Skúste to znova."
         },
         "discord": {
-            "description": "Kým sú účty prepojené, MLCompete uchováva tvoje Discord ID. Na serveri ONIA ti <command>/progress</command> v súkromnej odpovedi zobrazí XP, úroveň, úspechy, sériu a hodnotenie Elo.",
+            "generate": "Tu na MLCompete si vygeneruj kód a skopíruj ho. Platí päť minút.",
+            "expiresAt": "Skopíruj kód nižšie. Platí do {time}.",
+            "instructions": "Na kanáli #mlcompete napíš <command>/link</command> a vyber príkaz ONIA. Vlož kód do poľa <field>code</field> a stlač Enter. Kód neposielaj do chatu.",
+            "description": "<command>/progress</command> zverejní tvoje výsledky v kanáli. S voľbou <command>private:True</command> ich uvidíš iba ty. Neskôr ich môžeš zverejniť cez <share>Share</share>.",
+            "commands": "Odpovede na <command>/challenge</command> a <command>/help</command> sú verejné. Účty odpojíš príkazom <command>/unlink</command>.",
+            "retention": "Kým sú účty prepojené, MLCompete uchováva tvoje Discord ID.",
             "join": "Pripojiť sa k serveru ONIA",
             "guide": "Sprievodca platformami MLCompete a Academia AI",
             "create": "Vygenerovať kód",
-            "instructions": "Na kanáli #general servera ONIA vyber <command>/link</command> a vlož kód do poľa <field>code</field>. Zachovaj ho v tajnosti. Platí do {time}.",
             "check": "Overiť stav",
             "linked": "Prepojené",
             "unlinked": "Neprepojené",

@@ -1111,11 +1111,15 @@
             "saveError": "Nem sikerült menteni. Próbálja újra."
         },
         "discord": {
-            "description": "Az MLCompete addig tárolja a Discord-azonosítódat, amíg a fiókok össze vannak kapcsolva. Az ONIA szerveren a <command>/progress</command> privát válaszban mutatja meg az XP-det, a szintedet, az eredményeidet, a sorozatodat és az Élő-pontszámodat.",
+            "generate": "Hozz létre egy kódot itt, az MLCompete oldalán, és másold ki. Öt percig érvényes.",
+            "expiresAt": "Másold ki az alábbi kódot. A kód {time} időpontig érvényes.",
+            "instructions": "A #mlcompete csatornán írd be, hogy <command>/link</command>, és válaszd az ONIA parancsát. Illeszd be a kódot a <field>code</field> mezőbe, majd nyomj Entert. A kódot ne küldd el a csevegésben.",
+            "description": "A <command>/progress</command> közzéteszi az eredményeidet a csatornán. A <command>private:True</command> beállítással csak te látod őket. Később a <share>Share</share> gombbal megoszthatod őket.",
+            "commands": "A <command>/challenge</command> és a <command>/help</command> válaszai nyilvánosak. A fiókokat az <command>/unlink</command> paranccsal választhatod szét.",
+            "retention": "Az MLCompete addig tárolja a Discord-azonosítódat, amíg a fiókok össze vannak kapcsolva.",
             "join": "Csatlakozás az ONIA szerverhez",
             "guide": "Útmutató az MLCompete és az Academia AI használatához",
             "create": "Kód létrehozása",
-            "instructions": "Az ONIA szerver #general csatornáján válaszd a <command>/link</command> parancsot, és illeszd be a kódot a <field>code</field> mezőbe. Tartsd titokban. A kód {time} időpontig érvényes.",
             "check": "Állapot ellenőrzése",
             "linked": "Összekapcsolva",
             "unlinked": "Nincs összekapcsolva",
