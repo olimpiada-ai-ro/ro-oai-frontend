@@ -227,6 +227,35 @@ afterEach(() => {
 });
 
 describe('SettingsView - what a save sends', () => {
+    it('opens the Discord card from the bot without saving the code in settings', async () => {
+        const user = userEvent.setup();
+        const original = window.location.href;
+        const respond = fetchApiMock.getMockImplementation()!;
+        const code = 'example-code-123456789';
+        fetchApiMock.mockImplementation(async (url: string, init?: RequestInit) => {
+            if (!url.endsWith('/api/discord/link')) return respond(url, init);
+            return init?.method === 'POST'
+                ? Response.json({ code, expiresAt: new Date(Date.now() + 300_000).toISOString() })
+                : Response.json({ linked: false });
+        });
+        try {
+            window.history.replaceState(null, '', '/en/settings#discord');
+            openSettings();
+            await user.click(await screen.findByRole('button', { name: t.discord.create }));
+            expect(screen.getByRole('tab', { name: t.privacy })).toHaveAttribute(
+                'aria-selected',
+                'true',
+            );
+            expect(await screen.findByText(code)).toBeVisible();
+            expect(sent).toEqual([]);
+            expect(window.sessionStorage.getItem(draftKey)).toBeNull();
+            expect(window.location.href).not.toContain(code);
+            expect(trackProfileMock).not.toHaveBeenCalled();
+        } finally {
+            window.history.replaceState(null, '', original);
+        }
+    });
+
     it('leaves alone what changed elsewhere since the page was opened', async () => {
         const user = userEvent.setup();
         openSettings();

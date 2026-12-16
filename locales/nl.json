@@ -1110,6 +1110,20 @@
             "saved": "Opgeslagen.",
             "saveError": "We konden dit niet opslaan. Probeer het opnieuw."
         },
+        "discord": {
+            "description": "MLCompete bewaart je Discord-ID zolang je accounts gekoppeld zijn. Op ONIA toont <command>/progress</command> je XP, niveau, prestaties, reeks en Elo-rating in een privéantwoord.",
+            "join": "Word lid van de ONIA-server",
+            "guide": "Gids voor MLCompete en Academia AI",
+            "create": "Code maken",
+            "instructions": "Kies in #general op de ONIA-server <command>/link</command> en plak deze code in het veld <field>code</field>. Houd de code geheim. Hij verloopt om {time}.",
+            "check": "Status controleren",
+            "linked": "Gekoppeld",
+            "unlinked": "Niet gekoppeld",
+            "unlink": "Ontkoppelen",
+            "expired": "De code is verlopen. Controleer de status of maak een nieuwe code.",
+            "copyFailed": "Selecteer de code en kopieer hem handmatig.",
+            "error": "De Discord-koppeling kon niet worden bijgewerkt. Probeer het opnieuw."
+        },
         "emailVisibility": {
             "title": "E-mailadres op je profiel",
             "description": "Je e-mailadres is standaard verborgen voor andere gebruikers. Zet dit alleen aan als je wilt dat mensen die je profiel openen een contactadres zien.",

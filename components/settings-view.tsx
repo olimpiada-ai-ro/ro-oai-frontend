@@ -28,6 +28,7 @@ import {
 
 import AvatarCropper from '@/components/avatar-cropper';
 import { CountrySelector } from '@/components/country-selector';
+import { DiscordLinkSection } from '@/components/settings/discord-link-section';
 import { EmailVisibilitySection } from '@/components/settings/email-visibility-section';
 import { PracticePreferencesSection } from '@/components/settings/practice-preferences-section';
 import {
@@ -690,6 +691,8 @@ export function SettingsView() {
                 // The next save sends what was restored, so it has to be in view.
                 const inPrivacy = privacyFields.some((field) => restored.includes(field));
                 setActiveTab(inPrivacy ? 'privacy' : 'profile');
+            } else if (window.location.hash === '#discord') {
+                setActiveTab('privacy');
             }
             setFormAccountId(sessionId);
             setInstitutionCountryCode(user.institutionCountryCode ?? null);
@@ -1013,6 +1016,10 @@ export function SettingsView() {
     const hasCurrentAccountForm = form !== null && formAccountId === sessionId;
 
     if (!hasCurrentAccountForm && status === 'unauthenticated') {
+        const loginHref =
+            typeof window !== 'undefined' && window.location.hash === '#discord'
+                ? `/login?callbackUrl=${encodeURIComponent(`/${locale}/settings#discord`)}`
+                : '/login';
         return (
             <PlatformPageShell contentClassName="space-y-8 md:space-y-10">
                 <PlatformPageHeader
@@ -1027,7 +1034,7 @@ export function SettingsView() {
                     description={t('subtitle')}
                     action={
                         <Button asChild className={primaryButtonClassName}>
-                            <Link href="/login">
+                            <Link href={loginHref}>
                                 <LogIn className="h-4 w-4" aria-hidden="true" />
                                 {tAuth('signIn')}
                             </Link>
@@ -1617,6 +1624,8 @@ export function SettingsView() {
                                 errorRef={saveErrorRef}
                             />
                         </form>
+
+                        <DiscordLinkSection key={sessionId} />
 
                         <EmailVisibilitySection
                             accountEmail={user?.email}

@@ -1110,6 +1110,20 @@
             "saved": "Saved.",
             "saveError": "We couldn't save that. Try again."
         },
+        "discord": {
+            "description": "Run <command>/progress</command> on the ONIA server to see your MLCompete level, XP, achievements, streak and Elo rating. Only you can see the reply. We store your Discord ID while your accounts are linked.",
+            "join": "Join the ONIA server",
+            "guide": "Guide to MLCompete and Academia AI",
+            "create": "Generate a link code",
+            "instructions": "In #general on the ONIA server, select <command>/link</command>. Paste the code into the <field>code</field> field. Never send it as a chat message. It expires at {time}.",
+            "check": "Check connection",
+            "linked": "Connected",
+            "unlinked": "Not connected",
+            "unlink": "Disconnect",
+            "expired": "This code has expired. If you haven’t linked your accounts yet, generate a new one.",
+            "copyFailed": "Select the code and copy it manually.",
+            "error": "Couldn’t update the Discord connection. Try again."
+        },
         "emailVisibility": {
             "title": "Email on your profile",
             "description": "Your email is hidden from other users by default. Turn this on only if you want people who open your profile to see a contact address.",

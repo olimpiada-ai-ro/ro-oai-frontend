@@ -1110,6 +1110,20 @@
             "saved": "Saglabāts.",
             "saveError": "Neizdevās saglabāt. Mēģiniet vēlreiz."
         },
+        "discord": {
+            "description": "MLCompete saglabā tavu Discord ID, kamēr konti ir saistīti. ONIA serverī komanda <command>/progress</command> privātā atbildē parāda tavus XP, līmeni, sasniegumus, sēriju un Elo reitingu.",
+            "join": "Pievienoties ONIA serverim",
+            "guide": "MLCompete un Academia AI ceļvedis",
+            "create": "Ģenerēt kodu",
+            "instructions": "ONIA servera kanālā #general izvēlies <command>/link</command> un ielīmē šo kodu laukā <field>code</field>. Glabā kodu noslēpumā. Tas ir derīgs līdz {time}.",
+            "check": "Pārbaudīt statusu",
+            "linked": "Savienots",
+            "unlinked": "Nav savienots",
+            "unlink": "Atvienot",
+            "expired": "Koda derīguma termiņš ir beidzies. Pārbaudi statusu vai ģenerē jaunu kodu.",
+            "copyFailed": "Atlasi kodu un nokopē to manuāli.",
+            "error": "Neizdevās atjaunināt Discord savienojumu. Mēģini vēlreiz."
+        },
         "emailVisibility": {
             "title": "E-pasts jūsu profilā",
             "description": "Pēc noklusējuma jūsu e-pasts citiem lietotājiem ir paslēpts. Ieslēdziet šo tikai tad, ja vēlaties, lai cilvēki, kas atver jūsu profilu, redzētu kontaktadresi.",

@@ -1110,6 +1110,20 @@
             "saved": "Išsaugota.",
             "saveError": "Nepavyko išsaugoti. Bandykite dar kartą."
         },
+        "discord": {
+            "description": "MLCompete saugo tavo „Discord“ ID, kol paskyros susietos. ONIA serveryje komanda <command>/progress</command> privačiame atsakyme parodo tavo XP, lygį, pasiekimus, seriją ir Elo reitingą.",
+            "join": "Prisijungti prie ONIA serverio",
+            "guide": "MLCompete ir Academia AI vadovas",
+            "create": "Sukurti kodą",
+            "instructions": "ONIA serverio kanale #general pasirink <command>/link</command> ir įklijuok šį kodą į lauką <field>code</field>. Laikyk kodą paslaptyje. Jis galioja iki {time}.",
+            "check": "Tikrinti būseną",
+            "linked": "Susieta",
+            "unlinked": "Nesusieta",
+            "unlink": "Atsieti",
+            "expired": "Kodas nebegalioja. Patikrink būseną arba sukurk naują kodą.",
+            "copyFailed": "Pažymėk kodą ir nukopijuok jį rankiniu būdu.",
+            "error": "Nepavyko atnaujinti ryšio su „Discord“. Bandyk dar kartą."
+        },
         "emailVisibility": {
             "title": "El. paštas jūsų profilyje",
             "description": "Pagal numatytuosius nustatymus jūsų el. paštas nuo kitų vartotojų paslėptas. Įjunkite šią parinktį tik tada, jei norite, kad jūsų profilį atidarę žmonės matytų kontaktinį adresą.",

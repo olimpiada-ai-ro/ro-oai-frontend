@@ -1110,6 +1110,20 @@
             "saved": "Salvestatud.",
             "saveError": "Seda ei õnnestunud salvestada. Proovi uuesti."
         },
+        "discord": {
+            "description": "MLCompete säilitab sinu Discordi ID seni, kuni kontod on seotud. ONIA serveris näitab <command>/progress</command> privaatses vastuses sinu XP-d, taset, saavutusi, seeriat ja Elo reitingut.",
+            "join": "Liitu ONIA serveriga",
+            "guide": "MLCompete’i ja Academia AI juhend",
+            "create": "Loo kood",
+            "instructions": "Vali ONIA serveri kanalis #general <command>/link</command> ja kleebi kood väljale <field>code</field>. Hoia koodi saladuses. See aegub kell {time}.",
+            "check": "Kontrolli olekut",
+            "linked": "Seotud",
+            "unlinked": "Sidumata",
+            "unlink": "Eemalda seos",
+            "expired": "Kood on aegunud. Kontrolli olekut või loo uus kood.",
+            "copyFailed": "Vali kood ja kopeeri see käsitsi.",
+            "error": "Discordi ühendust ei saanud uuendada. Proovi uuesti."
+        },
         "emailVisibility": {
             "title": "E-post sinu profiilil",
             "description": "Sinu e-posti aadress on vaikimisi teiste kasutajate eest peidetud. Lülita see sisse ainult siis, kui soovid, et sinu profiili avajad näeksid kontaktaadressi.",

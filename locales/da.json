@@ -1110,6 +1110,20 @@
             "saved": "Gemt.",
             "saveError": "Vi kunne ikke gemme det. Prøv igen."
         },
+        "discord": {
+            "description": "MLCompete gemmer dit Discord-id, så længe dine konti er forbundet. På ONIA viser <command>/progress</command> dine XP, dit niveau, dine præstationer, din serie og din Elo-rating i et privat svar.",
+            "join": "Deltag på ONIA-serveren",
+            "guide": "Guide til MLCompete og Academia AI",
+            "create": "Opret kode",
+            "instructions": "Vælg <command>/link</command> i #general på ONIA, og indsæt koden i feltet <field>code</field>. Hold koden hemmelig. Den udløber kl. {time}.",
+            "check": "Tjek status",
+            "linked": "Forbundet",
+            "unlinked": "Ikke forbundet",
+            "unlink": "Afbryd forbindelsen",
+            "expired": "Koden er udløbet. Tjek status, eller opret en ny kode.",
+            "copyFailed": "Markér koden, og kopiér den manuelt.",
+            "error": "Kunne ikke opdatere forbindelsen til Discord. Prøv igen."
+        },
         "emailVisibility": {
             "title": "E-mail på din profil",
             "description": "Din e-mail er som standard skjult for andre brugere. Slå dette til, kun hvis du vil have, at personer, der åbner din profil, kan se en kontaktadresse.",

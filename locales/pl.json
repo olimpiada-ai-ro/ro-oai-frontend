@@ -1110,6 +1110,20 @@
             "saved": "Zapisano.",
             "saveError": "Nie udało się tego zapisać. Spróbuj ponownie."
         },
+        "discord": {
+            "description": "MLCompete przechowuje Twój identyfikator Discord, dopóki konta są połączone. Na serwerze ONIA polecenie <command>/progress</command> pokazuje Twoje XP, poziom, osiągnięcia, serię i ranking Elo w prywatnej odpowiedzi.",
+            "join": "Dołącz do serwera ONIA",
+            "guide": "Przewodnik po MLCompete i Academia AI",
+            "create": "Wygeneruj kod",
+            "instructions": "Na kanale #general serwera ONIA wybierz <command>/link</command> i wklej ten kod w pole <field>code</field>. Zachowaj go w tajemnicy. Kod wygasa o {time}.",
+            "check": "Sprawdź stan",
+            "linked": "Połączono",
+            "unlinked": "Nie połączono",
+            "unlink": "Rozłącz",
+            "expired": "Kod wygasł. Sprawdź stan połączenia lub wygeneruj nowy kod.",
+            "copyFailed": "Zaznacz kod i skopiuj go ręcznie.",
+            "error": "Nie udało się zaktualizować połączenia z Discordem. Spróbuj ponownie."
+        },
         "emailVisibility": {
             "title": "E-mail w Twoim profilu",
             "description": "Twój e-mail jest domyślnie ukryty przed innymi użytkownikami. Włącz tę opcję tylko wtedy, gdy chcesz, aby osoby otwierające Twój profil widziały adres kontaktowy.",

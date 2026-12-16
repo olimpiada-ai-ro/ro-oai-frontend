@@ -1110,6 +1110,20 @@
             "saved": "Tallennettu.",
             "saveError": "Tallennus epäonnistui. Yritä uudelleen."
         },
+        "discord": {
+            "description": "MLCompete tallentaa Discord-tunnuksesi, kun tilit ovat yhdistettyinä. ONIA-palvelimella <command>/progress</command> näyttää kokemuspisteesi, tasosi, saavutuksesi, putkesi ja Elo-lukusi yksityisessä vastauksessa.",
+            "join": "Liity ONIA-palvelimelle",
+            "guide": "Opas MLCompeten ja Academia AI:n käyttöön",
+            "create": "Luo koodi",
+            "instructions": "Valitse ONIA-palvelimen kanavalla #general <command>/link</command> ja liitä tämä koodi kenttään <field>code</field>. Pidä koodi salassa. Se vanhenee klo {time}.",
+            "check": "Tarkista tila",
+            "linked": "Yhdistetty",
+            "unlinked": "Ei yhdistetty",
+            "unlink": "Katkaise yhteys",
+            "expired": "Koodi on vanhentunut. Tarkista tila tai luo uusi koodi.",
+            "copyFailed": "Valitse koodi ja kopioi se käsin.",
+            "error": "Discord-yhteyden päivittäminen epäonnistui. Yritä uudelleen."
+        },
         "emailVisibility": {
             "title": "Sähköposti profiilissasi",
             "description": "Sähköpostiosoitteesi on oletuksena piilotettu muilta käyttäjiltä. Ota tämä käyttöön vain, jos haluat profiilisi avaavien näkevän yhteysosoitteen.",
