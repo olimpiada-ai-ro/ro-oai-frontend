@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "redaguojamas Markdown tekstas"
+        },
+        "toolbar": {
+            "undo": "Anuliuoti ({shortcut})",
+            "redo": "Perdaryti ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Bloko tipas",
+                "selectBlockTypeTooltip": "Pasirinkti bloko tipą"
+            },
+            "blockTypes": {
+                "paragraph": "Pastraipa",
+                "quote": "Citata",
+                "heading": "Antraštė {level}"
+            },
+            "bold": "Paryškintas",
+            "removeBold": "Pašalinti paryškinimą",
+            "italic": "Kursyvas",
+            "removeItalic": "Pašalinti kursyvą",
+            "underline": "Pabrauktas",
+            "removeUnderline": "Pašalinti pabraukimą",
+            "strikethrough": "Perbrauktas",
+            "removeStrikethrough": "Pašalinti perbraukimą",
+            "inlineCode": "Kodas tekste",
+            "removeInlineCode": "Pašalinti kodo formatavimą",
+            "toggleGroup": "Mygtukų grupė",
+            "bulletedList": "Ženklintasis sąrašas",
+            "numberedList": "Numeruotasis sąrašas",
+            "checkList": "Kontrolinis sąrašas",
+            "richText": "Vizualinis redaktorius",
+            "source": "Markdown",
+            "image": "Įterpti paveikslėlį",
+            "link": "Įterpti nuorodą",
+            "table": "Įterpti lentelę",
+            "codeBlock": "Įterpti kodo bloką",
+            "thematicBreak": "Įterpti skiriamąją liniją"
+        },
+        "codeBlock": {
+            "language": "Kodo bloko kalba",
+            "selectLanguage": "Pasirinkti kodo bloko kalbą",
+            "inlineLanguage": "Kalba"
+        },
+        "codeblock": {
+            "delete": "Ištrinti kodo bloką",
+            "continueAfter": "Tęsti po kodo bloko",
+            "continueAfterHint": "Sukuria pastraipą po kodo bloko. Taip pat galite paspausti Ctrl arba Command + Enter."
+        },
+        "createLink": {
+            "url": "Interneto adresas (URL)",
+            "urlPlaceholder": "Pasirinkite arba įklijuokite interneto adresą",
+            "text": "Nuorodos tekstas",
+            "textTooltip": "Tekstas, rodomas vietoj nuorodos adreso",
+            "title": "Nuorodos pavadinimas",
+            "titleTooltip": "Pavadinimas, rodomas užvedus žymeklį ant nuorodos",
+            "saveTooltip": "Išsaugoti nuorodą",
+            "cancelTooltip": "Atšaukti pakeitimą"
+        },
+        "linkPreview": {
+            "open": "Atidaryti {url} naujame skirtuke",
+            "edit": "Redaguoti nuorodą",
+            "copyToClipboard": "Kopijuoti nuorodą",
+            "copied": "Nukopijuota!",
+            "remove": "Pašalinti nuorodą"
+        },
+        "imageEditor": {
+            "deleteImage": "Pašalinti paveikslėlį",
+            "editImage": "Redaguoti paveikslėlį"
+        },
+        "uploadImage": {
+            "dialogTitle": "Įkelti paveikslėlį",
+            "description": "Pasirinkite PNG arba JPEG failą, ne didesnį nei 1 MB.",
+            "uploadInstructions": "Įkelkite PNG arba JPEG paveikslėlį iš savo įrenginio",
+            "alt": "Alternatyvusis tekstas",
+            "title": "Pavadinimas (neprivaloma)",
+            "fileRequired": "Prieš tęsdami pasirinkite paveikslėlį.",
+            "uploadError": "Nepavyko įkelti paveikslėlio.",
+            "uploading": "Įkeliama...",
+            "add": "Pridėti paveikslėlį"
+        },
+        "table": {
+            "deleteTable": "Ištrinti lentelę",
+            "columnMenu": "Stulpelio meniu",
+            "textAlignment": "Teksto lygiavimas",
+            "alignLeft": "Lygiuoti kairėje",
+            "alignCenter": "Centruoti",
+            "alignRight": "Lygiuoti dešinėje",
+            "insertColumnLeft": "Įterpti stulpelį kairėje",
+            "insertColumnRight": "Įterpti stulpelį dešinėje",
+            "deleteColumn": "Ištrinti šį stulpelį",
+            "rowMenu": "Eilutės meniu",
+            "insertRowAbove": "Įterpti eilutę viršuje",
+            "insertRowBelow": "Įterpti eilutę apačioje",
+            "deleteRow": "Ištrinti šią eilutę",
+            "addColumn": "Pridėti stulpelį",
+            "addRow": "Pridėti eilutę"
+        },
+        "dialogControls": {
+            "save": "Išsaugoti",
+            "cancel": "Atšaukti"
+        },
+        "code": {
+            "area": "Kodas",
+            "find": "Ieškoti",
+            "replaceWith": "Pakeisti į",
+            "next": "kitas",
+            "previous": "ankstesnis",
+            "all": "visi",
+            "matchCase": "skirti raidžių dydį",
+            "regexp": "regex",
+            "byWord": "ištisi žodžiai",
+            "replace": "pakeisti",
+            "replaceAll": "pakeisti visus",
+            "close": "uždaryti",
+            "currentMatch": "dabartinis rezultatas",
+            "onLine": "eilutėje",
+            "replacedMatch": "rezultatas eilutėje {line} pakeistas",
+            "replacedMatches": "pakeista rezultatų: {count}",
+            "goToLine": "Eiti į eilutę",
+            "go": "Gerai",
+            "foldLine": "Sutraukti eilutę",
+            "unfoldLine": "Išskleisti eilutę",
+            "foldedCode": "sutrauktas kodas",
+            "unfold": "išskleisti",
+            "foldedLines": "Sutrauktos eilutės nuo",
+            "unfoldedLines": "Išskleistos eilutės nuo",
+            "to": "iki",
+            "selectionDeleted": "Pažymėtas tekstas ištrintas",
+            "completions": "Pasiūlymai",
+            "controlCharacter": "Valdymo simbolis",
+            "diagnostics": "Problemos",
+            "noDiagnostics": "Problemų nėra"
+        }
+    },
     "header": {
         "openMenu": "Atidaryti meniu",
         "closeMenu": "Uždaryti meniu",
@@ -998,7 +1132,7 @@
             "enabledSince": "Įjungta nuo {date}",
             "resend": "Siųsti nuorodą dar kartą",
             "resent": "Išsiuntėme naują patvirtinimo nuorodą.",
-            "tooSoon": "Prieš siųsdami kitą laišką, palaukite minutę.",
+            "tooSoon": "Galite siųsti po vieną laišką per minutę ir ne daugiau kaip 10 per 24 valandas. Bandykite vėliau.",
             "saveError": "Nepavyko išsaugoti el. pašto matomumo. Bandykite dar kartą."
         },
         "consentGeneralAnouncements": "Bendrieji pranešimai",

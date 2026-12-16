@@ -130,6 +130,11 @@ describe('the teacher’s students table (T-16)', () => {
         expect(within(dan).getByText('0 din 1')).toBeInTheDocument();
     });
 
+    it('keeps a date on one line, also where it is longer than in Romanian', () => {
+        renderTable([student()]);
+        expect(screen.getByText('4 dec. 2026')).toHaveClass('whitespace-nowrap');
+    });
+
     it('says what the numbers leave out', () => {
         renderTable([student()]);
         expect(

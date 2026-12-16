@@ -43,6 +43,6 @@ async function NewProblemProposalPage({ params }: Props) {
 }
 
 export default withMessages(
-    ['competitionHosting', 'problemProposals', 'problems'],
+    ['competitionHosting', 'problemProposals', 'problems', 'richTextEditor'],
     NewProblemProposalPage,
 );

@@ -234,7 +234,7 @@ function PlatformDirectory({
                                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                                 <span className="min-w-0 flex-1 font-semibold">{item.label}</span>
                                 <ChevronRight
-                                    className="h-4 w-4 shrink-0 opacity-45 rtl:rotate-180"
+                                    className="h-4 w-4 shrink-0 opacity-75 rtl:rotate-180"
                                     aria-hidden="true"
                                 />
                             </Link>
@@ -292,7 +292,7 @@ function MobileNavigationLink({
                 </span>
             ) : null}
             <ChevronRight
-                className="h-4 w-4 shrink-0 opacity-45 rtl:rotate-180"
+                className="h-4 w-4 shrink-0 opacity-75 rtl:rotate-180"
                 aria-hidden="true"
             />
         </Link>
@@ -455,7 +455,7 @@ export function Header() {
                             side={isRtl ? 'left' : 'right'}
                             closeLabel={t('common.close')}
                             className={cn(
-                                'site-mobile-menu !flex !w-[min(100vw,26rem)] max-w-none flex-col gap-0 overflow-hidden border-[var(--header-accent)] bg-[var(--header-surface)] p-0 text-[var(--header-ink)] shadow-none [&>button:last-child]:hidden',
+                                'site-mobile-menu !flex !w-[min(100vw,26rem)] max-w-none sm:max-w-none flex-col gap-0 overflow-hidden border-[var(--header-accent)] bg-[var(--header-surface)] p-0 text-[var(--header-ink)] shadow-none [&>button:last-child]:hidden',
                                 platformSans.className,
                             )}
                         >

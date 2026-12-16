@@ -10,22 +10,6 @@ import dynamic from 'next/dynamic';
  * These are loaded on-demand to reduce initial bundle size
  */
 
-export const DynamicScrollReveal = dynamic(
-    () => import('@/components/scroll-reveal').then((mod) => ({ default: mod.ScrollReveal })),
-    {
-        ssr: false,
-        loading: () => <div />,
-    },
-);
-
-export const DynamicPageTransition = dynamic(
-    () => import('@/components/page-transition').then((mod) => ({ default: mod.PageTransition })),
-    {
-        ssr: false,
-        loading: () => <div />,
-    },
-);
-
 export const DynamicHeroSection = dynamic(
     () => import('@/components/hero-section').then((mod) => ({ default: mod.HeroSection })),
     {
@@ -108,8 +92,6 @@ export const DynamicProfileView = dynamic(
  */
 
 export function preloadAnimationComponents() {
-    import('@/components/scroll-reveal');
-    import('@/components/page-transition');
     import('framer-motion');
 }
 

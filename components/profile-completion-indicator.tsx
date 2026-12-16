@@ -162,7 +162,7 @@ export function ProfileCompletionIndicator({
                 aria-live="polite"
             >
                 <div className="flex items-center gap-2 flex-1">
-                    <AlertCircle className="h-4 w-4 text-orange-600 dark:text-orange-400 shrink-0" />
+                    <AlertCircle className="h-4 w-4 text-orange-700 dark:text-orange-400 shrink-0" />
                     <span className="text-xs text-orange-700 dark:text-orange-300">
                         {t('incompleteProfile')}
                     </span>
@@ -179,7 +179,7 @@ export function ProfileCompletionIndicator({
                         }}
                         aria-label={t('dismissIndicator')}
                     >
-                        <X className="h-3 w-3 text-orange-600 dark:text-orange-400" />
+                        <X className="h-3 w-3 text-orange-700 dark:text-orange-400" />
                     </Button>
                 )}
             </div>
@@ -202,7 +202,7 @@ export function ProfileCompletionIndicator({
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="h-4 w-4 p-0 hover:bg-transparent ml-1"
+                    className="h-4 w-4 p-0 hover:bg-transparent ms-1"
                     onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();

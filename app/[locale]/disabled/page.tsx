@@ -14,7 +14,6 @@ export default function DisabledPage() {
     const tCommon = useTranslations('common');
     const tNav = useTranslations('navigation');
     const participantAndCompetitionData = useCompetitionData();
-    const competitionName = tNav('competitions');
     const participantName = participantAndCompetitionData.participantName ?? tCommon('you');
 
     return (
@@ -23,7 +22,7 @@ export default function DisabledPage() {
                 eyebrow={`MLCompete / ${t('authentication')}`}
                 icon={ShieldOff}
                 title={t('accessDisabled')}
-                description={t('accessDisabledDesc', { competition: competitionName })}
+                description={t('accessDisabledDesc', { competition: tNav('competitions') })}
             />
 
             <section
@@ -35,7 +34,7 @@ export default function DisabledPage() {
                         <AlertOctagon className="h-7 w-7" aria-hidden="true" />
                     </span>
                     <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.16em] opacity-75">
+                        <p className="text-xs font-bold uppercase tracking-[0.16em]">
                             {tCommon('error')}
                         </p>
                         <p className="mt-2 font-mono text-lg font-bold">{t('accessDisabled')}</p>

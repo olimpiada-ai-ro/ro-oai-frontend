@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import * as React from 'react';
 import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
@@ -17,6 +18,7 @@ import {
     type SimulationAttempt,
     type SimulationState,
 } from '@/lib/simulation';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -122,7 +124,7 @@ export function CompetitionSimulationCard({
     const formatScore = (value: number | null) =>
         value === null
             ? t('noScore')
-            : value.toLocaleString(locale, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+            : new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
 
     const duration = formatDuration(t, state.durationMinutes);
 
@@ -208,7 +210,7 @@ export function CompetitionSimulationCard({
                                     type="button"
                                     onClick={handleFinish}
                                     disabled={busy !== null}
-                                    className="min-h-11 rounded-none bg-[var(--platform-coral)] px-4 font-bold text-white hover:opacity-90"
+                                    className="min-h-11 rounded-none bg-[var(--platform-coral)] px-4 font-bold text-[var(--platform-on-accent)] hover:bg-[color-mix(in_oklab,var(--platform-coral)_88%,var(--platform-ink))]"
                                 >
                                     {busy === 'finish' && (
                                         <Loader2
@@ -338,7 +340,10 @@ export function CompetitionSimulationCard({
                 </div>
             )}
             {error && (
-                <p className="mt-4 text-sm font-semibold text-[var(--platform-coral)]" role="alert">
+                <p
+                    className="mt-4 text-sm font-semibold text-[var(--platform-coral-strong)]"
+                    role="alert"
+                >
                     {t('error')}
                 </p>
             )}
@@ -366,7 +371,7 @@ function SimulationResultBlock({
     return (
         <div className="space-y-4 border-t border-[var(--platform-line)] pt-5">
             <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
-                <Medal className="h-4 w-4 text-[var(--platform-coral)]" aria-hidden="true" />
+                <Medal className="h-4 w-4 text-[var(--platform-coral-strong)]" aria-hidden="true" />
                 {t('resultTitle')}
                 {showDate && <> · {formatDateTime(attempt.startedAt, locale)}</>}
             </h3>
@@ -425,6 +430,7 @@ function SimulationProblemsTable({
     showOfficial: boolean;
 }) {
     const t = useTranslations('simulation');
+    const page = useDirection();
     const cellClass = 'border-t border-[var(--platform-line)] px-3 py-2';
 
     return (
@@ -457,7 +463,14 @@ function SimulationProblemsTable({
                                     href={`/problems/${problem.problemId}`}
                                     className="font-semibold text-[var(--platform-violet)] underline-offset-4 hover:underline"
                                 >
-                                    {(locale !== 'ro' && problem.titleEn) || problem.title}
+                                    <bdi
+                                        dir={textDirection(
+                                            (locale !== 'ro' && problem.titleEn) || problem.title,
+                                            page,
+                                        )}
+                                    >
+                                        {(locale !== 'ro' && problem.titleEn) || problem.title}
+                                    </bdi>
                                 </Link>
                             </td>
                             <td className={cn(cellClass, 'text-end font-mono tabular-nums')}>

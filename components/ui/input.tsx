@@ -61,7 +61,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 {floatingLabel && (
                     <label
                         className={cn(
-                            'absolute left-3 transition-all duration-200 pointer-events-none',
+                            'absolute start-3 transition-all duration-200 pointer-events-none',
                             showFloatingLabel
                                 ? 'top-1.5 text-xs text-muted-foreground'
                                 : 'top-2.5 text-sm text-muted-foreground',
@@ -73,12 +73,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                     </label>
                 )}
                 {loading && (
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                    <div className="absolute end-3 top-1/2 -translate-y-1/2">
                         <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
                     </div>
                 )}
                 {success && !loading && (
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                    <div className="absolute end-3 top-1/2 -translate-y-1/2">
                         <Check className="h-4 w-4 text-success animate-scale-in" />
                     </div>
                 )}

@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "redigerbar Markdown-tekst"
+        },
+        "toolbar": {
+            "undo": "Fortryd ({shortcut})",
+            "redo": "Gentag ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Bloktype",
+                "selectBlockTypeTooltip": "Vælg bloktype"
+            },
+            "blockTypes": {
+                "paragraph": "Afsnit",
+                "quote": "Citat",
+                "heading": "Overskrift {level}"
+            },
+            "bold": "Fed",
+            "removeBold": "Fjern fed skrift",
+            "italic": "Kursiv",
+            "removeItalic": "Fjern kursiv",
+            "underline": "Understreget",
+            "removeUnderline": "Fjern understregning",
+            "strikethrough": "Gennemstreget",
+            "removeStrikethrough": "Fjern gennemstregning",
+            "inlineCode": "Kode i teksten",
+            "removeInlineCode": "Fjern kodeformatering",
+            "toggleGroup": "Knapgruppe",
+            "bulletedList": "Punktliste",
+            "numberedList": "Nummereret liste",
+            "checkList": "Tjekliste",
+            "richText": "Visuel editor",
+            "source": "Markdown",
+            "image": "Indsæt billede",
+            "link": "Indsæt link",
+            "table": "Indsæt tabel",
+            "codeBlock": "Indsæt kodeblok",
+            "thematicBreak": "Indsæt skillelinje"
+        },
+        "codeBlock": {
+            "language": "Kodeblokkens sprog",
+            "selectLanguage": "Vælg kodeblokkens sprog",
+            "inlineLanguage": "Sprog"
+        },
+        "codeblock": {
+            "delete": "Slet kodeblok",
+            "continueAfter": "Fortsæt efter kodeblokken",
+            "continueAfterHint": "Opretter et afsnit efter kodeblokken. Du kan også trykke på Ctrl eller Command + Enter."
+        },
+        "createLink": {
+            "url": "Webadresse (URL)",
+            "urlPlaceholder": "Vælg eller indsæt en webadresse",
+            "text": "Linktekst",
+            "textTooltip": "Teksten, der vises som link",
+            "title": "Linkets titel",
+            "titleTooltip": "Titlen, der vises, når du holder musen over linket",
+            "saveTooltip": "Gem link",
+            "cancelTooltip": "Annuller ændringen"
+        },
+        "linkPreview": {
+            "open": "Åbn {url} i en ny fane",
+            "edit": "Rediger link",
+            "copyToClipboard": "Kopier link",
+            "copied": "Kopieret!",
+            "remove": "Fjern link"
+        },
+        "imageEditor": {
+            "deleteImage": "Fjern billede",
+            "editImage": "Rediger billede"
+        },
+        "uploadImage": {
+            "dialogTitle": "Upload et billede",
+            "description": "Vælg en PNG- eller JPEG-fil på højst 1 MB.",
+            "uploadInstructions": "Upload et PNG- eller JPEG-billede fra din enhed",
+            "alt": "Alternativ tekst",
+            "title": "Titel (valgfri)",
+            "fileRequired": "Vælg et billede, før du fortsætter.",
+            "uploadError": "Billedet kunne ikke uploades.",
+            "uploading": "Uploader...",
+            "add": "Tilføj billede"
+        },
+        "table": {
+            "deleteTable": "Slet tabel",
+            "columnMenu": "Kolonnemenu",
+            "textAlignment": "Tekstjustering",
+            "alignLeft": "Venstrejuster",
+            "alignCenter": "Centrer",
+            "alignRight": "Højrejuster",
+            "insertColumnLeft": "Indsæt kolonne til venstre",
+            "insertColumnRight": "Indsæt kolonne til højre",
+            "deleteColumn": "Slet denne kolonne",
+            "rowMenu": "Rækkemenu",
+            "insertRowAbove": "Indsæt række over",
+            "insertRowBelow": "Indsæt række under",
+            "deleteRow": "Slet denne række",
+            "addColumn": "Tilføj kolonne",
+            "addRow": "Tilføj række"
+        },
+        "dialogControls": {
+            "save": "Gem",
+            "cancel": "Annuller"
+        },
+        "code": {
+            "area": "Kode",
+            "find": "Søg",
+            "replaceWith": "Erstat med",
+            "next": "næste",
+            "previous": "forrige",
+            "all": "alle",
+            "matchCase": "forskel på store/små bogstaver",
+            "regexp": "regex",
+            "byWord": "hele ord",
+            "replace": "erstat",
+            "replaceAll": "erstat alle",
+            "close": "luk",
+            "currentMatch": "aktuelt resultat",
+            "onLine": "på linje",
+            "replacedMatch": "resultat på linje {line} erstattet",
+            "replacedMatches": "erstattede resultater: {count}",
+            "goToLine": "Gå til linje",
+            "go": "OK",
+            "foldLine": "Fold linjen sammen",
+            "unfoldLine": "Fold linjen ud",
+            "foldedCode": "sammenfoldet kode",
+            "unfold": "fold ud",
+            "foldedLines": "Sammenfoldede linjer",
+            "unfoldedLines": "Udfoldede linjer",
+            "to": "til",
+            "selectionDeleted": "Den markerede tekst er slettet",
+            "completions": "Forslag",
+            "controlCharacter": "Kontroltegn",
+            "diagnostics": "Problemer",
+            "noDiagnostics": "Ingen problemer"
+        }
+    },
     "header": {
         "openMenu": "Åbn menu",
         "closeMenu": "Luk menu",
@@ -998,7 +1132,7 @@
             "enabledSince": "Slået til siden {date}",
             "resend": "Send linket igen",
             "resent": "Vi har sendt et nyt bekræftelseslink.",
-            "tooSoon": "Vent et minut, før du sender en ny e-mail.",
+            "tooSoon": "Du kan sende én e-mail i minuttet og højst 10 på 24 timer. Prøv igen senere.",
             "saveError": "Kunne ikke gemme din e-mails synlighed. Prøv igen."
         },
         "consentGeneralAnouncements": "Generelle meddelelser",

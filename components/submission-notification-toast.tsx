@@ -1,11 +1,14 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, X, XCircle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AdminTestBadge } from '@/components/admin-test-notice';
 import { Link } from '@/i18n/routing';
+import { formatShortScore } from '@/lib/i18n-formatting';
 
+import { textDirection } from '@/lib/text-direction';
 import type { Submission } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -39,8 +42,10 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
         autoDismissDuration = 10000,
         zIndex = 70,
     }) {
+        const locale = useLocale();
         const tStatus = useTranslations('submissionStatus');
         const tDetails = useTranslations('submissionDetails');
+        const page = useDirection();
         const [isHovered, setIsHovered] = useState(false);
         const [hasFocus, setHasFocus] = useState(false);
         const [documentHidden, setDocumentHidden] = useState(false);
@@ -155,6 +160,7 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                         {submission?.adminTest && <AdminTestBadge />}
                         <p className="text-sm font-extrabold tracking-[-0.015em]">{statusTitle}</p>
                         <p
+                            dir={textDirection(problemTitle, page)}
                             className="mt-1 truncate text-sm font-medium text-[oklch(0.39_0.045_285)] dark:text-[oklch(0.76_0.028_292)]"
                             title={problemTitle}
                         >
@@ -186,7 +192,7 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                                                 {tDetails('score')}
                                             </dt>
                                             <dd className="font-mono font-bold tabular-nums">
-                                                {submission.score}
+                                                {formatShortScore(submission.score, locale)}
                                             </dd>
                                         </div>
                                     ) : null}
@@ -196,7 +202,7 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                                                 {tDetails('finalScore')}
                                             </dt>
                                             <dd className="font-mono font-bold tabular-nums">
-                                                {submission.finalScore}
+                                                {formatShortScore(submission.finalScore, locale)}
                                             </dd>
                                         </div>
                                     ) : null}
@@ -205,7 +211,10 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                                             <dt className="font-semibold text-muted-foreground">
                                                 {tDetails('metric')}
                                             </dt>
-                                            <dd className="font-mono font-bold tabular-nums">
+                                            <dd
+                                                dir="auto"
+                                                className="font-mono font-bold tabular-nums"
+                                            >
                                                 {submission.metric}
                                             </dd>
                                         </div>
@@ -215,7 +224,10 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                                             <dt className="font-semibold text-muted-foreground">
                                                 {tDetails('finalMetric')}
                                             </dt>
-                                            <dd className="font-mono font-bold tabular-nums">
+                                            <dd
+                                                dir="auto"
+                                                className="font-mono font-bold tabular-nums"
+                                            >
                                                 {submission.finalMetric}
                                             </dd>
                                         </div>
@@ -225,6 +237,7 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
 
                         {submission?.evaluationMessage ? (
                             <p
+                                dir={textDirection(submission.evaluationMessage, page)}
                                 className="mb-3 line-clamp-2 text-xs leading-5 text-muted-foreground"
                                 title={submission.evaluationMessage}
                             >

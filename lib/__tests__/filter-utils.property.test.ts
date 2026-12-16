@@ -152,6 +152,7 @@ describe('Filter Utils Property-Based Tests', () => {
                     filters.categoryIds.length > 0 ||
                     filters.competitionIds.length > 0 ||
                     filters.sources.length > 0 ||
+                    filters.tags.length > 0 ||
                     filters.status !== null;
 
                 expect(hasActive).toBe(expectedHasActive);

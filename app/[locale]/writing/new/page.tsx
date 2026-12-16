@@ -92,4 +92,4 @@ async function NewArticlePage({ params, searchParams }: Props) {
     );
 }
 
-export default withMessages(['articles', 'languages', 'writing'], NewArticlePage);
+export default withMessages(['articles', 'languages', 'richTextEditor', 'writing'], NewArticlePage);

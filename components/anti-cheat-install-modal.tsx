@@ -200,22 +200,22 @@ export function AntiCheatInstallModal({
                     {/* Data Collection Notice */}
                     <section className="space-y-3 p-4 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
                         <h3 className="font-semibold text-lg flex items-center gap-2 text-amber-700 dark:text-amber-300">
-                            <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                            <AlertTriangle className="h-5 w-5 text-amber-700 dark:text-amber-400" />
                             {t('dataCollection.title')}
                         </h3>
-                        <p className="text-sm text-amber-600 dark:text-amber-400">
+                        <p className="text-sm text-amber-700 dark:text-amber-400">
                             {t('dataCollection.description')}
                         </p>
                         <ul className="space-y-2 text-sm">
-                            <li className="flex items-start gap-2 text-amber-600 dark:text-amber-400">
+                            <li className="flex items-start gap-2 text-amber-700 dark:text-amber-400">
                                 <Globe className="h-4 w-4 mt-0.5 shrink-0" />
                                 <span>{t('dataCollection.urls')}</span>
                             </li>
-                            <li className="flex items-start gap-2 text-amber-600 dark:text-amber-400">
+                            <li className="flex items-start gap-2 text-amber-700 dark:text-amber-400">
                                 <Cpu className="h-4 w-4 mt-0.5 shrink-0" />
                                 <span>{t('dataCollection.processes')}</span>
                             </li>
-                            <li className="flex items-start gap-2 text-amber-600 dark:text-amber-400">
+                            <li className="flex items-start gap-2 text-amber-700 dark:text-amber-400">
                                 <Clock className="h-4 w-4 mt-0.5 shrink-0" />
                                 <span>{t('dataCollection.timestamps')}</span>
                             </li>
@@ -236,14 +236,14 @@ export function AntiCheatInstallModal({
                             </>
                         ) : isConnected ? (
                             <>
-                                <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400" />
+                                <CheckCircle2 className="h-5 w-5 text-green-700 dark:text-green-400" />
                                 <span className="text-sm text-green-700 dark:text-green-300 font-medium">
                                     {t('status.connected')}
                                 </span>
                             </>
                         ) : (
                             <>
-                                <XCircle className="h-5 w-5 text-red-600 dark:text-red-400" />
+                                <XCircle className="h-5 w-5 text-red-700 dark:text-red-400" />
                                 <span className="text-sm text-red-700 dark:text-red-300">
                                     {t('status.disconnected')}
                                 </span>
@@ -307,7 +307,7 @@ export function AntiCheatInstallModal({
                     >
                         {isCheckingConnection ? (
                             <>
-                                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                                <Loader2 className="h-4 w-4 me-2 animate-spin" />
                                 {t('buttons.connecting')}
                             </>
                         ) : (

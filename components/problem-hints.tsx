@@ -85,7 +85,7 @@ export function ProblemHintsSection({
                     className="flex items-center gap-2 text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)]"
                 >
                     <Lightbulb
-                        className="h-5 w-5 text-[var(--platform-coral)]"
+                        className="h-5 w-5 text-[var(--platform-coral-strong)]"
                         aria-hidden="true"
                     />
                     {t('title')}

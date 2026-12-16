@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "besedilo Markdown za urejanje"
+        },
+        "toolbar": {
+            "undo": "Razveljavi ({shortcut})",
+            "redo": "Znova uveljavi ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Vrsta bloka",
+                "selectBlockTypeTooltip": "Izberi vrsto bloka"
+            },
+            "blockTypes": {
+                "paragraph": "Odstavek",
+                "quote": "Citat",
+                "heading": "Naslov {level}"
+            },
+            "bold": "Krepko",
+            "removeBold": "Odstrani krepko pisavo",
+            "italic": "Ležeče",
+            "removeItalic": "Odstrani ležečo pisavo",
+            "underline": "Podčrtano",
+            "removeUnderline": "Odstrani podčrtanje",
+            "strikethrough": "Prečrtano",
+            "removeStrikethrough": "Odstrani prečrtanje",
+            "inlineCode": "Koda v besedilu",
+            "removeInlineCode": "Odstrani oblikovanje kode",
+            "toggleGroup": "Skupina gumbov",
+            "bulletedList": "Označen seznam",
+            "numberedList": "Oštevilčen seznam",
+            "checkList": "Kontrolni seznam",
+            "richText": "Vizualni urejevalnik",
+            "source": "Markdown",
+            "image": "Vstavi sliko",
+            "link": "Vstavi povezavo",
+            "table": "Vstavi tabelo",
+            "codeBlock": "Vstavi blok kode",
+            "thematicBreak": "Vstavi ločilno črto"
+        },
+        "codeBlock": {
+            "language": "Jezik bloka kode",
+            "selectLanguage": "Izberi jezik bloka kode",
+            "inlineLanguage": "Jezik"
+        },
+        "codeblock": {
+            "delete": "Izbriši blok kode",
+            "continueAfter": "Nadaljuj za blokom kode",
+            "continueAfterHint": "Ustvari odstavek za blokom kode. Pritisnete lahko tudi Ctrl ali Command + Enter."
+        },
+        "createLink": {
+            "url": "Spletni naslov (URL)",
+            "urlPlaceholder": "Izberite ali prilepite spletni naslov",
+            "text": "Besedilo povezave",
+            "textTooltip": "Besedilo, ki se prikaže kot povezava",
+            "title": "Naziv povezave",
+            "titleTooltip": "Naziv, ki se prikaže, ko pokažete na povezavo",
+            "saveTooltip": "Shrani povezavo",
+            "cancelTooltip": "Prekliči spremembo"
+        },
+        "linkPreview": {
+            "open": "Odpri {url} v novem zavihku",
+            "edit": "Uredi povezavo",
+            "copyToClipboard": "Kopiraj povezavo",
+            "copied": "Kopirano!",
+            "remove": "Odstrani povezavo"
+        },
+        "imageEditor": {
+            "deleteImage": "Odstrani sliko",
+            "editImage": "Uredi sliko"
+        },
+        "uploadImage": {
+            "dialogTitle": "Naloži sliko",
+            "description": "Izberite datoteko PNG ali JPEG, veliko največ 1 MB.",
+            "uploadInstructions": "Naložite sliko PNG ali JPEG iz svoje naprave",
+            "alt": "Nadomestno besedilo",
+            "title": "Naziv (neobvezno)",
+            "fileRequired": "Preden nadaljujete, izberite sliko.",
+            "uploadError": "Slike ni bilo mogoče naložiti.",
+            "uploading": "Nalaganje...",
+            "add": "Dodaj sliko"
+        },
+        "table": {
+            "deleteTable": "Izbriši tabelo",
+            "columnMenu": "Meni stolpca",
+            "textAlignment": "Poravnava besedila",
+            "alignLeft": "Poravnaj levo",
+            "alignCenter": "Poravnaj na sredino",
+            "alignRight": "Poravnaj desno",
+            "insertColumnLeft": "Vstavi stolpec levo",
+            "insertColumnRight": "Vstavi stolpec desno",
+            "deleteColumn": "Izbriši ta stolpec",
+            "rowMenu": "Meni vrstice",
+            "insertRowAbove": "Vstavi vrstico zgoraj",
+            "insertRowBelow": "Vstavi vrstico spodaj",
+            "deleteRow": "Izbriši to vrstico",
+            "addColumn": "Dodaj stolpec",
+            "addRow": "Dodaj vrstico"
+        },
+        "dialogControls": {
+            "save": "Shrani",
+            "cancel": "Prekliči"
+        },
+        "code": {
+            "area": "Koda",
+            "find": "Najdi",
+            "replaceWith": "Zamenjaj z",
+            "next": "naslednji",
+            "previous": "prejšnji",
+            "all": "vsi",
+            "matchCase": "razlikuj velike in male črke",
+            "regexp": "regex",
+            "byWord": "cele besede",
+            "replace": "zamenjaj",
+            "replaceAll": "zamenjaj vse",
+            "close": "zapri",
+            "currentMatch": "trenutni zadetek",
+            "onLine": "v vrstici",
+            "replacedMatch": "zadetek v vrstici {line} je zamenjan",
+            "replacedMatches": "zamenjani zadetki: {count}",
+            "goToLine": "Pojdi v vrstico",
+            "go": "V redu",
+            "foldLine": "Strni vrstico",
+            "unfoldLine": "Razširi vrstico",
+            "foldedCode": "strnjena koda",
+            "unfold": "razširi",
+            "foldedLines": "Strnjene vrstice od",
+            "unfoldedLines": "Razširjene vrstice od",
+            "to": "do",
+            "selectionDeleted": "Izbrano besedilo je izbrisano",
+            "completions": "Predlogi",
+            "controlCharacter": "Kontrolni znak",
+            "diagnostics": "Težave",
+            "noDiagnostics": "Ni težav"
+        }
+    },
     "header": {
         "openMenu": "Odpri meni",
         "closeMenu": "Zapri meni",
@@ -998,7 +1132,7 @@
             "enabledSince": "Vklopljeno od {date}",
             "resend": "Znova pošlji povezavo",
             "resent": "Poslali smo novo potrditveno povezavo.",
-            "tooSoon": "Počakajte minuto, preden pošljete novo e-poštno sporočilo.",
+            "tooSoon": "Pošljete lahko eno e-poštno sporočilo na minuto in največ 10 v 24 urah. Poskusite znova pozneje.",
             "saveError": "Vidnosti e-pošte ni bilo mogoče shraniti. Poskusite znova."
         },
         "consentGeneralAnouncements": "Splošne objave",

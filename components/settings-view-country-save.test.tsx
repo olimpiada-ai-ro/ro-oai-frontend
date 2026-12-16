@@ -176,7 +176,7 @@ describe('SettingsView - saving the country', () => {
         expect(screen.getByRole('combobox', { name: t.country })).not.toHaveTextContent('Romania');
     });
 
-    it('still sends the selected country code when another field changes', async () => {
+    it('leaves the country out when only another field changes, and goes on showing it', async () => {
         const user = userEvent.setup();
         renderSettings(settingsUser({ countryCode: 'RO', location: 'Cluj' }));
         await findCountrySelector('Romania');
@@ -184,12 +184,7 @@ describe('SettingsView - saving the country', () => {
         await user.type(screen.getByLabelText(t.location), '-Napoca');
         await user.click(screen.getByRole('button', { name: t.saveChanges }));
 
-        await waitFor(() =>
-            expect(settingsRequestBody()).toMatchObject({
-                countryCode: 'RO',
-                location: 'Cluj-Napoca',
-            }),
-        );
+        await waitFor(() => expect(settingsRequestBody()).toEqual({ location: 'Cluj-Napoca' }));
         expect(await screen.findByRole('status')).toHaveTextContent(messages.common.success);
         expect(screen.getByRole('combobox', { name: t.country })).toHaveTextContent('Romania');
     });

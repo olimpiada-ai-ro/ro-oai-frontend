@@ -42,7 +42,7 @@ export function HomeJourney({
                                 {indexFormatter.format(index + 1)}
                             </span>
                             <ArrowUpRight
-                                className="col-start-3 h-5 w-5 text-[var(--home-violet)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 rtl:-rotate-90 lg:col-start-2 lg:justify-self-end"
+                                className="col-start-3 h-5 w-5 text-[var(--home-violet)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 rtl:-rotate-90 rtl:group-hover:-translate-x-1 lg:col-start-2 lg:justify-self-end"
                                 aria-hidden="true"
                             />
                             <div className="col-start-2 row-start-1 self-center lg:col-span-2 lg:row-start-2">

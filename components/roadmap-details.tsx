@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { BookOpen, ChevronDown } from 'lucide-react';
@@ -8,6 +9,7 @@ import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components
 import { createCodeCopyHandler } from '@/components/code-block-copy';
 import { cn } from '@/lib/utils';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
+import { textDirection } from '@/lib/text-direction';
 
 export type RoadmapTreeEntry = {
     id: number;
@@ -55,6 +57,7 @@ function NavTree({
     onNavigate?: () => void;
     depth?: number;
 }) {
+    const pageDirection = useDirection();
     return (
         <ul
             className={
@@ -85,7 +88,7 @@ function NavTree({
                             )}
                             aria-hidden="true"
                         />
-                        {node.title}
+                        <bdi dir={textDirection(node.title, pageDirection)}>{node.title}</bdi>
                     </>
                 );
 
@@ -157,6 +160,7 @@ export default function RoadmapDetails({
     const tCommon = useTranslations('common');
     const tPath = useTranslations('path');
     const locale = useLocale();
+    const pageDirection = useDirection();
     const articleRef = useRef<HTMLElement>(null);
     const mobileNavigationRef = useRef<HTMLDetailsElement>(null);
     const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
@@ -360,7 +364,10 @@ export default function RoadmapDetails({
                 <div className="min-w-0">
                     {showTitle && (
                         <div className="mb-8 border-b border-[var(--roadmap-line-strong)] pb-6">
-                            <h1 className="text-balance text-3xl font-bold tracking-[-0.04em] text-[var(--roadmap-ink)] sm:text-4xl">
+                            <h1
+                                dir={textDirection(page.title, pageDirection)}
+                                className="text-balance text-3xl font-bold tracking-[-0.04em] text-[var(--roadmap-ink)] sm:text-4xl"
+                            >
                                 {page.title}
                             </h1>
                         </div>

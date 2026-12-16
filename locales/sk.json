@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "upraviteľný text Markdown"
+        },
+        "toolbar": {
+            "undo": "Vrátiť späť ({shortcut})",
+            "redo": "Vykonať znova ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Typ bloku",
+                "selectBlockTypeTooltip": "Vybrať typ bloku"
+            },
+            "blockTypes": {
+                "paragraph": "Odsek",
+                "quote": "Citácia",
+                "heading": "Nadpis {level}"
+            },
+            "bold": "Tučné",
+            "removeBold": "Zrušiť tučné písmo",
+            "italic": "Kurzíva",
+            "removeItalic": "Zrušiť kurzívu",
+            "underline": "Podčiarknuté",
+            "removeUnderline": "Zrušiť podčiarknutie",
+            "strikethrough": "Prečiarknuté",
+            "removeStrikethrough": "Zrušiť prečiarknutie",
+            "inlineCode": "Kód v texte",
+            "removeInlineCode": "Zrušiť formát kódu",
+            "toggleGroup": "Skupina tlačidiel",
+            "bulletedList": "Zoznam s odrážkami",
+            "numberedList": "Číslovaný zoznam",
+            "checkList": "Kontrolný zoznam",
+            "richText": "Vizuálny editor",
+            "source": "Markdown",
+            "image": "Vložiť obrázok",
+            "link": "Vložiť odkaz",
+            "table": "Vložiť tabuľku",
+            "codeBlock": "Vložiť blok kódu",
+            "thematicBreak": "Vložiť oddeľovaciu čiaru"
+        },
+        "codeBlock": {
+            "language": "Jazyk bloku kódu",
+            "selectLanguage": "Vybrať jazyk bloku kódu",
+            "inlineLanguage": "Jazyk"
+        },
+        "codeblock": {
+            "delete": "Odstrániť blok kódu",
+            "continueAfter": "Pokračovať za blokom kódu",
+            "continueAfterHint": "Vytvorí odsek za blokom kódu. Môžete tiež stlačiť Ctrl alebo Command + Enter."
+        },
+        "createLink": {
+            "url": "Webová adresa (URL)",
+            "urlPlaceholder": "Vyberte alebo prilepte webovú adresu",
+            "text": "Text odkazu",
+            "textTooltip": "Text, ktorý sa zobrazí namiesto adresy",
+            "title": "Názov odkazu",
+            "titleTooltip": "Názov, ktorý sa zobrazí po ukázaní na odkaz",
+            "saveTooltip": "Uložiť odkaz",
+            "cancelTooltip": "Zrušiť zmenu"
+        },
+        "linkPreview": {
+            "open": "Otvoriť {url} na novej karte",
+            "edit": "Upraviť odkaz",
+            "copyToClipboard": "Kopírovať odkaz",
+            "copied": "Skopírované!",
+            "remove": "Odstrániť odkaz"
+        },
+        "imageEditor": {
+            "deleteImage": "Odstrániť obrázok",
+            "editImage": "Upraviť obrázok"
+        },
+        "uploadImage": {
+            "dialogTitle": "Nahrať obrázok",
+            "description": "Vyberte súbor PNG alebo JPEG s veľkosťou najviac 1 MB.",
+            "uploadInstructions": "Nahrajte obrázok PNG alebo JPEG zo svojho zariadenia",
+            "alt": "Alternatívny text",
+            "title": "Názov (voliteľné)",
+            "fileRequired": "Skôr než budete pokračovať, vyberte obrázok.",
+            "uploadError": "Obrázok sa nepodarilo nahrať.",
+            "uploading": "Nahráva sa...",
+            "add": "Pridať obrázok"
+        },
+        "table": {
+            "deleteTable": "Odstrániť tabuľku",
+            "columnMenu": "Menu stĺpca",
+            "textAlignment": "Zarovnanie textu",
+            "alignLeft": "Zarovnať doľava",
+            "alignCenter": "Zarovnať na stred",
+            "alignRight": "Zarovnať doprava",
+            "insertColumnLeft": "Vložiť stĺpec vľavo",
+            "insertColumnRight": "Vložiť stĺpec vpravo",
+            "deleteColumn": "Odstrániť tento stĺpec",
+            "rowMenu": "Menu riadka",
+            "insertRowAbove": "Vložiť riadok nad tento",
+            "insertRowBelow": "Vložiť riadok pod tento",
+            "deleteRow": "Odstrániť tento riadok",
+            "addColumn": "Pridať stĺpec",
+            "addRow": "Pridať riadok"
+        },
+        "dialogControls": {
+            "save": "Uložiť",
+            "cancel": "Zrušiť"
+        },
+        "code": {
+            "area": "Kód",
+            "find": "Hľadať",
+            "replaceWith": "Nahradiť textom",
+            "next": "ďalší",
+            "previous": "predchádzajúci",
+            "all": "všetky",
+            "matchCase": "rozlišovať veľkosť písmen",
+            "regexp": "regex",
+            "byWord": "celé slová",
+            "replace": "nahradiť",
+            "replaceAll": "nahradiť všetky",
+            "close": "zavrieť",
+            "currentMatch": "aktuálny výskyt",
+            "onLine": "na riadku",
+            "replacedMatch": "výskyt na riadku {line} nahradený",
+            "replacedMatches": "nahradené výskyty: {count}",
+            "goToLine": "Prejsť na riadok",
+            "go": "OK",
+            "foldLine": "Zbaliť riadok",
+            "unfoldLine": "Rozbaliť riadok",
+            "foldedCode": "zbalený kód",
+            "unfold": "rozbaliť",
+            "foldedLines": "Zbalené riadky",
+            "unfoldedLines": "Rozbalené riadky",
+            "to": "až",
+            "selectionDeleted": "Vybraný text odstránený",
+            "completions": "Návrhy",
+            "controlCharacter": "Riadiaci znak",
+            "diagnostics": "Problémy",
+            "noDiagnostics": "Žiadne problémy"
+        }
+    },
     "header": {
         "openMenu": "Otvoriť menu",
         "closeMenu": "Zavrieť menu",
@@ -998,7 +1132,7 @@
             "enabledSince": "Zapnuté od {date}",
             "resend": "Poslať odkaz znova",
             "resent": "Poslali sme nový potvrdzovací odkaz.",
-            "tooSoon": "Pred odoslaním ďalšieho e-mailu počkajte minútu.",
+            "tooSoon": "Môžete poslať jeden e-mail za minútu a najviac 10 za 24 hodín. Skúste to znova neskôr.",
             "saveError": "Viditeľnosť e-mailu sa nepodarilo uložiť. Skúste to znova."
         },
         "consentGeneralAnouncements": "Všeobecné oznámenia",

@@ -11,6 +11,8 @@ import {
 
 import { Link } from '@/i18n/routing';
 import { getArticleAuthorName, type ArticleSummary } from '@/lib/articles';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 
 function formatDate(value: string | null, locale: Locale): string | null {
@@ -125,6 +127,7 @@ export function HomeArticlesSection({
     proposeLabel,
     reviewNote,
 }: HomeArticlesSectionProps) {
+    const page = getLocaleDirection(locale);
     const [featured, ...moreArticles] = articles.slice(0, 3);
 
     return (
@@ -210,10 +213,16 @@ export function HomeArticlesSection({
                                                 </>
                                             ) : null}
                                         </div>
-                                        <h3 className="mt-4 max-w-[30ch] text-pretty text-2xl font-semibold leading-tight tracking-[-0.035em] transition-colors group-hover:text-[var(--home-on-ink-accent)] lg:text-3xl">
+                                        <h3
+                                            dir={textDirection(featured.title, page)}
+                                            className="mt-4 max-w-[30ch] text-pretty text-2xl font-semibold leading-tight tracking-[-0.035em] transition-colors group-hover:text-[var(--home-on-ink-accent)] lg:text-3xl"
+                                        >
                                             {featured.title}
                                         </h3>
-                                        <p className="mt-3 line-clamp-2 max-w-[68ch] text-pretty text-sm leading-6 text-[color:var(--home-paper-muted)] sm:text-base">
+                                        <p
+                                            dir={textDirection(featured.excerpt, page)}
+                                            className="mt-3 line-clamp-2 max-w-[68ch] text-pretty text-sm leading-6 text-[color:var(--home-paper-muted)] sm:text-base"
+                                        >
                                             {featured.excerpt}
                                         </p>
                                         <ArticleMeta
@@ -252,7 +261,10 @@ export function HomeArticlesSection({
                                                         generalLabel,
                                                     )}
                                                 </span>
-                                                <span className="mt-1.5 line-clamp-2 block text-pretty text-base font-semibold leading-tight tracking-[-0.02em] transition-colors group-hover:text-[var(--home-on-ink-accent)] sm:text-lg">
+                                                <span
+                                                    dir={textDirection(article.title, page)}
+                                                    className="mt-1.5 line-clamp-2 block text-pretty text-base font-semibold leading-tight tracking-[-0.02em] transition-colors group-hover:text-[var(--home-on-ink-accent)] sm:text-lg"
+                                                >
                                                     {article.title}
                                                 </span>
                                             </span>
@@ -308,7 +320,7 @@ export function HomeArticlesSection({
                         <div className="mt-6 flex flex-col gap-3">
                             <Link
                                 href="/writing/new"
-                                className="group inline-flex min-h-12 items-center justify-between gap-4 bg-[var(--home-on-accent)] px-4 py-3 text-sm font-semibold leading-5 text-[var(--home-citron)] outline-none transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[var(--home-coral)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-citron)] active:translate-y-0"
+                                className="group inline-flex min-h-12 items-center justify-between gap-4 bg-[var(--home-on-accent)] px-4 py-3 text-sm font-semibold leading-5 text-[var(--home-citron)] outline-none transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[var(--home-ink)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-citron)] active:translate-y-0"
                             >
                                 <span className="inline-flex items-center gap-3">
                                     <PenLine className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -321,7 +333,7 @@ export function HomeArticlesSection({
                             </Link>
                             <Link
                                 href="/problem-proposals/new"
-                                className="group inline-flex min-h-12 items-center justify-between gap-4 border border-[var(--home-on-accent)] px-4 py-3 text-sm font-semibold leading-5 outline-none transition-colors duration-200 ease-out hover:bg-[color-mix(in_oklch,var(--home-on-accent)_8%,transparent)] focus-visible:ring-4 focus-visible:ring-[var(--home-coral)]"
+                                className="group inline-flex min-h-12 items-center justify-between gap-4 border border-[var(--home-on-accent)] px-4 py-3 text-sm font-semibold leading-5 outline-none transition-colors duration-200 ease-out hover:bg-[color-mix(in_oklch,var(--home-on-accent)_8%,transparent)] focus-visible:ring-4 focus-visible:ring-[var(--home-ink)]"
                             >
                                 <span className="inline-flex items-center gap-3">
                                     <Lightbulb className="h-5 w-5 shrink-0" aria-hidden="true" />

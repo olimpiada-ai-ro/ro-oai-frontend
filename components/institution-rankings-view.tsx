@@ -15,6 +15,7 @@ import {
 import { PlatformEmptyState, PlatformSectionHeading } from '@/components/platform-page-shell';
 import { Button } from '@/components/ui/button';
 import { CountryFlag } from '@/components/country-flag';
+import { OwnDirection } from '@/components/own-direction';
 import {
     Select,
     SelectContent,
@@ -177,7 +178,9 @@ export function InstitutionRankingsView() {
                         className="mt-5"
                         icon={AlertTriangle}
                         title={t('rankings.error')}
-                        description={loadError || t('rankings.loadError')}
+                        description={
+                            <OwnDirection>{loadError || t('rankings.loadError')}</OwnDirection>
+                        }
                         action={
                             <Button
                                 type="button"

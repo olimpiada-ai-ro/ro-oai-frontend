@@ -1,5 +1,7 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import { useAppearance } from '@/components/providers/appearance-provider';
 import { Toaster as Sonner, toast as sonnerToast } from 'sonner';
 import { CheckCircle2, XCircle, AlertCircle, Info } from 'lucide-react';
@@ -51,7 +53,7 @@ const toast = {
             icon: <CheckCircle2 className="h-5 w-5 text-success" />,
         });
     },
-    error: (message: string, description?: string) => {
+    error: (message: string, description?: ReactNode) => {
         return sonnerToast.error(message, {
             description,
             icon: <XCircle className="h-5 w-5 text-destructive" />,

@@ -16,7 +16,7 @@ import { UserAvatar } from '@/components/user-avatar';
 import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { Link } from '@/i18n/routing';
-import { formatShortDate, formatTime } from '@/lib/i18n-formatting';
+import { formatShortDate, formatShortScore, formatTime } from '@/lib/i18n-formatting';
 import { getProblemContent } from '@/lib/problem-translations';
 import { getProfileUrl } from '@/lib/profile-utils';
 import { ratingTitleOf, type RoundRatingChange } from '@/lib/rating';
@@ -173,14 +173,16 @@ export function LeaderboardView({
                 {metricOrder ? (
                     <MetricOrderIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 ) : null}
-                <span className="max-w-40 break-words">{metricName || t('metric')}</span>
+                <span dir="auto" className="max-w-40 break-words">
+                    {metricName || t('metric')}
+                </span>
             </span>
         </th>
     ) : null;
     const metricCell = (entry: GenericLeaderboardEntry) =>
         showMetric ? (
             <td className="px-4 py-2.5 text-end align-middle font-semibold tabular-nums">
-                {entry.metric}
+                <bdi>{entry.metric}</bdi>
             </td>
         ) : null;
     const formatScore = (score: number) => scoreFormatter.format(score);
@@ -286,7 +288,7 @@ export function LeaderboardView({
                                     aria-label={tAccessibility('rankLabel', {
                                         rank: entry.rank,
                                         username: entry.username,
-                                        score: entry.totalScore,
+                                        score: formatShortScore(entry.totalScore, locale),
                                     })}
                                     className={cn(
                                         'relative min-w-0 border-b border-[var(--platform-line)] p-4 last:border-b-0 md:border-b-0 md:border-e md:last:border-e-0 sm:p-6',
@@ -492,7 +494,9 @@ export function LeaderboardView({
                                         >
                                             {/* A long title wraps, so that the columns after it stay in view. */}
                                             <span className="ms-auto block max-w-32 whitespace-normal leading-snug [overflow-wrap:anywhere]">
-                                                {getProblemContent(problem, locale).title}
+                                                <bdi>
+                                                    {getProblemContent(problem, locale).title}
+                                                </bdi>
                                             </span>
                                         </th>
                                     ))}
@@ -640,7 +644,7 @@ export function LeaderboardView({
                                                                             entry.userId,
                                                                             entry.username,
                                                                         )}
-                                                                        className="inline-flex min-h-11 min-w-0 items-center truncate font-semibold text-inherit underline-offset-4 hover:opacity-80 hover:underline"
+                                                                        className="inline-flex min-h-11 min-w-0 items-center truncate font-semibold text-inherit underline-offset-4 hover:underline"
                                                                         onClick={() =>
                                                                             handleProfileClick(
                                                                                 entry.userId,
@@ -708,17 +712,21 @@ export function LeaderboardView({
                                             {metricOrder ? null : metricCell(entry)}
                                             {showAttainedAt ? (
                                                 <td className="px-4 py-2.5 text-end align-middle">
-                                                    <span className="block font-medium">
-                                                        {formatShortDate(
-                                                            entry.attainedAt as string,
-                                                            locale,
-                                                        )}
+                                                    <span className="block whitespace-nowrap font-medium">
+                                                        <bdi>
+                                                            {formatShortDate(
+                                                                entry.attainedAt as string,
+                                                                locale,
+                                                            )}
+                                                        </bdi>
                                                     </span>
                                                     <span className="block text-xs text-[var(--platform-ink-muted)]">
-                                                        {formatTime(
-                                                            entry.attainedAt as string,
-                                                            locale,
-                                                        )}
+                                                        <bdi>
+                                                            {formatTime(
+                                                                entry.attainedAt as string,
+                                                                locale,
+                                                            )}
+                                                        </bdi>
                                                     </span>
                                                 </td>
                                             ) : null}

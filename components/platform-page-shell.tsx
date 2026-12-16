@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { TitleText } from '@/components/title-text';
 import { cn } from '@/lib/utils';
 import { platformDisplay, platformSans } from '@/lib/platform-fonts';
+import type { TextDirection } from '@/lib/text-direction';
 import { measureTitle } from '@/lib/title-typography';
 
 type PlatformPageShellProps = HTMLAttributes<HTMLDivElement> & {
@@ -48,6 +49,8 @@ type PlatformPageTitleProps = {
     /** A plain title is set by the rules of `lib/title-typography.ts`. */
     children: ReactNode;
     fit?: PlatformTitleFit;
+    /** For a title somebody wrote, from `textDirection`: it may not run as the page does. */
+    dir?: TextDirection;
     className?: string;
 };
 
@@ -55,9 +58,18 @@ type PlatformPageTitleProps = {
  * The page's `h1`. A title given as text never breaks at a hyphen and never leaves a
  * number alone on a line, and its size follows the width of its own box.
  */
-export function PlatformPageTitle({ children, fit = 'words', className }: PlatformPageTitleProps) {
+export function PlatformPageTitle({
+    children,
+    fit = 'words',
+    dir,
+    className,
+}: PlatformPageTitleProps) {
     if (typeof children !== 'string') {
-        return <h1 className={cn('platform-page-title', className)}>{children}</h1>;
+        return (
+            <h1 dir={dir} className={cn('platform-page-title', className)}>
+                {children}
+            </h1>
+        );
     }
 
     const measure = measureTitle(children, PAGE_TITLE_TRACKING);
@@ -65,6 +77,7 @@ export function PlatformPageTitle({ children, fit = 'words', className }: Platfo
     return (
         <div className="platform-title-box">
             <h1
+                dir={dir}
                 className={cn('platform-page-title', className)}
                 data-fit={fit}
                 style={
@@ -89,6 +102,8 @@ type PlatformPageHeaderProps = {
     className?: string;
     /** See {@link PlatformTitleFit}. */
     titleFit?: PlatformTitleFit;
+    /** See `dir` of {@link PlatformPageTitle}. */
+    titleDir?: TextDirection;
 };
 
 export function PlatformPageHeader({
@@ -99,6 +114,7 @@ export function PlatformPageHeader({
     aside,
     className,
     titleFit,
+    titleDir,
 }: PlatformPageHeaderProps) {
     return (
         <header className={cn('platform-page-header', className)}>
@@ -109,7 +125,9 @@ export function PlatformPageHeader({
                         <span>{eyebrow}</span>
                     </p>
                 )}
-                <PlatformPageTitle fit={titleFit}>{title}</PlatformPageTitle>
+                <PlatformPageTitle fit={titleFit} dir={titleDir}>
+                    {title}
+                </PlatformPageTitle>
                 {description && <p className="platform-page-description">{description}</p>}
             </div>
             {aside && <div className="platform-page-aside">{aside}</div>}

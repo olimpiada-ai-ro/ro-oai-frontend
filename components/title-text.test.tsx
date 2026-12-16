@@ -90,6 +90,25 @@ describe('PlatformPageTitle', () => {
         expect(screen.getByTestId('custom')).toBeInTheDocument();
     });
 
+    it('runs a title somebody wrote in its own direction', () => {
+        const { rerender } = render(<PlatformPageTitle dir="ltr">Iris (easy)</PlatformPageTitle>);
+        expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('dir', 'ltr');
+
+        rerender(
+            <PlatformPageTitle dir="ltr">
+                <em>Iris</em> (easy)
+            </PlatformPageTitle>,
+        );
+        expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('dir', 'ltr');
+
+        rerender(<PlatformPageHeader title="Iris (easy)" titleDir="ltr" />);
+        expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('dir', 'ltr');
+
+        // One of the site's own runs as the page does.
+        rerender(<PlatformPageHeader title="Competiții" />);
+        expect(screen.getByRole('heading', { level: 1 })).not.toHaveAttribute('dir');
+    });
+
     it('is what a page header renders its title with', () => {
         render(<PlatformPageHeader title="K-Means pe date reale" titleFit="line" />);
 

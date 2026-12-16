@@ -1,49 +1,42 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, type RefCallback } from 'react';
+
+/** With no more than this left to scroll, in pixels, nothing is out of view on that side. */
+const TOLERANCE = 10;
 
 /**
- * Hook to manage table scroll indicators
- * Adds classes to show/hide scroll indicators based on scroll position
+ * Marks a `.table-scroll-container` with what is out of view of its table, for the fades that
+ * app/globals.css draws over its two ends: `scrolled-start` once the beginning has gone,
+ * `scrolled-end` when the end is in view.
+ *
+ * The ref goes on the container, and works from the moment the container is drawn: a table may
+ * come long after its page, in a tab. The container and its fades stand still. What scrolls is
+ * the box that the `Table` component has around its table.
  */
-export function useTableScroll() {
-    const scrollRef = useRef<HTMLDivElement>(null);
+export function useTableScroll(): RefCallback<HTMLElement> {
+    return useCallback((container) => {
+        if (!container) return;
+        const table = container.querySelector('table');
+        const scroller = table?.parentElement ?? container;
 
-    useEffect(() => {
-        const element = scrollRef.current;
-        if (!element) return;
-
-        const handleScroll = () => {
-            const { scrollLeft, scrollWidth, clientWidth } = element;
-            const isAtStart = scrollLeft > 10;
-            const isAtEnd = scrollLeft < scrollWidth - clientWidth - 10;
-
-            // Add/remove classes based on scroll position
-            if (isAtStart) {
-                element.classList.add('scrolled-start');
-            } else {
-                element.classList.remove('scrolled-start');
-            }
-
-            if (isAtEnd) {
-                element.classList.remove('scrolled-end');
-            } else {
-                element.classList.add('scrolled-end');
-            }
+        const update = () => {
+            // On a right-to-left page the beginning is on the right, and `scrollLeft` goes down
+            // from 0.
+            const scrolled = Math.abs(scroller.scrollLeft);
+            const furthest = scroller.scrollWidth - scroller.clientWidth;
+            container.classList.toggle('scrolled-start', scrolled > TOLERANCE);
+            container.classList.toggle('scrolled-end', scrolled >= furthest - TOLERANCE);
         };
 
-        // Initial check
-        handleScroll();
-
-        // Add scroll listener
-        element.addEventListener('scroll', handleScroll);
-
-        // Add resize listener to recalculate on window resize
-        window.addEventListener('resize', handleScroll);
+        update();
+        scroller.addEventListener('scroll', update, { passive: true });
+        // The window may change the room there is, and other rows the width of the table.
+        const observer = new ResizeObserver(update);
+        observer.observe(scroller);
+        if (table) observer.observe(table);
 
         return () => {
-            element.removeEventListener('scroll', handleScroll);
-            window.removeEventListener('resize', handleScroll);
+            scroller.removeEventListener('scroll', update);
+            observer.disconnect();
         };
     }, []);
-
-    return scrollRef;
 }

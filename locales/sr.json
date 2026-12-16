@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "Markdown текст који може да се уређује"
+        },
+        "toolbar": {
+            "undo": "Опозови ({shortcut})",
+            "redo": "Понови ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Врста блока",
+                "selectBlockTypeTooltip": "Изабери врсту блока"
+            },
+            "blockTypes": {
+                "paragraph": "Пасус",
+                "quote": "Цитат",
+                "heading": "Наслов {level}"
+            },
+            "bold": "Подебљано",
+            "removeBold": "Уклони подебљавање",
+            "italic": "Курзив",
+            "removeItalic": "Уклони курзив",
+            "underline": "Подвучено",
+            "removeUnderline": "Уклони подвлачење",
+            "strikethrough": "Прецртано",
+            "removeStrikethrough": "Уклони прецртавање",
+            "inlineCode": "Код у тексту",
+            "removeInlineCode": "Уклони формат кода",
+            "toggleGroup": "Група дугмади",
+            "bulletedList": "Листа са знаковима за набрајање",
+            "numberedList": "Нумерисана листа",
+            "checkList": "Контролна листа",
+            "richText": "Визуелни уређивач",
+            "source": "Markdown",
+            "image": "Уметни слику",
+            "link": "Уметни линк",
+            "table": "Уметни табелу",
+            "codeBlock": "Уметни блок кода",
+            "thematicBreak": "Уметни хоризонталну линију"
+        },
+        "codeBlock": {
+            "language": "Језик блока кода",
+            "selectLanguage": "Изабери језик блока кода",
+            "inlineLanguage": "Језик"
+        },
+        "codeblock": {
+            "delete": "Обриши блок кода",
+            "continueAfter": "Настави после блока кода",
+            "continueAfterHint": "Додаје пасус после блока кода. Можете да притиснете и Ctrl или Command + Enter."
+        },
+        "createLink": {
+            "url": "Веб адреса (URL)",
+            "urlPlaceholder": "Изаберите или налепите веб адресу",
+            "text": "Текст линка",
+            "textTooltip": "Текст који се приказује уместо адресе",
+            "title": "Наслов линка",
+            "titleTooltip": "Наслов који се појави кад показивач задржите на линку",
+            "saveTooltip": "Сачувај линк",
+            "cancelTooltip": "Откажи измену"
+        },
+        "linkPreview": {
+            "open": "Отвори {url} у новој картици",
+            "edit": "Измени линк",
+            "copyToClipboard": "Копирај линк",
+            "copied": "Копирано!",
+            "remove": "Уклони линк"
+        },
+        "imageEditor": {
+            "deleteImage": "Уклони слику",
+            "editImage": "Измени слику"
+        },
+        "uploadImage": {
+            "dialogTitle": "Отпреми слику",
+            "description": "Изаберите PNG или JPEG датотеку до 1 MB.",
+            "uploadInstructions": "Отпремите PNG или JPEG слику са свог уређаја",
+            "alt": "Алтернативни текст",
+            "title": "Наслов (опционо)",
+            "fileRequired": "Изаберите слику пре него што наставите.",
+            "uploadError": "Слика није могла да се отпреми.",
+            "uploading": "Отпремање...",
+            "add": "Додај слику"
+        },
+        "table": {
+            "deleteTable": "Обриши табелу",
+            "columnMenu": "Мени колоне",
+            "textAlignment": "Поравнање текста",
+            "alignLeft": "Поравнај налево",
+            "alignCenter": "Центрирај",
+            "alignRight": "Поравнај надесно",
+            "insertColumnLeft": "Уметни колону лево",
+            "insertColumnRight": "Уметни колону десно",
+            "deleteColumn": "Обриши ову колону",
+            "rowMenu": "Мени реда",
+            "insertRowAbove": "Уметни ред изнад",
+            "insertRowBelow": "Уметни ред испод",
+            "deleteRow": "Обриши овај ред",
+            "addColumn": "Додај колону",
+            "addRow": "Додај ред"
+        },
+        "dialogControls": {
+            "save": "Сачувај",
+            "cancel": "Откажи"
+        },
+        "code": {
+            "area": "Код",
+            "find": "Пронађи",
+            "replaceWith": "Замени са",
+            "next": "следеће",
+            "previous": "претходно",
+            "all": "све",
+            "matchCase": "разликуј велика и мала слова",
+            "regexp": "regex",
+            "byWord": "целе речи",
+            "replace": "замени",
+            "replaceAll": "замени све",
+            "close": "затвори",
+            "currentMatch": "тренутни резултат",
+            "onLine": "у линији",
+            "replacedMatch": "замењен је резултат у линији {line}",
+            "replacedMatches": "замењени резултати: {count}",
+            "goToLine": "Иди на линију",
+            "go": "У реду",
+            "foldLine": "Скупи линију",
+            "unfoldLine": "Прошири линију",
+            "foldedCode": "скупљен код",
+            "unfold": "прошири",
+            "foldedLines": "Скупљене линије од",
+            "unfoldedLines": "Проширене линије од",
+            "to": "до",
+            "selectionDeleted": "Изабрани текст је обрисан",
+            "completions": "Предлози",
+            "controlCharacter": "Контролни знак",
+            "diagnostics": "Проблеми",
+            "noDiagnostics": "Нема проблема"
+        }
+    },
     "header": {
         "openMenu": "Отвори мени",
         "closeMenu": "Затвори мени",
@@ -998,7 +1132,7 @@
             "enabledSince": "Укључено од {date}",
             "resend": "Пошаљи линк поново",
             "resent": "Послали смо нови линк за потврду.",
-            "tooSoon": "Сачекајте један минут пре слања новог имејла.",
+            "tooSoon": "Можете послати један имејл у минуту и највише 10 за 24 сата. Покушајте поново касније.",
             "saveError": "Видљивост имејла није могла да се сачува. Покушајте поново."
         },
         "consentGeneralAnouncements": "Општа обавештења",

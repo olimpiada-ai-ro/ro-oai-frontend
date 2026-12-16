@@ -22,7 +22,7 @@ vi.mock('next/navigation', () => ({
     redirect: vi.fn(),
 }));
 
-import { fetchApi } from '@/lib/api';
+import { fetchApi, getMyAppeals } from '@/lib/api';
 
 const API_URL = 'https://api.example.test/profile';
 
@@ -102,5 +102,17 @@ describe('fetchApi client authentication recovery', () => {
         const retryHeaders = new Headers(mocks.fetch.mock.calls[1]?.[1]?.headers);
         expect(firstHeaders.get('authorization')).toBe('Bearer expired-access');
         expect(retryHeaders.get('authorization')).toBe('Bearer refreshed-access');
+    });
+
+    it('logs nobody out for a request that the page makes by itself', async () => {
+        mocks.getClientSession.mockResolvedValue({ accessToken: 'expired-access' });
+        mocks.fetch.mockImplementation(async () => new Response('', { status: 401 }));
+
+        await expect(getMyAppeals(38, { background: true })).rejects.toThrow();
+        expect(mocks.fetch).toHaveBeenCalledTimes(2);
+        expect(mocks.handleLogout).not.toHaveBeenCalled();
+
+        await expect(getMyAppeals(38)).rejects.toThrow();
+        expect(mocks.handleLogout).toHaveBeenCalledOnce();
     });
 });

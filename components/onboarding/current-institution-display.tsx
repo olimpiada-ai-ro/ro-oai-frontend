@@ -40,7 +40,7 @@ export function CurrentInstitutionDisplay({
             <CardContent className="p-4 sm:p-6">
                 <div className="flex items-start gap-4">
                     <div
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-500/10 text-green-600 dark:text-green-400"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-500/10 text-green-700 dark:text-green-400"
                         role="img"
                         aria-label={t('completedIconLabel')}
                     >
@@ -55,7 +55,7 @@ export function CurrentInstitutionDisplay({
                             >
                                 {t('title')}
                                 <CheckCircle2
-                                    className="h-5 w-5 text-green-600 dark:text-green-400"
+                                    className="h-5 w-5 text-green-700 dark:text-green-400"
                                     aria-label={t('completedBadgeLabel')}
                                 />
                             </h3>
@@ -71,11 +71,14 @@ export function CurrentInstitutionDisplay({
                         >
                             <div className="flex items-start gap-3">
                                 <Building2
-                                    className="h-5 w-5 text-green-600 dark:text-green-400 shrink-0 mt-0.5"
+                                    className="h-5 w-5 text-green-700 dark:text-green-400 shrink-0 mt-0.5"
                                     aria-hidden="true"
                                 />
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-semibold text-foreground break-words">
+                                    <p
+                                        dir="auto"
+                                        className="text-sm font-semibold text-foreground break-words"
+                                    >
                                         {institution.name}
                                     </p>
                                     <div className="flex flex-wrap items-center gap-2 mt-1">
@@ -104,7 +107,10 @@ export function CurrentInstitutionDisplay({
                             aria-label={t('changeInstitutionAriaLabel')}
                         >
                             {t('changeInstitution')}
-                            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                            <ArrowRight
+                                className="ms-2 h-4 w-4 rtl:rotate-180"
+                                aria-hidden="true"
+                            />
                         </Button>
                     </div>
                 </div>

@@ -12,6 +12,8 @@ import type {
     CompetitionSeriesLeaderboard,
     CompetitionSeriesLeaderboardRow,
 } from '@/lib/competition-series/types';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { htmlDirection, textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 import { getProfileUrl } from '@/lib/profile-utils';
 import {
@@ -97,6 +99,7 @@ function SeriesChildRow({
     leaderboardComplete: boolean;
     messages: CompetitionSeriesMessages;
 }) {
+    const page = getLocaleDirection(locale);
     const start = safeDate(child.startTime);
     const end = safeDate(child.endTime);
     const formatter = new Intl.DateTimeFormat(locale, {
@@ -114,11 +117,17 @@ function SeriesChildRow({
                 <p className="text-xs font-bold uppercase tracking-[0.09em] text-[var(--platform-ink-muted)]">
                     {label(index + 1)}
                 </p>
-                <h3 className="mt-1 text-lg font-semibold tracking-[-0.025em] text-[var(--platform-ink)]">
+                <h3
+                    dir={textDirection(child.name, page)}
+                    className="mt-1 text-lg font-semibold tracking-[-0.025em] text-[var(--platform-ink)]"
+                >
                     {child.name}
                 </h3>
                 {child.shortDescription ? (
-                    <p className="mt-1 line-clamp-2 max-w-[68ch] text-sm leading-6 text-[var(--platform-ink-muted)]">
+                    <p
+                        dir={textDirection(child.shortDescription, page)}
+                        className="mt-1 line-clamp-2 max-w-[68ch] text-sm leading-6 text-[var(--platform-ink-muted)]"
+                    >
                         {child.shortDescription}
                     </p>
                 ) : null}
@@ -205,7 +214,7 @@ function ParticipantLink({
             username={
                 <Link
                     href={getProfileUrl(row.user.id, row.user.username)}
-                    className="block max-w-full truncate font-semibold text-inherit underline-offset-4 hover:opacity-80 hover:underline"
+                    className="block max-w-full truncate font-semibold text-inherit underline-offset-4 hover:underline"
                 >
                     {row.user.username}
                 </Link>
@@ -229,6 +238,7 @@ function ScoreMatrix({
         return <PlatformEmptyState icon={Trophy} title={messages.noResults} />;
     }
 
+    const page = getLocaleDirection(locale);
     const columns = getCompetitionSeriesScoreColumns(rows);
     const format = scoreFormatter(locale);
     const formatScore = (score: number | null) => (score === null ? '—' : format.format(score));
@@ -258,7 +268,10 @@ function ScoreMatrix({
                                         key={`${score.competitionId}:${score.id}`}
                                         className="bg-[var(--platform-paper)] p-3"
                                     >
-                                        <dt className="truncate text-xs text-[var(--platform-ink-muted)]">
+                                        <dt
+                                            dir={textDirection(score.name, page)}
+                                            className="truncate text-xs text-[var(--platform-ink-muted)]"
+                                        >
                                             {score.name}
                                         </dt>
                                         <dd className="mt-1 font-mono text-sm font-bold tabular-nums text-[var(--platform-ink)]">
@@ -276,7 +289,10 @@ function ScoreMatrix({
                                 <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-3">
                                     {row.problems.map((score) => (
                                         <div key={`${score.competitionId}:${score.id}`}>
-                                            <dt className="truncate text-xs text-[var(--platform-ink-muted)]">
+                                            <dt
+                                                dir={textDirection(score.name, page)}
+                                                className="truncate text-xs text-[var(--platform-ink-muted)]"
+                                            >
                                                 {score.name}
                                             </dt>
                                             <dd className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[var(--platform-ink)]">
@@ -339,7 +355,7 @@ function ScoreMatrix({
                                     scope="col"
                                     className="min-w-28 border-s border-[var(--platform-line)] px-3 py-2 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)]"
                                 >
-                                    {column.name}
+                                    <bdi dir={textDirection(column.name, page)}>{column.name}</bdi>
                                 </th>
                             ))}
                             {columns.problems.map((column) => (
@@ -348,7 +364,7 @@ function ScoreMatrix({
                                     scope="col"
                                     className="min-w-28 border-s border-[var(--platform-line)] px-3 py-2 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)]"
                                 >
-                                    {column.name}
+                                    <bdi dir={textDirection(column.name, page)}>{column.name}</bdi>
                                 </th>
                             ))}
                         </tr>
@@ -412,6 +428,7 @@ function ChildLeaderboardSection({
     messages: CompetitionSeriesMessages;
 }) {
     const format = scoreFormatter(locale);
+    const name = child?.name ?? section.competitionName;
     return (
         <section
             className="platform-panel overflow-hidden"
@@ -420,9 +437,10 @@ function ChildLeaderboardSection({
             <div className="flex flex-col gap-3 border-b border-[var(--platform-line)] bg-[var(--platform-paper-strong)] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <h3
                     id={`child-leaderboard-${section.competitionId}`}
+                    dir={textDirection(name, getLocaleDirection(locale))}
                     className="text-lg font-semibold text-[var(--platform-ink)]"
                 >
-                    {child?.name ?? section.competitionName}
+                    {name}
                 </h3>
                 <Link
                     href={{
@@ -467,6 +485,7 @@ function ChildLeaderboardSection({
 }
 
 export function CompetitionSeriesView({ series, leaderboard, locale, messages }: Props) {
+    const page = getLocaleDirection(locale);
     const multiRound = series.mode === 'MULTI_ROUND';
     const totalProblems = series.children.reduce((sum, child) => sum + child.problemCount, 0);
     const childById = new Map(series.children.map((child) => [child.id, child]));
@@ -489,7 +508,14 @@ export function CompetitionSeriesView({ series, leaderboard, locale, messages }:
                 eyebrow={messages.eyebrow}
                 icon={Layers3}
                 title={series.name}
-                description={series.shortDescription || undefined}
+                titleDir={textDirection(series.name, page)}
+                description={
+                    series.shortDescription ? (
+                        <bdi dir={textDirection(series.shortDescription, page)}>
+                            {series.shortDescription}
+                        </bdi>
+                    ) : undefined
+                }
                 aside={
                     <span className="inline-flex min-h-9 items-center border border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] px-3 text-xs font-bold uppercase tracking-[0.08em] text-[var(--platform-violet)]">
                         {modeLabel}
@@ -575,7 +601,8 @@ export function CompetitionSeriesView({ series, leaderboard, locale, messages }:
                 </div>
                 {series.description ? (
                     <div
-                        className="themed-html mt-8 max-w-[75ch]"
+                        dir={htmlDirection(series.description, page)}
+                        className="themed-html mt-8 max-w-[75ch] text-start"
                         dangerouslySetInnerHTML={{ __html: series.description }}
                     />
                 ) : null}

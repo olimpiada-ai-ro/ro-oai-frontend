@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useState, useCallback, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import {
@@ -28,6 +29,7 @@ import { cn } from '@/lib/utils';
 import { Link } from '@/i18n/routing';
 import { useOnboardingProgress, OnboardingStepKey } from '@/hooks/use-onboarding-progress';
 import { platformSans } from '@/lib/platform-fonts';
+import { isolated } from '@/lib/text-direction';
 
 /**
  * Step identifiers for the SEB onboarding process
@@ -176,6 +178,7 @@ export function OnboardingGate({
     onOpenChange,
 }: OnboardingGateProps) {
     const t = useTranslations('antiCheat.onboardingGate');
+    const page = useDirection();
     const { progress, updateProgress } = useOnboardingProgress(competitionId);
 
     // Current step state
@@ -461,7 +464,7 @@ export function OnboardingGate({
                                 asChild
                             >
                                 <a href={sebConfigUrl} download>
-                                    <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+                                    <Download className="me-2 h-4 w-4" aria-hidden="true" />
                                     {t('steps.sebConfig.downloadButton')}
                                 </a>
                             </Button>
@@ -540,7 +543,7 @@ export function OnboardingGate({
                             {isJoining ? (
                                 <>
                                     <Loader2
-                                        className="mr-2 h-4 w-4 animate-spin motion-reduce:animate-none"
+                                        className="me-2 h-4 w-4 animate-spin motion-reduce:animate-none"
                                         aria-hidden="true"
                                     />
                                     {t('steps.consent.joining')}
@@ -578,7 +581,9 @@ export function OnboardingGate({
                                     {t('sebTitle')}
                                 </DialogTitle>
                                 <DialogDescription className="mt-2 max-w-2xl text-sm leading-6 text-violet-100 sm:text-base dark:text-violet-100">
-                                    {t('sebDescription', { competitionName })}
+                                    {t('sebDescription', {
+                                        competitionName: isolated(competitionName, page),
+                                    })}
                                 </DialogDescription>
                             </div>
                         </div>

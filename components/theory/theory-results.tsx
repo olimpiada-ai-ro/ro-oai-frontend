@@ -66,7 +66,7 @@ export function TheoryResults({ session }: { session: TheorySession }) {
                 </p>
                 <div className="mt-5">
                     <Link href="/theory" className={platformPrimaryButton}>
-                        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                        <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                         {t('results.back')}
                     </Link>
                 </div>

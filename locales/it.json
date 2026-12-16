@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "testo Markdown modificabile"
+        },
+        "toolbar": {
+            "undo": "Annulla ({shortcut})",
+            "redo": "Ripristina ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Tipo di blocco",
+                "selectBlockTypeTooltip": "Scegli il tipo di blocco"
+            },
+            "blockTypes": {
+                "paragraph": "Paragrafo",
+                "quote": "Citazione",
+                "heading": "Titolo {level}"
+            },
+            "bold": "Grassetto",
+            "removeBold": "Rimuovi grassetto",
+            "italic": "Corsivo",
+            "removeItalic": "Rimuovi corsivo",
+            "underline": "Sottolineato",
+            "removeUnderline": "Rimuovi sottolineatura",
+            "strikethrough": "Barrato",
+            "removeStrikethrough": "Rimuovi barrato",
+            "inlineCode": "Codice nel testo",
+            "removeInlineCode": "Rimuovi formato codice",
+            "toggleGroup": "Gruppo di pulsanti",
+            "bulletedList": "Elenco puntato",
+            "numberedList": "Elenco numerato",
+            "checkList": "Elenco di controllo",
+            "richText": "Editor visuale",
+            "source": "Markdown",
+            "image": "Inserisci immagine",
+            "link": "Inserisci link",
+            "table": "Inserisci tabella",
+            "codeBlock": "Inserisci blocco di codice",
+            "thematicBreak": "Inserisci separatore"
+        },
+        "codeBlock": {
+            "language": "Linguaggio del blocco di codice",
+            "selectLanguage": "Scegli il linguaggio del blocco di codice",
+            "inlineLanguage": "Linguaggio"
+        },
+        "codeblock": {
+            "delete": "Elimina blocco di codice",
+            "continueAfter": "Continua dopo il blocco",
+            "continueAfterHint": "Crea un paragrafo dopo il blocco di codice. Puoi anche premere Ctrl o Command + Invio."
+        },
+        "createLink": {
+            "url": "Indirizzo web (URL)",
+            "urlPlaceholder": "Scegli o incolla un indirizzo web",
+            "text": "Testo del link",
+            "textTooltip": "Il testo mostrato al posto dell’indirizzo",
+            "title": "Titolo del link",
+            "titleTooltip": "Il titolo che appare quando passi il puntatore sul link",
+            "saveTooltip": "Salva link",
+            "cancelTooltip": "Annulla modifica"
+        },
+        "linkPreview": {
+            "open": "Apri {url} in una nuova scheda",
+            "edit": "Modifica link",
+            "copyToClipboard": "Copia link",
+            "copied": "Copiato!",
+            "remove": "Rimuovi link"
+        },
+        "imageEditor": {
+            "deleteImage": "Rimuovi immagine",
+            "editImage": "Modifica immagine"
+        },
+        "uploadImage": {
+            "dialogTitle": "Carica un’immagine",
+            "description": "Scegli un file PNG o JPEG di massimo 1 MB.",
+            "uploadInstructions": "Carica un’immagine PNG o JPEG dal tuo dispositivo",
+            "alt": "Testo alternativo",
+            "title": "Titolo (facoltativo)",
+            "fileRequired": "Scegli un’immagine prima di continuare.",
+            "uploadError": "Impossibile caricare l’immagine.",
+            "uploading": "Caricamento...",
+            "add": "Aggiungi immagine"
+        },
+        "table": {
+            "deleteTable": "Elimina tabella",
+            "columnMenu": "Menu della colonna",
+            "textAlignment": "Allineamento del testo",
+            "alignLeft": "Allinea a sinistra",
+            "alignCenter": "Allinea al centro",
+            "alignRight": "Allinea a destra",
+            "insertColumnLeft": "Inserisci colonna a sinistra",
+            "insertColumnRight": "Inserisci colonna a destra",
+            "deleteColumn": "Elimina questa colonna",
+            "rowMenu": "Menu della riga",
+            "insertRowAbove": "Inserisci riga sopra",
+            "insertRowBelow": "Inserisci riga sotto",
+            "deleteRow": "Elimina questa riga",
+            "addColumn": "Aggiungi colonna",
+            "addRow": "Aggiungi riga"
+        },
+        "dialogControls": {
+            "save": "Salva",
+            "cancel": "Annulla"
+        },
+        "code": {
+            "area": "Codice",
+            "find": "Trova",
+            "replaceWith": "Sostituisci con",
+            "next": "successivo",
+            "previous": "precedente",
+            "all": "tutti",
+            "matchCase": "maiuscole/minuscole",
+            "regexp": "regex",
+            "byWord": "parole intere",
+            "replace": "sostituisci",
+            "replaceAll": "sostituisci tutto",
+            "close": "chiudi",
+            "currentMatch": "risultato corrente",
+            "onLine": "alla riga",
+            "replacedMatch": "risultato alla riga {line} sostituito",
+            "replacedMatches": "risultati sostituiti: {count}",
+            "goToLine": "Vai alla riga",
+            "go": "OK",
+            "foldLine": "Comprimi riga",
+            "unfoldLine": "Espandi riga",
+            "foldedCode": "codice compresso",
+            "unfold": "espandi",
+            "foldedLines": "Righe compresse: da",
+            "unfoldedLines": "Righe espanse: da",
+            "to": "a",
+            "selectionDeleted": "Testo selezionato eliminato",
+            "completions": "Suggerimenti",
+            "controlCharacter": "Carattere di controllo",
+            "diagnostics": "Problemi nel codice",
+            "noDiagnostics": "Nessun problema nel codice"
+        }
+    },
     "header": {
         "openMenu": "Apri menu",
         "closeMenu": "Chiudi menu",
@@ -998,7 +1132,7 @@
             "enabledSince": "Attiva dal {date}",
             "resend": "Invia di nuovo il link",
             "resent": "Abbiamo inviato un nuovo link di conferma.",
-            "tooSoon": "Attendi un minuto prima di inviare un’altra email.",
+            "tooSoon": "Puoi inviare un’email al minuto e al massimo 10 in 24 ore. Riprova più tardi.",
             "saveError": "Impossibile salvare la visibilità della tua email. Riprova."
         },
         "consentGeneralAnouncements": "Annunci generali",

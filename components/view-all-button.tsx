@@ -47,7 +47,7 @@ export function ViewAllButton({ href, className }: ViewAllButtonProps) {
         >
             <Link href={href} className="flex items-center justify-center gap-2 w-full h-full">
                 {t('problems.viewAll')}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
         </Button>
     );

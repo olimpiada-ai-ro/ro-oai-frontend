@@ -15,6 +15,8 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { CountryFlag } from '@/components/country-flag';
 import { getCountryDisplayName } from '@/lib/country-display';
+import { getCountrySearchTexts } from '@/lib/country-search';
+import { filterBySearch } from '@/lib/search-text';
 import type { Country } from '@/lib/types';
 
 export interface CountrySelectorProps {
@@ -108,16 +110,13 @@ export function CountrySelector({
     );
 
     // Filter countries based on search query
-    const filteredCountries = useMemo(() => {
-        // Handle empty or whitespace-only queries
-        if (!searchQuery || searchQuery.trim() === '') return countries;
-
-        const query = searchQuery.toLowerCase();
-        return countries.filter((country) => {
-            const name = getCountryDisplayName(country, locale);
-            return name.toLowerCase().includes(query) || country.code.toLowerCase().includes(query);
-        });
-    }, [countries, searchQuery, locale]);
+    const filteredCountries = useMemo(
+        () =>
+            filterBySearch(countries, searchQuery, locale, (country) =>
+                getCountrySearchTexts(country, locale),
+            ),
+        [countries, searchQuery, locale],
+    );
 
     // Handle country selection
     const handleSelect = (countryCode: string) => {
@@ -185,7 +184,7 @@ export function CountrySelector({
                                     <span className="truncate">{placeholder}</span>
                                 )}
                             </span>
-                            <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
+                            <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-75" />
                         </Button>
                     </PopoverTrigger>
                     {showClearButton && (

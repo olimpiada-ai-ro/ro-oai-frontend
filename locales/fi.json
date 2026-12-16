@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "muokattava Markdown-teksti"
+        },
+        "toolbar": {
+            "undo": "Kumoa ({shortcut})",
+            "redo": "Tee uudelleen ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Lohkon tyyppi",
+                "selectBlockTypeTooltip": "Valitse lohkon tyyppi"
+            },
+            "blockTypes": {
+                "paragraph": "Kappale",
+                "quote": "Lainaus",
+                "heading": "Otsikko {level}"
+            },
+            "bold": "Lihavointi",
+            "removeBold": "Poista lihavointi",
+            "italic": "Kursivointi",
+            "removeItalic": "Poista kursivointi",
+            "underline": "Alleviivaus",
+            "removeUnderline": "Poista alleviivaus",
+            "strikethrough": "Yliviivaus",
+            "removeStrikethrough": "Poista yliviivaus",
+            "inlineCode": "Koodi tekstissä",
+            "removeInlineCode": "Poista koodimuotoilu",
+            "toggleGroup": "Painikeryhmä",
+            "bulletedList": "Luettelomerkitty luettelo",
+            "numberedList": "Numeroitu luettelo",
+            "checkList": "Tarkistusluettelo",
+            "richText": "Visuaalinen editori",
+            "source": "Markdown",
+            "image": "Lisää kuva",
+            "link": "Lisää linkki",
+            "table": "Lisää taulukko",
+            "codeBlock": "Lisää koodilohko",
+            "thematicBreak": "Lisää erotinviiva"
+        },
+        "codeBlock": {
+            "language": "Koodilohkon kieli",
+            "selectLanguage": "Valitse koodilohkon kieli",
+            "inlineLanguage": "Kieli"
+        },
+        "codeblock": {
+            "delete": "Poista koodilohko",
+            "continueAfter": "Jatka koodilohkon jälkeen",
+            "continueAfterHint": "Luo kappaleen koodilohkon jälkeen. Voit myös painaa Ctrl tai Command + Enter."
+        },
+        "createLink": {
+            "url": "Web-osoite (URL)",
+            "urlPlaceholder": "Valitse tai liitä web-osoite",
+            "text": "Linkin teksti",
+            "textTooltip": "Linkissä näkyvä teksti",
+            "title": "Linkin otsikko",
+            "titleTooltip": "Otsikko, joka näkyy, kun osoitin on linkin päällä",
+            "saveTooltip": "Tallenna linkki",
+            "cancelTooltip": "Peruuta muutos"
+        },
+        "linkPreview": {
+            "open": "Avaa {url} uudessa välilehdessä",
+            "edit": "Muokkaa linkkiä",
+            "copyToClipboard": "Kopioi linkki",
+            "copied": "Kopioitu!",
+            "remove": "Poista linkki"
+        },
+        "imageEditor": {
+            "deleteImage": "Poista kuva",
+            "editImage": "Muokkaa kuvaa"
+        },
+        "uploadImage": {
+            "dialogTitle": "Lataa kuva laitteeltasi",
+            "description": "Valitse PNG- tai JPEG-tiedosto, jonka koko on enintään 1 Mt.",
+            "uploadInstructions": "Lataa PNG- tai JPEG-kuva laitteeltasi",
+            "alt": "Vaihtoehtoinen teksti",
+            "title": "Otsikko (valinnainen)",
+            "fileRequired": "Valitse kuva, ennen kuin jatkat.",
+            "uploadError": "Kuvaa ei voitu ladata.",
+            "uploading": "Ladataan...",
+            "add": "Lisää kuva"
+        },
+        "table": {
+            "deleteTable": "Poista taulukko",
+            "columnMenu": "Sarakkeen valikko",
+            "textAlignment": "Tekstin tasaus",
+            "alignLeft": "Tasaa vasemmalle",
+            "alignCenter": "Keskitä",
+            "alignRight": "Tasaa oikealle",
+            "insertColumnLeft": "Lisää sarake vasemmalle",
+            "insertColumnRight": "Lisää sarake oikealle",
+            "deleteColumn": "Poista tämä sarake",
+            "rowMenu": "Rivin valikko",
+            "insertRowAbove": "Lisää rivi yläpuolelle",
+            "insertRowBelow": "Lisää rivi alapuolelle",
+            "deleteRow": "Poista tämä rivi",
+            "addColumn": "Lisää sarake",
+            "addRow": "Lisää rivi"
+        },
+        "dialogControls": {
+            "save": "Tallenna",
+            "cancel": "Peruuta"
+        },
+        "code": {
+            "area": "Koodi",
+            "find": "Etsi",
+            "replaceWith": "Korvaava teksti",
+            "next": "seuraava",
+            "previous": "edellinen",
+            "all": "kaikki",
+            "matchCase": "sama kirjainkoko",
+            "regexp": "regex",
+            "byWord": "kokonaiset sanat",
+            "replace": "korvaa",
+            "replaceAll": "korvaa kaikki",
+            "close": "sulje",
+            "currentMatch": "nykyinen osuma",
+            "onLine": "rivillä",
+            "replacedMatch": "rivin {line} osuma korvattu",
+            "replacedMatches": "korvattuja osumia: {count}",
+            "goToLine": "Siirry riville",
+            "go": "OK",
+            "foldLine": "Tiivistä rivi",
+            "unfoldLine": "Laajenna rivi",
+            "foldedCode": "tiivistetty koodi",
+            "unfold": "laajenna",
+            "foldedLines": "Tiivistetyt rivit",
+            "unfoldedLines": "Laajennetut rivit",
+            "to": "viiva",
+            "selectionDeleted": "Valittu teksti poistettu",
+            "completions": "Ehdotukset",
+            "controlCharacter": "Ohjausmerkki",
+            "diagnostics": "Ongelmat",
+            "noDiagnostics": "Ei ongelmia"
+        }
+    },
     "header": {
         "openMenu": "Avaa valikko",
         "closeMenu": "Sulje valikko",
@@ -998,7 +1132,7 @@
             "enabledSince": "Käytössä {date} alkaen",
             "resend": "Lähetä linkki uudelleen",
             "resent": "Lähetimme uuden vahvistuslinkin.",
-            "tooSoon": "Odota minuutti ennen kuin lähetät uuden sähköpostin.",
+            "tooSoon": "Voit lähettää yhden sähköpostin minuutissa ja enintään 10 sähköpostia 24 tunnin aikana. Yritä myöhemmin uudelleen.",
             "saveError": "Sähköpostin näkyvyyttä ei voitu tallentaa. Yritä uudelleen."
         },
         "consentGeneralAnouncements": "Yleiset ilmoitukset",

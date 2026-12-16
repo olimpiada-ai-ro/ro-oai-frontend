@@ -22,6 +22,7 @@ import {
 import { AchievementCard } from '@/components/achievements/achievement-card';
 import { AchievementLeaderboard } from '@/components/achievements/achievement-leaderboard';
 import { UserComparisonView } from '@/components/achievements/user-comparison-view';
+import { OwnDirection } from '@/components/own-direction';
 import { Link } from '@/i18n/routing';
 import {
     fetchAchievements,
@@ -215,7 +216,7 @@ export default function AchievementsPage() {
                     className="mt-8"
                     icon={AlertTriangle}
                     title={t('errorLoading')}
-                    description={error}
+                    description={<OwnDirection>{error}</OwnDirection>}
                 />
             </PlatformPageShell>
         );

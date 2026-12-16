@@ -64,7 +64,7 @@ describe('ProblemHintsSection (T-18)', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Deschide indiciul 1' }));
 
         expect(api.revealHints).toHaveBeenCalledWith(42, 1);
-        expect(screen.getByText('Citește datele.')).toBeInTheDocument();
+        expect(await screen.findByText('Citește datele.')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Deschide indiciul 2' })).toBeInTheDocument();
     });
 

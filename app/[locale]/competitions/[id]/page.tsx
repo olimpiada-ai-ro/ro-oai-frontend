@@ -5,7 +5,6 @@ import {
     SimpleLeaderboardEntry,
 } from '@/lib/types';
 import type { Metadata } from 'next';
-import dynamic from 'next/dynamic';
 import { AlertTriangle, RotateCcw, Trophy } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -32,11 +31,7 @@ import {
 } from '@/lib/competition-hosting';
 import { withMessages } from '@/lib/page-messages';
 import { isValidCompetitionId } from '@/lib/competition-route-id';
-
-const PageTransition = dynamic(
-    () => import('@/components/page-transition').then((mod) => ({ default: mod.PageTransition })),
-    { loading: () => <div /> },
-);
+import { WithoutEntranceAnimations } from '@/components/without-entrance-animations';
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -165,7 +160,7 @@ async function CompetitionDetailsPage({ params }: PageProps) {
 
     if (!competition) {
         return (
-            <PageTransition>
+            <WithoutEntranceAnimations>
                 <PlatformPageShell>
                     <PlatformPageHeader
                         eyebrow={t('title')}
@@ -188,7 +183,7 @@ async function CompetitionDetailsPage({ params }: PageProps) {
                         }
                     />
                 </PlatformPageShell>
-            </PageTransition>
+            </WithoutEntranceAnimations>
         );
     }
 
@@ -245,7 +240,7 @@ async function CompetitionDetailsPage({ params }: PageProps) {
             {!competition.testAccess && (
                 <StructuredData data={[competitionSchema, breadcrumbSchema]} />
             )}
-            <PageTransition>
+            <WithoutEntranceAnimations>
                 <CompetitionDetailsWithOnboarding
                     competition={competition}
                     leaderboard={mappedLeaderboard}
@@ -254,7 +249,7 @@ async function CompetitionDetailsPage({ params }: PageProps) {
                     simulationState={simulationState}
                     signedIn={signedIn}
                 />
-            </PageTransition>
+            </WithoutEntranceAnimations>
         </>
     );
 }

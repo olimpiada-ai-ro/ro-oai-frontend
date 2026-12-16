@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Award,
@@ -44,10 +45,11 @@ import { UserAvatar } from '@/components/user-avatar';
 import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import { Link } from '@/i18n/routing';
 import { updateShowcase } from '@/lib/api';
-import { getInstitutionLocationLabel } from '@/lib/country-display';
+import { getCountryDisplayName, getInstitutionLocationLabel } from '@/lib/country-display';
 import { formatLongDate, formatShortDate } from '@/lib/i18n-formatting';
 import type { UserLevel } from '@/lib/level/types';
 import type { RatingProfile } from '@/lib/rating';
+import { textDirection } from '@/lib/text-direction';
 import type {
     Achievement,
     AchievementProgress,
@@ -143,6 +145,7 @@ export function ProfileView({
     const tAchievements = useTranslations('achievements');
     const tSubmission = useTranslations('submissionDetails');
     const locale = useLocale() as Locale;
+    const page = useDirection();
     const router = useRouter();
     const [showShowcaseEditor, setShowShowcaseEditor] = useState(false);
     const [displayedShowcase, setDisplayedShowcase] = useState(achievementShowcase);
@@ -245,7 +248,14 @@ export function ProfileView({
                         titleClassName="mt-1 text-xs sm:text-sm"
                     />
                 }
-                description={<span className="whitespace-pre-wrap">{headerDescription}</span>}
+                description={
+                    <span
+                        dir={textDirection(headerDescription, page)}
+                        className="whitespace-pre-wrap"
+                    >
+                        {headerDescription}
+                    </span>
+                }
                 aside={
                     <div className="platform-panel flex w-full min-w-0 items-center gap-4 bg-[var(--platform-paper)] p-3 sm:w-auto sm:min-w-80 sm:p-4">
                         <UserAvatar
@@ -565,8 +575,12 @@ function ProfileRegister({ profile, isOwnProfile, fullName, formatDate }: Profil
                     {profile.country &&
                     profile.institution?.country &&
                     profile.country.code !== profile.institution.country.code ? (
-                        <p className="mt-2 text-xs leading-5 text-[var(--platform-ink-muted)]">
-                            {t('institutionCountry')}: {profile.institution.country.name}{' '}
+                        <p
+                            className="mt-2 text-xs leading-5 text-[var(--platform-ink-muted)]"
+                            suppressHydrationWarning
+                        >
+                            {t('institutionCountry')}:{' '}
+                            {getCountryDisplayName(profile.institution.country, locale)}{' '}
                             {profile.institution.country.flagEmoji}
                         </p>
                     ) : null}
@@ -594,7 +608,7 @@ function ProfileRegister({ profile, isOwnProfile, fullName, formatDate }: Profil
                         </Link>
                         <p className="mt-1 flex items-center gap-1.5 text-sm text-[var(--platform-ink-muted)]">
                             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span dir="auto">
+                            <span dir="auto" suppressHydrationWarning>
                                 {getInstitutionLocationLabel(profile.institution, locale)}
                             </span>
                         </p>

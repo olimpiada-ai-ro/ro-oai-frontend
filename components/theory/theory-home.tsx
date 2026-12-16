@@ -118,7 +118,7 @@ export function TheoryHome({ overview }: { overview: TheoryOverview }) {
                                 className={platformSecondaryButton}
                             >
                                 {t('daily.review')}
-                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                             </Link>
                         ) : (
                             <button
@@ -130,7 +130,10 @@ export function TheoryHome({ overview }: { overview: TheoryOverview }) {
                                 {starting === 'daily' ? (
                                     spinner
                                 ) : (
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                    <ArrowRight
+                                        className="h-4 w-4 rtl:rotate-180"
+                                        aria-hidden="true"
+                                    />
                                 )}
                                 {daily.state === 'IN_PROGRESS'
                                     ? t('daily.resume')
@@ -144,7 +147,7 @@ export function TheoryHome({ overview }: { overview: TheoryOverview }) {
                         <Flame
                             className={
                                 streak.current > 0
-                                    ? 'mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral)]'
+                                    ? 'mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral-strong)]'
                                     : 'mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-ink-muted)]'
                             }
                             aria-hidden="true"
@@ -196,7 +199,10 @@ export function TheoryHome({ overview }: { overview: TheoryOverview }) {
                                 {starting === 'review' ? (
                                     spinner
                                 ) : (
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                    <ArrowRight
+                                        className="h-4 w-4 rtl:rotate-180"
+                                        aria-hidden="true"
+                                    />
                                 )}
                                 {t('mistakes.start')}
                             </button>
@@ -236,7 +242,10 @@ export function TheoryHome({ overview }: { overview: TheoryOverview }) {
                                 {starting === 'simulation' ? (
                                     spinner
                                 ) : (
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                    <ArrowRight
+                                        className="h-4 w-4 rtl:rotate-180"
+                                        aria-hidden="true"
+                                    />
                                 )}
                                 {simulation.running
                                     ? t('simulation.resume')

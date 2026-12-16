@@ -81,7 +81,7 @@ export function LevelStatsCard({
                     </div>
 
                     {/* Level Info */}
-                    <div className="flex-1 w-full text-center sm:text-left min-w-0">
+                    <div className="flex-1 w-full text-center sm:text-start min-w-0">
                         {/* Level Number and Tier - responsive text sizes */}
                         <div className="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
                             <h3 className="text-lg sm:text-xl md:text-2xl font-bold truncate">
@@ -127,7 +127,7 @@ export function LevelStatsCard({
 
                             {/* Progress Text - responsive */}
                             {!userLevel.progress.isMaxLevel && (
-                                <div className="text-[10px] sm:text-xs text-muted-foreground text-center sm:text-right">
+                                <div className="text-[10px] sm:text-xs text-muted-foreground text-center sm:text-end">
                                     <span className="hidden sm:inline">
                                         {format.number(userLevel.progress.currentXpInLevel)} /{' '}
                                         {format.number(userLevel.progress.xpNeededForNextLevel)} XP
@@ -136,7 +136,7 @@ export function LevelStatsCard({
                                         {format.number(userLevel.progress.currentXpInLevel)}/
                                         {format.number(userLevel.progress.xpNeededForNextLevel)}
                                     </span>
-                                    <span className="ml-1">
+                                    <span className="ms-1">
                                         (
                                         {format.number(userLevel.progress.percentage / 100, {
                                             style: 'percent',
@@ -147,7 +147,7 @@ export function LevelStatsCard({
                                 </div>
                             )}
                             {userLevel.progress.isMaxLevel && (
-                                <div className="text-[10px] sm:text-xs text-yellow-500 font-medium text-center sm:text-right">
+                                <div className="text-[10px] sm:text-xs text-yellow-800 dark:text-yellow-500 font-medium text-center sm:text-end">
                                     {t('maxLevel')} 🎉
                                 </div>
                             )}

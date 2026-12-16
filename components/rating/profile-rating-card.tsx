@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useMemo, useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 
@@ -9,6 +10,7 @@ import { RatingDelta } from '@/components/rating/rating-delta';
 import { RatingMarks } from '@/components/rating/rating-marks';
 import { Link } from '@/i18n/routing';
 import { ratingTitleOf, type RatingChange, type RatingProfile } from '@/lib/rating';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 
 /**
@@ -189,7 +191,7 @@ function LegendToggle({
             onClick={() => onChange(!pressed)}
             className={cn(
                 'inline-flex min-h-9 items-center gap-1.5 border border-[var(--platform-line)] px-2.5 font-medium transition-colors hover:border-[var(--platform-line-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-focus)]',
-                !pressed && 'text-[var(--platform-ink-muted)] line-through opacity-70',
+                !pressed && 'text-[var(--platform-ink-muted)] line-through',
             )}
         >
             {children}
@@ -200,6 +202,7 @@ function LegendToggle({
 
 function HistoryRow({ change, name, date }: { change: RatingChange; name: string; date: string }) {
     const t = useTranslations('rating');
+    const page = useDirection();
     const place = t('placeOf', { rank: change.rank, fieldSize: change.fieldSize });
     const retitled = change.titleBefore !== change.titleAfter;
     return (
@@ -209,7 +212,7 @@ function HistoryRow({ change, name, date }: { change: RatingChange; name: string
                     href={`/competitions/${change.competitionId}`}
                     className="font-semibold text-[var(--platform-ink)] underline-offset-4 hover:underline"
                 >
-                    {name}
+                    <bdi dir={textDirection(name, page)}>{name}</bdi>
                 </Link>
                 {change.weight < 1 ? (
                     <span className="ms-2 inline-block border border-[var(--platform-line-strong)] px-1.5 text-[0.68rem] font-semibold text-[var(--platform-ink-muted-strong)]">

@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "rediģējams Markdown teksts"
+        },
+        "toolbar": {
+            "undo": "Atsaukt ({shortcut})",
+            "redo": "Atkārtot ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Bloka veids",
+                "selectBlockTypeTooltip": "Izvēlēties bloka veidu"
+            },
+            "blockTypes": {
+                "paragraph": "Rindkopa",
+                "quote": "Citāts",
+                "heading": "Virsraksts {level}"
+            },
+            "bold": "Treknraksts",
+            "removeBold": "Noņemt treknrakstu",
+            "italic": "Slīpraksts",
+            "removeItalic": "Noņemt slīprakstu",
+            "underline": "Pasvītrojums",
+            "removeUnderline": "Noņemt pasvītrojumu",
+            "strikethrough": "Pārsvītrojums",
+            "removeStrikethrough": "Noņemt pārsvītrojumu",
+            "inlineCode": "Kods tekstā",
+            "removeInlineCode": "Noņemt koda formatējumu",
+            "toggleGroup": "Pogu grupa",
+            "bulletedList": "Saraksts ar aizzīmēm",
+            "numberedList": "Numurēts saraksts",
+            "checkList": "Kontrolsaraksts",
+            "richText": "Vizuālais redaktors",
+            "source": "Markdown",
+            "image": "Ievietot attēlu",
+            "link": "Ievietot saiti",
+            "table": "Ievietot tabulu",
+            "codeBlock": "Ievietot koda bloku",
+            "thematicBreak": "Ievietot atdalītājlīniju"
+        },
+        "codeBlock": {
+            "language": "Koda bloka valoda",
+            "selectLanguage": "Izvēlēties koda bloka valodu",
+            "inlineLanguage": "Valoda"
+        },
+        "codeblock": {
+            "delete": "Dzēst koda bloku",
+            "continueAfter": "Turpināt pēc koda bloka",
+            "continueAfterHint": "Izveido rindkopu pēc koda bloka. Varat arī nospiest Ctrl vai Command + Enter."
+        },
+        "createLink": {
+            "url": "Tīmekļa adrese (URL)",
+            "urlPlaceholder": "Izvēlieties vai ielīmējiet tīmekļa adresi",
+            "text": "Saites teksts",
+            "textTooltip": "Teksts, kas redzams adreses vietā",
+            "title": "Saites nosaukums",
+            "titleTooltip": "Nosaukums, kas parādās, kad kursors ir uz saites",
+            "saveTooltip": "Saglabāt saiti",
+            "cancelTooltip": "Atcelt izmaiņas"
+        },
+        "linkPreview": {
+            "open": "Atvērt {url} jaunā cilnē",
+            "edit": "Rediģēt saiti",
+            "copyToClipboard": "Kopēt saiti",
+            "copied": "Nokopēts!",
+            "remove": "Noņemt saiti"
+        },
+        "imageEditor": {
+            "deleteImage": "Noņemt attēlu",
+            "editImage": "Rediģēt attēlu"
+        },
+        "uploadImage": {
+            "dialogTitle": "Augšupielādēt attēlu",
+            "description": "Izvēlieties PNG vai JPEG failu līdz 1 MB.",
+            "uploadInstructions": "Augšupielādējiet PNG vai JPEG attēlu no savas ierīces",
+            "alt": "Alternatīvais teksts",
+            "title": "Nosaukums (neobligāts)",
+            "fileRequired": "Pirms turpināt, izvēlieties attēlu.",
+            "uploadError": "Attēlu neizdevās augšupielādēt.",
+            "uploading": "Augšupielādē...",
+            "add": "Pievienot attēlu"
+        },
+        "table": {
+            "deleteTable": "Dzēst tabulu",
+            "columnMenu": "Kolonnas izvēlne",
+            "textAlignment": "Teksta līdzinājums",
+            "alignLeft": "Līdzināt pa kreisi",
+            "alignCenter": "Centrēt",
+            "alignRight": "Līdzināt pa labi",
+            "insertColumnLeft": "Ievietot kolonnu pa kreisi",
+            "insertColumnRight": "Ievietot kolonnu pa labi",
+            "deleteColumn": "Dzēst šo kolonnu",
+            "rowMenu": "Rindas izvēlne",
+            "insertRowAbove": "Ievietot rindu augstāk",
+            "insertRowBelow": "Ievietot rindu zemāk",
+            "deleteRow": "Dzēst šo rindu",
+            "addColumn": "Pievienot kolonnu",
+            "addRow": "Pievienot rindu"
+        },
+        "dialogControls": {
+            "save": "Saglabāt",
+            "cancel": "Atcelt"
+        },
+        "code": {
+            "area": "Kods",
+            "find": "Meklēt",
+            "replaceWith": "Aizstāt ar",
+            "next": "nākamais",
+            "previous": "iepriekšējais",
+            "all": "visi",
+            "matchCase": "atšķirt lielos un mazos burtus",
+            "regexp": "regex",
+            "byWord": "veseli vārdi",
+            "replace": "aizstāt",
+            "replaceAll": "aizstāt visus",
+            "close": "aizvērt",
+            "currentMatch": "pašreizējais rezultāts",
+            "onLine": "rindā",
+            "replacedMatch": "aizstāts rezultāts rindā {line}",
+            "replacedMatches": "aizstātie rezultāti: {count}",
+            "goToLine": "Pāriet uz rindu",
+            "go": "Labi",
+            "foldLine": "Sakļaut rindu",
+            "unfoldLine": "Izvērst rindu",
+            "foldedCode": "sakļauts kods",
+            "unfold": "izvērst",
+            "foldedLines": "Sakļautās rindas no",
+            "unfoldedLines": "Izvērstās rindas no",
+            "to": "līdz",
+            "selectionDeleted": "Atlasītais teksts ir izdzēsts",
+            "completions": "Ieteikumi",
+            "controlCharacter": "Vadības rakstzīme",
+            "diagnostics": "Problēmas",
+            "noDiagnostics": "Problēmu nav"
+        }
+    },
     "header": {
         "openMenu": "Atvērt izvēlni",
         "closeMenu": "Aizvērt izvēlni",
@@ -998,7 +1132,7 @@
             "enabledSince": "Ieslēgts kopš {date}",
             "resend": "Nosūtīt saiti vēlreiz",
             "resent": "Mēs nosūtījām jaunu apstiprinājuma saiti.",
-            "tooSoon": "Pirms nākamā e-pasta nosūtīšanas pagaidiet minūti.",
+            "tooSoon": "Varat nosūtīt vienu e-pastu minūtē un ne vairāk kā 10 e-pastus 24 stundu laikā. Mēģiniet vēlreiz vēlāk.",
             "saveError": "Neizdevās saglabāt e-pasta redzamību. Mēģiniet vēlreiz."
         },
         "consentGeneralAnouncements": "Vispārīgi paziņojumi",

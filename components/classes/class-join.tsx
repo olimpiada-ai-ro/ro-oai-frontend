@@ -1,6 +1,7 @@
 'use client';
 
 import { InlineUserName } from '@/components/inline-user-name';
+import { useDirection } from '@radix-ui/react-direction';
 import { useEffect, useState } from 'react';
 import { AlertTriangle, ArrowRight, Check, Loader2, LogIn, School, Users, X } from 'lucide-react';
 import { useSession } from 'next-auth/react';
@@ -22,6 +23,7 @@ import {
     rememberJoinToken,
     type ClassJoinPreview,
 } from '@/lib/classes';
+import { textDirection } from '@/lib/text-direction';
 
 type State =
     | { kind: 'loading' }
@@ -45,6 +47,7 @@ function storage(): Storage | null {
  */
 export function ClassJoin() {
     const t = useTranslations('classes.join');
+    const page = useDirection();
     const locale = useLocale();
     const router = useRouter();
     const { status } = useSession();
@@ -142,7 +145,7 @@ export function ClassJoin() {
         return (
             <div className={`${platformPanel} mt-10 max-w-2xl p-6 sm:p-8`}>
                 <AlertTriangle
-                    className="h-6 w-6 text-[var(--platform-coral)]"
+                    className="h-6 w-6 text-[var(--platform-coral-strong)]"
                     aria-hidden="true"
                 />
                 <h2 className="mt-3 text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)]">
@@ -172,7 +175,10 @@ export function ClassJoin() {
                     <School className="h-4 w-4" aria-hidden="true" />
                     {t('invitedTo')}
                 </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-[var(--platform-ink)]">
+                <h2
+                    dir={textDirection(preview.name, page)}
+                    className="mt-2 text-2xl font-bold tracking-[-0.03em] text-[var(--platform-ink)]"
+                >
                     {preview.name}
                 </h2>
                 <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--platform-ink-muted-strong)]">
@@ -189,7 +195,10 @@ export function ClassJoin() {
                     </span>
                 </p>
                 {preview.description && (
-                    <p className="mt-3 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink)]">
+                    <p
+                        dir={textDirection(preview.description, page)}
+                        className="mt-3 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink)]"
+                    >
                         {preview.description}
                     </p>
                 )}
@@ -242,7 +251,7 @@ export function ClassJoin() {
                             className={platformPrimaryButton}
                         >
                             {t('openDashboard')}
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                         </Link>
                     </div>
                 ) : preview.alreadyMember ? (
@@ -256,7 +265,7 @@ export function ClassJoin() {
                             className={platformPrimaryButton}
                         >
                             {t('openClass')}
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                         </Link>
                     </div>
                 ) : preview.full ? (

@@ -46,7 +46,10 @@ export function PracticePathChooser({ paths, busy, onChoose }: Props) {
                                 className="inline-flex min-h-11 items-center justify-between gap-2 bg-[var(--platform-violet-strong)] px-4 text-start text-sm font-semibold text-white hover:bg-[var(--platform-violet)] disabled:opacity-60 dark:text-[var(--platform-on-accent)]"
                             >
                                 {t(`links.${path.primary.kind}`)}
-                                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                <ArrowRight
+                                    className="h-4 w-4 shrink-0 rtl:rotate-180"
+                                    aria-hidden="true"
+                                />
                             </button>
                             {path.secondary.external ? (
                                 <a

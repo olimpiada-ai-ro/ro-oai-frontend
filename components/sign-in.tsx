@@ -159,13 +159,13 @@ export function SignIn() {
                         className="absolute -end-8 -top-8 h-32 w-32 border-[18px] border-[var(--platform-citron)] opacity-90"
                         aria-hidden="true"
                     />
-                    <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-[var(--platform-citron)]">
+                    <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-[var(--platform-on-violet-accent)]">
                         MLCompete / ID
                     </p>
                     <h2 className="relative mt-8 max-w-sm text-2xl font-bold tracking-[-0.04em] sm:text-3xl">
                         {tPage('secureTitle')}
                     </h2>
-                    <p className="relative mt-4 max-w-md text-sm leading-6 text-white/75">
+                    <p className="relative mt-4 max-w-md text-sm leading-6 opacity-85">
                         {tPage('secureDescription')}
                     </p>
                 </div>
@@ -180,7 +180,7 @@ export function SignIn() {
                         <span
                             className={`grid h-12 w-12 shrink-0 place-items-center border ${
                                 isError
-                                    ? 'border-[var(--platform-coral)] bg-[color-mix(in_oklch,var(--platform-coral)_14%,transparent)] text-[var(--platform-coral)]'
+                                    ? 'border-[var(--platform-coral)] bg-[color-mix(in_oklch,var(--platform-coral)_14%,transparent)] text-[var(--platform-coral-strong)]'
                                     : 'border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-[var(--platform-violet)]'
                             }`}
                         >
@@ -219,7 +219,10 @@ export function SignIn() {
                                 className="mt-5 min-h-11 rounded-none bg-[var(--platform-violet)] px-5 text-white shadow-none hover:bg-[var(--platform-violet-strong)] dark:text-[var(--platform-on-accent)]"
                             >
                                 {tCommon('retry')}
-                                <ArrowRight className="ms-2 h-4 w-4" aria-hidden="true" />
+                                <ArrowRight
+                                    className="ms-2 h-4 w-4 rtl:rotate-180"
+                                    aria-hidden="true"
+                                />
                             </Button>
                         ) : null}
                     </div>

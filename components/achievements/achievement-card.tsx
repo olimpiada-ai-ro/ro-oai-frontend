@@ -1,8 +1,10 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import * as React from 'react';
 import { Lock, Sparkles } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -171,6 +173,7 @@ export function AchievementCard({
 }: AchievementCardProps) {
     const t = useTranslations('achievements');
     const format = useFormatter();
+    const page = useDirection();
     const isUnlocked = !!userAchievement;
     const rarity = achievement.rarity;
     const styles = rarityStyles[rarity];
@@ -251,6 +254,7 @@ export function AchievementCard({
 
                     {/* Description */}
                     <p
+                        dir={textDirection(achievementDescription, page)}
                         className={cn(
                             sizeStyle.description,
                             'line-clamp-2 text-[var(--platform-ink-muted)]',
@@ -268,7 +272,7 @@ export function AchievementCard({
                                     {format.number(progress.targetValue)}
                                 </span>
                                 {isAlmostThere && (
-                                    <span className="flex items-center gap-1 text-yellow-600 dark:text-yellow-400 font-medium">
+                                    <span className="flex items-center gap-1 text-yellow-800 dark:text-yellow-400 font-medium">
                                         <Sparkles className="h-3 w-3" />
                                         {t('almostThere')}
                                     </span>
@@ -293,6 +297,7 @@ export function AchievementCard({
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
                     {achievement.xpReward > 0 && (
                         <span
+                            dir="auto"
                             className={cn(
                                 sizeStyle.description,
                                 'text-[var(--platform-ink-muted)]',

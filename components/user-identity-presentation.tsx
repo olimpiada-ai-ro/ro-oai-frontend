@@ -102,10 +102,10 @@ export function UserIdentityPresentation({
                 align === 'center' ? 'items-center text-center' : 'items-start text-start',
                 className,
             )}
-            dir="auto"
             data-identity-surface={surface}
         >
             <span
+                dir="auto"
                 className={cn(
                     'user-identity-presentation__username min-w-0 max-w-full',
                     presentation && identityColorClass(presentation.usernameStyle.color),

@@ -87,7 +87,7 @@ export function ArticleAuthors({
                                         compact
                                         identityPresentation={author.identityPresentation}
                                         username={name}
-                                        usernameClassName="group-hover:opacity-80"
+                                        usernameClassName="underline-offset-4 group-hover:underline"
                                     />
                                     {author.isProblemAuthor && problemAuthorLabel ? (
                                         <span className="mt-0.5 inline-flex items-center gap-1 bg-[var(--platform-citron)] px-1.5 py-0.5 text-[0.68rem] font-bold leading-4 text-[var(--platform-on-accent)]">

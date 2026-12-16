@@ -139,7 +139,7 @@ export function ProfileSetupStep({
                                     {t('title')}
                                     {isComplete && (
                                         <CheckCircle2
-                                            className="h-5 w-5 text-green-600 dark:text-green-400"
+                                            className="h-5 w-5 text-green-700 dark:text-green-400"
                                             aria-label={t('completedBadgeLabel')}
                                         />
                                     )}
@@ -184,7 +184,7 @@ export function ProfileSetupStep({
                                                     >
                                                         {field.isComplete ? (
                                                             <CheckCircle2
-                                                                className="h-4 w-4 text-green-600 dark:text-green-400 shrink-0"
+                                                                className="h-4 w-4 text-green-700 dark:text-green-400 shrink-0"
                                                                 aria-label={t('fieldCompleteIcon')}
                                                             />
                                                         ) : (
@@ -218,7 +218,7 @@ export function ProfileSetupStep({
                                                 className="min-h-11 w-full rounded-none bg-[var(--platform-violet)] text-white shadow-none hover:bg-[var(--platform-violet-strong)] dark:text-[var(--platform-on-accent)] sm:w-auto"
                                             >
                                                 <Edit2
-                                                    className="mr-2 h-4 w-4"
+                                                    className="me-2 h-4 w-4"
                                                     aria-hidden="true"
                                                 />
                                                 {tCommon('edit')}
@@ -235,7 +235,7 @@ export function ProfileSetupStep({
                                                     >
                                                         {t('completeProfile')}
                                                         <ArrowRight
-                                                            className="ml-2 h-4 w-4"
+                                                            className="ms-2 h-4 w-4 rtl:rotate-180"
                                                             aria-hidden="true"
                                                         />
                                                     </Button>
@@ -244,7 +244,7 @@ export function ProfileSetupStep({
                                                     <Button
                                                         onClick={onSkip}
                                                         variant="ghost"
-                                                        className="min-h-11 w-full rounded-none border border-transparent text-[var(--platform-ink-muted)] shadow-none hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper-strong)] sm:w-auto"
+                                                        className="min-h-11 w-full rounded-none border border-transparent text-[var(--platform-ink-muted)] shadow-none hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-ink)] sm:w-auto"
                                                         aria-label={t('skipAriaLabel', {
                                                             default:
                                                                 'Skip profile setup and continue to institution selection',

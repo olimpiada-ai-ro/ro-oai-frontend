@@ -1,8 +1,8 @@
 import '@testing-library/jest-dom/vitest';
 
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ComponentProps, ReactNode } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type {
     CompetitionHostingPage,
@@ -132,6 +132,42 @@ function renderManager(invitations: CompetitionParticipantInvitation[] = [], inv
 function selectEmailMode() {
     fireEvent.click(screen.getByRole('radio', { name: 'participants.invite.mode.EMAIL' }));
 }
+
+describe('hosted competition account search', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.useFakeTimers();
+        mocks.search.mockResolvedValue([]);
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    async function typeAndWait(value: string) {
+        fireEvent.change(
+            screen.getByRole('combobox', { name: 'participants.invite.searchLabel' }),
+            { target: { value } },
+        );
+        await act(() => vi.advanceTimersByTimeAsync(1000));
+    }
+
+    it('starts at the third character, and does not say before it that nobody was found', async () => {
+        renderManager();
+
+        await typeAndWait(' an ');
+        expect(mocks.search).not.toHaveBeenCalled();
+        expect(screen.queryByText('participants.invite.noUsers')).not.toBeInTheDocument();
+
+        await typeAndWait('ana');
+        expect(mocks.search).toHaveBeenCalledExactlyOnceWith(42, 'ana');
+        expect(screen.getByText('participants.invite.noUsers')).toBeVisible();
+
+        await typeAndWait('an');
+        expect(mocks.search).toHaveBeenCalledTimes(1);
+        expect(screen.queryByText('participants.invite.noUsers')).not.toBeInTheDocument();
+    });
+});
 
 describe('hosted competition email invitations', () => {
     beforeEach(() => {

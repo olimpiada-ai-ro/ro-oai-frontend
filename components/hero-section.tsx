@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from 'react';
 import { ArrowRight, CornerDownRight, Database } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 import type { Locale, ProblemPreviewImage as ProblemPreviewImageDescriptor } from '@/lib/types';
 import { ProblemPreviewImage } from '@/components/problem-preview-image';
@@ -86,7 +88,13 @@ function SignalPlot() {
     );
 }
 
-function SpotlightBoard({ spotlight }: { spotlight: HeroSpotlight | null }) {
+function SpotlightBoard({
+    spotlight,
+    locale,
+}: {
+    spotlight: HeroSpotlight | null;
+    locale: Locale;
+}) {
     if (!spotlight) {
         return (
             <div className="relative isolate min-h-[22rem] overflow-hidden bg-[var(--home-violet)] p-6 text-[var(--home-paper)] shadow-[12px_12px_0_var(--home-citron)] sm:min-h-[25rem] sm:p-8 sm:shadow-[18px_18px_0_var(--home-citron)] lg:min-h-[28rem]">
@@ -101,12 +109,14 @@ function SpotlightBoard({ spotlight }: { spotlight: HeroSpotlight | null }) {
                         <p className="home-display max-w-sm text-2xl leading-tight sm:text-3xl">
                             MLCompete
                         </p>
-                        <CornerDownRight className="h-6 w-6" aria-hidden="true" />
+                        <CornerDownRight className="h-6 w-6 rtl:-scale-x-100" aria-hidden="true" />
                     </div>
                 </div>
             </div>
         );
     }
+
+    const page = getLocaleDirection(locale);
 
     return (
         <Link
@@ -139,10 +149,16 @@ function SpotlightBoard({ spotlight }: { spotlight: HeroSpotlight | null }) {
                         priority
                         className="border border-[color:var(--home-paper-line)]"
                     />
-                    <h2 className="mt-6 max-w-lg text-pretty text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl">
+                    <h2
+                        dir={textDirection(spotlight.title, page)}
+                        className="mt-6 max-w-lg text-pretty text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl"
+                    >
                         {spotlight.title}
                     </h2>
-                    <p className="mt-3 line-clamp-2 max-w-lg text-sm leading-6 text-[color:var(--home-paper-muted)] sm:text-base">
+                    <p
+                        dir={textDirection(spotlight.description, page)}
+                        className="mt-3 line-clamp-2 max-w-lg text-sm leading-6 text-[color:var(--home-paper-muted)] sm:text-base"
+                    >
                         {spotlight.description}
                     </p>
                 </div>
@@ -156,7 +172,7 @@ function SpotlightBoard({ spotlight }: { spotlight: HeroSpotlight | null }) {
                             {spotlight.metaValue}
                         </p>
                     </div>
-                    <span className="flex h-11 w-11 items-center justify-center bg-[var(--home-citron)] text-[var(--home-on-accent)] transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
+                    <span className="flex h-11 w-11 items-center justify-center bg-[var(--home-citron)] text-[var(--home-on-accent)] transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 rtl:group-hover:-translate-x-1">
                         <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
                     </span>
                 </div>
@@ -240,7 +256,7 @@ export function HeroSection({
                             >
                                 {secondaryLabel}
                                 <CornerDownRight
-                                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:-rotate-90"
+                                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
                                     aria-hidden="true"
                                 />
                             </Link>
@@ -274,7 +290,7 @@ export function HeroSection({
                 </div>
 
                 <div className="mx-auto w-full max-w-2xl pe-4 pb-4 sm:pe-5 sm:pb-5">
-                    <SpotlightBoard spotlight={spotlight} />
+                    <SpotlightBoard spotlight={spotlight} locale={locale} />
                 </div>
             </div>
         </section>

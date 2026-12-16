@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useState } from 'react';
 import { LogOut } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -8,11 +9,13 @@ import { platformDangerButton } from '@/components/platform-control-styles';
 import { PlatformConfirmDialog } from '@/components/platform-controls';
 import { useRouter } from '@/i18n/routing';
 import { leaveClass } from '@/lib/classes';
+import { isolated } from '@/lib/text-direction';
 
 /** A student leaves a class; the teacher stops seeing their progress (task T-16). */
 export function ClassLeaveButton({ classId, className }: { classId: number; className: string }) {
     const t = useTranslations('classes.leave');
     const tCommon = useTranslations('common');
+    const page = useDirection();
     const router = useRouter();
     const [open, setOpen] = useState(false);
     const [leaving, setLeaving] = useState(false);
@@ -47,7 +50,7 @@ export function ClassLeaveButton({ classId, className }: { classId: number; clas
             <PlatformConfirmDialog
                 open={open}
                 onOpenChange={setOpen}
-                title={t('title', { name: className })}
+                title={t('title', { name: isolated(className, page) })}
                 description={t('description')}
                 confirmLabel={t('button')}
                 cancelLabel={tCommon('cancel')}

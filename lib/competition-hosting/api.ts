@@ -812,12 +812,19 @@ export async function getHostedCompetitionInvitations(
     );
 }
 
+/**
+ * From this many characters on the server looks inside usernames and public names. A
+ * shorter text finds only an exact one, and for any other the page would say that there
+ * is nobody.
+ */
+export const INVITEE_SEARCH_MIN_LENGTH = 3;
+
 export async function searchCompetitionInvitees(
     competitionId: number,
     query: string,
 ): Promise<CompetitionInviteeOption[]> {
     const normalized = query.trim();
-    if (normalized.length < 2) return [];
+    if (normalized.length < INVITEE_SEARCH_MIN_LENGTH) return [];
     const url = apiUrl(`/me/hosted-competitions/${encodeURIComponent(competitionId)}/users/search`);
     url.searchParams.set('query', normalized);
     url.searchParams.set('size', '8');

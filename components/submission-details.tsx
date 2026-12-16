@@ -16,6 +16,7 @@ import { getProblemContent, type TranslatableProblem } from '@/lib/problem-trans
 import type { Locale, Submission } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { explainEvaluationError } from '@/lib/evaluation-hints';
+import { formatScore } from '@/lib/i18n-formatting';
 import { BarChart3Icon, CheckCircle2Icon, DownloadIcon, LogsIcon, XIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -32,6 +33,8 @@ export function SubmissionDetails({ submission, onClose }: SubmissionDetailsProp
     const t = useTranslations('submissionDetails');
     const tCommon = useTranslations('common');
     const locale = useLocale() as Locale;
+    const scoreValue = (score: number | null) =>
+        score == null ? tCommon('na') : formatScore(score, locale);
     const problemContent = getProblemContent(submission as unknown as TranslatableProblem, locale);
     const hasLogs = submission.stdout !== null || submission.stderr !== null;
     const hasSubtasks =
@@ -106,7 +109,7 @@ export function SubmissionDetails({ submission, onClose }: SubmissionDetailsProp
                         {t('score')}
                     </p>
                     <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[oklch(0.43_0.235_291)] dark:text-[oklch(0.72_0.19_292)]">
-                        {submission.score?.toFixed(2) ?? tCommon('na')}
+                        {scoreValue(submission.score)}
                     </p>
                 </div>
                 <div className="border-b border-[oklch(0.79_0.04_289)] px-5 py-4 dark:border-[oklch(0.34_0.055_287)] sm:border-b-0 sm:border-e sm:px-7">
@@ -114,7 +117,7 @@ export function SubmissionDetails({ submission, onClose }: SubmissionDetailsProp
                         {t('finalScore')}
                     </p>
                     <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[oklch(0.43_0.235_291)] dark:text-[oklch(0.72_0.19_292)]">
-                        {submission.finalScore?.toFixed(2) ?? tCommon('na')}
+                        {scoreValue(submission.finalScore)}
                     </p>
                 </div>
                 <div className="px-5 py-4 sm:px-7">
@@ -194,7 +197,7 @@ export function SubmissionDetails({ submission, onClose }: SubmissionDetailsProp
                             {submission.metric !== undefined && submission.metric !== null && (
                                 <div className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr]">
                                     <dt className="text-sm text-muted-foreground">{t('metric')}</dt>
-                                    <dd className="font-mono text-sm tabular-nums">
+                                    <dd className="font-mono text-sm tabular-nums" dir="auto">
                                         {metricValue(submission.metric, tCommon('na'))}
                                     </dd>
                                 </div>
@@ -205,7 +208,7 @@ export function SubmissionDetails({ submission, onClose }: SubmissionDetailsProp
                                         <dt className="text-sm text-muted-foreground">
                                             {t('finalMetric')}
                                         </dt>
-                                        <dd className="font-mono text-sm tabular-nums">
+                                        <dd className="font-mono text-sm tabular-nums" dir="auto">
                                             {metricValue(submission.finalMetric, tCommon('na'))}
                                         </dd>
                                     </div>
@@ -274,29 +277,34 @@ export function SubmissionDetails({ submission, onClose }: SubmissionDetailsProp
                                             const names = submission.subtasksNames?.[index];
                                             return (
                                                 <TableRow key={names?.subtaskName ?? index}>
-                                                    <TableCell>
+                                                    <TableCell dir="auto">
                                                         {names?.subtaskName ??
                                                             t('subtask') + ' ' + (index + 1)}
                                                     </TableCell>
-                                                    <TableCell>
+                                                    <TableCell dir="auto">
                                                         {names?.metricName ??
                                                             t('metric') + ' ' + (index + 1)}
                                                     </TableCell>
-                                                    <TableCell className="font-mono tabular-nums">
+                                                    <TableCell
+                                                        className="font-mono tabular-nums"
+                                                        dir="auto"
+                                                    >
                                                         {metricValue(subtask.metric, tCommon('na'))}
                                                     </TableCell>
-                                                    <TableCell className="font-mono tabular-nums">
+                                                    <TableCell
+                                                        className="font-mono tabular-nums"
+                                                        dir="auto"
+                                                    >
                                                         {metricValue(
                                                             subtask.finalMetric,
                                                             tCommon('na'),
                                                         )}
                                                     </TableCell>
                                                     <TableCell className="font-mono font-semibold tabular-nums">
-                                                        {subtask.score?.toFixed(2) ?? tCommon('na')}
+                                                        {scoreValue(subtask.score)}
                                                     </TableCell>
                                                     <TableCell className="font-mono font-semibold tabular-nums">
-                                                        {subtask.finalScore?.toFixed(2) ??
-                                                            tCommon('na')}
+                                                        {scoreValue(subtask.finalScore)}
                                                     </TableCell>
                                                 </TableRow>
                                             );

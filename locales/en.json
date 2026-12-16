@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "editable markdown"
+        },
+        "toolbar": {
+            "undo": "Undo {shortcut}",
+            "redo": "Redo {shortcut}",
+            "blockTypeSelect": {
+                "placeholder": "Block type",
+                "selectBlockTypeTooltip": "Select block type"
+            },
+            "blockTypes": {
+                "paragraph": "Paragraph",
+                "quote": "Quote",
+                "heading": "Heading {level}"
+            },
+            "bold": "Bold",
+            "removeBold": "Remove bold",
+            "italic": "Italic",
+            "removeItalic": "Remove italic",
+            "underline": "Underline",
+            "removeUnderline": "Remove underline",
+            "strikethrough": "Strikethrough",
+            "removeStrikethrough": "Remove strikethrough",
+            "inlineCode": "Inline code format",
+            "removeInlineCode": "Remove code format",
+            "toggleGroup": "toggle group",
+            "bulletedList": "Bulleted list",
+            "numberedList": "Numbered list",
+            "checkList": "Check list",
+            "richText": "Visual editor",
+            "source": "Markdown",
+            "image": "Insert image",
+            "link": "Create link",
+            "table": "Insert Table",
+            "codeBlock": "Insert Code Block",
+            "thematicBreak": "Insert thematic break"
+        },
+        "codeBlock": {
+            "language": "Code block language",
+            "selectLanguage": "Select code block language",
+            "inlineLanguage": "Language"
+        },
+        "codeblock": {
+            "delete": "Delete code block",
+            "continueAfter": "Continue after code block",
+            "continueAfterHint": "Create a paragraph after the code block. You can also press Ctrl or Command + Enter."
+        },
+        "createLink": {
+            "url": "URL",
+            "urlPlaceholder": "Select or paste a URL",
+            "text": "Anchor text",
+            "textTooltip": "The text to be displayed for the link",
+            "title": "Link title",
+            "titleTooltip": "The link's title attribute, shown on hover",
+            "saveTooltip": "Save link",
+            "cancelTooltip": "Cancel change"
+        },
+        "linkPreview": {
+            "open": "Open {url} in new window",
+            "edit": "Edit link URL",
+            "copyToClipboard": "Copy to clipboard",
+            "copied": "Copied!",
+            "remove": "Remove link"
+        },
+        "imageEditor": {
+            "deleteImage": "Delete image",
+            "editImage": "Edit image"
+        },
+        "uploadImage": {
+            "dialogTitle": "Upload an image",
+            "description": "Choose a PNG or JPEG file up to 1 MB.",
+            "uploadInstructions": "Upload a PNG or JPEG from your device",
+            "alt": "Alternative text",
+            "title": "Optional title",
+            "fileRequired": "Choose an image before continuing.",
+            "uploadError": "The image could not be uploaded.",
+            "uploading": "Uploading...",
+            "add": "Add image"
+        },
+        "table": {
+            "deleteTable": "Delete table",
+            "columnMenu": "Column menu",
+            "textAlignment": "Text alignment",
+            "alignLeft": "Align left",
+            "alignCenter": "Align center",
+            "alignRight": "Align right",
+            "insertColumnLeft": "Insert a column to the left of this one",
+            "insertColumnRight": "Insert a column to the right of this one",
+            "deleteColumn": "Delete this column",
+            "rowMenu": "Row menu",
+            "insertRowAbove": "Insert a row above this one",
+            "insertRowBelow": "Insert a row below this one",
+            "deleteRow": "Delete this row",
+            "addColumn": "Add a column",
+            "addRow": "Add a row"
+        },
+        "dialogControls": {
+            "save": "Save",
+            "cancel": "Cancel"
+        },
+        "code": {
+            "area": "Code",
+            "find": "Find",
+            "replaceWith": "Replace",
+            "next": "next",
+            "previous": "previous",
+            "all": "all",
+            "matchCase": "match case",
+            "regexp": "regexp",
+            "byWord": "by word",
+            "replace": "replace",
+            "replaceAll": "replace all",
+            "close": "close",
+            "currentMatch": "current match",
+            "onLine": "on line",
+            "replacedMatch": "replaced match on line {line}",
+            "replacedMatches": "replaced {count} matches",
+            "goToLine": "Go to line",
+            "go": "go",
+            "foldLine": "Fold line",
+            "unfoldLine": "Unfold line",
+            "foldedCode": "folded code",
+            "unfold": "unfold",
+            "foldedLines": "Folded lines",
+            "unfoldedLines": "Unfolded lines",
+            "to": "to",
+            "selectionDeleted": "Selection deleted",
+            "completions": "Completions",
+            "controlCharacter": "Control character",
+            "diagnostics": "Diagnostics",
+            "noDiagnostics": "No diagnostics"
+        }
+    },
     "header": {
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
@@ -998,7 +1132,7 @@
             "enabledSince": "On since {date}",
             "resend": "Send the link again",
             "resent": "We sent a new confirmation link.",
-            "tooSoon": "Wait a minute before sending another email.",
+            "tooSoon": "You can send one email a minute and at most 10 in 24 hours. Try again later.",
             "saveError": "Could not save your email visibility. Try again."
         },
         "consentGeneralAnouncements": "General Announcements",

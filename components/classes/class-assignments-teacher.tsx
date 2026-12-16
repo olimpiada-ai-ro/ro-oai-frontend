@@ -1,6 +1,7 @@
 'use client';
 
 import { InlineUserName } from '@/components/inline-user-name';
+import { useDirection } from '@radix-ui/react-direction';
 import { useId, useMemo, useState, useTransition } from 'react';
 import { CalendarClock, Loader2, Plus, Trash2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -26,6 +27,7 @@ import {
     type ClassAssignment,
     type ClassStudent,
 } from '@/lib/classes';
+import { isolated, textDirection } from '@/lib/text-direction';
 
 export type AssignableSet = { id: number; title: string; problemCount: number };
 
@@ -49,6 +51,7 @@ export function ClassAssignmentsTeacher({
     const t = useTranslations('classes.assignments');
     const tCommon = useTranslations('common');
     const locale = useLocale();
+    const page = useDirection();
     const router = useRouter();
     const setId = useId();
     const dueId = useId();
@@ -137,7 +140,10 @@ export function ClassAssignmentsTeacher({
                             >
                                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                     <div className="min-w-0">
-                                        <h3 className="text-base font-bold text-[var(--platform-ink)]">
+                                        <h3
+                                            dir={textDirection(title, page)}
+                                            className="text-base font-bold text-[var(--platform-ink)]"
+                                        >
                                             <Link
                                                 href={`/problem-sets/${assignment.slug}`}
                                                 className="underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]"
@@ -162,7 +168,10 @@ export function ClassAssignmentsTeacher({
                                             </span>
                                         </p>
                                         {assignment.note && (
-                                            <p className="mt-2 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink)]">
+                                            <p
+                                                dir={textDirection(assignment.note, page)}
+                                                className="mt-2 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink)]"
+                                            >
                                                 {assignment.note}
                                             </p>
                                         )}
@@ -204,12 +213,14 @@ export function ClassAssignmentsTeacher({
                                                         className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 text-sm"
                                                     >
                                                         <span className="font-semibold text-[var(--platform-ink)]">
-                                                            <InlineUserName
-                                                                name={studentName(student)}
-                                                                identityPresentation={
-                                                                    student.identityPresentation
-                                                                }
-                                                            />
+                                                            <bdi>
+                                                                <InlineUserName
+                                                                    name={studentName(student)}
+                                                                    identityPresentation={
+                                                                        student.identityPresentation
+                                                                    }
+                                                                />
+                                                            </bdi>
                                                         </span>
                                                         <span className="tabular-nums text-[var(--platform-ink-muted-strong)]">
                                                             {t('studentProgress', {
@@ -257,7 +268,7 @@ export function ClassAssignmentsTeacher({
                                     {available.map((set) => (
                                         <option key={set.id} value={set.id}>
                                             {t('setOption', {
-                                                title: set.title,
+                                                title: isolated(set.title, page),
                                                 count: set.problemCount,
                                             })}
                                         </option>
@@ -320,7 +331,10 @@ export function ClassAssignmentsTeacher({
                 onOpenChange={(open) => !open && setRemoving(null)}
                 title={t('removeTitle')}
                 description={t('removeDescription', {
-                    title: removing ? (locale === 'en' && removing.titleEn) || removing.title : '',
+                    title: isolated(
+                        removing ? (locale === 'en' && removing.titleEn) || removing.title : '',
+                        page,
+                    ),
                 })}
                 confirmLabel={t('remove')}
                 cancelLabel={tCommon('cancel')}

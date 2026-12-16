@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import type { ReactNode } from 'react';
 import {
     ArrowLeft,
@@ -15,6 +16,7 @@ import { useTranslations } from 'next-intl';
 import { CloneCompetitionButton } from '@/components/competition-hosting/clone-competition-button';
 import { Link, usePathname } from '@/i18n/routing';
 import type { HostedCompetition } from '@/lib/competition-hosting';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 
 export function HostedCompetitionShell({
@@ -25,6 +27,7 @@ export function HostedCompetitionShell({
     children: ReactNode;
 }) {
     const t = useTranslations('competitionHosting');
+    const page = useDirection();
     const pathname = usePathname();
     const base = `/my-competitions/${competition.id}`;
     const isProblemEditor =
@@ -73,7 +76,10 @@ export function HostedCompetitionShell({
                                 <Trophy className="h-4 w-4" aria-hidden="true" />
                                 {t('organizer.eyebrow')}
                             </p>
-                            <h1 className="mt-3 max-w-[24ch] text-balance text-3xl font-bold tracking-[-0.045em] text-[var(--platform-ink)] sm:text-4xl">
+                            <h1
+                                dir={textDirection(competition.name, page)}
+                                className="mt-3 max-w-[24ch] text-balance text-3xl font-bold tracking-[-0.045em] text-[var(--platform-ink)] sm:text-4xl"
+                            >
                                 {competition.name}
                             </h1>
                         </div>

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 
 import { cleanup, render, screen, within } from '@testing-library/react';
-import { createTranslator } from 'next-intl';
+import { createTranslator, NextIntlClientProvider } from 'next-intl';
 import type React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -89,7 +89,17 @@ async function renderView(
     institution: InstitutionResponse,
     { locale = 'ro', signedIn = false }: { locale?: string; signedIn?: boolean } = {},
 ) {
-    render(await InstitutionDetailView({ institution, seasonBoard: board, locale, signedIn }));
+    const view = await InstitutionDetailView({
+        institution,
+        seasonBoard: board,
+        locale,
+        signedIn,
+    });
+    render(
+        <NextIntlClientProvider locale={locale} messages={{}}>
+            {view}
+        </NextIntlClientProvider>,
+    );
 }
 
 describe("a school's page, rendered on the server", () => {
@@ -114,6 +124,20 @@ describe("a school's page, rendered on the server", () => {
         expect(metrics).toHaveTextContent('Total membri1.065');
         expect(screen.getByText('Strada Arh. Ion Mincu 10')).toBeInTheDocument();
         expect(screen.getByText('Aprobare automată activată')).toBeInTheDocument();
+    });
+
+    it('lets the browser find out which way its name runs, in the trail above it too', async () => {
+        await renderView(vianu);
+
+        const names = screen.getAllByText(vianu.name);
+        expect(names.map((name) => name.closest('nav, h1')?.tagName)).toEqual(['NAV', 'H1']);
+        for (const name of names) expect(name.closest('[dir]')).toHaveAttribute('dir', 'auto');
+    });
+
+    it('writes its website from left to right on every page', async () => {
+        // "/https://nis.edu.kz" on the Arabic site, before.
+        await renderView(almaty);
+        expect(screen.getByRole('link', { name: almaty.website })).toHaveAttribute('dir', 'ltr');
     });
 
     it('lists its moderators with the day they were named', async () => {

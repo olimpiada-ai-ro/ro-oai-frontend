@@ -12,7 +12,7 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+                default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
                 destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
                 outline:
                     'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
@@ -40,6 +40,37 @@ export interface ButtonProps
     loading?: boolean;
 }
 
+interface RippleProps {
+    id: number;
+    x: number;
+    y: number;
+    onEnd: (id: number) => void;
+}
+
+/**
+ * The circle that spreads from a click, removed once its animation is over. Its timer stops with it,
+ * because a button often leaves the page before that, with the very click that drew the circle.
+ */
+function Ripple({ id, x, y, onEnd }: RippleProps) {
+    React.useEffect(() => {
+        const timer = setTimeout(() => onEnd(id), 600);
+        return () => clearTimeout(timer);
+    }, [id, onEnd]);
+
+    return (
+        <span
+            aria-hidden="true"
+            className="absolute rounded-full bg-white/30 animate-ripple pointer-events-none"
+            style={{
+                left: x,
+                top: y,
+                width: 0,
+                height: 0,
+            }}
+        />
+    );
+}
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     (
         {
@@ -59,6 +90,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             [],
         );
         const rippleIdRef = React.useRef(0);
+        const removeRipple = React.useCallback((id: number) => {
+            setRipples((prev) => prev.filter((ripple) => ripple.id !== id));
+        }, []);
 
         const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
             if (loading || disabled) return;
@@ -71,11 +105,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
             const newRipple = { x, y, id: rippleIdRef.current++ };
             setRipples((prev) => [...prev, newRipple]);
-
-            // Remove ripple after animation
-            setTimeout(() => {
-                setRipples((prev) => prev.filter((ripple) => ripple.id !== newRipple.id));
-            }, 600);
 
             // Call original onClick
             onClick?.(e);
@@ -101,7 +130,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 disabled={disabled || loading}
                 {...props}
             >
-                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {loading && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
                 {/* Translators can replace text nodes. Keep label updates inside a stable
                     element and append ripples so they never need a translated insertion point. */}
                 {typeof children === 'string' || typeof children === 'number' ? (
@@ -110,17 +139,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                     children
                 )}
                 {ripples.map((ripple) => (
-                    <span
-                        key={ripple.id}
-                        aria-hidden="true"
-                        className="absolute rounded-full bg-white/30 animate-ripple pointer-events-none"
-                        style={{
-                            left: ripple.x,
-                            top: ripple.y,
-                            width: 0,
-                            height: 0,
-                        }}
-                    />
+                    <Ripple key={ripple.id} {...ripple} onEnd={removeRipple} />
                 ))}
             </button>
         );

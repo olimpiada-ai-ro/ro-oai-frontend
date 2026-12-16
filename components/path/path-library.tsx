@@ -2,6 +2,9 @@ import { Library } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
+import type { Locale } from '@/lib/types';
 
 export type LibraryEntry = {
     id: number;
@@ -15,9 +18,16 @@ export type LibraryEntry = {
  * syllabus, course notes, tutorials, editorials, national team materials). They stay at
  * their addresses; modules link to the ones they use.
  */
-export async function PathLibrary({ entries }: { entries: LibraryEntry[] }) {
+export async function PathLibrary({
+    entries,
+    locale,
+}: {
+    entries: LibraryEntry[];
+    locale: Locale;
+}) {
     const t = await getTranslations('path.library');
     if (entries.length === 0) return null;
+    const page = getLocaleDirection(locale);
 
     return (
         <section aria-labelledby="path-library-heading" className="mt-14">
@@ -41,7 +51,7 @@ export async function PathLibrary({ entries }: { entries: LibraryEntry[] }) {
                             href={`/roadmap/${entry.slug}`}
                             className="font-bold text-[var(--platform-ink)] underline-offset-4 hover:text-[var(--platform-violet-strong)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] dark:hover:text-[var(--platform-violet)]"
                         >
-                            {entry.title}
+                            <bdi dir={textDirection(entry.title, page)}>{entry.title}</bdi>
                         </Link>
                         {entry.children && entry.children.length > 0 && (
                             <ul className="mt-2 space-y-1 border-s border-[var(--platform-line)] ps-3">
@@ -51,7 +61,9 @@ export async function PathLibrary({ entries }: { entries: LibraryEntry[] }) {
                                             href={`/roadmap/${child.slug}`}
                                             className="inline-flex min-h-9 items-center text-sm text-[var(--platform-ink-muted-strong)] underline-offset-4 hover:text-[var(--platform-violet-strong)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] dark:hover:text-[var(--platform-violet)]"
                                         >
-                                            {child.title}
+                                            <bdi dir={textDirection(child.title, page)}>
+                                                {child.title}
+                                            </bdi>
                                         </Link>
                                     </li>
                                 ))}

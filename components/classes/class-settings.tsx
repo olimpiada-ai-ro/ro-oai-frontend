@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useId, useState, useTransition } from 'react';
 import { Loader2, Save, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -15,6 +16,7 @@ import {
 import { PlatformConfirmDialog } from '@/components/platform-controls';
 import { useRouter } from '@/i18n/routing';
 import { deleteClass, updateClass } from '@/lib/classes';
+import { isolated } from '@/lib/text-direction';
 
 /** The class's name and description, and deleting the class (task T-16). */
 export function ClassSettings({
@@ -28,6 +30,7 @@ export function ClassSettings({
 }) {
     const t = useTranslations('classes.settings');
     const tCommon = useTranslations('common');
+    const page = useDirection();
     const router = useRouter();
     const nameId = useId();
     const descriptionId = useId();
@@ -156,7 +159,7 @@ export function ClassSettings({
             <PlatformConfirmDialog
                 open={deleteOpen}
                 onOpenChange={setDeleteOpen}
-                title={t('deleteConfirmTitle', { name: initialName })}
+                title={t('deleteConfirmTitle', { name: isolated(initialName, page) })}
                 description={t('deleteConfirmDescription')}
                 confirmLabel={t('delete')}
                 cancelLabel={tCommon('cancel')}

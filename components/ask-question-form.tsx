@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { OwnDirection } from '@/components/own-direction';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/components/ui/sonner';
@@ -8,7 +9,7 @@ import { createQuestion } from '@/lib/api';
 import type { Comment } from '@/lib/types';
 import { MessageSquarePlus } from 'lucide-react';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 const MAX_CHARS = 5000;
 
@@ -23,6 +24,7 @@ export function AskQuestionForm({ problemId, onQuestionCreated }: AskQuestionFor
     const { trackProblem } = useGTMTracker();
     const t = useTranslations('myQuestions');
     const tCommon = useTranslations('common');
+    const number = new Intl.NumberFormat(useLocale());
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -34,7 +36,7 @@ export function AskQuestionForm({ problemId, onQuestionCreated }: AskQuestionFor
         }
 
         if (content.length > MAX_CHARS) {
-            toast.error(tCommon('error'), `${content.length.toLocaleString()} / ${MAX_CHARS}`);
+            toast.error(tCommon('error'), `${number.format(content.length)} / ${MAX_CHARS}`);
             return;
         }
 
@@ -66,7 +68,11 @@ export function AskQuestionForm({ problemId, onQuestionCreated }: AskQuestionFor
         } catch (error) {
             toast.error(
                 tCommon('error'),
-                error instanceof Error ? error.message : tCommon('retry'),
+                error instanceof Error ? (
+                    <OwnDirection>{error.message}</OwnDirection>
+                ) : (
+                    tCommon('retry')
+                ),
             );
         } finally {
             setIsSubmitting(false);
@@ -99,7 +105,7 @@ export function AskQuestionForm({ problemId, onQuestionCreated }: AskQuestionFor
                         id="question-char-count"
                         className={`font-mono tabular-nums ${isNearLimit ? 'font-semibold text-amber-700 dark:text-amber-300' : ''}`}
                     >
-                        {remainingChars.toLocaleString()} / {MAX_CHARS.toLocaleString()}
+                        {number.format(remainingChars)} / {number.format(MAX_CHARS)}
                     </span>
                 </div>
             </div>

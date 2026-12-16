@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import React, { useEffect, useState, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSession } from 'next-auth/react';
@@ -12,6 +13,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Loader2, ShieldAlert, WifiOff, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { isolated } from '@/lib/text-direction';
 
 /**
  * Props for the ProblemAccessGate component
@@ -100,6 +102,7 @@ export function ProblemAccessGate({
     onOnboardingComplete,
 }: ProblemAccessGateProps) {
     const t = useTranslations('antiCheat.problemAccessGate');
+    const page = useDirection();
     const { status: authStatus } = useSession();
     const { progress } = useOnboardingProgress(competitionId);
     const connection = useAntiCheatConnectionSafe();
@@ -259,7 +262,9 @@ export function ProblemAccessGate({
                             {t('onboardingRequired.title')}
                         </h2>
                         <p className="mb-6 text-sm leading-6 text-muted-foreground">
-                            {t('onboardingRequired.description', { competitionName })}
+                            {t('onboardingRequired.description', {
+                                competitionName: isolated(competitionName, page),
+                            })}
                         </p>
                         <Button
                             onClick={() => setShowOnboardingGate(true)}

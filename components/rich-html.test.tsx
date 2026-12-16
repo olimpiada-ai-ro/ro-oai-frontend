@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 
+import { DirectionProvider } from '@radix-ui/react-direction';
 import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -81,5 +82,50 @@ describe('RichHtml (Q-11)', () => {
 
         expect(container.querySelector('.code-block')).not.toBeNull();
         expect(container.innerHTML).toContain('Copiază');
+    });
+});
+
+describe('the direction of authored HTML', () => {
+    const shown = (html: string, as?: 'span', page: 'ltr' | 'rtl' = 'ltr') => {
+        const { container } = render(
+            <DirectionProvider dir={page}>
+                <RichHtml html={html} as={as} />
+            </DirectionProvider>,
+        );
+        return container.firstElementChild!;
+    };
+
+    it('is that of its own text, whatever the page it stands on', () => {
+        for (const page of ['ltr', 'rtl'] as const) {
+            expect(shown('<p>استخدم بيانات التدريب.</p>', undefined, page)).toHaveAttribute(
+                'dir',
+                'rtl',
+            );
+            expect(shown('<p>Use the training data.</p>', undefined, page)).toHaveAttribute(
+                'dir',
+                'ltr',
+            );
+        }
+    });
+
+    it("is the page's for a text of both kinds", () => {
+        const examples = '<p>Traduceți în română: «مرحبا بكم في المسابقة» și «שלום».</p>';
+        expect(shown(examples, undefined, 'ltr')).toHaveAttribute('dir', 'ltr');
+        expect(shown(examples, undefined, 'rtl')).toHaveAttribute('dir', 'rtl');
+    });
+
+    it('is the one given, if any', () => {
+        render(<RichHtml html="<p>Use the training data.</p>" dir="rtl" data-testid="given" />);
+        expect(screen.getByTestId('given')).toHaveAttribute('dir', 'rtl');
+    });
+
+    it('stays that of the page without words', () => {
+        expect(shown('<p>$x^2$</p>')).not.toHaveAttribute('dir');
+    });
+
+    it('aligns a block with its text, so that list marks stand next to it', () => {
+        expect(shown('<ul><li>Read the data.</li></ul>')).toHaveClass('text-start');
+        // An answer of a question stays next to its radio button.
+        expect(shown('0.5', 'span')).not.toHaveClass('text-start');
     });
 });

@@ -1,3 +1,4 @@
+import { DirectionProvider } from '@radix-ui/react-direction';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
@@ -158,9 +159,12 @@ function queue(
     };
 }
 
-function renderPage(props: { problem: Problem; submissions: Page<Submission> | null }) {
+function renderPage(
+    props: { problem: Problem; submissions: Page<Submission> | null },
+    locale = 'ro',
+) {
     return render(
-        <NextIntlClientProvider locale="ro" messages={roMessages} timeZone="Europe/Bucharest">
+        <NextIntlClientProvider locale={locale} messages={roMessages} timeZone="Europe/Bucharest">
             <ProblemDetails {...props} />
         </NextIntlClientProvider>,
     );
@@ -197,8 +201,8 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
 
         const row = within((await screen.findByText('41')).closest('tr')!);
         expect(row.getByText('Test ADMIN')).toBeInTheDocument();
-        expect(row.getByText('80.00')).toBeInTheDocument();
-        expect(row.getByText('97.50')).toBeInTheDocument();
+        expect(row.getByText('80,00')).toBeInTheDocument();
+        expect(row.getByText('97,50')).toBeInTheDocument();
         expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
         expect(mocks.trackProblem).not.toHaveBeenCalled();
     });
@@ -217,8 +221,8 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
             submissions: submissions([{ ...submission(41, 'PROCESSING'), adminTest: true }], 1),
         });
 
-        expect(await screen.findByText('97.50')).toBeInTheDocument();
-        expect(screen.getByText('80.00')).toBeInTheDocument();
+        expect(await screen.findByText('97,50')).toBeInTheDocument();
+        expect(screen.getByText('80,00')).toBeInTheDocument();
         expect(mocks.getSubmissions).toHaveBeenCalledWith(203, 0);
         expect(mocks.getSubmissions).toHaveBeenCalledTimes(1);
         expect(mocks.trackProblem).not.toHaveBeenCalled();
@@ -253,6 +257,46 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         expect([...mocks.fetchApi.mock.calls[0][1].body.keys()]).toEqual(['file']);
         expect(mocks.fetchSubmissionAllowance).not.toHaveBeenCalled();
         expect(mocks.trackProblem).not.toHaveBeenCalled();
+    });
+
+    it('runs the title by all its words, whatever it begins with', async () => {
+        render(
+            <DirectionProvider dir="rtl">
+                <NextIntlClientProvider locale="ro" messages={roMessages} timeZone="UTC">
+                    <ProblemDetails
+                        problem={problem({ title: 'DialectRO: סיווג ניבים של השפה הרומנית' })}
+                        submissions={null}
+                    />
+                </NextIntlClientProvider>
+            </DirectionProvider>,
+        );
+        const title = await screen.findByText(/^DialectRO/);
+        expect(title.closest('h1')).not.toBeNull();
+        expect(title).toHaveAttribute('dir', 'rtl');
+
+        // The round's name in the two sentences about it, and the names of the files chosen,
+        // set apart from the words around them.
+        const [start, end] = [0x2066, 0x2069].map((code) => String.fromCharCode(code));
+        const apart = (text: string) => `${start}${text}${end}`;
+        expect(document.body.textContent).toContain(`${apart('ONIA 2026, etapa națională')}`);
+        expect(
+            screen.getAllByText((text) => text.includes(apart('ONIA 2026, etapa națională'))),
+        ).toHaveLength(2);
+        const user = userEvent.setup();
+        await user.upload(
+            document.getElementById('dropzone-file') as HTMLInputElement,
+            new File(['PK'], 'predictii (1).zip', { type: 'application/zip' }),
+        );
+        await user.upload(
+            document.getElementById('source-file') as HTMLInputElement,
+            new File(['print(1)'], 'solutie.py', { type: 'text/x-python' }),
+        );
+        expect(document.getElementById('submission-file-constraints')!.textContent).toContain(
+            apart('predictii (1).zip'),
+        );
+        expect(document.getElementById('source-file-constraints')!.textContent).toContain(
+            apart('solutie.py'),
+        );
     });
 
     it("counts the submissions left from the round's own count", async () => {
@@ -381,6 +425,22 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         expect(mocks.fetchPendingSubmissions).toHaveBeenCalledWith(203);
     });
 
+    it('marks what is out of view of the list, which comes after the page', async () => {
+        const user = userEvent.setup();
+        renderPage({
+            problem: problem(),
+            submissions: submissions([submission(30, 'EVALUATED')], 1),
+        });
+        expect(screen.queryByRole('table')).not.toBeInTheDocument();
+
+        // The address follows the tab.
+        mocks.tab = 'submissions';
+        await user.click(await screen.findByRole('tab', { name: /Trimiteri/ }));
+        // Nothing is laid out here, so nothing is out of view: the end has been reached.
+        const table = await screen.findByRole('table');
+        expect(table.closest('.table-scroll-container')).toHaveClass('scrolled-end');
+    });
+
     it('shows the plain "Se evaluează..." for a stuck submission and leaves the list alone', async () => {
         mocks.tab = 'submissions';
         // Waiting for more than six hours: listed, but with no place and no wait.
@@ -393,15 +453,17 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         });
 
         const row = (await screen.findByText('31')).closest('tr') as HTMLElement;
-        await waitFor(() => expect(mocks.fetchPendingSubmissions).toHaveBeenCalled());
+        // A new submission would still join the queue behind the others. Once this shows, the
+        // queue's answer is on the page, and what it means for the row can be checked.
+        await waitFor(() =>
+            expect(screen.getByRole('status')).toHaveTextContent(
+                'Coada de evaluare: aproximativ 2 minute',
+            ),
+        );
         expect(within(row).getByText('Se evaluează...')).toBeInTheDocument();
         expect(within(row).queryByText(/Locul/)).not.toBeInTheDocument();
         // It did not leave the queue, so there is nothing to read again.
         expect(mocks.getSubmissions).not.toHaveBeenCalled();
-        // A new submission would still join the queue behind the others.
-        expect(await screen.findByRole('status')).toHaveTextContent(
-            'Coada de evaluare: aproximativ 2 minute',
-        );
     });
 
     it('keeps "Se evaluează..." for a waiting row the queue does not list, and reloads the list', async () => {
@@ -473,5 +535,84 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         // Meanwhile a notebook sent one more: the server's count wins.
         answerCount({ used: 6, left: 4, closeAt: '2099-12-04T11:55:00Z' });
         expect(await screen.findByText('Trimiteri rămase 4/10')).toBeInTheDocument();
+    });
+});
+
+describe('when a submission was sent, in the table of submissions', () => {
+    beforeEach(() => {
+        mocks.status = 'authenticated';
+        mocks.tab = 'submissions';
+        mocks.notifications = [];
+        mocks.fetchPendingSubmissions.mockResolvedValue(queue([], 0));
+    });
+
+    /** The date and the time of the only submission, in the cell after its number. */
+    async function sent(locale: string): Promise<HTMLElement[]> {
+        renderPage(
+            {
+                problem: problem(),
+                submissions: submissions(
+                    [
+                        {
+                            ...submission(57, 'EVALUATED'),
+                            submittedAt: new Date(2026, 11, 11, 17, 40),
+                        },
+                    ],
+                    1,
+                ),
+            },
+            locale,
+        );
+        const number = (await screen.findByText('57')).closest('td') as HTMLElement;
+        return [...number.nextElementSibling!.querySelectorAll('span')];
+    }
+
+    it.each([
+        ['ro', '11.12.2026', '17:40'],
+        ['en', '12/11/26', '5:40 PM'],
+        ['de', '11.12.26', '17:40'],
+        ['ka', '11.12.26', '17:40'],
+        ['ar', '11/12/2026', '5:40 م'],
+    ])('is written the way %s readers write it', async (locale, date, time) => {
+        const texts = (await sent(locale)).map((line) =>
+            line.textContent!.replace(/\p{Cf}/gu, '').replace(/\s/gu, ' '),
+        );
+        expect(texts).toEqual([date, time]);
+    });
+
+    it('runs in its own direction, and a date with spaces stays on one line', async () => {
+        const [date, time] = await sent('ar');
+        expect(date).toHaveAttribute('dir', 'auto');
+        expect(time).toHaveAttribute('dir', 'auto');
+        expect(date).toHaveClass('whitespace-nowrap');
+    });
+});
+
+describe('the scores on the problem page', () => {
+    beforeEach(() => {
+        mocks.status = 'authenticated';
+        mocks.tab = 'submissions';
+        mocks.notifications = [];
+        mocks.fetchPendingSubmissions.mockResolvedValue(queue([], 0));
+    });
+
+    it.each([
+        ['ro', '92,5%', '92,50', '7,05'],
+        ['en', '92.5%', '92.50', '7.05'],
+        ['de', '92,5%', '92,50', '7,05'],
+    ])("have the decimal separator of the page's language: %s", async (locale, best, ...row) => {
+        renderPage(
+            {
+                problem: problem({ lastAttemptedScore: 92.5 }),
+                submissions: submissions(
+                    [{ ...submission(57, 'EVALUATED'), score: 92.5, finalScore: 7.05 }],
+                    1,
+                ),
+            },
+            locale,
+        );
+        const cells = within((await screen.findByText('57')).closest('tr')!);
+        for (const score of row) expect(cells.getByText(score)).toBeInTheDocument();
+        expect(screen.getByText(best)).toBeInTheDocument();
     });
 });

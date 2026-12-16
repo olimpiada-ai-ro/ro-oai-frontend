@@ -24,8 +24,10 @@ import {
 import { Link } from '@/i18n/routing';
 import { getSession } from '@/lib/auth';
 import { ClassesError, fetchClass, type ClassDetail } from '@/lib/classes';
+import { getServerLocaleDirection } from '@/lib/i18n-server';
 import { fetchProblemSets, localizeProblemSet } from '@/lib/problem-sets';
 import { formatSeason } from '@/lib/season-leaderboard';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 import { withMessages } from '@/lib/page-messages';
 
@@ -88,7 +90,7 @@ async function ClassPage({ params }: { params: Promise<{ locale: string; id: str
 
     const back = (
         <Link href="/classes" className={platformSecondaryButton}>
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             {t('backToClasses')}
         </Link>
     );
@@ -122,6 +124,7 @@ async function ClassPage({ params }: { params: Promise<{ locale: string; id: str
     const { summary } = detail;
     const teaching = summary.role === 'TEACHER';
     const season = formatSeason(detail.season);
+    const page = getServerLocaleDirection(locale);
 
     const header = (
         <PlatformPageHeader
@@ -138,7 +141,12 @@ async function ClassPage({ params }: { params: Promise<{ locale: string; id: str
             }
             icon={School}
             title={summary.name}
-            description={summary.description ?? undefined}
+            titleDir={textDirection(summary.name, page)}
+            description={
+                summary.description ? (
+                    <bdi dir={textDirection(summary.description, page)}>{summary.description}</bdi>
+                ) : undefined
+            }
             aside={back}
         />
     );

@@ -5,6 +5,7 @@ import { Reorder, useDragControls } from 'framer-motion';
 import { AlertCircle, Check, ChevronDown, ChevronUp, GripVertical, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { OwnDirection } from '@/components/own-direction';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -234,7 +235,9 @@ export function ShowcaseEditor({
                             role="alert"
                         >
                             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                            <span>{error}</span>
+                            <span>
+                                <OwnDirection>{error}</OwnDirection>
+                            </span>
                         </div>
                     ) : null}
                 </div>
@@ -251,7 +254,7 @@ export function ShowcaseEditor({
                     <Button
                         onClick={() => void handleSave()}
                         disabled={saving || !hasChanges}
-                        className="min-h-11 rounded-none bg-[var(--platform-citron)] px-5 font-semibold text-[var(--platform-on-accent)] shadow-[3px_3px_0_var(--platform-violet)] hover:-translate-y-0.5 hover:bg-[color-mix(in_oklch,var(--platform-citron)_82%,var(--platform-paper))] disabled:shadow-none"
+                        className="min-h-11 rounded-none bg-[var(--platform-citron)] px-5 font-semibold text-[var(--platform-on-accent)] shadow-[3px_3px_0_var(--platform-violet)] hover:-translate-y-0.5 hover:bg-[var(--platform-citron)] disabled:shadow-none"
                     >
                         {saving ? t('saving') : t('saveShowcase')}
                     </Button>
@@ -347,7 +350,7 @@ function SelectedAchievementItem({
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="h-11 w-11 rounded-none text-[var(--platform-coral)] hover:bg-[color-mix(in_oklch,var(--platform-coral)_12%,var(--platform-paper))]"
+                    className="h-11 w-11 rounded-none text-red-700 hover:bg-[color-mix(in_oklch,var(--platform-coral)_12%,var(--platform-paper))] dark:text-red-300"
                     onClick={onRemove}
                     aria-label={`${tCommon('delete')}: ${name}`}
                 >
@@ -405,7 +408,7 @@ function AvailableAchievementItem({
                 </div>
                 {!disabled ? (
                     <Check
-                        className="h-4 w-4 shrink-0 text-[var(--platform-violet)] opacity-45 transition-opacity group-hover:opacity-100"
+                        className="h-4 w-4 shrink-0 text-[var(--platform-violet)] opacity-75 transition-opacity group-hover:opacity-100"
                         aria-hidden="true"
                     />
                 ) : null}

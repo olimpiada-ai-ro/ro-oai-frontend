@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "edytowalny tekst Markdown"
+        },
+        "toolbar": {
+            "undo": "Cofnij ({shortcut})",
+            "redo": "Ponów ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Typ bloku",
+                "selectBlockTypeTooltip": "Wybierz typ bloku"
+            },
+            "blockTypes": {
+                "paragraph": "Akapit",
+                "quote": "Cytat",
+                "heading": "Nagłówek {level}"
+            },
+            "bold": "Pogrubienie",
+            "removeBold": "Usuń pogrubienie",
+            "italic": "Kursywa",
+            "removeItalic": "Usuń kursywę",
+            "underline": "Podkreślenie",
+            "removeUnderline": "Usuń podkreślenie",
+            "strikethrough": "Przekreślenie",
+            "removeStrikethrough": "Usuń przekreślenie",
+            "inlineCode": "Kod w tekście",
+            "removeInlineCode": "Usuń formatowanie kodu",
+            "toggleGroup": "Grupa przycisków",
+            "bulletedList": "Lista punktowana",
+            "numberedList": "Lista numerowana",
+            "checkList": "Lista kontrolna",
+            "richText": "Edytor wizualny",
+            "source": "Markdown",
+            "image": "Wstaw obraz",
+            "link": "Wstaw link",
+            "table": "Wstaw tabelę",
+            "codeBlock": "Wstaw blok kodu",
+            "thematicBreak": "Wstaw linię oddzielającą"
+        },
+        "codeBlock": {
+            "language": "Język bloku kodu",
+            "selectLanguage": "Wybierz język bloku kodu",
+            "inlineLanguage": "Język"
+        },
+        "codeblock": {
+            "delete": "Usuń blok kodu",
+            "continueAfter": "Kontynuuj za blokiem kodu",
+            "continueAfterHint": "Tworzy akapit za blokiem kodu. Możesz też nacisnąć Ctrl lub Command + Enter."
+        },
+        "createLink": {
+            "url": "Adres internetowy (URL)",
+            "urlPlaceholder": "Wybierz lub wklej adres internetowy",
+            "text": "Tekst linku",
+            "textTooltip": "Tekst wyświetlany zamiast adresu",
+            "title": "Tytuł linku",
+            "titleTooltip": "Tytuł widoczny po wskazaniu linku kursorem",
+            "saveTooltip": "Zapisz link",
+            "cancelTooltip": "Anuluj zmianę"
+        },
+        "linkPreview": {
+            "open": "Otwórz {url} w nowej karcie",
+            "edit": "Edytuj link",
+            "copyToClipboard": "Kopiuj link",
+            "copied": "Skopiowano!",
+            "remove": "Usuń link"
+        },
+        "imageEditor": {
+            "deleteImage": "Usuń obraz",
+            "editImage": "Edytuj obraz"
+        },
+        "uploadImage": {
+            "dialogTitle": "Prześlij obraz",
+            "description": "Wybierz plik PNG lub JPEG o rozmiarze do 1 MB.",
+            "uploadInstructions": "Prześlij obraz PNG lub JPEG ze swojego urządzenia",
+            "alt": "Tekst alternatywny",
+            "title": "Tytuł (opcjonalnie)",
+            "fileRequired": "Wybierz obraz, zanim przejdziesz dalej.",
+            "uploadError": "Nie udało się przesłać obrazu.",
+            "uploading": "Przesyłanie...",
+            "add": "Dodaj obraz"
+        },
+        "table": {
+            "deleteTable": "Usuń tabelę",
+            "columnMenu": "Menu kolumny",
+            "textAlignment": "Wyrównanie tekstu",
+            "alignLeft": "Wyrównaj do lewej",
+            "alignCenter": "Wyśrodkuj",
+            "alignRight": "Wyrównaj do prawej",
+            "insertColumnLeft": "Wstaw kolumnę po lewej",
+            "insertColumnRight": "Wstaw kolumnę po prawej",
+            "deleteColumn": "Usuń tę kolumnę",
+            "rowMenu": "Menu wiersza",
+            "insertRowAbove": "Wstaw wiersz powyżej",
+            "insertRowBelow": "Wstaw wiersz poniżej",
+            "deleteRow": "Usuń ten wiersz",
+            "addColumn": "Dodaj kolumnę",
+            "addRow": "Dodaj wiersz"
+        },
+        "dialogControls": {
+            "save": "Zapisz",
+            "cancel": "Anuluj"
+        },
+        "code": {
+            "area": "Kod",
+            "find": "Znajdź",
+            "replaceWith": "Zamień na",
+            "next": "następny",
+            "previous": "poprzedni",
+            "all": "wszystkie",
+            "matchCase": "uwzględnij wielkość liter",
+            "regexp": "regex",
+            "byWord": "całe słowa",
+            "replace": "zamień",
+            "replaceAll": "zamień wszystkie",
+            "close": "zamknij",
+            "currentMatch": "bieżący wynik",
+            "onLine": "w wierszu",
+            "replacedMatch": "zamieniono wynik w wierszu {line}",
+            "replacedMatches": "zamienione wyniki: {count}",
+            "goToLine": "Przejdź do wiersza",
+            "go": "OK",
+            "foldLine": "Zwiń wiersz",
+            "unfoldLine": "Rozwiń wiersz",
+            "foldedCode": "zwinięty kod",
+            "unfold": "rozwiń",
+            "foldedLines": "Zwinięto wiersze od",
+            "unfoldedLines": "Rozwinięto wiersze od",
+            "to": "do",
+            "selectionDeleted": "Usunięto zaznaczony tekst",
+            "completions": "Podpowiedzi",
+            "controlCharacter": "Znak sterujący",
+            "diagnostics": "Problemy",
+            "noDiagnostics": "Brak problemów"
+        }
+    },
     "header": {
         "openMenu": "Otwórz menu",
         "closeMenu": "Zamknij menu",
@@ -998,7 +1132,7 @@
             "enabledSince": "Włączone od {date}",
             "resend": "Wyślij link ponownie",
             "resent": "Wysłaliśmy nowy link potwierdzający.",
-            "tooSoon": "Odczekaj minutę przed wysłaniem kolejnej wiadomości e-mail.",
+            "tooSoon": "Możesz wysłać jedną wiadomość e-mail na minutę i najwyżej 10 w ciągu 24 godzin. Spróbuj ponownie później.",
             "saveError": "Nie udało się zapisać widoczności e-maila. Spróbuj ponownie."
         },
         "consentGeneralAnouncements": "Ogłoszenia ogólne",

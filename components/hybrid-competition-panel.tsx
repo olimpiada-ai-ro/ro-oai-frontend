@@ -1,10 +1,12 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { fetchApi } from '@/lib/api';
+import { isolated, textDirection } from '@/lib/text-direction';
 
 type HybridState = {
     projectBrief: string;
@@ -34,6 +36,7 @@ export function HybridCompetitionPanel({
 }) {
     const t = useTranslations('competitions.hybrid');
     const common = useTranslations('common');
+    const page = useDirection();
     const base = `${process.env.NEXT_PUBLIC_API_BASE_URL}/competitions/${competitionId}/hybrid`;
     const [state, setState] = useState<HybridState | null>(null);
     const [choices, setChoices] = useState<Record<number, number>>({});
@@ -184,7 +187,10 @@ export function HybridCompetitionPanel({
                             disabled={readOnly || hasTheory || !!pending}
                             className="space-y-2 border-t border-[var(--platform-line)]"
                         >
-                            <legend className="whitespace-pre-wrap break-words pe-3 font-semibold">
+                            <legend
+                                dir={textDirection(question.prompt, page)}
+                                className="whitespace-pre-wrap break-words pe-3 font-semibold"
+                            >
                                 {index + 1}. {question.prompt}
                                 <span className="ms-2 text-sm font-normal text-[var(--platform-ink-muted)]">
                                     {t('points', { value: question.points })}
@@ -212,7 +218,10 @@ export function HybridCompetitionPanel({
                                             }))
                                         }
                                     />
-                                    <span className="whitespace-pre-wrap break-words">
+                                    <span
+                                        dir={textDirection(option, page)}
+                                        className="whitespace-pre-wrap break-words"
+                                    >
                                         {option}
                                     </span>
                                 </label>
@@ -237,7 +246,12 @@ export function HybridCompetitionPanel({
             <section className="platform-panel space-y-5 p-5 sm:p-8">
                 <div>
                     <h2 className="text-xl font-bold">{t('project')}</h2>
-                    <p className="mt-2 whitespace-pre-wrap break-words">{state.projectBrief}</p>
+                    <p
+                        dir={textDirection(state.projectBrief, page)}
+                        className="mt-2 whitespace-pre-wrap break-words"
+                    >
+                        {state.projectBrief}
+                    </p>
                     <p className="mt-2 text-sm text-[var(--platform-ink-muted)]">
                         {t('maximum', { maximum: state.projectMaxScore })}
                     </p>
@@ -256,7 +270,10 @@ export function HybridCompetitionPanel({
                                 return (
                                     <li key={index} className="py-3">
                                         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                                            <p className="min-w-0 break-words font-medium">
+                                            <p
+                                                dir={textDirection(criterion.title, page)}
+                                                className="min-w-0 break-words font-medium"
+                                            >
                                                 {criterion.title}
                                             </p>
                                             <span className="text-sm text-[var(--platform-ink-muted)]">
@@ -269,7 +286,10 @@ export function HybridCompetitionPanel({
                                             </span>
                                         </div>
                                         {criterion.description && (
-                                            <p className="mt-1 whitespace-pre-wrap break-words text-sm">
+                                            <p
+                                                dir={textDirection(criterion.description, page)}
+                                                className="mt-1 whitespace-pre-wrap break-words text-sm"
+                                            >
                                                 {criterion.description}
                                             </p>
                                         )}
@@ -281,7 +301,9 @@ export function HybridCompetitionPanel({
                 )}
                 {state.projectFilename ? (
                     <p role="status" className="break-all">
-                        {t('projectReceived', { filename: state.projectFilename })}
+                        {t('projectReceived', {
+                            filename: isolated(state.projectFilename, page),
+                        })}
                     </p>
                 ) : readOnly ? (
                     <p>{t('projectMissing')}</p>
@@ -337,7 +359,12 @@ export function HybridCompetitionPanel({
                 {state.feedback && (
                     <div>
                         <h3 className="font-semibold">{t('feedback')}</h3>
-                        <p className="mt-1 whitespace-pre-wrap break-words">{state.feedback}</p>
+                        <p
+                            dir={textDirection(state.feedback, page)}
+                            className="mt-1 whitespace-pre-wrap break-words"
+                        >
+                            {state.feedback}
+                        </p>
                     </div>
                 )}
             </section>

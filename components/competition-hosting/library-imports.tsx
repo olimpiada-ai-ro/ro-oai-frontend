@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import {
     AlertCircle,
@@ -39,6 +40,7 @@ import {
     type LibraryProblem,
 } from '@/lib/competition-hosting';
 import { cn } from '@/lib/utils';
+import { isolated, textDirection } from '@/lib/text-direction';
 
 /** A page of the library; the last one stays on screen while the next is on its way. */
 type Results = {
@@ -91,6 +93,7 @@ export function LibraryImports({
 }) {
     const t = useTranslations('competitionHosting');
     const locale = useLocale();
+    const pageDirection = useDirection();
     const router = useRouter();
     const searchId = useId();
     const [imports, setImports] = useState(initialImports);
@@ -296,7 +299,10 @@ export function LibraryImports({
                                     className="flex flex-col gap-3 border-b border-[var(--platform-line)] py-4 sm:flex-row sm:items-center sm:justify-between"
                                 >
                                     <div className="min-w-0">
-                                        <p className="break-words font-bold text-[var(--platform-ink)]">
+                                        <p
+                                            dir={textDirection(entry.title, pageDirection)}
+                                            className="break-words font-bold text-[var(--platform-ink)]"
+                                        >
                                             {entry.title}
                                         </p>
                                         {importedAt ? (
@@ -419,7 +425,9 @@ export function LibraryImports({
                                             rel="noopener noreferrer"
                                             className="inline-flex min-h-11 items-center gap-2 break-words font-bold text-[var(--platform-ink)] underline decoration-[var(--platform-line-strong)] underline-offset-4 hover:decoration-[var(--platform-violet)]"
                                         >
-                                            {problem.title}
+                                            <bdi dir={textDirection(problem.title, pageDirection)}>
+                                                {problem.title}
+                                            </bdi>
                                             <ExternalLink
                                                 className="h-4 w-4 shrink-0"
                                                 aria-hidden="true"
@@ -545,7 +553,9 @@ export function LibraryImports({
             <PlatformConfirmDialog
                 open={removeOpen}
                 onOpenChange={setRemoveOpen}
-                title={t('library.remove.title', { title: removing?.title ?? '' })}
+                title={t('library.remove.title', {
+                    title: isolated(removing?.title ?? '', pageDirection),
+                })}
                 description={t('library.remove.description')}
                 confirmLabel={t('library.remove.confirm')}
                 cancelLabel={t('library.remove.cancel')}

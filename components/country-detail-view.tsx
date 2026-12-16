@@ -17,6 +17,7 @@ import {
 import { CountryFlag } from '@/components/country-flag';
 import { CountyListView } from '@/components/county-list-view';
 import { InstitutionListView } from '@/components/institution-list-view';
+import { OwnDirection } from '@/components/own-direction';
 import {
     PlatformEmptyState,
     PlatformPageHeader,
@@ -118,7 +119,7 @@ export function CountryDetailView({ countryCode }: CountryDetailViewProps) {
                     className="mt-8"
                     icon={AlertTriangle}
                     title={t('settings.errorLoadingCountries')}
-                    description={loadError}
+                    description={loadError && <OwnDirection>{loadError}</OwnDirection>}
                     action={
                         <div className="flex flex-wrap justify-center gap-3">
                             <Button

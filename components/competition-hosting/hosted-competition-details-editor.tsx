@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
 import { HostingMarkdownField } from '@/components/competition-hosting/hosting-markdown-field';
+import { OwnDirection } from '@/components/own-direction';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useRouter } from '@/i18n/routing';
@@ -115,7 +116,7 @@ export function HostedCompetitionDetailsEditor({
                     className="flex items-start gap-2 border border-red-300 bg-red-50 p-4 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/30 dark:text-red-200"
                 >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    {error}
+                    <OwnDirection>{error}</OwnDirection>
                 </p>
             ) : null}
 

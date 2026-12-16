@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "muudetav Markdowni tekst"
+        },
+        "toolbar": {
+            "undo": "Võta tagasi ({shortcut})",
+            "redo": "Tee uuesti ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Ploki tüüp",
+                "selectBlockTypeTooltip": "Vali ploki tüüp"
+            },
+            "blockTypes": {
+                "paragraph": "Lõik",
+                "quote": "Tsitaat",
+                "heading": "Pealkiri {level}"
+            },
+            "bold": "Paks kiri",
+            "removeBold": "Eemalda paks kiri",
+            "italic": "Kaldkiri",
+            "removeItalic": "Eemalda kaldkiri",
+            "underline": "Allajoonitud",
+            "removeUnderline": "Eemalda allajoonimine",
+            "strikethrough": "Läbikriipsutatud",
+            "removeStrikethrough": "Eemalda läbikriipsutus",
+            "inlineCode": "Kood tekstis",
+            "removeInlineCode": "Eemalda koodivorming",
+            "toggleGroup": "Nupurühm",
+            "bulletedList": "Täpploend",
+            "numberedList": "Nummerdatud loend",
+            "checkList": "Kontroll-loend",
+            "richText": "Visuaalne redaktor",
+            "source": "Markdown",
+            "image": "Lisa pilt",
+            "link": "Lisa link",
+            "table": "Lisa tabel",
+            "codeBlock": "Lisa koodiplokk",
+            "thematicBreak": "Lisa eraldusjoon"
+        },
+        "codeBlock": {
+            "language": "Koodiploki keel",
+            "selectLanguage": "Vali koodiploki keel",
+            "inlineLanguage": "Keel"
+        },
+        "codeblock": {
+            "delete": "Kustuta koodiplokk",
+            "continueAfter": "Jätka pärast koodiplokki",
+            "continueAfterHint": "Loob koodiploki järele lõigu. Võid vajutada ka Ctrl või Command + Enter."
+        },
+        "createLink": {
+            "url": "Veebiaadress (URL)",
+            "urlPlaceholder": "Vali või kleebi veebiaadress",
+            "text": "Lingi tekst",
+            "textTooltip": "Lingina kuvatav tekst",
+            "title": "Lingi pealkiri",
+            "titleTooltip": "Pealkiri, mis ilmub, kui kursor on lingil",
+            "saveTooltip": "Salvesta link",
+            "cancelTooltip": "Tühista muudatus"
+        },
+        "linkPreview": {
+            "open": "Ava {url} uuel vahekaardil",
+            "edit": "Muuda linki",
+            "copyToClipboard": "Kopeeri link",
+            "copied": "Kopeeritud!",
+            "remove": "Eemalda link"
+        },
+        "imageEditor": {
+            "deleteImage": "Eemalda pilt",
+            "editImage": "Muuda pilti"
+        },
+        "uploadImage": {
+            "dialogTitle": "Laadi pilt üles",
+            "description": "Vali kuni 1 MB suurune PNG- või JPEG-fail.",
+            "uploadInstructions": "Laadi oma seadmest üles PNG- või JPEG-pilt",
+            "alt": "Alternatiivtekst",
+            "title": "Pealkiri (valikuline)",
+            "fileRequired": "Vali enne jätkamist pilt.",
+            "uploadError": "Pilti ei saanud üles laadida.",
+            "uploading": "Üleslaadimine...",
+            "add": "Lisa pilt"
+        },
+        "table": {
+            "deleteTable": "Kustuta tabel",
+            "columnMenu": "Veeru menüü",
+            "textAlignment": "Teksti joondus",
+            "alignLeft": "Joonda vasakule",
+            "alignCenter": "Joonda keskele",
+            "alignRight": "Joonda paremale",
+            "insertColumnLeft": "Lisa veerg vasakule",
+            "insertColumnRight": "Lisa veerg paremale",
+            "deleteColumn": "Kustuta see veerg",
+            "rowMenu": "Rea menüü",
+            "insertRowAbove": "Lisa rida ülespoole",
+            "insertRowBelow": "Lisa rida allapoole",
+            "deleteRow": "Kustuta see rida",
+            "addColumn": "Lisa veerg",
+            "addRow": "Lisa rida"
+        },
+        "dialogControls": {
+            "save": "Salvesta",
+            "cancel": "Tühista"
+        },
+        "code": {
+            "area": "Kood",
+            "find": "Otsi",
+            "replaceWith": "Asendustekst",
+            "next": "järgmine",
+            "previous": "eelmine",
+            "all": "kõik",
+            "matchCase": "tõstutundlik",
+            "regexp": "regex",
+            "byWord": "terved sõnad",
+            "replace": "asenda",
+            "replaceAll": "asenda kõik",
+            "close": "sulge",
+            "currentMatch": "praegune vaste",
+            "onLine": "real",
+            "replacedMatch": "vaste real {line} on asendatud",
+            "replacedMatches": "asendatud vasteid: {count}",
+            "goToLine": "Mine reale",
+            "go": "OK",
+            "foldLine": "Voldi rida kokku",
+            "unfoldLine": "Voldi rida lahti",
+            "foldedCode": "kokkuvolditud kood",
+            "unfold": "voldi lahti",
+            "foldedLines": "Kokkuvolditud read",
+            "unfoldedLines": "Lahtivolditud read",
+            "to": "kuni",
+            "selectionDeleted": "Valitud tekst on kustutatud",
+            "completions": "Soovitused",
+            "controlCharacter": "Juhtmärk",
+            "diagnostics": "Probleemid",
+            "noDiagnostics": "Probleeme pole"
+        }
+    },
     "header": {
         "openMenu": "Ava menüü",
         "closeMenu": "Sulge menüü",
@@ -998,7 +1132,7 @@
             "enabledSince": "Sisse lülitatud alates {date}",
             "resend": "Saada link uuesti",
             "resent": "Saatsime uue kinnituslingi.",
-            "tooSoon": "Oota minut, enne kui saadad uue e-kirja.",
+            "tooSoon": "Võid saata ühe e-kirja minutis ja kuni 10 e-kirja 24 tunni jooksul. Proovi hiljem uuesti.",
             "saveError": "E-posti nähtavust ei õnnestunud salvestada. Proovi uuesti."
         },
         "consentGeneralAnouncements": "Üldised teadaanded",

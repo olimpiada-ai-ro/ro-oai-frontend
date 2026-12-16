@@ -146,6 +146,20 @@ describe('UserIdentityPresentation', () => {
         expect(title.previousElementSibling).toHaveAttribute('dir', 'ltr');
     });
 
+    it('isolates the name alone, so that the title follows it as the page reads', () => {
+        render(
+            <UserIdentityPresentation
+                username="mihai_"
+                identityPresentation={presentation}
+                surface="PROFILE"
+            />,
+        );
+
+        const name = screen.getByText('mihai_');
+        expect(name).toHaveAttribute('dir', 'auto');
+        expect(name.parentElement).not.toHaveAttribute('dir');
+    });
+
     it('disables shimmer and glitter animation for reduced-motion users', () => {
         const css = readFileSync(join(process.cwd(), 'app/globals.css'), 'utf8');
         const reducedMotionBlock = css.slice(

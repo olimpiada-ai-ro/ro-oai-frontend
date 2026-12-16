@@ -505,6 +505,140 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "טקסט Markdown לעריכה"
+        },
+        "toolbar": {
+            "undo": "ביטול הפעולה ({shortcut})",
+            "redo": "ביצוע חוזר ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "סוג פסקה",
+                "selectBlockTypeTooltip": "בחירת סוג פסקה"
+            },
+            "blockTypes": {
+                "paragraph": "פסקה",
+                "quote": "ציטוט",
+                "heading": "כותרת {level}"
+            },
+            "bold": "מודגש",
+            "removeBold": "הסרת ההדגשה",
+            "italic": "נטוי",
+            "removeItalic": "הסרת הכתב הנטוי",
+            "underline": "קו תחתון",
+            "removeUnderline": "הסרת הקו התחתון",
+            "strikethrough": "קו חוצה",
+            "removeStrikethrough": "הסרת קו חוצה",
+            "inlineCode": "קוד בתוך הטקסט",
+            "removeInlineCode": "הסרת עיצוב הקוד",
+            "toggleGroup": "קבוצת לחצנים",
+            "bulletedList": "רשימת תבליטים",
+            "numberedList": "רשימה ממוספרת",
+            "checkList": "רשימת סימון",
+            "richText": "עורך חזותי",
+            "source": "Markdown",
+            "image": "הוספת תמונה",
+            "link": "הוספת קישור",
+            "table": "הוספת טבלה",
+            "codeBlock": "הוספת קטע קוד",
+            "thematicBreak": "הוספת קו מפריד"
+        },
+        "codeBlock": {
+            "language": "השפה של קטע הקוד",
+            "selectLanguage": "בחירת השפה של קטע הקוד",
+            "inlineLanguage": "שפה"
+        },
+        "codeblock": {
+            "delete": "מחיקת קטע הקוד",
+            "continueAfter": "המשך אחרי קטע הקוד",
+            "continueAfterHint": "יוצר פסקה אחרי קטע הקוד. אפשר גם ללחוץ על Ctrl או Command + Enter."
+        },
+        "createLink": {
+            "url": "כתובת אינטרנט (URL)",
+            "urlPlaceholder": "בחרו או הדביקו כתובת אינטרנט",
+            "text": "טקסט הקישור",
+            "textTooltip": "הטקסט שמוצג במקום הכתובת",
+            "title": "כותרת הקישור",
+            "titleTooltip": "הכותרת שמופיעה כשמצביעים על הקישור",
+            "saveTooltip": "שמור את הקישור",
+            "cancelTooltip": "ביטול השינוי"
+        },
+        "linkPreview": {
+            "open": "פתיחת {url} בכרטיסייה חדשה",
+            "edit": "עריכת הקישור",
+            "copyToClipboard": "העתקת הקישור",
+            "copied": "הועתק!",
+            "remove": "הסרת הקישור"
+        },
+        "imageEditor": {
+            "deleteImage": "הסרת התמונה",
+            "editImage": "עריכת התמונה"
+        },
+        "uploadImage": {
+            "dialogTitle": "העלאת תמונה",
+            "description": "בחרו קובץ PNG או JPEG בגודל של עד 1 MB.",
+            "uploadInstructions": "העלו תמונת PNG או JPEG מהמכשיר שלכם",
+            "alt": "טקסט חלופי",
+            "title": "כותרת (אופציונלי)",
+            "fileRequired": "בחרו תמונה לפני שתמשיכו.",
+            "uploadError": "לא ניתן להעלות את התמונה.",
+            "uploading": "מעלה...",
+            "add": "הוספת התמונה"
+        },
+        "table": {
+            "deleteTable": "מחיקת הטבלה",
+            "columnMenu": "תפריט העמודה",
+            "textAlignment": "יישור הטקסט",
+            "alignLeft": "יישור לשמאל",
+            "alignCenter": "יישור למרכז",
+            "alignRight": "יישור לימין",
+            "insertColumnLeft": "הוספת עמודה משמאל",
+            "insertColumnRight": "הוספת עמודה מימין",
+            "deleteColumn": "מחיקת העמודה הזאת",
+            "rowMenu": "תפריט השורה",
+            "insertRowAbove": "הוספת שורה מעל",
+            "insertRowBelow": "הוספת שורה מתחת",
+            "deleteRow": "מחיקת השורה הזאת",
+            "addColumn": "הוספת עמודה",
+            "addRow": "הוספת שורה"
+        },
+        "dialogControls": {
+            "save": "שמור",
+            "cancel": "ביטול"
+        },
+        "code": {
+            "area": "קוד",
+            "find": "חיפוש",
+            "replaceWith": "החלפה ב-",
+            "next": "הבא",
+            "previous": "הקודם",
+            "all": "הכול",
+            "matchCase": "התאמת רישיות",
+            "regexp": "regex",
+            "byWord": "מילים שלמות",
+            "replace": "החלפה",
+            "replaceAll": "החלפת הכול",
+            "close": "סגירה",
+            "currentMatch": "התוצאה הנוכחית",
+            "onLine": "בשורה",
+            "replacedMatch": "התוצאה בשורה {line} הוחלפה",
+            "replacedMatches": "תוצאות שהוחלפו: {count}",
+            "goToLine": "מעבר לשורה",
+            "go": "אישור",
+            "foldLine": "כיווץ השורה",
+            "unfoldLine": "הרחבת השורה",
+            "foldedCode": "קוד מכווץ",
+            "unfold": "הרחבה",
+            "foldedLines": "שורות שכווצו:",
+            "unfoldedLines": "שורות שהורחבו:",
+            "to": "עד",
+            "selectionDeleted": "הטקסט שנבחר נמחק",
+            "completions": "הצעות",
+            "controlCharacter": "תו בקרה",
+            "diagnostics": "בעיות בקוד",
+            "noDiagnostics": "אין בעיות בקוד"
+        }
+    },
     "header": {
         "openMenu": "פתח תפריט",
         "closeMenu": "סגור תפריט",
@@ -998,7 +1132,7 @@
             "enabledSince": "פעיל מאז {date}",
             "resend": "שליחת הקישור שוב",
             "resent": "שלחנו קישור אישור חדש.",
-            "tooSoon": "המתינו דקה לפני שליחת הודעת דוא״ל נוספת.",
+            "tooSoon": "ניתן לשלוח הודעת דוא״ל אחת בדקה ולכל היותר 10 ב-24 שעות. נסו שוב מאוחר יותר.",
             "saveError": "לא ניתן לשמור את הגדרת הצגת הדוא״ל. נסו שוב."
         },
         "consentGeneralAnouncements": "הכרזות כלליות",

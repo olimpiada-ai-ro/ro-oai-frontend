@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, RotateCcw } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,9 @@ const PREVIEW_SIZE = 320;
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
 const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const POSITION_STEP = 8;
+
+const errorClassName =
+    'border border-[oklch(0.65_0.18_35)] bg-[oklch(0.95_0.035_35)] px-3 py-2 text-sm leading-6 text-[oklch(0.34_0.12_35)] dark:bg-[oklch(0.25_0.06_35)] dark:text-[oklch(0.9_0.04_35)]';
 
 type Offset = { x: number; y: number };
 
@@ -37,9 +41,11 @@ export type AvatarCropperProps = {
         invalidType?: string;
         tooLarge?: string;
         loadError?: string;
+        uploadError?: string;
     };
     onCancel: () => void;
-    onConfirm: (dataUrl: string) => void;
+    /** Takes the cropped picture, and resolves to whether it could be uploaded. */
+    onConfirm: (dataUrl: string) => Promise<boolean>;
 };
 
 export function AvatarCropper({
@@ -52,9 +58,11 @@ export function AvatarCropper({
 }: AvatarCropperProps) {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const imgRef = useRef<HTMLImageElement | null>(null);
+    const endRef = useRef<HTMLDivElement | null>(null);
     const [imgSrc, setImgSrc] = useState<string | null>(initialImageUrl ?? null);
     const [imageLoaded, setImageLoaded] = useState(false);
     const [imageError, setImageError] = useState<string | null>(null);
+    const [uploadFailed, setUploadFailed] = useState(false);
     const [scale, setScale] = useState(1);
     const [offset, setOffset] = useState<Offset>({ x: 0, y: 0 });
     const [dragging, setDragging] = useState(false);
@@ -205,6 +213,7 @@ export function AvatarCropper({
         const file = event.target.files?.[0];
         if (!file) return;
 
+        setUploadFailed(false);
         if (!ACCEPTED_IMAGE_TYPES.has(file.type)) {
             setImageError(labels?.invalidType ?? 'Choose a PNG, JPG, or WebP image.');
             event.target.value = '';
@@ -225,7 +234,7 @@ export function AvatarCropper({
         reader.readAsDataURL(file);
     };
 
-    const exportCropped = () => {
+    const exportCropped = async () => {
         const previewCanvas = canvasRef.current;
         const sourceImage = imgRef.current;
         if (!previewCanvas || !sourceImage || !imageLoaded) return;
@@ -251,7 +260,13 @@ export function AvatarCropper({
             drawWidth,
             drawHeight,
         );
-        onConfirm(output.toDataURL('image/png'));
+
+        setUploadFailed(false);
+        if (await onConfirm(output.toDataURL('image/png'))) return;
+
+        // The message may take a line of its own, and the buttons would be pushed out of view.
+        flushSync(() => setUploadFailed(true));
+        endRef.current?.scrollIntoView({ block: 'nearest' });
     };
 
     return (
@@ -268,11 +283,7 @@ export function AvatarCropper({
                     onChange={handleFileChange}
                 />
                 {imageError ? (
-                    <p
-                        id="avatar-file-error"
-                        className="border border-[oklch(0.65_0.18_35)] bg-[oklch(0.95_0.035_35)] px-3 py-2 text-sm leading-6 text-[oklch(0.34_0.12_35)] dark:bg-[oklch(0.25_0.06_35)] dark:text-[oklch(0.9_0.04_35)]"
-                        role="alert"
-                    >
+                    <p id="avatar-file-error" className={errorClassName} role="alert">
                         {imageError}
                     </p>
                 ) : null}
@@ -332,7 +343,10 @@ export function AvatarCropper({
                     {labels?.position ?? 'Position image'}
                 </legend>
                 <div className="flex flex-wrap items-center gap-3">
+                    {/* Each arrow stands on the side it moves the picture to, whichever way the
+                        page runs. */}
                     <div
+                        dir="ltr"
                         className="grid grid-cols-3"
                         aria-label={labels?.position ?? 'Position image'}
                     >
@@ -405,27 +419,39 @@ export function AvatarCropper({
                 </div>
             </fieldset>
 
-            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
-                <Button
-                    type="button"
-                    variant="outline"
-                    className="min-h-11 rounded-none"
-                    disabled={confirming}
-                    onClick={onCancel}
-                >
-                    {labels?.cancel ?? 'Cancel'}
-                </Button>
-                <Button
-                    type="button"
-                    className="min-h-11 rounded-none"
-                    loading={confirming}
-                    onClick={exportCropped}
-                    disabled={!imageLoaded || confirming}
-                >
-                    {confirming
-                        ? (labels?.confirming ?? labels?.confirm ?? 'Confirm')
-                        : (labels?.confirm ?? 'Confirm')}
-                </Button>
+            {/* The margin counts when it is scrolled to: the dialog's own below the buttons. */}
+            <div
+                ref={endRef}
+                className="flex scroll-mb-6 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end"
+            >
+                {uploadFailed ? (
+                    <p className={errorClassName} role="alert">
+                        {labels?.uploadError ?? 'The image could not be uploaded.'}
+                    </p>
+                ) : null}
+                {/* Together, so that a long message goes above both and cannot part them. */}
+                <div className="flex flex-col-reverse gap-2 sm:flex-row">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        className="min-h-11 rounded-none"
+                        disabled={confirming}
+                        onClick={onCancel}
+                    >
+                        {labels?.cancel ?? 'Cancel'}
+                    </Button>
+                    <Button
+                        type="button"
+                        className="min-h-11 rounded-none"
+                        loading={confirming}
+                        onClick={exportCropped}
+                        disabled={!imageLoaded || confirming}
+                    >
+                        {confirming
+                            ? (labels?.confirming ?? labels?.confirm ?? 'Confirm')
+                            : (labels?.confirm ?? 'Confirm')}
+                    </Button>
+                </div>
             </div>
         </div>
     );

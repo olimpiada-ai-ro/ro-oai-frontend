@@ -2,8 +2,10 @@ import { ArrowUpRight, Flame, Map, RotateCcw, Sparkles } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
 import { localizePath, localizedTitle } from '@/lib/onia-path';
 import { getProblemContent } from '@/lib/problem-translations';
+import { isolated, textDirection } from '@/lib/text-direction';
 import type { Today } from '@/lib/today';
 import type { Locale } from '@/lib/types';
 
@@ -32,6 +34,7 @@ export async function HomeTodayPanel({
 }) {
     const t = await getTranslations('today');
     const tDifficulty = await getTranslations('difficulty');
+    const page = getLocaleDirection(locale);
     const numbers = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
     const { lastProblem, nextProblem, path, streak } = today;
     const weekly = streak.mode === 'WEEKLY';
@@ -53,6 +56,8 @@ export async function HomeTodayPanel({
               ? t('next.reasonPath')
               : t('next.reasonRecommended')
         : null;
+    const lastTitle = lastProblem ? getProblemContent(lastProblem.problem, locale).title : '';
+    const nextTitle = nextProblem ? getProblemContent(nextProblem.problem, locale).title : '';
     // Before a first submission, the first tile already points to Problem 0; when that is
     // also the suggested next problem, the panel shows it once.
     const nextRepeatsFirst =
@@ -88,8 +93,8 @@ export async function HomeTodayPanel({
                                     <RotateCcw className="h-4 w-4" aria-hidden="true" />
                                     {t('continue.eyebrow')}
                                 </p>
-                                <p className={titleClassName}>
-                                    {getProblemContent(lastProblem.problem, locale).title}
+                                <p dir={textDirection(lastTitle, page)} className={titleClassName}>
+                                    {lastTitle}
                                 </p>
                                 <p className={textClassName}>
                                     {best !== null && best !== undefined
@@ -99,7 +104,7 @@ export async function HomeTodayPanel({
                                     {lastScore}
                                 </p>
                                 <ArrowUpRight
-                                    className="mt-auto h-5 w-5 text-[var(--home-violet)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 rtl:-rotate-90"
+                                    className="mt-auto h-5 w-5 text-[var(--home-violet)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 rtl:-rotate-90 rtl:group-hover:-translate-x-1"
                                     aria-hidden="true"
                                 />
                             </Link>
@@ -125,8 +130,11 @@ export async function HomeTodayPanel({
                                         <Sparkles className="h-4 w-4" aria-hidden="true" />
                                         {t('next.eyebrow')}
                                     </p>
-                                    <p className={titleClassName}>
-                                        {getProblemContent(nextProblem.problem, locale).title}
+                                    <p
+                                        dir={textDirection(nextTitle, page)}
+                                        className={titleClassName}
+                                    >
+                                        {nextTitle}
                                     </p>
                                     <p className={textClassName}>
                                         {nextReason} ·{' '}
@@ -161,16 +169,21 @@ export async function HomeTodayPanel({
                                         {path.scheduled
                                             ? t('path.module', {
                                                   position: path.scheduled.position,
-                                                  title: localizePath(path.scheduled, locale).title,
+                                                  title: isolated(
+                                                      localizePath(path.scheduled, locale).title,
+                                                      page,
+                                                  ),
                                               })
                                             : t('path.title')}
                                     </p>
                                     <p className={textClassName}>
                                         {path.next
                                             ? t('path.nextStep', {
-                                                  title:
+                                                  title: isolated(
                                                       localizedTitle(path.next, locale) ??
-                                                      t('path.untitled'),
+                                                          t('path.untitled'),
+                                                      page,
+                                                  ),
                                               })
                                             : t('path.finished')}
                                     </p>

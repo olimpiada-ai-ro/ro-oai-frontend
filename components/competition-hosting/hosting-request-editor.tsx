@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useMemo, useState } from 'react';
 import {
     AlertCircle,
@@ -31,6 +32,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { CloneCompetitionButton } from '@/components/competition-hosting/clone-competition-button';
 import { HostingMarkdownField } from '@/components/competition-hosting/hosting-markdown-field';
+import { OwnDirection } from '@/components/own-direction';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Link, useRouter } from '@/i18n/routing';
@@ -47,6 +49,7 @@ import {
     type CompetitionHostingRequestInput,
 } from '@/lib/competition-hosting';
 import type { ProblemProposal } from '@/lib/problem-proposals';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 
 type Busy = 'save' | 'submit' | 'cancel' | 'delete' | 'save-and-problem' | null;
@@ -120,6 +123,7 @@ export function HostingRequestEditor({
     problemPage: number;
 }) {
     const t = useTranslations('competitionHosting');
+    const page = useDirection();
     const router = useRouter();
     const [request, setRequest] = useState(initialRequest);
     const [fields, setFields] = useState<CompetitionHostingRequestInput>(() =>
@@ -269,7 +273,10 @@ export function HostingRequestEditor({
                                     ? t('requestEditor.editEyebrow')
                                     : t('requestEditor.newEyebrow')}
                             </p>
-                            <h1 className="mt-3 max-w-[22ch] text-balance text-3xl font-bold tracking-[-0.045em] text-[var(--platform-ink)] sm:text-4xl">
+                            <h1
+                                dir={textDirection(fields.name, page)}
+                                className="mt-3 max-w-[22ch] text-balance text-3xl font-bold tracking-[-0.045em] text-[var(--platform-ink)] sm:text-4xl"
+                            >
                                 {fields.name || t('requestEditor.untitled')}
                             </h1>
                         </div>
@@ -287,7 +294,7 @@ export function HostingRequestEditor({
                         className="flex items-start gap-2 border border-red-300 bg-red-50 p-4 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/30 dark:text-red-200"
                     >
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                        {error}
+                        <OwnDirection>{error}</OwnDirection>
                     </p>
                 ) : null}
 
@@ -296,7 +303,10 @@ export function HostingRequestEditor({
                         <h2 className="text-sm font-bold text-[var(--platform-ink)]">
                             {t('requestEditor.feedback')}
                         </h2>
-                        <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--platform-ink-muted-strong)]">
+                        <p
+                            dir={textDirection(request.reviewerMessage, page)}
+                            className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--platform-ink-muted-strong)]"
+                        >
                             {request.reviewerMessage}
                         </p>
                     </section>
@@ -629,7 +639,13 @@ export function HostingRequestEditor({
                                                             ).padStart(2, '0')}
                                                         </span>
                                                         <span>
-                                                            <span className="block font-bold text-[var(--platform-ink)]">
+                                                            <span
+                                                                dir={textDirection(
+                                                                    problem.title,
+                                                                    page,
+                                                                )}
+                                                                className="block font-bold text-[var(--platform-ink)]"
+                                                            >
                                                                 {problem.title ||
                                                                     t(
                                                                         'requestEditor.problems.untitled',
@@ -827,12 +843,12 @@ export function HostingRequestEditor({
                                         {t('actions.delete')}
                                     </button>
                                 </AlertDialogTrigger>
-                                <AlertDialogContent className="rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)]">
+                                <AlertDialogContent className="platform-overlay-surface rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)]">
                                     <AlertDialogHeader>
                                         <AlertDialogTitle>
                                             {t('deleteDialog.title')}
                                         </AlertDialogTitle>
-                                        <AlertDialogDescription>
+                                        <AlertDialogDescription className="text-[var(--platform-ink-muted)]">
                                             {t('deleteDialog.description')}
                                         </AlertDialogDescription>
                                     </AlertDialogHeader>

@@ -14,6 +14,9 @@ import {
     type LibraryImport,
 } from '@/lib/competition-hosting';
 import { withMessages } from '@/lib/page-messages';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import type { Locale } from '@/lib/types';
+import { textDirection } from '@/lib/text-direction';
 
 type Props = {
     params: Promise<{ locale: string; competitionId: string }>;
@@ -127,7 +130,13 @@ async function HostedCompetitionProblemsPage({ params, searchParams }: Props) {
                                         ).padStart(2, '0')}
                                     </span>
                                     <span>
-                                        <span className="block text-lg font-bold text-[var(--platform-ink)]">
+                                        <span
+                                            dir={textDirection(
+                                                problem.title,
+                                                getLocaleDirection(locale as Locale),
+                                            )}
+                                            className="block text-lg font-bold text-[var(--platform-ink)]"
+                                        >
                                             {problem.title || t('requestEditor.problems.untitled')}
                                         </span>
                                         <span className="mt-1 block text-xs text-[var(--platform-ink-muted)]">

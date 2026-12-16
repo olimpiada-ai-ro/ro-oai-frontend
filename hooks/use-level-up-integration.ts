@@ -34,7 +34,8 @@ export function useLevelUpIntegration() {
     // Track the user's current level and XP
     const currentLevelRef = useRef<number | null>(null);
     const currentXpRef = useRef<number | null>(null);
-    const lastCheckedAchievementCountRef = useRef<number>(0);
+    // The achievement notifications a check has been made for
+    const checkedNotificationIdsRef = useRef<Set<string>>(new Set());
 
     /**
      * Check for level-up after achievements are unlocked.
@@ -82,7 +83,6 @@ export function useLevelUpIntegration() {
         if (!isAuthenticated || !userId) {
             currentLevelRef.current = null;
             currentXpRef.current = null;
-            lastCheckedAchievementCountRef.current = 0;
             return;
         }
 
@@ -104,23 +104,20 @@ export function useLevelUpIntegration() {
      * we check if the user's level has increased.
      */
     useEffect(() => {
-        // Count non-dismissed notifications
-        const activeNotificationCount = achievementNotifications.filter((n) => !n.dismissed).length;
+        const unchecked = achievementNotifications.filter(
+            ({ id }) => !checkedNotificationIdsRef.current.has(id),
+        );
+        if (unchecked.length === 0) return;
 
-        // If there are new notifications since last check, check for level-up
-        if (activeNotificationCount > lastCheckedAchievementCountRef.current) {
-            // Small delay to allow backend to process XP update
-            const timeoutId = setTimeout(() => {
-                checkForLevelUp();
-            }, 500);
+        // Small delay to allow backend to process XP update. Any change of the list meanwhile
+        // (another achievement, a toast closed, the same list computed again) starts it anew,
+        // so these count as checked only once the check is really made.
+        const timeoutId = setTimeout(() => {
+            unchecked.forEach(({ id }) => checkedNotificationIdsRef.current.add(id));
+            checkForLevelUp();
+        }, 500);
 
-            lastCheckedAchievementCountRef.current = activeNotificationCount;
-
-            return () => clearTimeout(timeoutId);
-        }
-
-        // Update the count when notifications are dismissed
-        lastCheckedAchievementCountRef.current = activeNotificationCount;
+        return () => clearTimeout(timeoutId);
     }, [achievementNotifications, checkForLevelUp]);
 
     return {

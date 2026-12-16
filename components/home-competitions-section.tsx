@@ -2,6 +2,8 @@ import { ArrowRight, CalendarDays } from 'lucide-react';
 
 import { TitleText } from '@/components/title-text';
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 import type { Locale } from '@/lib/types';
 
@@ -60,6 +62,7 @@ export function HomeCompetitionsSection({
     unavailable,
     errorMessage,
 }: HomeCompetitionsSectionProps) {
+    const page = getLocaleDirection(locale);
     const indexFormatter = new Intl.NumberFormat(locale, {
         minimumIntegerDigits: 2,
         useGrouping: false,
@@ -147,18 +150,27 @@ export function HomeCompetitionsSection({
                                                         )}
                                                     </span>
                                                 </div>
-                                                <h3 className="mt-4 text-pretty text-xl font-semibold leading-tight tracking-[-0.025em] text-[var(--home-ink)] transition-colors group-hover:text-[var(--home-violet)] sm:text-2xl">
+                                                <h3
+                                                    dir={textDirection(competition.name, page)}
+                                                    className="mt-4 text-pretty text-xl font-semibold leading-tight tracking-[-0.025em] text-[var(--home-ink)] transition-colors group-hover:text-[var(--home-violet)] sm:text-2xl"
+                                                >
                                                     <TitleText text={competition.name} />
                                                 </h3>
                                                 {competition.description &&
                                                     competition.description !==
                                                         competition.name && (
-                                                        <p className="mt-3 line-clamp-2 max-w-2xl text-sm leading-6 text-[color:var(--home-ink-muted)]">
+                                                        <p
+                                                            dir={textDirection(
+                                                                competition.description,
+                                                                page,
+                                                            )}
+                                                            className="mt-3 line-clamp-2 max-w-2xl text-sm leading-6 text-[color:var(--home-ink-muted)]"
+                                                        >
                                                             {competition.description}
                                                         </p>
                                                     )}
                                             </div>
-                                            <span className="flex h-11 w-11 items-center justify-center bg-[var(--home-violet)] text-[var(--home-paper)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">
+                                            <span className="flex h-11 w-11 items-center justify-center bg-[var(--home-violet)] text-[var(--home-paper)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 rtl:group-hover:-translate-x-1">
                                                 <ArrowRight
                                                     className="h-5 w-5 rtl:rotate-180"
                                                     aria-hidden="true"

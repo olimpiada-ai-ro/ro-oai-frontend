@@ -12,6 +12,8 @@ import { useTranslations } from 'next-intl';
 import { PlatformEmptyState, PlatformPageShell } from '@/components/platform-page-shell';
 import { Link } from '@/i18n/routing';
 import type { OwnedArticlePage } from '@/lib/articles';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 
 function formatDate(value: string, locale: Locale): string {
@@ -33,6 +35,7 @@ export function WritingWorkspace({
     locale: Locale;
 }) {
     const t = useTranslations('writing');
+    const page = getLocaleDirection(locale);
     const articles = articlePage.content;
     const inReview = articles.filter(
         (article) => article.latestChangeRequest?.status === 'PENDING',
@@ -139,10 +142,16 @@ export function WritingWorkspace({
                                             {t(`kinds.${article.kind}`)}
                                             {article.problem ? ` · #${article.problem.id}` : ''}
                                         </p>
-                                        <h3 className="mt-2 text-pretty text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)] sm:text-2xl">
+                                        <h3
+                                            dir={textDirection(article.title, page)}
+                                            className="mt-2 text-pretty text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)] sm:text-2xl"
+                                        >
                                             {article.title || t('untitled')}
                                         </h3>
-                                        <p className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--platform-ink-muted)]">
+                                        <p
+                                            dir={textDirection(article.excerpt, page)}
+                                            className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--platform-ink-muted)]"
+                                        >
                                             {article.excerpt || t('noExcerpt')}
                                         </p>
                                     </div>
@@ -160,7 +169,7 @@ export function WritingWorkspace({
                                             {review ? (
                                                 <p className="inline-flex min-h-8 items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] px-2.5 text-xs font-bold text-[var(--platform-ink)]">
                                                     <ReviewIcon
-                                                        className="h-3.5 w-3.5 text-[var(--platform-coral)]"
+                                                        className="h-3.5 w-3.5 text-[var(--platform-coral-strong)]"
                                                         aria-hidden="true"
                                                     />
                                                     {t(`reviewStatus.${review.status}`)}

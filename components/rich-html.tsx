@@ -1,8 +1,11 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { Suspense, use, useEffect, useMemo, type HTMLAttributes } from 'react';
 
 import { loadCodeRenderer, loadLatexRenderer, type TrackedPromise } from '@/lib/rich-text';
+import { htmlDirection } from '@/lib/text-direction';
+import { cn } from '@/lib/utils';
 
 type RichHtmlProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'dangerouslySetInnerHTML'> & {
     /** The HTML, ready to show but for its LaTeX and fenced code. */
@@ -90,8 +93,19 @@ function Formatted({
  * keeps the server's HTML until they have loaded. On a page reached by navigating in the
  * browser before they have loaded, the HTML stands in unformatted for that moment, in the same
  * element.
+ *
+ * It runs in the direction of its own text, if that is clearly not the page's: on the Arabic site
+ * many statements are in English. As a block it is aligned that way too, so that the marks of
+ * its lists stand next to their text.
  */
-export function RichHtml(props: RichHtmlProps) {
+export function RichHtml({ className, ...given }: RichHtmlProps) {
+    const page = useDirection();
+    const direction = useMemo(() => htmlDirection(given.html, page), [given.html, page]);
+    const props = {
+        dir: direction,
+        className: cn(given.as !== 'span' && 'text-start', className),
+        ...given,
+    };
     const {
         html,
         formulaTooltip: _formulaTooltip,
