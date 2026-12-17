@@ -12,23 +12,25 @@ import { useToast } from '@/hooks/use-toast';
 import { Link } from '@/i18n/routing';
 import { getCounties, getCountryCounties } from '@/lib/api';
 import { filterBySearch } from '@/lib/search-text';
-import type { CountyResponse } from '@/lib/types';
+import { countySummary, type CountySummary } from '@/lib/country-display';
 
 interface CountyListViewProps {
     countryCode?: string;
+    initialCounties?: CountySummary[];
 }
 
-export function CountyListView({ countryCode }: CountyListViewProps = {}) {
+export function CountyListView({ countryCode, initialCounties }: CountyListViewProps = {}) {
     const t = useTranslations();
     const locale = useLocale();
     const { toast } = useToast();
-    const [counties, setCounties] = useState<CountyResponse[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [counties, setCounties] = useState<CountySummary[]>(initialCounties ?? []);
+    const [loading, setLoading] = useState(!initialCounties);
     const [loadFailed, setLoadFailed] = useState(false);
     const [reloadKey, setReloadKey] = useState(0);
     const [searchQuery, setSearchQuery] = useState('');
 
     useEffect(() => {
+        if (initialCounties && !reloadKey) return;
         let active = true;
 
         async function loadCounties() {
@@ -40,7 +42,7 @@ export function CountyListView({ countryCode }: CountyListViewProps = {}) {
                     ? await getCountryCounties(countryCode, true)
                     : await getCounties(true);
                 if (active) {
-                    setCounties(data.filter((county) => county.code !== 'XX'));
+                    setCounties(data.filter((county) => county.code !== 'XX').map(countySummary));
                 }
             } catch (error) {
                 if (!active) return;
@@ -63,7 +65,7 @@ export function CountyListView({ countryCode }: CountyListViewProps = {}) {
         return () => {
             active = false;
         };
-    }, [countryCode, reloadKey, t, toast]);
+    }, [countryCode, initialCounties, reloadKey, t, toast]);
 
     const filteredCounties = useMemo(() => {
         const collator = new Intl.Collator(locale, { sensitivity: 'base' });
@@ -76,7 +78,7 @@ export function CountyListView({ countryCode }: CountyListViewProps = {}) {
     }, [counties, locale, searchQuery]);
 
     const countyGroups = useMemo(() => {
-        const groups = new Map<string, CountyResponse[]>();
+        const groups = new Map<string, CountySummary[]>();
 
         for (const county of filteredCounties) {
             const letter = county.name.trim().charAt(0).toLocaleUpperCase(locale) || '#';

@@ -590,7 +590,10 @@ export async function generateLeaderboardMetadata(locale: string): Promise<PageM
  * Generate metadata for problems list page
  * Uses SEO key priority: seo.problems.* → problems.* → English → default
  */
-export async function generateProblemsListMetadata(locale: string): Promise<PageMetadata> {
+export async function generateProblemsListMetadata(
+    locale: string,
+    _query?: Record<string, string | string[] | undefined>,
+): Promise<PageMetadata> {
     try {
         const messages = await getMessages(locale as Locale);
 
@@ -1373,7 +1376,10 @@ export async function generateMyQuestionsMetadata(locale: string): Promise<PageM
  * Generate metadata for competitions list page
  * Uses SEO key priority: seo.competitions.* → competitions.* → English → default
  */
-export async function generateCompetitionsListMetadata(locale: string): Promise<PageMetadata> {
+export async function generateCompetitionsListMetadata(
+    locale: string,
+    _query?: Record<string, string | string[] | undefined>,
+): Promise<PageMetadata> {
     try {
         const messages = await getMessages(locale as Locale);
 

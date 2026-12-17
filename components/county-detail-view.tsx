@@ -25,12 +25,14 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/i18n/routing';
 import { getCountryCountyById } from '@/lib/api';
-import type { CountyResponse, InstitutionType } from '@/lib/types';
+import { countyDetail, type CountyDetail } from '@/lib/country-display';
+import type { InstitutionType } from '@/lib/types';
 import { SeasonLeaderboardSection } from '@/components/season-leaderboard-section';
 
 interface CountyDetailViewProps {
     countyId: number | null;
     countryCode?: string;
+    initialCounty?: CountyDetail;
 }
 
 type LoadState = 'loading' | 'ready' | 'not-found' | 'error';
@@ -39,12 +41,16 @@ function isNotFoundError(error: unknown) {
     return error instanceof Error && /not found/i.test(error.message);
 }
 
-export function CountyDetailView({ countyId, countryCode = 'RO' }: CountyDetailViewProps) {
+export function CountyDetailView({
+    countyId,
+    countryCode = 'RO',
+    initialCounty,
+}: CountyDetailViewProps) {
     const t = useTranslations();
     const locale = useLocale();
-    const [county, setCounty] = useState<CountyResponse | null>(null);
+    const [county, setCounty] = useState<CountyDetail | null>(initialCounty ?? null);
     const [loadState, setLoadState] = useState<LoadState>(
-        countyId === null ? 'not-found' : 'loading',
+        countyId === null ? 'not-found' : initialCounty ? 'ready' : 'loading',
     );
     const [loadError, setLoadError] = useState<string | null>(null);
     const countryHref = `/countries/${countryCode.toUpperCase()}`;
@@ -67,7 +73,7 @@ export function CountyDetailView({ countyId, countryCode = 'RO' }: CountyDetailV
 
         try {
             const data = await getCountryCountyById(countryCode, countyId);
-            setCounty(data);
+            setCounty(countyDetail(data));
             setLoadState('ready');
         } catch (error) {
             console.error('Failed to load county:', error);
@@ -84,8 +90,8 @@ export function CountyDetailView({ countyId, countryCode = 'RO' }: CountyDetailV
     }, [countryCode, countyId, t]);
 
     useEffect(() => {
-        void loadCounty();
-    }, [loadCounty]);
+        if (!initialCounty) void loadCounty();
+    }, [initialCounty, loadCounty]);
 
     const getInstitutionTypeLabel = (type: InstitutionType) => {
         const labels: Record<InstitutionType, string> = {

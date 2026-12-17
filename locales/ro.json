@@ -22,8 +22,8 @@
             "description": "Explorează și rezolvă provocări de machine learning. Testează-ți modelele cu seturi de date reale și îmbunătățește-ți abilitățile."
         },
         "competitions": {
-            "title": "Competiții - MLCompete",
-            "description": "Participă la competiții de machine learning și testează-ți abilitățile împotriva altor data scientists. Câștigă premii și urcă în clasament."
+            "title": "Competiții de machine learning și AI - MLCompete",
+            "description": "Participă gratuit la competiții de machine learning, descarcă datele și trimite predicții. Reia etape ONIA sau rezolvă probleme de antrenament IOAI."
         },
         "leaderboard": {
             "title": "Clasament - MLCompete",
@@ -1554,7 +1554,7 @@
     "competitions": {
         "list": {
             "title": "Competiții",
-            "subtitle": "Explorează competițiile active și încheiate.",
+            "subtitle": "Alege o competiție de machine learning, descarcă datele și trimite predicțiile tale. Poți relua și o rundă încheiată pentru antrenament.",
             "error": "Eroare la încărcarea competițiilor.",
             "none": "Nicio competiție disponibilă momentan.",
             "view": "Vezi competiția"

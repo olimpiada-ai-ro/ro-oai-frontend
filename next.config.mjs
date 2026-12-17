@@ -36,6 +36,10 @@ function getConfiguredOrigins(value) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Serve canonical, language and robots tags inside <head> to search/preview bots.
+    // This setting replaces Next's defaults, so keep its preview agents as well.
+    htmlLimitedBots:
+        /bot|crawler|spider|GoogleOther|[\w-]-Google|Google-[\w-]|Chrome-Lighthouse|Slurp|yandex|sogou|tumblr|vkShare|quora link preview|ia_archiver|BingPreview|facebookexternalhit|facebookcatalog|WhatsApp|SkypeUriPreview|Yeti|googleweblight/i,
     images: {
         // Enable image optimization for better performance
         unoptimized: false,

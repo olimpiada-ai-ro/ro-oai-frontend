@@ -1,9 +1,11 @@
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { CountyDetailView } from '@/components/county-detail-view';
 import { PlatformPageShell } from '@/components/platform-page-shell';
 import { getCountryCountyById } from '@/lib/api';
+import { countyDetail } from '@/lib/country-display';
 import { getMessages, getServerLocale } from '@/lib/i18n-server';
 import { getCanonicalUrl } from '@/lib/seo/canonical';
 import {
@@ -13,6 +15,8 @@ import {
 } from '@/lib/seo/config';
 import { generateMetadata as generateSeoMetadata } from '@/lib/seo/metadata';
 import { withMessages } from '@/lib/page-messages';
+
+const loadCounty = cache(getCountryCountyById);
 
 type CountryCountyDetailPageProps = {
     params: Promise<{ code: string; id: string; locale: string }>;
@@ -45,7 +49,7 @@ export async function generateMetadata({
     }
 
     try {
-        const county = await getCountryCountyById('RO', countyId);
+        const county = await loadCounty('RO', countyId);
         const description = `${messages.counties?.detailDescription || fallbackTitle}: ${county.name} (${county.code}).`;
 
         return generateSeoMetadata({
@@ -82,7 +86,7 @@ async function CountryCountyDetailPage({ params }: CountryCountyDetailPageProps)
         notFound();
     }
 
-    if (code !== normalizedCountryCode) {
+    if (code !== normalizedCountryCode || id !== String(countyId)) {
         permanentRedirect(`/${locale}/countries/${normalizedCountryCode}/counties/${countyId}`);
     }
 
@@ -90,9 +94,21 @@ async function CountryCountyDetailPage({ params }: CountryCountyDetailPageProps)
         notFound();
     }
 
+    const initialCounty = await loadCounty('RO', countyId)
+        .then(countyDetail)
+        .catch((error: unknown) => {
+            if (error instanceof Error && error.message === 'County not found') notFound();
+            return undefined;
+        });
+
     return (
         <PlatformPageShell>
-            <CountyDetailView countyId={countyId} countryCode="RO" />
+            <CountyDetailView
+                key={countyId}
+                countyId={countyId}
+                countryCode="RO"
+                initialCounty={initialCounty}
+            />
         </PlatformPageShell>
     );
 }

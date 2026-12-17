@@ -1,11 +1,15 @@
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { CountryDetailView } from '@/components/country-detail-view';
 import { PlatformPageShell } from '@/components/platform-page-shell';
-import { getCountryOverview } from '@/lib/api';
+import { getCountryOverview, getCountryCounties } from '@/lib/api';
+import { countrySummary, countySummary } from '@/lib/country-display';
 import { generateCountryDetailMetadata } from '@/lib/seo/page-metadata';
 import { withMessages } from '@/lib/page-messages';
+
+const loadCountry = cache(getCountryOverview);
 
 type CountryDetailPageProps = {
     params: Promise<{ code: string; locale: string }>;
@@ -16,7 +20,7 @@ export async function generateMetadata({ params }: CountryDetailPageProps): Prom
     const countryCode = code.trim().toUpperCase();
 
     try {
-        const overview = await getCountryOverview(countryCode);
+        const overview = await loadCountry(countryCode);
         const metadata = await generateCountryDetailMetadata(countryCode, locale, overview);
         return toNextMetadata(metadata);
     } catch {
@@ -51,9 +55,28 @@ async function CountryDetailPage({ params }: CountryDetailPageProps) {
         permanentRedirect(`/${locale}/countries/${normalizedCountryCode}`);
     }
 
+    const initialOverview = await loadCountry(normalizedCountryCode)
+        .then(countrySummary)
+        .catch((error: unknown) => {
+            if (error instanceof Error && error.message === 'Country not found') notFound();
+            // The client can retry when the API was temporarily unavailable.
+            return undefined;
+        });
+
+    const initialCounties = initialOverview?.hasCountyBreakdown
+        ? await getCountryCounties(normalizedCountryCode, true)
+              .then((rows) => rows.filter((row) => row.code !== 'XX').map(countySummary))
+              .catch(() => undefined)
+        : undefined;
+
     return (
         <PlatformPageShell>
-            <CountryDetailView countryCode={normalizedCountryCode} />
+            <CountryDetailView
+                key={normalizedCountryCode}
+                countryCode={normalizedCountryCode}
+                initialOverview={initialOverview}
+                initialCounties={initialCounties}
+            />
         </PlatformPageShell>
     );
 }

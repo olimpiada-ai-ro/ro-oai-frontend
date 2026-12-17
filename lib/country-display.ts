@@ -1,5 +1,54 @@
-import type { Country } from '@/lib/types';
-import type { County } from '@/lib/types';
+import type { Country, CountryOverview, County, CountyResponse } from '@/lib/types';
+
+/** Only the fields used by the public directory and country header cross the SSR boundary. */
+export function countrySummary({ country, statistics, hasCountyBreakdown }: CountryOverview) {
+    return {
+        country,
+        hasCountyBreakdown,
+        statistics: {
+            totalUsers: statistics.totalUsers,
+            totalInstitutions: statistics.totalInstitutions,
+        },
+    };
+}
+
+export type CountrySummary = ReturnType<typeof countrySummary>;
+
+// The county directory only needs totals. On a county page include the aggregate
+// breakdown and school links, leaving the rest of each institution's record out.
+export function countySummary({ id, code, name, statistics }: CountyResponse) {
+    return {
+        id,
+        code,
+        name,
+        statistics: statistics && {
+            totalUsers: statistics.totalUsers,
+            totalInstitutions: statistics.totalInstitutions,
+        },
+    };
+}
+
+export function countyDetail(county: CountyResponse) {
+    const { statistics } = county;
+    return {
+        ...countySummary(county),
+        statistics: statistics && {
+            totalUsers: statistics.totalUsers,
+            totalInstitutions: statistics.totalInstitutions,
+            usersByType: statistics.usersByType,
+            institutionsByType: statistics.institutionsByType,
+            topInstitutions: statistics.topInstitutions.map(({ id, name, type, memberCount }) => ({
+                id,
+                name,
+                type,
+                memberCount,
+            })),
+        },
+    };
+}
+
+export type CountySummary = ReturnType<typeof countySummary>;
+export type CountyDetail = ReturnType<typeof countyDetail>;
 
 /**
  * Prefer the browser's localized region names while keeping API-provided names

@@ -18,6 +18,7 @@ import {
     PlatformPageHeader,
     PlatformPageShell,
 } from '@/components/platform-page-shell';
+import { ArchivedRoundLinks } from '@/components/archived-round-links';
 import { mapSimpleLeaderboardEntry } from '@/lib/mappers';
 import { getServerLocale } from '@/lib/i18n-server';
 import { generateCompetitionMetadata } from '@/lib/seo/page-metadata';
@@ -249,6 +250,9 @@ async function CompetitionDetailsPage({ params }: PageProps) {
                     simulationState={simulationState}
                     signedIn={signedIn}
                 />
+                {!competition.testAccess && Date.parse(competition.endTime) < Date.now() && (
+                    <ArchivedRoundLinks id={competition.id} locale={locale} />
+                )}
             </WithoutEntranceAnimations>
         </>
     );
