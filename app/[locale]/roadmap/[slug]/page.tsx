@@ -28,6 +28,30 @@ import { generateRoadmapMetadata } from '@/lib/seo/page-metadata';
 import { htmlToDescription } from '@/lib/seo/html-description';
 import { withMessages } from '@/lib/page-messages';
 import { textDirection } from '@/lib/text-direction';
+import { ACADEMY_SITE_URL } from '@/lib/sister-sites';
+
+function syllabusCopy(slug: string, locale: string) {
+    if (slug !== 'programa') return null;
+    if (locale === 'ro')
+        return {
+            title: 'Programa ONIA pentru etapa județeană și cea națională',
+            description:
+                'Ce se cere la Olimpiada Națională de Inteligență Artificială în clasele IX–XII, de la Python și pandas la evaluarea modelelor. Include și temele pentru baraj.',
+            academy: 'ro/parcursuri/onia',
+            lessons: 'Lecții și simulări ONIA pe Academia AI',
+            problems: 'Subiecte ONIA pe etape și clase',
+        };
+    if (locale === 'en')
+        return {
+            title: 'Romanian AI Olympiad (ONIA) syllabus for grades 9–12',
+            description:
+                'Read the syllabus in Romanian for the county round, nationals and team selection. Practice Python, pandas and model evaluation with exercises in English.',
+            academy: 'en/tracks/onia',
+            lessons: 'ONIA lessons and mock rounds on Academia AI',
+            problems: 'ONIA past problems by round and grade',
+        };
+    return null;
+}
 
 export async function generateMetadata({
     params,
@@ -48,14 +72,22 @@ export async function generateMetadata({
     }
 
     const tRoadmap = await getTranslations('roadmap');
-    const title = page.title;
+    const syllabus = syllabusCopy(page.slug, locale);
+    const title = syllabus?.title ?? page.title;
     // Describe the lesson itself so it can be found by what it teaches.
-    const description = htmlToDescription(page.html) || tRoadmap('lessonDescription');
+    const summary = htmlToDescription(page.html);
+    // Many library entries only contain a PDF link. Name the lesson in its snippet
+    // instead of repeating the same download prompt across the entire series.
+    const description =
+        syllabus?.description ??
+        (!summary || (summary.length < 90 && /\bPDF\b/i.test(summary))
+            ? htmlToDescription(`${title}. ${tRoadmap('lessonDescription')}`)
+            : summary);
 
     const ogImage = generateGenericOgImageUrl(title, description, { kind: 'roadmap' });
 
     const config: MetadataConfig = {
-        title: `${title} - MLCompete`,
+        title: syllabus ? title : `${title} - MLCompete`,
         description,
         keywords: [
             title,
@@ -135,10 +167,12 @@ async function RoadmapPage({ params }: { params: Promise<{ slug: string }> }) {
         );
     }
 
+    const syllabus = syllabusCopy(page.slug, locale);
     // Generate Article schema for SEO (server-side)
     const articleSchema = generateArticleSchema(
         {
-            title: page.title,
+            title: syllabus?.title ?? page.title,
+            description: syllabus?.description,
             slug: page.slug,
             html: page.html,
         },
@@ -159,9 +193,24 @@ async function RoadmapPage({ params }: { params: Promise<{ slug: string }> }) {
             <PlatformPageHeader
                 eyebrow={t('path.library.title')}
                 icon={BookOpen}
-                title={page.title}
-                titleDir={textDirection(page.title, getServerLocaleDirection(locale))}
-                description={t('roadmap.description')}
+                title={syllabus?.title ?? page.title}
+                titleDir={textDirection(
+                    syllabus?.title ?? page.title,
+                    getServerLocaleDirection(locale),
+                )}
+                description={
+                    syllabus ? (
+                        <>
+                            {syllabus.description}
+                            <span className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-[var(--platform-violet)] underline underline-offset-4">
+                                <a href={ACADEMY_SITE_URL + syllabus.academy}>{syllabus.lessons}</a>
+                                <Link href="/olympiads/onia">{syllabus.problems}</Link>
+                            </span>
+                        </>
+                    ) : (
+                        t('roadmap.description')
+                    )
+                }
             />
             <RoadmapDetails page={page} tree={tree} showTitle={false} />
         </PlatformPageShell>

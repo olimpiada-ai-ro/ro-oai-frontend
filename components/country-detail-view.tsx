@@ -28,10 +28,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/i18n/routing';
 import { getCountryOverview } from '@/lib/api';
 import { getCountryDisplayName } from '@/lib/country-display';
-import type { CountryOverview } from '@/lib/types';
+import type { CountrySummary, CountySummary } from '@/lib/country-display';
 
 interface CountryDetailViewProps {
     countryCode: string;
+    initialOverview?: CountrySummary;
+    initialCounties?: CountySummary[];
 }
 
 type LoadState = 'loading' | 'ready' | 'not-found' | 'error';
@@ -40,11 +42,15 @@ function isNotFoundError(error: unknown) {
     return error instanceof Error && /not found/i.test(error.message);
 }
 
-export function CountryDetailView({ countryCode }: CountryDetailViewProps) {
+export function CountryDetailView({
+    countryCode,
+    initialOverview,
+    initialCounties,
+}: CountryDetailViewProps) {
     const t = useTranslations();
     const locale = useLocale();
-    const [overview, setOverview] = useState<CountryOverview | null>(null);
-    const [loadState, setLoadState] = useState<LoadState>('loading');
+    const [overview, setOverview] = useState<CountrySummary | null>(initialOverview ?? null);
+    const [loadState, setLoadState] = useState<LoadState>(initialOverview ? 'ready' : 'loading');
     const [loadError, setLoadError] = useState<string | null>(null);
     const normalizedCountryCode = countryCode.trim().toUpperCase();
     const numberFormatter = useMemo(() => new Intl.NumberFormat(locale), [locale]);
@@ -73,8 +79,8 @@ export function CountryDetailView({ countryCode }: CountryDetailViewProps) {
     }, [normalizedCountryCode, t]);
 
     useEffect(() => {
-        void loadCountry();
-    }, [loadCountry]);
+        if (!initialOverview) void loadCountry();
+    }, [initialOverview, loadCountry]);
 
     if (loadState === 'loading') {
         return <CountryDetailLoading loadingLabel={t('common.loading')} />;
@@ -232,7 +238,7 @@ export function CountryDetailView({ countryCode }: CountryDetailViewProps) {
                             </Button>
                         }
                     />
-                    <CountyListView countryCode={country.code} />
+                    <CountyListView countryCode={country.code} initialCounties={initialCounties} />
                 </section>
             ) : (
                 <section className="mt-12" aria-labelledby="country-institution-directory">

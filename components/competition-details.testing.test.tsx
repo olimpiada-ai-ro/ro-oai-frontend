@@ -7,10 +7,14 @@ import type { Problem } from '@/lib/types';
 import en from '@/locales/en.json';
 import ro from '@/locales/ro.json';
 
-const mocks = vi.hoisted(() => ({ trackCompetition: vi.fn(), useOnboardingStatus: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+    locale: 'ro',
+    trackCompetition: vi.fn(),
+    useOnboardingStatus: vi.fn(),
+}));
 vi.mock('@/i18n/routing', () => ({ Link: 'a' }));
 vi.mock('next/navigation', () => ({
-    usePathname: () => '/ro/competitions/37',
+    usePathname: () => `/${mocks.locale}/competitions/37`,
     useSearchParams: () => new URLSearchParams('tab=problems'),
     useRouter: () => ({ replace: vi.fn() }),
 }));
@@ -36,6 +40,7 @@ describe('admin competition tests', () => {
     ])(
         'opens problems in a $phase round without participation',
         async ({ start, end, joined, locale }) => {
+            mocks.locale = locale;
             const messages = locale === 'ro' ? ro : en;
             const now = Date.now();
             const problem = {
@@ -80,6 +85,9 @@ describe('admin competition tests', () => {
             );
             const link = await screen.findByRole('link', { name: /Robots/ });
             expect(link.getAttribute('href')).toBe('/problems/203');
+            const series = screen.queryByRole('link', { name: /ONIA Winter-Warmup 2026/ });
+            if (locale === 'de') expect(series).toBeNull();
+            else expect(series?.getAttribute('href')).toBe('/winter-warmup');
             expect(screen.getByText(locale === 'ro' ? 'Test ADMIN' : 'Admin test')).toBeTruthy();
             expect(
                 screen.getByText(

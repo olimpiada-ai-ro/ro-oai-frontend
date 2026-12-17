@@ -19,6 +19,7 @@ import {
     parseProblemStatusFilter,
 } from '@/lib/problem-catalog';
 import { parseSkillTags, skillTagSlug, type SkillTag } from '@/lib/skill-tags';
+import { PracticeLinks } from '@/components/practice-links';
 import { ProblemStarterRow } from '@/components/problem-starter-row';
 import { ProblemSetsRow } from '@/components/problem-sets-row';
 import { fetchProblemSets, type ProblemSetSummary } from '@/lib/problem-sets';
@@ -58,9 +59,9 @@ type CategoryResponse = {
     problemCount: number;
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-    const locale = await getServerLocale();
-    return generateProblemsListMetadata(locale);
+export async function generateMetadata({ searchParams }: PageProps = {}): Promise<Metadata> {
+    const [locale, query] = await Promise.all([getServerLocale(), searchParams]);
+    return generateProblemsListMetadata(locale, query);
 }
 
 /**
@@ -455,6 +456,7 @@ async function ProblemsPage({ searchParams }: PageProps) {
                     </Link>
                 }
             />
+            {showStarterRow && <PracticeLinks locale={locale} />}
             <ProblemStarterRow problems={starterProblems} locale={locale} />
             <ProblemSetsRow sets={problemSets} locale={locale} signedIn={isAuthenticated} />
             <ProblemsPageClient

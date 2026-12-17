@@ -40,6 +40,29 @@ describe('CountyListView', () => {
         ]);
     });
 
+    it('renders direct county links from the public directory without a second fetch', () => {
+        render(
+            <NextIntlClientProvider locale="ro" messages={messages}>
+                <CountyListView
+                    countryCode="RO"
+                    initialCounties={[
+                        {
+                            id: 14,
+                            code: 'CJ',
+                            name: 'Cluj',
+                            statistics: { totalUsers: 9, totalInstitutions: 3 },
+                        },
+                    ]}
+                />
+            </NextIntlClientProvider>,
+        );
+        expect(screen.getByRole('link', { name: /Cluj/ })).toHaveAttribute(
+            'href',
+            '/countries/RO/counties/14',
+        );
+        expect(getCountiesMock).not.toHaveBeenCalled();
+    });
+
     it('finds a county typed in plain letters, and sorts what it found', async () => {
         const user = userEvent.setup();
         render(

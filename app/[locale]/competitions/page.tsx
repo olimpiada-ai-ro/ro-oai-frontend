@@ -38,19 +38,9 @@ type PageResponse<T> = {
 /**
  * Generate metadata for competitions list page with localized content
  */
-export async function generateMetadata(): Promise<Metadata> {
-    const locale = await getServerLocale();
-    const metadata = await generateCompetitionsListMetadata(locale);
-
-    return {
-        title: metadata.title,
-        description: metadata.description,
-        keywords: metadata.keywords,
-        openGraph: metadata.openGraph,
-        twitter: metadata.twitter,
-        alternates: metadata.alternates,
-        robots: metadata.robots,
-    };
+export async function generateMetadata({ searchParams }: PageProps = {}): Promise<Metadata> {
+    const [locale, query] = await Promise.all([getServerLocale(), searchParams]);
+    return generateCompetitionsListMetadata(locale, query);
 }
 
 async function CompetitionsPage({ searchParams }: PageProps) {
@@ -142,24 +132,57 @@ async function CompetitionsPage({ searchParams }: PageProps) {
                     sectionId="competitions-list"
                     beforeList={
                         currentPage === 0 ? (
-                            <LiveCompetitionsBand
-                                variant="page"
-                                competitions={liveCompetitions}
-                                serverNow={serverNow}
-                                limit={liveCompetitions.length}
-                                labels={{
-                                    title: tAll('competitions.live.title'),
-                                    subtitle: tAll('competitions.live.subtitle'),
-                                    badge: tAll('competitionMode.badge'),
-                                    ends: tAll('competitions.dates.ends'),
-                                    join: testAccess
-                                        ? t('view')
-                                        : tAll('competitions.details.join'),
-                                    continue: tAll('common.continue'),
-                                    joined: tAll('competitions.status.joined'),
-                                    viewAll: tAll('competitions.home.viewAll'),
-                                }}
-                            />
+                            <>
+                                <LiveCompetitionsBand
+                                    variant="page"
+                                    competitions={liveCompetitions}
+                                    serverNow={serverNow}
+                                    limit={liveCompetitions.length}
+                                    labels={{
+                                        title: tAll('competitions.live.title'),
+                                        subtitle: tAll('competitions.live.subtitle'),
+                                        badge: tAll('competitionMode.badge'),
+                                        ends: tAll('competitions.dates.ends'),
+                                        join: testAccess
+                                            ? t('view')
+                                            : tAll('competitions.details.join'),
+                                        continue: tAll('common.continue'),
+                                        joined: tAll('competitions.status.joined'),
+                                        viewAll: tAll('competitions.home.viewAll'),
+                                    }}
+                                />
+                                {(locale === 'ro' || locale === 'en') && (
+                                    <nav
+                                        aria-label={locale === 'ro' ? 'Antrenament' : 'Practice'}
+                                        className="my-5 flex flex-wrap gap-x-6 border-y border-[var(--platform-line)] py-2 text-sm font-bold text-[var(--platform-violet)]"
+                                    >
+                                        <Link
+                                            className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                                            href="/practice/machine-learning"
+                                        >
+                                            {locale === 'ro'
+                                                ? 'Prima problemă de machine learning'
+                                                : 'Your first machine learning problem'}
+                                        </Link>
+                                        <Link
+                                            className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                                            href="/olympiads/onia"
+                                        >
+                                            {locale === 'ro'
+                                                ? 'Subiecte ONIA pe clase'
+                                                : 'ONIA past problems by grade'}
+                                        </Link>
+                                        <Link
+                                            className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                                            href="/olympiads/ioai"
+                                        >
+                                            {locale === 'ro'
+                                                ? 'Antrenament IOAI'
+                                                : 'IOAI practice problems'}
+                                        </Link>
+                                    </nav>
+                                )}
+                            </>
                         ) : null
                     }
                     hasLiveCompetitions={liveCompetitions.length > 0}

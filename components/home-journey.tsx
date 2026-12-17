@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
+import { ACADEMY_SITE_URL, ACADEMY_TRACKS } from '@/lib/sister-sites';
 import type { Locale } from '@/lib/types';
 
 type JourneyStep = {
@@ -18,6 +19,7 @@ export function HomeJourney({
     locale: Locale;
     steps: JourneyStep[];
 }) {
+    const tracks = locale === 'ro' || locale === 'en' ? ACADEMY_TRACKS[locale] : null;
     const indexFormatter = new Intl.NumberFormat(locale, {
         minimumIntegerDigits: 2,
         useGrouping: false,
@@ -57,6 +59,24 @@ export function HomeJourney({
                     </li>
                 ))}
             </ol>
+            {tracks && (
+                <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-7 border-t border-[color:var(--home-line)] px-5 py-3 text-sm sm:px-8 xl:px-10">
+                    <span className="font-semibold text-[var(--home-ink)]">Academia AI</span>
+                    {tracks.map(({ path, label }) => (
+                        <a
+                            key={path}
+                            href={ACADEMY_SITE_URL + path}
+                            className="inline-flex min-h-11 items-center gap-1 font-medium text-[var(--home-violet)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        >
+                            {label}
+                            <ArrowUpRight
+                                aria-hidden="true"
+                                className="size-4 shrink-0 rtl:-rotate-90"
+                            />
+                        </a>
+                    ))}
+                </div>
+            )}
         </nav>
     );
 }
