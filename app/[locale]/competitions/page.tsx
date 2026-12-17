@@ -2,8 +2,13 @@ import type { Metadata } from 'next';
 import { AlertTriangle, ArrowRight, Trophy } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
-import { fetchApi } from '@/lib/api';
-import type { CompetitionUserListResponse } from '@/lib/types';
+import {
+    checkArchivePage,
+    isMissingArchivePage,
+    loadArchivePage,
+    type CatalogQuery,
+} from '@/lib/archive-page';
+import type { CompetitionUserListResponse, Page } from '@/lib/types';
 import { CompetitionsSection } from '@/components/competitions-section';
 import { CompetitionModeNotice } from '@/components/competition-mode-notice';
 import { AdminTestNotice } from '@/components/admin-test-notice';
@@ -22,37 +27,10 @@ import { withMessages } from '@/lib/page-messages';
 import { WithoutEntranceAnimations } from '@/components/without-entrance-animations';
 
 type PageProps = {
-    searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+    searchParams?: Promise<CatalogQuery>;
 };
 
-type PageResponse<T> = {
-    content: T[];
-    page: {
-        size: number;
-        number: number;
-        totalElements: number;
-        totalPages: number;
-    };
-};
-
-/**
- * Generate metadata for competitions list page with localized content
- */
-export async function generateMetadata({ searchParams }: PageProps = {}): Promise<Metadata> {
-    const [locale, query] = await Promise.all([getServerLocale(), searchParams]);
-    return generateCompetitionsListMetadata(locale, query);
-}
-
-async function CompetitionsPage({ searchParams }: PageProps) {
-    const [t, tHosting, tAll, locale, { testAccess }] = await Promise.all([
-        getTranslations('competitions.list'),
-        getTranslations('competitionHosting.publicCta'),
-        getTranslations(),
-        getServerLocale(),
-        getCurrentCompetitionState(),
-    ]);
-    const resolvedSearchParams = await searchParams;
-
+function competitionRequest(resolvedSearchParams: CatalogQuery | undefined) {
     const requestedPage = Number(
         Array.isArray(resolvedSearchParams?.page)
             ? resolvedSearchParams.page[0]
@@ -73,18 +51,39 @@ async function CompetitionsPage({ searchParams }: PageProps) {
     const url = new URL(`${process.env.NEXT_PUBLIC_API_BASE_URL}/competitions`);
     url.searchParams.set('page', String(page));
     url.searchParams.set('size', String(size));
+    return { url: url.toString(), size };
+}
+
+/**
+ * Generate metadata for competitions list page with localized content
+ */
+export async function generateMetadata({ searchParams }: PageProps = {}): Promise<Metadata> {
+    const [locale, query] = await Promise.all([getServerLocale(), searchParams]);
+    if (await isMissingArchivePage(query, () => competitionRequest(query).url)) {
+        return { robots: { index: false } };
+    }
+    return generateCompetitionsListMetadata(locale, query);
+}
+
+async function CompetitionsPage({ searchParams }: PageProps) {
+    const [t, tHosting, tAll, locale, { testAccess }] = await Promise.all([
+        getTranslations('competitions.list'),
+        getTranslations('competitionHosting.publicCta'),
+        getTranslations(),
+        getServerLocale(),
+        getCurrentCompetitionState(),
+    ]);
+    const resolvedSearchParams = await searchParams;
+
+    const { url, size } = competitionRequest(resolvedSearchParams);
 
     // The competitions that run now lead the page as cards, whatever page of the archive
     // they fall on. The layout already asked for them, so this adds no request.
     const runningPromise = getRunningCompetitions();
 
-    let json: PageResponse<CompetitionUserListResponse>;
+    let json: Page<CompetitionUserListResponse>;
     try {
-        const res = await fetchApi(url.toString());
-        if (!res.ok) {
-            throw new Error(`Competition list request failed with status ${res.status}`);
-        }
-        json = (await res.json()) as PageResponse<CompetitionUserListResponse>;
+        json = (await loadArchivePage<CompetitionUserListResponse>(url)).data;
     } catch (error) {
         console.error('[Competitions] Failed to load competition list:', error);
         return (
@@ -103,6 +102,7 @@ async function CompetitionsPage({ searchParams }: PageProps) {
     }
 
     const totalPages = json.page.totalPages;
+    checkArchivePage(resolvedSearchParams, totalPages);
     const currentPage = json.page.number;
     const serverNow = new Date().toISOString();
     const liveCompetitions = (await runningPromise).competitions.map((competition) =>

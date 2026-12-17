@@ -1,6 +1,7 @@
 import { cleanup, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import messages from '@/locales/ar.json';
 import { renderOnArabicPage, setApart } from '@/components/__fixtures__/arabic-page';
 
 vi.mock(
@@ -52,6 +53,13 @@ import PathPage from './page';
 
 describe('the page of the ONIA path on the Arabic site', () => {
     afterEach(cleanup);
+
+    it('links to the theory library in the current language', async () => {
+        renderOnArabicPage(await PathPage());
+        expect(
+            screen.getByRole('link', { name: messages.navigation.theory }).getAttribute('href'),
+        ).toBe('/theory');
+    });
 
     it('sets the English names of the modules apart in its Arabic sentences', async () => {
         renderOnArabicPage(await PathPage());

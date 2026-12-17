@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
     AlertTriangle,
@@ -31,16 +31,24 @@ import type { County, InstitutionRanking, InstitutionType } from '@/lib/types';
 
 type LoadState = 'loading' | 'ready' | 'error';
 
-export function InstitutionRankingsView() {
+export function InstitutionRankingsView({
+    initialRankings,
+}: {
+    initialRankings?: InstitutionRanking[];
+}) {
     const t = useTranslations();
     const locale = useLocale();
-    const [rankings, setRankings] = useState<InstitutionRanking[]>([]);
+    const [clientRankings, setRankings] = useState<InstitutionRanking[]>([]);
     const [counties, setCounties] = useState<County[]>([]);
-    const [loadState, setLoadState] = useState<LoadState>('loading');
+    const [clientState, setLoadState] = useState<LoadState>('loading');
     const [loadError, setLoadError] = useState<string | null>(null);
     const [selectedType, setSelectedType] = useState<InstitutionType | 'ALL'>('ALL');
     const [selectedCounty, setSelectedCounty] = useState<number | 'ALL'>('ALL');
 
+    const serverRows =
+        selectedType === 'ALL' && selectedCounty === 'ALL' ? initialRankings : undefined;
+    const rankings = serverRows ?? clientRankings;
+    const loadState = serverRows ? 'ready' : clientState;
     const numberFormatter = useMemo(() => new Intl.NumberFormat(locale), [locale]);
 
     const loadCounties = useCallback(async () => {
@@ -51,7 +59,12 @@ export function InstitutionRankingsView() {
         }
     }, []);
 
+    const requestId = useRef(0);
     const loadRankings = useCallback(async () => {
+        // Clearing the filters restores the original board. Ignore delayed responses
+        // from earlier selections so they cannot overwrite the current rows.
+        const request = ++requestId.current;
+        if (serverRows) return;
         setLoadState('loading');
         setLoadError(null);
 
@@ -60,15 +73,18 @@ export function InstitutionRankingsView() {
         if (selectedCounty !== 'ALL') filters.countyId = selectedCounty;
 
         try {
-            setRankings(await getInstitutionRankings(filters, 100));
+            const rows = await getInstitutionRankings(filters, 0);
+            if (request !== requestId.current) return;
+            setRankings(rows);
             setLoadState('ready');
         } catch (error) {
+            if (request !== requestId.current) return;
             console.error('Failed to load institution rankings:', error);
             setRankings([]);
             setLoadError(error instanceof Error ? error.message : t('rankings.loadError'));
             setLoadState('error');
         }
-    }, [selectedCounty, selectedType, t]);
+    }, [serverRows, selectedCounty, selectedType, t]);
 
     useEffect(() => {
         void loadCounties();

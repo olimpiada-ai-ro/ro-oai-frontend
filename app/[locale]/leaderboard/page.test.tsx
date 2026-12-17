@@ -156,6 +156,19 @@ describe('the leaderboard page', () => {
         expect(screen.queryByTestId('item-list')).not.toBeInTheDocument();
     });
 
+    it('links directly to the rankings and community pages without opening a menu', async () => {
+        await renderPage();
+        for (const [name, href] of [
+            [roMessages.rankings.institutionTitle, '/rankings/institutions'],
+            [roMessages.rankings.countyTitle, '/rankings/counties'],
+            [roMessages.navigation.institutions, '/institutions'],
+            [roMessages.countries.title, '/countries'],
+            [roMessages.navigation.achievements, '/achievements'],
+        ]) {
+            expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+        }
+    });
+
     it('links to what sets the rating and the level apart', async () => {
         await renderPage();
         expect(

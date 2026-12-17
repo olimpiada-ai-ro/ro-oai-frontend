@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
+import { guidePath, isPracticeLocale, PRACTICE_GUIDES } from '@/lib/practice-guides';
 import { ACADEMY_SITE_URL, ACADEMY_TRACKS } from '@/lib/sister-sites';
 import type { Locale } from '@/lib/types';
 
@@ -19,7 +20,23 @@ export function HomeJourney({
     locale: Locale;
     steps: JourneyStep[];
 }) {
-    const tracks = locale === 'ro' || locale === 'en' ? ACADEMY_TRACKS[locale] : null;
+    const tracks = isPracticeLocale(locale) ? ACADEMY_TRACKS[locale] : null;
+    const practice = isPracticeLocale(locale)
+        ? [
+              ...PRACTICE_GUIDES.map((guide) => ({
+                  href: guidePath(guide.topic),
+                  label: guide.label[locale],
+              })),
+              {
+                  href: '/olympiads/onia',
+                  label: locale === 'ro' ? 'Subiecte ONIA' : 'ONIA past problems',
+              },
+              {
+                  href: '/olympiads/ioai',
+                  label: locale === 'ro' ? 'Probleme IOAI' : 'IOAI past problems',
+              },
+          ]
+        : null;
     const indexFormatter = new Intl.NumberFormat(locale, {
         minimumIntegerDigits: 2,
         useGrouping: false,
@@ -59,6 +76,23 @@ export function HomeJourney({
                     </li>
                 ))}
             </ol>
+            {practice && (
+                <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-6 border-t border-[color:var(--home-line)] px-5 py-3 text-sm sm:px-8 xl:px-10">
+                    <span className="font-semibold text-[var(--home-ink)]">
+                        {locale === 'ro' ? 'Exerciții în Python' : 'Python practice'}
+                    </span>
+                    {practice.map(({ href, label }) => (
+                        <Link
+                            key={href}
+                            href={href}
+                            prefetch={false}
+                            className="inline-flex min-h-11 items-center font-medium text-[var(--home-violet)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        >
+                            {label}
+                        </Link>
+                    ))}
+                </div>
+            )}
             {tracks && (
                 <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-7 border-t border-[color:var(--home-line)] px-5 py-3 text-sm sm:px-8 xl:px-10">
                     <span className="font-semibold text-[var(--home-ink)]">Academia AI</span>
