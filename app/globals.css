@@ -3136,8 +3136,24 @@ html[data-interface-theme='plain']
     :is(.platform-page-shell, .platform-overlay-surface, .home-page-shell) {
     --platform-on-accent: hsl(var(--accent-foreground));
     --home-on-accent: hsl(var(--accent-foreground));
-    /* Homepage badges sit on the blue primary band, so blue "coral" would vanish. */
-    --home-coral: hsl(var(--accent));
+    /* Orange in place of the coral, where blue would vanish on the blue bands. As a fill it
+       carries the dark accent ink, also darkened under the pointer; the focus marks take the
+       darker orange, which holds 3:1 on the papers. */
+    --platform-coral: hsl(26 95% 52%);
+    --platform-coral-strong: hsl(20 90% 32%);
+    --platform-focus: var(--platform-coral-strong);
+    --home-coral: hsl(24 95% 45%);
+}
+
+html.dark[data-interface-theme='plain']
+    :is(.platform-page-shell, .platform-overlay-surface, .home-page-shell) {
+    --platform-coral: hsl(28 95% 60%);
+    --platform-coral-strong: var(--platform-coral);
+    --home-coral: var(--platform-coral);
+    /* The light primary of dark mode has 3.4:1 on the light ink bands; this blue has more. */
+    --home-on-ink-accent: hsl(203 62% 32%);
+    /* The code colours have under 4.5:1 on the lighter --secondary. */
+    --platform-paper-strong: hsl(var(--muted));
 }
 
 html[data-interface-theme='plain'] body {
@@ -3169,13 +3185,15 @@ html[data-interface-theme='plain'] .live-band {
     --live-card-shadow: none;
 }
 
-/* Contest pages are flat: borders separate surfaces, nothing floats. */
+/* Contest pages are flat: borders separate surfaces, nothing floats. The focus rings are
+   box shadows too, so they stay. */
 html[data-interface-theme='plain']
     :where(.platform-panel, .achievement-register-card, .achievement-register-card:hover),
 html[data-interface-theme='plain']
     :where(.platform-page-shell, .platform-overlay-surface, .home-page-shell)
     :where([class*='shadow-[']):not(.ui-theme-preview):not(.ui-theme-preview *) {
-    box-shadow: none !important;
+    box-shadow:
+        var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000) !important;
 }
 
 html[data-interface-theme='plain'] .site-header {
