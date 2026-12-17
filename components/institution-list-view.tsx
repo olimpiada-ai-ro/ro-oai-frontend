@@ -32,7 +32,14 @@ import {
     getMyMembershipRequests,
 } from '@/lib/api';
 import { getCountryDisplayName, getInstitutionLocationLabel } from '@/lib/country-display';
-import type { Country, County, Institution, InstitutionType, MembershipRequest } from '@/lib/types';
+import type {
+    Country,
+    County,
+    Institution,
+    InstitutionType,
+    MembershipRequest,
+    PaginatedInstitutionsResponse,
+} from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 const institutionTypes: InstitutionType[] = ['GIMNAZIU', 'LICEU', 'FACULTATE'];
@@ -79,9 +86,13 @@ type ProfilePayload = {
 
 interface InstitutionListViewProps {
     fixedCountryCode?: string;
+    initialPage?: PaginatedInstitutionsResponse;
 }
 
-export function InstitutionListView({ fixedCountryCode }: InstitutionListViewProps = {}) {
+export function InstitutionListView({
+    fixedCountryCode,
+    initialPage,
+}: InstitutionListViewProps = {}) {
     const t = useTranslations();
     const locale = useLocale();
     const { toast } = useToast();
@@ -90,19 +101,15 @@ export function InstitutionListView({ fixedCountryCode }: InstitutionListViewPro
     const router = useRouter();
     const searchParams = useSearchParams();
     const normalizedFixedCountry = fixedCountryCode ? getCountryCode(fixedCountryCode) : undefined;
-    const defaultSort: InstitutionSort = fixedCountryCode ? 'name' : 'country';
+    const defaultSort: InstitutionSort = fixedCountryCode ? 'name' : 'memberCount';
 
-    const [institutions, setInstitutions] = useState<Institution[]>([]);
     const [countries, setCountries] = useState<Country[]>([]);
     const [counties, setCounties] = useState<County[]>([]);
     const [myRequests, setMyRequests] = useState<MembershipRequest[]>([]);
     const [userInstitutionId, setUserInstitutionId] = useState<number | null>(null);
-    const [loading, setLoading] = useState(true);
     const [loadFailed, setLoadFailed] = useState(false);
     const [reloadKey, setReloadKey] = useState(0);
     const [page, setPage] = useState(() => getPage(searchParams.get('page')));
-    const [totalPages, setTotalPages] = useState(0);
-    const [totalElements, setTotalElements] = useState(0);
     const [searchQuery, setSearchQuery] = useState(() => searchParams.get('search') ?? '');
     const [debouncedSearchQuery, setDebouncedSearchQuery] = useState(searchQuery);
     const [selectedType, setSelectedType] = useState<InstitutionType | 'ALL'>(() =>
@@ -121,6 +128,20 @@ export function InstitutionListView({ fixedCountryCode }: InstitutionListViewPro
     );
     const [dialogOpen, setDialogOpen] = useState(false);
     const [selectedInstitution, setSelectedInstitution] = useState<Institution | null>(null);
+    // A successful membership request or retry invalidates the server snapshot.
+    const firstPage =
+        !fixedCountryCode &&
+        page === 0 &&
+        !debouncedSearchQuery &&
+        selectedType === 'ALL' &&
+        selectedCountry === 'ALL' &&
+        selectedSort === 'memberCount' &&
+        reloadKey === 0
+            ? initialPage
+            : undefined;
+    const [directory, setDirectory] = useState(firstPage);
+    const { content: institutions = [], totalPages = 0, totalElements = 0 } = directory ?? {};
+    const [loading, setLoading] = useState(!firstPage);
     const requestIdRef = useRef(0);
     const updateUrl = useCallback(
         ({
@@ -276,6 +297,18 @@ export function InstitutionListView({ fixedCountryCode }: InstitutionListViewPro
         let active = true;
         const requestId = ++requestIdRef.current;
 
+        // A partial public page omits schools with no members. Fetch the complete
+        // directory in the browser in that case, so those schools remain joinable.
+        if (
+            firstPage &&
+            firstPage.content.length === Math.min(firstPage.size, firstPage.totalElements)
+        ) {
+            setDirectory(firstPage);
+            setLoadFailed(false);
+            setLoading(false);
+            return;
+        }
+
         async function loadInstitutions() {
             setLoading(true);
             setLoadFailed(false);
@@ -302,17 +335,13 @@ export function InstitutionListView({ fixedCountryCode }: InstitutionListViewPro
                 const data = await getInstitutions(filters, page, 12);
                 if (!active || requestId !== requestIdRef.current) return;
 
-                setInstitutions(data.content ?? []);
-                setTotalPages(data.totalPages ?? 0);
-                setTotalElements(data.totalElements ?? 0);
+                setDirectory(data);
             } catch (error) {
                 if (!active || requestId !== requestIdRef.current) return;
 
                 console.error('Failed to load institutions:', error);
                 setLoadFailed(true);
-                setInstitutions([]);
-                setTotalPages(0);
-                setTotalElements(0);
+                setDirectory(undefined);
                 toast({
                     title: t('institutions.error'),
                     description: t('institutions.loadError'),
@@ -330,6 +359,7 @@ export function InstitutionListView({ fixedCountryCode }: InstitutionListViewPro
         };
     }, [
         debouncedSearchQuery,
+        firstPage,
         page,
         reloadKey,
         selectedCountry,

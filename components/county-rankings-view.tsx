@@ -21,12 +21,14 @@ import type { CountyRanking } from '@/lib/types';
 
 type LoadState = 'loading' | 'ready' | 'error';
 
-export function CountyRankingsView() {
+export function CountyRankingsView({ initialRankings }: { initialRankings?: CountyRanking[] }) {
     const t = useTranslations();
     const locale = useLocale();
-    const [rankings, setRankings] = useState<CountyRanking[]>([]);
-    const [loadState, setLoadState] = useState<LoadState>('loading');
+    const [clientRankings, setRankings] = useState<CountyRanking[]>([]);
+    const [clientState, setLoadState] = useState<LoadState>('loading');
 
+    const rankings = initialRankings ?? clientRankings;
+    const loadState = initialRankings ? 'ready' : clientState;
     const numberFormatter = useMemo(() => new Intl.NumberFormat(locale), [locale]);
     const decimalFormatter = useMemo(
         () => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }),
@@ -37,7 +39,7 @@ export function CountyRankingsView() {
         setLoadState('loading');
 
         try {
-            setRankings(await getCountyRankings(50));
+            setRankings(await getCountyRankings(0));
             setLoadState('ready');
         } catch (error) {
             console.error('Failed to load county rankings:', error);
@@ -47,8 +49,8 @@ export function CountyRankingsView() {
     }, []);
 
     useEffect(() => {
-        void loadRankings();
-    }, [loadRankings]);
+        if (!initialRankings) void loadRankings();
+    }, [initialRankings, loadRankings]);
 
     return (
         <section

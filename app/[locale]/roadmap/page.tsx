@@ -1,6 +1,6 @@
 import { getServerSession } from 'next-auth/next';
 import { getTranslations } from 'next-intl/server';
-import { AlertTriangle, LogIn, RotateCcw, Route } from 'lucide-react';
+import { AlertTriangle, GraduationCap, LogIn, RotateCcw, Route } from 'lucide-react';
 
 import { fetchApi } from '@/lib/api';
 import { authOptions } from '@/lib/auth';
@@ -42,10 +42,11 @@ async function fetchLibrary(): Promise<LibraryEntry[]> {
 export default async function PathPage() {
     const t = await getTranslations('path');
     const locale = await getServerLocale();
-    const [session, path, library] = await Promise.all([
+    const [session, path, library, tNavigation] = await Promise.all([
         getServerSession(authOptions),
         fetchPath(),
         fetchLibrary(),
+        getTranslations('navigation'),
     ]);
 
     const header = (
@@ -54,6 +55,15 @@ export default async function PathPage() {
             icon={Route}
             title={t('title')}
             description={t('description')}
+            aside={
+                <Link
+                    href="/theory"
+                    className="inline-flex min-h-11 items-center gap-2 border border-[var(--platform-line-strong)] px-4 py-2 text-sm font-semibold text-[var(--platform-ink)] hover:bg-[var(--platform-paper-strong)]"
+                >
+                    <GraduationCap className="size-4 shrink-0" aria-hidden="true" />
+                    {tNavigation('theory')}
+                </Link>
+            }
         />
     );
 
