@@ -24,7 +24,8 @@ describe('article index metadata', () => {
         expect(metadata.alternates?.languages).toMatchObject({
             ro: `${BASE_URL}/ro/articles?page=2`,
             en: `${BASE_URL}/en/articles?page=2`,
-            'x-default': `${BASE_URL}/ro/articles?page=2`,
+            'x-default': `${BASE_URL}/en/articles?page=2`,
+            'zh-Hans': `${BASE_URL}/zh-CN/articles?page=2`,
         });
         expect(metadata.robots).toMatchObject({ index: true, follow: true });
     });

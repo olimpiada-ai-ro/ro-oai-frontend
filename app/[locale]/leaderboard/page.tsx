@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { ArrowRight, Trophy } from 'lucide-react';
+import { ArrowRight, Building2, Globe2, MapPinned, Medal, Trophy } from 'lucide-react';
 
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
 import { StructuredData } from '@/components/structured-data';
@@ -69,11 +69,19 @@ async function LeaderboardPage({
     const board = requested === 'rating' ? await loadRatingBoard(locale) : null;
     const view: LeaderboardPageView =
         requested === 'rating' ? (board ? 'rating' : 'points') : requested;
-    const [points, t, tTracks] = await Promise.all([
+    const [points, t, tTracks, tAll] = await Promise.all([
         view === 'points' ? loadPoints(locale) : null,
         getTranslations('leaderboard'),
         getTranslations('rating.tracks'),
+        getTranslations(),
     ]);
+    const community = [
+        { href: '/rankings/institutions', label: tAll('rankings.institutionTitle'), icon: Trophy },
+        { href: '/rankings/counties', label: tAll('rankings.countyTitle'), icon: MapPinned },
+        { href: '/institutions', label: tAll('navigation.institutions'), icon: Building2 },
+        { href: '/countries', label: tAll('countries.title'), icon: Globe2 },
+        { href: '/achievements', label: tAll('navigation.achievements'), icon: Medal },
+    ];
     const itemListSchema = board
         ? generateItemListSchema(
               board.entries.slice(0, 10).map((entry) => ({
@@ -110,6 +118,19 @@ async function LeaderboardPage({
                     </Link>
                 }
             />
+
+            <nav aria-label={t('fullLeaderboard')} className="flex flex-wrap gap-x-6 gap-y-1">
+                {community.map(({ href, label, icon: Icon }) => (
+                    <Link
+                        key={href}
+                        href={href}
+                        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--platform-violet)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--platform-focus)]"
+                    >
+                        <Icon className="size-4 shrink-0" aria-hidden="true" />
+                        {label}
+                    </Link>
+                ))}
+            </nav>
 
             <LeaderboardsView initialView={view} initialBoard={board} initialPoints={points} />
         </PlatformPageShell>

@@ -93,6 +93,7 @@ import { showsSimulationCard, type SimulationState } from '@/lib/simulation';
 import { scrollActiveTabIntoView } from '@/lib/scroll-active-tab';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
 import { hasLiveFinalScores } from '@/lib/competition-utils';
+import { rounds as winterRounds } from '@/components/winter-warmup/schedule';
 import { OrganizerDataConsentSettings } from '@/components/competition-organizer-data-consent';
 import { OwnDirection } from '@/components/own-direction';
 import type { CompetitionOrganizerDataConsent } from '@/lib/competition-hosting';
@@ -1351,6 +1352,24 @@ export function CompetitionDetails({
     // Whether the round is rated and, once it counts, what it changed (task RT-06).
     const { round: ratedRound, byUser: ratingChanges } = useRoundRatingChanges(competition.id);
 
+    // Winter-Warmup has a separate bilingual landing page instead of a generated series.
+    const winterIndex = winterRounds.findIndex((round) => round.id === competition.id);
+    const series = competition.parentSeries
+        ? {
+              href: `/competition-series/${competition.parentSeries.id}`,
+              name: competition.parentSeries.name,
+              division: competition.parentSeries.mode === 'DIVISIONS',
+              position: competition.seriesPosition ?? 0,
+          }
+        : winterIndex >= 0 && (locale === 'ro' || locale === 'en')
+          ? {
+                href: '/winter-warmup',
+                name: 'ONIA Winter-Warmup 2026',
+                division: false,
+                position: winterIndex,
+            }
+          : null;
+
     // Register disqualification status from server response
     useEffect(() => {
         if (!testing && competition.disqualified === true) {
@@ -1482,9 +1501,9 @@ export function CompetitionDetails({
                     storageKey={`dismissed_countdown_${competition.id}`}
                 />
             )}
-            {competition.parentSeries ? (
+            {series ? (
                 <Link
-                    href={`/competition-series/${competition.parentSeries.id}`}
+                    href={series.href}
                     className="group mb-6 flex min-h-14 items-center gap-3 border border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] px-4 py-3 text-[var(--platform-ink)] outline-none transition-colors hover:border-[var(--platform-violet)] focus-visible:border-[var(--platform-violet)] sm:px-5"
                 >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--platform-violet)] text-[var(--platform-paper)]">
@@ -1492,16 +1511,13 @@ export function CompetitionDetails({
                     </span>
                     <span className="min-w-0 flex-1">
                         <span className="block text-xs font-bold uppercase tracking-[0.08em] text-[var(--platform-ink-muted)]">
-                            {tSeries(
-                                competition.parentSeries.mode === 'DIVISIONS'
-                                    ? 'division'
-                                    : 'round',
-                                { number: (competition.seriesPosition ?? 0) + 1 },
-                            )}
+                            {tSeries(series.division ? 'division' : 'round', {
+                                number: series.position + 1,
+                            })}
                         </span>
                         <span className="mt-0.5 block truncate text-sm font-semibold group-hover:text-[var(--platform-violet)]">
                             {tSeries('backToSeries', {
-                                name: isolated(competition.parentSeries.name, page),
+                                name: isolated(series.name, page),
                             })}
                         </span>
                     </span>

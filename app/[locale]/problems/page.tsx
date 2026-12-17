@@ -1,15 +1,15 @@
-import type {
-    CompetitionFilterOption,
-    Problem,
-    ProblemSort,
-    ProblemSource,
-    ProblemStatusFilter,
-} from '@/lib/types';
+import type { CompetitionFilterOption, Page, Problem, ProblemSource } from '@/lib/types';
 import type { Metadata } from 'next';
 import type { Category } from '@/components/problem-filter-panel';
 import type { Difficulty } from '@/hooks/use-problem-filters';
 import { ProblemsPageClient } from '@/components/problems-page-client';
 import { fetchApi } from '@/lib/api';
+import {
+    checkArchivePage,
+    isMissingArchivePage,
+    loadArchivePage,
+    type CatalogQuery,
+} from '@/lib/archive-page';
 import { localizeCategoryName } from '@/lib/category-names';
 import { parseStarterProblemIds, selectStarterProblems } from '@/lib/starter-problems';
 import {
@@ -19,6 +19,7 @@ import {
     parseProblemStatusFilter,
 } from '@/lib/problem-catalog';
 import { parseSkillTags, skillTagSlug, type SkillTag } from '@/lib/skill-tags';
+import { PracticeLinks } from '@/components/practice-links';
 import { ProblemStarterRow } from '@/components/problem-starter-row';
 import { ProblemSetsRow } from '@/components/problem-sets-row';
 import { fetchProblemSets, type ProblemSetSummary } from '@/lib/problem-sets';
@@ -36,19 +37,8 @@ import { getServerLocale } from '@/lib/i18n-server';
 import { generateProblemsListMetadata } from '@/lib/seo/page-metadata';
 import { withMessages } from '@/lib/page-messages';
 
-// Types mirroring the home page
 type PageProps = {
-    searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
-};
-
-type PageResponse<T> = {
-    content: T[];
-    page: {
-        size: number;
-        number: number;
-        totalElements: number;
-        totalPages: number;
-    };
+    searchParams?: Promise<CatalogQuery>;
 };
 
 type CategoryResponse = {
@@ -58,17 +48,18 @@ type CategoryResponse = {
     problemCount: number;
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-    const locale = await getServerLocale();
-    return generateProblemsListMetadata(locale);
+export async function generateMetadata({ searchParams }: PageProps = {}): Promise<Metadata> {
+    const [locale, query] = await Promise.all([getServerLocale(), searchParams]);
+    if (await isMissingArchivePage(query, () => buildProblemsApiUrl(parseSearchParams(query)))) {
+        return { robots: { index: false } };
+    }
+    return generateProblemsListMetadata(locale, query);
 }
 
 /**
  * Parse search params to extract filter values
  */
-function parseSearchParams(
-    searchParams: { [key: string]: string | string[] | undefined } | undefined,
-) {
+function parseSearchParams(searchParams: CatalogQuery | undefined) {
     const requestedPage = Number(
         Array.isArray(searchParams?.page) ? searchParams?.page[0] : searchParams?.page,
     );
@@ -161,20 +152,19 @@ function parseSearchParams(
 /**
  * Build API URL with filter parameters
  */
-function buildProblemsApiUrl(
-    baseUrl: string,
-    page: number,
-    size: number,
-    search: string,
-    difficulty: Difficulty[],
-    categoryIds: number[],
-    competitionIds: number[],
-    sources: ProblemSource[],
-    status: ProblemStatusFilter,
-    sort: ProblemSort | null,
-    tags: SkillTag[] = [],
-): URL {
-    const url = new URL(`${baseUrl}/problems`);
+function buildProblemsApiUrl({
+    page,
+    size,
+    search,
+    difficulty,
+    categoryIds,
+    competitionIds,
+    sources,
+    status,
+    sort,
+    tags,
+}: ReturnType<typeof parseSearchParams>): string {
+    const url = new URL(`${process.env.NEXT_PUBLIC_API_BASE_URL}/problems`);
     url.searchParams.set('page', String(page));
     url.searchParams.set('size', String(size));
 
@@ -210,7 +200,7 @@ function buildProblemsApiUrl(
         url.searchParams.set('sort', sort);
     }
 
-    return url;
+    return url.toString();
 }
 
 /**
@@ -230,6 +220,7 @@ async function ProblemsPage({ searchParams }: PageProps) {
     const tCategoryNames = await getTranslations('problems.categoryNames');
     const locale = await getServerLocale();
     const resolvedSearchParams = await searchParams;
+    const filters = parseSearchParams(resolvedSearchParams);
     const {
         page,
         size,
@@ -241,26 +232,11 @@ async function ProblemsPage({ searchParams }: PageProps) {
         status,
         sort,
         tags,
-    } = parseSearchParams(resolvedSearchParams);
+    } = filters;
 
     // Check if user is authenticated using next-auth
     const session = await getServerSession(authOptions);
     const isAuthenticated = !!session;
-
-    // Fetch problems with filters
-    const problemsUrl = buildProblemsApiUrl(
-        process.env.NEXT_PUBLIC_API_BASE_URL!,
-        page,
-        size,
-        search,
-        difficulty,
-        categoryIds,
-        competitionIds,
-        sources,
-        status,
-        sort,
-        tags,
-    );
 
     // Fetch categories
     const categoriesUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/categories`;
@@ -282,16 +258,7 @@ async function ProblemsPage({ searchParams }: PageProps) {
         tags.length === 0 &&
         !status;
     const starterUrl = buildProblemsApiUrl(
-        process.env.NEXT_PUBLIC_API_BASE_URL!,
-        0,
-        50,
-        '',
-        ['Easy'],
-        [],
-        [],
-        [],
-        null,
-        'newest',
+        parseSearchParams({ size: '50', difficulty: 'Easy', sort: 'newest' }),
     );
 
     const renderErrorPage = () => (
@@ -321,11 +288,11 @@ async function ProblemsPage({ searchParams }: PageProps) {
 
     // The problem list is task-critical. Optional filter metadata degrades independently.
     const responses = await Promise.allSettled([
-        fetchApi(problemsUrl.toString()),
+        loadArchivePage<Problem>(buildProblemsApiUrl(filters)),
         fetchApi(categoriesUrl),
         fetchApi(filterCountsUrl),
         fetchApi(competitionsUrl),
-        showStarterRow ? fetchApi(starterUrl.toString()) : Promise.resolve(null),
+        showStarterRow ? fetchApi(starterUrl) : Promise.resolve(null),
         showStarterRow ? fetchProblemSets(locale) : Promise.resolve(null),
     ]);
 
@@ -348,15 +315,16 @@ async function ProblemsPage({ searchParams }: PageProps) {
         competitionsResult.status === 'fulfilled' ? competitionsResult.value : null;
 
     // Handle errors
-    if (!problemsRes?.ok) {
+    if (!problemsRes) {
         return renderErrorPage();
     }
 
-    const problemsJson = (await problemsRes.json()) as PageResponse<Problem>;
+    const problemsJson = problemsRes.data;
     // Without a chosen order the backend picks one per student; show the one it used.
     const appliedSort = parseProblemSort(problemsRes.headers.get(PROBLEM_SORT_HEADER)) ?? sort;
     const problems = problemsJson.content;
     const totalPages = problemsJson.page.totalPages;
+    checkArchivePage(resolvedSearchParams, totalPages);
     const totalElements = problemsJson.page.totalElements;
     const currentPage = problemsJson.page.number;
 
@@ -365,7 +333,7 @@ async function ProblemsPage({ searchParams }: PageProps) {
     const starterRes = starterResult.status === 'fulfilled' ? starterResult.value : null;
     if (starterRes?.ok) {
         try {
-            const starterJson = (await starterRes.json()) as PageResponse<Problem>;
+            const starterJson = (await starterRes.json()) as Page<Problem>;
             starterProblems = selectStarterProblems(
                 starterJson.content,
                 parseStarterProblemIds(process.env.STARTER_PROBLEM_IDS),
@@ -455,6 +423,7 @@ async function ProblemsPage({ searchParams }: PageProps) {
                     </Link>
                 }
             />
+            {showStarterRow && <PracticeLinks locale={locale} />}
             <ProblemStarterRow problems={starterProblems} locale={locale} />
             <ProblemSetsRow sets={problemSets} locale={locale} signedIn={isAuthenticated} />
             <ProblemsPageClient

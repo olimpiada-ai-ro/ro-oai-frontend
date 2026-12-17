@@ -22,8 +22,8 @@
             "description": "Explore and solve machine learning challenges. Test your models against real-world datasets and improve your skills."
         },
         "competitions": {
-            "title": "Competitions - MLCompete",
-            "description": "Join machine learning competitions and test your skills against other data scientists. Win prizes and climb the leaderboard."
+            "title": "Free machine learning competitions - MLCompete",
+            "description": "Join a free machine learning competition, download a dataset and submit predictions. Practise with past ONIA rounds and IOAI problems at your own pace."
         },
         "leaderboard": {
             "title": "Leaderboard - MLCompete",
@@ -1604,7 +1604,7 @@
     "competitions": {
         "list": {
             "title": "Competitions",
-            "subtitle": "Browse active and past competitions",
+            "subtitle": "Choose a machine learning competition, download the dataset and submit your predictions. You can also replay a past round for practice.",
             "error": "Failed to load competitions.",
             "none": "No competitions available at the moment.",
             "view": "View competition"

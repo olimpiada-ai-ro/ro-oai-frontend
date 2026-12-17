@@ -84,6 +84,14 @@ describe('CountryListView', () => {
 
     afterEach(cleanup);
 
+    it('links to countries directly from server data without a second request', () => {
+        render(<CountryListView initialCountries={countryOverviews} />);
+        expect(screen.getByRole('link', { name: /Romania/i }).getAttribute('href')).toBe(
+            '/countries/RO',
+        );
+        expect(getCountryOverviewsMock).not.toHaveBeenCalled();
+    });
+
     it('sorts localized country rows and links to canonical country pages', async () => {
         render(<CountryListView />);
 

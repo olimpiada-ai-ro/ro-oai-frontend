@@ -1,10 +1,12 @@
 import { Suspense } from 'react';
 import { Building2 } from 'lucide-react';
+import { unstable_rethrow } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { InstitutionListView } from '@/components/institution-list-view';
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getInstitutions } from '@/lib/api';
 import { generateInstitutionsMetadata } from '@/lib/seo/page-metadata';
 import { getServerLocale } from '@/lib/i18n-server';
 import { withMessages } from '@/lib/page-messages';
@@ -14,10 +16,68 @@ export async function generateMetadata() {
     return generateInstitutionsMetadata(locale);
 }
 
-async function InstitutionsPage({ params }: { params: Promise<{ locale: string }> }) {
-    const { locale } = await params;
+async function loadFirstPage() {
+    try {
+        const { content, totalElements, totalPages, number, size } = await getInstitutions(
+            { sort: 'memberCount', direction: 'desc' },
+            0,
+            12,
+        );
+        // Keep moderator records and other administrative fields out of the page payload.
+        const schools = content
+            .filter((school) => school.memberCount > 0)
+            .map(
+                ({
+                    id,
+                    name,
+                    type,
+                    county,
+                    country,
+                    address,
+                    description,
+                    memberCount,
+                    createdAt,
+                }) => ({
+                    id,
+                    name,
+                    type,
+                    county,
+                    country,
+                    address,
+                    description,
+                    memberCount,
+                    createdAt,
+                }),
+            );
+        return { content: schools, totalElements, totalPages, number, size };
+    } catch (error) {
+        unstable_rethrow(error);
+        console.error('[Institutions] Could not load the public directory:', error);
+        return undefined;
+    }
+}
+
+async function InstitutionsPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ locale: string }>;
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+    const [{ locale }, query] = await Promise.all([params, searchParams]);
     setRequestLocale(locale);
-    const t = await getTranslations();
+    // Let the existing client search handle filtered URLs and subsequent pages.
+    const customView =
+        query.search ||
+        query.type ||
+        query.countryCode ||
+        query.countyId ||
+        query.sort ||
+        query.page;
+    const [t, initialPage] = await Promise.all([
+        getTranslations(),
+        customView ? undefined : loadFirstPage(),
+    ]);
 
     return (
         <PlatformPageShell>
@@ -28,7 +88,7 @@ async function InstitutionsPage({ params }: { params: Promise<{ locale: string }
                 description={t('institutions.description')}
             />
             <Suspense fallback={<InstitutionListSkeleton loadingLabel={t('common.loading')} />}>
-                <InstitutionListView />
+                <InstitutionListView initialPage={initialPage} />
             </Suspense>
         </PlatformPageShell>
     );

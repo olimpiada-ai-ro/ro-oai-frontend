@@ -206,6 +206,7 @@ type ProblemDetailsProps = {
     simulation?: RunningSimulation | null;
     submissions: Page<Submission> | null;
     submissionsLoadFailed?: boolean;
+    practiceLinks?: React.ReactNode;
     relatedArticles?: ArticleSummary[];
     relatedArticleCount?: number;
     /** Progressive hints for the student (task T-18); null hides them. */
@@ -220,6 +221,7 @@ export function ProblemDetails({
     simulation = null,
     submissions,
     submissionsLoadFailed = false,
+    practiceLinks,
     relatedArticles = [],
     relatedArticleCount = relatedArticles.length,
     hints = null,
@@ -1179,6 +1181,7 @@ export function ProblemDetails({
                                                     articles={relatedArticles}
                                                     articleCount={relatedArticleCount}
                                                 />
+                                                {practiceLinks}
                                             </div>
                                         )}
                                     </TabsContent>

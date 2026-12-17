@@ -14,14 +14,14 @@ import { getCountryOverviews } from '@/lib/api';
 import { getCountryDisplayName } from '@/lib/country-display';
 import { getCountrySearchTexts } from '@/lib/country-search';
 import { filterBySearch } from '@/lib/search-text';
-import type { CountryOverview } from '@/lib/types';
+import type { CountrySummary } from '@/lib/country-display';
 
-export function CountryListView() {
+export function CountryListView({ initialCountries }: { initialCountries?: CountrySummary[] }) {
     const t = useTranslations();
     const locale = useLocale();
-    const [countries, setCountries] = useState<CountryOverview[]>([]);
+    const [countries, setCountries] = useState<CountrySummary[]>(initialCountries ?? []);
     const [searchQuery, setSearchQuery] = useState('');
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(!initialCountries);
     const [loadFailed, setLoadFailed] = useState(false);
 
     const loadCountries = useCallback(async () => {
@@ -40,8 +40,8 @@ export function CountryListView() {
     }, []);
 
     useEffect(() => {
-        void loadCountries();
-    }, [loadCountries]);
+        if (!initialCountries) void loadCountries();
+    }, [initialCountries, loadCountries]);
 
     const filteredCountries = useMemo(() => {
         const collator = new Intl.Collator(locale, { sensitivity: 'base' });

@@ -17,6 +17,9 @@ vi.mock('next/dynamic', async () => ({
     default: (await import('next/dist/shared/lib/app-dynamic')).default,
 }));
 vi.mock('next/navigation', () => ({
+    notFound: () => {
+        throw new Error('outside the archive');
+    },
     usePathname: () => '/ro/competitions',
     useRouter: () => ({}),
     useSearchParams: () => new URLSearchParams(),
@@ -37,7 +40,11 @@ vi.mock('@/lib/live-competitions-server', () => ({
     getRunningCompetitions: async () => ({ competitions: [] }),
     toLiveCompetition: vi.fn(),
 }));
-vi.mock('@/lib/seo/page-metadata', () => ({ generateCompetitionsListMetadata: vi.fn() }));
+vi.mock('@/lib/seo/page-metadata', () => ({
+    generateCompetitionsListMetadata: (locale: string, query: { page?: string }) => ({
+        alternates: { canonical: `/${locale}/competitions?page=${query?.page}` },
+    }),
+}));
 vi.mock('@/lib/platform-fonts', () => ({
     platformSans: { className: 'font-sans', variable: '--font-platform-sans' },
     platformDisplay: { className: 'font-display', variable: '--font-platform-display' },
@@ -52,7 +59,7 @@ vi.mock('@/i18n/routing', () => ({
 // The animation code is on its way and never gets here.
 vi.mock('@/lib/motion-features', () => new Promise(() => {}));
 
-import CompetitionsPage from '@/app/[locale]/competitions/page';
+import CompetitionsPage, { generateMetadata } from '@/app/[locale]/competitions/page';
 import { MotionProvider } from '@/components/motion-provider';
 
 const round = {
@@ -84,6 +91,7 @@ function opacityOf(element: Element | null): number {
 describe('the competitions page', () => {
     beforeEach(() => {
         vi.stubEnv('NEXT_PUBLIC_API_BASE_URL', 'https://api.example.test');
+        mocks.fetchApi.mockClear();
         mocks.fetchApi.mockResolvedValue({
             ok: true,
             json: async () => ({
@@ -98,6 +106,40 @@ describe('the competitions page', () => {
         document.body.innerHTML = '';
         vi.restoreAllMocks();
         vi.unstubAllEnvs();
+    });
+
+    it('returns only noindex when the next archive page does not exist', async () => {
+        mocks.fetchApi.mockResolvedValueOnce(
+            Response.json({ content: [], page: { totalPages: 3 } }),
+        );
+        const searchParams = Promise.resolve({ page: '3', size: '9' });
+        expect(await generateMetadata({ searchParams })).toEqual({ robots: { index: false } });
+        expect(mocks.fetchApi).toHaveBeenCalledWith(
+            'https://api.example.test/competitions?page=3&size=9',
+        );
+    });
+
+    it('keeps localized metadata on the last page and when the archive is unavailable', async () => {
+        const searchParams = Promise.resolve({ page: '2', size: '9' });
+        const normal = { alternates: { canonical: '/ro/competitions?page=2' } };
+        mocks.fetchApi.mockResolvedValueOnce(
+            Response.json({ content: [], page: { totalPages: 3 } }),
+        );
+        expect(await generateMetadata({ searchParams })).toEqual(normal);
+        mocks.fetchApi.mockResolvedValueOnce({ ok: false, status: 503 });
+        expect(await generateMetadata({ searchParams })).toEqual(normal);
+    });
+
+    it('does not request the archive for filtered metadata', async () => {
+        const searchParams = Promise.resolve({ page: '3', search: 'demo' });
+        expect(await generateMetadata({ searchParams })).toHaveProperty('alternates.canonical');
+        expect(mocks.fetchApi).not.toHaveBeenCalled();
+    });
+
+    it('sends an out-of-range public page to the not-found boundary', async () => {
+        await expect(
+            Page({ searchParams: Promise.resolve({ page: '1', size: '9' }) }),
+        ).rejects.toThrow('outside the archive');
     });
 
     // Nothing the browser does later takes a hidden style out of this HTML for certain: the

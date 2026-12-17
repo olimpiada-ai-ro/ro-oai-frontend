@@ -10,6 +10,7 @@ import { generateProblemMetadata } from '@/lib/seo/page-metadata';
 import { generateQuizSchema, generateBreadcrumbSchema } from '@/lib/seo/structured-data';
 import { StructuredData } from '@/components/structured-data';
 import { BASE_URL } from '@/lib/seo/config';
+import { RelatedPractice } from '@/components/practice-links';
 import { ProblemDetails } from '@/components/problem-details';
 import {
     PlatformEmptyState,
@@ -198,6 +199,7 @@ async function ProblemPage({ params: paramsPromise }: { params: Promise<{ id: st
                 simulation={simulation}
                 submissions={submissions}
                 submissionsLoadFailed={submissionsLoadFailed}
+                practiceLinks={!simulation && <RelatedPractice locale={locale} problem={problem} />}
                 relatedArticles={relatedArticles.content}
                 relatedArticleCount={relatedArticles.page.totalElements}
                 hints={hints}

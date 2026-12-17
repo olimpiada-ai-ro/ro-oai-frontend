@@ -9,7 +9,6 @@ import {
 import { buildArticleIndexHref, getPublishedArticles } from '@/lib/articles';
 import {
     BASE_URL,
-    DEFAULT_LOCALE,
     OG_IMAGE_DIMENSIONS,
     SITE_CONFIG,
     SUPPORTED_LOCALES,
@@ -17,6 +16,7 @@ import {
     generateGenericOgImageUrl,
     getOgLocale,
 } from '@/lib/seo/config';
+import { generateHreflangTags } from '@/lib/seo/canonical';
 import type { Locale } from '@/lib/types';
 import { withMessages } from '@/lib/page-messages';
 
@@ -45,13 +45,14 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     const image = generateGenericOgImageUrl(t('metaTitle'), t('metaDescription'), {
         kind: 'articles',
     });
-    const languages = Object.fromEntries([
-        ...SUPPORTED_LOCALES.map((candidate) => [
-            candidate,
-            `${BASE_URL}/${candidate}/articles${pageQuery}`,
-        ]),
-        ['x-default', `${BASE_URL}/${DEFAULT_LOCALE}/articles${pageQuery}`],
-    ]);
+    const languages = Object.fromEntries(
+        generateHreflangTags({
+            baseUrl: BASE_URL,
+            path: '/articles',
+            supportedLocales: [...SUPPORTED_LOCALES],
+            defaultLocale: 'en',
+        }).map(({ hreflang, href }) => [hreflang, href + pageQuery]),
+    );
 
     return {
         title: t('metaTitle'),
