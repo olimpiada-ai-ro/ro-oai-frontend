@@ -47,6 +47,13 @@ const classicHome = block(`${CLASSIC} .home-page-shell`);
 const band = block('.live-band');
 const panel = block('.home-accent-panel');
 const classicPanel = block(`${CLASSIC} .home-accent-panel`);
+// Plain takes the classic rules, with its own tokens under them and its ink over them.
+const PLAIN = "html[data-interface-theme='plain']";
+const plainRoot = block(PLAIN);
+const plainDark = block(`html.dark[data-interface-theme='plain']`);
+const plainShells = ':is(.platform-page-shell, .platform-overlay-surface, .home-page-shell)';
+const plainInk = block(`${PLAIN}\n    ${plainShells}`);
+const plainDarkInk = block(`html.dark[data-interface-theme='plain']\n    ${plainShells}`);
 
 // In the order the cascade applies them. On the platform's pages dark mode keeps the
 // platform's own colours in the classic style, because `.dark .platform-page-shell` weighs
@@ -56,6 +63,19 @@ const platform = {
     dark: [root, dark, shell, darkShell],
     'classic light': [root, shell, classic],
     'classic dark': [root, dark, shell, classic, darkShell],
+    // Plain's classic rule weighs more than `.dark .platform-page-shell`.
+    'plain light': [root, plainRoot, shell, classic, plainInk],
+    'plain dark': [
+        root,
+        dark,
+        plainRoot,
+        plainDark,
+        shell,
+        darkShell,
+        classic,
+        plainInk,
+        plainDarkInk,
+    ],
 };
 type Theme = keyof typeof platform;
 const classicDarkHome = block(`html.dark[data-interface-theme='onia-v1'] .home-page-shell`);
@@ -64,16 +84,30 @@ const homePage: Record<Theme, Rules[]> = {
     dark: [root, dark, home, darkHome],
     'classic light': [root, home, classicHome],
     'classic dark': [root, dark, home, darkHome, classicHome, classicDarkHome],
+    'plain light': [root, plainRoot, home, classicHome, plainInk],
+    'plain dark': [
+        root,
+        dark,
+        plainRoot,
+        plainDark,
+        home,
+        darkHome,
+        classicHome,
+        plainInk,
+        plainDarkInk,
+    ],
 };
+/** The styles built on the classic rules. */
+const onClassic = (theme: Theme) => theme.startsWith('classic') || theme.startsWith('plain');
 const liveBand = (pages: Record<Theme, Rules[]>, theme: Theme) => [
     ...pages[theme],
     band,
-    ...(theme.startsWith('classic') ? [block(`${CLASSIC} .live-band`)] : []),
+    ...(onClassic(theme) ? [block(`${CLASSIC} .live-band`)] : []),
 ];
 const accentPanel = (theme: Theme) => [
     ...homePage[theme],
     panel,
-    ...(theme.startsWith('classic') ? [classicPanel] : []),
+    ...(onClassic(theme) ? [classicPanel] : []),
 ];
 const everyTheme = Object.keys(platform) as Theme[];
 
