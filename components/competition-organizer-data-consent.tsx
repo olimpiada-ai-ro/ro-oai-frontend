@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useId, useState } from 'react';
 import { AlertCircle, Check, Loader2, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -12,6 +13,7 @@ import {
     type CompetitionOrganizerDataConsent,
 } from '@/lib/competition-hosting';
 import { cn } from '@/lib/utils';
+import { isolated } from '@/lib/text-direction';
 
 function SharedFields() {
     const t = useTranslations('organizerDataConsent');
@@ -32,10 +34,11 @@ function SharedFields() {
 
 function ConsentExplanation({ organizerName }: { organizerName: string }) {
     const t = useTranslations('organizerDataConsent');
+    const page = useDirection();
     return (
         <>
             <p className="mt-2 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink-muted)]">
-                {t('thirdPartyExplanation', { organizer: organizerName })}
+                {t('thirdPartyExplanation', { organizer: isolated(organizerName, page) })}
             </p>
             <SharedFields />
             <p className="mt-4 max-w-[70ch] text-xs leading-5 text-[var(--platform-ink-muted)]">
@@ -64,6 +67,7 @@ export function OrganizerDataConsentChoice({
     className?: string;
 }) {
     const t = useTranslations('organizerDataConsent');
+    const page = useDirection();
     const generatedId = useId();
     const checkboxId = `${generatedId}-share-profile`;
     const descriptionId = `${generatedId}-description`;
@@ -82,7 +86,7 @@ export function OrganizerDataConsentChoice({
                         id={`${generatedId}-title`}
                         className="text-base font-bold text-[var(--platform-ink)]"
                     >
-                        {t('title', { organizer: organizerName })}
+                        {t('title', { organizer: isolated(organizerName, page) })}
                     </h2>
                     <div id={descriptionId}>
                         <ConsentExplanation organizerName={organizerName} />
@@ -106,7 +110,7 @@ export function OrganizerDataConsentChoice({
                         htmlFor={checkboxId}
                         className="cursor-pointer text-sm font-semibold leading-6 text-[var(--platform-ink)]"
                     >
-                        {t('explicitConsent', { organizer: organizerName })}
+                        {t('explicitConsent', { organizer: isolated(organizerName, page) })}
                     </Label>
                 </div>
             ) : null}
@@ -219,7 +223,7 @@ export function OrganizerDataConsentSettings({
                             disabled={saving}
                             onCheckedChange={(value) => void update(value)}
                             aria-describedby={descriptionId}
-                            className="relative h-7 w-12 rounded-none border border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] data-[state=checked]:bg-[var(--platform-violet)] data-[state=unchecked]:bg-[var(--platform-paper-strong)] [&>span]:rounded-none [&>span]:bg-[var(--platform-paper)] data-[state=checked]:[&>span]:bg-[var(--platform-citron)] rtl:data-[state=checked]:[&>span]:-translate-x-5"
+                            className="relative h-7 w-12 rounded-none border border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] data-[state=checked]:bg-[var(--platform-violet)] data-[state=unchecked]:bg-[var(--platform-paper-strong)] [&>span]:rounded-none [&>span]:bg-[var(--platform-paper)] data-[state=checked]:[&>span]:bg-[var(--platform-citron)]"
                         />
                     </span>
                 </div>

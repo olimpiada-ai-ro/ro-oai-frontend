@@ -1,22 +1,21 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useDirection } from '@radix-ui/react-direction';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Award,
     Building2,
     CalendarDays,
     CircleUserRound,
+    createLucideIcon,
+    Dumbbell,
     Flame,
-    Github,
     Globe2,
     History,
     Mail,
     MapPin,
     Pencil,
     ScanSearch,
-    Sparkles,
-    Target,
-    TrendingUp,
     Trophy,
     Zap,
 } from 'lucide-react';
@@ -31,7 +30,9 @@ import { EditorialContributionsSection } from '@/components/editorial';
 import { ProfileAuthoredArticles } from '@/components/articles/profile-authored-articles';
 import { ProfilePublishedProblems } from '@/components/profile-published-problems';
 import { ProfileAcademyCard } from '@/components/academy/profile-academy-card';
+import { ProfileTracks } from '@/components/profile-tracks';
 import { ProfileRatingCard } from '@/components/rating/profile-rating-card';
+import { RatingBadge } from '@/components/rating/rating-badge';
 import {
     PlatformEmptyState,
     PlatformPageHeader,
@@ -43,12 +44,12 @@ import { SubmissionDetailsModal } from '@/components/submission-details-modal';
 import { UserAvatar } from '@/components/user-avatar';
 import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import { Link } from '@/i18n/routing';
-import { analytics, AnalyticsEvents } from '@/lib/analytics';
 import { updateShowcase } from '@/lib/api';
-import { getInstitutionLocationLabel } from '@/lib/country-display';
+import { getCountryDisplayName, getInstitutionLocationLabel } from '@/lib/country-display';
 import { formatLongDate, formatShortDate } from '@/lib/i18n-formatting';
 import type { UserLevel } from '@/lib/level/types';
-import { TIER_CONFIG } from '@/lib/level/tier-config';
+import type { RatingProfile } from '@/lib/rating';
+import { textDirection } from '@/lib/text-direction';
 import type {
     Achievement,
     AchievementProgress,
@@ -66,6 +67,21 @@ import { limitProfileBio } from '@/lib/profile-bio';
 import type { AcademyProgressView } from '@/lib/academy-progress';
 import type { ArticleSummary } from '@/lib/articles';
 import type { ProfilePublishedProblem } from '@/lib/profile-published-problems';
+
+/**
+ * GitHub's mark as lucide drew it before version 1, which dropped brand icons (ISC licence).
+ * The same drawing keeps the profile's GitHub row as it was.
+ */
+const GithubIcon = createLucideIcon('github', [
+    [
+        'path',
+        {
+            d: 'M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4',
+            key: 'tonef',
+        },
+    ],
+    ['path', { d: 'M9 18c-4.51 2-5-2-7-2', key: '9comsn' }],
+]);
 
 type ProfileViewProps = {
     profile: UserProfile;
@@ -87,6 +103,8 @@ type ProfileViewProps = {
     userLevel?: UserLevel;
     /** The student's Academia AI progress; passed for their own profile only. */
     academyProgress?: AcademyProgressView | null;
+    /** The rating as the page loaded it; null when it could not be loaded. */
+    rating?: RatingProfile | null;
 };
 
 const rarityOrder: AchievementRarity[] = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
@@ -118,6 +136,7 @@ export function ProfileView({
     allAchievements = [],
     userLevel,
     academyProgress = null,
+    rating = null,
 }: ProfileViewProps) {
     const t = useTranslations('profile');
     const tCommon = useTranslations('common');
@@ -126,6 +145,7 @@ export function ProfileView({
     const tAchievements = useTranslations('achievements');
     const tSubmission = useTranslations('submissionDetails');
     const locale = useLocale() as Locale;
+    const page = useDirection();
     const router = useRouter();
     const [showShowcaseEditor, setShowShowcaseEditor] = useState(false);
     const [displayedShowcase, setDisplayedShowcase] = useState(achievementShowcase);
@@ -136,11 +156,6 @@ export function ProfileView({
     const achievementsSectionRef = useRef<HTMLDivElement>(null);
     const showcaseEditButtonRef = useRef<HTMLButtonElement>(null);
     const { trackProfile } = useGTMTracker();
-
-    const numberFormatter = useMemo(
-        () => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }),
-        [locale],
-    );
 
     useEffect(() => {
         setDisplayedShowcase(achievementShowcase);
@@ -164,22 +179,13 @@ export function ProfileView({
         try {
             const viewerRelationship = isOwnProfile ? 'self' : 'other';
 
+            // The account id of the profile, never the username: a username names a
+            // person, and Google Analytics may not be sent that.
             trackProfile('view', {
                 profileOwnerId: profile.userId,
                 viewerRelationship,
-                profileUsername: profile.username,
                 profileRank: profile.rank,
                 problemsSolved: profile.problemsSolved,
-            });
-
-            analytics.trackEvent({
-                name: AnalyticsEvents.PROFILE_VIEW,
-                properties: {
-                    username: profile.username,
-                    rank: profile.rank,
-                    problemsSolved: profile.problemsSolved,
-                    timestamp: new Date().toISOString(),
-                },
             });
         } catch (error) {
             console.error('[Analytics] Failed to track profile view:', error);
@@ -242,7 +248,14 @@ export function ProfileView({
                         titleClassName="mt-1 text-xs sm:text-sm"
                     />
                 }
-                description={<span className="whitespace-pre-wrap">{headerDescription}</span>}
+                description={
+                    <span
+                        dir={textDirection(headerDescription, page)}
+                        className="whitespace-pre-wrap"
+                    >
+                        {headerDescription}
+                    </span>
+                }
                 aside={
                     <div className="platform-panel flex w-full min-w-0 items-center gap-4 bg-[var(--platform-paper)] p-3 sm:w-auto sm:min-w-80 sm:p-4">
                         <UserAvatar
@@ -265,14 +278,20 @@ export function ProfileView({
                                     {fullName}
                                 </p>
                             ) : null}
-                            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--platform-ink-muted)]">
-                                <span className="inline-flex items-center gap-1.5">
-                                    <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
-                                    {t('rank')} #{profile.rank > 0 ? profile.rank : tCommon('na')}
-                                </span>
+                            <div className="mt-2 flex flex-wrap items-center gap-2">
+                                {rating?.rating != null && rating.title ? (
+                                    <Link href="#profile-rating" className="inline-flex max-w-full">
+                                        <RatingBadge
+                                            rating={rating.rating}
+                                            title={rating.title}
+                                            showTitle
+                                            size="md"
+                                        />
+                                    </Link>
+                                ) : null}
                                 {userLevel ? (
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <span className="inline-flex items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-2.5 py-1.5 text-sm font-semibold leading-none tabular-nums text-[var(--platform-ink)]">
+                                        <Dumbbell className="size-3.5" aria-hidden="true" />
                                         {tLevel('level')} {userLevel.level}
                                     </span>
                                 ) : null}
@@ -295,19 +314,14 @@ export function ProfileView({
                 }
             />
 
-            {profile.leaderboardPlaced ? (
-                <ProfileScoreStrip
-                    profile={profile}
-                    labels={{
-                        totalScore: t('totalScore'),
-                        problemsSolved: t('problemsSolved'),
-                        averageScore: t('averageScore'),
-                        globalRank: t('globalRank'),
-                    }}
-                    formatNumber={(value) => numberFormatter.format(value)}
-                    unavailableLabel={tCommon('na')}
-                />
-            ) : null}
+            <ProfileTracks
+                profile={profile}
+                rating={rating}
+                userLevel={userLevel}
+                isOwnProfile={isOwnProfile}
+            />
+
+            {rating ? <ProfileRatingCard profile={rating} /> : null}
 
             <div className="grid items-start gap-8 xl:grid-cols-[minmax(18rem,0.78fr)_minmax(0,2.2fr)] xl:gap-10">
                 <ProfileRegister
@@ -318,25 +332,6 @@ export function ProfileView({
                 />
 
                 <div className="min-w-0 space-y-8">
-                    {userLevel ? (
-                        <LevelRegister
-                            userLevel={userLevel}
-                            locale={locale}
-                            labels={{
-                                title: tLevel('levelProgress'),
-                                level: tLevel('level'),
-                                totalXp: tLevel('totalXp'),
-                                viewAchievements: tLevel('viewAchievements'),
-                                maxLevel: tLevel('maxLevel'),
-                            }}
-                        />
-                    ) : null}
-
-                    <ProfileRatingCard
-                        profileIdentifier={profile.userId}
-                        isOwnProfile={isOwnProfile}
-                    />
-
                     {isOwnProfile && academyProgress ? (
                         <ProfileAcademyCard progress={academyProgress} />
                     ) : null}
@@ -481,73 +476,6 @@ export function ProfileView({
     );
 }
 
-type ProfileScoreStripProps = {
-    profile: UserProfile;
-    labels: {
-        totalScore: string;
-        problemsSolved: string;
-        averageScore: string;
-        globalRank: string;
-    };
-    formatNumber: (value: number) => string;
-    unavailableLabel: string;
-};
-
-function ProfileScoreStrip({
-    profile,
-    labels,
-    formatNumber,
-    unavailableLabel,
-}: ProfileScoreStripProps) {
-    const metrics = [
-        {
-            icon: Award,
-            label: labels.totalScore,
-            value: formatNumber(profile.totalScore),
-        },
-        {
-            icon: Target,
-            label: labels.problemsSolved,
-            value: formatNumber(profile.problemsSolved),
-        },
-        {
-            icon: TrendingUp,
-            label: labels.averageScore,
-            value: `${formatNumber(profile.averageScore)}%`,
-        },
-        {
-            icon: Trophy,
-            label: labels.globalRank,
-            value: profile.rank > 0 ? `#${formatNumber(profile.rank)}` : unavailableLabel,
-        },
-    ];
-
-    return (
-        <dl className="grid grid-cols-2 border-y border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] lg:grid-cols-4">
-            {metrics.map(({ icon: Icon, label, value }, index) => (
-                <div
-                    key={label}
-                    className={cn(
-                        'flex min-h-28 flex-col justify-between gap-5 p-4 sm:p-5',
-                        index % 2 === 0 && 'border-e border-[var(--platform-line)]',
-                        index < 2 && 'border-b border-[var(--platform-line)] lg:border-b-0',
-                        index === 1 && 'lg:border-e',
-                        index === 2 && 'lg:border-e',
-                    )}
-                >
-                    <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--platform-ink-muted)]">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                        <span>{label}</span>
-                    </dt>
-                    <dd className="text-2xl font-semibold tabular-nums tracking-[-0.045em] text-[var(--platform-ink)] sm:text-3xl">
-                        {value}
-                    </dd>
-                </div>
-            ))}
-        </dl>
-    );
-}
-
 type ProfileRegisterProps = {
     profile: UserProfile;
     isOwnProfile: boolean;
@@ -610,7 +538,7 @@ function ProfileRegister({ profile, isOwnProfile, fullName, formatDate }: Profil
                     </ProfileInfoRow>
                 ) : null}
                 {profile.github ? (
-                    <ProfileInfoRow icon={Github}>
+                    <ProfileInfoRow icon={GithubIcon}>
                         <a
                             href={toGithubUrl(profile.github)}
                             target="_blank"
@@ -647,8 +575,12 @@ function ProfileRegister({ profile, isOwnProfile, fullName, formatDate }: Profil
                     {profile.country &&
                     profile.institution?.country &&
                     profile.country.code !== profile.institution.country.code ? (
-                        <p className="mt-2 text-xs leading-5 text-[var(--platform-ink-muted)]">
-                            {t('institutionCountry')}: {profile.institution.country.name}{' '}
+                        <p
+                            className="mt-2 text-xs leading-5 text-[var(--platform-ink-muted)]"
+                            suppressHydrationWarning
+                        >
+                            {t('institutionCountry')}:{' '}
+                            {getCountryDisplayName(profile.institution.country, locale)}{' '}
                             {profile.institution.country.flagEmoji}
                         </p>
                     ) : null}
@@ -676,7 +608,7 @@ function ProfileRegister({ profile, isOwnProfile, fullName, formatDate }: Profil
                         </Link>
                         <p className="mt-1 flex items-center gap-1.5 text-sm text-[var(--platform-ink-muted)]">
                             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span dir="auto">
+                            <span dir="auto" suppressHydrationWarning>
                                 {getInstitutionLocationLabel(profile.institution, locale)}
                             </span>
                         </p>
@@ -733,112 +665,6 @@ function ProfileInfoRow({
                 aria-hidden="true"
             />
             <div className="min-w-0">{children}</div>
-        </div>
-    );
-}
-
-type LevelRegisterProps = {
-    userLevel: UserLevel;
-    locale: string;
-    labels: {
-        title: string;
-        level: string;
-        totalXp: string;
-        viewAchievements: string;
-        maxLevel: string;
-    };
-};
-
-function LevelRegister({ userLevel, locale, labels }: LevelRegisterProps) {
-    const percentage = Math.min(100, Math.max(0, userLevel.progress.percentage));
-    const formatter = new Intl.NumberFormat(locale);
-    const tier = TIER_CONFIG[userLevel.tier];
-
-    return (
-        <section className="platform-panel bg-[var(--platform-paper)]">
-            <div className="platform-toolbar flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-5">
-                <div className="flex items-center gap-3">
-                    <span className="grid h-11 w-11 place-items-center bg-[var(--platform-citron)] text-lg font-bold text-[var(--platform-on-accent)] shadow-[3px_3px_0_var(--platform-violet)]">
-                        {userLevel.level}
-                    </span>
-                    <div>
-                        <h2 className="font-semibold tracking-[-0.025em] text-[var(--platform-ink)]">
-                            {labels.title}
-                        </h2>
-                        <p className="mt-0.5 text-xs text-[var(--platform-ink-muted)]">
-                            <span aria-hidden="true">{tier.icon}</span> {userLevel.tierName}
-                        </p>
-                    </div>
-                </div>
-                <Link
-                    href="/achievements"
-                    className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold text-[var(--platform-violet)] hover:underline"
-                >
-                    <Award className="h-4 w-4" aria-hidden="true" />
-                    {labels.viewAchievements}
-                </Link>
-            </div>
-
-            <div className="p-4 sm:p-5">
-                <dl className="mb-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                    <LevelMetric label={labels.level} value={formatter.format(userLevel.level)} />
-                    <LevelMetric
-                        label={labels.totalXp}
-                        value={formatter.format(userLevel.totalXp)}
-                    />
-                    <LevelMetric
-                        className="col-span-2 sm:col-span-1"
-                        label={userLevel.tierName}
-                        value={tier.icon}
-                    />
-                </dl>
-
-                <div
-                    className="h-3 overflow-hidden border border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)]"
-                    role="progressbar"
-                    aria-valuenow={userLevel.progress.isMaxLevel ? 100 : percentage}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label={`${labels.title}: ${percentage.toFixed(0)}%`}
-                >
-                    <div
-                        className="h-full bg-[var(--platform-violet)] transition-[width] duration-200 motion-reduce:transition-none"
-                        style={{ width: `${userLevel.progress.isMaxLevel ? 100 : percentage}%` }}
-                    />
-                </div>
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums text-[var(--platform-ink-muted)]">
-                    {userLevel.progress.isMaxLevel ? (
-                        <span className="font-semibold text-[var(--platform-violet)]">
-                            {labels.maxLevel}
-                        </span>
-                    ) : (
-                        <span>
-                            {formatter.format(userLevel.progress.currentXpInLevel)} /{' '}
-                            {formatter.format(userLevel.progress.xpNeededForNextLevel)} XP
-                        </span>
-                    )}
-                    <span>{percentage.toFixed(0)}%</span>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-function LevelMetric({
-    label,
-    value,
-    className,
-}: {
-    label: string;
-    value: React.ReactNode;
-    className?: string;
-}) {
-    return (
-        <div className={cn('border-b border-[var(--platform-line)] pb-3', className)}>
-            <dt className="text-xs font-medium text-[var(--platform-ink-muted)]">{label}</dt>
-            <dd className="mt-1 text-xl font-semibold tabular-nums text-[var(--platform-ink)]">
-                {value}
-            </dd>
         </div>
     );
 }
@@ -1206,16 +1032,9 @@ function ProfileViewSkeleton({ title }: { title: string }) {
                     <Skeleton className="h-5 w-[34rem] max-w-full rounded-none bg-[var(--platform-line)]" />
                 }
             />
-            <div className="grid grid-cols-2 border-y border-[var(--platform-line-strong)] lg:grid-cols-4">
-                {Array.from({ length: 4 }).map((_, index) => (
-                    <div
-                        key={index}
-                        className="space-y-4 border-e border-[var(--platform-line)] p-5"
-                    >
-                        <Skeleton className="h-3 w-24 rounded-none bg-[var(--platform-line)]" />
-                        <Skeleton className="h-8 w-20 rounded-none bg-[var(--platform-line)]" />
-                    </div>
-                ))}
+            <div className="grid gap-6 lg:grid-cols-2">
+                <Skeleton className="h-96 rounded-none bg-[var(--platform-paper-strong)]" />
+                <Skeleton className="h-96 rounded-none bg-[var(--platform-paper-strong)]" />
             </div>
             <div className="grid gap-8 xl:grid-cols-[minmax(18rem,0.78fr)_minmax(0,2.2fr)]">
                 <Skeleton className="h-[34rem] rounded-none bg-[var(--platform-paper-strong)]" />

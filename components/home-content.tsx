@@ -2,7 +2,8 @@ import { getTranslations } from 'next-intl/server';
 
 import type { CompetitionUserListResponse, Locale } from '@/lib/types';
 import { getProblemContent } from '@/lib/problem-translations';
-import { formatProblemAuthorNames } from '@/lib/problem-authors';
+import { getProblemAuthors } from '@/lib/problem-authors';
+import { InlineProblemAuthors } from '@/components/inline-problem-authors';
 import {
     getCompetitionContent,
     type TranslatableCompetition,
@@ -28,12 +29,16 @@ import { HomeProblemsSection, type HomeProblemItem } from '@/components/home-pro
 import { HomeArticlesSection } from '@/components/home-articles-section';
 import { LearningMaterialsCTA } from '@/components/learning-materials-cta';
 import { HomeBoundaryRefresh } from '@/components/home-boundary-refresh';
+import { LiveCompetitionsBand } from '@/components/live/live-competitions-band';
+import { selectLiveCompetitions } from '@/lib/live-competitions-server';
 import { platformDisplay, platformSans } from '@/lib/platform-fonts';
 import { getUpcomingOniaStage, ONIA_SEASON, parseOniaStageDates } from '@/lib/onia-calendar';
 import { getPracticePaths, parseFirstProblemId } from '@/lib/practice-paths';
 import type { ArticleSummary } from '@/lib/articles';
 import type { Today } from '@/lib/today';
 import { HomeTodayPanel } from '@/components/home-today-panel';
+import { HomeLeadersSection } from '@/components/home-leaders-section';
+import type { TopLeaders } from '@/lib/top-leaders';
 
 type HomeContentProps = {
     locale: Locale;
@@ -44,11 +49,17 @@ type HomeContentProps = {
     problemsUnavailable: boolean;
     competitionsUnavailable: boolean;
     authoritativeCompetitionMode: boolean;
+    testAccess?: boolean;
     articles: ArticleSummary[];
     articlesUnavailable: boolean;
     /** The signed-in student's "Astăzi" panel (task T-27); null for visitors. */
     today?: Today | null;
+    /** The first of both leaderboards (task RT-12); null when they could not be read. */
+    leaders?: TopLeaders | null;
 };
+
+/** Cards under the hero; further running competitions are one click away. */
+const LIVE_BAND_LIMIT = 3;
 
 export async function HomeContent({
     locale,
@@ -59,9 +70,11 @@ export async function HomeContent({
     problemsUnavailable,
     competitionsUnavailable,
     authoritativeCompetitionMode,
+    testAccess = false,
     articles,
     articlesUnavailable,
     today = null,
+    leaders = null,
 }: HomeContentProps) {
     const t = await getTranslations();
     const tPaths = await getTranslations('onboarding.paths');
@@ -85,8 +98,24 @@ export async function HomeContent({
     const previewProblems = featuredProblem
         ? problems.filter((problem) => problem.id !== featuredProblem.id).slice(0, 4)
         : problems.slice(0, 4);
-    const previewCompetitions = getHomepageCompetitionPreview(
+    // Every competition that runs now gets a card right under the hero, whatever its
+    // length: a week-long round or a training arena never takes over the hero, and used
+    // to show nowhere above the fold. The round that did take over keeps its own banner.
+    const liveCompetitions = selectLiveCompetitions(
         competitions.filter((competition) => competition.id !== primaryOngoingCompetition?.id),
+        locale,
+        now,
+    );
+    const shownLiveIds = new Set(
+        liveCompetitions.slice(0, LIVE_BAND_LIMIT).map((competition) => competition.id),
+    );
+    // The preview further down continues with what comes next, without repeating them.
+    const previewCompetitions = getHomepageCompetitionPreview(
+        competitions.filter(
+            (competition) =>
+                competition.id !== primaryOngoingCompetition?.id &&
+                !shownLiveIds.has(competition.id),
+        ),
         now,
         3,
     );
@@ -114,7 +143,12 @@ export async function HomeContent({
             description: featuredProblemContent.shortDescription,
             status: t(`difficulty.${difficulty}`),
             metaLabel: t('problems.author'),
-            metaValue: formatProblemAuthorNames(featuredProblem, locale),
+            metaValue: (
+                <InlineProblemAuthors
+                    authors={getProblemAuthors(featuredProblem)}
+                    locale={locale}
+                />
+            ),
             previewImage: featuredProblem.previewImage,
             tone:
                 difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard'
@@ -155,7 +189,7 @@ export async function HomeContent({
             description: content.shortDescription,
             difficulty,
             difficultyLabel: t(`difficulty.${difficulty}`),
-            author: formatProblemAuthorNames(problem, locale),
+            author: <InlineProblemAuthors authors={getProblemAuthors(problem)} locale={locale} />,
             previewImage: problem.previewImage,
             score:
                 problem.lastAttemptedScore === null
@@ -200,7 +234,7 @@ export async function HomeContent({
           ? '/competitions'
           : '/problems';
     const primaryLabel = primaryOngoingCompetition
-        ? primaryOngoingCompetition.joined
+        ? testAccess || primaryOngoingCompetition.joined
             ? t('competitions.list.view')
             : t('competitions.details.join')
         : isCompetitionMode
@@ -247,17 +281,10 @@ export async function HomeContent({
                 spotlight={spotlight}
             />
 
-            {today && !isCompetitionMode && (
-                <HomeTodayPanel
-                    today={today}
-                    locale={locale}
-                    firstProblemHref={firstProblemId ? `/problems/${firstProblemId}` : '/problems'}
-                />
-            )}
-
             {primaryOngoingCompetition && featuredCompetitionContent && (
                 <CompetitionModeBanner
                     serverNow={serverNow}
+                    testAccess={testAccess}
                     competition={{
                         id: primaryOngoingCompetition.id,
                         name: featuredCompetitionContent.name,
@@ -266,6 +293,36 @@ export async function HomeContent({
                         joined: primaryOngoingCompetition.joined,
                     }}
                 />
+            )}
+
+            <LiveCompetitionsBand
+                variant="home"
+                competitions={liveCompetitions}
+                serverNow={serverNow}
+                limit={LIVE_BAND_LIMIT}
+                viewAllHref="/competitions"
+                labels={{
+                    title: t('competitions.live.title'),
+                    subtitle: t('competitions.live.subtitle'),
+                    badge: t('competitionMode.badge'),
+                    ends: t('competitions.dates.ends'),
+                    join: testAccess ? t('competitions.list.view') : t('competitions.details.join'),
+                    continue: t('common.continue'),
+                    joined: t('competitions.status.joined'),
+                    viewAll: t('competitions.home.viewAll'),
+                }}
+            />
+
+            {today && !isCompetitionMode && (
+                <HomeTodayPanel
+                    today={today}
+                    locale={locale}
+                    firstProblemHref={firstProblemId ? `/problems/${firstProblemId}` : '/problems'}
+                />
+            )}
+
+            {leaders && !isCompetitionMode && (
+                <HomeLeadersSection leaders={leaders} locale={locale} />
             )}
 
             {!isCompetitionMode && (

@@ -505,11 +505,146 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "redigerbar Markdown-tekst"
+        },
+        "toolbar": {
+            "undo": "Fortryd ({shortcut})",
+            "redo": "Gentag ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Bloktype",
+                "selectBlockTypeTooltip": "Vælg bloktype"
+            },
+            "blockTypes": {
+                "paragraph": "Afsnit",
+                "quote": "Citat",
+                "heading": "Overskrift {level}"
+            },
+            "bold": "Fed",
+            "removeBold": "Fjern fed skrift",
+            "italic": "Kursiv",
+            "removeItalic": "Fjern kursiv",
+            "underline": "Understreget",
+            "removeUnderline": "Fjern understregning",
+            "strikethrough": "Gennemstreget",
+            "removeStrikethrough": "Fjern gennemstregning",
+            "inlineCode": "Kode i teksten",
+            "removeInlineCode": "Fjern kodeformatering",
+            "toggleGroup": "Knapgruppe",
+            "bulletedList": "Punktliste",
+            "numberedList": "Nummereret liste",
+            "checkList": "Tjekliste",
+            "richText": "Visuel editor",
+            "source": "Markdown",
+            "image": "Indsæt billede",
+            "link": "Indsæt link",
+            "table": "Indsæt tabel",
+            "codeBlock": "Indsæt kodeblok",
+            "thematicBreak": "Indsæt skillelinje"
+        },
+        "codeBlock": {
+            "language": "Kodeblokkens sprog",
+            "selectLanguage": "Vælg kodeblokkens sprog",
+            "inlineLanguage": "Sprog"
+        },
+        "codeblock": {
+            "delete": "Slet kodeblok",
+            "continueAfter": "Fortsæt efter kodeblokken",
+            "continueAfterHint": "Opretter et afsnit efter kodeblokken. Du kan også trykke på Ctrl eller Command + Enter."
+        },
+        "createLink": {
+            "url": "Webadresse (URL)",
+            "urlPlaceholder": "Vælg eller indsæt en webadresse",
+            "text": "Linktekst",
+            "textTooltip": "Teksten, der vises som link",
+            "title": "Linkets titel",
+            "titleTooltip": "Titlen, der vises, når du holder musen over linket",
+            "saveTooltip": "Gem link",
+            "cancelTooltip": "Annuller ændringen"
+        },
+        "linkPreview": {
+            "open": "Åbn {url} i en ny fane",
+            "edit": "Rediger link",
+            "copyToClipboard": "Kopier link",
+            "copied": "Kopieret!",
+            "remove": "Fjern link"
+        },
+        "imageEditor": {
+            "deleteImage": "Fjern billede",
+            "editImage": "Rediger billede"
+        },
+        "uploadImage": {
+            "dialogTitle": "Upload et billede",
+            "description": "Vælg en PNG- eller JPEG-fil på højst 1 MB.",
+            "uploadInstructions": "Upload et PNG- eller JPEG-billede fra din enhed",
+            "alt": "Alternativ tekst",
+            "title": "Titel (valgfri)",
+            "fileRequired": "Vælg et billede, før du fortsætter.",
+            "uploadError": "Billedet kunne ikke uploades.",
+            "uploading": "Uploader...",
+            "add": "Tilføj billede"
+        },
+        "table": {
+            "deleteTable": "Slet tabel",
+            "columnMenu": "Kolonnemenu",
+            "textAlignment": "Tekstjustering",
+            "alignLeft": "Venstrejuster",
+            "alignCenter": "Centrer",
+            "alignRight": "Højrejuster",
+            "insertColumnLeft": "Indsæt kolonne til venstre",
+            "insertColumnRight": "Indsæt kolonne til højre",
+            "deleteColumn": "Slet denne kolonne",
+            "rowMenu": "Rækkemenu",
+            "insertRowAbove": "Indsæt række over",
+            "insertRowBelow": "Indsæt række under",
+            "deleteRow": "Slet denne række",
+            "addColumn": "Tilføj kolonne",
+            "addRow": "Tilføj række"
+        },
+        "dialogControls": {
+            "save": "Gem",
+            "cancel": "Annuller"
+        },
+        "code": {
+            "area": "Kode",
+            "find": "Søg",
+            "replaceWith": "Erstat med",
+            "next": "næste",
+            "previous": "forrige",
+            "all": "alle",
+            "matchCase": "forskel på store/små bogstaver",
+            "regexp": "regex",
+            "byWord": "hele ord",
+            "replace": "erstat",
+            "replaceAll": "erstat alle",
+            "close": "luk",
+            "currentMatch": "aktuelt resultat",
+            "onLine": "på linje",
+            "replacedMatch": "resultat på linje {line} erstattet",
+            "replacedMatches": "erstattede resultater: {count}",
+            "goToLine": "Gå til linje",
+            "go": "OK",
+            "foldLine": "Fold linjen sammen",
+            "unfoldLine": "Fold linjen ud",
+            "foldedCode": "sammenfoldet kode",
+            "unfold": "fold ud",
+            "foldedLines": "Sammenfoldede linjer",
+            "unfoldedLines": "Udfoldede linjer",
+            "to": "til",
+            "selectionDeleted": "Den markerede tekst er slettet",
+            "completions": "Forslag",
+            "controlCharacter": "Kontroltegn",
+            "diagnostics": "Problemer",
+            "noDiagnostics": "Ingen problemer"
+        }
+    },
     "header": {
         "openMenu": "Åbn menu",
         "closeMenu": "Luk menu",
         "changeLanguage": "Skift sprog",
-        "userMenu": "Brugermenu"
+        "userMenu": "Brugermenu",
+        "liveCompetitions": "I gang: {count}"
     },
     "learningMaterials": {
         "badge": "Nyt",
@@ -540,7 +675,7 @@
         "subtitle": "Udforsk og løs maskinlæringsudfordringer. Test dine modeller og klatr op ad ranglisten.",
         "ctaExplore": "Udforsk opgaver",
         "oniaTitle": "Forbered dig til ONIA {season}",
-        "oniaSubtitle": "Rigtige maskinlæringsopgaver, der bedømmes automatisk og forklares på rumænsk. Gratis, fra din første model til landsholdet.",
+        "oniaSubtitle": "Rigtige maskinlæringsopgaver, der bedømmes automatisk og forklares på rumænsk. Gratis for skoleelever, studerende og professionelle, fra din første model til landsholdet.",
         "ctaPractice": "Begynd at øve dig",
         "entryPathsLabel": "Vælg din vej",
         "oniaStages": {
@@ -794,7 +929,7 @@
     },
     "leaderboard": {
         "title": "Global rangliste",
-        "subtitle": "Topdeltagere fra alle maskinlæringsudfordringer",
+        "subtitle": "To ranglister: ratingen, fra konkurrencer, og pointene, fra opgaver.",
         "fullLeaderboard": "Fuld rangliste",
         "fullLeaderboardDesc": "Alle deltagere sorteret efter samlet score",
         "rank": "Rang",
@@ -855,8 +990,8 @@
         },
         "seasonSection": {
             "title": "Rangliste for sæson {season}",
-            "institutionDescription": "Skolens elever efter de point, de har optjent siden 1. september.",
-            "countyDescription": "Elever fra dette amt efter de point, de har optjent siden 1. september.",
+            "institutionDescription": "Deltagere fra denne institution, efter de point de har optjent siden 1. september.",
+            "countyDescription": "Deltagere fra dette amt, efter de point de har optjent siden 1. september.",
             "empty": "Ingen her har point i denne sæson endnu.",
             "error": "Vi kunne ikke indlæse sæsonens rangliste."
         }
@@ -938,6 +1073,8 @@
         "privacySettingsDesc": "Kontroller dine privatliv og datadelingsindstillinger.",
         "publicProfile": "Offentlig profil",
         "publicProfileDesc": "Gør din profil synlig for andre brugere",
+        "searchEngineIndexing": "Vis i søgemaskiner",
+        "searchEngineIndexingDesc": "Lad Google og andre søgemaskiner vise din offentlige profil. Når du slår det fra, kan der gå nogle uger, før den forsvinder fra resultaterne.",
         "showInLeaderboard": "Vis på rangliste",
         "showInLeaderboardDesc": "Vis din rangering på offentlige ranglister",
         "shareSubmissionHistory": "Del indsendelseshistorik",
@@ -973,6 +1110,24 @@
             "saved": "Gemt.",
             "saveError": "Vi kunne ikke gemme det. Prøv igen."
         },
+        "discord": {
+            "generate": "Opret en kode her på MLCompete, og kopiér den. Den gælder i fem minutter.",
+            "expiresAt": "Kopiér koden nedenfor. Den udløber kl. {time}.",
+            "instructions": "Skriv <command>/link</command> i #mlcompete, og vælg kommandoen fra ONIA. Indsæt koden i feltet <field>code</field>, og tryk på Enter. Send aldrig koden i chatten.",
+            "description": "<command>/progress</command> viser dine resultater i kanalen. Vælg <command>private:True</command> for at se dem privat. Du kan dele dem bagefter med <share>Share</share>.",
+            "commands": "Svar på <command>/challenge</command> og <command>/help</command> er offentlige. Brug <command>/unlink</command> for at afbryde forbindelsen.",
+            "retention": "MLCompete gemmer dit Discord-id, så længe dine konti er forbundet.",
+            "join": "Deltag på ONIA-serveren",
+            "guide": "Guide til MLCompete og Academia AI",
+            "create": "Opret kode",
+            "check": "Tjek status",
+            "linked": "Forbundet",
+            "unlinked": "Ikke forbundet",
+            "unlink": "Afbryd forbindelsen",
+            "expired": "Koden er udløbet. Tjek status, eller opret en ny kode.",
+            "copyFailed": "Markér koden, og kopiér den manuelt.",
+            "error": "Kunne ikke opdatere forbindelsen til Discord. Prøv igen."
+        },
         "emailVisibility": {
             "title": "E-mail på din profil",
             "description": "Din e-mail er som standard skjult for andre brugere. Slå dette til, kun hvis du vil have, at personer, der åbner din profil, kan se en kontaktadresse.",
@@ -995,7 +1150,7 @@
             "enabledSince": "Slået til siden {date}",
             "resend": "Send linket igen",
             "resent": "Vi har sendt et nyt bekræftelseslink.",
-            "tooSoon": "Vent et minut, før du sender en ny e-mail.",
+            "tooSoon": "Du kan sende én e-mail i minuttet og højst 10 på 24 timer. Prøv igen senere.",
             "saveError": "Kunne ikke gemme din e-mails synlighed. Prøv igen."
         },
         "consentGeneralAnouncements": "Generelle meddelelser",
@@ -1592,13 +1747,17 @@
             "title": "Seneste konkurrencer",
             "subtitle": "Udforsk seneste maskinlæringskonkurrencer",
             "viewAll": "Se alle konkurrencer"
+        },
+        "live": {
+            "title": "I gang lige nu",
+            "subtitle": "De er åbne lige nu. Deltag, indsend dine løsninger og stig på ranglisten, mens der stadig er tid."
         }
     },
     "competitionMode": {
-        "title": "Du deltager i en runde i konkurrencetilstand",
+        "title": "Platformen er i konkurrencetilstand",
         "badge": "I gang",
-        "description": "Indtil runden slutter, er træning lukket for dig, fordi du deltager i en runde, der kører i konkurrencetilstand. Når runden er slut, er alt tilgængeligt igen.",
-        "closedLabel": "Lukket for dig indtil da",
+        "description": "Konkurrencetilstand er aktiv. Øvelse er lukket for alle, uanset om de er logget ind eller ej, indtil tilstanden deaktiveres.",
+        "closedLabel": "Lukket indtil da",
         "closed": {
             "problems": "Opgaver",
             "path": "ONIA-stien",
@@ -1606,13 +1765,7 @@
             "editorials": "Opgaveløsninger",
             "articles": "Artikler"
         },
-        "open": "Din runde og konkurrencesiden forbliver åbne.",
-        "visitor": {
-            "title": "Platformen er i konkurrencetilstand",
-            "description": "En runde kører i konkurrencetilstand, og træning er lukket, indtil den slutter. Når runden er slut, er alt tilgængeligt igen.",
-            "closedLabel": "Lukket indtil da",
-            "open": "Konkurrencesiden forbliver åben."
-        }
+        "open": "Konkurrencesiden forbliver åben."
     },
     "competitionSeries": {
         "eyebrow": "Konkurrenceserie",
@@ -2077,7 +2230,9 @@
             "RARE": "Sjælden",
             "EPIC": "Episk",
             "LEGENDARY": "Legendarisk"
-        }
+        },
+        "levelNote": "Hver præstation giver dig XP, og XP hæver dit niveau. Ratingen er adskilt: den kommer kun fra ratede runder.",
+        "levelNoteLink": "Hvad er forskellen?"
     },
     "level": {
         "level": "Niveau",
@@ -2089,11 +2244,11 @@
         "viewAchievements": "Se præstationer",
         "maxLevel": "Maks niveau",
         "maxLevelAchieved": "Maksimalt niveau opnået!",
-        "tierNovice": "Nybegynder",
-        "tierApprentice": "Lærling",
-        "tierExpert": "Ekspert",
-        "tierMaster": "Mester",
-        "tierLegend": "Legende",
+        "tierNovice": "Bronze",
+        "tierApprentice": "Sølv",
+        "tierExpert": "Guld",
+        "tierMaster": "Platin",
+        "tierLegend": "Diamant",
         "levelUp": "Niveau op!",
         "newLevel": "Du nåede niveau {level}!",
         "tierChange": "Nyt niveau: {tier}!",
@@ -2111,11 +2266,11 @@
             "tierReached": "Du nåede {tier} niveauet!"
         },
         "tiers": {
-            "NOVICE": "Nybegynder",
-            "APPRENTICE": "Lærling",
-            "EXPERT": "Ekspert",
-            "MASTER": "Mester",
-            "LEGEND": "Legende"
+            "NOVICE": "Bronze",
+            "APPRENTICE": "Sølv",
+            "EXPERT": "Guld",
+            "MASTER": "Platin",
+            "LEGEND": "Diamant"
         },
         "tierDescriptions": {
             "NOVICE": "Niveau 1-10: Begynder din rejse",
@@ -3571,28 +3726,172 @@
         }
     },
     "rating": {
-        "tiers": {
-            "PERCEPTRON": "Perceptron",
-            "NETWORK": "Netværk",
-            "ENSEMBLE": "Ensemble",
-            "TRANSFORMER": "Transformer",
-            "SINGULARITY": "Singularitet"
+        "titles": {
+            "NOVICE": "Nybegynder",
+            "APPRENTICE": "Lærling",
+            "PRACTITIONER": "Øvet",
+            "SPECIALIST": "Specialist",
+            "EXPERT": "Ekspert",
+            "CANDIDATE_MASTER": "Kandidatmester",
+            "MASTER": "Mester",
+            "GRANDMASTER": "Stormester"
         },
-        "title": "Rating",
-        "description": "Opdateres efter hver ratet runde: den stiger, når du klarer dig bedre end forventet, og falder, når du klarer dig dårligere.",
         "unrated": "Ingen rating endnu",
-        "unratedHint": "Din rating vises efter den første ratede runde, du deltager i.",
+        "unratedHint": "Din rating vises efter den første ratede runde, du deltager i. Alle starter på {start}.",
         "unratedHintOther": "Ratingen vises efter den første ratede runde.",
-        "current": "Nuværende rating",
-        "peak": "Højeste",
-        "contests": "{count, plural, one {# runde} other {# runder}}",
-        "nextTier": "{points} point mere til {tier}.",
-        "topTier": "Det højeste niveau.",
-        "chartLabel": "Rating efter hver runde",
-        "history": "Seneste runder",
-        "place": "{rank} af {fieldSize}",
         "loadError": "Vi kunne ikke indlæse ratingen.",
-        "start": "Før den første ratede runde"
+        "current": "Nuværende rating",
+        "sinceLastRound": "siden sidste runde",
+        "firstRating": "første rating",
+        "peak": "Højeste",
+        "place": "Placering",
+        "placeAmong": "af {count}",
+        "placeTop": "top {percent} %",
+        "placeHidden": "ikke på ranglisterne",
+        "rounds": "Runder",
+        "roundsRated": "ratede",
+        "bestRound": "Bedste runde",
+        "performance": "Præstation",
+        "nextTitleLabel": "Til næste titel",
+        "nextTitle": "{points, plural, one {# point} other {# point}} til {title}",
+        "topTitle": "Den højeste titel",
+        "chartLabel": "Ratingen efter hver runde, tegnet over titlerne",
+        "chartStart": "Start",
+        "chartStartHint": "Her starter alle, før den første ratede runde",
+        "legendRating": "Rating",
+        "legendPerformance": "Præstation i runden",
+        "legendRange": "Estimeret interval",
+        "tipPlace": "Placering",
+        "tipChange": "Ændring",
+        "tipRange": "Interval",
+        "historyTitle": "Runderne én for én",
+        "colRound": "Runde",
+        "colPlace": "Placering",
+        "colChange": "Ændring",
+        "colRating": "Rating",
+        "placeOf": "{rank} af {fieldSize}",
+        "countsHalf": "tæller halvt",
+        "became": "blev {title}",
+        "startsAs": "starter som {title}",
+        "deltaUp": "op {points, plural, one {# point} other {# point}}",
+        "deltaDown": "ned {points, plural, one {# point} other {# point}}",
+        "deltaNone": "ingen ændring",
+        "board": {
+            "heading": "Ratingliste",
+            "description": "Alle med mindst én ratet runde, efter rating.",
+            "ratedCount": "{count, plural, one {# deltager med rating} other {# deltagere med rating}}",
+            "colPlace": "Placering",
+            "colUser": "Bruger",
+            "colRating": "Rating",
+            "colRounds": "Runder",
+            "colLast": "Seneste runde",
+            "colPeak": "Højeste",
+            "distributionTitle": "Sådan fordeler ratingerne sig",
+            "distributionHint": "Hvor mange deltagere der er for hver 100 point. Hold musen over en søjle, eller tryk på den for at se titlen.",
+            "distributionYou": "Dig · {rating}",
+            "binLabel": "{from}–{to}: {count, plural, =0 {ingen deltagere} one {# deltager} other {# deltagere}}",
+            "empty": "Ingen har en rating endnu",
+            "emptyHint": "Ratinger vises efter den første ratede runde.",
+            "you": "dig",
+            "colLevel": "Niveau",
+            "titleCount": "{count, plural, =0 {Ingen endnu} one {# deltager} other {# deltagere}}",
+            "titleShare": "{percent} af alle"
+        },
+        "round": {
+            "rated": "Ratet runde",
+            "ratedHint": "De endelige resultater ændrer deltagernes rating.",
+            "ratedHalf": "Ratet runde, tæller halvt",
+            "ratedHalfHint": "De endelige resultater ændrer deltagernes rating, halvt så meget som en fuld runde.",
+            "colPerformance": "Præstation",
+            "colChange": "Ratingændring",
+            "newTitle": "ny titel: {title}",
+            "firstRating": "første rating"
+        },
+        "guide": {
+            "eyebrow": "Sådan fungerer det",
+            "title": "Rating og niveau",
+            "lead": "På MLCompete kan du vokse på to måder. Din rating og din titel viser, hvor godt du klarer dig i konkurrence. Dine point, din XP og dit niveau viser, hvor meget erfaring du har opnået. Begge dele er for alle: skoleelever, studerende og professionelle.",
+            "ladderTitle": "Titlerne",
+            "ladderLead": "En titel for hver 200 point. Hver har sit eget mærke, så du kan kende dem fra hinanden uden farver.",
+            "ladderColTitle": "Titel",
+            "ladderColFrom": "Rating",
+            "ladderColStudents": "Deltagere nu",
+            "ladderFrom": "fra {rating}",
+            "ladderBelow": "under {rating}",
+            "rulesTitle": "Ratingreglerne kort fortalt",
+            "ruleStartTitle": "Alle starter på {start}",
+            "ruleStartBody": "Dine første runder fører dig hurtigt derhen, hvor du hører hjemme. Så længe systemet endnu ikke er sikkert på dig, viser det den forsigtige ende af sit estimat, så tallet stiger, efterhånden som du deltager.",
+            "rulePerformanceTitle": "Hver runde giver dig en præstation",
+            "rulePerformanceBody": "Det er den rating, hvor din placering i runden netop ville have været den forventede, givet hvem der ellers deltog. Din rating bevæger sig mod din præstation.",
+            "ruleBoundedTitle": "Én dårlig runde sænker dig ikke",
+            "ruleBoundedBody": "Jo flere runder du har, desto mindre kan en enkelt runde flytte dig: højst omkring 70 point, når du konkurrerer jævnligt.",
+            "ruleCompeteTitle": "Den ændrer sig kun, når du konkurrerer",
+            "ruleCompeteBody": "Din rating falder aldrig, mens du er væk, og øvelse uden for ratede runder ændrer den ikke.",
+            "ruleRoundsTitle": "Hvilke runder tæller",
+            "ruleRoundsBody": "Runder markeret som ratede tæller, når deres endelige rangliste er offentlig. Din placering på den afgør, hvem du endte foran. Afslappede runder tæller halvt.",
+            "faqTitle": "Spørgsmål",
+            "faqDownQuestion": "Hvorfor faldt min rating, da jeg endte i den øverste halvdel?",
+            "faqDownAnswer": "Ratingen sammenligner din placering med den, der forventes ud fra din rating og de andres. Hvis der i det felt var forventet en højere placering af dig, kan et fint resultat stadig ligge under den.",
+            "faqFirstQuestion": "Hvorfor ændrer den første runde så meget?",
+            "faqFirstAnswer": "Før den ved systemet intet om dig. Én runde fortæller allerede meget, så de første ændringer er store og de senere små.",
+            "faqRangeQuestion": "Hvad er det estimerede interval på diagrammet?",
+            "faqRangeAnswer": "Hvor sikkert systemet er på dig. Intervallet er bredt i starten og bliver smallere for hver runde. Din rating ligger i dets forsigtige ende.",
+            "faqTiesQuestion": "Tæller uafgjort?",
+            "faqTiesAnswer": "Deltagere med samme placering på den endelige rangliste står lige: ingen af dem endte foran den anden.",
+            "faqEarlyQuestion": "Jeg afsluttede en runde tidligt. Tæller den?",
+            "faqEarlyAnswer": "Ja. Alle på den endelige rangliste tæller, undtagen diskvalificerede deltagere.",
+            "faqPastQuestion": "Kan en tidligere rating ændre sig?",
+            "faqPastAnswer": "Sjældent. Ratingerne regnes om fra de endelige ranglister, så en rettelse af en gammel runde, for eksempel en diskvalifikation, opdaterer også ratingerne efter den.",
+            "formula": "Formlen er Elo-MMR, udgivet af Aram Ebtekar og Paul Liu i 2021.",
+            "boardLink": "Se ratinglisten",
+            "compareTitle": "Hvad er forskellen?",
+            "compareShows": "Hvad det viser",
+            "compareShowsCompetition": "Hvor godt du klarer dig mod de andre",
+            "compareShowsPractice": "Hvor meget erfaring du har opnået",
+            "compareFrom": "Hvor det kommer fra",
+            "compareFromCompetition": "Din placering i ratede runder",
+            "compareFromPractice": "Point: din bedste score på hver opgave. XP: dine præstationer",
+            "compareMoves": "Hvordan det bevæger sig",
+            "compareMovesCompetition": "Op eller ned efter hver runde",
+            "compareMovesPractice": "Det vokser i dit eget tempo",
+            "compareReach": "Hvor langt det rækker",
+            "compareReachCompetition": "8 titler ({first} – {last})",
+            "compareReachPractice": "50 niveauer ({first} – {last})",
+            "compareGrow": "Sådan kommer du videre",
+            "compareGrowCompetition": "Deltag i ratede runder",
+            "compareGrowPractice": "Løs opgaver og saml præstationer",
+            "compareNote": "Træning gør dig klar til runderne, og runderne viser dig, hvad du skal arbejde på næste gang.",
+            "levelsTitle": "Niveauerne",
+            "levelsLead": "Hver præstation giver dig XP: din første løste opgave, en stribe af dage i træk, en udgivet artikel. XP hæver dit niveau, fra 1 til 50.",
+            "levelsColTier": "Trin",
+            "levelsColLevels": "Niveauer",
+            "faqEveryoneQuestion": "Hvem er ratingen til?",
+            "faqEveryoneAnswer": "Til alle: skoleelever, studerende eller professionelle. Kun resultater i ratede runder tæller. Nogle runder, som olympiadens, er kun for skoleelever, mens alle kan deltage i de andre."
+        },
+        "tracks": {
+            "label": "Vælg ranglisten",
+            "difference": "Rating eller niveau: hvad er forskellen?",
+            "competition": "Konkurrence",
+            "competitionWhat": "Rating og titel",
+            "competitionHint": "Konkurrenceresultat. Det kommer kun fra ratede runder og går op eller ned efter hver enkelt.",
+            "practice": "Træning",
+            "practiceWhat": "Point, XP og niveau",
+            "practiceHint": "Opnået erfaring. Den kommer fra opgaver og præstationer, vokser med tiden og ændrer ikke ratingen.",
+            "practiceHeading": "Træningsrangliste",
+            "practiceDescription": "Point fra den bedste score på hver opgave. De ændrer ikke ratingen.",
+            "nextLevel": "Endnu {xp} XP til niveau {level}",
+            "nextLevelLabel": "Til næste niveau",
+            "points": "Point",
+            "pointsPlace": "Placering efter point"
+        },
+        "nextRound": {
+            "upcoming": "Næste ratede runde",
+            "running": "Rated runde i gang",
+            "starts": "Starter: {date}",
+            "ends": "Slutter: {date}",
+            "open": "Se runden"
+        },
+        "chartTitle": "Ratinghistorik"
     },
     "siteSwitcher": {
         "label": "Websteder for Olimpiada AI",
@@ -4056,5 +4355,23 @@
             "eyebrow": "Platformens regler"
         },
         "englishNotice": "Dette juridiske dokument findes i øjeblikket på engelsk. Hvis du har brug for uddybning eller en tilgængelig udgave, kan du kontakte <email>contact@olimpiada-ai.ro</email>."
+    },
+    "leaders": {
+        "title": "De bedste på MLCompete",
+        "subtitle": "De første i konkurrencer, efter rating, og de første i opgaver, efter point. Den næste plads kan være din.",
+        "competitors": "Top {count} i konkurrencer",
+        "competitorsLink": "Rangliste efter rating",
+        "solvers": "Top {count} i opgaver",
+        "solversLink": "Rangliste efter point",
+        "place": "Plads {place}:",
+        "solved": "{count, plural, one {# opgave løst} other {# opgaver løst}}",
+        "points": "{count, plural, one {point} other {point}}",
+        "invite": "Det kunne være dig",
+        "inviteCompetition": "Deltag i en runde og kom på ranglisten.",
+        "inviteCompetitionCta": "Se konkurrencerne",
+        "inviteProblems": "Løs en opgave og få point med det samme.",
+        "inviteProblemsCta": "Vælg en opgave",
+        "pause": "Stop rulningen",
+        "play": "Start rulningen"
     }
 }

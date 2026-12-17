@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     AlertCircle,
@@ -29,10 +30,11 @@ import {
     Unlock,
     Upload,
 } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
 import { ArticleRichTextEditor } from '@/components/articles/article-rich-text-editor';
+import { OwnDirection } from '@/components/own-direction';
 import { splitDisplayName } from '@/lib/problem-proposals/author-name';
 import { looksLikeEmail } from '@/lib/privacy/email';
 import { ApprovedProblemProposalNotice } from '@/components/problem-proposals/approved-problem-proposal-notice';
@@ -77,6 +79,7 @@ import {
     type ProblemProposalValidationRun,
 } from '@/lib/problem-proposals';
 import { localizeCategoryName } from '@/lib/category-names';
+import { isolated, textDirection } from '@/lib/text-direction';
 import type { Category } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -188,14 +191,14 @@ function isRecoveryDraft(value: unknown): value is RecoveryDraft {
     const fields = candidate.fields as Partial<ProblemProposalDraftInput> | undefined;
     return Boolean(
         fields &&
-            typeof fields.title === 'string' &&
-            typeof fields.shortDescription === 'string' &&
-            typeof fields.longDescription === 'string' &&
-            typeof fields.authorFirstName === 'string' &&
-            typeof fields.authorLastName === 'string' &&
-            Array.isArray(fields.categoryIds) &&
-            Array.isArray(fields.subtasks) &&
-            STEPS.some((step) => step.id === candidate.activeStep),
+        typeof fields.title === 'string' &&
+        typeof fields.shortDescription === 'string' &&
+        typeof fields.longDescription === 'string' &&
+        typeof fields.authorFirstName === 'string' &&
+        typeof fields.authorLastName === 'string' &&
+        Array.isArray(fields.categoryIds) &&
+        Array.isArray(fields.subtasks) &&
+        STEPS.some((step) => step.id === candidate.activeStep),
     );
 }
 
@@ -219,9 +222,9 @@ export function ProblemProposalEditor({
     context?: ProblemProposalEditorContext;
 }) {
     const t = useTranslations('problemProposals');
+    const page = useDirection();
     const hostingT = useTranslations('competitionHosting.problemEditor');
     const tCategoryNames = useTranslations('problems.categoryNames');
-    const locale = useLocale();
     const router = useRouter();
     const editorContext = useMemo<ProblemProposalEditorContext>(() => {
         if (context) return context;
@@ -839,7 +842,7 @@ export function ProblemProposalEditor({
                     looksLikeEmail(fields.authorLastName) ? (
                         <p
                             role="alert"
-                            className="mt-3 text-sm font-semibold text-[var(--platform-coral)]"
+                            className="mt-3 text-sm font-semibold text-[var(--platform-coral-strong)]"
                         >
                             {t('fields.author.noEmail')}
                         </p>
@@ -905,6 +908,9 @@ export function ProblemProposalEditor({
                         <div className="mt-3 flex flex-wrap gap-2">
                             {categories.map((category) => {
                                 const selected = fields.categoryIds.includes(category.id);
+                                const name = localizeCategoryName(category.name, (key) =>
+                                    tCategoryNames(key),
+                                );
                                 return (
                                     <label
                                         key={category.id}
@@ -923,9 +929,7 @@ export function ProblemProposalEditor({
                                             onChange={() => toggleCategory(category.id)}
                                             className="h-4 w-4 accent-[var(--platform-violet)]"
                                         />
-                                        {localizeCategoryName(category.name, (key) =>
-                                            tCategoryNames(key),
-                                        )}
+                                        <bdi dir={textDirection(name, page)}>{name}</bdi>
                                     </label>
                                 );
                             })}
@@ -970,7 +974,6 @@ export function ProblemProposalEditor({
                         disabled={locked}
                         labelId="proposal-statement-label"
                         placeholder={t('fields.statement.placeholder')}
-                        locale={locale}
                         onError={() => setError(t('errors.editorParse'))}
                     />
                 </div>
@@ -1089,7 +1092,10 @@ export function ProblemProposalEditor({
                                                 aria-hidden="true"
                                             />
                                             <div className="min-w-0 flex-1">
-                                                <p className="truncate text-sm font-bold text-[var(--platform-ink)]">
+                                                <p
+                                                    dir="auto"
+                                                    className="truncate text-sm font-bold text-[var(--platform-ink)]"
+                                                >
                                                     {asset.fileName}
                                                 </p>
                                                 <p className="mt-0.5 font-mono text-xs text-[var(--platform-ink-muted)]">
@@ -1179,7 +1185,9 @@ export function ProblemProposalEditor({
                 <div>
                     <p className="flex items-center gap-2 font-mono text-sm font-bold text-[var(--platform-violet-strong)] dark:text-[var(--platform-violet)]">
                         <Code2 className="h-4 w-4" aria-hidden="true" />
-                        {evaluatorContract.functionSignature}
+                        <bdi dir={textDirection(evaluatorContract.functionSignature, page)}>
+                            {evaluatorContract.functionSignature}
+                        </bdi>
                     </p>
                     <p className="mt-2 max-w-[64ch] text-sm leading-6 text-[var(--platform-ink-muted)]">
                         {t('evaluator.contractSummary', {
@@ -1249,7 +1257,7 @@ export function ProblemProposalEditor({
                                             />
                                         ) : (
                                             <AlertCircle
-                                                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--platform-coral)]"
+                                                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--platform-coral-strong)]"
                                                 aria-hidden="true"
                                             />
                                         )}
@@ -1257,7 +1265,10 @@ export function ProblemProposalEditor({
                                             <p className="font-mono text-xs font-bold text-[var(--platform-ink)]">
                                                 {check.code}
                                             </p>
-                                            <p className="mt-1 leading-6 text-[var(--platform-ink-muted)]">
+                                            <p
+                                                dir={textDirection(check.message, page)}
+                                                className="mt-1 leading-6 text-[var(--platform-ink-muted)]"
+                                            >
                                                 {check.message}
                                             </p>
                                         </div>
@@ -1268,7 +1279,10 @@ export function ProblemProposalEditor({
                         {validation?.summary || validation?.stderr ? (
                             <div className="border-t border-[var(--platform-line)] p-4">
                                 {validation.summary ? (
-                                    <p className="text-sm leading-6 text-[var(--platform-ink-muted)]">
+                                    <p
+                                        dir={textDirection(validation.summary, page)}
+                                        className="text-sm leading-6 text-[var(--platform-ink-muted)]"
+                                    >
                                         {validation.summary}
                                     </p>
                                 ) : null}
@@ -1353,7 +1367,7 @@ export function ProblemProposalEditor({
                             event.target.value as ProblemProposalDraftInput['metricPreference'],
                         )
                     }
-                    className="mt-2 min-h-12 w-full border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm sm:max-w-xl"
+                    className="mt-2 block min-h-12 w-full border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-3 text-sm sm:max-w-xl"
                 >
                     {(
                         [
@@ -1476,7 +1490,10 @@ export function ProblemProposalEditor({
                         <Info className="h-4 w-4" aria-hidden="true" />
                         {t('review.feedbackTitle')}
                     </p>
-                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--platform-ink-muted-strong)]">
+                    <p
+                        dir={textDirection(proposal.latestReview.reviewerMessage, page)}
+                        className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--platform-ink-muted-strong)]"
+                    >
                         {proposal.latestReview.reviewerMessage}
                     </p>
                 </div>
@@ -1611,7 +1628,7 @@ export function ProblemProposalEditor({
                                 {t('review.deleteDraftAction')}
                             </button>
                         </AlertDialogTrigger>
-                        <AlertDialogContent className="rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)]">
+                        <AlertDialogContent className="platform-overlay-surface rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)]">
                             <AlertDialogHeader>
                                 <AlertDialogTitle>
                                     {t('review.deleteConfirmTitle')}
@@ -1653,7 +1670,7 @@ export function ProblemProposalEditor({
                         editorContext.target.scope === 'CATALOG'
                             ? undefined
                             : hostingT('approvedDescription', {
-                                  competition: editorContext.targetName,
+                                  competition: isolated(editorContext.targetName, page),
                               })
                     }
                 />
@@ -1681,7 +1698,9 @@ export function ProblemProposalEditor({
                         <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                         {editorContext.target.scope === 'CATALOG'
                             ? t('editor.back')
-                            : hostingT('back', { competition: editorContext.targetName })}
+                            : hostingT('back', {
+                                  competition: isolated(editorContext.targetName, page),
+                              })}
                     </Link>
                     <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                         <div>
@@ -1689,7 +1708,10 @@ export function ProblemProposalEditor({
                                 <Lightbulb className="h-4 w-4" aria-hidden="true" />
                                 {proposal ? t('editor.editEyebrow') : t('editor.newEyebrow')}
                             </p>
-                            <h1 className="mt-3 text-balance text-3xl font-bold tracking-[-0.045em] text-[var(--platform-ink)] sm:text-4xl">
+                            <h1
+                                dir={textDirection(fields.title, page)}
+                                className="mt-3 text-balance text-3xl font-bold tracking-[-0.045em] text-[var(--platform-ink)] sm:text-4xl"
+                            >
                                 {fields.title || t('untitled')}
                             </h1>
                         </div>
@@ -1702,7 +1724,7 @@ export function ProblemProposalEditor({
                                     />
                                 ) : dirty ? (
                                     <Clock3
-                                        className="h-3.5 w-3.5 text-[var(--platform-coral)]"
+                                        className="h-3.5 w-3.5 text-[var(--platform-coral-strong)]"
                                         aria-hidden="true"
                                     />
                                 ) : (
@@ -1735,7 +1757,7 @@ export function ProblemProposalEditor({
                         </span>
                         <p className="text-sm leading-6 text-[var(--platform-ink-muted)]">
                             {hostingT('scopeDescription', {
-                                competition: editorContext.targetName,
+                                competition: isolated(editorContext.targetName, page),
                             })}
                         </p>
                     </div>
@@ -1748,7 +1770,7 @@ export function ProblemProposalEditor({
                     >
                         <p className="flex items-start gap-2">
                             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                            {error}
+                            <OwnDirection>{error}</OwnDirection>
                         </p>
                         {hasConflict ? (
                             <button
@@ -1828,7 +1850,7 @@ export function ProblemProposalEditor({
                                                 />
                                             ) : (
                                                 <ChevronRight
-                                                    className="ms-auto hidden h-4 w-4 opacity-45 lg:block rtl:rotate-180"
+                                                    className="ms-auto hidden h-4 w-4 opacity-75 lg:block rtl:rotate-180"
                                                     aria-hidden="true"
                                                 />
                                             )}

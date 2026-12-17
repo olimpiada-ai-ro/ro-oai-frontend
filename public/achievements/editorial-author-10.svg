@@ -1,7 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <circle cx="32" cy="32" r="30" fill="#6D38D9"/>
-  <path d="M12 20c8-2 15 0 20 5v25c-5-5-12-7-20-5V20ZM52 20c-8-2-15 0-20 5v25c5-5 12-7 20-5V20Z" fill="#F8F6FF" stroke="#18142B" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M18 27c4 0 7 1 9 3M18 33c4 0 7 1 9 3M46 27c-4 0-7 1-9 3M46 33c-4 0-7 1-9 3" stroke="#FF7468" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="48" cy="17" r="9" fill="#D9FF63" stroke="#18142B" stroke-width="2"/>
-  <path d="M44 17h8M47 13v8" stroke="#18142B" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="mint" x2="0" y2="100%"><stop offset="0%" stop-color="#d2fff1"/><stop offset="44%" stop-color="#80f2cb"/><stop offset="47%" stop-color="#25cfac"/><stop offset="100%" stop-color="#098682"/></linearGradient>
+<linearGradient id="pearl" x2="0" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="44%" stop-color="#ffffff"/><stop offset="47%" stop-color="#f2f0ff"/><stop offset="100%" stop-color="#ece6ff"/></linearGradient>
+<linearGradient id="lime" x2="0" y2="100%"><stop offset="0%" stop-color="#fbffdd"/><stop offset="44%" stop-color="#e7f996"/><stop offset="47%" stop-color="#cce34e"/><stop offset="100%" stop-color="#82a21a"/></linearGradient>
+<linearGradient id="goldMetal" x2="70%" y2="100%"><stop offset="0%" stop-color="#fff4bf"/><stop offset="34%" stop-color="#ffdc71"/><stop offset="41%" stop-color="#ffdc71"/><stop offset="42%" stop-color="#ffb538"/><stop offset="82%" stop-color="#c05a23"/><stop offset="100%" stop-color="#ffb538"/></linearGradient>
+<linearGradient id="violetDark" x2="0" y2="100%"><stop offset="0%" stop-color="#673dda"/><stop offset="50%" stop-color="#371989"/><stop offset="100%" stop-color="#241b4f"/></linearGradient>
+</defs>
+<path d="M64 82Q42 68 8 67V110Q37 107 64 120Z" fill="url(#mint)" stroke="#1c1738" stroke-width="4"/>
+<path d="M64 72Q44 57 15 58V102Q40 102 64 113Z" fill="url(#pearl)" stroke="#1c1738" stroke-width="3.4"/>
+<path d="M18 94Q46 94 62 105V109Q45 100 18 100Z" fill="#80f2cb"/>
+<path d="M23 77Q43 78 54 85M23 86Q43 87 54 94" stroke="#098682" stroke-width="2.7"/>
+<g transform="translate(128 0) scale(-1 1)"><path d="M64 82Q42 68 8 67V110Q37 107 64 120Z" fill="url(#mint)" stroke="#1c1738" stroke-width="4"/>
+<path d="M64 72Q44 57 15 58V102Q40 102 64 113Z" fill="url(#pearl)" stroke="#1c1738" stroke-width="3.4"/>
+<path d="M18 94Q46 94 62 105V109Q45 100 18 100Z" fill="#80f2cb"/>
+<path d="M23 77Q43 78 54 85M23 86Q43 87 54 94" stroke="#098682" stroke-width="2.7"/>
+</g><path d="M64 77V118" stroke="#1c1738" stroke-width="4"/>
+<path d="M37 53L20 26L44 33L51 18L64 32V62Z" fill="url(#lime)" stroke="#1c1738" stroke-width="3.8"/>
+<g transform="translate(128 0) scale(-1 1)"><path d="M37 53L20 26L44 33L51 18L64 32V62Z" fill="url(#lime)" stroke="#1c1738" stroke-width="3.8"/>
+</g><path d="M64 6L91 45L79 72H49L37 45Z" fill="url(#goldMetal)" stroke="#1c1738" stroke-width="4.2"/>
+<path d="M64 13V68H51L41 45Z" fill="#ffedaa"/>
+<path d="M64 11V44" stroke="#1c1738" stroke-width="3.8"/>
+<circle cx="64" cy="46" r="6" fill="#1c1738"/>
+<path d="M40 60H88L94 96L64 115L34 96Z" fill="url(#violetDark)" stroke="#1c1738" stroke-width="4"/>
+<path d="M43 65H85M40 94L64 108L88 94" stroke="#d0baff" stroke-width="2.4"/>
+<g transform="translate(64 83) scale(0.900) translate(-21.5 -15)"><g transform="translate(0 1.6)" stroke="#1c1738" stroke-width="3.5"><g transform="translate(0 0)"><path fill-rule="evenodd" d="M1 6L9 0H15V24H20V30H1V24H8V9L1 13Z"/>
+</g><g transform="translate(23 0)"><path fill-rule="evenodd" d="M5 0H15L20 5V25L15 30H5L0 25V5ZM8 6L7 7V23L8 24H12L13 23V7L12 6Z"/>
+</g></g><g fill="url(#pearl)"><g transform="translate(0 0)"><path fill-rule="evenodd" d="M1 6L9 0H15V24H20V30H1V24H8V9L1 13Z"/>
+</g><g transform="translate(23 0)"><path fill-rule="evenodd" d="M5 0H15L20 5V25L15 30H5L0 25V5ZM8 6L7 7V23L8 24H12L13 23V7L12 6Z"/>
+</g></g></g><g transform="translate(83 40) scale(0.9)"><path d="M-2-9H2V-3H4V-2H9V2H3V4H2V9H-2V3H-4V2H-9V-2H-3V-4H-2Z" fill="#fffefa"/>
+</g>
 </svg>

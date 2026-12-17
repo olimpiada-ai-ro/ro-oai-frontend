@@ -157,7 +157,7 @@ export function LevelBadge({
             {/* Tier icon (shown above the badge for larger sizes) */}
             {showTierIcon && !isCompact && (
                 <span
-                    className={cn('absolute -top-1 -right-1 z-20', sizeStyle.icon)}
+                    className={cn('absolute -top-1 -end-1 z-20', sizeStyle.icon)}
                     aria-hidden="true"
                 >
                     {tierConfig.icon}

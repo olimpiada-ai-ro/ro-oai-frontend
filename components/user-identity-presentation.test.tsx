@@ -33,6 +33,7 @@ describe('UserIdentityPresentation', () => {
     const visibleSurfaces: IdentityPresentationSurface[] = [
         'PROFILE',
         'AUTHOR',
+        'COMMUNITY',
         'GLOBAL_LEADERBOARD',
         'PROBLEM_LEADERBOARD',
         'CASUAL_COMPETITION_LEADERBOARD',
@@ -48,6 +49,37 @@ describe('UserIdentityPresentation', () => {
         );
 
         expect(screen.getByText('IOAI 2026 Champion')).toBeInTheDocument();
+    });
+
+    it.each(visibleSurfaces)('renders the same verified group treatment on %s', (surface) => {
+        render(
+            <UserIdentityPresentation
+                surface={surface}
+                username="pixel"
+                identityPresentation={{
+                    title: { id: null, code: 'GROUP_ADMIN', name: 'Admin', color: 'PURPLE' },
+                    usernameStyle: { color: 'PURPLE' },
+                    badgeIcon: 'SHIELD_CHECK',
+                }}
+            />,
+        );
+        expect(screen.getByText('pixel')).toHaveClass('user-identity-color--purple');
+        const title = screen.getByTestId('user-identity-title');
+        expect(title).toHaveClass('user-identity-color--purple');
+        expect(title).toHaveTextContent('Admin');
+        expect(title.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('never infers membership from a displayed name or a raw role', () => {
+        render(
+            <UserIdentityPresentation
+                username="Admin"
+                surface="COMMUNITY"
+                identityPresentation={{ roles: ['ADMIN'] }}
+            />,
+        );
+        expect(screen.queryByTestId('user-identity-title')).toBeNull();
+        expect(screen.getByText('Admin')).not.toHaveClass('user-identity-color--purple');
     });
 
     it('suppresses both the title and username effects on restricted competition leaderboards', () => {
@@ -77,6 +109,7 @@ describe('UserIdentityPresentation', () => {
                         font: '[font-family:evil]',
                         effect: 'animate-spin',
                     },
+                    badgeIcon: '__proto__',
                     usernameStyle: {
                         color: 'attacker-class',
                         font: 'attacker-font',
@@ -90,6 +123,7 @@ describe('UserIdentityPresentation', () => {
         expect(title).toHaveClass('user-identity-color--default');
         expect(title).toHaveClass('user-identity-font--default');
         expect(title).toHaveClass('user-identity-effect--none');
+        expect(title.querySelector('svg')).toBeNull();
         expect(document.documentElement.innerHTML).not.toContain('attacker-class');
         expect(document.documentElement.innerHTML).not.toContain('[font-family:evil]');
     });
@@ -110,6 +144,20 @@ describe('UserIdentityPresentation', () => {
         expect(title).toHaveAttribute('dir', 'auto');
         expect(title.previousElementSibling).toHaveAttribute('aria-hidden', 'true');
         expect(title.previousElementSibling).toHaveAttribute('dir', 'ltr');
+    });
+
+    it('isolates the name alone, so that the title follows it as the page reads', () => {
+        render(
+            <UserIdentityPresentation
+                username="mihai_"
+                identityPresentation={presentation}
+                surface="PROFILE"
+            />,
+        );
+
+        const name = screen.getByText('mihai_');
+        expect(name).toHaveAttribute('dir', 'auto');
+        expect(name.parentElement).not.toHaveAttribute('dir');
     });
 
     it('disables shimmer and glitter animation for reduced-motion users', () => {

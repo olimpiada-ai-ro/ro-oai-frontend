@@ -505,11 +505,146 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "redigerbar Markdown-text"
+        },
+        "toolbar": {
+            "undo": "Ångra ({shortcut})",
+            "redo": "Gör om ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Blocktyp",
+                "selectBlockTypeTooltip": "Välj blocktyp"
+            },
+            "blockTypes": {
+                "paragraph": "Stycke",
+                "quote": "Citat",
+                "heading": "Rubrik {level}"
+            },
+            "bold": "Fet",
+            "removeBold": "Ta bort fetstil",
+            "italic": "Kursiv",
+            "removeItalic": "Ta bort kursiv stil",
+            "underline": "Understruken",
+            "removeUnderline": "Ta bort understrykning",
+            "strikethrough": "Genomstruken",
+            "removeStrikethrough": "Ta bort genomstrykning",
+            "inlineCode": "Kod i texten",
+            "removeInlineCode": "Ta bort kodformatering",
+            "toggleGroup": "Knappgrupp",
+            "bulletedList": "Punktlista",
+            "numberedList": "Numrerad lista",
+            "checkList": "Checklista",
+            "richText": "Visuell redigerare",
+            "source": "Markdown",
+            "image": "Infoga bild",
+            "link": "Infoga länk",
+            "table": "Infoga tabell",
+            "codeBlock": "Infoga kodblock",
+            "thematicBreak": "Infoga skiljelinje"
+        },
+        "codeBlock": {
+            "language": "Kodblockets språk",
+            "selectLanguage": "Välj kodblockets språk",
+            "inlineLanguage": "Språk"
+        },
+        "codeblock": {
+            "delete": "Ta bort kodblock",
+            "continueAfter": "Fortsätt efter kodblocket",
+            "continueAfterHint": "Skapar ett stycke efter kodblocket. Du kan också trycka på Ctrl eller Command + Enter."
+        },
+        "createLink": {
+            "url": "Webbadress (URL)",
+            "urlPlaceholder": "Välj eller klistra in en webbadress",
+            "text": "Länktext",
+            "textTooltip": "Texten som visas i länken",
+            "title": "Länkens titel",
+            "titleTooltip": "Titeln som visas när du pekar på länken",
+            "saveTooltip": "Spara länk",
+            "cancelTooltip": "Avbryt ändringen"
+        },
+        "linkPreview": {
+            "open": "Öppna {url} i en ny flik",
+            "edit": "Redigera länk",
+            "copyToClipboard": "Kopiera länk",
+            "copied": "Kopierad!",
+            "remove": "Ta bort länk"
+        },
+        "imageEditor": {
+            "deleteImage": "Ta bort bild",
+            "editImage": "Redigera bild"
+        },
+        "uploadImage": {
+            "dialogTitle": "Ladda upp en bild",
+            "description": "Välj en PNG- eller JPEG-fil på högst 1 MB.",
+            "uploadInstructions": "Ladda upp en PNG- eller JPEG-bild från din enhet",
+            "alt": "Alternativtext",
+            "title": "Titel (valfritt)",
+            "fileRequired": "Välj en bild innan du fortsätter.",
+            "uploadError": "Bilden kunde inte laddas upp.",
+            "uploading": "Laddar upp...",
+            "add": "Lägg till bild"
+        },
+        "table": {
+            "deleteTable": "Ta bort tabell",
+            "columnMenu": "Kolumnmeny",
+            "textAlignment": "Textjustering",
+            "alignLeft": "Vänsterjustera",
+            "alignCenter": "Centrera",
+            "alignRight": "Högerjustera",
+            "insertColumnLeft": "Infoga kolumn till vänster",
+            "insertColumnRight": "Infoga kolumn till höger",
+            "deleteColumn": "Ta bort den här kolumnen",
+            "rowMenu": "Radmeny",
+            "insertRowAbove": "Infoga rad ovanför",
+            "insertRowBelow": "Infoga rad nedanför",
+            "deleteRow": "Ta bort den här raden",
+            "addColumn": "Lägg till kolumn",
+            "addRow": "Lägg till rad"
+        },
+        "dialogControls": {
+            "save": "Spara",
+            "cancel": "Avbryt"
+        },
+        "code": {
+            "area": "Kod",
+            "find": "Sök",
+            "replaceWith": "Ersätt med",
+            "next": "nästa",
+            "previous": "föregående",
+            "all": "alla",
+            "matchCase": "matcha skiftläge",
+            "regexp": "regex",
+            "byWord": "hela ord",
+            "replace": "ersätt",
+            "replaceAll": "ersätt alla",
+            "close": "stäng",
+            "currentMatch": "aktuell träff",
+            "onLine": "på rad",
+            "replacedMatch": "träffen på rad {line} har ersatts",
+            "replacedMatches": "ersatta träffar: {count}",
+            "goToLine": "Gå till rad",
+            "go": "OK",
+            "foldLine": "Fäll ihop raden",
+            "unfoldLine": "Fäll ut raden",
+            "foldedCode": "hopfälld kod",
+            "unfold": "fäll ut",
+            "foldedLines": "Hopfällda rader",
+            "unfoldedLines": "Utfällda rader",
+            "to": "till",
+            "selectionDeleted": "Den markerade texten har tagits bort",
+            "completions": "Förslag",
+            "controlCharacter": "Styrtecken",
+            "diagnostics": "Problem i koden",
+            "noDiagnostics": "Inga problem i koden"
+        }
+    },
     "header": {
         "openMenu": "Öppna meny",
         "closeMenu": "Stäng meny",
         "changeLanguage": "Byt språk",
-        "userMenu": "Användarmeny"
+        "userMenu": "Användarmeny",
+        "liveCompetitions": "Pågår: {count}"
     },
     "learningMaterials": {
         "badge": "Nytt",
@@ -540,7 +675,7 @@
         "subtitle": "Utforska och lös maskininlärningsutmaningar. Testa dina modeller och klättra på topplistan.",
         "ctaExplore": "Utforska problem",
         "oniaTitle": "Förbered dig för ONIA {season}",
-        "oniaSubtitle": "Riktiga problem inom maskininlärning, automatiskt bedömda och förklarade på rumänska. Gratis, från din första modell till landslaget.",
+        "oniaSubtitle": "Riktiga problem inom maskininlärning, automatiskt bedömda och förklarade på rumänska. Gratis för skolelever, studenter och yrkesverksamma, från din första modell till landslaget.",
         "ctaPractice": "Börja öva",
         "entryPathsLabel": "Välj din väg",
         "oniaStages": {
@@ -794,7 +929,7 @@
     },
     "leaderboard": {
         "title": "Global topplista",
-        "subtitle": "Toppdeltagare från alla maskininlärningsutmaningar",
+        "subtitle": "Två topplistor: ratingen, från tävlingar, och poängen, från problem.",
         "fullLeaderboard": "Fullständig topplista",
         "fullLeaderboardDesc": "Alla deltagare ordnade efter totalpoäng",
         "rank": "Rang",
@@ -855,8 +990,8 @@
         },
         "seasonSection": {
             "title": "Topplista för säsong {season}",
-            "institutionDescription": "Skolans elever, efter poäng som tjänats in sedan 1 september.",
-            "countyDescription": "Elever från det här länet, efter poäng som tjänats in sedan 1 september.",
+            "institutionDescription": "Deltagare från den här institutionen, efter de poäng de har tjänat sedan 1 september.",
+            "countyDescription": "Deltagare från det här länet, efter de poäng de har tjänat sedan 1 september.",
             "empty": "Ingen här har några poäng den här säsongen än.",
             "error": "Vi kunde inte ladda säsongens topplista."
         }
@@ -938,6 +1073,8 @@
         "privacySettingsDesc": "Kontrollera dina integritets- och datadelningspreferenser.",
         "publicProfile": "Offentlig profil",
         "publicProfileDesc": "Gör din profil synlig för andra användare",
+        "searchEngineIndexing": "Visa i sökmotorer",
+        "searchEngineIndexingDesc": "Låt Google och andra sökmotorer visa din offentliga profil. När du stänger av det kan det ta några veckor innan den försvinner ur resultaten.",
         "showInLeaderboard": "Visa på topplistan",
         "showInLeaderboardDesc": "Visa din rankning på offentliga topplistor",
         "shareSubmissionHistory": "Dela inlämningshistorik",
@@ -973,6 +1110,24 @@
             "saved": "Sparat.",
             "saveError": "Det gick inte att spara. Försök igen."
         },
+        "discord": {
+            "generate": "Skapa en kod här på MLCompete och kopiera den. Den gäller i fem minuter.",
+            "expiresAt": "Kopiera koden nedan. Den går ut kl. {time}.",
+            "instructions": "Skriv <command>/link</command> i #mlcompete och välj kommandot från ONIA. Klistra in koden i fältet <field>code</field> och tryck på Enter. Skicka aldrig koden i chatten.",
+            "description": "<command>/progress</command> publicerar dina resultat i kanalen. Välj <command>private:True</command> för att se dem privat. Du kan sedan dela dem med <share>Share</share>.",
+            "commands": "Svaren på <command>/challenge</command> och <command>/help</command> är offentliga. Använd <command>/unlink</command> för att koppla från kontona.",
+            "retention": "MLCompete sparar ditt Discord-id så länge kontona är kopplade.",
+            "join": "Gå med i ONIA-servern",
+            "guide": "Guide till MLCompete och Academia AI",
+            "create": "Skapa kod",
+            "check": "Kontrollera status",
+            "linked": "Ansluten",
+            "unlinked": "Inte ansluten",
+            "unlink": "Koppla från",
+            "expired": "Koden har gått ut. Kontrollera status eller skapa en ny kod.",
+            "copyFailed": "Markera koden och kopiera den manuellt.",
+            "error": "Det gick inte att uppdatera anslutningen till Discord. Försök igen."
+        },
         "emailVisibility": {
             "title": "E-post på din profil",
             "description": "Din e-postadress är som standard dold för andra användare. Aktivera detta endast om du vill att personer som öppnar din profil ska se en kontaktadress.",
@@ -995,7 +1150,7 @@
             "enabledSince": "Aktiverad sedan {date}",
             "resend": "Skicka länken igen",
             "resent": "Vi har skickat en ny bekräftelselänk.",
-            "tooSoon": "Vänta en minut innan du skickar ett nytt e-postmeddelande.",
+            "tooSoon": "Du kan skicka ett e-postmeddelande i minuten och högst 10 på 24 timmar. Försök igen senare.",
             "saveError": "Det gick inte att spara synligheten för din e-post. Försök igen."
         },
         "consentGeneralAnouncements": "Allmänna meddelanden",
@@ -1592,13 +1747,17 @@
             "title": "Senaste tävlingar",
             "subtitle": "Utforska senaste maskininlärningstävlingar",
             "viewAll": "Visa alla tävlingar"
+        },
+        "live": {
+            "title": "Pågår just nu",
+            "subtitle": "De är öppna just nu. Gå med, skicka in dina lösningar och klättra på topplistan medan det fortfarande finns tid."
         }
     },
     "competitionMode": {
-        "title": "Du deltar i en omgång i tävlingsläge",
+        "title": "Plattformen är i tävlingsläge",
         "badge": "Pågår",
-        "description": "Fram till att omgången är slut är övningsdelen stängd för dig, eftersom du deltar i en omgång som körs i tävlingsläge. När omgången är slut blir allt tillgängligt igen.",
-        "closedLabel": "Stängt för dig fram till dess",
+        "description": "Tävlingsläget är aktivt. Övning är stängd för alla, inloggade eller inte, tills läget inaktiveras.",
+        "closedLabel": "Stängt fram till dess",
         "closed": {
             "problems": "Problem",
             "path": "ONIA-vägen",
@@ -1606,13 +1765,7 @@
             "editorials": "Problemlösningar",
             "articles": "Artiklar"
         },
-        "open": "Din omgång och tävlingssidan förblir öppna.",
-        "visitor": {
-            "title": "Plattformen är i tävlingsläge",
-            "description": "En omgång pågår i tävlingsläge, och övningsdelen är stängd tills den är slut. När omgången är slut blir allt tillgängligt igen.",
-            "closedLabel": "Stängt fram till dess",
-            "open": "Tävlingssidan förblir öppen."
-        }
+        "open": "Tävlingssidan förblir öppen."
     },
     "competitionSeries": {
         "eyebrow": "Tävlingsserie",
@@ -2077,7 +2230,9 @@
             "RARE": "Sällsynt",
             "EPIC": "Episk",
             "LEGENDARY": "Legendarisk"
-        }
+        },
+        "levelNote": "Varje prestation ger dig XP, och XP höjer din nivå. Ratingen är separat: den kommer bara från ratingomgångar.",
+        "levelNoteLink": "Vad är skillnaden?"
     },
     "level": {
         "level": "Nivå",
@@ -2089,11 +2244,11 @@
         "viewAchievements": "Visa prestationer",
         "maxLevel": "Maxnivå",
         "maxLevelAchieved": "Maxnivå uppnådd!",
-        "tierNovice": "Nybörjare",
-        "tierApprentice": "Lärling",
-        "tierExpert": "Expert",
-        "tierMaster": "Mästare",
-        "tierLegend": "Legend",
+        "tierNovice": "Brons",
+        "tierApprentice": "Silver",
+        "tierExpert": "Guld",
+        "tierMaster": "Platina",
+        "tierLegend": "Diamant",
         "levelUp": "Nivå upp!",
         "newLevel": "Du nådde nivå {level}!",
         "tierChange": "Ny nivå: {tier}!",
@@ -2111,11 +2266,11 @@
             "tierReached": "Du nådde {tier}-nivån!"
         },
         "tiers": {
-            "NOVICE": "Nybörjare",
-            "APPRENTICE": "Lärling",
-            "EXPERT": "Expert",
-            "MASTER": "Mästare",
-            "LEGEND": "Legend"
+            "NOVICE": "Brons",
+            "APPRENTICE": "Silver",
+            "EXPERT": "Guld",
+            "MASTER": "Platina",
+            "LEGEND": "Diamant"
         },
         "tierDescriptions": {
             "NOVICE": "Nivå 1-10: Börjar din resa",
@@ -3571,28 +3726,172 @@
         }
     },
     "rating": {
-        "tiers": {
-            "PERCEPTRON": "Perceptron",
-            "NETWORK": "Nätverk",
-            "ENSEMBLE": "Ensemble",
-            "TRANSFORMER": "Transformer",
-            "SINGULARITY": "Singularitet"
+        "titles": {
+            "NOVICE": "Nybörjare",
+            "APPRENTICE": "Lärling",
+            "PRACTITIONER": "Utövare",
+            "SPECIALIST": "Specialist",
+            "EXPERT": "Expert",
+            "CANDIDATE_MASTER": "Kandidatmästare",
+            "MASTER": "Mästare",
+            "GRANDMASTER": "Stormästare"
         },
-        "title": "Rating",
-        "description": "Uppdateras efter varje ratingomgång: den går upp när du presterar över förväntan och ner när du presterar under.",
         "unrated": "Ingen rating än",
-        "unratedHint": "Din rating visas efter den första ratingomgången du deltar i.",
+        "unratedHint": "Din rating visas efter den första ratingomgången du deltar i. Alla börjar på {start}.",
         "unratedHintOther": "Ratingen visas efter den första ratingomgången.",
-        "current": "Nuvarande rating",
-        "peak": "Högsta",
-        "contests": "{count, plural, one {# omgång} other {# omgångar}}",
-        "nextTier": "{points} poäng kvar till {tier}.",
-        "topTier": "Den högsta nivån.",
-        "chartLabel": "Rating efter varje omgång",
-        "history": "Senaste omgångar",
-        "place": "{rank} av {fieldSize}",
         "loadError": "Vi kunde inte ladda ratingen.",
-        "start": "Före den första ratingomgången"
+        "current": "Nuvarande rating",
+        "sinceLastRound": "sedan senaste omgången",
+        "firstRating": "första rating",
+        "peak": "Högsta",
+        "place": "Plats",
+        "placeAmong": "av {count}",
+        "placeTop": "topp {percent} %",
+        "placeHidden": "inte på topplistorna",
+        "rounds": "Omgångar",
+        "roundsRated": "med rating",
+        "bestRound": "Bästa omgång",
+        "performance": "Prestation",
+        "nextTitleLabel": "Till nästa titel",
+        "nextTitle": "{points, plural, one {# poäng} other {# poäng}} till {title}",
+        "topTitle": "Den högsta titeln",
+        "chartLabel": "Ratingen efter varje omgång, ritad över titlarna",
+        "chartStart": "Start",
+        "chartStartHint": "Här börjar alla, före den första ratingomgången",
+        "legendRating": "Rating",
+        "legendPerformance": "Prestation i omgången",
+        "legendRange": "Uppskattat intervall",
+        "tipPlace": "Plats",
+        "tipChange": "Förändring",
+        "tipRange": "Intervall",
+        "historyTitle": "Omgångarna, en i taget",
+        "colRound": "Omgång",
+        "colPlace": "Plats",
+        "colChange": "Förändring",
+        "colRating": "Rating",
+        "placeOf": "{rank} av {fieldSize}",
+        "countsHalf": "räknas till hälften",
+        "became": "blev {title}",
+        "startsAs": "börjar som {title}",
+        "deltaUp": "upp {points, plural, one {# poäng} other {# poäng}}",
+        "deltaDown": "ner {points, plural, one {# poäng} other {# poäng}}",
+        "deltaNone": "ingen förändring",
+        "board": {
+            "heading": "Ratinglista",
+            "description": "Alla med minst en ratingomgång, efter rating.",
+            "ratedCount": "{count, plural, one {# deltagare med rating} other {# deltagare med rating}}",
+            "colPlace": "Plats",
+            "colUser": "Användare",
+            "colRating": "Rating",
+            "colRounds": "Omgångar",
+            "colLast": "Senaste omgång",
+            "colPeak": "Högsta",
+            "distributionTitle": "Så fördelar sig ratingarna",
+            "distributionHint": "Hur många deltagare det finns för var 100:e poäng. Håll muspekaren över en kolumn eller tryck på den för att se titeln.",
+            "distributionYou": "Du · {rating}",
+            "binLabel": "{from}–{to}: {count, plural, =0 {inga deltagare} one {# deltagare} other {# deltagare}}",
+            "empty": "Ingen har någon rating än",
+            "emptyHint": "Ratingar visas efter den första ratingomgången.",
+            "you": "du",
+            "colLevel": "Nivå",
+            "titleCount": "{count, plural, =0 {Ingen ännu} one {# deltagare} other {# deltagare}}",
+            "titleShare": "{percent} av alla"
+        },
+        "round": {
+            "rated": "Ratingomgång",
+            "ratedHint": "Slutresultaten ändrar deltagarnas rating.",
+            "ratedHalf": "Ratingomgång, räknas till hälften",
+            "ratedHalfHint": "Slutresultaten ändrar deltagarnas rating, hälften så mycket som en full omgång.",
+            "colPerformance": "Prestation",
+            "colChange": "Ratingförändring",
+            "newTitle": "ny titel: {title}",
+            "firstRating": "första rating"
+        },
+        "guide": {
+            "eyebrow": "Så fungerar det",
+            "title": "Rating och nivå",
+            "lead": "På MLCompete kan du växa på två sätt. Din rating och din titel visar hur bra du är i tävling. Dina poäng, ditt XP och din nivå visar hur mycket erfarenhet du har samlat på dig. Båda är till för alla: skolelever, studenter och yrkesverksamma.",
+            "ladderTitle": "Titlarna",
+            "ladderLead": "En titel för var 200:e poäng. Varje titel har sitt eget märke, så att du kan skilja dem åt utan färg.",
+            "ladderColTitle": "Titel",
+            "ladderColFrom": "Rating",
+            "ladderColStudents": "Deltagare just nu",
+            "ladderFrom": "från {rating}",
+            "ladderBelow": "under {rating}",
+            "rulesTitle": "Ratingreglerna i korthet",
+            "ruleStartTitle": "Alla börjar på {start}",
+            "ruleStartBody": "Dina första omgångar tar dig snabbt dit du hör hemma. Så länge systemet ännu inte är säkert på dig visar det den försiktiga änden av sin uppskattning, så talet stiger i takt med att du deltar.",
+            "rulePerformanceTitle": "Varje omgång ger dig en prestation",
+            "rulePerformanceBody": "Det är den rating där din placering i omgången precis hade varit den förväntade, med tanke på vilka andra som deltog. Din rating rör sig mot din prestation.",
+            "ruleBoundedTitle": "En dålig omgång sänker dig inte",
+            "ruleBoundedBody": "Ju fler omgångar du har, desto mindre kan en enskild omgång flytta dig: högst omkring 70 poäng när du tävlar regelbundet.",
+            "ruleCompeteTitle": "Den ändras bara när du tävlar",
+            "ruleCompeteBody": "Din rating sjunker aldrig medan du är borta, och övning utanför ratingomgångar ändrar den inte.",
+            "ruleRoundsTitle": "Vilka omgångar som räknas",
+            "ruleRoundsBody": "Omgångar markerade som ratingomgångar räknas när deras slutliga topplista är offentlig. Din plats där avgör vem du kom före. Avslappnade omgångar räknas till hälften.",
+            "faqTitle": "Frågor",
+            "faqDownQuestion": "Varför sjönk min rating när jag hamnade i den övre halvan?",
+            "faqDownAnswer": "Ratingen jämför din plats med den som förväntas utifrån din rating och de andras. Om en högre plats förväntades av dig i det startfältet kan ett hyfsat resultat ändå hamna under den.",
+            "faqFirstQuestion": "Varför ändras ratingen så mycket efter den första omgången?",
+            "faqFirstAnswer": "Före den vet systemet ingenting om dig. En enda omgång berättar redan mycket, så de första förändringarna är stora och de senare små.",
+            "faqRangeQuestion": "Vad är det uppskattade intervallet i diagrammet?",
+            "faqRangeAnswer": "Hur säkert systemet är på dig. Intervallet är brett i början och smalnar av för varje omgång. Din rating ligger vid dess försiktiga ände.",
+            "faqTiesQuestion": "Räknas delade placeringar?",
+            "faqTiesAnswer": "Deltagare med samma plats på den slutliga topplistan är lika: ingen av dem slutade före den andra.",
+            "faqEarlyQuestion": "Jag blev klar med en omgång tidigt. Räknas den?",
+            "faqEarlyAnswer": "Ja. Alla på den slutliga topplistan räknas, utom diskvalificerade deltagare.",
+            "faqPastQuestion": "Kan en tidigare rating ändras?",
+            "faqPastAnswer": "Sällan. Ratingarna räknas om utifrån de slutliga topplistorna, så en rättelse av en gammal omgång, till exempel en diskvalificering, uppdaterar också ratingarna efter den.",
+            "formula": "Formeln är Elo-MMR, publicerad av Aram Ebtekar och Paul Liu 2021.",
+            "boardLink": "Se ratinglistan",
+            "compareTitle": "Vad är skillnaden?",
+            "compareShows": "Vad den visar",
+            "compareShowsCompetition": "Hur bra du är mot de andra",
+            "compareShowsPractice": "Hur mycket erfarenhet du har samlat på dig",
+            "compareFrom": "Var den kommer från",
+            "compareFromCompetition": "Din plats i ratingomgångar",
+            "compareFromPractice": "Poäng: ditt bästa resultat på varje problem. XP: dina prestationer",
+            "compareMoves": "Hur den rör sig",
+            "compareMovesCompetition": "Upp eller ner efter varje omgång",
+            "compareMovesPractice": "Den växer i din egen takt",
+            "compareReach": "Hur långt den når",
+            "compareReachCompetition": "8 titlar ({first} – {last})",
+            "compareReachPractice": "50 nivåer ({first} – {last})",
+            "compareGrow": "Så tar du dig framåt",
+            "compareGrowCompetition": "Delta i ratingomgångar",
+            "compareGrowPractice": "Lös problem och samla prestationer",
+            "compareNote": "Träning förbereder dig för omgångarna, och omgångarna visar vad du ska jobba på härnäst.",
+            "levelsTitle": "Nivåerna",
+            "levelsLead": "Varje prestation ger dig XP: ditt första lösta problem, en rad dagar i sträck, en publicerad artikel. XP höjer din nivå, från 1 till 50.",
+            "levelsColTier": "Steg",
+            "levelsColLevels": "Nivåer",
+            "faqEveryoneQuestion": "Vem är ratingen till för?",
+            "faqEveryoneAnswer": "För alla: skolelever, studenter eller yrkesverksamma. Bara resultat i ratingomgångar räknas. Vissa omgångar, som olympiadens, är bara för skolelever, medan vem som helst kan delta i de andra."
+        },
+        "tracks": {
+            "label": "Välj topplista",
+            "difference": "Rating eller nivå: vad är skillnaden?",
+            "competition": "Tävling",
+            "competitionWhat": "Rating och titel",
+            "competitionHint": "Tävlingsprestation. Den kommer bara från ratingomgångar och går upp eller ner efter varje omgång.",
+            "practice": "Träning",
+            "practiceWhat": "Poäng, XP och nivå",
+            "practiceHint": "Intjänad erfarenhet. Den kommer från problem och prestationer, växer med tiden och ändrar inte ratingen.",
+            "practiceHeading": "Träningstopplista",
+            "practiceDescription": "Poäng från bästa resultatet på varje problem. De ändrar inte ratingen.",
+            "nextLevel": "{xp} XP kvar till nivå {level}",
+            "nextLevelLabel": "Till nästa nivå",
+            "points": "Poäng",
+            "pointsPlace": "Plats efter poäng"
+        },
+        "nextRound": {
+            "upcoming": "Nästa ratingomgång",
+            "running": "Ratingomgång pågår",
+            "starts": "Startar: {date}",
+            "ends": "Slutar: {date}",
+            "open": "Visa omgången"
+        },
+        "chartTitle": "Ratinghistorik"
     },
     "siteSwitcher": {
         "label": "Olimpiada AI:s webbplatser",
@@ -4056,5 +4355,23 @@
             "eyebrow": "Plattformens regler"
         },
         "englishNotice": "Det här juridiska dokumentet finns för närvarande på engelska. För förtydliganden eller en tillgänglig version, kontakta <email>contact@olimpiada-ai.ro</email>."
+    },
+    "leaders": {
+        "title": "De bästa på MLCompete",
+        "subtitle": "De första i tävlingar, efter rating, och de första i problem, efter poäng. Nästa plats kan bli din.",
+        "competitors": "Topp {count} i tävlingar",
+        "competitorsLink": "Topplista efter rating",
+        "solvers": "Topp {count} i problem",
+        "solversLink": "Topplista efter poäng",
+        "place": "Plats {place}:",
+        "solved": "{count, plural, one {# problem löst} other {# problem lösta}}",
+        "points": "{count, plural, one {poäng} other {poäng}}",
+        "invite": "Det här kan vara du",
+        "inviteCompetition": "Delta i en omgång och kom med på topplistan.",
+        "inviteCompetitionCta": "Se tävlingarna",
+        "inviteProblems": "Lös ett problem och få poäng direkt.",
+        "inviteProblemsCta": "Välj ett problem",
+        "pause": "Stoppa rullningen",
+        "play": "Starta rullningen"
     }
 }

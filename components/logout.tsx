@@ -41,7 +41,7 @@ function LogoutState({ failed = false, onRetry }: { failed?: boolean; onRetry?: 
                 <span
                     className={`grid h-12 w-12 shrink-0 place-items-center border ${
                         failed
-                            ? 'border-[var(--platform-coral)] text-[var(--platform-coral)]'
+                            ? 'border-[var(--platform-coral)] text-[var(--platform-coral-strong)]'
                             : 'border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-[var(--platform-violet)]'
                     }`}
                 >

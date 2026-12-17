@@ -201,7 +201,9 @@ describe('organizer participant privacy and invitation permissions', () => {
         await waitFor(() =>
             expect(mocks.removeHostedCompetitionParticipant).toHaveBeenCalledWith(42, 2),
         );
-        expect(screen.queryByText('shared@example.org')).not.toBeInTheDocument();
+        await waitFor(() =>
+            expect(screen.queryByText('shared@example.org')).not.toBeInTheDocument(),
+        );
         expect(screen.queryByText('Shared Participant')).not.toBeInTheDocument();
         expect(screen.queryByText('Visible School')).not.toBeInTheDocument();
         expect(screen.getAllByText('participants.list.profileNotShared')).toHaveLength(2);

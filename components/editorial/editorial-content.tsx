@@ -1,10 +1,13 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useMemo } from 'react';
 import { ListIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { createLatexClickHandler } from '@/components/latex-content';
 import { RichHtml } from '@/components/rich-html';
+import { rewriteHeadings } from '@/lib/html-tokens';
+import { textDirection } from '@/lib/text-direction';
 
 /**
  * Represents a heading extracted from HTML content for table of contents.
@@ -51,44 +54,33 @@ function processEditorialHeadings(
     const headings: TocHeading[] = [];
     const usedIds = new Set<string>();
     let headingIndex = 0;
-    const headingRegex = /<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/gi;
 
-    const html = htmlContent.replace(
-        headingRegex,
-        (_, rawLevel: string, attributes: string, innerHtml: string) => {
-            const sourceLevel = Number.parseInt(rawLevel, 10);
-            const renderedLevel = demoteForPageHierarchy
-                ? Math.min(sourceLevel + 1, 6)
-                : sourceLevel;
-            const text = decodeHeadingText(innerHtml);
-            const existingIdMatch = attributes.match(
-                /\sid\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,
-            );
-            const requestedId =
-                existingIdMatch?.[1] ?? existingIdMatch?.[2] ?? existingIdMatch?.[3] ?? text;
-            const baseId = generateSlug(requestedId) || `section-${headingIndex + 1}`;
-            let id = baseId;
-            let duplicateIndex = 2;
+    // Headings and their attributes are read as a browser reads them, so that none is taken from
+    // an attribute value or a comment, and are written back so that it reads them the same.
+    const html = rewriteHeadings(htmlContent, (heading) => {
+        const renderedLevel = demoteForPageHierarchy
+            ? Math.min(heading.level + 1, 6)
+            : heading.level;
+        const text = decodeHeadingText(heading.content);
+        const requestedId = heading.attributes.find(({ name }) => name === 'id')?.value ?? text;
+        const baseId = generateSlug(requestedId) || `section-${headingIndex + 1}`;
+        let id = baseId;
+        let duplicateIndex = 2;
 
-            while (usedIds.has(id)) {
-                id = `${baseId}-${duplicateIndex}`;
-                duplicateIndex += 1;
-            }
-            usedIds.add(id);
+        while (usedIds.has(id)) {
+            id = `${baseId}-${duplicateIndex}`;
+            duplicateIndex += 1;
+        }
+        usedIds.add(id);
 
-            if (text) {
-                headings.push({ id, text, level: renderedLevel });
-            }
-            headingIndex += 1;
+        if (text) {
+            headings.push({ id, text, level: renderedLevel });
+        }
+        headingIndex += 1;
 
-            const cleanAttributes = attributes.replace(
-                /\s+id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i,
-                '',
-            );
-
-            return `<h${renderedLevel}${cleanAttributes} id="${id}">${innerHtml}</h${renderedLevel}>`;
-        },
-    );
+        const attributes = heading.attributes.filter(({ name }) => name !== 'id');
+        return { level: renderedLevel, attributes: [...attributes, { name: 'id', value: id }] };
+    });
 
     return { html, headings };
 }
@@ -131,6 +123,7 @@ type TableOfContentsProps = {
  */
 function TableOfContents({ headings }: TableOfContentsProps) {
     const t = useTranslations('editorial');
+    const page = useDirection();
     const minimumLevel = Math.min(...headings.map((heading) => heading.level));
 
     if (headings.length === 0) {
@@ -164,7 +157,7 @@ function TableOfContents({ headings }: TableOfContentsProps) {
                             className="flex min-h-11 items-center border border-transparent px-2 py-2 leading-5 text-[var(--platform-ink-muted)] transition-colors duration-200 hover:border-[var(--platform-line)] hover:bg-[var(--platform-paper)] hover:text-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:hover:text-[var(--platform-violet)]"
                             data-testid="toc-link"
                         >
-                            {heading.text}
+                            <bdi dir={textDirection(heading.text, page)}>{heading.text}</bdi>
                         </a>
                     </li>
                 ))}

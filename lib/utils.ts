@@ -1,5 +1,30 @@
 import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+/**
+ * `text-accent-foreground` can be read only on `bg-accent`. The shared buttons, menus and lists
+ * set both for the pointer and the keyboard (`hover:bg-accent hover:text-accent-foreground`),
+ * so another background for that state takes the text colour away too, and the label keeps its
+ * own. Otherwise a button with a pale `hover:bg-…` of its own got a white label.
+ */
+const twMerge = extendTailwindMerge<'accent-background' | 'accent-text'>({
+    extend: {
+        classGroups: {
+            'accent-background': ['bg-accent'],
+            'accent-text': ['text-accent-foreground'],
+        },
+        conflictingClassGroups: {
+            'accent-background': ['bg-color'],
+            'accent-text': ['text-color'],
+            'bg-color': ['accent-background', 'accent-text'],
+            'text-color': ['accent-text'],
+        },
+        // `bg-accent/10` is another background too.
+        conflictingClassGroupModifiers: {
+            'accent-background': ['accent-text'],
+        },
+    },
+});
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));

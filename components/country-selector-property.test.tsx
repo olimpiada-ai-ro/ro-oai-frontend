@@ -10,22 +10,19 @@
 
 import { describe } from 'vitest';
 import { fc, test } from '@fast-check/vitest';
+import { getCountrySearchTexts } from '@/lib/country-search';
+import { filterBySearch } from '@/lib/search-text';
 import type { Country } from '@/lib/types';
 
-// Helper function to filter countries (mirrors the logic in CountrySelector)
+// What CountrySelector shows for a search
 function filterCountries(
     countries: Country[],
     searchQuery: string,
     locale: string = 'en',
 ): Country[] {
-    // Handle empty or whitespace-only queries
-    if (!searchQuery || searchQuery.trim() === '') return countries;
-
-    const query = searchQuery.toLowerCase();
-    return countries.filter((country) => {
-        const name = locale === 'ro' && country.nameRo ? country.nameRo : country.name;
-        return name.toLowerCase().includes(query) || country.code.toLowerCase().includes(query);
-    });
+    return filterBySearch(countries, searchQuery, locale, (country) =>
+        getCountrySearchTexts(country, locale),
+    );
 }
 
 // Helper function to check if flag has accessibility attributes
@@ -63,31 +60,31 @@ describe('CountrySelector Property-Based Tests', () => {
         /**
          * **Feature: user-country-selection, Property 5: Search Filtering Correctness**
          *
-         * For any search query string, all countries in the filtered results should have
-         * names that contain the query string (case-insensitive).
+         * A country is found by any part of any of its names and of its code, in capitals or
+         * not, and a search that no name and no code has finds nothing.
          *
          * **Validates: Requirements 3.2**
          */
-        test.prop([countriesArbitrary, searchQueryArbitrary], { numRuns: 100 })(
-            'all filtered countries should contain the search query in their name or code',
-            (countries, query) => {
-                const filtered = filterCountries(countries, query, 'en');
+        test.prop([countriesArbitrary, fc.nat(), fc.nat(), fc.nat()], { numRuns: 100 })(
+            'every country should be found by any part of its names and code',
+            (countries, whichCountry, start, length) => {
+                const country = countries[whichCountry % countries.length];
 
-                // If query is empty, all countries should be returned
-                if (!query || query.trim() === '') {
-                    expect(filtered.length).toBe(countries.length);
-                    return;
+                for (const text of getCountrySearchTexts(country, 'en')) {
+                    if (!text) continue;
+                    const from = start % text.length;
+                    const part = text.slice(from, from + 1 + (length % text.length));
+
+                    expect(filterCountries(countries, part, 'en')).toContain(country);
                 }
+            },
+        );
 
-                const lowerQuery = query.toLowerCase();
-
-                // Every filtered country should contain the query in name or code
-                filtered.forEach((country) => {
-                    const nameMatch = country.name.toLowerCase().includes(lowerQuery);
-                    const codeMatch = country.code.toLowerCase().includes(lowerQuery);
-
-                    expect(nameMatch || codeMatch).toBe(true);
-                });
+        test.prop([countriesArbitrary], { numRuns: 100 })(
+            'a search that no country has should find nothing',
+            (countries) => {
+                // Longer than any generated name
+                expect(filterCountries(countries, 'x'.repeat(60), 'en')).toEqual([]);
             },
         );
 
@@ -126,44 +123,6 @@ describe('CountrySelector Property-Based Tests', () => {
                 filtered.forEach((filteredCountry) => {
                     const exists = countries.some((c) => c.code === filteredCountry.code);
                     expect(exists).toBe(true);
-                });
-            },
-        );
-
-        test.prop([countriesArbitrary, searchQueryArbitrary], { numRuns: 100 })(
-            'should filter by country code as well as name',
-            (countries, query) => {
-                if (!query || query.trim() === '') return;
-
-                const filtered = filterCountries(countries, query, 'en');
-                const lowerQuery = query.toLowerCase();
-
-                // Check that filtering works for both name and code
-                filtered.forEach((country) => {
-                    const nameMatch = country.name.toLowerCase().includes(lowerQuery);
-                    const codeMatch = country.code.toLowerCase().includes(lowerQuery);
-
-                    // At least one should match
-                    expect(nameMatch || codeMatch).toBe(true);
-                });
-            },
-        );
-
-        test.prop([countriesArbitrary, searchQueryArbitrary], { numRuns: 100 })(
-            'should use Romanian names when locale is ro',
-            (countries, query) => {
-                if (!query || query.trim() === '') return;
-
-                const filteredRo = filterCountries(countries, query, 'ro');
-                const lowerQuery = query.toLowerCase();
-
-                // When locale is 'ro', should search in nameRo if available
-                filteredRo.forEach((country) => {
-                    const name = country.nameRo || country.name;
-                    const nameMatch = name.toLowerCase().includes(lowerQuery);
-                    const codeMatch = country.code.toLowerCase().includes(lowerQuery);
-
-                    expect(nameMatch || codeMatch).toBe(true);
                 });
             },
         );

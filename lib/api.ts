@@ -36,8 +36,14 @@ function fetchApiRequest(input: string | URL, init: RequestInit): Promise<Respon
  * - On the server: uses getServerSession to ensure token refresh and adds Authorization.
  * - On the client: uses next-auth/react getSession to read the token and adds Authorization.
  * - Defaults to no-store cache and includes Accept header.
+ * - `background` is for what a page asks for by itself. When the session has ended, the 401 is
+ *   the answer: nobody is logged out, and taken away, from a page they are only reading.
  */
-export async function fetchApi(input: string | URL, init?: RequestInit): Promise<Response> {
+export async function fetchApi(
+    input: string | URL,
+    init?: RequestInit,
+    { background = false }: { background?: boolean } = {},
+): Promise<Response> {
     // Client-side branch: avoid calling server-only APIs
     if (typeof window !== 'undefined') {
         const url = input.toString();
@@ -82,7 +88,7 @@ export async function fetchApi(input: string | URL, init?: RequestInit): Promise
                 const refreshedSession = await getClientSession();
                 // Retry once with possibly refreshed token
                 response = await doFetch(refreshedSession);
-                if (response.status === 401) {
+                if (response.status === 401 && !background) {
                     // Still unauthorized: the shared logout latch prevents concurrent requests
                     // from starting competing navigation flows.
                     await handleLogout();
@@ -193,6 +199,7 @@ export async function createQuestion(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -242,6 +249,7 @@ export async function getComments(problemId: number): Promise<import('./types').
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -300,6 +308,7 @@ export async function getUserComments(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -333,6 +342,7 @@ export async function getUnreadCount(): Promise<number> {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -411,6 +421,7 @@ export async function getCommentsForModeration(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -471,6 +482,7 @@ export async function answerQuestion(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -529,6 +541,7 @@ export async function updateCommentVisibility(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -566,6 +579,7 @@ export async function getModerationStats(): Promise<import('./types').CommentSta
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -606,6 +620,7 @@ export async function getCounties(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -638,6 +653,7 @@ export async function getCountyById(countyId: number): Promise<import('./types')
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -717,10 +733,26 @@ export async function getInstitutions(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
     }
+}
+
+/**
+ * A school as the API sends it, with its dates read. Public pages never keep a moderator's
+ * email, even if an older API sends one.
+ */
+export function toInstitutionResponse(data: any): import('./types').InstitutionResponse {
+    return {
+        ...data,
+        createdAt: new Date(data.createdAt),
+        moderators: (data.moderators || []).map(({ email: _email, ...mod }: any) => ({
+            ...mod,
+            assignedAt: new Date(mod.assignedAt),
+        })),
+    };
 }
 
 /**
@@ -747,22 +779,12 @@ export async function getInstitutionById(
             );
         }
 
-        const data = await response.json();
-
-        // Transform ISO date strings to Date objects
-        return {
-            ...data,
-            createdAt: new Date(data.createdAt),
-            // Public pages never keep a moderator's email, even if an older API sends one.
-            moderators: (data.moderators || []).map(({ email: _email, ...mod }: any) => ({
-                ...mod,
-                assignedAt: new Date(mod.assignedAt),
-            })),
-        };
+        return toInstitutionResponse(await response.json());
     } catch (error) {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -827,6 +849,7 @@ export async function createMembershipRequest(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -871,6 +894,7 @@ export async function getMyMembershipRequests(): Promise<import('./types').Membe
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -912,6 +936,7 @@ export async function cancelMembershipRequest(requestId: number): Promise<void> 
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -952,6 +977,7 @@ export async function leaveInstitution(): Promise<void> {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1024,6 +1050,7 @@ export async function getInstitutionRankings(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1061,6 +1088,7 @@ export async function getCountyRankings(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1091,6 +1119,7 @@ export async function getCountries(): Promise<import('./types').Country[]> {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1117,6 +1146,7 @@ export async function getCountryOverviews(): Promise<import('./types').CountryOv
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1148,6 +1178,7 @@ export async function getCountryOverview(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1186,6 +1217,7 @@ export async function getCountryCounties(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1218,6 +1250,7 @@ export async function getCountryCountyById(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1255,6 +1288,7 @@ export async function getCountryRankings(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1333,6 +1367,7 @@ export async function createInstitution(request: {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1406,6 +1441,7 @@ export async function updateInstitution(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1453,6 +1489,7 @@ export async function deleteInstitution(institutionId: number): Promise<void> {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1508,6 +1545,7 @@ export async function assignInstitutionModerator(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1553,6 +1591,7 @@ export async function removeInstitutionModerator(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1629,6 +1668,7 @@ export async function getMembershipRequests(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1695,6 +1735,7 @@ export async function approveMembershipRequest(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1761,6 +1802,7 @@ export async function declineMembershipRequest(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1813,6 +1855,7 @@ export async function assignCountyModerator(countyId: number, userId: string): P
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1855,6 +1898,7 @@ export async function removeCountyModerator(countyId: number, userId: string): P
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1899,6 +1943,7 @@ export async function getCountyStatistics(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -1933,6 +1978,7 @@ export async function getInstitutionStatistics(institutionId: number): Promise<a
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2113,6 +2159,7 @@ export async function updateOnboardingDismissed(userId: string, dismissed: boole
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2170,6 +2217,7 @@ export async function updateUserProfile(updates: {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2212,6 +2260,7 @@ export async function fetchEditorial(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2252,6 +2301,7 @@ export async function fetchEditorialContributions(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2284,6 +2334,7 @@ export async function fetchAchievements(): Promise<import('./types').Achievement
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2320,6 +2371,7 @@ export async function fetchAchievementById(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2361,6 +2413,7 @@ export async function fetchUserAchievements(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2402,6 +2455,7 @@ export async function fetchUserProgress(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2443,6 +2497,7 @@ export async function fetchUserShowcase(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2488,6 +2543,7 @@ export async function updateShowcase(userId: string, achievementIds: number[]): 
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2533,6 +2589,7 @@ export async function fetchUnnotifiedAchievements(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2579,6 +2636,7 @@ export async function markAchievementsNotified(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2615,6 +2673,7 @@ export async function fetchAchievementStats(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2666,6 +2725,7 @@ export async function fetchAchievementLeaderboard(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2740,6 +2800,7 @@ export async function getCategories(): Promise<import('./types').Category[]> {
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -2819,6 +2880,7 @@ export async function getProblemsWithFilters(
         if (error instanceof TypeError && error.message.includes('fetch')) {
             throw new Error(
                 'Network error: Unable to connect to the server. Please check your connection.',
+                { cause: error },
             );
         }
         throw error;
@@ -3064,9 +3126,14 @@ export async function createAppeals(
     return results;
 }
 
-export async function getMyAppeals(competitionId: number): Promise<AppealResponse[]> {
+export async function getMyAppeals(
+    competitionId: number,
+    options?: { background?: boolean },
+): Promise<AppealResponse[]> {
     const response = await fetchApi(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/competitions/${competitionId}/appeals/mine`,
+        undefined,
+        options,
     );
     if (response.status === 204) return [];
     if (!response.ok) throw new Error('Failed to fetch appeals');

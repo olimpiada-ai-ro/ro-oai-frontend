@@ -505,11 +505,146 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "bewerkbare Markdown-tekst"
+        },
+        "toolbar": {
+            "undo": "Ongedaan maken ({shortcut})",
+            "redo": "Opnieuw uitvoeren ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Bloktype",
+                "selectBlockTypeTooltip": "Bloktype kiezen"
+            },
+            "blockTypes": {
+                "paragraph": "Alinea",
+                "quote": "Citaat",
+                "heading": "Kop {level}"
+            },
+            "bold": "Vet",
+            "removeBold": "Vette opmaak verwijderen",
+            "italic": "Cursief",
+            "removeItalic": "Cursieve opmaak verwijderen",
+            "underline": "Onderstreept",
+            "removeUnderline": "Onderstreping verwijderen",
+            "strikethrough": "Doorgehaald",
+            "removeStrikethrough": "Doorhaling verwijderen",
+            "inlineCode": "Code in de tekst",
+            "removeInlineCode": "Code-opmaak verwijderen",
+            "toggleGroup": "Knoppengroep",
+            "bulletedList": "Lijst met opsommingstekens",
+            "numberedList": "Genummerde lijst",
+            "checkList": "Checklist",
+            "richText": "Visuele editor",
+            "source": "Markdown",
+            "image": "Afbeelding invoegen",
+            "link": "Link invoegen",
+            "table": "Tabel invoegen",
+            "codeBlock": "Codeblok invoegen",
+            "thematicBreak": "Scheidingslijn invoegen"
+        },
+        "codeBlock": {
+            "language": "Taal van het codeblok",
+            "selectLanguage": "Taal van het codeblok kiezen",
+            "inlineLanguage": "Taal"
+        },
+        "codeblock": {
+            "delete": "Codeblok verwijderen",
+            "continueAfter": "Verder na het codeblok",
+            "continueAfterHint": "Maakt een alinea na het codeblok. Je kunt ook op Ctrl of Command + Enter drukken."
+        },
+        "createLink": {
+            "url": "Webadres (URL)",
+            "urlPlaceholder": "Kies of plak een webadres",
+            "text": "Linktekst",
+            "textTooltip": "De tekst die als link wordt weergegeven",
+            "title": "Titel van de link",
+            "titleTooltip": "Titel die verschijnt als je de link aanwijst",
+            "saveTooltip": "Link opslaan",
+            "cancelTooltip": "Wijziging annuleren"
+        },
+        "linkPreview": {
+            "open": "{url} openen in een nieuw tabblad",
+            "edit": "Link bewerken",
+            "copyToClipboard": "Link kopiëren",
+            "copied": "Gekopieerd!",
+            "remove": "Link verwijderen"
+        },
+        "imageEditor": {
+            "deleteImage": "Afbeelding verwijderen",
+            "editImage": "Afbeelding bewerken"
+        },
+        "uploadImage": {
+            "dialogTitle": "Afbeelding uploaden",
+            "description": "Kies een PNG- of JPEG-bestand van maximaal 1 MB.",
+            "uploadInstructions": "Upload een PNG- of JPEG-afbeelding vanaf je apparaat",
+            "alt": "Alternatieve tekst",
+            "title": "Titel (optioneel)",
+            "fileRequired": "Kies een afbeelding voordat je verdergaat.",
+            "uploadError": "De afbeelding kon niet worden geüpload.",
+            "uploading": "Uploaden...",
+            "add": "Afbeelding toevoegen"
+        },
+        "table": {
+            "deleteTable": "Tabel verwijderen",
+            "columnMenu": "Kolommenu",
+            "textAlignment": "Tekstuitlijning",
+            "alignLeft": "Links uitlijnen",
+            "alignCenter": "Centreren",
+            "alignRight": "Rechts uitlijnen",
+            "insertColumnLeft": "Kolom links invoegen",
+            "insertColumnRight": "Kolom rechts invoegen",
+            "deleteColumn": "Deze kolom verwijderen",
+            "rowMenu": "Rijmenu",
+            "insertRowAbove": "Rij erboven invoegen",
+            "insertRowBelow": "Rij eronder invoegen",
+            "deleteRow": "Deze rij verwijderen",
+            "addColumn": "Kolom toevoegen",
+            "addRow": "Rij toevoegen"
+        },
+        "dialogControls": {
+            "save": "Opslaan",
+            "cancel": "Annuleren"
+        },
+        "code": {
+            "area": "Code",
+            "find": "Zoeken",
+            "replaceWith": "Vervangen door",
+            "next": "volgende",
+            "previous": "vorige",
+            "all": "alle",
+            "matchCase": "hoofdlettergevoelig",
+            "regexp": "regex",
+            "byWord": "hele woorden",
+            "replace": "vervangen",
+            "replaceAll": "alles vervangen",
+            "close": "sluiten",
+            "currentMatch": "huidig resultaat",
+            "onLine": "op regel",
+            "replacedMatch": "resultaat op regel {line} is vervangen",
+            "replacedMatches": "vervangen resultaten: {count}",
+            "goToLine": "Ga naar regel",
+            "go": "OK",
+            "foldLine": "Regel inklappen",
+            "unfoldLine": "Regel uitklappen",
+            "foldedCode": "ingeklapte code",
+            "unfold": "uitklappen",
+            "foldedLines": "Ingeklapte regels",
+            "unfoldedLines": "Uitgeklapte regels",
+            "to": "tot en met",
+            "selectionDeleted": "Geselecteerde tekst verwijderd",
+            "completions": "Suggesties",
+            "controlCharacter": "Besturingsteken",
+            "diagnostics": "Problemen in de code",
+            "noDiagnostics": "Geen problemen in de code"
+        }
+    },
     "header": {
         "openMenu": "Menu openen",
         "closeMenu": "Menu sluiten",
         "changeLanguage": "Taal wijzigen",
-        "userMenu": "Gebruikersmenu"
+        "userMenu": "Gebruikersmenu",
+        "liveCompetitions": "Lopend: {count}"
     },
     "learningMaterials": {
         "badge": "Nieuw",
@@ -540,7 +675,7 @@
         "subtitle": "Verken en los machine learning uitdagingen op. Test je modellen en klim in de ranglijst.",
         "ctaExplore": "Problemen verkennen",
         "oniaTitle": "Bereid je voor op ONIA {season}",
-        "oniaSubtitle": "Echte machine learning-problemen, automatisch beoordeeld en uitgelegd in het Roemeens. Gratis, van je eerste model tot het nationale team.",
+        "oniaSubtitle": "Echte machine learning-problemen, automatisch beoordeeld en uitgelegd in het Roemeens. Gratis voor scholieren, studenten en professionals, van je eerste model tot het nationale team.",
         "ctaPractice": "Begin met oefenen",
         "entryPathsLabel": "Kies je pad",
         "oniaStages": {
@@ -794,7 +929,7 @@
     },
     "leaderboard": {
         "title": "Wereldwijde ranglijst",
-        "subtitle": "Topdeelnemers van alle machine learning uitdagingen",
+        "subtitle": "Twee ranglijsten: de rating, uit de competities, en de punten, uit de opgaven.",
         "fullLeaderboard": "Volledige ranglijst",
         "fullLeaderboardDesc": "Alle deelnemers gerangschikt op totale score",
         "rank": "Rang",
@@ -855,8 +990,8 @@
         },
         "seasonSection": {
             "title": "Ranglijst van seizoen {season}",
-            "institutionDescription": "Leerlingen van deze school, op basis van de punten die ze sinds 1 september hebben behaald.",
-            "countyDescription": "Leerlingen uit deze provincie, op basis van de punten die ze sinds 1 september hebben behaald.",
+            "institutionDescription": "Deelnemers van deze instelling, op de punten die ze sinds 1 september hebben behaald.",
+            "countyDescription": "Deelnemers uit deze provincie, op de punten die ze sinds 1 september hebben behaald.",
             "empty": "Nog niemand hier heeft dit seizoen punten.",
             "error": "We konden de seizoensranglijst niet laden."
         }
@@ -938,6 +1073,8 @@
         "privacySettingsDesc": "Beheer je privacy- en gegevensdelingsvoorkeuren.",
         "publicProfile": "Openbaar profiel",
         "publicProfileDesc": "Maak je profiel zichtbaar voor andere gebruikers",
+        "searchEngineIndexing": "Tonen in zoekmachines",
+        "searchEngineIndexingDesc": "Sta toe dat Google en andere zoekmachines je openbare profiel tonen. Na het uitschakelen kan het enkele weken duren voordat het uit de resultaten verdwijnt.",
         "showInLeaderboard": "Tonen in ranglijst",
         "showInLeaderboardDesc": "Toon je rang in openbare ranglijsten",
         "shareSubmissionHistory": "Inzendingsgeschiedenis delen",
@@ -973,6 +1110,24 @@
             "saved": "Opgeslagen.",
             "saveError": "We konden dit niet opslaan. Probeer het opnieuw."
         },
+        "discord": {
+            "generate": "Maak hier op MLCompete een code en kopieer die. De code is vijf minuten geldig.",
+            "expiresAt": "Kopieer de code hieronder. Hij verloopt om {time}.",
+            "instructions": "Typ <command>/link</command> in #mlcompete en kies de opdracht van ONIA. Plak de code in het veld <field>code</field> en druk op Enter. Stuur de code nooit in de chat.",
+            "description": "<command>/progress</command> plaatst je resultaten in het kanaal. Kies <command>private:True</command> om ze alleen zelf te zien. Je kunt ze daarna delen via <share>Share</share>.",
+            "commands": "Antwoorden op <command>/challenge</command> en <command>/help</command> zijn openbaar. Met <command>/unlink</command> ontkoppel je de accounts.",
+            "retention": "MLCompete bewaart je Discord-ID zolang je accounts gekoppeld zijn.",
+            "join": "Word lid van de ONIA-server",
+            "guide": "Gids voor MLCompete en Academia AI",
+            "create": "Code maken",
+            "check": "Status controleren",
+            "linked": "Gekoppeld",
+            "unlinked": "Niet gekoppeld",
+            "unlink": "Ontkoppelen",
+            "expired": "De code is verlopen. Controleer de status of maak een nieuwe code.",
+            "copyFailed": "Selecteer de code en kopieer hem handmatig.",
+            "error": "De Discord-koppeling kon niet worden bijgewerkt. Probeer het opnieuw."
+        },
         "emailVisibility": {
             "title": "E-mailadres op je profiel",
             "description": "Je e-mailadres is standaard verborgen voor andere gebruikers. Zet dit alleen aan als je wilt dat mensen die je profiel openen een contactadres zien.",
@@ -995,7 +1150,7 @@
             "enabledSince": "Aan sinds {date}",
             "resend": "Link opnieuw versturen",
             "resent": "We hebben een nieuwe bevestigingslink gestuurd.",
-            "tooSoon": "Wacht een minuut voordat je nog een e-mail verstuurt.",
+            "tooSoon": "Je kunt één e-mail per minuut versturen en maximaal 10 in 24 uur. Probeer het later opnieuw.",
             "saveError": "Kon de zichtbaarheid van je e-mailadres niet opslaan. Probeer het opnieuw."
         },
         "consentGeneralAnouncements": "Algemene mededelingen",
@@ -1592,13 +1747,17 @@
             "title": "Laatste competities",
             "subtitle": "Verken de nieuwste machine learning competities",
             "viewAll": "Alle competities bekijken"
+        },
+        "live": {
+            "title": "Nu bezig",
+            "subtitle": "Ze zijn nu open. Doe mee, dien je oplossingen in en klim op de ranglijst zolang er nog tijd is."
         }
     },
     "competitionMode": {
-        "title": "Je zit in een ronde in competitiemodus",
+        "title": "Het platform staat in competitiemodus",
         "badge": "Lopend",
-        "description": "Tot het einde van de ronde is oefenen voor jou gesloten, omdat je deelneemt aan een ronde in competitiemodus. Zodra de ronde voorbij is, is alles weer beschikbaar.",
-        "closedLabel": "Tot dan voor jou gesloten",
+        "description": "De wedstrijdmodus is actief. Oefenen is voor iedereen gesloten, ingelogd of niet, totdat de modus wordt uitgeschakeld.",
+        "closedLabel": "Tot dan gesloten",
         "closed": {
             "problems": "Problemen",
             "path": "ONIA-pad",
@@ -1606,13 +1765,7 @@
             "editorials": "Uitwerkingen",
             "articles": "Artikelen"
         },
-        "open": "Je ronde en de competitiepagina blijven open.",
-        "visitor": {
-            "title": "Het platform staat in competitiemodus",
-            "description": "Er loopt een ronde in competitiemodus en oefenen is gesloten totdat die afloopt. Zodra de ronde voorbij is, is alles weer beschikbaar.",
-            "closedLabel": "Tot dan gesloten",
-            "open": "De competitiepagina blijft open."
-        }
+        "open": "De competitiepagina blijft open."
     },
     "competitionSeries": {
         "eyebrow": "Competitiereeks",
@@ -2077,7 +2230,9 @@
             "RARE": "Zeldzaam",
             "EPIC": "Episch",
             "LEGENDARY": "Legendarisch"
-        }
+        },
+        "levelNote": "Elke prestatie levert je XP op, en XP verhoogt je niveau. De rating staat los daarvan: ze komt alleen uit ratingrondes.",
+        "levelNoteLink": "Wat is het verschil?"
     },
     "level": {
         "level": "Niveau",
@@ -2089,11 +2244,11 @@
         "viewAchievements": "Prestaties bekijken",
         "maxLevel": "Maximaal niveau",
         "maxLevelAchieved": "Maximaal niveau bereikt!",
-        "tierNovice": "Beginner",
-        "tierApprentice": "Leerling",
-        "tierExpert": "Expert",
-        "tierMaster": "Meester",
-        "tierLegend": "Legende",
+        "tierNovice": "Brons",
+        "tierApprentice": "Zilver",
+        "tierExpert": "Goud",
+        "tierMaster": "Platina",
+        "tierLegend": "Diamant",
         "levelUp": "Niveau omhoog!",
         "newLevel": "Je hebt niveau {level} bereikt!",
         "tierChange": "Nieuwe rang: {tier}!",
@@ -2111,11 +2266,11 @@
             "tierReached": "Je hebt de {tier} rang bereikt!"
         },
         "tiers": {
-            "NOVICE": "Beginner",
-            "APPRENTICE": "Leerling",
-            "EXPERT": "Expert",
-            "MASTER": "Meester",
-            "LEGEND": "Legende"
+            "NOVICE": "Brons",
+            "APPRENTICE": "Zilver",
+            "EXPERT": "Goud",
+            "MASTER": "Platina",
+            "LEGEND": "Diamant"
         },
         "tierDescriptions": {
             "NOVICE": "Niveaus 1-10: Begin van je reis",
@@ -3571,28 +3726,172 @@
         }
     },
     "rating": {
-        "tiers": {
-            "PERCEPTRON": "Perceptron",
-            "NETWORK": "Netwerk",
-            "ENSEMBLE": "Ensemble",
-            "TRANSFORMER": "Transformer",
-            "SINGULARITY": "Singulariteit"
+        "titles": {
+            "NOVICE": "Beginner",
+            "APPRENTICE": "Leerling",
+            "PRACTITIONER": "Gevorderde",
+            "SPECIALIST": "Specialist",
+            "EXPERT": "Expert",
+            "CANDIDATE_MASTER": "Kandidaat-meester",
+            "MASTER": "Meester",
+            "GRANDMASTER": "Grootmeester"
         },
-        "title": "Rating",
-        "description": "Wordt bijgewerkt na elke ratingronde: hij stijgt als je beter eindigt dan verwacht en daalt als je slechter eindigt dan verwacht.",
         "unrated": "Nog geen rating",
-        "unratedHint": "Je rating verschijnt na de eerste ratingronde waaraan je deelneemt.",
+        "unratedHint": "Je rating verschijnt na de eerste ratingronde waaraan je deelneemt. Iedereen begint op {start}.",
         "unratedHintOther": "De rating verschijnt na de eerste ratingronde.",
-        "current": "Huidige rating",
-        "peak": "Hoogste",
-        "contests": "{count, plural, one {# ronde} other {# rondes}}",
-        "nextTier": "Nog {points} punten tot {tier}.",
-        "topTier": "Het hoogste niveau.",
-        "chartLabel": "Rating na elke ronde",
-        "history": "Laatste rondes",
-        "place": "{rank} van {fieldSize}",
         "loadError": "We konden de rating niet laden.",
-        "start": "Vóór de eerste ratingronde"
+        "current": "Huidige rating",
+        "sinceLastRound": "sinds de vorige ronde",
+        "firstRating": "eerste rating",
+        "peak": "Hoogste",
+        "place": "Plaats",
+        "placeAmong": "van {count}",
+        "placeTop": "top {percent}%",
+        "placeHidden": "niet in de ranglijsten",
+        "rounds": "Rondes",
+        "roundsRated": "met rating",
+        "bestRound": "Beste ronde",
+        "performance": "Prestatie",
+        "nextTitleLabel": "Tot de volgende titel",
+        "nextTitle": "{points, plural, one {# punt} other {# punten}} tot {title}",
+        "topTitle": "De hoogste titel",
+        "chartLabel": "De rating na elke ronde, getekend over de titels heen",
+        "chartStart": "Start",
+        "chartStartHint": "Hier begint iedereen, vóór de eerste ratingronde",
+        "legendRating": "Rating",
+        "legendPerformance": "Prestatie in de ronde",
+        "legendRange": "Geschat bereik",
+        "tipPlace": "Plaats",
+        "tipChange": "Verandering",
+        "tipRange": "Bereik",
+        "historyTitle": "De rondes, een voor een",
+        "colRound": "Ronde",
+        "colPlace": "Plaats",
+        "colChange": "Verandering",
+        "colRating": "Rating",
+        "placeOf": "{rank} van {fieldSize}",
+        "countsHalf": "telt half",
+        "became": "werd {title}",
+        "startsAs": "begint als {title}",
+        "deltaUp": "{points, plural, one {# punt} other {# punten}} omhoog",
+        "deltaDown": "{points, plural, one {# punt} other {# punten}} omlaag",
+        "deltaNone": "geen verandering",
+        "board": {
+            "heading": "Ratingranglijst",
+            "description": "Iedereen met minstens één ratingronde, op volgorde van rating.",
+            "ratedCount": "{count, plural, one {# deelnemer met rating} other {# deelnemers met rating}}",
+            "colPlace": "Plaats",
+            "colUser": "Gebruiker",
+            "colRating": "Rating",
+            "colRounds": "Rondes",
+            "colLast": "Laatste ronde",
+            "colPeak": "Hoogste",
+            "distributionTitle": "Hoe de ratings verdeeld zijn",
+            "distributionHint": "Hoeveel deelnemers er per 100 punten zijn. Ga met de muis over een kolom of tik erop om de titel te zien.",
+            "distributionYou": "Jij · {rating}",
+            "binLabel": "{from}–{to}: {count, plural, =0 {geen deelnemers} one {# deelnemer} other {# deelnemers}}",
+            "empty": "Nog niemand heeft een rating",
+            "emptyHint": "Ratings verschijnen na de eerste ratingronde.",
+            "you": "jij",
+            "colLevel": "Niveau",
+            "titleCount": "{count, plural, =0 {Nog niemand} one {# deelnemer} other {# deelnemers}}",
+            "titleShare": "{percent} van iedereen"
+        },
+        "round": {
+            "rated": "Ratingronde",
+            "ratedHint": "De eindresultaten veranderen de rating van de deelnemers.",
+            "ratedHalf": "Ratingronde, telt half",
+            "ratedHalfHint": "De eindresultaten veranderen de rating van de deelnemers, half zo sterk als bij een volledige ronde.",
+            "colPerformance": "Prestatie",
+            "colChange": "Ratingverandering",
+            "newTitle": "nieuwe titel: {title}",
+            "firstRating": "eerste rating"
+        },
+        "guide": {
+            "eyebrow": "Hoe het werkt",
+            "title": "Rating en niveau",
+            "lead": "Op MLCompete kun je op twee manieren groeien. Je rating en titel laten zien hoe goed je presteert in de competitie. Je punten, XP en niveau laten zien hoeveel ervaring je hebt opgebouwd. Beide zijn voor iedereen: scholieren, studenten en professionals.",
+            "ladderTitle": "De titels",
+            "ladderLead": "Elke 200 punten een nieuwe titel. Elke titel heeft zijn eigen teken, dus je kunt ze ook zonder kleur uit elkaar houden.",
+            "ladderColTitle": "Titel",
+            "ladderColFrom": "Rating",
+            "ladderColStudents": "Deelnemers nu",
+            "ladderFrom": "vanaf {rating}",
+            "ladderBelow": "onder {rating}",
+            "rulesTitle": "De ratingregels in het kort",
+            "ruleStartTitle": "Iedereen begint op {start}",
+            "ruleStartBody": "Je eerste rondes brengen je snel naar waar je thuishoort. Zolang het systeem nog niet zeker van je is, toont het het voorzichtige uiteinde van zijn schatting, dus het getal stijgt naarmate je meedoet.",
+            "rulePerformanceTitle": "Elke ronde levert een prestatie op",
+            "rulePerformanceBody": "Dat is de rating waarbij je plaats in die ronde precies de verwachte was geweest, gegeven wie er verder meededen. Je rating beweegt naar je prestatie toe.",
+            "ruleBoundedTitle": "Eén slechte ronde sleurt je niet mee omlaag",
+            "ruleBoundedBody": "Hoe meer rondes je hebt, hoe minder één enkele ronde je kan verschuiven: hooguit ongeveer 70 punten als je regelmatig meedoet.",
+            "ruleCompeteTitle": "Hij verandert alleen als je meedoet",
+            "ruleCompeteBody": "Je rating daalt nooit terwijl je weg bent, en oefenen buiten ratingrondes verandert hem niet.",
+            "ruleRoundsTitle": "Welke rondes tellen",
+            "ruleRoundsBody": "Rondes die als ratingronde zijn aangemerkt tellen zodra hun einduitslag openbaar is. Je plaats daarin bepaalt wie je voor bent gebleven. Ontspannen rondes tellen half.",
+            "faqTitle": "Vragen",
+            "faqDownQuestion": "Waarom is mijn rating gedaald terwijl ik in de bovenste helft eindigde?",
+            "faqDownAnswer": "De rating vergelijkt je plaats met de plaats die op grond van jouw rating en die van de anderen verwacht werd. Als in dat deelnemersveld een hogere plaats van je verwacht werd, kan ook een prima resultaat daaronder liggen.",
+            "faqFirstQuestion": "Waarom verandert de eerste ronde zo veel?",
+            "faqFirstAnswer": "Daarvoor weet het systeem niets over je. Eén ronde vertelt al veel, dus de eerste veranderingen zijn groot en de latere klein.",
+            "faqRangeQuestion": "Wat is het geschatte bereik in de grafiek?",
+            "faqRangeAnswer": "Hoe zeker het systeem van je is. Het bereik is eerst breed en wordt met elke ronde smaller. Je rating staat aan het voorzichtige uiteinde ervan.",
+            "faqTiesQuestion": "Tellen gelijke standen mee?",
+            "faqTiesAnswer": "Deelnemers met dezelfde plaats op de eindranglijst staan gelijk: geen van beiden is voor de ander geëindigd.",
+            "faqEarlyQuestion": "Ik ben vroeg klaar met een ronde. Telt die mee?",
+            "faqEarlyAnswer": "Ja. Iedereen in de einduitslag telt mee, behalve gediskwalificeerde deelnemers.",
+            "faqPastQuestion": "Kan een eerdere rating veranderen?",
+            "faqPastAnswer": "Zelden. Ratings worden opnieuw berekend op basis van de einduitslagen, dus een correctie op een oude ronde, zoals een diskwalificatie, werkt ook door in de ratings daarna.",
+            "formula": "De formule is Elo-MMR, in 2021 gepubliceerd door Aram Ebtekar en Paul Liu.",
+            "boardLink": "Bekijk de ratingranglijst",
+            "compareTitle": "Wat is het verschil?",
+            "compareShows": "Wat het laat zien",
+            "compareShowsCompetition": "Hoe goed je het doet tegenover anderen",
+            "compareShowsPractice": "Hoeveel ervaring je hebt opgebouwd",
+            "compareFrom": "Waar het vandaan komt",
+            "compareFromCompetition": "Je plaats in ratingrondes",
+            "compareFromPractice": "Punten: je beste score op elke opgave. XP: je prestaties",
+            "compareMoves": "Hoe het beweegt",
+            "compareMovesCompetition": "Omhoog of omlaag na elke ronde",
+            "compareMovesPractice": "Het groeit in je eigen tempo",
+            "compareReach": "Hoe ver het gaat",
+            "compareReachCompetition": "8 titels ({first} – {last})",
+            "compareReachPractice": "50 niveaus ({first} – {last})",
+            "compareGrow": "Hoe je stijgt",
+            "compareGrowCompetition": "Doe mee aan ratingrondes",
+            "compareGrowPractice": "Los opgaven op en verzamel prestaties",
+            "compareNote": "Training bereidt je voor op de rondes, en de rondes laten zien waar je daarna aan kunt werken.",
+            "levelsTitle": "De niveaus",
+            "levelsLead": "Elke prestatie levert je XP op: je eerste opgeloste opgave, een reeks dagen achter elkaar, een gepubliceerd artikel. XP verhoogt je niveau, van 1 tot 50.",
+            "levelsColTier": "Rang",
+            "levelsColLevels": "Niveaus",
+            "faqEveryoneQuestion": "Voor wie is de rating?",
+            "faqEveryoneAnswer": "Voor iedereen: scholieren, studenten of professionals. Alleen resultaten in ratingrondes tellen. Sommige rondes, zoals die van de olympiade, zijn alleen voor scholieren, aan de andere kan iedereen meedoen."
+        },
+        "tracks": {
+            "label": "Kies de ranglijst",
+            "difference": "Rating of niveau: wat is het verschil?",
+            "competition": "Competitie",
+            "competitionWhat": "Rating en titel",
+            "competitionHint": "Competitieve prestatie. Ze komt alleen uit ratingrondes en gaat na elke ronde omhoog of omlaag.",
+            "practice": "Training",
+            "practiceWhat": "Punten, XP en niveau",
+            "practiceHint": "Opgebouwde ervaring. Ze komt uit opgaven en prestaties, groeit met de tijd en verandert de rating niet.",
+            "practiceHeading": "Trainingsranglijst",
+            "practiceDescription": "Punten uit je beste score op elke opgave. Ze veranderen de rating niet.",
+            "nextLevel": "Nog {xp} XP tot niveau {level}",
+            "nextLevelLabel": "Tot het volgende niveau",
+            "points": "Punten",
+            "pointsPlace": "Plaats op punten"
+        },
+        "nextRound": {
+            "upcoming": "Volgende ratingronde",
+            "running": "Ratingronde bezig",
+            "starts": "Begint: {date}",
+            "ends": "Eindigt: {date}",
+            "open": "Bekijk de ronde"
+        },
+        "chartTitle": "Ratinggeschiedenis"
     },
     "siteSwitcher": {
         "label": "Websites van de AI-olympiade",
@@ -4056,5 +4355,23 @@
             "eyebrow": "Platformregels"
         },
         "englishNotice": "Dit juridische document is momenteel in het Engels beschikbaar. Voor uitleg of een toegankelijke versie kun je contact opnemen via <email>contact@olimpiada-ai.ro</email>."
+    },
+    "leaders": {
+        "title": "De besten op MLCompete",
+        "subtitle": "De eersten bij de competities, op rating, en de eersten bij de problemen, op punten. De volgende plek kan van jou zijn.",
+        "competitors": "Top {count} bij de competities",
+        "competitorsLink": "Ranglijst op rating",
+        "solvers": "Top {count} bij de problemen",
+        "solversLink": "Ranglijst op punten",
+        "place": "Plaats {place}:",
+        "solved": "{count, plural, one {# probleem opgelost} other {# problemen opgelost}}",
+        "points": "{count, plural, one {punt} other {punten}}",
+        "invite": "Dit kun jij zijn",
+        "inviteCompetition": "Doe mee aan een ronde en kom in de ranglijst.",
+        "inviteCompetitionCta": "Bekijk de competities",
+        "inviteProblems": "Los een probleem op en scoor meteen punten.",
+        "inviteProblemsCta": "Kies een probleem",
+        "pause": "Scrollen stoppen",
+        "play": "Scrollen starten"
     }
 }

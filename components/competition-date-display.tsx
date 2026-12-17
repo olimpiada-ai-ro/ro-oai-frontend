@@ -100,7 +100,7 @@ export function CompetitionDateDisplay({
             </div>
 
             <div
-                className="hidden text-[var(--platform-coral)] sm:block rtl:rotate-180"
+                className="hidden text-[var(--platform-coral-strong)] sm:block rtl:rotate-180"
                 aria-hidden="true"
             >
                 →

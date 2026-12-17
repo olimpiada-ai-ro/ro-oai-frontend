@@ -68,4 +68,7 @@ async function HostedCompetitionProblemPage({ params }: Props) {
     }
 }
 
-export default withMessages(['problemProposals', 'problems'], HostedCompetitionProblemPage);
+export default withMessages(
+    ['problemProposals', 'problems', 'richTextEditor'],
+    HostedCompetitionProblemPage,
+);

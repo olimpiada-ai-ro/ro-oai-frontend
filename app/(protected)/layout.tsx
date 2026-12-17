@@ -7,6 +7,8 @@ import {
     type CompetitionData,
 } from '@/components/competition-data-provider';
 import { getCurrentCompetitionState } from '@/lib/current-competition';
+import { getRunningCompetitions, toLiveCompetition } from '@/lib/live-competitions-server';
+import { ProfileConfirmationGuard } from '@/components/profile-confirmation-guard';
 import * as Sentry from '@sentry/nextjs';
 import {
     buildLocalePath,
@@ -32,6 +34,20 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
         });
     }
 
+    const renderProtectedContent = (value: CompetitionData) => (
+        <ProtectedDataProvider value={value}>
+            <ProfileConfirmationGuard
+                confirmedAccountId={
+                    value.authenticated && value.isProfileConfirmed && !value.unavailable
+                        ? (session?.id ?? null)
+                        : null
+                }
+            >
+                {children}
+            </ProfileConfirmationGuard>
+        </ProtectedDataProvider>
+    );
+
     // For unauthenticated users on confirm page, redirect to login immediately
     const isOnConfirmPage = isProfileConfirmationRoute(routePath);
     if (!session && isOnConfirmPage) {
@@ -40,7 +56,6 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
 
     let contextValue: CompetitionData = {
         isAnyCompetitionOngoing: false,
-        competitionModeScope: null,
         isProfileConfirmed: false,
         participantName: null,
         avatar: null,
@@ -50,20 +65,28 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
     };
 
     if (isProtectedGateAllowlisted(routePath)) {
-        return <ProtectedDataProvider value={contextValue}>{children}</ProtectedDataProvider>;
+        return renderProtectedContent(contextValue);
     }
 
-    const data = await getCurrentCompetitionState();
+    // The running competitions feed the header and the notice under it on every page.
+    // They load beside the state, so a page waits for the slower of the two, not for both.
+    const [data, running] = await Promise.all([
+        getCurrentCompetitionState(),
+        getRunningCompetitions(),
+    ]);
 
-    // If the state could not be loaded, render without route gates instead of failing
-    // every page; the backend keeps enforcing competition mode on its own APIs.
+    // Keep public pages available when competition state cannot be loaded. The client
+    // gate independently verifies signed-in users through the profile API.
     if (data.unavailable) {
-        return (
-            <ProtectedDataProvider value={{ ...data, authenticated: !!session }}>
-                {children}
-            </ProtectedDataProvider>
-        );
+        return renderProtectedContent({ ...data, authenticated: !!session });
     }
+
+    // Competition mode keeps everyone to the configured rounds, so the usual running
+    // competition shortcuts are hidden while it is enabled.
+    const liveCompetitions = data.isAnyCompetitionOngoing
+        ? []
+        : running.competitions.map((competition) => toLiveCompetition(competition, currentLocale));
+    const serverNow = new Date().toISOString();
 
     // Profile confirmation gating - do this check early before rendering anything
     if (session) {
@@ -81,9 +104,8 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
         }
     }
 
-    // Competition mode restricts the participants of its rounds (task Q-07), or everybody
-    // when an administrator chose so for an on-site stage: the flag is true only for a
-    // restricted caller, and the competitions page tells them why practice is closed.
+    // Competition mode closes practice for everyone, including visitors. The
+    // competitions page explains the restriction and lists the configured rounds.
     if (data.isAnyCompetitionOngoing) {
         if (isCompetitionRestrictedRoute(routePath)) {
             redirect(buildLocalePath('/competitions', currentLocale));
@@ -91,9 +113,11 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
     }
 
     // If no competition or checks pass, render the protected area
-    return (
-        <ProtectedDataProvider value={{ ...data, authenticated: !!session }}>
-            {children}
-        </ProtectedDataProvider>
-    );
+    return renderProtectedContent({
+        ...data,
+        authenticated: !!session,
+        identityAccountId: session?.id ?? null,
+        liveCompetitions,
+        serverNow,
+    });
 }

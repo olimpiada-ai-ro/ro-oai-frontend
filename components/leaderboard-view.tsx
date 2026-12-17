@@ -1,22 +1,25 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertCircle, ArrowDownWideNarrow, Award, Crown, Medal, Trophy } from 'lucide-react';
+import React, { useCallback, useMemo, useState } from 'react';
+import { AlertCircle, ArrowDownWideNarrow, ArrowUpNarrowWide, Trophy } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { CountryFlag } from '@/components/country-flag';
+import { RankMark } from '@/components/rank-mark';
 import { RatingBadge } from '@/components/rating/rating-badge';
+import { RatingDelta } from '@/components/rating/rating-delta';
+import { RatingMarks } from '@/components/rating/rating-marks';
 import { PlatformEmptyState, PlatformSectionHeading } from '@/components/platform-page-shell';
 import { UserAvatar } from '@/components/user-avatar';
 import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import { useGTMTracker } from '@/hooks/use-gtm-tracker';
 import { Link } from '@/i18n/routing';
-import { analytics, AnalyticsEvents } from '@/lib/analytics';
-import { formatShortDate, formatTime } from '@/lib/i18n-formatting';
+import { formatShortDate, formatShortScore, formatTime } from '@/lib/i18n-formatting';
 import { getProblemContent } from '@/lib/problem-translations';
 import { getProfileUrl } from '@/lib/profile-utils';
+import { ratingTitleOf, type RoundRatingChange } from '@/lib/rating';
 import type { GenericLeaderboardEntry, Locale, Problem } from '@/lib/types';
 import type { IdentityPresentationSurface } from '@/lib/identity-presentation';
 import { cn } from '@/lib/utils';
@@ -25,7 +28,13 @@ type LeaderboardViewProps = {
     leaderboard: GenericLeaderboardEntry[];
     problems?: Problem[];
     simple?: boolean;
+    /** Off where the place around the board already says what it lists. */
+    showHeading?: boolean;
     showMetric?: boolean;
+    /** Replaces the word "metric" in the header. */
+    metricName?: string | null;
+    /** Set when the metric is what orders the entries. */
+    metricOrder?: 'ascending' | 'descending';
     showAttainedAt?: boolean;
     isLoading?: boolean;
     showAwardRank?: boolean;
@@ -34,7 +43,17 @@ type LeaderboardViewProps = {
     identitySurface?: IdentityPresentationSurface;
     /** Adds the rating column (task T-11), which can also order the table. */
     showRating?: boolean;
+    /**
+     * What a rated round changed, by user id (task RT-06): adds each participant's
+     * performance and rating change to the round's final leaderboard.
+     */
+    ratingChanges?: ReadonlyMap<string, RoundRatingChange>;
 };
+
+/** The rating to show for an entry: only one that comes with its title. */
+function shownRating(entry: GenericLeaderboardEntry): number | null {
+    return entry.rating != null && entry.ratingTitle ? entry.rating : null;
+}
 
 const scoreFormatterOptions: Intl.NumberFormatOptions = {
     minimumFractionDigits: 2,
@@ -43,28 +62,6 @@ const scoreFormatterOptions: Intl.NumberFormatOptions = {
 
 const LEADERBOARD_BATCH_SIZE = 50;
 
-function RankMark({ rank }: { rank: number }) {
-    const Icon = rank === 1 ? Crown : rank === 2 ? Medal : rank === 3 ? Award : null;
-
-    return (
-        <span
-            className={cn(
-                'inline-flex min-h-8 min-w-8 items-center justify-center gap-1 px-2 text-xs font-bold tabular-nums',
-                rank === 1 && 'bg-[var(--platform-citron)] text-[var(--platform-on-accent)]',
-                rank === 2 &&
-                    'bg-muted text-foreground bg-[var(--platform-paper-strong)] text-[var(--platform-ink)]',
-                rank === 3 &&
-                    'bg-[color-mix(in_oklch,var(--platform-coral)_22%,transparent)] text-[var(--platform-ink)]',
-                rank > 3 &&
-                    'border border-border text-muted-foreground border-[var(--platform-line)] text-[var(--platform-ink-muted-strong)]',
-            )}
-        >
-            {Icon ? <Icon className="h-3.5 w-3.5" aria-hidden="true" /> : null}
-            <span>#{rank}</span>
-        </span>
-    );
-}
-
 function LevelMark({ level }: { level?: number }) {
     if (!level) return null;
 
@@ -72,6 +69,47 @@ function LevelMark({ level }: { level?: number }) {
         <span className="inline-flex h-6 min-w-6 items-center justify-center border border-[var(--platform-line)] px-1.5 text-[10px] font-bold tabular-nums text-[var(--platform-ink-muted-strong)]">
             L{level}
         </span>
+    );
+}
+
+/**
+ * A participant's performance and rating change in a rated round (task RT-06); empty
+ * cells for one the round did not rate, such as a disqualified participant.
+ */
+function RatingChangeCells({ change }: { change?: RoundRatingChange }) {
+    const t = useTranslations('rating');
+    if (!change) {
+        return (
+            <>
+                <td className="px-3 py-2.5 text-end text-[var(--platform-ink-muted)] sm:px-4">—</td>
+                <td className="px-3 py-2.5 text-end text-[var(--platform-ink-muted)] sm:px-4">—</td>
+            </>
+        );
+    }
+    const first = change.ratingBefore === null;
+    const retitled = !first && change.titleBefore !== change.titleAfter;
+    return (
+        <>
+            <td className="px-3 py-2.5 text-end align-middle sm:px-4">
+                <span className="inline-flex items-center justify-end gap-1.5 font-semibold tabular-nums">
+                    <RatingMarks title={ratingTitleOf(change.performance)} size={9} />
+                    {change.performance}
+                </span>
+            </td>
+            <td className="px-3 py-2.5 text-end align-middle sm:px-4">
+                <span className="inline-flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
+                    {first ? null : <RatingDelta delta={change.delta} className="text-sm" />}
+                    <RatingBadge rating={change.ratingAfter} title={change.titleAfter} />
+                </span>
+                {first || retitled ? (
+                    <span className="mt-1 block text-[0.7rem] font-semibold text-[var(--platform-ink-muted-strong)]">
+                        {first
+                            ? t('round.firstRating')
+                            : t('round.newTitle', { title: t(`titles.${change.titleAfter}`) })}
+                    </span>
+                ) : null}
+            </td>
+        </>
     );
 }
 
@@ -93,7 +131,10 @@ export function LeaderboardView({
     leaderboard,
     problems,
     simple = false,
+    showHeading = true,
     showMetric = false,
+    metricName,
+    metricOrder,
     showAttainedAt = false,
     showAwardRank = false,
     isLoading = false,
@@ -101,6 +142,7 @@ export function LeaderboardView({
     onRetry,
     identitySurface = 'RESTRICTED_COMPETITION_LEADERBOARD',
     showRating = false,
+    ratingChanges,
 }: LeaderboardViewProps) {
     const { data: session } = useSession();
     const currentUserId = session?.id ?? session?.user?.email;
@@ -110,6 +152,8 @@ export function LeaderboardView({
     const tProblems = useTranslations('problems');
     const tRankings = useTranslations('rankings');
     const tAccessibility = useTranslations('accessibility');
+    const tRating = useTranslations('rating');
+    const showRatingChanges = Boolean(ratingChanges && ratingChanges.size > 0);
     const locale = useLocale() as Locale;
     const { trackLeaderboard } = useGTMTracker();
     const scoreFormatter = useMemo(
@@ -117,6 +161,30 @@ export function LeaderboardView({
         [locale],
     );
     const countFormatter = useMemo(() => new Intl.NumberFormat(locale), [locale]);
+    const MetricOrderIcon = metricOrder === 'ascending' ? ArrowUpNarrowWide : ArrowDownWideNarrow;
+    // What orders the entries comes before the points, so that a phone shows it too.
+    const metricHeader = showMetric ? (
+        <th
+            scope="col"
+            aria-sort={metricOrder}
+            className="h-12 px-4 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)]"
+        >
+            <span className="inline-flex items-center gap-1">
+                {metricOrder ? (
+                    <MetricOrderIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                ) : null}
+                <span dir="auto" className="max-w-40 break-words">
+                    {metricName || t('metric')}
+                </span>
+            </span>
+        </th>
+    ) : null;
+    const metricCell = (entry: GenericLeaderboardEntry) =>
+        showMetric ? (
+            <td className="px-4 py-2.5 text-end align-middle font-semibold tabular-nums">
+                <bdi>{entry.metric}</bdi>
+            </td>
+        ) : null;
     const formatScore = (score: number) => scoreFormatter.format(score);
     const shouldProgressivelyRender = !simple && !problems?.length;
     const [visibleBatchCount, setVisibleBatchCount] = useState(1);
@@ -125,7 +193,7 @@ export function LeaderboardView({
         () =>
             showRating && sortByRating
                 ? [...leaderboard].sort(
-                      (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || a.rank - b.rank,
+                      (a, b) => (shownRating(b) ?? -1) - (shownRating(a) ?? -1) || a.rank - b.rank,
                   )
                 : leaderboard,
         [leaderboard, showRating, sortByRating],
@@ -142,7 +210,7 @@ export function LeaderboardView({
         : undefined;
     const isCurrentUserPinned = Boolean(
         currentUserEntry &&
-            !visibleEntries.some((entry) => entry.userId === currentUserEntry.userId),
+        !visibleEntries.some((entry) => entry.userId === currentUserEntry.userId),
     );
     const displayedEntries =
         isCurrentUserPinned && currentUserEntry
@@ -155,33 +223,20 @@ export function LeaderboardView({
 
     const handleProfileClick = useCallback(
         (userId: string, username: string, rank: number) => {
+            // The account id that was clicked, never the username (it names a person).
             trackLeaderboard('profile_click', 'users', {
                 clickedUserId: userId,
-                clickedUsername: username,
                 clickedUserRank: rank,
             });
         },
         [trackLeaderboard],
     );
 
-    useEffect(() => {
-        if (isLoading || simple) return;
-
-        try {
-            analytics.trackEvent({
-                name: AnalyticsEvents.LEADERBOARD_VIEW,
-                properties: {
-                    entryCount: leaderboard.length,
-                    timestamp: new Date().toISOString(),
-                },
-            });
-        } catch (trackingError) {
-            console.error('[Analytics] Failed to track leaderboard view:', trackingError);
-        }
-    }, [leaderboard.length, isLoading, simple]);
-
+    // No view event from here: the page that shows this table reports its own (the
+    // leaderboard page for each tab, a competition for its leaderboard, a problem for
+    // its tab), and a second one from the table counted every view twice.
     if (isLoading) {
-        return <LeaderboardLoadingState simple={simple} />;
+        return <LeaderboardLoadingState simple={simple} showHeading={showHeading} />;
     }
 
     if (error) {
@@ -209,7 +264,7 @@ export function LeaderboardView({
 
     return (
         <div className={cn('space-y-6 sm:space-y-8', simple && 'space-y-0')}>
-            {!simple ? (
+            {!simple && showHeading ? (
                 <PlatformSectionHeading
                     title={t('fullLeaderboard')}
                     description={t('fullLeaderboardDesc')}
@@ -233,7 +288,7 @@ export function LeaderboardView({
                                     aria-label={tAccessibility('rankLabel', {
                                         rank: entry.rank,
                                         username: entry.username,
-                                        score: entry.totalScore,
+                                        score: formatShortScore(entry.totalScore, locale),
                                     })}
                                     className={cn(
                                         'relative min-w-0 border-b border-[var(--platform-line)] p-4 last:border-b-0 md:border-b-0 md:border-e md:last:border-e-0 sm:p-6',
@@ -435,11 +490,17 @@ export function LeaderboardView({
                                         <th
                                             key={problem.id}
                                             scope="col"
-                                            className="h-12 px-4 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)]"
+                                            className="h-12 px-4 py-2 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)]"
                                         >
-                                            {getProblemContent(problem, locale).title}
+                                            {/* A long title wraps, so that the columns after it stay in view. */}
+                                            <span className="ms-auto block max-w-32 whitespace-normal leading-snug [overflow-wrap:anywhere]">
+                                                <bdi>
+                                                    {getProblemContent(problem, locale).title}
+                                                </bdi>
+                                            </span>
                                         </th>
                                     ))}
+                                    {metricOrder ? metricHeader : null}
                                     <th
                                         scope="col"
                                         aria-sort={
@@ -488,14 +549,23 @@ export function LeaderboardView({
                                             </button>
                                         </th>
                                     ) : null}
-                                    {showMetric ? (
-                                        <th
-                                            scope="col"
-                                            className="h-12 px-4 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)]"
-                                        >
-                                            {t('metric')}
-                                        </th>
+                                    {showRatingChanges ? (
+                                        <>
+                                            <th
+                                                scope="col"
+                                                className="h-12 px-3 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)] sm:px-4"
+                                            >
+                                                {tRating('round.colPerformance')}
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="h-12 min-w-36 px-3 text-end text-xs font-semibold text-[var(--platform-ink-muted-strong)] sm:px-4"
+                                            >
+                                                {tRating('round.colChange')}
+                                            </th>
+                                        </>
                                     ) : null}
+                                    {metricOrder ? null : metricHeader}
                                     {showAttainedAt ? (
                                         <th
                                             scope="col"
@@ -574,7 +644,7 @@ export function LeaderboardView({
                                                                             entry.userId,
                                                                             entry.username,
                                                                         )}
-                                                                        className="inline-flex min-h-11 min-w-0 items-center truncate font-semibold text-inherit underline-offset-4 hover:opacity-80 hover:underline"
+                                                                        className="inline-flex min-h-11 min-w-0 items-center truncate font-semibold text-inherit underline-offset-4 hover:underline"
                                                                         onClick={() =>
                                                                             handleProfileClick(
                                                                                 entry.userId,
@@ -616,16 +686,16 @@ export function LeaderboardView({
                                                     )}
                                                 </td>
                                             ))}
+                                            {metricOrder ? metricCell(entry) : null}
                                             <td className="px-3 py-2.5 text-end align-middle font-semibold tabular-nums sm:px-4">
                                                 {formatScore(entry.totalScore)}
                                             </td>
                                             {showRating ? (
                                                 <td className="px-3 py-2.5 text-end align-middle sm:px-4">
-                                                    {entry.rating != null ? (
+                                                    {shownRating(entry) !== null ? (
                                                         <RatingBadge
-                                                            rating={entry.rating}
-                                                            tier={entry.ratingTier}
-                                                            showTier={false}
+                                                            rating={entry.rating as number}
+                                                            title={entry.ratingTitle}
                                                         />
                                                     ) : (
                                                         <span className="text-[var(--platform-ink-muted)]">
@@ -634,24 +704,29 @@ export function LeaderboardView({
                                                     )}
                                                 </td>
                                             ) : null}
-                                            {showMetric ? (
-                                                <td className="px-4 py-2.5 text-end align-middle font-semibold tabular-nums">
-                                                    {entry.metric}
-                                                </td>
+                                            {showRatingChanges ? (
+                                                <RatingChangeCells
+                                                    change={ratingChanges?.get(entry.userId)}
+                                                />
                                             ) : null}
+                                            {metricOrder ? null : metricCell(entry)}
                                             {showAttainedAt ? (
                                                 <td className="px-4 py-2.5 text-end align-middle">
-                                                    <span className="block font-medium">
-                                                        {formatShortDate(
-                                                            entry.attainedAt as string,
-                                                            locale,
-                                                        )}
+                                                    <span className="block whitespace-nowrap font-medium">
+                                                        <bdi>
+                                                            {formatShortDate(
+                                                                entry.attainedAt as string,
+                                                                locale,
+                                                            )}
+                                                        </bdi>
                                                     </span>
                                                     <span className="block text-xs text-[var(--platform-ink-muted)]">
-                                                        {formatTime(
-                                                            entry.attainedAt as string,
-                                                            locale,
-                                                        )}
+                                                        <bdi>
+                                                            {formatTime(
+                                                                entry.attainedAt as string,
+                                                                locale,
+                                                            )}
+                                                        </bdi>
                                                     </span>
                                                 </td>
                                             ) : null}
@@ -695,12 +770,18 @@ export function LeaderboardView({
     );
 }
 
-function LeaderboardLoadingState({ simple }: { simple: boolean }) {
+function LeaderboardLoadingState({
+    simple,
+    showHeading,
+}: {
+    simple: boolean;
+    showHeading: boolean;
+}) {
     const t = useTranslations('leaderboard');
 
     return (
         <div className={cn('space-y-6 sm:space-y-8', simple && 'space-y-0')} aria-busy="true">
-            {!simple ? (
+            {!simple && showHeading ? (
                 <PlatformSectionHeading
                     title={t('fullLeaderboard')}
                     description={t('loadingLeaderboard')}

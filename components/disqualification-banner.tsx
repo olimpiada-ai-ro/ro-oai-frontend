@@ -1,9 +1,11 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { AlertTriangle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { useLocale } from '@/hooks/use-locale';
+import { useLocale, useTranslations } from 'next-intl';
 import { formatDateTime } from '@/lib/i18n-formatting';
+import { textDirection } from '@/lib/text-direction';
+import type { Locale } from '@/lib/types';
 
 interface DisqualificationBannerProps {
     reason: string | null | undefined;
@@ -21,7 +23,8 @@ export function DisqualificationBanner({
     className = '',
 }: DisqualificationBannerProps) {
     const t = useTranslations('antiCheat.disqualification');
-    const { locale } = useLocale();
+    const page = useDirection();
+    const locale = useLocale() as Locale;
 
     return (
         <div
@@ -30,23 +33,23 @@ export function DisqualificationBanner({
             aria-live="polite"
         >
             <div className="flex items-start gap-3">
-                <AlertTriangle className="h-6 w-6 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="h-6 w-6 text-red-700 dark:text-red-400 flex-shrink-0 mt-0.5" />
                 <div className="flex-1 space-y-2">
                     <h3 className="text-lg font-semibold text-red-700 dark:text-red-300">
                         {t('bannerTitle')}
                     </h3>
-                    <p className="text-sm text-red-600 dark:text-red-400">
+                    <p className="text-sm text-red-700 dark:text-red-400">
                         {t('bannerDescription')}
                     </p>
                     {reason && (
                         <div className="mt-2 border border-red-500/25 bg-red-100 p-3 dark:bg-red-900/30">
                             <p className="text-sm font-medium text-red-800 dark:text-red-200">
-                                {t('reason')}: {reason}
+                                {t('reason')}: <bdi dir={textDirection(reason, page)}>{reason}</bdi>
                             </p>
                         </div>
                     )}
                     {disqualifiedAt && (
-                        <p className="text-xs text-red-500 dark:text-red-400 mt-2">
+                        <p className="text-xs text-red-700 dark:text-red-400 mt-2">
                             {t('disqualifiedAt')}:{' '}
                             {formatDateTime(new Date(disqualifiedAt), locale)}
                         </p>

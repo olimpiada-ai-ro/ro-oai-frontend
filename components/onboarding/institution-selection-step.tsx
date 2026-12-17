@@ -91,7 +91,7 @@ export function InstitutionSelectionStep({
                 >
                     <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                         <div className="flex items-start gap-3">
-                            <span className="grid h-11 w-11 shrink-0 place-items-center bg-[var(--platform-paper-strong)] text-[var(--platform-coral)]">
+                            <span className="grid h-11 w-11 shrink-0 place-items-center bg-[var(--platform-paper-strong)] text-[var(--platform-coral-strong)]">
                                 <AlertCircle className="h-5 w-5" aria-hidden="true" />
                             </span>
                             <div>
@@ -167,7 +167,10 @@ export function InstitutionSelectionStep({
                                         role="status"
                                         aria-live="polite"
                                     >
-                                        <p className="text-sm font-bold text-[var(--platform-ink)]">
+                                        <p
+                                            dir="auto"
+                                            className="text-sm font-bold text-[var(--platform-ink)]"
+                                        >
                                             {currentInstitution.name}
                                         </p>
                                         <p className="mt-1 text-xs text-[var(--platform-ink-muted)]">
@@ -186,7 +189,7 @@ export function InstitutionSelectionStep({
                                                 default: 'Change institution',
                                             })}
                                         >
-                                            <Search className="mr-2 h-4 w-4" aria-hidden="true" />
+                                            <Search className="me-2 h-4 w-4" aria-hidden="true" />
                                             {t('changeInstitution', {
                                                 default: 'Change Institution',
                                             })}
@@ -206,7 +209,7 @@ export function InstitutionSelectionStep({
                                         type="button"
                                         variant="ghost"
                                         onClick={() => setShowSearch(false)}
-                                        className="min-h-11 rounded-none border border-transparent px-4 text-[var(--platform-ink-muted)] shadow-none hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper-strong)]"
+                                        className="min-h-11 rounded-none border border-transparent px-4 text-[var(--platform-ink-muted)] shadow-none hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-ink)]"
                                     >
                                         {t('cancel', { default: 'Cancel' })}
                                     </Button>
@@ -240,7 +243,7 @@ export function InstitutionSelectionStep({
                     <CardContent className="p-4 sm:p-6">
                         <div className="flex items-start gap-4">
                             <div
-                                className="flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--platform-paper-strong)] text-[var(--platform-coral)]"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--platform-paper-strong)] text-[var(--platform-coral-strong)]"
                                 role="img"
                                 aria-label={t('pendingIconLabel')}
                             >
@@ -265,7 +268,10 @@ export function InstitutionSelectionStep({
                                     role="status"
                                     aria-live="polite"
                                 >
-                                    <p className="text-sm font-bold text-[var(--platform-ink)]">
+                                    <p
+                                        dir="auto"
+                                        className="text-sm font-bold text-[var(--platform-ink)]"
+                                    >
                                         {pendingRequest.institution.name}
                                     </p>
                                     <p className="mt-1 text-xs text-[var(--platform-ink-muted)]">
@@ -280,7 +286,10 @@ export function InstitutionSelectionStep({
                                     aria-label={t('viewInstitutionsAriaLabel')}
                                 >
                                     {t('viewInstitutions')}
-                                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                                    <ArrowRight
+                                        className="ms-2 h-4 w-4 rtl:rotate-180"
+                                        aria-hidden="true"
+                                    />
                                 </Button>
                             </div>
                         </div>
@@ -334,7 +343,7 @@ export function InstitutionSelectionStep({
                                         className="min-h-11 w-full rounded-none bg-[var(--platform-violet)] text-white shadow-none hover:bg-[var(--platform-violet-strong)] dark:text-[var(--platform-on-accent)] sm:w-auto"
                                         aria-label={t('selectInstitutionAriaLabel')}
                                     >
-                                        <Search className="mr-2 h-4 w-4" aria-hidden="true" />
+                                        <Search className="me-2 h-4 w-4" aria-hidden="true" />
                                         {t('searchAndSelect', { default: 'Search & Select' })}
                                     </Button>
                                     <Button
@@ -346,7 +355,10 @@ export function InstitutionSelectionStep({
                                         })}
                                     >
                                         {t('browseAll', { default: 'Browse All' })}
-                                        <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                                        <ArrowRight
+                                            className="ms-2 h-4 w-4 rtl:rotate-180"
+                                            aria-hidden="true"
+                                        />
                                     </Button>
                                 </div>
                             </div>
@@ -361,7 +373,7 @@ export function InstitutionSelectionStep({
                                     type="button"
                                     variant="ghost"
                                     onClick={() => setShowSearch(false)}
-                                    className="min-h-11 rounded-none border border-transparent px-4 text-[var(--platform-ink-muted)] shadow-none hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper-strong)]"
+                                    className="min-h-11 rounded-none border border-transparent px-4 text-[var(--platform-ink-muted)] shadow-none hover:border-[var(--platform-line-strong)] hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-ink)]"
                                 >
                                     {t('cancel', { default: 'Cancel' })}
                                 </Button>

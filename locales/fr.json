@@ -505,11 +505,146 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "texte Markdown modifiable"
+        },
+        "toolbar": {
+            "undo": "Annuler ({shortcut})",
+            "redo": "Rétablir ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Type de bloc",
+                "selectBlockTypeTooltip": "Choisir le type de bloc"
+            },
+            "blockTypes": {
+                "paragraph": "Paragraphe",
+                "quote": "Citation",
+                "heading": "Titre {level}"
+            },
+            "bold": "Gras",
+            "removeBold": "Retirer le gras",
+            "italic": "Italique",
+            "removeItalic": "Retirer l’italique",
+            "underline": "Souligné",
+            "removeUnderline": "Retirer le soulignement",
+            "strikethrough": "Barré",
+            "removeStrikethrough": "Ne plus barrer",
+            "inlineCode": "Code dans le texte",
+            "removeInlineCode": "Retirer la mise en forme de code",
+            "toggleGroup": "Groupe de boutons",
+            "bulletedList": "Liste à puces",
+            "numberedList": "Liste numérotée",
+            "checkList": "Liste à cocher",
+            "richText": "Éditeur visuel",
+            "source": "Markdown",
+            "image": "Insérer une image",
+            "link": "Insérer un lien",
+            "table": "Insérer un tableau",
+            "codeBlock": "Insérer un bloc de code",
+            "thematicBreak": "Insérer un séparateur"
+        },
+        "codeBlock": {
+            "language": "Langage du bloc de code",
+            "selectLanguage": "Choisir le langage du bloc de code",
+            "inlineLanguage": "Langage"
+        },
+        "codeblock": {
+            "delete": "Supprimer le bloc de code",
+            "continueAfter": "Continuer après le bloc",
+            "continueAfterHint": "Crée un paragraphe après le bloc de code. Vous pouvez aussi appuyer sur Ctrl ou Command + Entrée."
+        },
+        "createLink": {
+            "url": "Adresse Internet (URL)",
+            "urlPlaceholder": "Choisissez ou collez une adresse Internet",
+            "text": "Texte du lien",
+            "textTooltip": "Le texte affiché à la place de l’adresse",
+            "title": "Titre du lien",
+            "titleTooltip": "Le titre qui s’affiche au survol du lien",
+            "saveTooltip": "Enregistrer le lien",
+            "cancelTooltip": "Annuler la modification"
+        },
+        "linkPreview": {
+            "open": "Ouvrir {url} dans un nouvel onglet",
+            "edit": "Modifier le lien",
+            "copyToClipboard": "Copier le lien",
+            "copied": "Copié !",
+            "remove": "Retirer le lien"
+        },
+        "imageEditor": {
+            "deleteImage": "Retirer l’image",
+            "editImage": "Modifier l’image"
+        },
+        "uploadImage": {
+            "dialogTitle": "Importer une image",
+            "description": "Choisissez un fichier PNG ou JPEG de 1 Mo maximum.",
+            "uploadInstructions": "Importez une image PNG ou JPEG depuis votre appareil",
+            "alt": "Texte alternatif",
+            "title": "Titre (facultatif)",
+            "fileRequired": "Choisissez une image avant de continuer.",
+            "uploadError": "L’image n’a pas pu être importée.",
+            "uploading": "Importation...",
+            "add": "Ajouter l’image"
+        },
+        "table": {
+            "deleteTable": "Supprimer le tableau",
+            "columnMenu": "Menu de la colonne",
+            "textAlignment": "Alignement du texte",
+            "alignLeft": "Aligner à gauche",
+            "alignCenter": "Centrer",
+            "alignRight": "Aligner à droite",
+            "insertColumnLeft": "Insérer une colonne à gauche",
+            "insertColumnRight": "Insérer une colonne à droite",
+            "deleteColumn": "Supprimer cette colonne",
+            "rowMenu": "Menu de la ligne",
+            "insertRowAbove": "Insérer une ligne au-dessus",
+            "insertRowBelow": "Insérer une ligne au-dessous",
+            "deleteRow": "Supprimer cette ligne",
+            "addColumn": "Ajouter une colonne",
+            "addRow": "Ajouter une ligne"
+        },
+        "dialogControls": {
+            "save": "Enregistrer",
+            "cancel": "Annuler"
+        },
+        "code": {
+            "area": "Code",
+            "find": "Rechercher",
+            "replaceWith": "Remplacer par",
+            "next": "suivant",
+            "previous": "précédent",
+            "all": "tous",
+            "matchCase": "respecter la casse",
+            "regexp": "regex",
+            "byWord": "mots entiers",
+            "replace": "remplacer",
+            "replaceAll": "tout remplacer",
+            "close": "fermer",
+            "currentMatch": "résultat actuel",
+            "onLine": "à la ligne",
+            "replacedMatch": "résultat remplacé à la ligne {line}",
+            "replacedMatches": "résultats remplacés : {count}",
+            "goToLine": "Atteindre la ligne",
+            "go": "OK",
+            "foldLine": "Replier la ligne",
+            "unfoldLine": "Déplier la ligne",
+            "foldedCode": "code replié",
+            "unfold": "déplier",
+            "foldedLines": "Lignes repliées",
+            "unfoldedLines": "Lignes dépliées",
+            "to": "à",
+            "selectionDeleted": "Texte sélectionné supprimé",
+            "completions": "Suggestions",
+            "controlCharacter": "Caractère de contrôle",
+            "diagnostics": "Problèmes dans le code",
+            "noDiagnostics": "Aucun problème dans le code"
+        }
+    },
     "header": {
         "openMenu": "Ouvrir le menu",
         "closeMenu": "Fermer le menu",
         "changeLanguage": "Changer de langue",
-        "userMenu": "Menu utilisateur"
+        "userMenu": "Menu utilisateur",
+        "liveCompetitions": "En cours : {count}"
     },
     "learningMaterials": {
         "badge": "Nouveau",
@@ -540,7 +675,7 @@
         "subtitle": "Explorez et résolvez des défis d'apprentissage automatique. Testez vos modèles et grimpez dans le classement.",
         "ctaExplore": "Explorer les problèmes",
         "oniaTitle": "Préparez-vous pour l’ONIA {season}",
-        "oniaSubtitle": "De vrais problèmes de machine learning, notés automatiquement et expliqués en roumain. Gratuit, de votre premier modèle jusqu’à l’équipe nationale.",
+        "oniaSubtitle": "De vrais problèmes de machine learning, notés automatiquement et expliqués en roumain. Gratuit pour les élèves, les étudiants et les professionnels, de votre premier modèle jusqu’à l’équipe nationale.",
         "ctaPractice": "Commencer à s’entraîner",
         "entryPathsLabel": "Choisissez votre parcours",
         "oniaStages": {
@@ -794,7 +929,7 @@
     },
     "leaderboard": {
         "title": "Classement mondial",
-        "subtitle": "Meilleurs participants de tous les défis d'apprentissage automatique",
+        "subtitle": "Deux classements : la cote, issue des compétitions, et les points, issus des problèmes.",
         "fullLeaderboard": "Classement complet",
         "fullLeaderboardDesc": "Tous les participants classés par score total",
         "rank": "Rang",
@@ -855,8 +990,8 @@
         },
         "seasonSection": {
             "title": "Classement de la saison {season}",
-            "institutionDescription": "Les élèves de cet établissement, selon les points obtenus depuis le 1er septembre.",
-            "countyDescription": "Les élèves de ce département, selon les points obtenus depuis le 1er septembre.",
+            "institutionDescription": "Les participants de cet établissement, selon les points gagnés depuis le 1er septembre.",
+            "countyDescription": "Les participants de ce département, selon les points gagnés depuis le 1er septembre.",
             "empty": "Personne ici n’a encore de points cette saison.",
             "error": "Nous n’avons pas pu charger le classement de la saison."
         }
@@ -938,6 +1073,8 @@
         "privacySettingsDesc": "Contrôlez vos préférences de confidentialité et de partage de données.",
         "publicProfile": "Profil public",
         "publicProfileDesc": "Rendre votre profil visible aux autres utilisateurs",
+        "searchEngineIndexing": "Afficher dans les moteurs de recherche",
+        "searchEngineIndexingDesc": "Autorisez Google et d'autres moteurs de recherche à référencer votre profil public. Après désactivation, il peut falloir quelques semaines pour qu'il disparaisse des résultats.",
         "showInLeaderboard": "Afficher dans le classement",
         "showInLeaderboardDesc": "Afficher votre rang dans les classements publics",
         "shareSubmissionHistory": "Partager l'historique des soumissions",
@@ -973,6 +1110,24 @@
             "saved": "Enregistré.",
             "saveError": "Nous n’avons pas pu enregistrer. Réessayez."
         },
+        "discord": {
+            "generate": "Génère un code ici sur MLCompete et copie-le. Il est valable cinq minutes.",
+            "expiresAt": "Copie le code ci-dessous. Il expire à {time}.",
+            "instructions": "Dans #mlcompete, saisis <command>/link</command> et choisis la commande d’ONIA. Colle le code dans le champ <field>code</field> et appuie sur Entrée. Ne publie jamais le code dans le salon.",
+            "description": "<command>/progress</command> publie tes résultats dans le salon. Choisis <command>private:True</command> pour les voir en privé. Tu peux ensuite les publier avec <share>Share</share>.",
+            "commands": "Les réponses à <command>/challenge</command> et <command>/help</command> sont publiques. Utilise <command>/unlink</command> pour dissocier tes comptes.",
+            "retention": "MLCompete conserve ton identifiant Discord tant que tes comptes sont liés.",
+            "join": "Rejoindre le serveur ONIA",
+            "guide": "Guide de MLCompete et Academia AI",
+            "create": "Générer un code",
+            "check": "Vérifier le statut",
+            "linked": "Comptes liés",
+            "unlinked": "Comptes non liés",
+            "unlink": "Dissocier",
+            "expired": "Le code a expiré. Vérifie le statut ou génère un autre code.",
+            "copyFailed": "Sélectionne le code et copie-le manuellement.",
+            "error": "Impossible de mettre à jour le lien avec Discord. Réessaie."
+        },
         "emailVisibility": {
             "title": "E-mail sur votre profil",
             "description": "Par défaut, votre e-mail est masqué pour les autres utilisateurs. Activez cette option uniquement si vous voulez que les personnes qui ouvrent votre profil voient une adresse de contact.",
@@ -995,7 +1150,7 @@
             "enabledSince": "Activé depuis le {date}",
             "resend": "Renvoyer le lien",
             "resent": "Nous avons envoyé un nouveau lien de confirmation.",
-            "tooSoon": "Attendez une minute avant d’envoyer un autre e-mail.",
+            "tooSoon": "Vous pouvez envoyer un e-mail par minute et au maximum 10 en 24 heures. Réessayez plus tard.",
             "saveError": "Impossible d’enregistrer la visibilité de votre e-mail. Réessayez."
         },
         "consentGeneralAnouncements": "Annonces générales",
@@ -1592,13 +1747,17 @@
             "title": "Dernières compétitions",
             "subtitle": "Explorez les dernières compétitions d'apprentissage automatique",
             "viewAll": "Voir toutes les compétitions"
+        },
+        "live": {
+            "title": "En cours en ce moment",
+            "subtitle": "Elles sont ouvertes en ce moment. Rejoignez-les, envoyez vos solutions et grimpez au classement tant qu’il est encore temps."
         }
     },
     "competitionMode": {
-        "title": "Vous participez à une épreuve en mode compétition",
+        "title": "La plateforme est en mode compétition",
         "badge": "En direct",
-        "description": "Jusqu’à la fin de l’épreuve, l’entraînement vous est fermé, car vous participez à une épreuve qui se déroule en mode compétition. Une fois l’épreuve terminée, tout redevient disponible.",
-        "closedLabel": "Indisponibles pour vous jusque-là",
+        "description": "Le mode compétition est actif. L’entraînement est fermé à tout le monde, connecté ou non, jusqu’à la désactivation du mode.",
+        "closedLabel": "Indisponibles jusque-là",
         "closed": {
             "problems": "Problèmes",
             "path": "Parcours ONIA",
@@ -1606,13 +1765,7 @@
             "editorials": "Éditoriaux",
             "articles": "Articles"
         },
-        "open": "Votre épreuve et la page des compétitions restent accessibles.",
-        "visitor": {
-            "title": "La plateforme est en mode compétition",
-            "description": "Une épreuve se déroule en mode compétition et l’entraînement est fermé jusqu’à sa fin. Une fois l’épreuve terminée, tout redevient disponible.",
-            "closedLabel": "Indisponibles jusque-là",
-            "open": "La page des compétitions reste accessible."
-        }
+        "open": "La page des compétitions reste accessible."
     },
     "competitionSeries": {
         "eyebrow": "Série de compétitions",
@@ -2077,7 +2230,9 @@
             "RARE": "Rare",
             "EPIC": "Épique",
             "LEGENDARY": "Légendaire"
-        }
+        },
+        "levelNote": "Chaque succès vous rapporte de l’XP, et l’XP fait monter votre niveau. La cote est à part : elle vient uniquement des épreuves comptant pour la cote.",
+        "levelNoteLink": "Quelle différence ?"
     },
     "level": {
         "level": "Niveau",
@@ -2089,11 +2244,11 @@
         "viewAchievements": "Voir les succès",
         "maxLevel": "Niveau maximum",
         "maxLevelAchieved": "Niveau maximum atteint !",
-        "tierNovice": "Novice",
-        "tierApprentice": "Apprenti",
-        "tierExpert": "Expert",
-        "tierMaster": "Maître",
-        "tierLegend": "Légende",
+        "tierNovice": "Bronze",
+        "tierApprentice": "Argent",
+        "tierExpert": "Or",
+        "tierMaster": "Platine",
+        "tierLegend": "Diamant",
         "levelUp": "Niveau supérieur !",
         "newLevel": "Vous avez atteint le niveau {level} !",
         "tierChange": "Nouveau palier : {tier} !",
@@ -2111,11 +2266,11 @@
             "tierReached": "Vous avez atteint le palier {tier} !"
         },
         "tiers": {
-            "NOVICE": "Novice",
-            "APPRENTICE": "Apprenti",
-            "EXPERT": "Expert",
-            "MASTER": "Maître",
-            "LEGEND": "Légende"
+            "NOVICE": "Bronze",
+            "APPRENTICE": "Argent",
+            "EXPERT": "Or",
+            "MASTER": "Platine",
+            "LEGEND": "Diamant"
         },
         "tierDescriptions": {
             "NOVICE": "Niveaux 1-10 : Début de votre parcours",
@@ -3571,28 +3726,172 @@
         }
     },
     "rating": {
-        "tiers": {
-            "PERCEPTRON": "Perceptron",
-            "NETWORK": "Réseau",
-            "ENSEMBLE": "Ensemble",
-            "TRANSFORMER": "Transformeur",
-            "SINGULARITY": "Singularité"
+        "titles": {
+            "NOVICE": "Débutant",
+            "APPRENTICE": "Apprenti",
+            "PRACTITIONER": "Praticien",
+            "SPECIALIST": "Spécialiste",
+            "EXPERT": "Expert",
+            "CANDIDATE_MASTER": "Candidat maître",
+            "MASTER": "Maître",
+            "GRANDMASTER": "Grand maître"
         },
-        "title": "Cote",
-        "description": "Mise à jour après chaque épreuve comptant pour la cote : elle monte quand vous terminez au-dessus des attentes et baisse quand vous terminez en dessous.",
         "unrated": "Pas encore de cote",
-        "unratedHint": "Votre cote apparaît après la première épreuve comptant pour la cote à laquelle vous participez.",
+        "unratedHint": "Votre cote apparaît après la première épreuve comptant pour la cote à laquelle vous participez. Tout le monde part de {start}.",
         "unratedHintOther": "La cote apparaît après la première épreuve comptant pour la cote.",
-        "current": "Cote actuelle",
-        "peak": "Record",
-        "contests": "{count, plural, one {# épreuve} other {# épreuves}}",
-        "nextTier": "Encore {points} points avant {tier}.",
-        "topTier": "Le palier le plus élevé.",
-        "chartLabel": "Cote après chaque épreuve",
-        "history": "Dernières épreuves",
-        "place": "{rank} sur {fieldSize}",
         "loadError": "Nous n’avons pas pu charger la cote.",
-        "start": "Avant la première épreuve comptant pour la cote"
+        "current": "Cote actuelle",
+        "sinceLastRound": "depuis la dernière épreuve",
+        "firstRating": "première cote",
+        "peak": "Record",
+        "place": "Rang",
+        "placeAmong": "sur {count}",
+        "placeTop": "top {percent} %",
+        "placeHidden": "absent des classements",
+        "rounds": "Épreuves",
+        "roundsRated": "comptant pour la cote",
+        "bestRound": "Meilleure épreuve",
+        "performance": "Performance",
+        "nextTitleLabel": "Jusqu’au titre suivant",
+        "nextTitle": "{points, plural, one {# point} other {# points}} pour atteindre {title}",
+        "topTitle": "Le plus haut titre",
+        "chartLabel": "La cote après chaque épreuve, tracée sur les titres",
+        "chartStart": "Départ",
+        "chartStartHint": "Le point de départ de tout le monde, avant la première épreuve comptant pour la cote",
+        "legendRating": "Cote",
+        "legendPerformance": "Performance dans l’épreuve",
+        "legendRange": "Fourchette estimée",
+        "tipPlace": "Rang",
+        "tipChange": "Variation",
+        "tipRange": "Fourchette",
+        "historyTitle": "Les épreuves, une par une",
+        "colRound": "Épreuve",
+        "colPlace": "Rang",
+        "colChange": "Variation",
+        "colRating": "Cote",
+        "placeOf": "{rank} sur {fieldSize}",
+        "countsHalf": "compte pour moitié",
+        "became": "est devenu {title}",
+        "startsAs": "débute comme {title}",
+        "deltaUp": "en hausse de {points, plural, one {# point} other {# points}}",
+        "deltaDown": "en baisse de {points, plural, one {# point} other {# points}}",
+        "deltaNone": "inchangée",
+        "board": {
+            "heading": "Classement par cote",
+            "description": "Tous ceux qui ont au moins une épreuve comptant pour la cote, classés par cote.",
+            "ratedCount": "{count, plural, one {# participant avec une cote} other {# participants avec une cote}}",
+            "colPlace": "Rang",
+            "colUser": "Utilisateur",
+            "colRating": "Cote",
+            "colRounds": "Épreuves",
+            "colLast": "Dernière épreuve",
+            "colPeak": "Record",
+            "distributionTitle": "Répartition des cotes",
+            "distributionHint": "Combien de participants se trouvent dans chaque tranche de 100 points. Survolez une colonne ou touchez-la pour voir le titre.",
+            "distributionYou": "Vous · {rating}",
+            "binLabel": "{from}–{to} : {count, plural, =0 {aucun participant} one {# participant} other {# participants}}",
+            "empty": "Personne n’a encore de cote",
+            "emptyHint": "Les cotes apparaissent après la première épreuve comptant pour la cote.",
+            "you": "vous",
+            "colLevel": "Niveau",
+            "titleCount": "{count, plural, =0 {Personne pour l’instant} one {# participant} other {# participants}}",
+            "titleShare": "{percent} de l’ensemble"
+        },
+        "round": {
+            "rated": "Épreuve comptant pour la cote",
+            "ratedHint": "Les résultats finaux modifient la cote des participants.",
+            "ratedHalf": "Épreuve comptant pour la cote, pour moitié",
+            "ratedHalfHint": "Les résultats finaux modifient la cote des participants, moitié moins que pour une épreuve complète.",
+            "colPerformance": "Performance",
+            "colChange": "Variation de cote",
+            "newTitle": "nouveau titre : {title}",
+            "firstRating": "première cote"
+        },
+        "guide": {
+            "eyebrow": "Comment ça marche",
+            "title": "Cote et niveau",
+            "lead": "Il y a deux façons de progresser sur MLCompete. Votre cote et votre titre montrent votre niveau en compétition. Vos points, votre XP et votre niveau montrent l’expérience que vous avez acquise. Les deux s’adressent à tout le monde : élèves, étudiants et professionnels.",
+            "ladderTitle": "Les titres",
+            "ladderLead": "Un titre tous les 200 points. Chacun a son propre repère, ce qui permet de les distinguer même sans les couleurs.",
+            "ladderColTitle": "Titre",
+            "ladderColFrom": "Cote",
+            "ladderColStudents": "Participants actuels",
+            "ladderFrom": "à partir de {rating}",
+            "ladderBelow": "moins de {rating}",
+            "rulesTitle": "Les règles de la cote en bref",
+            "ruleStartTitle": "Tout le monde part de {start}",
+            "ruleStartBody": "Vos premières épreuves vous amènent vite à votre vraie place. Tant que le système n’est pas encore sûr de vous, il affiche le bas prudent de son estimation : le nombre grimpe donc à mesure que vous participez.",
+            "rulePerformanceTitle": "Chaque épreuve vous donne une performance",
+            "rulePerformanceBody": "C’est la cote pour laquelle votre rang dans cette épreuve aurait été exactement celui attendu, compte tenu des autres participants. Votre cote se rapproche de votre performance.",
+            "ruleBoundedTitle": "Une mauvaise épreuve ne vous coule pas",
+            "ruleBoundedBody": "Plus vous avez d’épreuves, moins une seule peut vous faire bouger : environ 70 points au maximum quand vous concourez régulièrement.",
+            "ruleCompeteTitle": "Elle ne change que lorsque vous concourez",
+            "ruleCompeteBody": "Votre cote ne baisse jamais pendant votre absence, et l’entraînement en dehors des épreuves comptant pour la cote ne la modifie pas.",
+            "ruleRoundsTitle": "Quelles épreuves comptent",
+            "ruleRoundsBody": "Les épreuves marquées comme comptant pour la cote sont prises en compte une fois leur classement final public. Votre rang dans ce classement détermine devant qui vous avez fini. Les épreuves décontractées comptent pour moitié.",
+            "faqTitle": "Questions",
+            "faqDownQuestion": "Pourquoi ma cote a-t-elle baissé alors que j’ai fini dans la première moitié ?",
+            "faqDownAnswer": "La cote compare votre rang à celui attendu d’après votre cote et celles des autres. Si l’on attendait de vous un meilleur rang dans ce groupe, un résultat correct peut quand même rester en dessous.",
+            "faqFirstQuestion": "Pourquoi la première épreuve change-t-elle autant ?",
+            "faqFirstAnswer": "Avant elle, le système ne sait rien de vous. Une seule épreuve lui en apprend déjà beaucoup : les premières variations sont donc grandes et les suivantes petites.",
+            "faqRangeQuestion": "Qu’est-ce que la fourchette estimée du graphique ?",
+            "faqRangeAnswer": "Le degré de certitude du système à votre sujet. La fourchette est large au début et se resserre à chaque épreuve. Votre cote se situe à son extrémité prudente.",
+            "faqTiesQuestion": "Les égalités comptent-elles ?",
+            "faqTiesAnswer": "Les participants qui ont le même rang au classement final sont à égalité : aucun n’a terminé devant l’autre.",
+            "faqEarlyQuestion": "J’ai terminé une épreuve en avance. Est-ce que ça compte ?",
+            "faqEarlyAnswer": "Oui. Tous ceux du classement final comptent, sauf les participants disqualifiés.",
+            "faqPastQuestion": "Une cote passée peut-elle changer ?",
+            "faqPastAnswer": "Rarement. Les cotes sont recalculées à partir des classements finaux : la correction d’une ancienne épreuve, comme une disqualification, met donc aussi à jour les cotes qui suivent.",
+            "formula": "La formule est Elo-MMR, publiée par Aram Ebtekar et Paul Liu en 2021.",
+            "boardLink": "Voir le classement par cote",
+            "compareTitle": "Quelle différence ?",
+            "compareShows": "Ce que cela montre",
+            "compareShowsCompetition": "Comment vous vous en sortez face aux autres",
+            "compareShowsPractice": "L’expérience que vous avez acquise",
+            "compareFrom": "D’où cela vient",
+            "compareFromCompetition": "Votre rang dans les épreuves comptant pour la cote",
+            "compareFromPractice": "Points : votre meilleur score à chaque problème. XP : vos succès",
+            "compareMoves": "Comment cela évolue",
+            "compareMovesCompetition": "Monte ou baisse après chaque épreuve",
+            "compareMovesPractice": "Grandit à votre rythme",
+            "compareReach": "Jusqu’où cela va",
+            "compareReachCompetition": "8 titres ({first} – {last})",
+            "compareReachPractice": "50 niveaux ({first} – {last})",
+            "compareGrow": "Comment progresser",
+            "compareGrowCompetition": "Participez aux épreuves comptant pour la cote",
+            "compareGrowPractice": "Résolvez des problèmes et décrochez des succès",
+            "compareNote": "L’entraînement vous prépare aux épreuves, et les épreuves vous montrent ce qu’il reste à travailler.",
+            "levelsTitle": "Les niveaux",
+            "levelsLead": "Chaque succès vous rapporte de l’XP : votre premier problème résolu, une série de jours, un article publié. L’XP fait monter votre niveau, de 1 à 50.",
+            "levelsColTier": "Palier",
+            "levelsColLevels": "Niveaux",
+            "faqEveryoneQuestion": "À qui s’adresse la cote ?",
+            "faqEveryoneAnswer": "À tout le monde : élèves, étudiants ou professionnels. Seuls comptent les résultats des épreuves comptant pour la cote. Certaines épreuves, comme celles de l’olympiade, sont réservées aux élèves, tandis que tout le monde peut participer aux autres."
+        },
+        "tracks": {
+            "label": "Choisir le classement",
+            "difference": "Cote ou niveau : quelle différence ?",
+            "competition": "Compétition",
+            "competitionWhat": "Cote et titre",
+            "competitionHint": "La performance en compétition. Elle vient uniquement des épreuves comptant pour la cote et monte ou baisse après chacune.",
+            "practice": "Entraînement",
+            "practiceWhat": "Points, XP et niveau",
+            "practiceHint": "L’expérience acquise. Elle vient des problèmes et des succès, grandit avec le temps et ne change pas la cote.",
+            "practiceHeading": "Classement d’entraînement",
+            "practiceDescription": "Des points issus du meilleur score à chaque problème. Ils ne changent pas la cote.",
+            "nextLevel": "Encore {xp} XP pour atteindre le niveau {level}",
+            "nextLevelLabel": "Jusqu’au niveau suivant",
+            "points": "Points",
+            "pointsPlace": "Rang par points"
+        },
+        "nextRound": {
+            "upcoming": "Prochaine épreuve comptant pour la cote",
+            "running": "Épreuve comptant pour la cote en cours",
+            "starts": "Début : {date}",
+            "ends": "Fin : {date}",
+            "open": "Voir l’épreuve"
+        },
+        "chartTitle": "Évolution de la cote"
     },
     "siteSwitcher": {
         "label": "Sites de l’Olympiade d’intelligence artificielle",
@@ -4056,5 +4355,23 @@
             "eyebrow": "Règles de la plateforme"
         },
         "englishNotice": "Ce document juridique n’est disponible pour l’instant qu’en anglais. Pour toute précision ou pour en obtenir une copie accessible, écrivez à <email>contact@olimpiada-ai.ro</email>."
+    },
+    "leaders": {
+        "title": "Les meilleurs sur MLCompete",
+        "subtitle": "Les premiers des compétitions, selon la cote, et les premiers des problèmes, selon les points. La prochaine place peut être la vôtre.",
+        "competitors": "Top {count} des compétitions",
+        "competitorsLink": "Classement par cote",
+        "solvers": "Top {count} des problèmes",
+        "solversLink": "Classement par points",
+        "place": "Place {place} :",
+        "solved": "{count, plural, one {# problème résolu} other {# problèmes résolus}}",
+        "points": "{count, plural, one {point} other {points}}",
+        "invite": "Ce pourrait être vous",
+        "inviteCompetition": "Participez à une épreuve et entrez dans le classement.",
+        "inviteCompetitionCta": "Voir les compétitions",
+        "inviteProblems": "Résolvez un problème et gagnez des points tout de suite.",
+        "inviteProblemsCta": "Choisir un problème",
+        "pause": "Arrêter le défilement",
+        "play": "Lancer le défilement"
     }
 }

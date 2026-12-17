@@ -208,6 +208,28 @@ const ALLOWED_BINARY_FILES = Object.freeze({
     'public/placeholder-user.jpg':
         '22be067d748175598a5e00123902f5c8332dd7f101de03dfb92ec08d85bb5e53',
     'public/placeholder.jpg': '14be0c7aa11cca1e78f0966176b286a6d36d00ec64be027775dfeb33d8e2dfdf',
+    'public/winter-warmup/gifts.webp':
+        'dabf05208926900037e97e880a534f15e2f2ad148ccbc1bd75e6651a4d50204c',
+    'public/winter-warmup/icon.png':
+        '141001e799ed7354fa3c6cb3210efb076641094f23a0a1532a8a2943dd011c31',
+    'public/winter-warmup/montserrat.woff2':
+        'd621d706747d96ff494cb7e87caeea6a1596a1dbf1e448c38002500bdc48b2fe',
+    'public/winter-warmup/onia.png':
+        'dd5cc2384eae81cc722475def97a84a6e9bf93ae296b78711ebe2473aac24129',
+    'public/winter-warmup/partners.webp':
+        '4ce66b4b21f260c2a27d493ac45e34873e32613d06f66ad678adb950271e1299',
+    'public/winter-warmup/robot.webp':
+        '50044e13debfa489bffc47a37828758739271572c997b9a3c3fdcbe71183caf2',
+    'public/winter-warmup/share.png':
+        'd56e0733446345314e449d861114105a0e7d98126492cd284aec27b13aed946c',
+    'public/winter-warmup/snowflake.webp':
+        'f573269902dc3da163f12c77540849f44342bc2ec88bf6e22ee181da60fe20f4',
+    'public/winter-warmup/team.webp':
+        '2604ecbd6f7636e9f00b143919f5e9aa0acbcb084c3d1d8011e746a6a46439b4',
+    'public/winter-warmup/tree.webp':
+        '82e887b8417b09ae65fc2ba7ef8a1fb76f56a18e2c5703c3ac3af00c35daed0b',
+    'public/winter-warmup/workshop.webp':
+        '9f93d28a3c81911b796213cdd095ee391f5c16bcf17cea3ed387d2bbaa55bf94',
 });
 const TOKEN_PATTERNS = [
     ['private-key material', /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/],

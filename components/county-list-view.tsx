@@ -11,15 +11,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { Link } from '@/i18n/routing';
 import { getCounties, getCountryCounties } from '@/lib/api';
+import { filterBySearch } from '@/lib/search-text';
 import type { CountyResponse } from '@/lib/types';
-
-function normalizeSearchValue(value: string, locale: string) {
-    return value
-        .normalize('NFD')
-        .replace(/\p{Mark}/gu, '')
-        .toLocaleLowerCase(locale)
-        .trim();
-}
 
 interface CountyListViewProps {
     countryCode?: string;
@@ -74,17 +67,12 @@ export function CountyListView({ countryCode }: CountyListViewProps = {}) {
 
     const filteredCounties = useMemo(() => {
         const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-        const normalizedQuery = normalizeSearchValue(searchQuery, locale);
+        const found = filterBySearch(counties, searchQuery, locale, (county) => [
+            county.name,
+            county.code,
+        ]);
 
-        return counties
-            .filter((county) => {
-                if (!normalizedQuery) return true;
-                return (
-                    normalizeSearchValue(county.name, locale).includes(normalizedQuery) ||
-                    normalizeSearchValue(county.code, locale).includes(normalizedQuery)
-                );
-            })
-            .sort((first, second) => collator.compare(first.name, second.name));
+        return found.sort((first, second) => collator.compare(first.name, second.name));
     }, [counties, locale, searchQuery]);
 
     const countyGroups = useMemo(() => {

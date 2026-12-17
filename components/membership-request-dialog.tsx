@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useTranslations } from 'next-intl';
 import {
     AlertDialog,
@@ -12,6 +13,7 @@ import {
     AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import type { Institution } from '@/lib/types';
+import { isolated } from '@/lib/text-direction';
 
 interface MembershipRequestDialogProps {
     open: boolean;
@@ -27,6 +29,7 @@ export function MembershipRequestDialog({
     onConfirm,
 }: MembershipRequestDialogProps) {
     const t = useTranslations();
+    const page = useDirection();
 
     if (!institution) return null;
 
@@ -38,7 +41,7 @@ export function MembershipRequestDialog({
                 </AlertDialogHeader>
                 <AlertDialogDescription>
                     {t('institutions.requestDialog.description', {
-                        institution: institution.name,
+                        institution: isolated(institution.name, page),
                     })}
                 </AlertDialogDescription>
                 <AlertDialogFooter>

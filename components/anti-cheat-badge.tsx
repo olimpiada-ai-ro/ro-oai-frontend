@@ -56,7 +56,7 @@ export function AntiCheatBadge({
             `}
             aria-label={t('badge.ariaLabel')}
         >
-            <ShieldCheck className={`${iconSize} mr-1`} aria-hidden="true" />
+            <ShieldCheck className={`${iconSize} me-1`} aria-hidden="true" />
             {t('badge.label')}
         </Badge>
     );

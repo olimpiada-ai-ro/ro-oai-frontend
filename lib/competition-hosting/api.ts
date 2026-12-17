@@ -1,5 +1,6 @@
 import type { RequiredFieldsUpdateRequest } from '@/lib/types';
 import { fetchApi } from '@/lib/api';
+import { normalizeIdentityPresentation } from '@/lib/identity-presentation';
 import { fetchPublicApi } from '@/lib/public-api';
 import { normalizeProblemProposal } from '@/lib/problem-proposals';
 import type {
@@ -707,6 +708,9 @@ export function normalizeHostedCompetitionParticipant(
     const username = asNullableString(user.username);
     return {
         id: asNumber(row.id ?? row.participantId),
+        identityPresentation:
+            normalizeIdentityPresentation(row.identityPresentation ?? user.identityPresentation) ??
+            undefined,
         username,
         displayName:
             asNullableString(row.displayName ?? user.displayName) ?? username ?? 'Participant',
@@ -754,6 +758,9 @@ export function normalizeCompetitionParticipantInvitation(
         : null;
     return {
         id: asString(row.id ?? row.invitationId),
+        identityPresentation:
+            normalizeIdentityPresentation(row.identityPresentation ?? user?.identityPresentation) ??
+            undefined,
         recipientType: asNullableString(row.recipientUserId ?? row.userId ?? user?.userId)
             ? 'PLATFORM_USER'
             : 'EMAIL',
@@ -805,12 +812,19 @@ export async function getHostedCompetitionInvitations(
     );
 }
 
+/**
+ * From this many characters on the server looks inside usernames and public names. A
+ * shorter text finds only an exact one, and for any other the page would say that there
+ * is nobody.
+ */
+export const INVITEE_SEARCH_MIN_LENGTH = 3;
+
 export async function searchCompetitionInvitees(
     competitionId: number,
     query: string,
 ): Promise<CompetitionInviteeOption[]> {
     const normalized = query.trim();
-    if (normalized.length < 2) return [];
+    if (normalized.length < INVITEE_SEARCH_MIN_LENGTH) return [];
     const url = apiUrl(`/me/hosted-competitions/${encodeURIComponent(competitionId)}/users/search`);
     url.searchParams.set('query', normalized);
     url.searchParams.set('size', '8');
@@ -830,6 +844,8 @@ export async function searchCompetitionInvitees(
             {
                 userId,
                 username: username ?? '',
+                identityPresentation:
+                    normalizeIdentityPresentation(row.identityPresentation) ?? undefined,
                 displayName:
                     asNullableString(row.displayName) ??
                     ([asString(row.firstName), asString(row.lastName)].filter(Boolean).join(' ') ||

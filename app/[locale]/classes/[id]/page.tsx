@@ -1,3 +1,4 @@
+import { InlineUserName } from '@/components/inline-user-name';
 import type { Metadata } from 'next';
 import { notFound, redirect, unstable_rethrow } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -23,8 +24,10 @@ import {
 import { Link } from '@/i18n/routing';
 import { getSession } from '@/lib/auth';
 import { ClassesError, fetchClass, type ClassDetail } from '@/lib/classes';
+import { getServerLocaleDirection } from '@/lib/i18n-server';
 import { fetchProblemSets, localizeProblemSet } from '@/lib/problem-sets';
 import { formatSeason } from '@/lib/season-leaderboard';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 import { withMessages } from '@/lib/page-messages';
 
@@ -87,7 +90,7 @@ async function ClassPage({ params }: { params: Promise<{ locale: string; id: str
 
     const back = (
         <Link href="/classes" className={platformSecondaryButton}>
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             {t('backToClasses')}
         </Link>
     );
@@ -121,17 +124,29 @@ async function ClassPage({ params }: { params: Promise<{ locale: string; id: str
     const { summary } = detail;
     const teaching = summary.role === 'TEACHER';
     const season = formatSeason(detail.season);
+    const page = getServerLocaleDirection(locale);
 
     const header = (
         <PlatformPageHeader
             eyebrow={
-                teaching
-                    ? t('detail.teacherEyebrow')
-                    : t('card.teacher', { name: summary.teacherName })
+                teaching ? (
+                    t('detail.teacherEyebrow')
+                ) : (
+                    <InlineUserName
+                        name={summary.teacherName}
+                        identityPresentation={summary.teacherIdentityPresentation}
+                        formatName={(name) => t('card.teacher', { name })}
+                    />
+                )
             }
             icon={School}
             title={summary.name}
-            description={summary.description ?? undefined}
+            titleDir={textDirection(summary.name, page)}
+            description={
+                summary.description ? (
+                    <bdi dir={textDirection(summary.description, page)}>{summary.description}</bdi>
+                ) : undefined
+            }
             aside={back}
         />
     );
@@ -175,7 +190,11 @@ async function ClassPage({ params }: { params: Promise<{ locale: string; id: str
                         {t('privacy.title')}
                     </h2>
                     <p className="mt-2 text-sm leading-6 text-[var(--platform-ink-muted-strong)]">
-                        {t('privacy.student', { teacher: summary.teacherName })}
+                        <InlineUserName
+                            name={summary.teacherName}
+                            identityPresentation={summary.teacherIdentityPresentation}
+                            formatName={(teacher) => t('privacy.student', { teacher })}
+                        />
                     </p>
                     <div className="mt-4">
                         <ClassLeaveButton classId={summary.id} className={summary.name} />

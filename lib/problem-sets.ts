@@ -73,9 +73,7 @@ export async function fetchProblemSets(locale: string): Promise<ProblemSetSummar
 }
 
 export type ProblemSetResult =
-    | { kind: 'found'; set: ProblemSetDetail }
-    | { kind: 'not-found' }
-    | { kind: 'error' };
+    { kind: 'found'; set: ProblemSetDetail } | { kind: 'not-found' } | { kind: 'error' };
 
 export async function fetchProblemSet(slug: string, locale: string): Promise<ProblemSetResult> {
     try {

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
+import { OwnDirection } from '@/components/own-direction';
 import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -176,7 +177,7 @@ export function MyQuestionsPage() {
                 <PlatformEmptyState
                     icon={AlertTriangle}
                     title={tAll('common.error')}
-                    description={error}
+                    description={<OwnDirection>{error}</OwnDirection>}
                     action={
                         <Button
                             type="button"

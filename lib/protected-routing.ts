@@ -27,6 +27,14 @@ export function getProtectedRouteContext(url: string): ProtectedRouteContext {
     return { locale, pathname, routePath };
 }
 
+/** Only competition and problem pages are private test sessions. */
+export function isAdminTestPage(pathname: string, testAccess?: boolean): boolean {
+    return (
+        testAccess === true &&
+        /^\/(problems|competitions)(?:\/|$)/.test(getProtectedRouteContext(pathname).routePath)
+    );
+}
+
 export function isProtectedGateAllowlisted(routePath: string): boolean {
     return (
         routePath === '/logout' ||

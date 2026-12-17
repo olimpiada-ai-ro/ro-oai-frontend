@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useState } from 'react';
 import {
     ArrowLeft,
@@ -16,6 +17,7 @@ import { useTranslations } from 'next-intl';
 import { PlatformPageShell } from '@/components/platform-page-shell';
 import { Link } from '@/i18n/routing';
 import type { EvaluatorContract } from '@/lib/problem-proposals';
+import { textDirection } from '@/lib/text-direction';
 
 function formatBytes(bytes: number): string {
     if (bytes < 1024) return `${bytes} B`;
@@ -25,6 +27,7 @@ function formatBytes(bytes: number): string {
 
 export function EvaluatorGuide({ contract }: { contract: EvaluatorContract }) {
     const t = useTranslations('problemProposals.guide');
+    const page = useDirection();
     const [copied, setCopied] = useState(false);
 
     const copyTemplate = async () => {
@@ -82,7 +85,10 @@ export function EvaluatorGuide({ contract }: { contract: EvaluatorContract }) {
                                 <dt className="text-sm font-bold text-[var(--platform-ink)]">
                                     {t('contract.entrypoint')}
                                 </dt>
-                                <dd className="font-mono text-sm text-[var(--platform-violet-strong)] dark:text-[var(--platform-violet)]">
+                                <dd
+                                    dir={textDirection(contract.functionSignature, page)}
+                                    className="font-mono text-sm text-[var(--platform-violet-strong)] dark:text-[var(--platform-violet)]"
+                                >
                                     {contract.functionSignature}
                                 </dd>
                             </div>
@@ -90,7 +96,10 @@ export function EvaluatorGuide({ contract }: { contract: EvaluatorContract }) {
                                 <dt className="text-sm font-bold text-[var(--platform-ink)]">
                                     {t('contract.returns')}
                                 </dt>
-                                <dd className="text-sm leading-6 text-[var(--platform-ink-muted)]">
+                                <dd
+                                    dir={textDirection(contract.returnDescription, page)}
+                                    className="text-sm leading-6 text-[var(--platform-ink-muted)]"
+                                >
                                     {contract.returnDescription}
                                 </dd>
                             </div>
@@ -98,7 +107,10 @@ export function EvaluatorGuide({ contract }: { contract: EvaluatorContract }) {
                                 <dt className="text-sm font-bold text-[var(--platform-ink)]">
                                     {t('contract.subtasks')}
                                 </dt>
-                                <dd className="font-mono text-sm text-[var(--platform-ink-muted-strong)]">
+                                <dd
+                                    dir={textDirection(contract.subtaskFunctionPattern, page)}
+                                    className="font-mono text-sm text-[var(--platform-ink-muted-strong)]"
+                                >
                                     {contract.subtaskFunctionPattern}
                                 </dd>
                             </div>
@@ -106,7 +118,10 @@ export function EvaluatorGuide({ contract }: { contract: EvaluatorContract }) {
                                 <dt className="text-sm font-bold text-[var(--platform-ink)]">
                                     {t('contract.routing')}
                                 </dt>
-                                <dd className="font-mono text-sm text-[var(--platform-ink-muted-strong)]">
+                                <dd
+                                    dir={textDirection(contract.routingFlag, page)}
+                                    className="font-mono text-sm text-[var(--platform-ink-muted-strong)]"
+                                >
                                     {contract.routingFlag}
                                 </dd>
                             </div>
@@ -235,7 +250,7 @@ export function EvaluatorGuide({ contract }: { contract: EvaluatorContract }) {
                     >
                         <div className="flex items-start gap-3">
                             <ShieldAlert
-                                className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral)]"
+                                className="mt-0.5 h-5 w-5 shrink-0 text-[var(--platform-coral-strong)]"
                                 aria-hidden="true"
                             />
                             <div>

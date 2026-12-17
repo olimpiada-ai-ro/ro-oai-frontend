@@ -1,5 +1,6 @@
 'use client';
 
+import { trackLater } from '@/lib/analytics/later';
 import { useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Lightbulb, Loader2, Lock } from 'lucide-react';
@@ -18,9 +19,11 @@ import { RichHtml } from '@/components/rich-html';
 export function ProblemHintsSection({
     problemId,
     initial,
+    testAccess = false,
 }: {
     problemId: number;
     initial: ProblemHints | null;
+    testAccess?: boolean;
 }) {
     const t = useTranslations('problemGuidance.hints');
     const tCommon = useTranslations('common');
@@ -46,6 +49,15 @@ export function ProblemHintsSection({
         setFailed(false);
         try {
             setHints(await revealHints(problemId, hints.revealed + 1));
+            // Which hint, of how many: how much help a problem takes.
+            if (!testAccess) {
+                void trackLater('hint_reveal', {
+                    eventCategory: 'problem',
+                    problemId: String(problemId),
+                    hintPosition: hints.revealed + 1,
+                    hintsTotal: hints.total,
+                });
+            }
         } catch (error) {
             console.error('[Hints] Opening a hint failed:', error);
             setFailed(true);
@@ -73,7 +85,7 @@ export function ProblemHintsSection({
                     className="flex items-center gap-2 text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)]"
                 >
                     <Lightbulb
-                        className="h-5 w-5 text-[var(--platform-coral)]"
+                        className="h-5 w-5 text-[var(--platform-coral-strong)]"
                         aria-hidden="true"
                     />
                     {t('title')}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useMemo, useState, type FormEvent } from 'react';
 import { ArrowRight, AtSign, CheckCircle2, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -12,6 +13,7 @@ import { Label } from '@/components/ui/label';
 import { fetchApi } from '@/lib/api';
 import { isUsernameSlugFriendly, toProfileSlug } from '@/lib/profile-utils';
 import { getLocaleHomePath, getSafeReturnPath } from '@/lib/safe-navigation';
+import { isolated } from '@/lib/text-direction';
 
 function isConfirmationLoop(path: string): boolean {
     return /\/profile\/confirm$/.test(path.split(/[?#]/, 1)[0]);
@@ -22,6 +24,7 @@ export default function ConfirmProfilePage() {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const t = useTranslations('profileConfirmation');
+    const page = useDirection();
     const [username, setUsername] = useState('');
     const [error, setError] = useState<string | null>(null);
     const [suggestion, setSuggestion] = useState<string | null>(null);
@@ -105,16 +108,16 @@ export default function ConfirmProfilePage() {
 
             <section className="platform-panel grid overflow-hidden lg:grid-cols-[0.78fr_1.22fr]">
                 <div className="bg-[var(--platform-violet-strong)] p-6 text-white dark:text-[var(--platform-on-accent)] sm:p-8 lg:p-10">
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--platform-citron)]">
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--platform-on-violet-accent)]">
                         {t('step')}
                     </p>
                     <h2 className="mt-8 max-w-sm text-2xl font-bold tracking-[-0.04em] sm:text-3xl">
                         {t('panelTitle')}
                     </h2>
-                    <p className="mt-4 max-w-md text-sm leading-6 text-white/75">
+                    <p className="mt-4 max-w-md text-sm leading-6 opacity-85">
                         {t('panelDescription')}
                     </p>
-                    <ul className="mt-8 space-y-4 border-t border-white/20 pt-6 text-sm text-white/85">
+                    <ul className="mt-8 space-y-4 border-t border-[color-mix(in_oklab,currentColor_20%,transparent)] pt-6 text-sm">
                         {[t('benefitOne'), t('benefitTwo')].map((benefit) => (
                             <li key={benefit} className="flex items-center gap-3">
                                 <span className="grid h-7 w-7 shrink-0 place-items-center bg-[var(--platform-citron)] text-[var(--platform-on-accent)]">
@@ -184,7 +187,10 @@ export default function ConfirmProfilePage() {
                                         <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
                                             {t('suggestion')}
                                         </p>
-                                        <p className="mt-1 font-mono text-sm text-[var(--platform-ink)]">
+                                        <p
+                                            dir="auto"
+                                            className="mt-1 font-mono text-sm text-[var(--platform-ink)]"
+                                        >
                                             @{suggestion}
                                         </p>
                                     </div>
@@ -194,7 +200,9 @@ export default function ConfirmProfilePage() {
                                         onClick={applySuggestion}
                                         className="min-h-11 rounded-none border-[var(--platform-line-strong)] bg-transparent px-4 text-[var(--platform-ink)] shadow-none hover:bg-[var(--platform-paper)]"
                                     >
-                                        {t('useSuggestion', { username: suggestion })}
+                                        {t('useSuggestion', {
+                                            username: isolated(suggestion, page),
+                                        })}
                                     </Button>
                                 </div>
                             ) : null}
@@ -218,7 +226,10 @@ export default function ConfirmProfilePage() {
                             >
                                 {saving ? tCommon('saving') : t('submit')}
                                 {!saving ? (
-                                    <ArrowRight className="ms-2 h-4 w-4" aria-hidden="true" />
+                                    <ArrowRight
+                                        className="ms-2 h-4 w-4 rtl:rotate-180"
+                                        aria-hidden="true"
+                                    />
                                 ) : null}
                             </Button>
                         </div>

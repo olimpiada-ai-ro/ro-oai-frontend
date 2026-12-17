@@ -4,6 +4,7 @@ import { AlertOctagon, LogOut, ShieldOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { useCompetitionData } from '@/components/competition-data-provider';
+import { UserIdentityPresentation } from '@/components/user-identity-presentation';
 import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-page-shell';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
@@ -13,7 +14,6 @@ export default function DisabledPage() {
     const tCommon = useTranslations('common');
     const tNav = useTranslations('navigation');
     const participantAndCompetitionData = useCompetitionData();
-    const competitionName = tNav('competitions');
     const participantName = participantAndCompetitionData.participantName ?? tCommon('you');
 
     return (
@@ -22,7 +22,7 @@ export default function DisabledPage() {
                 eyebrow={`MLCompete / ${t('authentication')}`}
                 icon={ShieldOff}
                 title={t('accessDisabled')}
-                description={t('accessDisabledDesc', { competition: competitionName })}
+                description={t('accessDisabledDesc', { competition: tNav('competitions') })}
             />
 
             <section
@@ -34,7 +34,7 @@ export default function DisabledPage() {
                         <AlertOctagon className="h-7 w-7" aria-hidden="true" />
                     </span>
                     <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.16em] opacity-75">
+                        <p className="text-xs font-bold uppercase tracking-[0.16em]">
                             {tCommon('error')}
                         </p>
                         <p className="mt-2 font-mono text-lg font-bold">{t('accessDisabled')}</p>
@@ -44,7 +44,15 @@ export default function DisabledPage() {
                 <div className="flex min-h-72 flex-col justify-between gap-8 bg-[var(--platform-paper)] p-6 sm:p-8 lg:p-10">
                     <div>
                         <h2 className="text-2xl font-bold tracking-[-0.035em] text-[var(--platform-ink)]">
-                            {participantName}
+                            <UserIdentityPresentation
+                                username={participantName}
+                                identityPresentation={
+                                    participantAndCompetitionData.participantName
+                                        ? participantAndCompetitionData.identityPresentation
+                                        : null
+                                }
+                                surface="COMMUNITY"
+                            />
                         </h2>
                         <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--platform-ink-muted)]">
                             {t('accessDisabledMessage', { name: participantName })}

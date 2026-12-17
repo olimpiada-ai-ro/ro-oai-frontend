@@ -138,9 +138,7 @@ export function hasPlaceInQueue(
 
 /** How a wait is spoken of. */
 export type QueueWait =
-    | { unit: 'seconds'; count: number }
-    | { unit: 'minutes'; count: number }
-    | { unit: 'overHour' };
+    { unit: 'seconds'; count: number } | { unit: 'minutes'; count: number } | { unit: 'overHour' };
 
 /**
  * A wait in words: seconds under a minute (to the nearest five), whole minutes after,

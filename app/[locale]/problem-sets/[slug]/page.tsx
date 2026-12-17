@@ -13,10 +13,11 @@ import { ProblemList } from '@/components/problem-list';
 import { ProblemSetProgressBar } from '@/components/problem-set-card';
 import { Link } from '@/i18n/routing';
 import { authOptions } from '@/lib/auth';
-import { getServerLocale } from '@/lib/i18n-server';
+import { getServerLocale, getServerLocaleDirection } from '@/lib/i18n-server';
 import { getProblemContent } from '@/lib/problem-translations';
 import { fetchProblemSet, localizeProblemSet, nextProblemInSet } from '@/lib/problem-sets';
 import { generateProblemSetMetadata } from '@/lib/seo/page-metadata';
+import { isolated, textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 import { withMessages } from '@/lib/page-messages';
 
@@ -81,6 +82,7 @@ async function ProblemSetPage({ params }: PageProps) {
 
     const { set } = result;
     const { title, description } = localizeProblemSet(set, locale);
+    const page = getServerLocaleDirection(locale);
     const next = nextProblemInSet(set.problems);
     const started = set.progress.solved + set.progress.improvable + set.progress.attempted > 0;
     const completed = set.problems.length > 0 && next === null;
@@ -92,7 +94,12 @@ async function ProblemSetPage({ params }: PageProps) {
                 eyebrow={t('eyebrowSet')}
                 icon={Layers}
                 title={title}
-                description={description ?? undefined}
+                titleDir={textDirection(title, page)}
+                description={
+                    description ? (
+                        <bdi dir={textDirection(description, page)}>{description}</bdi>
+                    ) : undefined
+                }
                 aside={
                     <div className="w-full space-y-4 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-4 shadow-[5px_5px_0_var(--platform-line)] sm:w-80">
                         <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--platform-ink-muted)]">
@@ -108,7 +115,7 @@ async function ProblemSetPage({ params }: PageProps) {
                         {completed ? (
                             <p className="flex items-center gap-2 text-sm font-semibold text-[var(--platform-ink)]">
                                 <PartyPopper
-                                    className="h-4 w-4 text-[var(--platform-coral)]"
+                                    className="h-4 w-4 text-[var(--platform-coral-strong)]"
                                     aria-hidden="true"
                                 />
                                 {t('completed')}
@@ -122,7 +129,10 @@ async function ProblemSetPage({ params }: PageProps) {
                                     <span className="line-clamp-2">
                                         {started && session
                                             ? t('continue', {
-                                                  title: getProblemContent(next, locale).title,
+                                                  title: isolated(
+                                                      getProblemContent(next, locale).title,
+                                                      page,
+                                                  ),
                                               })
                                             : t('start')}
                                     </span>

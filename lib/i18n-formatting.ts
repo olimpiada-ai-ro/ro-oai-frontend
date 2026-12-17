@@ -2,7 +2,8 @@ import { Locale } from './types';
 
 /**
  * Locale-specific formatting utilities for dates, numbers, and pluralization
- * Supports English (en) and Romanian (ro) locales
+ * Dates and numbers follow every locale of the site; plural forms and durations know
+ * English (en) and Romanian (ro) only
  */
 
 // ============================================================================
@@ -228,12 +229,22 @@ export function formatCompactNumber(value: number, locale: Locale): string {
 }
 
 /**
- * Formats a score with appropriate decimal places
+ * Formats a score with two decimals ("92.50" or "92,50"), as leaderboards and tables show it
  */
-export function formatScore(value: number, locale: Locale): string {
-    // Show more precision for scores close to 100
-    const decimalPlaces = value >= 99 ? 4 : 2;
-    return formatDecimal(value, locale, decimalPlaces);
+export function formatScore(value: number, locale: string): string {
+    return formatDecimal(value, locale as Locale);
+}
+
+/**
+ * Formats a score with the decimals it has ("92.5" or "92,5"), for a line or a sentence.
+ * A translated text needs this too: next-intl writes a number given to a plain `{score}` with
+ * a point in every language.
+ */
+export function formatShortScore(value: number, locale: string): string {
+    return formatNumber(value, locale as Locale, {
+        maximumFractionDigits: 2,
+        useGrouping: false,
+    });
 }
 
 // ============================================================================
@@ -351,8 +362,19 @@ export function formatPlural(
 /**
  * Converts our Locale type to a full locale string for Intl APIs
  */
-function getLocaleString(locale: Locale): string {
-    return locale === 'ro' ? 'ro-RO' : 'en-US';
+export function getLocaleString(locale: Locale): string {
+    switch (locale) {
+        case 'ro':
+            return 'ro-RO';
+        case 'en':
+            return 'en-US';
+        case 'ar':
+            // Older browsers write Arabic with its own digits (١١/١٢) unless told otherwise;
+            // ranks, scores and submission numbers next to a date have the Latin ones.
+            return 'ar-u-nu-latn';
+        default:
+            return locale;
+    }
 }
 
 /**

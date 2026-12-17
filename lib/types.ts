@@ -1,6 +1,6 @@
 import type { IdentityPresentation } from '@/lib/identity-presentation';
 import type { SkillTag } from '@/lib/skill-tags';
-import type { RatingTier } from '@/lib/rating';
+import type { RatingTitle } from '@/lib/rating';
 
 export type Page<T> = {
     content: T[];
@@ -74,13 +74,7 @@ export type ProblemStats = {
 
 /** A removable catalog filter. */
 export type ProblemFilterType =
-    | 'search'
-    | 'difficulty'
-    | 'category'
-    | 'competition'
-    | 'source'
-    | 'tag'
-    | 'status';
+    'search' | 'difficulty' | 'category' | 'competition' | 'source' | 'tag' | 'status';
 
 /**
  * Filter state for problems page
@@ -145,8 +139,24 @@ export type ProblemPreviewImage = {
     height: number;
 };
 
+export type RankingSource = 'SCORE' | 'METRIC';
+
+export type ProblemRanking = {
+    /** What the evaluator's metric is called, such as "RMSE". */
+    metricName: string | null;
+    metricDirection: 'MAXIMIZE' | 'MINIMIZE' | null;
+    /** For the leaderboard of partial results, shown during a round. */
+    publicRanking: RankingSource;
+    /** For the leaderboard of complete results. */
+    finalRanking: RankingSource;
+    /** For the one of the two that participants see now. */
+    shownRanking: RankingSource;
+};
+
 export type Problem = {
     id: number;
+    /** The server evaluates submissions privately for this viewer. */
+    testAccess?: boolean;
     title: string;
     shortDescription: string;
     longDescription?: string;
@@ -189,6 +199,8 @@ export type Problem = {
     submissionsCloseAt?: string | null;
     selectedSubmissionIds: number[];
     metricPreference: 'SMALLER_IS_BETTER' | 'BIGGER_IS_BETTER' | 'FASTER_SUBMISSION_IS_BETTER';
+    /** What the leaderboards are ordered by; missing from lists and from older servers. */
+    ranking?: ProblemRanking | null;
     // Categories for filtering (optional for backward compatibility)
     categories?: Category[];
     // English translation fields (optional)
@@ -250,6 +262,7 @@ export type RawSubmission = {
 
 export type Submission = {
     id: number;
+    adminTest?: boolean;
     submittedAt: Date;
     score: number | null;
     finalScore: number | null;
@@ -312,9 +325,13 @@ export type GenericLeaderboardEntry = {
     level?: number; // User's level (1-50)
     tier?: string; // User's level tier (NOVICE, APPRENTICE, EXPERT, MASTER, LEGEND)
     identityPresentation?: IdentityPresentation | null;
-    /** The rating from rated rounds (task T-11), null before the first one. */
+    /**
+     * The rating from rated rounds with its title (tasks T-11 and RT-02), null before the
+     * first one. A backend from before the titles sends a rating on another scale and no
+     * title: without a title the rating is not shown.
+     */
     rating?: number | null;
-    ratingTier?: RatingTier | null;
+    ratingTitle?: RatingTitle | null;
 };
 
 export type CompetitionType = 'CLASSIC' | 'CASUAL' | 'HYBRID';
@@ -364,6 +381,8 @@ export type CompetitionUserListResponse = {
 
 export type CompetitionUserResponse = {
     id: number;
+    /** Access to test the problems, independent of actual enrollment. */
+    testAccess?: boolean;
     name: string;
     startTime: string;
     endTime: string;
@@ -433,6 +452,7 @@ export type CompetitionUserResponse = {
 };
 
 export type BasicCompetitionUserResponse = {
+    testAccess?: boolean;
     inviteLinkOnly?: boolean;
     id: number;
     name: string;
@@ -461,7 +481,9 @@ export type NotificationType =
     /** A round's recap for a participant (task R-06); leads to the competition. */
     | 'COMPETITION_RECAP'
     /** An editorial to write after a round (task R-06); leads to the writing desk. */
-    | 'EDITORIAL_TASK';
+    | 'EDITORIAL_TASK'
+    /** The committee answered an appeal, or changed its answer; leads to the round. */
+    | 'APPEAL_REVIEWED';
 
 export type Notification = {
     id: number;
@@ -533,10 +555,17 @@ export type UserProfileSettingsResponse = {
     countryCode?: string | null; // User-selected country code
     institutionCountryCode?: string | null; // Institution's country code (read-only)
     isPublic: boolean;
+    /**
+     * Whether search engines may list the public profile. Missing from a server older
+     * than the setting, which means yes.
+     */
+    searchEngineIndexing?: boolean;
     visibleInLeaderboards: boolean;
     publicSubmissionHistory: boolean;
     emailPublic: boolean;
     namePublic: boolean;
+    /** When the account was created (ISO date and time). */
+    joinDate?: string | null;
     language?: string;
     consentGeneralAnouncements?: boolean;
     consentOlympiadAnouncements?: boolean;
@@ -556,6 +585,7 @@ export type UserProfileSettingsUpdateRequest = {
     bio?: string;
     countryCode?: string | null | undefined; // Omitted or null leaves it unchanged; '' clears it
     isPublic?: boolean;
+    searchEngineIndexing?: boolean;
     visibleInLeaderboards?: boolean;
     publicSubmissionHistory?: boolean;
     emailPublic?: boolean;
@@ -570,6 +600,7 @@ export type Comment = {
     problemId: number;
     userId: string;
     username: string;
+    identityPresentation?: IdentityPresentation | null;
     avatar?: string | null; // User's avatar URL
     content: string;
     isPublic: boolean;
@@ -703,6 +734,7 @@ export type InstitutionResponse = Institution & {
 export type ModeratorResponse = {
     userId: string;
     username: string;
+    identityPresentation?: IdentityPresentation | null;
     assignedAt: Date;
 };
 
@@ -719,6 +751,7 @@ export type MembershipRequest = {
     processedBy?: string;
     /** Public handle of the moderator who processed the request (never an email). */
     processedByUsername?: string | null;
+    processedByIdentityPresentation?: IdentityPresentation | null;
     notes?: string;
 };
 
@@ -1111,6 +1144,7 @@ export type FeaturedSolutionResponse = {
     id: number;
     userId: string;
     username: string;
+    identityPresentation?: IdentityPresentation | null;
     avatar?: string | null;
     competitionRank?: number;
     description: string;
@@ -1140,11 +1174,7 @@ export type EditorialContribution = {
 export type AchievementRarity = 'COMMON' | 'UNCOMMON' | 'RARE' | 'EPIC' | 'LEGENDARY';
 
 export type AchievementCategory =
-    | 'PROBLEM_SOLVING'
-    | 'COMPETITION'
-    | 'ENGAGEMENT'
-    | 'SOCIAL'
-    | 'SPECIAL';
+    'PROBLEM_SOLVING' | 'COMPETITION' | 'ENGAGEMENT' | 'SOCIAL' | 'SPECIAL';
 
 export type Achievement = {
     id: number;

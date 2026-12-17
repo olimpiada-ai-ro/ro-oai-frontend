@@ -22,6 +22,8 @@ import {
     type ArticlePage,
     type ArticleSummary,
 } from '@/lib/articles';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 
 export type ArticleIndexLabels = {
@@ -73,6 +75,7 @@ export function ArticleIndexView({
     labels: ArticleIndexLabels;
     filters?: ArticleIndexFilters;
 }) {
+    const page = getLocaleDirection(locale);
     const [featured, ...remaining] = articles.content;
     const currentPage = articles.page.number + 1;
     const totalPages = articles.page.totalPages;
@@ -150,17 +153,23 @@ export function ArticleIndexView({
                                 </div>
                                 <h2
                                     id="featured-article-heading"
+                                    dir={textDirection(featured.title, page)}
                                     className="mt-7 text-balance text-3xl font-bold leading-tight tracking-[-0.045em] text-[var(--platform-ink)] transition-colors group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)] sm:text-4xl"
                                 >
                                     {featured.title}
                                 </h2>
-                                <p className="mt-5 max-w-[65ch] text-pretty text-base leading-7 text-[var(--platform-ink-muted)]">
+                                <p
+                                    dir={textDirection(featured.excerpt, page)}
+                                    className="mt-5 max-w-[65ch] text-pretty text-base leading-7 text-[var(--platform-ink-muted)]"
+                                >
                                     {featured.excerpt}
                                 </p>
                                 {featured.problem ? (
                                     <p className="mt-5 font-mono text-xs font-semibold text-[var(--platform-violet)]">
                                         {labels.linkedProblem} #{featured.problem.id}:{' '}
-                                        {featured.problem.title}
+                                        <bdi dir={textDirection(featured.problem.title, page)}>
+                                            {featured.problem.title}
+                                        </bdi>
                                     </p>
                                 ) : null}
                                 <ArticleAuthors
@@ -205,10 +214,16 @@ export function ArticleIndexView({
                                                     </span>
                                                 ) : null}
                                             </div>
-                                            <h2 className="mt-2 text-pretty text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] transition-colors group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)] sm:text-2xl">
+                                            <h2
+                                                dir={textDirection(article.title, page)}
+                                                className="mt-2 text-pretty text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] transition-colors group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)] sm:text-2xl"
+                                            >
                                                 {article.title}
                                             </h2>
-                                            <p className="mt-2 line-clamp-2 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink-muted)]">
+                                            <p
+                                                dir={textDirection(article.excerpt, page)}
+                                                className="mt-2 line-clamp-2 max-w-[70ch] text-sm leading-6 text-[var(--platform-ink-muted)]"
+                                            >
                                                 {article.excerpt}
                                             </p>
                                         </div>

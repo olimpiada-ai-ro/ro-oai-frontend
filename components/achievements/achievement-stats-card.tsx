@@ -56,7 +56,7 @@ export function AchievementStatsCard({ stats, className }: AchievementStatsCardP
         <Card className={cn('border-2', className)}>
             <CardHeader className="pb-2">
                 <CardTitle className="text-xl flex items-center gap-2">
-                    <Trophy className="h-5 w-5 text-yellow-500" />
+                    <Trophy className="h-5 w-5 text-yellow-700 dark:text-yellow-500" />
                     {t('statistics')}
                 </CardTitle>
             </CardHeader>
@@ -80,9 +80,9 @@ export function AchievementStatsCard({ stats, className }: AchievementStatsCardP
                     {/* Completion Percentage */}
                     <div className="text-center p-3 rounded-lg bg-muted/50">
                         <div className="flex justify-center mb-1">
-                            <Trophy className="h-5 w-5 text-green-500" />
+                            <Trophy className="h-5 w-5 text-green-700 dark:text-green-500" />
                         </div>
-                        <div className="text-2xl font-bold text-green-600 dark:text-green-400">
+                        <div className="text-2xl font-bold text-green-700 dark:text-green-400">
                             {format.number(stats.completionPercentage / 100, {
                                 style: 'percent',
                                 maximumFractionDigits: 0,
@@ -106,9 +106,9 @@ export function AchievementStatsCard({ stats, className }: AchievementStatsCardP
                     {/* Streak */}
                     <div className="text-center p-3 rounded-lg bg-muted/50">
                         <div className="flex justify-center mb-1">
-                            <Flame className="h-5 w-5 text-orange-500" />
+                            <Flame className="h-5 w-5 text-orange-700 dark:text-orange-500" />
                         </div>
-                        <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
+                        <div className="text-2xl font-bold text-orange-700 dark:text-orange-400">
                             {format.number(stats.currentStreak)}
                         </div>
                         <div className="text-xs text-muted-foreground">{t('dayStreak')}</div>

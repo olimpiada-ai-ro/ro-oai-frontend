@@ -1,6 +1,9 @@
+import type { ReactNode } from 'react';
 import { ArrowRight, Trophy, UserRound } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 import type { Locale, ProblemPreviewImage as ProblemPreviewImageDescriptor } from '@/lib/types';
 import { ProblemPreviewImage } from '@/components/problem-preview-image';
@@ -11,7 +14,7 @@ export type HomeProblemItem = {
     description: string;
     difficulty: string;
     difficultyLabel: string;
-    author: string;
+    author: ReactNode;
     previewImage?: ProblemPreviewImageDescriptor | null;
     score: string | null;
 };
@@ -48,6 +51,7 @@ export function HomeProblemsSection({
     errorMessage,
 }: HomeProblemsSectionProps) {
     const [featured, ...remaining] = problems;
+    const page = getLocaleDirection(locale);
     const indexFormatter = new Intl.NumberFormat(locale, {
         minimumIntegerDigits: 2,
         useGrouping: false,
@@ -112,10 +116,16 @@ export function HomeProblemsSection({
                                     previewImage={featured.previewImage}
                                     className="border border-[color:var(--home-paper-line)]"
                                 />
-                                <h3 className="mt-7 text-pretty text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl">
+                                <h3
+                                    dir={textDirection(featured.title, page)}
+                                    className="mt-7 text-pretty text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl"
+                                >
                                     {featured.title}
                                 </h3>
-                                <p className="mt-4 line-clamp-3 max-w-2xl text-sm leading-6 text-[color:var(--home-paper-muted)] sm:text-base">
+                                <p
+                                    dir={textDirection(featured.description, page)}
+                                    className="mt-4 line-clamp-3 max-w-2xl text-sm leading-6 text-[color:var(--home-paper-muted)] sm:text-base"
+                                >
                                     {featured.description}
                                 </p>
                             </div>
@@ -125,12 +135,14 @@ export function HomeProblemsSection({
                                     <span className="text-[color:var(--home-paper-muted)]">
                                         {authorLabel}:
                                     </span>{' '}
-                                    <strong className="font-semibold">{featured.author}</strong>
+                                    <strong className="font-semibold home-inverted-byline">
+                                        {featured.author}
+                                    </strong>
                                 </span>
                                 {featured.score !== null && (
                                     <span className="flex items-center gap-2 sm:justify-self-end">
                                         <Trophy
-                                            className="h-4 w-4 text-[var(--home-citron)]"
+                                            className="h-4 w-4 text-[var(--home-on-violet-accent)]"
                                             aria-hidden="true"
                                         />
                                         <span className="text-[color:var(--home-paper-muted)]">
@@ -167,10 +179,13 @@ export function HomeProblemsSection({
                                             >
                                                 {problem.difficultyLabel}
                                             </span>
-                                            <h3 className="mt-3 text-pretty text-lg font-semibold leading-tight tracking-[-0.025em] text-[var(--home-ink)] transition-colors group-hover:text-[var(--home-violet)] sm:text-xl">
+                                            <h3
+                                                dir={textDirection(problem.title, page)}
+                                                className="mt-3 text-pretty text-lg font-semibold leading-tight tracking-[-0.025em] text-[var(--home-ink)] transition-colors group-hover:text-[var(--home-violet)] sm:text-xl"
+                                            >
                                                 {problem.title}
                                             </h3>
-                                            <p className="mt-2 truncate text-sm text-[color:var(--home-ink-muted)]">
+                                            <p className="mt-2 truncate text-sm text-[color:var(--home-ink-muted)] rtl:whitespace-normal">
                                                 {authorLabel}: {problem.author}
                                             </p>
                                         </div>

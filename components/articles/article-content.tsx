@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useMemo } from 'react';
 import { ListTree } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -7,44 +8,11 @@ import { useTranslations } from 'next-intl';
 import { createCodeCopyHandler } from '@/components/code-block-copy';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
 import { RichHtml } from '@/components/rich-html';
+import { rewriteHeadings } from '@/lib/html-tokens';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
+import { textDirection } from '@/lib/text-direction';
 
 type Heading = { id: string; level: number; text: string };
-
-const EXTERNAL_IMAGE_PATTERN = /<img\b([^>]*?)\bsrc=(["'])(https:\/\/[^"']+)\2([^>]*)>/gi;
-
-function proxyExternalArticleImages(source: string): string {
-    return source.replace(
-        EXTERNAL_IMAGE_PATTERN,
-        (_match, before: string, quote: string, encodedSource: string, after: string) => {
-            const externalSource = encodedSource.replaceAll('&amp;', '&');
-            let imageTarget = externalSource;
-            try {
-                const parsedSource = new URL(externalSource);
-                const nestedTarget =
-                    parsedSource.pathname === '/_next/image'
-                        ? parsedSource.searchParams.get('url')
-                        : null;
-                if (nestedTarget && new URL(nestedTarget).protocol === 'https:') {
-                    // Normalize an absolute backend optimizer URL back to one
-                    // local optimizer hop. The outer host is never trusted.
-                    imageTarget = nestedTarget;
-                }
-            } catch {
-                // Sanitized backend HTML contains absolute HTTPS image URLs.
-            }
-            const proxiedSource = `/_next/image?url=${encodeURIComponent(imageTarget)}&amp;w=1600&amp;q=80`;
-            const attributes = `${before}src=${quote}${proxiedSource}${quote}${after}`.replace(
-                /\s(?:srcset|loading|decoding|referrerpolicy)=(?:"[^"]*"|'[^']*')/gi,
-                '',
-            );
-
-            // Readers contact only our same-origin, cached image optimizer. The
-            // contributor-controlled host never receives their IP or referrer.
-            return `<img${attributes} loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
-        },
-    );
-}
 
 function plainText(value: string): string {
     return value
@@ -73,25 +41,24 @@ export function prepareArticleHtml(source: string): { html: string; headings: He
     const usedIds = new Set<string>();
     let index = 0;
 
-    const normalized = proxyExternalArticleImages(source).replace(
-        /<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/gi,
-        (_, rawLevel: string, attributes: string, innerHtml: string) => {
-            const level = Math.min(Number(rawLevel) + 1, 6);
-            const text = plainText(innerHtml);
-            const idMatch = attributes.match(/\sid=(?:"([^"]+)"|'([^']+)')/i);
-            const requestedId = idMatch?.[1] ?? idMatch?.[2] ?? text;
-            const baseId = slugify(requestedId) || `section-${index + 1}`;
-            let id = baseId;
-            let duplicate = 2;
-            while (usedIds.has(id)) id = `${baseId}-${duplicate++}`;
-            usedIds.add(id);
-            if (text) headings.push({ id, level, text });
-            index += 1;
+    // Images stay as the backend wrote them: uploaded ones at their addresses on this site
+    // (`/article-media/<id>`), and only a description for any from another site. They used
+    // to go through the image optimizer, which serves only the logos and never showed them.
+    const normalized = rewriteHeadings(source, (heading) => {
+        const level = Math.min(heading.level + 1, 6);
+        const text = plainText(heading.content);
+        const requestedId = heading.attributes.find(({ name }) => name === 'id')?.value || text;
+        const baseId = slugify(requestedId) || `section-${index + 1}`;
+        let id = baseId;
+        let duplicate = 2;
+        while (usedIds.has(id)) id = `${baseId}-${duplicate++}`;
+        usedIds.add(id);
+        if (text) headings.push({ id, level, text });
+        index += 1;
 
-            const cleanAttributes = attributes.replace(/\s+id=(?:"[^"]+"|'[^']+')/i, '');
-            return `<h${level}${cleanAttributes} id="${id}">${innerHtml}</h${level}>`;
-        },
-    );
+        const attributes = heading.attributes.filter(({ name }) => name !== 'id');
+        return { level, attributes: [...attributes, { name: 'id', value: id }] };
+    });
 
     return { html: normalized, headings };
 }
@@ -99,6 +66,7 @@ export function prepareArticleHtml(source: string): { html: string; headings: He
 export function ArticleContent({ html, language }: { html: string; language?: string }) {
     const t = useTranslations('articles');
     const tCommon = useTranslations('common');
+    const page = useDirection();
     const prepared = useMemo(() => prepareArticleHtml(html), [html]);
     const articleHtml = useMemo(
         () => normalizeAuthoredHtmlAnchorTargets(prepared.html),
@@ -155,7 +123,9 @@ export function ArticleContent({ html, language }: { html: string; language?: st
                                         href={`#${heading.id}`}
                                         className="flex min-h-11 items-center px-2 py-2 text-sm leading-5 text-[var(--platform-ink-muted)] transition-colors hover:bg-[var(--platform-paper-strong)] hover:text-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:hover:text-[var(--platform-violet)]"
                                     >
-                                        {heading.text}
+                                        <bdi dir={textDirection(heading.text, page)}>
+                                            {heading.text}
+                                        </bdi>
                                     </a>
                                 </li>
                             ))}

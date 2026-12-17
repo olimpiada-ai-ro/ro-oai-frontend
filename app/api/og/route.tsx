@@ -5,6 +5,9 @@
  * social previews remain recognizable regardless of a viewer's saved theme.
  */
 
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
 import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
 import type { ReactElement } from 'react';
@@ -38,6 +41,27 @@ import {
 // export const runtime = 'edge';
 
 const CACHE_CONTROL = 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000';
+
+/**
+ * The logo, read from `public/` once and drawn from a data URL.
+ *
+ * It was fetched from the server's own origin, which in the container is the address the
+ * server listens on (`0.0.0.0:3000`). The `ImageResponse` of Next.js 16.5 refuses an image
+ * at a private address and the whole image fails; with 16.2 the fetch failed quietly (over
+ * `https`, which the pod does not serve) and the images went out without the logo.
+ */
+let logoDataUrl: Promise<string> | null = null;
+
+function loadLogoDataUrl(): Promise<string> {
+    logoDataUrl ??= readFile(path.join(process.cwd(), 'public', 'logo.png')).then(
+        (bytes) => `data:image/png;base64,${bytes.toString('base64')}`,
+        (error: unknown) => {
+            logoDataUrl = null;
+            throw error;
+        },
+    );
+    return logoDataUrl;
+}
 
 const PLATFORM_KINDS = new Set<PlatformOgKind>([
     'generic',
@@ -117,7 +141,7 @@ export async function GET(request: NextRequest) {
 
         const title = normalizeOgText(searchParams.get('title'), 96, 'MLCompete');
         const subtitle = normalizeOgText(searchParams.get('subtitle'), 160) || undefined;
-        const logoUrl = new URL('/logo.png', request.nextUrl.origin).toString();
+        const logoUrl = await loadLogoDataUrl();
 
         switch (type) {
             case 'home':

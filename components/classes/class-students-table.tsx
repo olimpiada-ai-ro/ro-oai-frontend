@@ -1,5 +1,6 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
 import { useState, useTransition } from 'react';
 import { Download, Loader2, UserMinus } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -158,19 +159,32 @@ export function ClassStudentsTable({
                                     className="border-b border-[var(--platform-line)] align-top last:border-b-0"
                                 >
                                     <th scope="row" className="px-4 py-3 text-left">
-                                        <span className="block font-semibold text-[var(--platform-ink)]">
+                                        <span
+                                            dir="auto"
+                                            className="block font-semibold text-[var(--platform-ink)]"
+                                        >
                                             {name}
                                         </span>
                                         <Link
                                             href={getProfileUrl(student.userId, student.username)}
                                             className="text-xs font-normal text-[var(--platform-ink-muted-strong)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]"
                                         >
-                                            @{student.username}
+                                            <bdi>
+                                                <InlineUserName
+                                                    name={`@${student.username}`}
+                                                    identityPresentation={
+                                                        student.identityPresentation
+                                                    }
+                                                />
+                                            </bdi>
                                         </Link>
                                     </th>
                                     <td className="px-4 py-3 text-[var(--platform-ink-muted-strong)]">
                                         {student.lastActivityAt ? (
-                                            <time dateTime={student.lastActivityAt}>
+                                            <time
+                                                dateTime={student.lastActivityAt}
+                                                className="whitespace-nowrap"
+                                            >
                                                 {formatRomanianDate(student.lastActivityAt, locale)}
                                             </time>
                                         ) : (

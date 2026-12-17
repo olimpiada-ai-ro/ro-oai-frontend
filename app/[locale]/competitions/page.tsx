@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import type { Metadata } from 'next';
 import { AlertTriangle, ArrowRight, Trophy } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
@@ -7,6 +6,10 @@ import { fetchApi } from '@/lib/api';
 import type { CompetitionUserListResponse } from '@/lib/types';
 import { CompetitionsSection } from '@/components/competitions-section';
 import { CompetitionModeNotice } from '@/components/competition-mode-notice';
+import { AdminTestNotice } from '@/components/admin-test-notice';
+import { getCurrentCompetitionState } from '@/lib/current-competition';
+import { LiveCompetitionsBand } from '@/components/live/live-competitions-band';
+import { getRunningCompetitions, toLiveCompetition } from '@/lib/live-competitions-server';
 import {
     PlatformEmptyState,
     PlatformPageHeader,
@@ -16,20 +19,7 @@ import { getServerLocale } from '@/lib/i18n-server';
 import { generateCompetitionsListMetadata } from '@/lib/seo/page-metadata';
 import { Link } from '@/i18n/routing';
 import { withMessages } from '@/lib/page-messages';
-
-const ScrollReveal = dynamic(
-    () => import('@/components/scroll-reveal').then((mod) => ({ default: mod.ScrollReveal })),
-    {
-        loading: () => <div />,
-    },
-);
-
-const PageTransition = dynamic(
-    () => import('@/components/page-transition').then((mod) => ({ default: mod.PageTransition })),
-    {
-        loading: () => <div />,
-    },
-);
+import { WithoutEntranceAnimations } from '@/components/without-entrance-animations';
 
 type PageProps = {
     searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -64,9 +54,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function CompetitionsPage({ searchParams }: PageProps) {
-    const [t, tHosting] = await Promise.all([
+    const [t, tHosting, tAll, locale, { testAccess }] = await Promise.all([
         getTranslations('competitions.list'),
         getTranslations('competitionHosting.publicCta'),
+        getTranslations(),
+        getServerLocale(),
+        getCurrentCompetitionState(),
     ]);
     const resolvedSearchParams = await searchParams;
 
@@ -91,6 +84,10 @@ async function CompetitionsPage({ searchParams }: PageProps) {
     url.searchParams.set('page', String(page));
     url.searchParams.set('size', String(size));
 
+    // The competitions that run now lead the page as cards, whatever page of the archive
+    // they fall on. The layout already asked for them, so this adds no request.
+    const runningPromise = getRunningCompetitions();
+
     let json: PageResponse<CompetitionUserListResponse>;
     try {
         const res = await fetchApi(url.toString());
@@ -101,7 +98,7 @@ async function CompetitionsPage({ searchParams }: PageProps) {
     } catch (error) {
         console.error('[Competitions] Failed to load competition list:', error);
         return (
-            <PageTransition>
+            <WithoutEntranceAnimations>
                 <PlatformPageShell>
                     <PlatformPageHeader
                         eyebrow={t('title')}
@@ -111,33 +108,62 @@ async function CompetitionsPage({ searchParams }: PageProps) {
                     />
                     <PlatformEmptyState className="mt-8" icon={AlertTriangle} title={t('error')} />
                 </PlatformPageShell>
-            </PageTransition>
+            </WithoutEntranceAnimations>
         );
     }
 
-    const competitions = json.content;
     const totalPages = json.page.totalPages;
     const currentPage = json.page.number;
+    const serverNow = new Date().toISOString();
+    const liveCompetitions = (await runningPromise).competitions.map((competition) =>
+        toLiveCompetition(competition, locale),
+    );
+    // The cards are on the first page; no page lists the same competitions a second time
+    // among the upcoming and the finished ones.
+    const liveIds = new Set(liveCompetitions.map((competition) => competition.id));
+    const competitions = json.content.filter((competition) => !liveIds.has(competition.id));
 
     return (
-        <PageTransition>
+        <WithoutEntranceAnimations>
             <PlatformPageShell>
                 <div className="mb-8">
+                    {testAccess && <AdminTestNotice />}
                     <CompetitionModeNotice />
                 </div>
-                <ScrollReveal>
-                    <CompetitionsSection
-                        title={'title'}
-                        subtitle={'subtitle'}
-                        competitions={competitions}
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        size={size}
-                        basePath="/competitions"
-                        showNavigation={true}
-                        sectionId="competitions-list"
-                    />
-                </ScrollReveal>
+                <CompetitionsSection
+                    title={'title'}
+                    subtitle={'subtitle'}
+                    competitions={competitions}
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    size={size}
+                    basePath="/competitions"
+                    showNavigation={true}
+                    sectionId="competitions-list"
+                    beforeList={
+                        currentPage === 0 ? (
+                            <LiveCompetitionsBand
+                                variant="page"
+                                competitions={liveCompetitions}
+                                serverNow={serverNow}
+                                limit={liveCompetitions.length}
+                                labels={{
+                                    title: tAll('competitions.live.title'),
+                                    subtitle: tAll('competitions.live.subtitle'),
+                                    badge: tAll('competitionMode.badge'),
+                                    ends: tAll('competitions.dates.ends'),
+                                    join: testAccess
+                                        ? t('view')
+                                        : tAll('competitions.details.join'),
+                                    continue: tAll('common.continue'),
+                                    joined: tAll('competitions.status.joined'),
+                                    viewAll: tAll('competitions.home.viewAll'),
+                                }}
+                            />
+                        ) : null
+                    }
+                    hasLiveCompetitions={liveCompetitions.length > 0}
+                />
                 <section className="mt-12 grid gap-5 border-y border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6">
                     <div>
                         <h2 className="text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)]">
@@ -156,7 +182,7 @@ async function CompetitionsPage({ searchParams }: PageProps) {
                     </Link>
                 </section>
             </PlatformPageShell>
-        </PageTransition>
+        </WithoutEntranceAnimations>
     );
 }
 

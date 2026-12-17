@@ -505,11 +505,146 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "טקסט Markdown לעריכה"
+        },
+        "toolbar": {
+            "undo": "ביטול הפעולה ({shortcut})",
+            "redo": "ביצוע חוזר ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "סוג פסקה",
+                "selectBlockTypeTooltip": "בחירת סוג פסקה"
+            },
+            "blockTypes": {
+                "paragraph": "פסקה",
+                "quote": "ציטוט",
+                "heading": "כותרת {level}"
+            },
+            "bold": "מודגש",
+            "removeBold": "הסרת ההדגשה",
+            "italic": "נטוי",
+            "removeItalic": "הסרת הכתב הנטוי",
+            "underline": "קו תחתון",
+            "removeUnderline": "הסרת הקו התחתון",
+            "strikethrough": "קו חוצה",
+            "removeStrikethrough": "הסרת קו חוצה",
+            "inlineCode": "קוד בתוך הטקסט",
+            "removeInlineCode": "הסרת עיצוב הקוד",
+            "toggleGroup": "קבוצת לחצנים",
+            "bulletedList": "רשימת תבליטים",
+            "numberedList": "רשימה ממוספרת",
+            "checkList": "רשימת סימון",
+            "richText": "עורך חזותי",
+            "source": "Markdown",
+            "image": "הוספת תמונה",
+            "link": "הוספת קישור",
+            "table": "הוספת טבלה",
+            "codeBlock": "הוספת קטע קוד",
+            "thematicBreak": "הוספת קו מפריד"
+        },
+        "codeBlock": {
+            "language": "השפה של קטע הקוד",
+            "selectLanguage": "בחירת השפה של קטע הקוד",
+            "inlineLanguage": "שפה"
+        },
+        "codeblock": {
+            "delete": "מחיקת קטע הקוד",
+            "continueAfter": "המשך אחרי קטע הקוד",
+            "continueAfterHint": "יוצר פסקה אחרי קטע הקוד. אפשר גם ללחוץ על Ctrl או Command + Enter."
+        },
+        "createLink": {
+            "url": "כתובת אינטרנט (URL)",
+            "urlPlaceholder": "בחרו או הדביקו כתובת אינטרנט",
+            "text": "טקסט הקישור",
+            "textTooltip": "הטקסט שמוצג במקום הכתובת",
+            "title": "כותרת הקישור",
+            "titleTooltip": "הכותרת שמופיעה כשמצביעים על הקישור",
+            "saveTooltip": "שמור את הקישור",
+            "cancelTooltip": "ביטול השינוי"
+        },
+        "linkPreview": {
+            "open": "פתיחת {url} בכרטיסייה חדשה",
+            "edit": "עריכת הקישור",
+            "copyToClipboard": "העתקת הקישור",
+            "copied": "הועתק!",
+            "remove": "הסרת הקישור"
+        },
+        "imageEditor": {
+            "deleteImage": "הסרת התמונה",
+            "editImage": "עריכת התמונה"
+        },
+        "uploadImage": {
+            "dialogTitle": "העלאת תמונה",
+            "description": "בחרו קובץ PNG או JPEG בגודל של עד 1 MB.",
+            "uploadInstructions": "העלו תמונת PNG או JPEG מהמכשיר שלכם",
+            "alt": "טקסט חלופי",
+            "title": "כותרת (אופציונלי)",
+            "fileRequired": "בחרו תמונה לפני שתמשיכו.",
+            "uploadError": "לא ניתן להעלות את התמונה.",
+            "uploading": "מעלה...",
+            "add": "הוספת התמונה"
+        },
+        "table": {
+            "deleteTable": "מחיקת הטבלה",
+            "columnMenu": "תפריט העמודה",
+            "textAlignment": "יישור הטקסט",
+            "alignLeft": "יישור לשמאל",
+            "alignCenter": "יישור למרכז",
+            "alignRight": "יישור לימין",
+            "insertColumnLeft": "הוספת עמודה משמאל",
+            "insertColumnRight": "הוספת עמודה מימין",
+            "deleteColumn": "מחיקת העמודה הזאת",
+            "rowMenu": "תפריט השורה",
+            "insertRowAbove": "הוספת שורה מעל",
+            "insertRowBelow": "הוספת שורה מתחת",
+            "deleteRow": "מחיקת השורה הזאת",
+            "addColumn": "הוספת עמודה",
+            "addRow": "הוספת שורה"
+        },
+        "dialogControls": {
+            "save": "שמור",
+            "cancel": "ביטול"
+        },
+        "code": {
+            "area": "קוד",
+            "find": "חיפוש",
+            "replaceWith": "החלפה ב-",
+            "next": "הבא",
+            "previous": "הקודם",
+            "all": "הכול",
+            "matchCase": "התאמת רישיות",
+            "regexp": "regex",
+            "byWord": "מילים שלמות",
+            "replace": "החלפה",
+            "replaceAll": "החלפת הכול",
+            "close": "סגירה",
+            "currentMatch": "התוצאה הנוכחית",
+            "onLine": "בשורה",
+            "replacedMatch": "התוצאה בשורה {line} הוחלפה",
+            "replacedMatches": "תוצאות שהוחלפו: {count}",
+            "goToLine": "מעבר לשורה",
+            "go": "אישור",
+            "foldLine": "כיווץ השורה",
+            "unfoldLine": "הרחבת השורה",
+            "foldedCode": "קוד מכווץ",
+            "unfold": "הרחבה",
+            "foldedLines": "שורות שכווצו:",
+            "unfoldedLines": "שורות שהורחבו:",
+            "to": "עד",
+            "selectionDeleted": "הטקסט שנבחר נמחק",
+            "completions": "הצעות",
+            "controlCharacter": "תו בקרה",
+            "diagnostics": "בעיות בקוד",
+            "noDiagnostics": "אין בעיות בקוד"
+        }
+    },
     "header": {
         "openMenu": "פתח תפריט",
         "closeMenu": "סגור תפריט",
         "changeLanguage": "שנה שפה",
-        "userMenu": "תפריט משתמש"
+        "userMenu": "תפריט משתמש",
+        "liveCompetitions": "מתקיימות כעת: {count}"
     },
     "learningMaterials": {
         "badge": "חדש",
@@ -540,7 +675,7 @@
         "subtitle": "חקור ופתור אתגרי למידת מכונה. בדוק את המודלים שלך וטפס בטבלת המובילים.",
         "ctaExplore": "חקור בעיות",
         "oniaTitle": "התכוננו ל-ONIA {season}",
-        "oniaSubtitle": "בעיות אמיתיות בלמידת מכונה, עם ציון אוטומטי והסברים ברומנית. בחינם, מהמודל הראשון שלכם ועד לנבחרת הלאומית.",
+        "oniaSubtitle": "בעיות אמיתיות בלמידת מכונה, עם ציון אוטומטי והסברים ברומנית. בחינם לתלמידי בתי ספר, סטודנטים ואנשי מקצוע, מהמודל הראשון שלכם ועד לנבחרת הלאומית.",
         "ctaPractice": "התחילו לתרגל",
         "entryPathsLabel": "בחרו את המסלול שלכם",
         "oniaStages": {
@@ -794,7 +929,7 @@
     },
     "leaderboard": {
         "title": "טבלת מובילים עולמית",
-        "subtitle": "המשתתפים המובילים מכל אתגרי למידת המכונה",
+        "subtitle": "שתי טבלאות מובילים: הרייטינג, מתחרויות, והנקודות, מבעיות.",
         "fullLeaderboard": "טבלת מובילים מלאה",
         "fullLeaderboardDesc": "כל המשתתפים מסודרים לפי ציון כולל",
         "rank": "דירוג",
@@ -855,8 +990,8 @@
         },
         "seasonSection": {
             "title": "טבלת המובילים של עונת {season}",
-            "institutionDescription": "התלמידים של בית הספר הזה, לפי הנקודות שצברו מאז 1 בספטמבר.",
-            "countyDescription": "תלמידים מהמחוז הזה, לפי הנקודות שצברו מאז 1 בספטמבר.",
+            "institutionDescription": "המשתתפים של המוסד הזה, לפי הנקודות שצברו מאז 1 בספטמבר.",
+            "countyDescription": "משתתפים מהמחוז הזה, לפי הנקודות שצברו מאז 1 בספטמבר.",
             "empty": "עדיין לאף אחד כאן אין נקודות בעונה הזו.",
             "error": "לא הצלחנו לטעון את טבלת המובילים של העונה."
         }
@@ -938,6 +1073,8 @@
         "privacySettingsDesc": "שלוט בהעדפות הפרטיות ושיתוף הנתונים שלך.",
         "publicProfile": "פרופיל ציבורי",
         "publicProfileDesc": "הפוך את הפרופיל שלך לגלוי למשתמשים אחרים",
+        "searchEngineIndexing": "הצגה במנועי חיפוש",
+        "searchEngineIndexingDesc": "אפשרו ל-Google ולמנועי חיפוש אחרים להציג את הפרופיל הציבורי שלכם. לאחר הכיבוי, ייתכן שיעברו כמה שבועות עד שהוא ייעלם מהתוצאות.",
         "showInLeaderboard": "הצג בטבלת מובילים",
         "showInLeaderboardDesc": "הצג את הדירוג שלך בטבלאות מובילים ציבוריות",
         "shareSubmissionHistory": "שתף היסטוריית הגשות",
@@ -973,6 +1110,24 @@
             "saved": "נשמר.",
             "saveError": "לא הצלחנו לשמור. נסו שוב."
         },
+        "discord": {
+            "generate": "כאן ב־MLCompete יש ליצור קוד ולהעתיק אותו. הקוד תקף לחמש דקות.",
+            "expiresAt": "יש להעתיק את הקוד למטה. תוקפו יפוג בשעה {time}.",
+            "instructions": "בערוץ #mlcompete יש להקליד <command>/link</command> ולבחור בפקודה של ONIA. יש להדביק את הקוד בשדה <field>code</field> וללחוץ על Enter. אין לשלוח את הקוד בצ׳אט.",
+            "description": "הפקודה <command>/progress</command> מפרסמת את התוצאות שלך בערוץ. לצפייה פרטית יש לבחור <command>private:True</command>. אפשר לפרסם אחר כך בלחיצה על <share>Share</share>.",
+            "commands": "התשובות לפקודות <command>/challenge</command> ו־<command>/help</command> פומביות. להסרת הקישור בין החשבונות יש להשתמש בפקודה <command>/unlink</command>.",
+            "retention": "כל עוד החשבונות מקושרים, MLCompete שומר את מזהה ה־Discord שלך.",
+            "join": "הצטרפות לשרת ONIA",
+            "guide": "מדריך ל־MLCompete ול־Academia AI",
+            "create": "יצירת קוד",
+            "check": "בדיקת מצב",
+            "linked": "מקושר",
+            "unlinked": "לא מקושר",
+            "unlink": "ניתוק",
+            "expired": "תוקף הקוד פג. אפשר לבדוק את מצב הקישור או ליצור קוד חדש.",
+            "copyFailed": "יש לסמן את הקוד ולהעתיק אותו ידנית.",
+            "error": "עדכון הקישור ל־Discord נכשל. נסו שוב."
+        },
         "emailVisibility": {
             "title": "כתובת דוא״ל בפרופיל",
             "description": "כברירת מחדל, כתובת הדוא״ל שלכם מוסתרת ממשתמשים אחרים. הפעילו אפשרות זו רק אם אתם רוצים שמי שפותח את הפרופיל שלכם יראה כתובת ליצירת קשר.",
@@ -995,7 +1150,7 @@
             "enabledSince": "פעיל מאז {date}",
             "resend": "שליחת הקישור שוב",
             "resent": "שלחנו קישור אישור חדש.",
-            "tooSoon": "המתינו דקה לפני שליחת הודעת דוא״ל נוספת.",
+            "tooSoon": "ניתן לשלוח הודעת דוא״ל אחת בדקה ולכל היותר 10 ב-24 שעות. נסו שוב מאוחר יותר.",
             "saveError": "לא ניתן לשמור את הגדרת הצגת הדוא״ל. נסו שוב."
         },
         "consentGeneralAnouncements": "הכרזות כלליות",
@@ -1592,13 +1747,17 @@
             "title": "תחרויות אחרונות",
             "subtitle": "חקור את תחרויות למידת המכונה האחרונות",
             "viewAll": "צפה בכל התחרויות"
+        },
+        "live": {
+            "title": "מתקיימות כעת",
+            "subtitle": "פתוחות עכשיו. הצטרפו, שלחו את הפתרונות שלכם וטפסו בטבלת המובילים כל עוד יש זמן."
         }
     },
     "competitionMode": {
-        "title": "אתם משתתפים בסבב במצב תחרות",
+        "title": "הפלטפורמה נמצאת במצב תחרות",
         "badge": "מתקיים כעת",
-        "description": "עד לסיום הסבב, התרגול סגור עבורכם, כי אתם משתתפים בסבב שמתנהל במצב תחרות. לאחר סיום הסבב, הכול יהיה זמין שוב.",
-        "closedLabel": "סגור עבורכם עד אז",
+        "description": "מצב התחרות פעיל. התרגול סגור לכולם, בין אם הם מחוברים ובין אם לא, עד לכיבוי המצב.",
+        "closedLabel": "סגור עד אז",
         "closed": {
             "problems": "בעיות",
             "path": "מסלול ONIA",
@@ -1606,13 +1765,7 @@
             "editorials": "פתרונות מוסברים",
             "articles": "מאמרים"
         },
-        "open": "הסבב שלכם ודף התחרויות נשארים פתוחים.",
-        "visitor": {
-            "title": "הפלטפורמה נמצאת במצב תחרות",
-            "description": "מתקיים סבב במצב תחרות, והתרגול סגור עד לסיומו. לאחר סיום הסבב, הכול יהיה זמין שוב.",
-            "closedLabel": "סגור עד אז",
-            "open": "דף התחרויות נשאר פתוח."
-        }
+        "open": "דף התחרויות נשאר פתוח."
     },
     "competitionSeries": {
         "eyebrow": "סדרת תחרויות",
@@ -2077,7 +2230,9 @@
             "RARE": "נדיר",
             "EPIC": "אפי",
             "LEGENDARY": "אגדי"
-        }
+        },
+        "levelNote": "כל הישג נותן לכם XP, וה-XP מעלה את הרמה שלכם. הרייטינג נפרד: הוא מגיע רק מסבבים שנספרים לרייטינג.",
+        "levelNoteLink": "מה ההבדל?"
     },
     "level": {
         "level": "רמה",
@@ -2089,11 +2244,11 @@
         "viewAchievements": "צפה בהישגים",
         "maxLevel": "רמה מקסימלית",
         "maxLevelAchieved": "הושגה רמה מקסימלית!",
-        "tierNovice": "מתחיל",
-        "tierApprentice": "חניך",
-        "tierExpert": "מומחה",
-        "tierMaster": "אמן",
-        "tierLegend": "אגדה",
+        "tierNovice": "ארד",
+        "tierApprentice": "כסף",
+        "tierExpert": "זהב",
+        "tierMaster": "פלטינה",
+        "tierLegend": "יהלום",
         "levelUp": "עלית רמה!",
         "newLevel": "הגעת לרמה {level}!",
         "tierChange": "דרגה חדשה: {tier}!",
@@ -2111,11 +2266,11 @@
             "tierReached": "הגעת לדרגת {tier}!"
         },
         "tiers": {
-            "NOVICE": "מתחיל",
-            "APPRENTICE": "חניך",
-            "EXPERT": "מומחה",
-            "MASTER": "אמן",
-            "LEGEND": "אגדה"
+            "NOVICE": "ארד",
+            "APPRENTICE": "כסף",
+            "EXPERT": "זהב",
+            "MASTER": "פלטינה",
+            "LEGEND": "יהלום"
         },
         "tierDescriptions": {
             "NOVICE": "רמות 1-10: מתחיל את המסע שלך",
@@ -3571,28 +3726,172 @@
         }
     },
     "rating": {
-        "tiers": {
-            "PERCEPTRON": "פרספטרון",
-            "NETWORK": "רשת",
-            "ENSEMBLE": "אנסמבל",
-            "TRANSFORMER": "טרנספורמר",
-            "SINGULARITY": "סינגולריות"
+        "titles": {
+            "NOVICE": "מתחיל",
+            "APPRENTICE": "חניך",
+            "PRACTITIONER": "מיומן",
+            "SPECIALIST": "מקצוען",
+            "EXPERT": "מומחה",
+            "CANDIDATE_MASTER": "מועמד לאמן",
+            "MASTER": "אמן",
+            "GRANDMASTER": "רב-אמן"
         },
-        "title": "רייטינג",
-        "description": "מתעדכן אחרי כל סבב שנספר לרייטינג: הוא עולה כשאתם מסיימים מעל הציפיות ויורד כשאתם מסיימים מתחתן.",
         "unrated": "עדיין אין רייטינג",
-        "unratedHint": "הרייטינג שלכם יופיע אחרי הסבב הראשון שנספר לרייטינג שבו תשתתפו.",
+        "unratedHint": "הרייטינג שלכם יופיע אחרי הסבב הראשון שנספר לרייטינג שבו תשתתפו. כולם מתחילים מ-{start}.",
         "unratedHintOther": "הרייטינג יופיע אחרי הסבב הראשון שנספר לרייטינג.",
-        "current": "רייטינג נוכחי",
-        "peak": "שיא",
-        "contests": "{count, plural, one {# סבב} two {# סבבים} other {# סבבים}}",
-        "nextTier": "עוד {points} נקודות עד {tier}.",
-        "topTier": "הדרגה הגבוהה ביותר.",
-        "chartLabel": "הרייטינג אחרי כל סבב",
-        "history": "הסבבים האחרונים",
-        "place": "{rank} מתוך {fieldSize}",
         "loadError": "לא הצלחנו לטעון את הרייטינג.",
-        "start": "לפני הסבב הראשון שנספר לרייטינג"
+        "current": "רייטינג נוכחי",
+        "sinceLastRound": "מאז הסבב האחרון",
+        "firstRating": "רייטינג ראשון",
+        "peak": "שיא",
+        "place": "מקום",
+        "placeAmong": "מתוך {count}",
+        "placeTop": "{percent}% המובילים",
+        "placeHidden": "לא מופיע בטבלאות המובילים",
+        "rounds": "סבבים",
+        "roundsRated": "שנספרו לרייטינג",
+        "bestRound": "הסבב הטוב ביותר",
+        "performance": "ביצוע",
+        "nextTitleLabel": "עד התואר הבא",
+        "nextTitle": "{points, plural, one {נקודה אחת} two {# נקודות} other {# נקודות}} עד {title}",
+        "topTitle": "התואר הגבוה ביותר",
+        "chartLabel": "הרייטינג אחרי כל סבב, מצויר מעל התארים",
+        "chartStart": "התחלה",
+        "chartStartHint": "מכאן כולם מתחילים, לפני הסבב הראשון שנספר לרייטינג",
+        "legendRating": "רייטינג",
+        "legendPerformance": "הביצוע בסבב",
+        "legendRange": "הטווח המשוער",
+        "tipPlace": "מקום",
+        "tipChange": "שינוי",
+        "tipRange": "טווח",
+        "historyTitle": "הסבבים, אחד אחד",
+        "colRound": "סבב",
+        "colPlace": "מקום",
+        "colChange": "שינוי",
+        "colRating": "רייטינג",
+        "placeOf": "{rank} מתוך {fieldSize}",
+        "countsHalf": "נספר חצי",
+        "became": "קיבל את התואר {title}",
+        "startsAs": "מתחיל בתואר {title}",
+        "deltaUp": "עלה ב-{points, plural, one {נקודה אחת} two {# נקודות} other {# נקודות}}",
+        "deltaDown": "ירד ב-{points, plural, one {נקודה אחת} two {# נקודות} other {# נקודות}}",
+        "deltaNone": "ללא שינוי",
+        "board": {
+            "heading": "טבלת הרייטינג",
+            "description": "כל מי שיש לו לפחות סבב אחד שנספר לרייטינג, לפי רייטינג.",
+            "ratedCount": "{count, plural, one {משתתף אחד עם רייטינג} two {# משתתפים עם רייטינג} other {# משתתפים עם רייטינג}}",
+            "colPlace": "מקום",
+            "colUser": "משתמש",
+            "colRating": "רייטינג",
+            "colRounds": "סבבים",
+            "colLast": "הסבב האחרון",
+            "colPeak": "שיא",
+            "distributionTitle": "התפלגות הרייטינג",
+            "distributionHint": "כמה משתתפים יש בכל 100 נקודות. העבירו את העכבר מעל עמודה או הקישו עליה כדי לראות את התואר.",
+            "distributionYou": "אתם · {rating}",
+            "binLabel": "{from}–{to}: {count, plural, =0 {אין משתתפים} one {משתתף אחד} two {# משתתפים} other {# משתתפים}}",
+            "empty": "עדיין לאף אחד אין רייטינג",
+            "emptyHint": "רייטינג מופיע אחרי הסבב הראשון שנספר לרייטינג.",
+            "you": "אתם",
+            "colLevel": "רמה",
+            "titleCount": "{count, plural, =0 {עדיין אף אחד} one {משתתף אחד} two {# משתתפים} other {# משתתפים}}",
+            "titleShare": "{percent} מכלל המשתתפים"
+        },
+        "round": {
+            "rated": "סבב שנספר לרייטינג",
+            "ratedHint": "התוצאות הסופיות משנות את הרייטינג של המשתתפים.",
+            "ratedHalf": "סבב שנספר לרייטינג, נספר חצי",
+            "ratedHalfHint": "התוצאות הסופיות משנות את הרייטינג של המשתתפים, בחצי מההשפעה של סבב מלא.",
+            "colPerformance": "ביצוע",
+            "colChange": "שינוי ברייטינג",
+            "newTitle": "תואר חדש: {title}",
+            "firstRating": "רייטינג ראשון"
+        },
+        "guide": {
+            "eyebrow": "איך זה עובד",
+            "title": "רייטינג ורמה",
+            "lead": "יש שתי דרכים להתקדם ב-MLCompete. הרייטינג והתואר מראים עד כמה אתם טובים בתחרות. הנקודות, ה-XP והרמה מראים כמה ניסיון צברתם. שניהם פתוחים לכולם: תלמידי בתי ספר, סטודנטים ואנשי מקצוע.",
+            "ladderTitle": "התארים",
+            "ladderLead": "תואר חדש כל 200 נקודות. לכל תואר יש סימן משלו, כך שאפשר להבדיל ביניהם גם בלי צבע.",
+            "ladderColTitle": "תואר",
+            "ladderColFrom": "רייטינג",
+            "ladderColStudents": "משתתפים כרגע",
+            "ladderFrom": "מ-{rating}",
+            "ladderBelow": "מתחת ל-{rating}",
+            "rulesTitle": "כללי הרייטינג בקצרה",
+            "ruleStartTitle": "כולם מתחילים מ-{start}",
+            "ruleStartBody": "הסבבים הראשונים מקרבים אתכם במהירות לרמה שלכם. כל עוד המערכת עדיין לא בטוחה לגביכם, היא מציגה את הקצה הזהיר של ההערכה שלה, ולכן המספר עולה ככל שאתם משתתפים.",
+            "rulePerformanceTitle": "כל סבב נותן לכם ביצוע",
+            "rulePerformanceBody": "זה הרייטינג שבו המקום שלכם באותו סבב היה בדיוק המקום הצפוי, בהתחשב בשאר המשתתפים. הרייטינג שלכם נע לעבר הביצוע.",
+            "ruleBoundedTitle": "סבב גרוע אחד לא מפיל אתכם",
+            "ruleBoundedBody": "ככל שיש לכם יותר סבבים, סבב בודד יכול להזיז אתכם פחות: כ-70 נקודות לכל היותר כשאתם מתחרים באופן קבוע.",
+            "ruleCompeteTitle": "הוא משתנה רק כשאתם מתחרים",
+            "ruleCompeteBody": "הרייטינג לא יורד בזמן שאתם לא נמצאים, ואימון מחוץ לסבבים שנספרים לרייטינג לא משנה אותו.",
+            "ruleRoundsTitle": "אילו סבבים נספרים",
+            "ruleRoundsBody": "סבבים שמסומנים כנספרים לרייטינג נספרים אחרי שטבלת המובילים הסופית שלהם מתפרסמת. המקום שלכם בה קובע את מי עקפתם. סבבים רגועים נספרים חצי.",
+            "faqTitle": "שאלות",
+            "faqDownQuestion": "למה הרייטינג שלי ירד כשסיימתי במחצית העליונה?",
+            "faqDownAnswer": "הרייטינג משווה בין המקום שלכם למקום הצפוי לפי הרייטינג שלכם ושל האחרים. אם בסבב הזה ציפו מכם למקום גבוה יותר, גם תוצאה סבירה יכולה להיות מתחת לציפייה.",
+            "faqFirstQuestion": "למה הסבב הראשון משנה כל כך הרבה?",
+            "faqFirstAnswer": "לפניו המערכת לא יודעת עליכם כלום. סבב אחד כבר מלמד אותה הרבה, ולכן השינויים הראשונים גדולים והמאוחרים קטנים.",
+            "faqRangeQuestion": "מהו הטווח המשוער בתרשים?",
+            "faqRangeAnswer": "עד כמה המערכת בטוחה לגביכם. הטווח רחב בהתחלה ומצטמצם עם כל סבב. הרייטינג שלכם נמצא בקצה הזהיר שלו.",
+            "faqTiesQuestion": "האם תיקו נספר?",
+            "faqTiesAnswer": "משתתפים עם אותו מקום בטבלת המובילים הסופית נמצאים בתיקו: אף אחד מהם לא סיים לפני השני.",
+            "faqEarlyQuestion": "סיימתי סבב מוקדם. האם הוא נספר?",
+            "faqEarlyAnswer": "כן. כל מי שבטבלת המובילים הסופית נספר, מלבד משתתפים שנפסלו.",
+            "faqPastQuestion": "האם רייטינג מהעבר יכול להשתנות?",
+            "faqPastAnswer": "לעיתים רחוקות. הרייטינג מחושב מחדש מטבלאות המובילים הסופיות, ולכן תיקון בסבב ישן, כמו פסילה, מעדכן גם את הרייטינג שאחריו.",
+            "formula": "הנוסחה היא Elo-MMR, שפורסמה על ידי Aram Ebtekar ו-Paul Liu ב-2021.",
+            "boardLink": "לטבלת הרייטינג",
+            "compareTitle": "מה ההבדל?",
+            "compareShows": "מה זה מראה",
+            "compareShowsCompetition": "עד כמה אתם טובים בתחרות מול אחרים",
+            "compareShowsPractice": "כמה ניסיון צברתם",
+            "compareFrom": "מאיפה זה מגיע",
+            "compareFromCompetition": "המקום שלכם בסבבים שנספרים לרייטינג",
+            "compareFromPractice": "נקודות: הציון הטוב ביותר שלכם בכל בעיה. XP: ההישגים שלכם",
+            "compareMoves": "איך זה משתנה",
+            "compareMovesCompetition": "עולה או יורד אחרי כל סבב",
+            "compareMovesPractice": "גדל בקצב שלכם",
+            "compareReach": "עד איפה אפשר להגיע",
+            "compareReachCompetition": "8 תארים ({first} – {last})",
+            "compareReachPractice": "50 רמות ({first} – {last})",
+            "compareGrow": "איך מתקדמים",
+            "compareGrowCompetition": "משתתפים בסבבים שנספרים לרייטינג",
+            "compareGrowPractice": "פותרים בעיות ואוספים הישגים",
+            "compareNote": "האימון מכין אתכם לסבבים, והסבבים מראים לכם על מה כדאי לעבוד בהמשך.",
+            "levelsTitle": "הרמות",
+            "levelsLead": "כל הישג נותן לכם XP: הבעיה הראשונה שפתרתם, רצף ימים, מאמר שפורסם. ה-XP מעלה את הרמה שלכם, מ-1 עד 50.",
+            "levelsColTier": "דרגה",
+            "levelsColLevels": "רמות",
+            "faqEveryoneQuestion": "למי מיועד הרייטינג?",
+            "faqEveryoneAnswer": "לכולם: תלמידי בתי ספר, סטודנטים או אנשי מקצוע. רק תוצאות בסבבים שנספרים לרייטינג קובעות. חלק מהסבבים, כמו זה של האולימפיאדה, מיועדים לתלמידי בתי ספר בלבד, ובשאר יכול להשתתף כל אחד."
+        },
+        "tracks": {
+            "label": "בחרו טבלת מובילים",
+            "difference": "רייטינג או רמה: מה ההבדל?",
+            "competition": "תחרות",
+            "competitionWhat": "רייטינג ותואר",
+            "competitionHint": "הביצועים התחרותיים. מגיע רק מסבבים שנספרים לרייטינג, ועולה או יורד אחרי כל אחד מהם.",
+            "practice": "אימון",
+            "practiceWhat": "נקודות, XP ורמה",
+            "practiceHint": "הניסיון שצברתם. מגיע מבעיות והישגים, גדל עם הזמן ולא משנה את הרייטינג.",
+            "practiceHeading": "טבלת המובילים של האימון",
+            "practiceDescription": "נקודות מהציון הטוב ביותר בכל בעיה. הן לא משנות את הרייטינג.",
+            "nextLevel": "{xp} XP לרמה {level}",
+            "nextLevelLabel": "לרמה הבאה",
+            "points": "נקודות",
+            "pointsPlace": "מקום לפי נקודות"
+        },
+        "nextRound": {
+            "upcoming": "הסבב הבא שנספר לרייטינג",
+            "running": "סבב שנספר לרייטינג מתקיים עכשיו",
+            "starts": "מתחיל: {date}",
+            "ends": "מסתיים: {date}",
+            "open": "לסבב"
+        },
+        "chartTitle": "היסטוריית הרייטינג"
     },
     "siteSwitcher": {
         "label": "האתרים של אולימפיאדת הבינה המלאכותית",
@@ -4056,5 +4355,23 @@
             "eyebrow": "כללי הפלטפורמה"
         },
         "englishNotice": "מסמך משפטי זה זמין כרגע רק באנגלית. לשאלות הבהרה או לקבלת עותק נגיש, כתבו אל <email>contact@olimpiada-ai.ro</email>."
+    },
+    "leaders": {
+        "title": "הטובים ביותר ב-MLCompete",
+        "subtitle": "הראשונים בתחרויות לפי רייטינג, והראשונים בבעיות לפי נקודות. המקום הבא יכול להיות שלכם.",
+        "competitors": "{count} המובילים בתחרויות",
+        "competitorsLink": "טבלת מובילים לפי רייטינג",
+        "solvers": "{count} המובילים בבעיות",
+        "solversLink": "טבלת מובילים לפי נקודות",
+        "place": "מקום {place}:",
+        "solved": "{count, plural, one {# בעיה נפתרה} two {# בעיות נפתרו} other {# בעיות נפתרו}}",
+        "points": "{count, plural, one {נקודה} two {נקודות} other {נקודות}}",
+        "invite": "כאן יכולים להיות אתם",
+        "inviteCompetition": "הצטרפו לסבב והיכנסו לטבלת המובילים.",
+        "inviteCompetitionCta": "לתחרויות",
+        "inviteProblems": "פתרו בעיה וקבלו נקודות מיד.",
+        "inviteProblemsCta": "בחרו בעיה",
+        "pause": "עצירת הגלילה",
+        "play": "הפעלת הגלילה"
     }
 }

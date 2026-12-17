@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import * as React from 'react';
 import { Search, X, Filter, SlidersHorizontal, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -21,6 +22,7 @@ import {
 } from '@/components/ui/sheet';
 import { useDebounce } from '@/hooks/use-debounce';
 import type { Difficulty, ProblemFilters, ProblemStatusFilter } from '@/hooks/use-problem-filters';
+import { textDirection } from '@/lib/text-direction';
 import {
     PROBLEM_SOURCES,
     PROBLEM_STATUS_FILTERS,
@@ -71,9 +73,9 @@ export type ProblemFilterPanelProps = {
  * Difficulty levels with their display properties
  */
 const DIFFICULTIES: { value: Difficulty; colorClass: string }[] = [
-    { value: 'Easy', colorClass: 'text-green-600 dark:text-green-400' },
-    { value: 'Medium', colorClass: 'text-yellow-600 dark:text-yellow-400' },
-    { value: 'Hard', colorClass: 'text-red-600 dark:text-red-400' },
+    { value: 'Easy', colorClass: 'text-green-800 dark:text-green-400' },
+    { value: 'Medium', colorClass: 'text-yellow-800 dark:text-yellow-400' },
+    { value: 'Hard', colorClass: 'text-red-700 dark:text-red-400' },
 ];
 
 export type ProblemSearchBarProps = {
@@ -165,6 +167,7 @@ function FilterPanelContent({
     onSearchInputChange: (value: string) => void;
 }) {
     const t = useTranslations();
+    const page = useDirection();
     const difficultyGroupRef = React.useRef<HTMLDivElement>(null);
     const categoryGroupRef = React.useRef<HTMLDivElement>(null);
     const competitionGroupRef = React.useRef<HTMLDivElement>(null);
@@ -222,7 +225,7 @@ function FilterPanelContent({
     // Handle keyboard navigation within filter groups
     const handleKeyDown = React.useCallback(
         (e: React.KeyboardEvent, items: HTMLElement[], currentIndex: number) => {
-            let nextIndex = currentIndex;
+            let nextIndex: number;
 
             switch (e.key) {
                 case 'ArrowDown':
@@ -513,7 +516,12 @@ function FilterPanelContent({
                                                 htmlFor={checkboxId}
                                                 className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 self-stretch py-2 text-sm font-semibold leading-snug"
                                             >
-                                                <span className="min-w-0">{category.name}</span>
+                                                <span
+                                                    dir={textDirection(category.name, page)}
+                                                    className="min-w-0"
+                                                >
+                                                    {category.name}
+                                                </span>
                                                 <span className={countClassName} aria-hidden="true">
                                                     {count}
                                                 </span>
@@ -581,7 +589,12 @@ function FilterPanelContent({
                                                 htmlFor={checkboxId}
                                                 className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 self-stretch py-2 text-sm font-semibold leading-snug"
                                             >
-                                                <span className="min-w-0">{competition.name}</span>
+                                                <span
+                                                    dir={textDirection(competition.name, page)}
+                                                    className="min-w-0"
+                                                >
+                                                    {competition.name}
+                                                </span>
                                                 <span className={countClassName} aria-hidden="true">
                                                     {count}
                                                 </span>

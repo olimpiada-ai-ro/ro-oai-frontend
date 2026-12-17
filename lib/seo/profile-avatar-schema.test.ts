@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { BASE_URL } from '@/lib/seo/config';
 import { generateItemListSchema, generatePersonSchema } from '@/lib/seo/structured-data';
 import type { GenericLeaderboardEntry, UserProfile } from '@/lib/types';
+import { PROFILE_BIO_MAX_LENGTH } from '@/lib/profile-bio';
 
 function profile(overrides: Partial<UserProfile> = {}): UserProfile {
     return {
@@ -59,7 +60,7 @@ describe('profile avatar structured data', () => {
     it('bounds legacy biographies in Person structured data', () => {
         const schema = generatePersonSchema(profile({ bio: 'a'.repeat(50_000) }), 'en');
 
-        expect(schema.description).toHaveLength(500);
+        expect(schema.description).toHaveLength(PROFILE_BIO_MAX_LENGTH);
     });
 
     it('does not advertise a generic image for leaderboard entries without photos', () => {

@@ -1,11 +1,14 @@
 'use client';
 
 import { Link } from '@/i18n/routing';
+import { isolated, textDirection } from '@/lib/text-direction';
 import { CompetitionUserResponse, GenericLeaderboardEntry, EditorialResponse } from '@/lib/types';
+import { useDirection } from '@radix-ui/react-direction';
 import { useTranslations } from 'next-intl';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LeaderboardView } from '@/components/leaderboard-view';
 import { ProblemList } from '@/components/problem-list';
+import { AdminTestNotice } from '@/components/admin-test-notice';
 import { useEffect, useMemo, useState, useCallback, useRef, type ReactNode } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { CompetitionCountdown } from '@/components/competition-countdown';
@@ -15,6 +18,9 @@ import StatusPillInner from '@/components/competition-status-pill';
 import { AntiCheatBadge } from '@/components/anti-cheat-badge';
 import { AntiCheatRulesSection } from '@/components/anti-cheat-rules-section';
 import { SebRequiredBadge } from '@/components/seb-required-badge';
+import { RatedRoundBadge } from '@/components/rating/rated-round-badge';
+import { useRoundRatingChanges } from '@/hooks/use-round-rating-changes';
+import type { RoundRatingChange } from '@/lib/rating';
 import { SebDownloadSection } from '@/components/seb-download-section';
 import {
     AntiCheatConnectionProvider,
@@ -79,7 +85,7 @@ import { getCompetitionContent, TranslatableCompetition } from '@/lib/competitio
 import { RichHtml } from '@/components/rich-html';
 import { createLatexClickHandler, createLatexKeyDownHandler } from '@/components/latex-content';
 import { AppealSection } from '@/components/appeal-section';
-import { PlatformPageShell } from '@/components/platform-page-shell';
+import { PlatformPageShell, PlatformPageTitle } from '@/components/platform-page-shell';
 import { platformSans } from '@/lib/platform-fonts';
 import { cn } from '@/lib/utils';
 import { CompetitionSimulationCard } from '@/components/competition-simulation-card';
@@ -88,6 +94,7 @@ import { scrollActiveTabIntoView } from '@/lib/scroll-active-tab';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
 import { hasLiveFinalScores } from '@/lib/competition-utils';
 import { OrganizerDataConsentSettings } from '@/components/competition-organizer-data-consent';
+import { OwnDirection } from '@/components/own-direction';
 import type { CompetitionOrganizerDataConsent } from '@/lib/competition-hosting';
 
 const competitionDialogClassName = cn(
@@ -304,7 +311,7 @@ function HeaderActionsInner({
                             variant="outline"
                             className="min-h-11 rounded-none border-lime-600/35 bg-lime-300/45 px-3 text-sm font-semibold text-lime-950 shadow-none dark:border-lime-400/40 dark:bg-lime-400/20 dark:text-lime-100"
                         >
-                            <CheckCircle2 className="w-4 h-4 mr-1.5" />
+                            <CheckCircle2 className="w-4 h-4 me-1.5" />
                             {t('joinedBadge')}
                         </Badge>
 
@@ -326,16 +333,16 @@ function HeaderActionsInner({
                                             className="cursor-pointer"
                                             onClick={onUpdateRequiredFieldsClick}
                                         >
-                                            <UserCircle className="w-4 h-4 mr-2" />
+                                            <UserCircle className="w-4 h-4 me-2" />
                                             {tRequired('updateValues')}
                                         </DropdownMenuItem>
                                     )}
                                     {canLeave && (
                                         <DropdownMenuItem
-                                            className="text-red-600 dark:text-red-400 focus:text-red-600 dark:focus:text-red-400 cursor-pointer"
+                                            className="text-red-600 dark:text-red-400 focus:bg-red-50 focus:text-red-800 dark:focus:bg-red-950/40 dark:focus:text-red-200 cursor-pointer"
                                             onClick={() => setShowLeaveDialog(true)}
                                         >
-                                            <LogOut className="w-4 h-4 mr-2" />
+                                            <LogOut className="w-4 h-4 me-2" />
                                             {t('leaveCompetition')}
                                         </DropdownMenuItem>
                                     )}
@@ -361,7 +368,7 @@ function HeaderActionsInner({
                 <AlertDialogContent className={competitionDialogClassName}>
                     <AlertDialogHeader>
                         <AlertDialogTitle className="flex items-center gap-2">
-                            <AlertCircle className="w-5 h-5 text-amber-500" />
+                            <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-500" />
                             {t('leaveDialogTitle')}
                         </AlertDialogTitle>
                         <AlertDialogDescription>
@@ -375,7 +382,7 @@ function HeaderActionsInner({
                         <AlertDialogAction
                             onClick={handleLeaveCompetition}
                             disabled={isLeaving}
-                            className="min-h-11 rounded-none bg-red-600 hover:bg-red-700 focus:ring-red-600"
+                            className="min-h-11 rounded-none bg-red-600 text-white hover:bg-red-700 focus:ring-red-600"
                         >
                             {isLeaving ? t('leaveDialogLeaving') : t('leaveDialogConfirm')}
                         </AlertDialogAction>
@@ -396,12 +403,15 @@ function TabsInner({
     setForceOpenSelectedSubmissions,
     showFinishConfirm,
     setShowFinishConfirm,
+    ratingChanges,
 }: {
     competition: CompetitionUserResponse;
     leaderboard: {
         partialLeaderboard: GenericLeaderboardEntry[];
         completeLeaderboard: GenericLeaderboardEntry[] | null;
     };
+    /** What the round changed in ratings, by user id, once it counts (task RT-06). */
+    ratingChanges?: ReadonlyMap<string, RoundRatingChange>;
     onLeaderboardView?: () => void;
     onEditorialView?: () => void;
     setForceOpenSelectedSubmissions: (val: boolean) => void;
@@ -445,15 +455,17 @@ function TabsInner({
     const isPastEightHoursAfterEnd = now > eightHoursAfterEnd;
     const isOngoing = start < now && now < end;
 
+    const testing = competition.testAccess === true;
+    const participating = competition.joined && !testing;
     const needsRefresh =
         isOngoing &&
-        competition.joined &&
+        participating &&
         (competition.anticheatSessionNotOk === true ||
             competition.missingRequiredFields === true ||
             competition.disabled === true);
     const showProblems =
         (isOngoing &&
-            competition.joined &&
+            participating &&
             !needsRefresh &&
             !connection?.isFinished &&
             !competition.disabled) ||
@@ -464,16 +476,17 @@ function TabsInner({
         leaderboard.completeLeaderboard !== null && leaderboard.completeLeaderboard.length > 0;
     const isHybrid = competition.competitionType === 'HYBRID';
     const requiresSubmissionSelection =
+        !testing &&
         !hasLiveFinalScores(competition.competitionType) &&
         (!isHybrid || problems.length > 0 || competition.submissionSelectionNotAcknowledged);
 
     // Disqualification status - show banner only during ongoing competition
-    const isDisqualified = competition.disqualified === true;
+    const isDisqualified = !testing && competition.disqualified === true;
     const showDisqualificationBanner = isDisqualified && isOngoing;
 
     const showFinishEarly =
         isOngoing &&
-        competition.joined &&
+        participating &&
         !competition.disabled &&
         !isDisqualified &&
         !connection?.isFinished;
@@ -497,12 +510,12 @@ function TabsInner({
     const [isSavingRecordingLink, setIsSavingRecordingLink] = useState(false);
 
     const showRecordingTab =
-        competition.joined &&
+        participating &&
         competition.requiredRecordingLink &&
         (recordingLink || hasEnded || competition.disabled) &&
         (!isPastEightHoursAfterEnd || !!recordingLink);
 
-    const showDiplomas = !!competition.diplomaUrl;
+    const showDiplomas = !testing && !!competition.diplomaUrl;
 
     const isRecordingReadOnly = isPastEightHoursAfterEnd;
 
@@ -518,11 +531,14 @@ function TabsInner({
         competition.submissionSelectionNotAcknowledged || competition.sessionNotOk
     );
     const showProblemTab =
-        (showProblems || needsRefresh) &&
-        (!isHybrid || problems.length > 0 || (isOngoing && (needsRefresh || requiresEntryChecks)));
+        testing ||
+        ((showProblems || needsRefresh) &&
+            (!isHybrid ||
+                problems.length > 0 ||
+                (isOngoing && (needsRefresh || requiresEntryChecks))));
     const showHybridTab =
         isHybrid &&
-        competition.joined &&
+        participating &&
         !isDisqualified &&
         (hasEnded ||
             (isOngoing &&
@@ -875,6 +891,7 @@ function TabsInner({
                         showAwardRank={competition.showAwardRank}
                         simple={true}
                         isLoading={false}
+                        ratingChanges={ratingChanges}
                         identitySurface={
                             competition.competitionType === 'CASUAL'
                                 ? 'CASUAL_COMPETITION_LEADERBOARD'
@@ -945,7 +962,8 @@ function TabsInner({
                     ) : ((requiresSubmissionSelection &&
                           competition.submissionSelectionNotAcknowledged) ||
                           competition.sessionNotOk) &&
-                      !hasEnded ? (
+                      !hasEnded &&
+                      !testing ? (
                         <div className="flex flex-col items-center justify-center space-y-4 border border-orange-600/35 bg-orange-400/10 p-8 text-center">
                             <span className="flex h-14 w-14 items-center justify-center bg-[var(--platform-coral)] text-[var(--platform-on-accent)] shadow-[4px_4px_0_var(--platform-violet)]">
                                 <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -980,7 +998,7 @@ function TabsInner({
                             </div>
                         </div>
                     ) : problems.length > 0 ? (
-                        <ProblemList problems={problems} variant="ledger" />
+                        <ProblemList problems={problems} variant="ledger" hideProgress={testing} />
                     ) : (
                         <div className="platform-empty-state">
                             <span className="platform-empty-icon">
@@ -997,11 +1015,11 @@ function TabsInner({
             <TabsContent value="rules" className="mt-6">
                 <div className="platform-panel p-5 sm:p-8">
                     <AntiCheatRulesSection
-                        enabled={competition.antiCheatEnabled === true}
+                        enabled={!testing && competition.antiCheatEnabled === true}
                         className="mb-6"
                     />
                     <SebDownloadSection
-                        required={competition.sebRequired === true}
+                        required={!testing && competition.sebRequired === true}
                         competitionId={competition.id}
                         className="mb-6"
                     />
@@ -1069,7 +1087,7 @@ function TabsInner({
                                     className="min-h-11 w-full rounded-none bg-[var(--platform-violet)] text-[var(--platform-paper)] shadow-none hover:bg-[var(--platform-violet-strong)] sm:w-auto"
                                 >
                                     {isSavingRecordingLink && (
-                                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                        <Loader2 className="w-4 h-4 me-2 animate-spin" />
                                     )}
                                     {t('recording.saveButton')}
                                 </Button>
@@ -1098,12 +1116,13 @@ function TabsInner({
                         <div className="platform-empty-state border border-red-500/35">
                             <AlertCircle className="mb-2 h-8 w-8 text-red-600 dark:text-red-400" />
                             <p className="text-sm text-[var(--platform-ink-muted)]">
-                                {editorialError}
+                                <OwnDirection>{editorialError}</OwnDirection>
                             </p>
                         </div>
                     )}
                     {editorial && !editorialLoading && !editorialError && (
                         <EditorialReadTracker
+                            disabled={testing}
                             target={{ kind: 'competition', competitionId: competition.id }}
                         >
                             <EditorialTab editorial={editorial} />
@@ -1144,7 +1163,7 @@ function TabsInner({
 
             {showFinishEarly && (
                 <TabsContent value="finish" className="mt-6 space-y-6">
-                    {(!isHybrid || problems.length > 0) && (
+                    {requiresSubmissionSelection && (!isHybrid || problems.length > 0) && (
                         <DismissibleAlert message={t('finishTabAlert')} dismissible={false} />
                     )}
 
@@ -1182,7 +1201,7 @@ function TabsInner({
                         <AlertDialogContent className={competitionDialogClassName}>
                             <AlertDialogHeader>
                                 <AlertDialogTitle className="flex items-center gap-2">
-                                    <AlertCircle className="w-5 h-5 text-amber-500" />
+                                    <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-500" />
                                     {t('finishEarly.confirmTitle')}
                                 </AlertDialogTitle>
                                 <AlertDialogDescription>
@@ -1203,10 +1222,10 @@ function TabsInner({
                                 <AlertDialogAction
                                     onClick={handleFinishCompetitionEarly}
                                     disabled={isFinishingEarly}
-                                    className="min-h-11 rounded-none bg-primary hover:bg-primary/90"
+                                    className="min-h-11 rounded-none"
                                 >
                                     {isFinishingEarly ? (
-                                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                        <Loader2 className="w-4 h-4 me-2 animate-spin" />
                                     ) : null}
                                     {t('finishEarly.confirmButton')}
                                 </AlertDialogAction>
@@ -1227,7 +1246,7 @@ function TabsInner({
                     <AlertDialogContent className={competitionDialogClassName}>
                         <AlertDialogHeader>
                             <AlertDialogTitle className="flex items-center gap-2">
-                                <AlertCircle className="w-5 h-5 text-amber-500" />
+                                <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-500" />
                                 {t('submissionSelection.confirmTitle')}
                             </AlertDialogTitle>
                             <AlertDialogDescription>
@@ -1239,7 +1258,9 @@ function TabsInner({
                             {acknowledgeError && (
                                 <div className="flex items-start gap-2 border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">
                                     <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-                                    <span>{acknowledgeError}</span>
+                                    <span>
+                                        <OwnDirection>{acknowledgeError}</OwnDirection>
+                                    </span>
                                 </div>
                             )}
                             {competition.validationRequired && (
@@ -1273,10 +1294,10 @@ function TabsInner({
                                     isAcknowledging ||
                                     (competition.validationRequired && !acknowledgePassword)
                                 }
-                                className="min-h-11 rounded-none bg-amber-600 text-white hover:bg-amber-700"
+                                className="min-h-11 rounded-none bg-amber-700 text-white hover:bg-amber-800"
                             >
                                 {isAcknowledging ? (
-                                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                                    <Loader2 className="w-4 h-4 animate-spin me-2" />
                                 ) : null}
                                 {t('submissionSelection.confirmButton')}
                             </AlertDialogAction>
@@ -1319,18 +1340,23 @@ export function CompetitionDetails({
     const t = useTranslations('competitions.details');
     const tList = useTranslations('competitions.list');
     const tSeries = useTranslations('competitionSeries.childBanner');
+    const testing = competition.testAccess === true;
+    const participating = competition.joined && !testing;
     const { trackCompetition } = useGTMTracker();
     const { locale } = useLocale();
     const { addDisqualifiedCompetition } = useDisqualificationNotifications();
     const nowMs = useCompetitionBoundaryTime(competition.startTime, competition.endTime);
     const router = useRouter();
+    const page = useDirection();
+    // Whether the round is rated and, once it counts, what it changed (task RT-06).
+    const { round: ratedRound, byUser: ratingChanges } = useRoundRatingChanges(competition.id);
 
     // Register disqualification status from server response
     useEffect(() => {
-        if (competition.disqualified === true) {
+        if (!testing && competition.disqualified === true) {
             addDisqualifiedCompetition(competition.id);
         }
-    }, [competition.id, competition.disqualified, addDisqualifiedCompetition]);
+    }, [testing, competition.id, competition.disqualified, addDisqualifiedCompetition]);
 
     // Get translated competition content based on current locale
     const competitionContent = getCompetitionContent(
@@ -1350,11 +1376,12 @@ export function CompetitionDetails({
 
     // Track competition view on mount
     useEffect(() => {
+        if (testing) return;
         trackCompetition('view', String(competition.id), {
             competitionName: competition.name,
             competitionStatus: getCompetitionStatus(),
         });
-    }, [competition.id, competition.name, getCompetitionStatus, trackCompetition]);
+    }, [testing, competition.id, competition.name, getCompetitionStatus, trackCompetition]);
 
     // Handler for join button click
     const handleJoinClick = useCallback(() => {
@@ -1417,15 +1444,16 @@ export function CompetitionDetails({
     const start = new Date(competition.startTime);
     const end = new Date(competition.endTime);
     const isOngoing = start < now && now < end;
+    const liveFinalScores = hasLiveFinalScores(competition.competitionType);
     const needsAntiCheatMonitoring =
-        isOngoing && competition.antiCheatEnabled === true && competition.joined;
+        isOngoing && competition.antiCheatEnabled === true && participating;
 
     // Show DNS blocking info banner when:
     // - DNS blocking is enabled for the competition
     // - User is joined/participating
     // - Competition is ongoing
     const showDnsBlockingBanner =
-        isOngoing && competition.dnsBlockingEnabled === true && competition.joined;
+        isOngoing && competition.dnsBlockingEnabled === true && participating;
 
     // Wrap content with anti-cheat provider if needed
     const [forceOpenSelectedSubmissions, setForceOpenSelectedSubmissions] = useState(false);
@@ -1435,17 +1463,19 @@ export function CompetitionDetails({
         <TabsInner
             competition={competition}
             leaderboard={leaderboard}
-            onLeaderboardView={handleLeaderboardView}
-            onEditorialView={handleEditorialView}
+            onLeaderboardView={testing ? undefined : handleLeaderboardView}
+            onEditorialView={testing ? undefined : handleEditorialView}
             setForceOpenSelectedSubmissions={setForceOpenSelectedSubmissions}
             showFinishConfirm={showFinishConfirm}
             setShowFinishConfirm={setShowFinishConfirm}
+            ratingChanges={ratingChanges}
         />
     );
 
     return (
         <PlatformPageShell>
-            {isOngoing && competition.joined && (
+            {testing && <AdminTestNotice />}
+            {isOngoing && participating && !liveFinalScores && (
                 <CompetitionWaringDisplay
                     endTime={competition.endTime}
                     hybrid={competition.competitionType === 'HYBRID'}
@@ -1470,7 +1500,9 @@ export function CompetitionDetails({
                             )}
                         </span>
                         <span className="mt-0.5 block truncate text-sm font-semibold group-hover:text-[var(--platform-violet)]">
-                            {tSeries('backToSeries', { name: competition.parentSeries.name })}
+                            {tSeries('backToSeries', {
+                                name: isolated(competition.parentSeries.name, page),
+                            })}
                         </span>
                     </span>
                     <ArrowUpRight
@@ -1482,13 +1514,19 @@ export function CompetitionDetails({
             {setupNotice}
             <div className="space-y-8">
                 <div>
-                    <header className="platform-page-header">
+                    <header className="platform-page-header platform-page-header--stacked">
                         <div className="min-w-0">
                             <p className="platform-page-eyebrow">
                                 <Trophy className="h-4 w-4" aria-hidden="true" />
                                 <span>{tList('title')}</span>
                             </p>
-                            <h1 className="platform-page-title">{competitionContent.name}</h1>
+                            {/* A competition's name stays on one line wherever it can. */}
+                            <PlatformPageTitle
+                                fit="line"
+                                dir={textDirection(competitionContent.name, page)}
+                            >
+                                {competitionContent.name}
+                            </PlatformPageTitle>
                             <div className="mt-5 flex flex-wrap items-center gap-2">
                                 <StatusPillClient
                                     startIso={competition.startTime}
@@ -1506,6 +1544,9 @@ export function CompetitionDetails({
                                     required={competition.sebRequired === true}
                                     size="md"
                                 />
+                                {ratedRound?.rated ? (
+                                    <RatedRoundBadge weight={ratedRound.weight} size="md" />
+                                ) : null}
                             </div>
                             <div className="mt-6 max-w-xl border-t border-[var(--platform-line)] pt-4">
                                 <CompetitionDateDisplayClient
@@ -1516,16 +1557,18 @@ export function CompetitionDetails({
                             </div>
                         </div>
                         <div className="platform-page-aside lg:justify-end">
-                            <HeaderActionsClient
-                                competition={competition}
-                                onJoinClick={handleJoinClick}
-                                onLeaveClick={handleLeaveClick}
-                                onShareClick={handleShareClick}
-                                onUpdateRequiredFieldsClick={() =>
-                                    onRequiredFieldsDialogOpenChange?.(true)
-                                }
-                                isPreJoinedParticipant={isPreJoinedParticipant}
-                            />
+                            {!testing && (
+                                <HeaderActionsClient
+                                    competition={competition}
+                                    onJoinClick={handleJoinClick}
+                                    onLeaveClick={handleLeaveClick}
+                                    onShareClick={handleShareClick}
+                                    onUpdateRequiredFieldsClick={() =>
+                                        onRequiredFieldsDialogOpenChange?.(true)
+                                    }
+                                    isPreJoinedParticipant={isPreJoinedParticipant}
+                                />
+                            )}
                         </div>
                     </header>
                     {leaderboardUnavailable ? (
@@ -1558,7 +1601,7 @@ export function CompetitionDetails({
                             </Button>
                         </aside>
                     ) : null}
-                    {competition.joined &&
+                    {participating &&
                         competition.appealDeadline &&
                         new Date() > new Date(competition.endTime) &&
                         competition.problems?.some((p) => p.lastAttemptedScore !== null) && (
@@ -1566,11 +1609,11 @@ export function CompetitionDetails({
                         )}
                 </div>
 
-                {showsSimulationCard(simulationState) ? (
+                {!testing && showsSimulationCard(simulationState) ? (
                     <CompetitionSimulationCard initialState={simulationState} signedIn={signedIn} />
                 ) : null}
 
-                {organizerDataConsent ? (
+                {!testing && organizerDataConsent ? (
                     <OrganizerDataConsentSettings
                         competitionId={competition.id}
                         initialConsent={organizerDataConsent}
@@ -1614,7 +1657,8 @@ export function CompetitionDetails({
                     )}
                 </div>
             </div>
-            {!hasLiveFinalScores(competition.competitionType) &&
+            {!testing &&
+                !liveFinalScores &&
                 (competition.competitionType !== 'HYBRID' ||
                     competition.problems.length > 0 ||
                     forceOpenSelectedSubmissions) && (

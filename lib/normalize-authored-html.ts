@@ -1,19 +1,7 @@
-const EMPTY_ANCHOR_PATTERN = /<a\b([^>]*)>(?:\s|&nbsp;|&#160;|&#x0*a0;)*<\/a>/gi;
+import { readAttributes, tokenizeHtml, writeStartTag, type HtmlAttribute } from '@/lib/html-tokens';
 
-function getAttribute(attributes: string, name: string): string | null {
-    const match = attributes.match(
-        new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>]+))`, 'i'),
-    );
-
-    return match?.[1] ?? match?.[2] ?? match?.[3] ?? null;
-}
-
-function removeAttribute(attributes: string, name: string): string {
-    return attributes.replace(
-        new RegExp(`\\s+${name}\\s*=\\s*(?:"[^"]*"|'[^']*'|[^\\s"'=<>]+)`, 'gi'),
-        '',
-    );
-}
+/** What an empty anchor may hold: whitespace and non-breaking spaces. */
+const EMPTY_ANCHOR_CONTENT = /^(?:\s|&nbsp;|&#160;|&#x0*a0;)*$/i;
 
 function referencesOwnId(href: string, id: string): boolean {
     if (!href.startsWith('#')) return false;
@@ -29,6 +17,28 @@ function referencesOwnId(href: string, id: string): boolean {
 }
 
 /**
+ * The anchor, `tag` being its start tag, without its link and out of the tab order; null if it
+ * does not link to its own id, or has a name.
+ */
+function anchorTarget(tag: string): string | null {
+    const attributes = readAttributes(tag);
+    if (!attributes) return null;
+    // Of attributes with the same name, a browser keeps the first.
+    const valueOf = (name: string) =>
+        attributes.find((attribute) => attribute.name === name)?.value ?? null;
+
+    const id = valueOf('id');
+    const href = valueOf('href');
+    const accessibleName = valueOf('aria-label') ?? valueOf('title');
+    if (!id || !href || accessibleName || !referencesOwnId(href, id)) return null;
+
+    const kept = attributes.filter(({ name }) => name !== 'href' && name !== 'tabindex');
+    const added: Pick<HtmlAttribute, 'name' | 'value'>[] = [{ name: 'tabindex', value: '-1' }];
+    if (!valueOf('aria-hidden')) added.push({ name: 'aria-hidden', value: 'true' });
+    return `${writeStartTag('a', [...kept, ...added])}</a>`;
+}
+
+/**
  * Backend-authored Markdown currently emits empty, self-linking anchors before headings.
  * They are useful hash targets, but their href makes every empty anchor an unnamed stop in
  * the keyboard tab order. Keep the anchor and its id so deep links remain stable, while
@@ -37,22 +47,32 @@ function referencesOwnId(href: string, id: string): boolean {
 export function normalizeAuthoredHtmlAnchorTargets(html: string): string {
     if (!html.includes('<a')) return html;
 
-    return html.replace(EMPTY_ANCHOR_PATTERN, (anchor, attributes: string) => {
-        const id = getAttribute(attributes, 'id');
-        const href = getAttribute(attributes, 'href');
-        const accessibleName =
-            getAttribute(attributes, 'aria-label') ?? getAttribute(attributes, 'title');
+    // Anchors and their attributes are read as a browser reads them, so that one is never taken
+    // from an attribute value or a comment, and are written back so that it reads them the same.
+    const tokens = tokenizeHtml(html);
+    const result: string[] = [];
+    let done = 0;
+    for (let open = 0; open < tokens.length; open++) {
+        const openTag = tokens[open];
+        if (openTag.type !== 'startTag' || openTag.name !== 'a') continue;
 
-        if (!id || !href || accessibleName || !referencesOwnId(href, id)) return anchor;
+        let close = open + 1;
+        const content = tokens[close];
+        if (
+            content?.type === 'text' &&
+            EMPTY_ANCHOR_CONTENT.test(html.slice(content.start, content.end))
+        ) {
+            close++;
+        }
+        const closeTag = tokens[close];
+        if (closeTag?.type !== 'endTag' || closeTag.name !== 'a') continue;
 
-        const normalizedAttributes = removeAttribute(
-            removeAttribute(attributes, 'href'),
-            'tabindex',
-        );
-        const hiddenAttribute = getAttribute(normalizedAttributes, 'aria-hidden')
-            ? ''
-            : ' aria-hidden="true"';
-
-        return `<a${normalizedAttributes} tabindex="-1"${hiddenAttribute}></a>`;
-    });
+        const target = anchorTarget(html.slice(openTag.start, openTag.end));
+        if (target === null) continue;
+        result.push(html.slice(done, openTag.start), target);
+        done = closeTag.end;
+        open = close;
+    }
+    result.push(html.slice(done));
+    return result.join('');
 }

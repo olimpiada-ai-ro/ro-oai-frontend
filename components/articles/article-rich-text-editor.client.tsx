@@ -1,8 +1,10 @@
 'use client';
 
 import {
+    cloneElement,
     type FormEvent,
     type KeyboardEvent as ReactKeyboardEvent,
+    type MouseEvent as ReactMouseEvent,
     useCallback,
     useEffect,
     useId,
@@ -10,9 +12,11 @@ import {
     useRef,
     useState,
 } from 'react';
+import { EditorView } from '@codemirror/view';
 import * as Dialog from '@radix-ui/react-dialog';
-import { $createParagraphNode, $isParagraphNode } from 'lexical';
+import { useDirection } from '@radix-ui/react-direction';
 import { CornerDownLeft } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import {
     BlockTypeSelect,
     BoldItalicUnderlineToggles,
@@ -23,6 +27,7 @@ import {
     ConditionalContents,
     CreateLink,
     DiffSourceToggleWrapper,
+    type IconKey,
     InsertCodeBlock,
     InsertImage,
     InsertTable,
@@ -33,21 +38,30 @@ import {
     Separator,
     StrikeThroughSupSubToggles,
     UndoRedo,
+    addComposerChild$,
     codeBlockPlugin,
     codeMirrorPlugin,
     closeImageDialog$,
+    createRootEditorSubscription$,
+    defaultSvgIcons,
     diffSourcePlugin,
     editorRootElementRef$,
     headingsPlugin,
     imagePlugin,
     imageDialogState$,
     imageUploadHandler$,
+    // The editor's own copy of Lexical: a second copy would fail its checks of node classes,
+    // and the site's version would drift from the one MDXEditor was built with.
+    lexical,
     linkDialogPlugin,
+    linkDialogState$,
     linkPlugin,
     listsPlugin,
     markdownShortcutPlugin,
     quotePlugin,
     readOnly$,
+    realmPlugin,
+    rootEditor$,
     saveImage$,
     tablePlugin,
     thematicBreakPlugin,
@@ -55,9 +69,17 @@ import {
     useCellValues,
     useCodeBlockEditorContext,
     usePublisher,
-    useTranslation,
 } from '@mdxeditor/editor';
 import '@mdxeditor/editor/style.css';
+
+import { cellToolsPlugin } from '@/components/articles/article-cell-tools';
+import { takeClickToTheCode } from '@/components/articles/article-code-clicks';
+import { codeLanguage } from '@/components/articles/article-code-language';
+import { codeShortcutPlugin } from '@/components/articles/article-code-shortcut';
+import { articleCodeTheme } from '@/components/articles/article-code-theme';
+import { codeTexts, editorTranslation } from '@/components/articles/article-editor-texts';
+import { articleLineDirections } from '@/components/articles/article-line-directions';
+import { OwnDirection } from '@/components/own-direction';
 
 export type ArticleRichTextEditorProps = {
     markdown: string;
@@ -68,7 +90,6 @@ export type ArticleRichTextEditorProps = {
     disabled?: boolean;
     labelId: string;
     placeholder: string;
-    locale?: string;
     onError?: (message: string) => void;
 };
 
@@ -77,40 +98,12 @@ export function shouldApplyMdxEditorChange(initialMarkdownNormalize: boolean): b
     return !initialMarkdownNormalize;
 }
 
-const ROMANIAN_TRANSLATIONS: Record<string, string> = {
-    'toolbar.undo': 'Anulează',
-    'toolbar.redo': 'Refă',
-    'toolbar.bold': 'Aldin',
-    'toolbar.italic': 'Cursiv',
-    'toolbar.underline': 'Subliniat',
-    'toolbar.strikethrough': 'Tăiat',
-    'toolbar.richText': 'Editor vizual',
-    'toolbar.source': 'Markdown',
-    'toolbar.image': 'Adaugă imagine',
-    'toolbar.link': 'Adaugă link',
-    'toolbar.table': 'Adaugă tabel',
-    'toolbar.codeBlock': 'Adaugă bloc de cod',
-    'toolbar.thematicBreak': 'Adaugă separator',
-    'codeblock.continueAfter': 'Continuă după bloc',
-    'codeblock.continueAfterHint':
-        'Creează un paragraf după blocul de cod. Poți folosi și Ctrl sau Command + Enter.',
-    'uploadImage.dialogTitle': 'Adaugă o imagine',
-    'uploadImage.uploadInstructions': 'Încarcă o imagine de pe dispozitiv',
-    'uploadImage.description': 'Alege un fișier PNG sau JPEG de maximum 1 MB.',
-    'uploadImage.alt': 'Text alternativ',
-    'uploadImage.title': 'Titlu opțional',
-    'uploadImage.fileRequired': 'Alege o imagine înainte de a continua.',
-    'uploadImage.uploading': 'Se încarcă...',
-    'dialogControls.save': 'Adaugă imaginea',
-    'dialogControls.cancel': 'Anulează',
-};
-
 /**
  * MDXEditor's nested CodeMirror consumes normal Tab/Enter input. Keep its editing
  * behavior, but provide an explicit and keyboard-accessible route back to prose.
  */
 export function ArticleCodeMirrorEditor(props: CodeBlockEditorProps) {
-    const t = useTranslation();
+    const t = useTranslations('richTextEditor');
     const [readOnly] = useCellValues(readOnly$);
     const { lexicalNode, parentEditor } = useCodeBlockEditorContext();
 
@@ -126,12 +119,12 @@ export function ArticleCodeMirrorEditor(props: CodeBlockEditorProps) {
             const codeBlock = lexicalNode.getLatest();
             const nextSibling = codeBlock.getNextSibling();
 
-            if ($isParagraphNode(nextSibling)) {
+            if (lexical.$isParagraphNode(nextSibling)) {
                 nextSibling.selectStart();
                 return;
             }
 
-            const paragraph = $createParagraphNode();
+            const paragraph = lexical.$createParagraphNode();
             codeBlock.insertAfter(paragraph);
             paragraph.selectStart();
         });
@@ -159,24 +152,30 @@ export function ArticleCodeMirrorEditor(props: CodeBlockEditorProps) {
         [continueAfterBlock, readOnly],
     );
 
+    const handleMouseDown = useCallback((event: ReactMouseEvent<HTMLDivElement>) => {
+        if (takeClickToTheCode(event.currentTarget, event.nativeEvent)) event.preventDefault();
+    }, []);
+
     return (
-        <div className="article-code-block" onKeyDownCapture={handleKeyDownCapture}>
+        <div
+            className="article-code-block"
+            data-code-language={props.language}
+            onKeyDownCapture={handleKeyDownCapture}
+            onMouseDown={handleMouseDown}
+        >
             <CodeMirrorEditor {...props} />
             {!readOnly ? (
                 <div className="article-code-block__footer">
                     <button
                         type="button"
                         className="article-code-block__continue"
-                        title={t(
-                            'codeblock.continueAfterHint',
-                            'Create a paragraph after the code block. You can also press Ctrl or Command + Enter.',
-                        )}
+                        title={t('codeblock.continueAfterHint')}
                         aria-keyshortcuts="Control+Enter Meta+Enter"
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={continueAfterBlock}
                     >
                         <CornerDownLeft className="h-4 w-4" aria-hidden="true" />
-                        <span>{t('codeblock.continueAfter', 'Continue after code block')}</span>
+                        <span>{t('codeblock.continueAfter')}</span>
                         <kbd aria-hidden="true">Ctrl/⌘ + Enter</kbd>
                     </button>
                 </div>
@@ -193,7 +192,7 @@ export function UploadOnlyImageDialog() {
     );
     const saveImage = usePublisher(saveImage$);
     const closeImageDialog = usePublisher(closeImageDialog$);
-    const t = useTranslation();
+    const t = useTranslations('richTextEditor');
     const inputId = useId();
     const altId = useId();
     const titleId = useId();
@@ -218,7 +217,7 @@ export function UploadOnlyImageDialog() {
         event.stopPropagation();
         if (busy) return;
         if (!file && dialogState.type === 'new') {
-            setError(t('uploadImage.fileRequired', 'Choose an image before continuing.'));
+            setError(t('uploadImage.fileRequired'));
             return;
         }
 
@@ -231,16 +230,12 @@ export function UploadOnlyImageDialog() {
                   ? dialogState.initialValues.src
                   : undefined;
             if (!src) {
-                setError(t('uploadImage.fileRequired', 'Choose an image before continuing.'));
+                setError(t('uploadImage.fileRequired'));
                 return;
             }
             saveImage({ src, altText: altText.trim(), title: title.trim() || undefined });
         } catch (caught) {
-            setError(
-                caught instanceof Error
-                    ? caught.message
-                    : t('uploadImage.uploadError', 'The image could not be uploaded.'),
-            );
+            setError(caught instanceof Error ? caught.message : t('uploadImage.uploadError'));
         } finally {
             setBusy(false);
         }
@@ -257,19 +252,16 @@ export function UploadOnlyImageDialog() {
                 <Dialog.Overlay className="fixed inset-0 z-[90] bg-black/65" />
                 <Dialog.Content className="fixed left-1/2 top-1/2 z-[91] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[34rem] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border-2 border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-5 text-[var(--platform-ink)] shadow-[8px_8px_0_var(--platform-line)] sm:p-6">
                     <Dialog.Title className="text-xl font-bold leading-tight">
-                        {t('uploadImage.dialogTitle', 'Upload an image')}
+                        {t('uploadImage.dialogTitle')}
                     </Dialog.Title>
                     <Dialog.Description className="mt-2 text-sm leading-6 text-[var(--platform-ink-muted)]">
-                        {t('uploadImage.description', 'Choose a PNG or JPEG file up to 1 MB.')}
+                        {t('uploadImage.description')}
                     </Dialog.Description>
 
                     <form className="mt-5 space-y-5" onSubmit={(event) => void submit(event)}>
                         <div>
                             <label htmlFor={inputId} className="text-sm font-bold">
-                                {t(
-                                    'uploadImage.uploadInstructions',
-                                    'Upload a PNG or JPEG from your device',
-                                )}
+                                {t('uploadImage.uploadInstructions')}
                             </label>
                             <input
                                 id={inputId}
@@ -286,7 +278,7 @@ export function UploadOnlyImageDialog() {
                         </div>
                         <div>
                             <label htmlFor={altId} className="text-sm font-bold">
-                                {t('uploadImage.alt', 'Alternative text')}
+                                {t('uploadImage.alt')}
                             </label>
                             <input
                                 id={altId}
@@ -299,7 +291,7 @@ export function UploadOnlyImageDialog() {
                         </div>
                         <div>
                             <label htmlFor={titleId} className="text-sm font-bold">
-                                {t('uploadImage.title', 'Optional title')}
+                                {t('uploadImage.title')}
                             </label>
                             <input
                                 id={titleId}
@@ -315,7 +307,7 @@ export function UploadOnlyImageDialog() {
                                 className="border border-red-300 bg-red-50 p-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/30 dark:text-red-200"
                                 role="alert"
                             >
-                                {error}
+                                <OwnDirection>{error}</OwnDirection>
                             </p>
                         ) : null}
                         <div className="flex flex-col-reverse gap-3 border-t border-[var(--platform-line)] pt-4 sm:flex-row sm:justify-end">
@@ -325,16 +317,14 @@ export function UploadOnlyImageDialog() {
                                 onClick={() => closeImageDialog()}
                                 className="min-h-11 border border-[var(--platform-line-strong)] px-5 text-sm font-bold disabled:opacity-45"
                             >
-                                {t('dialogControls.cancel', 'Cancel')}
+                                {t('dialogControls.cancel')}
                             </button>
                             <button
                                 type="submit"
                                 disabled={busy}
                                 className="min-h-11 bg-[var(--platform-violet)] px-5 text-sm font-bold text-white disabled:opacity-45 dark:text-[var(--platform-on-accent)]"
                             >
-                                {busy
-                                    ? t('uploadImage.uploading', 'Uploading...')
-                                    : t('dialogControls.save', 'Add image')}
+                                {busy ? t('uploadImage.uploading') : t('uploadImage.add')}
                             </button>
                         </div>
                     </form>
@@ -378,6 +368,67 @@ function RichTextToolbar({ allowImages = true }: { allowImages?: boolean }) {
     );
 }
 
+/**
+ * Names the editable area after the field's label and says it takes several lines. MDXEditor has
+ * no prop for either, and in version 4.6 the area appears only once its editor is ready, after
+ * the effects of the component around it: Lexical calls a root listener with each area it is
+ * given, whenever that is.
+ */
+const labelledEditablePlugin = realmPlugin<{ labelId: string }>({
+    init(realm, params) {
+        realm.pub(createRootEditorSubscription$, (editor) =>
+            editor.registerRootListener((root) => {
+                if (root && params) labelEditable(root, params.labelId);
+            }),
+        );
+    },
+    update(realm, params) {
+        const root = realm.getValue(rootEditor$)?.getRootElement();
+        if (root && params) labelEditable(root, params.labelId);
+    },
+});
+
+function labelEditable(root: HTMLElement, labelId: string) {
+    root.setAttribute('aria-labelledby', labelId);
+    root.setAttribute('aria-multiline', 'true');
+}
+
+/**
+ * MDXEditor leaves two things of its link window without a name: the address field, whose label
+ * points to an id the field does not have, and the window itself.
+ */
+function LinkWindowNames() {
+    const [link, windows] = useCellValues(linkDialogState$, editorRootElementRef$);
+    const t = useTranslations('richTextEditor');
+
+    useEffect(() => {
+        if (link.type !== 'edit') return;
+        const address = windows?.current?.querySelector<HTMLInputElement>('input[name="url"]');
+        if (!address) return;
+        address.id = 'link-url';
+        address
+            .closest('[role="dialog"]')
+            ?.setAttribute(
+                'aria-label',
+                link.initialUrl ? t('linkPreview.edit') : t('toolbar.link'),
+            );
+    }, [link, t, windows]);
+
+    return null;
+}
+
+const linkWindowNamesPlugin = realmPlugin({
+    init(realm) {
+        realm.pub(addComposerChild$, LinkWindowNames);
+    },
+});
+
+/** A table's two buttons at its edges hold only a drawing, so its name is theirs. */
+const TABLE_BUTTONS: Partial<Record<IconKey, string>> = {
+    add_column: 'table.addColumn',
+    add_row: 'table.addRow',
+};
+
 export function ArticleRichTextEditorClient({
     markdown,
     onChange,
@@ -386,27 +437,49 @@ export function ArticleRichTextEditorClient({
     disabled = false,
     labelId,
     placeholder,
-    locale,
     onError,
 }: ArticleRichTextEditorProps) {
     const editorRef = useRef<MDXEditorMethods>(null);
-    const rootRef = useRef<HTMLDivElement>(null);
     const markdownRef = useRef(markdown);
     const uploadHandlerRef = useRef(imageUploadHandler);
     const [sourceFallback, setSourceFallback] = useState(false);
+    const t = useTranslations('richTextEditor');
+    const page = useDirection();
 
     useEffect(() => {
         uploadHandlerRef.current = imageUploadHandler;
     }, [imageUploadHandler]);
 
     const stableUploadHandler = useCallback((file: File) => uploadHandlerRef.current(file), []);
-    const translation = useCallback(
-        (key: string, defaultValue: string) =>
-            locale?.toLowerCase().startsWith('ro')
-                ? (ROMANIAN_TRANSLATIONS[key] ?? defaultValue)
-                : defaultValue,
-        [locale],
+    const translation = useMemo(() => editorTranslation(t, page), [t, page]);
+    const iconComponentFor = useCallback(
+        (name: IconKey) => {
+            const icon = defaultSvgIcons[name];
+            const text = TABLE_BUTTONS[name];
+            if (!text) return icon;
+            return cloneElement(
+                icon,
+                { role: 'img' },
+                <title>{t(text)}</title>,
+                icon.props.children,
+            );
+        },
+        [t],
     );
+
+    // Once for each editor: given new ones, the library would build its code editors anew.
+    const [codeBlockExtensions] = useState(() => [
+        ...articleCodeTheme,
+        codeTexts(t),
+        EditorView.contentAttributes.of({ 'aria-label': t('code.area') }),
+        codeLanguage,
+    ]);
+    const [markdownViewExtensions] = useState(() => [
+        ...articleCodeTheme,
+        codeTexts(t),
+        EditorView.contentAttributes.of({ 'aria-labelledby': labelId }),
+        page === 'rtl' ? articleLineDirections : [],
+    ]);
 
     const plugins = useMemo(
         () => [
@@ -416,7 +489,9 @@ export function ArticleRichTextEditorClient({
             thematicBreakPlugin(),
             linkPlugin(),
             linkDialogPlugin(),
+            linkWindowNamesPlugin(),
             tablePlugin(),
+            cellToolsPlugin(),
             imagePlugin({
                 imageUploadHandler: stableUploadHandler,
                 ImageDialog: UploadOnlyImageDialog,
@@ -448,18 +523,31 @@ export function ArticleRichTextEditorClient({
                     cpp: 'C++',
                     c: 'C',
                 },
-                autoLoadLanguageSupport: true,
+                codeMirrorExtensions: codeBlockExtensions,
+                // The code editor comes at once, and its language when its file is here (`codeLanguage`).
+                autoLoadLanguageSupport: false,
             }),
             diffSourcePlugin({
                 viewMode: sourceFallback ? 'source' : 'rich-text',
+                codeMirrorExtensions: markdownViewExtensions,
                 readOnlyDiff: disabled,
             }),
             markdownShortcutPlugin(),
+            codeShortcutPlugin(),
             toolbarPlugin({
                 toolbarContents: () => <RichTextToolbar allowImages={allowImages} />,
             }),
+            labelledEditablePlugin({ labelId }),
         ],
-        [allowImages, disabled, sourceFallback, stableUploadHandler],
+        [
+            allowImages,
+            codeBlockExtensions,
+            disabled,
+            labelId,
+            markdownViewExtensions,
+            sourceFallback,
+            stableUploadHandler,
+        ],
     );
 
     useEffect(() => {
@@ -468,15 +556,8 @@ export function ArticleRichTextEditorClient({
         if (editorRef.current?.getMarkdown() !== markdown) editorRef.current?.setMarkdown(markdown);
     }, [markdown]);
 
-    useEffect(() => {
-        const editable = rootRef.current?.querySelector<HTMLElement>('[contenteditable="true"]');
-        if (!editable) return;
-        editable.setAttribute('aria-labelledby', labelId);
-        editable.setAttribute('aria-multiline', 'true');
-    }, [labelId]);
-
     return (
-        <div ref={rootRef} className="article-rich-editor" data-disabled={disabled || undefined}>
+        <div className="article-rich-editor" data-disabled={disabled || undefined}>
             <MDXEditor
                 key={sourceFallback ? 'source-fallback' : 'rich-editor'}
                 ref={editorRef}
@@ -486,8 +567,9 @@ export function ArticleRichTextEditorClient({
                 spellCheck
                 placeholder={placeholder}
                 translation={translation}
+                iconComponentFor={iconComponentFor}
                 plugins={plugins}
-                className="article-rich-editor__root"
+                className="article-rich-editor__root platform-overlay-surface"
                 contentEditableClassName="article-rich-editor__content"
                 onChange={(nextMarkdown, initialMarkdownNormalize) => {
                     markdownRef.current = nextMarkdown;

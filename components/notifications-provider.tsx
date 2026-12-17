@@ -16,9 +16,11 @@ import { withSonnerToast } from '@/lib/lazy-toast';
 import type { Notification } from '@/lib/types';
 import { getNotifications, markAllNotificationsAsRead, markNotificationAsRead } from '@/lib/api';
 import type { IMessage } from '@stomp/stompjs';
+import { announceNotification } from '@/lib/realtime/notification-arrivals';
 import { subscribeRealtime } from '@/lib/realtime/subscribe';
 import { useAchievementNotifications } from '@/components/achievements/achievement-notification-provider';
 import { useCommentNotificationContext } from '@/components/comment-notification-provider';
+import { OwnDirection } from '@/components/own-direction';
 
 interface NotificationsContextValue {
     notifications: Notification[];
@@ -31,6 +33,16 @@ interface NotificationsContextValue {
 }
 
 const NotificationsContext = createContext<NotificationsContextValue | null>(null);
+
+/**
+ * Away from the page for this long, the bell asks for what it missed, even if the live connection
+ * seems fine: a frozen page, as on a locked phone, hears nothing; a connection that ended without
+ * a word is noticed only after 20 s of silence, and not at all while the server sends no
+ * heartbeats; and a message can be lost between the backend's servers.
+ */
+const AWAY_LONG_ENOUGH_MS = 60_000;
+
+const newestFirst = (one: Notification, other: Notification) => other.id - one.id;
 
 export function useAppNotifications(): NotificationsContextValue {
     const ctx = useContext(NotificationsContext);
@@ -65,6 +77,8 @@ export function NotificationsProvider({ children }: NotificationsProviderProps) 
     const requestVersionRef = useRef(0);
     const activeUserRef = useRef<string | null>(userKey);
     const notificationIdsRef = useRef<Set<number>>(new Set());
+    /** The list was loaded once for this account, so what is not in it is new. */
+    const loadedRef = useRef(false);
 
     const { pollForAchievements } = useAchievementNotifications();
     const { fetchUnread } = useCommentNotificationContext();
@@ -73,6 +87,7 @@ export function NotificationsProvider({ children }: NotificationsProviderProps) 
         activeUserRef.current = userKey;
         requestVersionRef.current += 1;
         notificationIdsRef.current.clear();
+        loadedRef.current = false;
         setNotifications([]);
         setUnreadCount(0);
         setIsLoading(false);
@@ -88,6 +103,7 @@ export function NotificationsProvider({ children }: NotificationsProviderProps) 
             const data = await getNotifications();
             if (requestVersion !== requestVersionRef.current) return;
             notificationIdsRef.current = new Set(data.map((notification) => notification.id));
+            loadedRef.current = true;
             setNotifications(data);
             setUnreadCount(data.filter((n) => !n.isRead).length);
         } catch (err) {
@@ -138,10 +154,54 @@ export function NotificationsProvider({ children }: NotificationsProviderProps) 
         }
     }, [t, userKey]);
 
+    /**
+     * Adds what was sent while the page could not hear it. It comes without pop-ups, as what was
+     * sent while the site was closed; the rest of the page is told of it as of an arrival.
+     */
+    const catchUp = useCallback(async () => {
+        if (status !== 'authenticated' || isUsernameMissing || !userKey) return;
+        if (!loadedRef.current) return fetchNotifications();
+        const user = userKey;
+        let found: Notification[];
+        try {
+            found = await getNotifications();
+        } catch (err) {
+            console.error('Error catching up on notifications:', err);
+            return;
+        }
+        if (activeUserRef.current !== user) return;
+        const missed = found
+            .filter(({ id }) => !notificationIdsRef.current.has(id))
+            .sort(newestFirst);
+        if (missed.length === 0) return;
+        missed.forEach(({ id }) => notificationIdsRef.current.add(id));
+        setNotifications((shown) => [...missed, ...shown].sort(newestFirst));
+        setUnreadCount((count) => count + missed.filter(({ isRead }) => !isRead).length);
+        if (missed.some(({ type }) => type === 'NEW_ACHIEVEMENT')) pollForAchievements();
+        if (missed.some(({ type }) => type === 'NEW_MODERATION')) fetchUnread();
+        [...missed].reverse().forEach(announceNotification);
+    }, [status, isUsernameMissing, userKey, fetchNotifications, pollForAchievements, fetchUnread]);
+
     // Initial fetch
     useEffect(() => {
         void fetchNotifications();
     }, [fetchNotifications]);
+
+    // Somebody who comes back after a while may have a connection that ended without a word.
+    useEffect(() => {
+        if (status !== 'authenticated' || isUsernameMissing) return;
+        let awaySince = document.visibilityState === 'hidden' ? Date.now() : null;
+        const onVisibilityChange = () => {
+            if (document.visibilityState === 'hidden') {
+                if (awaySince === null) awaySince = Date.now();
+                return;
+            }
+            if (awaySince !== null && Date.now() - awaySince >= AWAY_LONG_ENOUGH_MS) void catchUp();
+            awaySince = null;
+        };
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+    }, [status, isUsernameMissing, catchUp]);
 
     // WebSocket subscription for new notifications (shared STOMP client)
     useEffect(() => {
@@ -165,27 +225,29 @@ export function NotificationsProvider({ children }: NotificationsProviderProps) 
                         } else if (incoming.type === 'NEW_MODERATION') {
                             fetchUnread();
                             withSonnerToast((toast) =>
-                                toast.info(incoming.title, {
-                                    description: incoming.message,
+                                toast.info(<OwnDirection>{incoming.title}</OwnDirection>, {
+                                    description: <OwnDirection>{incoming.message}</OwnDirection>,
                                     duration: 5000,
                                 }),
                             );
                         } else {
                             withSonnerToast((toast) =>
-                                toast.info(incoming.title, {
-                                    description: incoming.message,
+                                toast.info(<OwnDirection>{incoming.title}</OwnDirection>, {
+                                    description: <OwnDirection>{incoming.message}</OwnDirection>,
                                     duration: 5000,
                                 }),
                             );
                         }
+                        announceNotification(incoming);
                     }
                 } catch (e) {
                     console.error('Error handling WS notification message', e);
                 }
             },
             token,
+            () => void catchUp(),
         );
-    }, [status, isUsernameMissing, session, pollForAchievements, fetchUnread]);
+    }, [status, isUsernameMissing, session, pollForAchievements, fetchUnread, catchUp]);
 
     const value = useMemo<NotificationsContextValue>(
         () => ({

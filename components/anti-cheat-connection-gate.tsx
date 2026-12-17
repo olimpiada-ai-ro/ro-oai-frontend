@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 import { OnboardingGate } from '@/components/anti-cheat/onboarding-gate';
+import { OwnDirection } from '@/components/own-direction';
 
 interface AntiCheatConnectionGateProps {
     /** Children to render when connected or anti-cheat not required */
@@ -133,9 +134,11 @@ export function AntiCheatConnectionGate({
                 )}
             >
                 <ShieldAlert className="h-12 w-12 text-destructive mb-4" />
-                <p className="text-destructive mb-4">{error}</p>
+                <p className="text-destructive mb-4">
+                    <OwnDirection>{error}</OwnDirection>
+                </p>
                 <Button onClick={refresh} variant="outline">
-                    <RefreshCw className="h-4 w-4 mr-2" />
+                    <RefreshCw className="h-4 w-4 me-2" />
                     {t('retry')}
                 </Button>
             </div>
@@ -163,7 +166,7 @@ export function AntiCheatConnectionGate({
                         <div className="space-y-4">
                             <div className="flex flex-col sm:flex-row gap-2 justify-center">
                                 <Button onClick={refresh} variant="outline">
-                                    <RefreshCw className="h-4 w-4 mr-2" />
+                                    <RefreshCw className="h-4 w-4 me-2" />
                                     {t('notConnected.checkAgain')}
                                 </Button>
                                 {competitionId && competitionName && (
@@ -207,7 +210,7 @@ export function AntiCheatConnectionGate({
                             </p>
                         )}
                         <Button onClick={refresh} variant="outline" size="sm" className="mt-2">
-                            <RefreshCw className="h-3 w-3 mr-1" />
+                            <RefreshCw className="h-3 w-3 me-1" />
                             {t('interrupted.checkNow')}
                         </Button>
                     </AlertDescription>
@@ -221,7 +224,7 @@ export function AntiCheatConnectionGate({
     return (
         <div className={className}>
             {/* Optional: Show connected status */}
-            <div className="mb-4 flex items-center gap-2 text-sm text-green-600 dark:text-green-400">
+            <div className="mb-4 flex items-center gap-2 text-sm text-green-700 dark:text-green-400">
                 <ShieldCheck className="h-4 w-4" />
                 <span>{t('connected')}</span>
             </div>

@@ -44,7 +44,7 @@ export function LearningMaterialsCTA({
                     </p>
                     <Link
                         href="/roadmap"
-                        className="group mt-9 inline-flex min-h-12 items-center gap-3 bg-[var(--home-ink)] px-6 py-3 font-semibold text-[var(--home-citron)] outline-none transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[var(--home-coral)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-citron)] active:translate-y-0"
+                        className="group mt-9 inline-flex min-h-12 items-center gap-3 bg-[var(--home-ink)] px-6 py-3 font-semibold text-[var(--home-citron)] outline-none transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[var(--home-ink)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-citron)] active:translate-y-0"
                     >
                         {ctaLabel}
                         <ArrowRight

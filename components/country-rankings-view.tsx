@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { CountryFlag } from '@/components/country-flag';
 import { PlatformEmptyState, PlatformSectionHeading } from '@/components/platform-page-shell';
+import { getCountryDisplayName } from '@/lib/country-display';
 import type { CountryRanking } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -184,14 +185,21 @@ export function CountryRankingsView({
                                             <div className="flex min-w-0 items-center gap-3">
                                                 <CountryFlag
                                                     countryCode={ranking.countryCode}
-                                                    countryName={ranking.countryName}
                                                     size="md"
-                                                    showName={false}
+                                                    decorative
                                                     className="shrink-0"
                                                 />
                                                 <div className="min-w-0">
-                                                    <p className="truncate font-semibold">
-                                                        {ranking.countryName}
+                                                    {/* A long name takes two lines: on one, it would push
+                                                        the points off a phone's screen. */}
+                                                    <p className="font-semibold">
+                                                        {getCountryDisplayName(
+                                                            {
+                                                                code: ranking.countryCode,
+                                                                name: ranking.countryName,
+                                                            },
+                                                            locale,
+                                                        )}
                                                     </p>
                                                     <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[var(--platform-ink-muted)] sm:hidden">
                                                         <span className="inline-flex items-center gap-1">

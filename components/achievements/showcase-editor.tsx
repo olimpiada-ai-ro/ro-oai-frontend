@@ -2,9 +2,10 @@
 
 import * as React from 'react';
 import { Reorder, useDragControls } from 'framer-motion';
-import { AlertCircle, Check, ChevronDown, ChevronUp, GripVertical, Trophy, X } from 'lucide-react';
+import { AlertCircle, Check, ChevronDown, ChevronUp, GripVertical, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { OwnDirection } from '@/components/own-direction';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -18,6 +19,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import type { Achievement, UserAchievement } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { getRarityStyles } from './achievement-card';
+import { AchievementIcon } from './achievement-icon';
 
 const MAX_SHOWCASE_ITEMS = 5;
 
@@ -233,7 +235,9 @@ export function ShowcaseEditor({
                             role="alert"
                         >
                             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                            <span>{error}</span>
+                            <span>
+                                <OwnDirection>{error}</OwnDirection>
+                            </span>
                         </div>
                     ) : null}
                 </div>
@@ -250,7 +254,7 @@ export function ShowcaseEditor({
                     <Button
                         onClick={() => void handleSave()}
                         disabled={saving || !hasChanges}
-                        className="min-h-11 rounded-none bg-[var(--platform-citron)] px-5 font-semibold text-[var(--platform-on-accent)] shadow-[3px_3px_0_var(--platform-violet)] hover:-translate-y-0.5 hover:bg-[color-mix(in_oklch,var(--platform-citron)_82%,var(--platform-paper))] disabled:shadow-none"
+                        className="min-h-11 rounded-none bg-[var(--platform-citron)] px-5 font-semibold text-[var(--platform-on-accent)] shadow-[3px_3px_0_var(--platform-violet)] hover:-translate-y-0.5 hover:bg-[var(--platform-citron)] disabled:shadow-none"
                     >
                         {saving ? t('saving') : t('saveShowcase')}
                     </Button>
@@ -292,7 +296,7 @@ function SelectedAchievementItem({
             value={achievement.id}
             dragListener={false}
             dragControls={dragControls}
-            className="flex items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-2"
+            className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] p-2 sm:grid-cols-[auto_auto_minmax(0,1fr)_auto]"
             aria-label={`${t('selected')}: ${name}, ${rarityText}, ${index + 1}/${totalItems}`}
         >
             <span
@@ -303,7 +307,7 @@ function SelectedAchievementItem({
                 <GripVertical className="h-4 w-4" aria-hidden="true" />
             </span>
 
-            <AchievementIcon userAchievement={userAchievement} />
+            <AchievementIcon src={achievement.iconUrl} className="h-12 w-12" />
 
             <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold" dir="auto">
@@ -319,7 +323,7 @@ function SelectedAchievementItem({
                 </span>
             </div>
 
-            <div className="flex shrink-0 items-center">
+            <div className="col-span-full flex items-center justify-end sm:col-span-1">
                 <Button
                     type="button"
                     variant="ghost"
@@ -346,7 +350,7 @@ function SelectedAchievementItem({
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="h-11 w-11 rounded-none text-[var(--platform-coral)] hover:bg-[color-mix(in_oklch,var(--platform-coral)_12%,var(--platform-paper))]"
+                    className="h-11 w-11 rounded-none text-red-700 hover:bg-[color-mix(in_oklch,var(--platform-coral)_12%,var(--platform-paper))] dark:text-red-300"
                     onClick={onRemove}
                     aria-label={`${tCommon('delete')}: ${name}`}
                 >
@@ -380,7 +384,7 @@ function AvailableAchievementItem({
                 disabled={disabled}
                 aria-label={`${t('availableAchievements')}: ${name}, ${rarityText}. ${description}`}
             >
-                <AchievementIcon userAchievement={userAchievement} />
+                <AchievementIcon src={achievement.iconUrl} className="h-12 w-12 shrink-0" />
                 <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
                         <span className="truncate text-sm font-semibold" dir="auto">
@@ -404,31 +408,12 @@ function AvailableAchievementItem({
                 </div>
                 {!disabled ? (
                     <Check
-                        className="h-4 w-4 shrink-0 text-[var(--platform-violet)] opacity-45 transition-opacity group-hover:opacity-100"
+                        className="h-4 w-4 shrink-0 text-[var(--platform-violet)] opacity-75 transition-opacity group-hover:opacity-100"
                         aria-hidden="true"
                     />
                 ) : null}
             </button>
         </li>
-    );
-}
-
-function AchievementIcon({ userAchievement }: { userAchievement: UserAchievement }) {
-    const { achievement } = userAchievement;
-
-    return (
-        <div className="grid h-11 w-11 shrink-0 place-items-center border border-[var(--platform-line)] bg-[var(--platform-paper-strong)]">
-            {achievement.iconUrl ? (
-                <img
-                    src={achievement.iconUrl}
-                    alt=""
-                    className="h-8 w-8 object-contain"
-                    aria-hidden="true"
-                />
-            ) : (
-                <Trophy className="h-5 w-5 text-[var(--platform-violet)]" aria-hidden="true" />
-            )}
-        </div>
     );
 }
 

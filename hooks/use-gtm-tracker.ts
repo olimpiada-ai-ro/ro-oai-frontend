@@ -27,6 +27,8 @@ import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { analytics, AnalyticsEvents, consentManager } from '@/lib/analytics';
 import { sanitizeEventProperties } from '@/lib/analytics/events';
+import { useCompetitionData } from '@/components/competition-data-provider';
+import { isAdminTestPage } from '@/lib/protected-routing';
 
 // ============================================================================
 // Types
@@ -34,7 +36,8 @@ import { sanitizeEventProperties } from '@/lib/analytics/events';
 
 export interface GTMEvent {
     event: string;
-    category?: string;
+    /** The family of the event: `problem`, `competition`, `ui`. */
+    eventCategory?: string;
     action?: string;
     label?: string;
     value?: number;
@@ -119,6 +122,8 @@ export interface UseGTMTrackerReturn {
  */
 export function useGTMTracker(): UseGTMTrackerReturn {
     const pathname = usePathname();
+    const { testAccess } = useCompetitionData();
+    const testing = isAdminTestPage(pathname, testAccess);
     const { data: session, status } = useSession();
 
     const isAuthenticated = status === 'authenticated';
@@ -140,11 +145,14 @@ export function useGTMTracker(): UseGTMTrackerReturn {
      * Check if tracking is allowed based on consent
      */
     const canTrack = useCallback(() => {
-        return consentManager.hasConsent('analytics');
-    }, []);
+        return !testing && consentManager.hasConsent('analytics');
+    }, [testing]);
 
     /**
-     * Push event to dataLayer and analytics tracker
+     * Hands the event to the analytics tracker, which adds where it happened and for
+     * whom, and sends it once to each tool: to Google Analytics as it is, and to Tag
+     * Manager's data layer as `app.<name>`. Nothing is pushed to the data layer from
+     * here: that used to put every event there twice.
      */
     const pushEvent = useCallback(
         (eventData: GTMEvent) => {
@@ -155,20 +163,14 @@ export function useGTMTracker(): UseGTMTrackerReturn {
 
             try {
                 // Sanitize event properties to remove PII
-                const sanitizedEvent = {
+                const { event: name, ...properties } = {
                     ...eventData,
                     ...sanitizeEventProperties(eventData),
                 };
 
-                // Push to dataLayer for GTM
-                if (typeof window !== 'undefined' && window.dataLayer) {
-                    window.dataLayer.push(sanitizedEvent);
-                }
-
-                // Also track via analytics tracker
                 analytics.trackEvent({
-                    name: sanitizedEvent.event,
-                    properties: sanitizedEvent,
+                    name,
+                    properties,
                     timestamp: new Date(),
                 });
             } catch (error) {
@@ -197,7 +199,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (from: string, to: string, label?: string, context?: string) => {
             pushEvent({
                 event: AnalyticsEvents.NAVIGATION_CLICK,
-                category: 'navigation',
+                eventCategory: 'navigation',
                 navigationSource: from,
                 navigationDestination: to,
                 ...(label ? { navigationLabel: label } : {}),
@@ -212,7 +214,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (buttonId: string, context?: string) => {
             pushEvent({
                 event: AnalyticsEvents.BUTTON_CLICK,
-                category: 'ui',
+                eventCategory: 'ui',
                 buttonId,
                 buttonContext: context,
                 ...getBaseProperties(),
@@ -225,7 +227,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (formType: string, success: boolean) => {
             pushEvent({
                 event: AnalyticsEvents.FORM_SUBMIT,
-                category: 'form',
+                eventCategory: 'form',
                 formType,
                 success,
                 ...getBaseProperties(),
@@ -238,7 +240,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (modalType: string, action: 'open' | 'close') => {
             pushEvent({
                 event: AnalyticsEvents.MODAL_INTERACTION,
-                category: 'ui',
+                eventCategory: 'ui',
                 modalType,
                 action,
                 ...getBaseProperties(),
@@ -251,7 +253,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (componentType: string, value: string) => {
             pushEvent({
                 event: AnalyticsEvents.UI_INTERACTION,
-                category: 'ui',
+                eventCategory: 'ui',
                 componentType,
                 selectedValue: value,
                 ...getBaseProperties(),
@@ -264,7 +266,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (sectionId: string) => {
             pushEvent({
                 event: AnalyticsEvents.CONTENT_VIEW,
-                category: 'content',
+                eventCategory: 'content',
                 sectionId,
                 ...getBaseProperties(),
             });
@@ -276,7 +278,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (contentType: string) => {
             pushEvent({
                 event: AnalyticsEvents.CONTENT_COPY,
-                category: 'content',
+                eventCategory: 'content',
                 contentType,
                 ...getBaseProperties(),
             });
@@ -288,7 +290,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (fileType: string, fileName: string) => {
             pushEvent({
                 event: AnalyticsEvents.FILE_DOWNLOAD,
-                category: 'content',
+                eventCategory: 'content',
                 fileType,
                 fileName,
                 ...getBaseProperties(),
@@ -301,8 +303,8 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (query: string, resultCount: number) => {
             pushEvent({
                 event: AnalyticsEvents.SEARCH,
-                category: 'engagement',
-                query,
+                eventCategory: 'engagement',
+                searchTerm: query,
                 resultCount,
                 ...getBaseProperties(),
             });
@@ -314,7 +316,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (filterType: string, value: string) => {
             pushEvent({
                 event: AnalyticsEvents.FILTER_APPLY,
-                category: 'engagement',
+                eventCategory: 'engagement',
                 filterType,
                 filterValue: value,
                 ...getBaseProperties(),
@@ -327,7 +329,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
         (errorType: string, message: string, severity?: string) => {
             pushEvent({
                 event: AnalyticsEvents.ERROR_OCCURRED,
-                category: 'error',
+                eventCategory: 'error',
                 errorType,
                 errorMessage: message,
                 severity: severity || 'medium',
@@ -354,7 +356,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
 
             pushEvent({
                 event: eventMap[action],
-                category: 'competition',
+                eventCategory: 'competition',
                 competitionId,
                 ...additionalProps,
                 ...getBaseProperties(),
@@ -366,12 +368,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
     const trackProblem = useCallback(
         (
             action:
-                | 'view'
-                | 'start'
-                | 'submit'
-                | 'editorial_view'
-                | 'question_ask'
-                | 'comments_view',
+                'view' | 'start' | 'submit' | 'editorial_view' | 'question_ask' | 'comments_view',
             problemId: string,
             additionalProps?: Record<string, any>,
         ) => {
@@ -386,7 +383,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
 
             pushEvent({
                 event: eventMap[action],
-                category: 'problem',
+                eventCategory: 'problem',
                 problemId,
                 ...additionalProps,
                 ...getBaseProperties(),
@@ -411,7 +408,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
 
             pushEvent({
                 event: eventMap[action],
-                category: 'leaderboard',
+                eventCategory: 'leaderboard',
                 leaderboardType,
                 ...additionalProps,
                 ...getBaseProperties(),
@@ -434,7 +431,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
 
             pushEvent({
                 event: eventMap[action],
-                category: 'onboarding',
+                eventCategory: 'onboarding',
                 ...additionalProps,
                 ...getBaseProperties(),
             });
@@ -464,7 +461,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
 
             pushEvent({
                 event: eventMap[action],
-                category: 'profile',
+                eventCategory: 'profile',
                 ...additionalProps,
                 ...getBaseProperties(),
             });
@@ -482,7 +479,7 @@ export function useGTMTracker(): UseGTMTrackerReturn {
 
             pushEvent({
                 event: eventMap[action],
-                category: 'authentication',
+                eventCategory: 'authentication',
                 ...additionalProps,
                 ...getBaseProperties(),
             });

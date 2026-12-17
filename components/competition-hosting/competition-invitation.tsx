@@ -23,6 +23,9 @@ import {
 } from '@/lib/competition-hosting';
 import type { Locale, RequiredFieldsUpdateRequest } from '@/lib/types';
 import { CompetitionRegistrationFields } from '@/components/competition-registration-fields';
+import { OwnDirection } from '@/components/own-direction';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { isolated, textDirection } from '@/lib/text-direction';
 
 function formatExpiry(value: string | null, locale: Locale): string | null {
     if (!value) return null;
@@ -48,6 +51,7 @@ export function CompetitionInvitation({
 }) {
     const t = useTranslations('competitionHosting.invitation');
     const tRequired = useTranslations('requiredFields');
+    const page = getLocaleDirection(locale);
     const router = useRouter();
     const [registration, setRegistration] = useState<RequiredFieldsUpdateRequest>({});
     const requiredFields = invitation.sharedLink ? (invitation.requiredFields ?? []) : [];
@@ -130,7 +134,14 @@ export function CompetitionInvitation({
                             <h1 className="mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.045em] text-[var(--platform-ink)] sm:text-4xl">
                                 {invitation.valid ? t('title') : t('unavailableTitle')}
                             </h1>
-                            <p className="mt-4 text-pretty text-base leading-7 text-[var(--platform-ink-muted)]">
+                            <p
+                                dir={
+                                    invitation.valid && invitation.message
+                                        ? textDirection(invitation.message, page)
+                                        : undefined
+                                }
+                                className="mt-4 text-pretty text-base leading-7 text-[var(--platform-ink-muted)]"
+                            >
                                 {invitation.valid
                                     ? invitation.message || t('description')
                                     : t('unavailableDescription')}
@@ -143,7 +154,13 @@ export function CompetitionInvitation({
                                             <dt className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--platform-ink-muted)]">
                                                 {t('competition')}
                                             </dt>
-                                            <dd className="font-semibold text-[var(--platform-ink)]">
+                                            <dd
+                                                dir={textDirection(
+                                                    invitation.competition.name,
+                                                    page,
+                                                )}
+                                                className="font-semibold text-[var(--platform-ink)]"
+                                            >
                                                 {invitation.competition.name}
                                             </dd>
                                         </div>
@@ -157,7 +174,10 @@ export function CompetitionInvitation({
                                                 />
                                                 {t('organizer')}
                                             </dt>
-                                            <dd className="text-sm text-[var(--platform-ink)]">
+                                            <dd
+                                                dir={textDirection(invitation.organizerName, page)}
+                                                className="text-sm text-[var(--platform-ink)]"
+                                            >
                                                 {invitation.organizerName}
                                             </dd>
                                         </div>
@@ -168,7 +188,10 @@ export function CompetitionInvitation({
                                                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                                                 {t('recipient')}
                                             </dt>
-                                            <dd className="font-mono text-sm text-[var(--platform-ink)]">
+                                            <dd
+                                                dir="auto"
+                                                className="font-mono text-sm text-[var(--platform-ink)]"
+                                            >
                                                 {invitation.maskedEmail}
                                             </dd>
                                         </div>
@@ -202,7 +225,10 @@ export function CompetitionInvitation({
                                 <fieldset disabled={busy} className="mt-7 space-y-4">
                                     <legend className="mb-4 text-sm">
                                         {tRequired('dialog.description', {
-                                            competitionName: invitation.competition?.name ?? '',
+                                            competitionName: isolated(
+                                                invitation.competition?.name ?? '',
+                                                page,
+                                            ),
                                         })}
                                     </legend>
                                     <CompetitionRegistrationFields
@@ -250,7 +276,7 @@ export function CompetitionInvitation({
                                         className="mt-0.5 h-4 w-4 shrink-0"
                                         aria-hidden="true"
                                     />
-                                    {error}
+                                    <OwnDirection>{error}</OwnDirection>
                                 </p>
                             ) : null}
 
@@ -280,7 +306,7 @@ export function CompetitionInvitation({
                                         ) : (
                                             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                                         )}
-                                        {busy ? t('accepting') : t('accept')}
+                                        <span>{busy ? t('accepting') : t('accept')}</span>
                                     </button>
                                 ) : (
                                     <Link

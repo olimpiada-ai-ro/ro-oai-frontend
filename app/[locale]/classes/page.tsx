@@ -107,7 +107,7 @@ async function ClassesPage({ params }: { params: Promise<{ locale: string }> }) 
                         <ul className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                             {mine.teaching.map((summary) => (
                                 <li key={summary.id}>
-                                    <ClassCard summary={summary} />
+                                    <ClassCard summary={summary} locale={locale} />
                                 </li>
                             ))}
                         </ul>
@@ -143,7 +143,7 @@ async function ClassesPage({ params }: { params: Promise<{ locale: string }> }) 
                     <ul className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                         {mine.learning.map((summary) => (
                             <li key={summary.id}>
-                                <ClassCard summary={summary} />
+                                <ClassCard summary={summary} locale={locale} />
                             </li>
                         ))}
                     </ul>

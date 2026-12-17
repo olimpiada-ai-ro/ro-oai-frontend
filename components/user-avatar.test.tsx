@@ -12,6 +12,7 @@ describe('UserAvatar', () => {
         );
 
         expect(screen.getByText('MT')).toBeInTheDocument();
+        expect(screen.getByText('MT')).toHaveAttribute('translate', 'no');
         expect(container.querySelector('img')).toBeNull();
 
         rerender(<UserAvatar firstName="Mark" lastName="Twain" avatar="/placeholder.svg" />);

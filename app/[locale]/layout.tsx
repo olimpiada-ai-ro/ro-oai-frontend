@@ -2,11 +2,15 @@ import type React from 'react';
 import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
+import { DirectionProvider } from '@radix-ui/react-direction';
 import '../globals.css';
 import 'katex/dist/katex.min.css';
+import { cookies } from 'next/headers';
 import { Header } from '@/components/header';
+import { LiveCompetitionNotice } from '@/components/live/live-competition-notice';
 import { SiteSwitcher } from '@/components/site-switcher';
 import { Footer } from '@/components/footer';
+import { GeorgianKazakhFormats } from '@/components/georgian-kazakh-formats';
 import SessionProvider from '@/components/session-provider';
 import ProtectedLayout from '@/app/(protected)/layout';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -37,6 +41,11 @@ import { getServerAppearancePreferences } from '@/lib/appearance-server';
 import { notFound } from 'next/navigation';
 import { OG_IMAGE_DIMENSIONS, SITE_CONFIG } from '@/lib/seo/config';
 import { parseFirstProblemId } from '@/lib/practice-paths';
+import {
+    LIVE_NOTICE_DISMISSED_COOKIE,
+    parseDismissedCompetitionIds,
+} from '@/lib/live-competitions';
+import { getLiveNoticeLabels } from '@/lib/live-notice-labels';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -131,17 +140,23 @@ export default async function LocaleLayout({ children, params }: Props) {
 
     const validLocale = locale as Locale;
     const sessionPromise = getSession();
-    const [messages, session, initialAppearance] = await Promise.all([
+    const [messages, session, initialAppearance, cookieStore] = await Promise.all([
         getMessages(validLocale),
         sessionPromise,
         sessionPromise.then(getServerAppearancePreferences),
+        cookies(),
     ]);
+    // A reader who closed the notice about running competitions does not get it drawn
+    // and then removed again on every page.
+    const dismissedLiveNoticeIds = parseDismissedCompetitionIds(
+        cookieStore.get(LIVE_NOTICE_DISMISSED_COOKIE)?.value,
+    );
     const direction = getServerLocaleDirection(validLocale);
 
     // Generate global structured data (Organization schema)
     const organizationSchema = generateOrganizationSchema(validLocale);
 
-    return (
+    const page = (
         <html
             lang={validLocale}
             dir={direction}
@@ -161,65 +176,83 @@ export default async function LocaleLayout({ children, params }: Props) {
                 />
             </head>
             <body className={inter.className}>
-                <AppearanceProvider
-                    initialPreferences={initialAppearance}
-                    authenticated={Boolean(session)}
-                >
-                    <MotionProvider>
-                        <TooltipProvider>
-                            <Suspense fallback={null}>
-                                {/* Pages add their own namespaces with withMessages() (Q-11). */}
-                                <LocaleProvider
-                                    messages={pickMessages(messages, SHARED_NAMESPACES)}
-                                    locale={validLocale}
-                                >
-                                    <SessionProvider session={session}>
-                                        <CurrentUserProvider>
-                                            <ProtectedLayout>
-                                                <SubmissionNotificationProvider>
-                                                    <CommentNotificationProvider>
-                                                        <AchievementNotificationProvider>
-                                                            <NotificationsProvider>
-                                                                <DisqualificationNotificationProvider>
-                                                                    <LevelNotificationProvider>
-                                                                        <LevelUpIntegration />
-                                                                        <SkipToContent />
-                                                                        <KeyboardShortcuts />
-                                                                        <TranslationDevTools />
-                                                                        <div className="flex flex-col min-h-screen">
-                                                                            <SiteSwitcher />
-                                                                            <Header />
-                                                                            <main
-                                                                                id="main-content"
-                                                                                className="flex-1 container mx-auto px-4 sm:px-6 py-4 sm:py-8"
-                                                                                tabIndex={-1}
-                                                                            >
-                                                                                {children}
-                                                                            </main>
-                                                                            <Footer />
-                                                                        </div>
-                                                                        <OnboardingProvider
-                                                                            firstProblemId={parseFirstProblemId(
-                                                                                process.env
-                                                                                    .FIRST_PROBLEM_ID,
-                                                                            )}
-                                                                        />
-                                                                        <DeferredChrome />
-                                                                    </LevelNotificationProvider>
-                                                                </DisqualificationNotificationProvider>
-                                                            </NotificationsProvider>
-                                                        </AchievementNotificationProvider>
-                                                    </CommentNotificationProvider>
-                                                </SubmissionNotificationProvider>
-                                            </ProtectedLayout>
-                                        </CurrentUserProvider>
-                                    </SessionProvider>
-                                </LocaleProvider>
-                            </Suspense>
-                        </TooltipProvider>
-                    </MotionProvider>
-                </AppearanceProvider>
+                {/* Radix components do not read <html dir>: they follow this, or run ltr. */}
+                <DirectionProvider dir={direction}>
+                    <AppearanceProvider
+                        initialPreferences={initialAppearance}
+                        authenticated={Boolean(session)}
+                    >
+                        <MotionProvider>
+                            <TooltipProvider>
+                                <Suspense fallback={null}>
+                                    {/* Pages add their own namespaces with withMessages() (Q-11). */}
+                                    <LocaleProvider
+                                        messages={pickMessages(messages, SHARED_NAMESPACES)}
+                                        locale={validLocale}
+                                    >
+                                        <SessionProvider session={session}>
+                                            <CurrentUserProvider>
+                                                <ProtectedLayout>
+                                                    <SubmissionNotificationProvider>
+                                                        <CommentNotificationProvider>
+                                                            <AchievementNotificationProvider>
+                                                                <NotificationsProvider>
+                                                                    <DisqualificationNotificationProvider>
+                                                                        <LevelNotificationProvider>
+                                                                            <LevelUpIntegration />
+                                                                            <SkipToContent />
+                                                                            <KeyboardShortcuts />
+                                                                            <TranslationDevTools />
+                                                                            <div className="flex flex-col min-h-screen">
+                                                                                <SiteSwitcher />
+                                                                                <Header />
+                                                                                <LiveCompetitionNotice
+                                                                                    labels={getLiveNoticeLabels(
+                                                                                        messages,
+                                                                                    )}
+                                                                                    initialDismissedIds={
+                                                                                        dismissedLiveNoticeIds
+                                                                                    }
+                                                                                />
+                                                                                <main
+                                                                                    id="main-content"
+                                                                                    className="flex-1 container mx-auto px-4 sm:px-6 py-4 sm:py-8"
+                                                                                    tabIndex={-1}
+                                                                                >
+                                                                                    {children}
+                                                                                </main>
+                                                                                <Footer />
+                                                                            </div>
+                                                                            <OnboardingProvider
+                                                                                firstProblemId={parseFirstProblemId(
+                                                                                    process.env
+                                                                                        .FIRST_PROBLEM_ID,
+                                                                                )}
+                                                                            />
+                                                                            <DeferredChrome />
+                                                                        </LevelNotificationProvider>
+                                                                    </DisqualificationNotificationProvider>
+                                                                </NotificationsProvider>
+                                                            </AchievementNotificationProvider>
+                                                        </CommentNotificationProvider>
+                                                    </SubmissionNotificationProvider>
+                                                </ProtectedLayout>
+                                            </CurrentUserProvider>
+                                        </SessionProvider>
+                                    </LocaleProvider>
+                                </Suspense>
+                            </TooltipProvider>
+                        </MotionProvider>
+                    </AppearanceProvider>
+                </DirectionProvider>
             </body>
         </html>
+    );
+
+    // Chrome cannot write these two languages' dates and numbers; the other 28 need nothing.
+    return validLocale === 'ka' || validLocale === 'kk' ? (
+        <GeorgianKazakhFormats>{page}</GeorgianKazakhFormats>
+    ) : (
+        page
     );
 }

@@ -21,7 +21,7 @@ export function ApprovedProblemProposalNotice({
             <span className="relative mt-0.5 shrink-0 text-[var(--platform-violet-strong)] dark:text-[var(--platform-violet)]">
                 <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                 <Clock3
-                    className="absolute -bottom-1 -right-1 h-3 w-3 bg-[var(--platform-paper)]"
+                    className="absolute -bottom-1 -end-1 h-3 w-3 bg-[var(--platform-paper)]"
                     aria-hidden="true"
                 />
             </span>

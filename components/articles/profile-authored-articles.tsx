@@ -2,18 +2,17 @@
 
 import {
     ArrowRight,
-    BookOpenCheck,
     BookOpenText,
     CalendarDays,
     Check,
     FilePenLine,
-    Lightbulb,
     PenLine,
     Sparkles,
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useId, useMemo } from 'react';
 
+import { AchievementIcon } from '@/components/achievements/achievement-icon';
 import { Link } from '@/i18n/routing';
 import type { ArticleSummary } from '@/lib/articles';
 import {
@@ -266,7 +265,6 @@ function WritingJourneyTrack({
     const pathLabelId = useId();
     const milestoneNameId = useId();
     const milestone = journey.displayMilestone!;
-    const Icon = journey.id === 'articles' ? BookOpenCheck : Lightbulb;
     const pathLabel =
         journey.id === 'articles'
             ? t('profile.journey.articlePath')
@@ -280,9 +278,10 @@ function WritingJourneyTrack({
     return (
         <div>
             <div className="flex items-start gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-violet)]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
+                <AchievementIcon
+                    src={milestone.achievement.iconUrl}
+                    className="h-12 w-12 shrink-0"
+                />
                 <div className="min-w-0 flex-1">
                     <p
                         id={pathLabelId}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useTranslations } from 'next-intl';
 import {
     AlertDialog,
@@ -14,6 +15,7 @@ import {
 import { AlertTriangle, Globe, ShieldAlert, Clock } from 'lucide-react';
 import { platformSans } from '@/lib/platform-fonts';
 import { cn } from '@/lib/utils';
+import { isolated } from '@/lib/text-direction';
 
 interface JoinConfirmationDialogProps {
     open: boolean;
@@ -38,6 +40,7 @@ export function JoinConfirmationDialog({
     competitionName,
 }: JoinConfirmationDialogProps) {
     const t = useTranslations('joinConfirmation');
+    const page = useDirection();
 
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
@@ -57,7 +60,9 @@ export function JoinConfirmationDialog({
                                 {t('title')}
                             </AlertDialogTitle>
                             <AlertDialogDescription className="mt-1 text-sm leading-6 text-[oklch(0.46_0.044_282)] dark:text-[oklch(0.73_0.034_290)]">
-                                {t('description', { competitionName })}
+                                {t('description', {
+                                    competitionName: isolated(competitionName, page),
+                                })}
                             </AlertDialogDescription>
                         </div>
                     </div>

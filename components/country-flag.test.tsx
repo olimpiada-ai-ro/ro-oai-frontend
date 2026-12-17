@@ -7,11 +7,18 @@
  * - Flag emoji generation logic
  * - Different size variants (sm, md, lg)
  * - Country name display (with/without)
- * - Accessibility attributes (ARIA labels)
+ * - The country it names, in the language of the page
  * - Graceful handling of edge cases
  */
 
+import '@testing-library/jest-dom/vitest';
+
+import { render, screen } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
 import { describe, it, expect } from 'vitest';
+
+import { CountryFlag, type CountryFlagProps } from '@/components/country-flag';
+import { SUPPORTED_LOCALES } from '@/lib/types';
 
 // Helper function to generate flag emoji from country code
 // This mirrors the logic in the CountryFlag component
@@ -25,6 +32,14 @@ function generateFlagEmoji(countryCode: string): string {
     const flagEmoji = String.fromCodePoint(...codePoints);
 
     return flagEmoji;
+}
+
+function renderFlag(locale: string, props: CountryFlagProps) {
+    return render(
+        <NextIntlClientProvider locale={locale} messages={{}}>
+            <CountryFlag {...props} />
+        </NextIntlClientProvider>,
+    );
 }
 
 describe('CountryFlag Component', () => {
@@ -125,16 +140,46 @@ describe('CountryFlag Component', () => {
     });
 
     describe('Accessibility', () => {
-        it('should generate proper ARIA label format with country name', () => {
-            const countryName = 'Romania';
-            const ariaLabel = `${countryName} flag`;
-            expect(ariaLabel).toBe('Romania flag');
+        it.each([
+            ['ro', 'România'],
+            ['en', 'Romania'],
+            ['de', 'Rumänien'],
+            ['ka', 'რუმინეთი'],
+            ['ar', 'رومانيا'],
+        ])('names the country in the language of the page: %s', (locale, name) => {
+            // What the API sends, whatever the language of the page.
+            renderFlag(locale, { countryCode: 'RO', countryName: 'Romania' });
+            expect(screen.getByRole('img', { name })).toHaveTextContent(/^🇷🇴$/);
         });
 
-        it('should generate proper ARIA label format without country name', () => {
-            const countryCode = 'RO';
-            const ariaLabel = `${countryCode} flag`;
-            expect(ariaLabel).toBe('RO flag');
+        it('says the country alone, with no English word, in every language', () => {
+            for (const locale of SUPPORTED_LOCALES) {
+                const { unmount } = renderFlag(locale, { countryCode: 'ro' });
+                const name = new Intl.DisplayNames([locale], { type: 'region' }).of('RO');
+                expect(screen.getByRole('img').getAttribute('aria-label')).toBe(name);
+                unmount();
+            }
+        });
+
+        it('falls back on the name of the API, then on the code', () => {
+            const { unmount } = renderFlag('de', { countryCode: 'XQ', countryName: 'Atlantis' });
+            expect(screen.getByRole('img', { name: 'Atlantis' })).toBeInTheDocument();
+            unmount();
+            renderFlag('de', { countryCode: 'XQ' });
+            expect(screen.getByRole('img', { name: 'XQ' })).toBeInTheDocument();
+        });
+
+        it('shows the name it says, when asked to show one', () => {
+            renderFlag('ro', { countryCode: 'MD', countryName: 'Moldova', showName: true });
+            const flag = screen.getByRole('img', { name: 'Republica Moldova' });
+            expect(flag).toHaveTextContent('🇲🇩Republica Moldova');
+        });
+
+        it('is silent beside a text that names the country', () => {
+            const { container } = renderFlag('ro', { countryCode: 'MD', decorative: true });
+            expect(screen.queryByRole('img')).not.toBeInTheDocument();
+            expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+            expect(container.firstElementChild).not.toHaveAttribute('aria-label');
         });
 
         it('should support custom className', () => {

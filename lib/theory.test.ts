@@ -149,4 +149,18 @@ describe('formulas next to punctuation (T-17)', () => {
         expect(keepPunctuationWithFormulas(long)).toBe(long);
         expect(keepPunctuationWithFormulas('costă $5, apoi $10')).toBe('costă $5, apoi $10');
     });
+
+    it('leaves formulas in tags and comments as they are', () => {
+        // In an attribute, the span's quotes used to end the value, and the image became an element.
+        const note = 'data-note="<img src=x onerror=alert(1)>"';
+        const html = `<p title="($x$)," ${note}>Vezi ($y$), apoi</p><!-- ($z$), -->`;
+
+        const result = keepPunctuationWithFormulas(html);
+
+        expect(result).toBe(
+            `<p title="($x$)," ${note}>Vezi ${glued('($y$),')} apoi</p><!-- ($z$), -->`,
+        );
+        document.body.innerHTML = result;
+        expect(document.querySelector('img')).toBeNull();
+    });
 });

@@ -26,6 +26,14 @@ export interface PageViewEvent {
     title: string;
     referrer?: string;
     locale?: string;
+    /** The kind of page, `/problems/[id]` (see `EventContext.pageTemplate`). */
+    pageTemplate?: string;
+    /** The section of the site: `problems`, `competitions`, `home`. */
+    contentGroup?: string;
+    /** Whether somebody is signed in. */
+    isAuthenticated?: boolean;
+    /** The account id of the signed-in user. */
+    userId?: string;
 }
 
 /**
@@ -77,6 +85,11 @@ export interface AnalyticsProvider {
     trackEvent(event: AnalyticsEvent): void;
     setUserProperties(properties: UserProperties): void;
     setConsent(consent: ConsentSettings): void;
+    /**
+     * Forgets the user: after signing out, nothing that follows may be filed under the
+     * account that was signed in.
+     */
+    clearUser?(): void;
 }
 
 /**

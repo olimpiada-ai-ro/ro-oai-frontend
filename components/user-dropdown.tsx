@@ -42,6 +42,11 @@ import {
     headerMenuSurfaceClassName,
 } from '@/components/header-styles';
 import { UserAvatar } from '@/components/user-avatar';
+import { useAccountIdentityPresentation } from '@/components/competition-data-provider';
+import {
+    identityColorClass,
+    UserIdentityPresentation,
+} from '@/components/user-identity-presentation';
 
 type UserDropdownProps = {
     className?: string;
@@ -54,6 +59,7 @@ const createAccountButtonClassName =
 
 export function UserDropdown({ className }: UserDropdownProps) {
     const { user, status, sessionId, profileStatus, refetch } = useCurrentUser();
+    const presentation = useAccountIdentityPresentation(sessionId);
     const { unreadCount } = useCommentNotificationContext();
     const t = useTranslations();
     const locale = useLocale();
@@ -90,6 +96,8 @@ export function UserDropdown({ className }: UserDropdownProps) {
                     type="button"
                     className={cn(createAccountButtonClassName, headerActiveControlClassName)}
                     onClick={() => signInWithKeycloak({ locale, register: true })}
+                    data-track="auth_create_account"
+                    data-track-section="header"
                 >
                     <UserPlus className="h-4 w-4" aria-hidden="true" />
                     <span>{t('navigation.createAccount')}</span>
@@ -99,6 +107,8 @@ export function UserDropdown({ className }: UserDropdownProps) {
                     className={cn(headerControlClassName, className)}
                     onClick={() => signInWithKeycloak({ locale })}
                     aria-label={t('navigation.login')}
+                    data-track="auth_login"
+                    data-track-section="header"
                 >
                     <UserIcon className="h-4 w-4" />
                     <span className="sr-only">{t('navigation.login')}</span>
@@ -184,6 +194,7 @@ export function UserDropdown({ className }: UserDropdownProps) {
                     type="button"
                     className={cn(headerControlClassName, className, 'relative bg-transparent')}
                     aria-label={t('header.userMenu')}
+                    title={presentation?.title.name}
                 >
                     <UserAvatar
                         avatar={user.avatar}
@@ -193,7 +204,12 @@ export function UserDropdown({ className }: UserDropdownProps) {
                         lastName={user.lastName}
                         email={user.email}
                         loading="eager"
-                        className="h-6 w-6 rounded-sm"
+                        className={cn(
+                            'h-6 w-6 rounded-sm',
+                            presentation && identityColorClass(presentation.usernameStyle.color),
+                            presentation &&
+                                'outline-2 outline-offset-2 outline-[var(--user-identity-color)]',
+                        )}
                         imageClassName="rounded-sm"
                         fallbackClassName="rounded-sm text-xs"
                     />
@@ -206,9 +222,13 @@ export function UserDropdown({ className }: UserDropdownProps) {
                 className={cn('w-64 p-2 font-sans', headerMenuSurfaceClassName)}
             >
                 <DropdownMenuLabel className="px-3 py-2 font-normal">
-                    <div className="flex flex-col space-y-1">
-                        <p className="text-sm font-medium leading-none">{name}</p>
-                    </div>
+                    <UserIdentityPresentation
+                        username={name}
+                        identityPresentation={presentation}
+                        surface="COMMUNITY"
+                        compact
+                        usernameClassName="text-sm font-medium leading-5 break-words"
+                    />
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator className="mx-0 bg-[oklch(0.79_0.04_289)] dark:bg-[oklch(0.34_0.055_287)]" />
                 {/* Profile completion indicator */}

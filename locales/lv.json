@@ -505,11 +505,146 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "rediģējams Markdown teksts"
+        },
+        "toolbar": {
+            "undo": "Atsaukt ({shortcut})",
+            "redo": "Atkārtot ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Bloka veids",
+                "selectBlockTypeTooltip": "Izvēlēties bloka veidu"
+            },
+            "blockTypes": {
+                "paragraph": "Rindkopa",
+                "quote": "Citāts",
+                "heading": "Virsraksts {level}"
+            },
+            "bold": "Treknraksts",
+            "removeBold": "Noņemt treknrakstu",
+            "italic": "Slīpraksts",
+            "removeItalic": "Noņemt slīprakstu",
+            "underline": "Pasvītrojums",
+            "removeUnderline": "Noņemt pasvītrojumu",
+            "strikethrough": "Pārsvītrojums",
+            "removeStrikethrough": "Noņemt pārsvītrojumu",
+            "inlineCode": "Kods tekstā",
+            "removeInlineCode": "Noņemt koda formatējumu",
+            "toggleGroup": "Pogu grupa",
+            "bulletedList": "Saraksts ar aizzīmēm",
+            "numberedList": "Numurēts saraksts",
+            "checkList": "Kontrolsaraksts",
+            "richText": "Vizuālais redaktors",
+            "source": "Markdown",
+            "image": "Ievietot attēlu",
+            "link": "Ievietot saiti",
+            "table": "Ievietot tabulu",
+            "codeBlock": "Ievietot koda bloku",
+            "thematicBreak": "Ievietot atdalītājlīniju"
+        },
+        "codeBlock": {
+            "language": "Koda bloka valoda",
+            "selectLanguage": "Izvēlēties koda bloka valodu",
+            "inlineLanguage": "Valoda"
+        },
+        "codeblock": {
+            "delete": "Dzēst koda bloku",
+            "continueAfter": "Turpināt pēc koda bloka",
+            "continueAfterHint": "Izveido rindkopu pēc koda bloka. Varat arī nospiest Ctrl vai Command + Enter."
+        },
+        "createLink": {
+            "url": "Tīmekļa adrese (URL)",
+            "urlPlaceholder": "Izvēlieties vai ielīmējiet tīmekļa adresi",
+            "text": "Saites teksts",
+            "textTooltip": "Teksts, kas redzams adreses vietā",
+            "title": "Saites nosaukums",
+            "titleTooltip": "Nosaukums, kas parādās, kad kursors ir uz saites",
+            "saveTooltip": "Saglabāt saiti",
+            "cancelTooltip": "Atcelt izmaiņas"
+        },
+        "linkPreview": {
+            "open": "Atvērt {url} jaunā cilnē",
+            "edit": "Rediģēt saiti",
+            "copyToClipboard": "Kopēt saiti",
+            "copied": "Nokopēts!",
+            "remove": "Noņemt saiti"
+        },
+        "imageEditor": {
+            "deleteImage": "Noņemt attēlu",
+            "editImage": "Rediģēt attēlu"
+        },
+        "uploadImage": {
+            "dialogTitle": "Augšupielādēt attēlu",
+            "description": "Izvēlieties PNG vai JPEG failu līdz 1 MB.",
+            "uploadInstructions": "Augšupielādējiet PNG vai JPEG attēlu no savas ierīces",
+            "alt": "Alternatīvais teksts",
+            "title": "Nosaukums (neobligāts)",
+            "fileRequired": "Pirms turpināt, izvēlieties attēlu.",
+            "uploadError": "Attēlu neizdevās augšupielādēt.",
+            "uploading": "Augšupielādē...",
+            "add": "Pievienot attēlu"
+        },
+        "table": {
+            "deleteTable": "Dzēst tabulu",
+            "columnMenu": "Kolonnas izvēlne",
+            "textAlignment": "Teksta līdzinājums",
+            "alignLeft": "Līdzināt pa kreisi",
+            "alignCenter": "Centrēt",
+            "alignRight": "Līdzināt pa labi",
+            "insertColumnLeft": "Ievietot kolonnu pa kreisi",
+            "insertColumnRight": "Ievietot kolonnu pa labi",
+            "deleteColumn": "Dzēst šo kolonnu",
+            "rowMenu": "Rindas izvēlne",
+            "insertRowAbove": "Ievietot rindu augstāk",
+            "insertRowBelow": "Ievietot rindu zemāk",
+            "deleteRow": "Dzēst šo rindu",
+            "addColumn": "Pievienot kolonnu",
+            "addRow": "Pievienot rindu"
+        },
+        "dialogControls": {
+            "save": "Saglabāt",
+            "cancel": "Atcelt"
+        },
+        "code": {
+            "area": "Kods",
+            "find": "Meklēt",
+            "replaceWith": "Aizstāt ar",
+            "next": "nākamais",
+            "previous": "iepriekšējais",
+            "all": "visi",
+            "matchCase": "atšķirt lielos un mazos burtus",
+            "regexp": "regex",
+            "byWord": "veseli vārdi",
+            "replace": "aizstāt",
+            "replaceAll": "aizstāt visus",
+            "close": "aizvērt",
+            "currentMatch": "pašreizējais rezultāts",
+            "onLine": "rindā",
+            "replacedMatch": "aizstāts rezultāts rindā {line}",
+            "replacedMatches": "aizstātie rezultāti: {count}",
+            "goToLine": "Pāriet uz rindu",
+            "go": "Labi",
+            "foldLine": "Sakļaut rindu",
+            "unfoldLine": "Izvērst rindu",
+            "foldedCode": "sakļauts kods",
+            "unfold": "izvērst",
+            "foldedLines": "Sakļautās rindas no",
+            "unfoldedLines": "Izvērstās rindas no",
+            "to": "līdz",
+            "selectionDeleted": "Atlasītais teksts ir izdzēsts",
+            "completions": "Ieteikumi",
+            "controlCharacter": "Vadības rakstzīme",
+            "diagnostics": "Problēmas",
+            "noDiagnostics": "Problēmu nav"
+        }
+    },
     "header": {
         "openMenu": "Atvērt izvēlni",
         "closeMenu": "Aizvērt izvēlni",
         "changeLanguage": "Mainīt valodu",
-        "userMenu": "Lietotāja izvēlne"
+        "userMenu": "Lietotāja izvēlne",
+        "liveCompetitions": "Notiek: {count}"
     },
     "learningMaterials": {
         "badge": "Jauns",
@@ -540,7 +675,7 @@
         "subtitle": "Izpētiet un risiniet mašīnmācīšanās izaicinājumus. Testējiet savus modeļus un kāpiet līderu sarakstā.",
         "ctaExplore": "Izpētīt uzdevumus",
         "oniaTitle": "Gatavojieties ONIA {season}",
-        "oniaSubtitle": "Īsti mašīnmācīšanās uzdevumi ar automātisku vērtēšanu un skaidrojumiem rumāņu valodā. Bez maksas – no pirmā modeļa līdz nacionālajai izlasei.",
+        "oniaSubtitle": "Īsti mašīnmācīšanās uzdevumi ar automātisku vērtēšanu un skaidrojumiem rumāņu valodā. Bez maksas skolēniem, studentiem un profesionāļiem – no pirmā modeļa līdz nacionālajai izlasei.",
         "ctaPractice": "Sākt trenēties",
         "entryPathsLabel": "Izvēlieties savu ceļu",
         "oniaStages": {
@@ -794,7 +929,7 @@
     },
     "leaderboard": {
         "title": "Globālais līderu saraksts",
-        "subtitle": "Labākie dalībnieki no visiem mašīnmācīšanās izaicinājumiem",
+        "subtitle": "Divi līderu saraksti: reitings, no sacensībām, un punkti, no uzdevumiem.",
         "fullLeaderboard": "Pilns līderu saraksts",
         "fullLeaderboardDesc": "Visi dalībnieki sakārtoti pēc kopējā rezultāta",
         "rank": "Vieta",
@@ -855,8 +990,8 @@
         },
         "seasonSection": {
             "title": "Sezonas {season} līderu saraksts",
-            "institutionDescription": "Šīs skolas skolēni pēc punktiem, kas iegūti kopš 1. septembra.",
-            "countyDescription": "Šī novada skolēni pēc punktiem, kas iegūti kopš 1. septembra.",
+            "institutionDescription": "Šīs iestādes dalībnieki pēc punktiem, ko tie ieguvuši kopš 1. septembra.",
+            "countyDescription": "Šī novada dalībnieki pēc punktiem, ko tie ieguvuši kopš 1. septembra.",
             "empty": "Šajā sezonā šeit vēl nevienam nav punktu.",
             "error": "Neizdevās ielādēt sezonas līderu sarakstu."
         }
@@ -938,6 +1073,8 @@
         "privacySettingsDesc": "Kontrolējiet savu privātumu un datu kopīgošanas preferences.",
         "publicProfile": "Publisks profils",
         "publicProfileDesc": "Padarīt jūsu profilu redzamu citiem lietotājiem",
+        "searchEngineIndexing": "Rādīt meklētājprogrammās",
+        "searchEngineIndexingDesc": "Atļaujiet Google un citām meklētājprogrammām rādīt jūsu publisko profilu. Pēc izslēgšanas var paiet dažas nedēļas, līdz tas pazūd no rezultātiem.",
         "showInLeaderboard": "Rādīt līderu sarakstā",
         "showInLeaderboardDesc": "Parādīt jūsu reitingu publiskajos līderu sarakstos",
         "shareSubmissionHistory": "Kopīgot iesūtīšanu vēsturi",
@@ -973,6 +1110,24 @@
             "saved": "Saglabāts.",
             "saveError": "Neizdevās saglabāt. Mēģiniet vēlreiz."
         },
+        "discord": {
+            "generate": "Šeit, MLCompete, izveido kodu un nokopē to. Tas ir derīgs piecas minūtes.",
+            "expiresAt": "Nokopē tālāk redzamo kodu. Tas ir derīgs līdz {time}.",
+            "instructions": "Kanālā #mlcompete ieraksti <command>/link</command> un izvēlies ONIA komandu. Ielīmē kodu laukā <field>code</field> un nospied Enter. Nesūti kodu tērzēšanā.",
+            "description": "<command>/progress</command> publicē tavus rezultātus kanālā. Izvēlies <command>private:True</command>, lai tos redzētu tikai tu. Vēlāk tos var publicēt ar pogu <share>Share</share>.",
+            "commands": "Atbildes uz <command>/challenge</command> un <command>/help</command> ir publiskas. Lai atsaistītu kontus, izmanto <command>/unlink</command>.",
+            "retention": "MLCompete saglabā tavu Discord ID, kamēr konti ir saistīti.",
+            "join": "Pievienoties ONIA serverim",
+            "guide": "MLCompete un Academia AI ceļvedis",
+            "create": "Ģenerēt kodu",
+            "check": "Pārbaudīt statusu",
+            "linked": "Savienots",
+            "unlinked": "Nav savienots",
+            "unlink": "Atvienot",
+            "expired": "Koda derīguma termiņš ir beidzies. Pārbaudi statusu vai ģenerē jaunu kodu.",
+            "copyFailed": "Atlasi kodu un nokopē to manuāli.",
+            "error": "Neizdevās atjaunināt Discord savienojumu. Mēģini vēlreiz."
+        },
         "emailVisibility": {
             "title": "E-pasts jūsu profilā",
             "description": "Pēc noklusējuma jūsu e-pasts citiem lietotājiem ir paslēpts. Ieslēdziet šo tikai tad, ja vēlaties, lai cilvēki, kas atver jūsu profilu, redzētu kontaktadresi.",
@@ -995,7 +1150,7 @@
             "enabledSince": "Ieslēgts kopš {date}",
             "resend": "Nosūtīt saiti vēlreiz",
             "resent": "Mēs nosūtījām jaunu apstiprinājuma saiti.",
-            "tooSoon": "Pirms nākamā e-pasta nosūtīšanas pagaidiet minūti.",
+            "tooSoon": "Varat nosūtīt vienu e-pastu minūtē un ne vairāk kā 10 e-pastus 24 stundu laikā. Mēģiniet vēlreiz vēlāk.",
             "saveError": "Neizdevās saglabāt e-pasta redzamību. Mēģiniet vēlreiz."
         },
         "consentGeneralAnouncements": "Vispārīgi paziņojumi",
@@ -1592,13 +1747,17 @@
             "title": "Jaunākās sacensības",
             "subtitle": "Izpētiet jaunākās mašīnmācīšanās sacensības",
             "viewAll": "Skatīt visas sacensības"
+        },
+        "live": {
+            "title": "Notiek tagad",
+            "subtitle": "Tās ir atvērtas tieši tagad. Pievienojieties, iesniedziet savus risinājumus un kāpiet līderu sarakstā, kamēr vēl ir laiks."
         }
     },
     "competitionMode": {
-        "title": "Jūs piedalāties kārtā sacensību režīmā",
+        "title": "Platforma darbojas sacensību režīmā",
         "badge": "Notiek",
-        "description": "Līdz kārtas beigām treniņš jums ir slēgts, jo jūs piedalāties kārtā, kas notiek sacensību režīmā. Kad kārta beigsies, viss atkal būs pieejams.",
-        "closedLabel": "Līdz tam jums nav pieejams",
+        "description": "Sacensību režīms ir ieslēgts. Vingrināšanās ir slēgta visiem neatkarīgi no pieteikšanās, līdz režīms tiek izslēgts.",
+        "closedLabel": "Līdz tam nav pieejams",
         "closed": {
             "problems": "Uzdevumi",
             "path": "ONIA ceļš",
@@ -1606,13 +1765,7 @@
             "editorials": "Uzdevumu risinājumi",
             "articles": "Raksti"
         },
-        "open": "Jūsu kārta un sacensību lapa paliek atvērtas.",
-        "visitor": {
-            "title": "Platforma darbojas sacensību režīmā",
-            "description": "Notiek kārta sacensību režīmā, un treniņš ir slēgts līdz tās beigām. Kad kārta beigsies, viss atkal būs pieejams.",
-            "closedLabel": "Līdz tam nav pieejams",
-            "open": "Sacensību lapa paliek atvērta."
-        }
+        "open": "Sacensību lapa paliek atvērta."
     },
     "competitionSeries": {
         "eyebrow": "Sacensību sērija",
@@ -2077,7 +2230,9 @@
             "RARE": "Rets",
             "EPIC": "Episkais",
             "LEGENDARY": "Leģendārs"
-        }
+        },
+        "levelNote": "Katrs sasniegums dod XP, un XP paaugstina jūsu līmeni. Reitings ir atsevišķs: tas rodas tikai no reitinga kārtām.",
+        "levelNoteLink": "Kāda ir atšķirība?"
     },
     "level": {
         "level": "Līmenis",
@@ -2089,11 +2244,11 @@
         "viewAchievements": "Skatīt sasniegumus",
         "maxLevel": "Maksimālais līmenis",
         "maxLevelAchieved": "Maksimālais līmenis sasniegts!",
-        "tierNovice": "Iesācējs",
-        "tierApprentice": "Māceklis",
-        "tierExpert": "Eksperts",
-        "tierMaster": "Meistars",
-        "tierLegend": "Leģenda",
+        "tierNovice": "Bronza",
+        "tierApprentice": "Sudrabs",
+        "tierExpert": "Zelts",
+        "tierMaster": "Platīns",
+        "tierLegend": "Dimants",
         "levelUp": "Līmenis paaugstināts!",
         "newLevel": "Jūs sasniedzāt {level}. līmeni!",
         "tierChange": "Jauns pakāpe: {tier}!",
@@ -2111,11 +2266,11 @@
             "tierReached": "Jūs sasniedzāt {tier} pakāpi!"
         },
         "tiers": {
-            "NOVICE": "Iesācējs",
-            "APPRENTICE": "Māceklis",
-            "EXPERT": "Eksperts",
-            "MASTER": "Meistars",
-            "LEGEND": "Leģenda"
+            "NOVICE": "Bronza",
+            "APPRENTICE": "Sudrabs",
+            "EXPERT": "Zelts",
+            "MASTER": "Platīns",
+            "LEGEND": "Dimants"
         },
         "tierDescriptions": {
             "NOVICE": "1.-10. līmenis: Sākat savu ceļojumu",
@@ -3571,28 +3726,172 @@
         }
     },
     "rating": {
-        "tiers": {
-            "PERCEPTRON": "Perceptrons",
-            "NETWORK": "Tīkls",
-            "ENSEMBLE": "Ansamblis",
-            "TRANSFORMER": "Transformers",
-            "SINGULARITY": "Singularitāte"
+        "titles": {
+            "NOVICE": "Iesācējs",
+            "APPRENTICE": "Māceklis",
+            "PRACTITIONER": "Praktiķis",
+            "SPECIALIST": "Speciālists",
+            "EXPERT": "Eksperts",
+            "CANDIDATE_MASTER": "Meistarkandidāts",
+            "MASTER": "Meistars",
+            "GRANDMASTER": "Lielmeistars"
         },
-        "title": "Reitings",
-        "description": "Tiek atjaunināts pēc katras reitinga kārtas: tas pieaug, ja jūsu rezultāts pārsniedz gaidīto, un samazinās, ja tas ir zem gaidītā.",
         "unrated": "Reitinga vēl nav",
-        "unratedHint": "Jūsu reitings parādīsies pēc pirmās reitinga kārtas, kurā piedalīsieties.",
+        "unratedHint": "Jūsu reitings parādīsies pēc pirmās reitinga kārtas, kurā piedalīsieties. Visi sāk no {start}.",
         "unratedHintOther": "Reitings parādās pēc pirmās reitinga kārtas.",
-        "current": "Pašreizējais reitings",
-        "peak": "Augstākais",
-        "contests": "{count, plural, zero {# kārtas} one {# kārta} other {# kārtas}}",
-        "nextTier": "Līdz līmenim {tier} trūkst punktu: {points}.",
-        "topTier": "Augstākais līmenis.",
-        "chartLabel": "Reitings pēc katras kārtas",
-        "history": "Pēdējās kārtas",
-        "place": "{rank}. vieta no {fieldSize}",
         "loadError": "Neizdevās ielādēt reitingu.",
-        "start": "Pirms pirmās reitinga kārtas"
+        "current": "Pašreizējais reitings",
+        "sinceLastRound": "kopš pēdējās kārtas",
+        "firstRating": "pirmais reitings",
+        "peak": "Augstākais",
+        "place": "Vieta",
+        "placeAmong": "no {count}",
+        "placeTop": "labākie {percent}%",
+        "placeHidden": "nav līderu sarakstos",
+        "rounds": "Kārtas",
+        "roundsRated": "ar reitingu",
+        "bestRound": "Labākā kārta",
+        "performance": "Sniegums",
+        "nextTitleLabel": "Līdz nākamajam titulam",
+        "nextTitle": "{points, plural, zero {# punktu} one {# punkts} other {# punkti}} līdz titulam „{title}“",
+        "topTitle": "Augstākais tituls",
+        "chartLabel": "Reitings pēc katras kārtas, attēlots virs tituliem",
+        "chartStart": "Sākums",
+        "chartStartHint": "No šejienes sāk visi, pirms pirmās reitinga kārtas",
+        "legendRating": "Reitings",
+        "legendPerformance": "Sniegums kārtā",
+        "legendRange": "Novērtētais diapazons",
+        "tipPlace": "Vieta",
+        "tipChange": "Izmaiņas",
+        "tipRange": "Diapazons",
+        "historyTitle": "Kārtas pa vienai",
+        "colRound": "Kārta",
+        "colPlace": "Vieta",
+        "colChange": "Izmaiņas",
+        "colRating": "Reitings",
+        "placeOf": "{rank}. no {fieldSize}",
+        "countsHalf": "skaitās uz pusi",
+        "became": "jauns tituls: {title}",
+        "startsAs": "sākuma tituls: {title}",
+        "deltaUp": "pieaugums par {points, plural, zero {# punktiem} one {# punktu} other {# punktiem}}",
+        "deltaDown": "kritums par {points, plural, zero {# punktiem} one {# punktu} other {# punktiem}}",
+        "deltaNone": "bez izmaiņām",
+        "board": {
+            "heading": "Reitinga saraksts",
+            "description": "Visi, kam ir vismaz viena reitinga kārta, pēc reitinga.",
+            "ratedCount": "{count, plural, zero {# dalībnieku ar reitingu} one {# dalībnieks ar reitingu} other {# dalībnieki ar reitingu}}",
+            "colPlace": "Vieta",
+            "colUser": "Lietotājs",
+            "colRating": "Reitings",
+            "colRounds": "Kārtas",
+            "colLast": "Pēdējā kārta",
+            "colPeak": "Augstākais",
+            "distributionTitle": "Kā sadalīti reitingi",
+            "distributionHint": "Cik dalībnieku ir uz katriem 100 punktiem. Virziet kursoru virs kolonnas vai pieskarieties tai, lai redzētu titulu.",
+            "distributionYou": "Jūs · {rating}",
+            "binLabel": "{from}–{to}: {count, plural, =0 {nav dalībnieku} zero {# dalībnieku} one {# dalībnieks} other {# dalībnieki}}",
+            "empty": "Vēl nevienam nav reitinga",
+            "emptyHint": "Reitingi parādās pēc pirmās reitinga kārtas.",
+            "you": "jūs",
+            "colLevel": "Līmenis",
+            "titleCount": "{count, plural, =0 {Pagaidām neviena} zero {# dalībnieku} one {# dalībnieks} other {# dalībnieki}}",
+            "titleShare": "{percent} no visiem"
+        },
+        "round": {
+            "rated": "Reitinga kārta",
+            "ratedHint": "Galīgie rezultāti maina dalībnieku reitingus.",
+            "ratedHalf": "Reitinga kārta, skaitās uz pusi",
+            "ratedHalfHint": "Galīgie rezultāti maina dalībnieku reitingus uz pusi mazāk nekā pilnā kārtā.",
+            "colPerformance": "Sniegums",
+            "colChange": "Reitinga izmaiņas",
+            "newTitle": "jauns tituls: {title}",
+            "firstRating": "pirmais reitings"
+        },
+        "guide": {
+            "eyebrow": "Kā tas darbojas",
+            "title": "Reitings un līmenis",
+            "lead": "MLCompete var augt divējādi. Reitings un tituls rāda, cik labi sacenšaties. Punkti, XP un līmenis rāda, cik pieredzes esat guvuši. Abi ir visiem: skolēniem, studentiem un profesionāļiem.",
+            "ladderTitle": "Tituli",
+            "ladderLead": "Viens tituls ik pēc 200 punktiem. Katram ir sava zīme, tāpēc tos var atšķirt arī bez krāsām.",
+            "ladderColTitle": "Tituls",
+            "ladderColFrom": "Reitings",
+            "ladderColStudents": "Dalībnieki tagad",
+            "ladderFrom": "no {rating}",
+            "ladderBelow": "zem {rating}",
+            "rulesTitle": "Reitinga noteikumi īsumā",
+            "ruleStartTitle": "Visi sāk no {start}",
+            "ruleStartBody": "Pirmās kārtas ātri aizved jūs uz jūsu līmeni. Kamēr sistēma par jums vēl nav droša, tā rāda piesardzīgo novērtējuma galu, tāpēc skaitlis aug, jums piedaloties.",
+            "rulePerformanceTitle": "Katra kārta dod sniegumu",
+            "rulePerformanceBody": "Tas ir reitings, pie kura jūsu vieta šajā kārtā būtu bijusi tieši gaidītā, ņemot vērā pārējos dalībniekus. Jūsu reitings virzās uz jūsu sniegumu.",
+            "ruleBoundedTitle": "Viena slikta kārta jūs nenogremdē",
+            "ruleBoundedBody": "Jo vairāk kārtu jums ir, jo mazāk viena kārta var jūs pārvietot: ne vairāk kā aptuveni 70 punktu, kad sacenšaties regulāri.",
+            "ruleCompeteTitle": "Mainās tikai tad, kad sacenšaties",
+            "ruleCompeteBody": "Jūsu reitings nekrīt, kamēr jūsu nav, un treniņi ārpus reitinga kārtām to nemaina.",
+            "ruleRoundsTitle": "Kuras kārtas tiek skaitītas",
+            "ruleRoundsBody": "Kārtas, kas atzīmētas kā reitinga kārtas, tiek skaitītas, kad to galīgais līderu saraksts kļūst publisks. Jūsu vieta tajā nosaka, kuriem apsteidzāt. Neformālās kārtas skaitās uz pusi.",
+            "faqTitle": "Jautājumi",
+            "faqDownQuestion": "Kāpēc reitings nokrita, kaut es biju labākajā pusē?",
+            "faqDownAnswer": "Reitings salīdzina jūsu vietu ar gaidāmo pēc jūsu un citu reitingiem. Ja šajā dalībnieku lokā no jums gaidīja augstāku vietu, arī pienācīgs rezultāts var būt zem tās.",
+            "faqFirstQuestion": "Kāpēc pirmā kārta maina tik daudz?",
+            "faqFirstAnswer": "Pirms tās sistēma par jums neko nezina. Jau viena kārta tai pasaka daudz, tāpēc pirmās izmaiņas ir lielas, bet vēlākās mazas.",
+            "faqRangeQuestion": "Kas ir novērtētais diapazons diagrammā?",
+            "faqRangeAnswer": "Cik droša sistēma ir par jums. Sākumā diapazons ir plašs un ar katru kārtu sašaurinās. Jūsu reitings atrodas tā piesardzīgajā galā.",
+            "faqTiesQuestion": "Vai neizšķirts tiek skaitīts?",
+            "faqTiesAnswer": "Dalībnieki ar vienādu vietu galīgajā līderu sarakstā ir neizšķirti: neviens nepabeidza augstāk par otru.",
+            "faqEarlyQuestion": "Ja pabeidzu kārtu agrāk, vai tā tiek skaitīta?",
+            "faqEarlyAnswer": "Jā. Tiek skaitīti visi galīgajā līderu sarakstā esošie, izņemot diskvalificētos dalībniekus.",
+            "faqPastQuestion": "Vai var mainīties agrāks reitings?",
+            "faqPastAnswer": "Reti. Reitingi tiek pārrēķināti no galīgajiem līderu sarakstiem, tāpēc vecas kārtas labojums, piemēram, diskvalifikācija, atjaunina arī pēc tās sekojošos reitingus.",
+            "formula": "Formula ir Elo-MMR, ko 2021. gadā publicēja Aram Ebtekar un Paul Liu.",
+            "boardLink": "Skatīt reitinga sarakstu",
+            "compareTitle": "Kāda ir atšķirība?",
+            "compareShows": "Ko tas rāda",
+            "compareShowsCompetition": "Cik labi sacenšaties ar citiem",
+            "compareShowsPractice": "Cik pieredzes esat guvuši",
+            "compareFrom": "No kā tas rodas",
+            "compareFromCompetition": "Jūsu vieta reitinga kārtās",
+            "compareFromPractice": "Punkti: jūsu labākais rezultāts katrā uzdevumā. XP: jūsu sasniegumi",
+            "compareMoves": "Kā tas mainās",
+            "compareMovesCompetition": "Pieaug vai samazinās pēc katras kārtas",
+            "compareMovesPractice": "Aug jūsu tempā",
+            "compareReach": "Cik augstu var tikt",
+            "compareReachCompetition": "8 tituli ({first} – {last})",
+            "compareReachPractice": "50 līmeņi ({first} – {last})",
+            "compareGrow": "Kā tikt augstāk",
+            "compareGrowCompetition": "Piedalieties reitinga kārtās",
+            "compareGrowPractice": "Risiniet uzdevumus un krājiet sasniegumus",
+            "compareNote": "Treniņi sagatavo kārtām, bet kārtas parāda, pie kā strādāt tālāk.",
+            "levelsTitle": "Līmeņi",
+            "levelsLead": "Katrs sasniegums dod XP: pirmais atrisinātais uzdevums, dienu sērija, publicēts raksts. XP paaugstina jūsu līmeni no 1 līdz 50.",
+            "levelsColTier": "Pakāpe",
+            "levelsColLevels": "Līmeņi",
+            "faqEveryoneQuestion": "Kam paredzēts reitings?",
+            "faqEveryoneAnswer": "Ikvienam: skolēniem, studentiem vai profesionāļiem. Svarīgi ir tikai rezultāti reitinga kārtās. Dažas kārtas, piemēram, olimpiādes, paredzētas tikai skolēniem, bet pārējās var piedalīties ikviens."
+        },
+        "tracks": {
+            "label": "Izvēlieties līderu sarakstu",
+            "difference": "Reitings vai līmenis: kāda ir atšķirība?",
+            "competition": "Sacensības",
+            "competitionWhat": "Reitings un tituls",
+            "competitionHint": "Sacensību sniegums. Rodas tikai no reitinga kārtām un pēc katras no tām pieaug vai samazinās.",
+            "practice": "Treniņi",
+            "practiceWhat": "Punkti, XP un līmenis",
+            "practiceHint": "Uzkrātā pieredze. Rodas no uzdevumiem un sasniegumiem, laika gaitā aug un reitingu nemaina.",
+            "practiceHeading": "Treniņu līderu saraksts",
+            "practiceDescription": "Punkti par labāko rezultātu katrā uzdevumā. Tie reitingu nemaina.",
+            "nextLevel": "Vēl {xp} XP līdz {level}. līmenim",
+            "nextLevelLabel": "Līdz nākamajam līmenim",
+            "points": "Punkti",
+            "pointsPlace": "Vieta pēc punktiem"
+        },
+        "nextRound": {
+            "upcoming": "Nākamā reitinga kārta",
+            "running": "Notiek reitinga kārta",
+            "starts": "Sākas: {date}",
+            "ends": "Beidzas: {date}",
+            "open": "Skatīt kārtu"
+        },
+        "chartTitle": "Reitinga vēsture"
     },
     "siteSwitcher": {
         "label": "Olimpiada AI vietnes",
@@ -4056,5 +4355,23 @@
             "eyebrow": "Platformas noteikumi"
         },
         "englishNotice": "Šis juridiskais dokuments pašlaik ir pieejams angļu valodā. Lai saņemtu skaidrojumu vai dokumentu piekļūstamā formātā, rakstiet uz <email>contact@olimpiada-ai.ro</email>."
+    },
+    "leaders": {
+        "title": "Labākie MLCompete",
+        "subtitle": "Pirmie sacensībās pēc reitinga un pirmie uzdevumos pēc punktiem. Nākamā vieta var būt jūsu.",
+        "competitors": "Top {count} sacensībās",
+        "competitorsLink": "Līderu saraksts pēc reitinga",
+        "solvers": "Top {count} uzdevumos",
+        "solversLink": "Līderu saraksts pēc punktiem",
+        "place": "{place}. vieta:",
+        "solved": "{count, plural, zero {# atrisinātu uzdevumu} one {# atrisināts uzdevums} other {# atrisināti uzdevumi}}",
+        "points": "{count, plural, zero {punktu} one {punkts} other {punkti}}",
+        "invite": "Šeit varat būt jūs",
+        "inviteCompetition": "Piedalieties kārtā un iekļūstiet līderu sarakstā.",
+        "inviteCompetitionCta": "Skatīt sacensības",
+        "inviteProblems": "Atrisiniet uzdevumu un uzreiz iegūstiet punktus.",
+        "inviteProblemsCta": "Izvēlēties uzdevumu",
+        "pause": "Apturēt ritināšanu",
+        "play": "Sākt ritināšanu"
     }
 }

@@ -1,9 +1,14 @@
+import type { CSSProperties, ReactNode } from 'react';
 import { ArrowRight, CornerDownRight, Database } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 import type { Locale, ProblemPreviewImage as ProblemPreviewImageDescriptor } from '@/lib/types';
 import { ProblemPreviewImage } from '@/components/problem-preview-image';
+import { TitleText } from '@/components/title-text';
+import { measureTitle } from '@/lib/title-typography';
 
 export type HeroSpotlight = {
     problemId: number;
@@ -13,7 +18,7 @@ export type HeroSpotlight = {
     description: string;
     status: string;
     metaLabel: string;
-    metaValue: string;
+    metaValue: ReactNode;
     tone: 'easy' | 'medium' | 'hard' | 'neutral';
     previewImage?: ProblemPreviewImageDescriptor | null;
 };
@@ -34,6 +39,9 @@ type HeroSectionProps = {
     competitionsLabel: string;
     spotlight: HeroSpotlight | null;
 };
+
+/** The headline's letter spacing in em; `tracking-[-0.065em]` on the element. */
+const HERO_TITLE_TRACKING = -0.065;
 
 const toneStyles: Record<HeroSpotlight['tone'], string> = {
     easy: 'bg-emerald-300 text-emerald-950',
@@ -80,7 +88,13 @@ function SignalPlot() {
     );
 }
 
-function SpotlightBoard({ spotlight }: { spotlight: HeroSpotlight | null }) {
+function SpotlightBoard({
+    spotlight,
+    locale,
+}: {
+    spotlight: HeroSpotlight | null;
+    locale: Locale;
+}) {
     if (!spotlight) {
         return (
             <div className="relative isolate min-h-[22rem] overflow-hidden bg-[var(--home-violet)] p-6 text-[var(--home-paper)] shadow-[12px_12px_0_var(--home-citron)] sm:min-h-[25rem] sm:p-8 sm:shadow-[18px_18px_0_var(--home-citron)] lg:min-h-[28rem]">
@@ -95,12 +109,14 @@ function SpotlightBoard({ spotlight }: { spotlight: HeroSpotlight | null }) {
                         <p className="home-display max-w-sm text-2xl leading-tight sm:text-3xl">
                             MLCompete
                         </p>
-                        <CornerDownRight className="h-6 w-6" aria-hidden="true" />
+                        <CornerDownRight className="h-6 w-6 rtl:-scale-x-100" aria-hidden="true" />
                     </div>
                 </div>
             </div>
         );
     }
+
+    const page = getLocaleDirection(locale);
 
     return (
         <Link
@@ -133,10 +149,16 @@ function SpotlightBoard({ spotlight }: { spotlight: HeroSpotlight | null }) {
                         priority
                         className="border border-[color:var(--home-paper-line)]"
                     />
-                    <h2 className="mt-6 max-w-lg text-pretty text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl">
+                    <h2
+                        dir={textDirection(spotlight.title, page)}
+                        className="mt-6 max-w-lg text-pretty text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl"
+                    >
                         {spotlight.title}
                     </h2>
-                    <p className="mt-3 line-clamp-2 max-w-lg text-sm leading-6 text-[color:var(--home-paper-muted)] sm:text-base">
+                    <p
+                        dir={textDirection(spotlight.description, page)}
+                        className="mt-3 line-clamp-2 max-w-lg text-sm leading-6 text-[color:var(--home-paper-muted)] sm:text-base"
+                    >
                         {spotlight.description}
                     </p>
                 </div>
@@ -146,9 +168,11 @@ function SpotlightBoard({ spotlight }: { spotlight: HeroSpotlight | null }) {
                         <p className="text-xs text-[color:var(--home-paper-muted)]">
                             {spotlight.metaLabel}
                         </p>
-                        <p className="mt-1 text-sm font-semibold">{spotlight.metaValue}</p>
+                        <p className="mt-1 text-sm font-semibold home-inverted-byline">
+                            {spotlight.metaValue}
+                        </p>
                     </div>
-                    <span className="flex h-11 w-11 items-center justify-center bg-[var(--home-citron)] text-[var(--home-on-accent)] transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
+                    <span className="flex h-11 w-11 items-center justify-center bg-[var(--home-citron)] text-[var(--home-on-accent)] transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 rtl:group-hover:-translate-x-1">
                         <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
                     </span>
                 </div>
@@ -174,6 +198,9 @@ export function HeroSection({
     spotlight,
 }: HeroSectionProps) {
     const numberFormatter = new Intl.NumberFormat(locale);
+    // The headline never splits a word at its hyphen ("Pregătește-" / "te"): its size
+    // comes down until the widest piece that must stay whole fits the column.
+    const headline = measureTitle(title, HERO_TITLE_TRACKING);
 
     return (
         <section
@@ -191,14 +218,17 @@ export function HeroSection({
             />
 
             <div className="relative mx-auto grid max-w-[90rem] items-center gap-12 px-5 py-[clamp(4rem,8vw,7rem)] sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 xl:px-12">
-                <div className="min-w-0 max-w-3xl">
+                <div className="home-hero-copy min-w-0 max-w-3xl">
                     {/* The paper backing keeps this line readable where it crosses the coral decoration. */}
                     <p className="home-hero-eyebrow -ms-3 mb-6 flex w-fit items-center gap-3 bg-[var(--home-paper)] px-3 py-1.5 text-sm font-semibold text-[var(--home-violet)]">
                         <span className="h-2.5 w-2.5 bg-[var(--home-coral)]" aria-hidden="true" />
                         {eyebrow}
                     </p>
-                    <h1 className="home-display text-balance text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.92] tracking-[-0.065em] text-[var(--home-ink)]">
-                        {title}
+                    <h1
+                        className="home-display home-hero-title text-balance leading-[0.92] tracking-[-0.065em] text-[var(--home-ink)]"
+                        style={{ '--title-unit-em': headline.unitEm } as CSSProperties}
+                    >
+                        <TitleText text={title} units={headline.units} />
                     </h1>
                     <p className="mt-8 max-w-[62ch] text-pretty text-lg leading-8 text-[color:var(--home-ink-muted)] sm:text-xl">
                         {subtitle}
@@ -207,6 +237,8 @@ export function HeroSection({
                     <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                         <Link
                             href={primaryHref}
+                            data-track="hero_primary"
+                            data-track-section="hero"
                             className="group inline-flex min-h-12 items-center gap-3 bg-[var(--home-violet)] px-6 py-3 text-base font-semibold text-[var(--home-paper)] outline-none transition-[transform,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--home-violet-strong)] focus-visible:ring-4 focus-visible:ring-[var(--home-coral)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-paper)] active:translate-y-0"
                         >
                             {primaryLabel}
@@ -218,11 +250,13 @@ export function HeroSection({
                         {secondaryLabel && secondaryHref && (
                             <Link
                                 href={secondaryHref}
+                                data-track="hero_secondary"
+                                data-track-section="hero"
                                 className="group inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--home-ink)] underline decoration-[var(--home-coral)] decoration-2 underline-offset-4 outline-none transition-colors hover:text-[var(--home-violet)] focus-visible:ring-2 focus-visible:ring-[var(--home-violet)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-paper)]"
                             >
                                 {secondaryLabel}
                                 <CornerDownRight
-                                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:-rotate-90"
+                                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
                                     aria-hidden="true"
                                 />
                             </Link>
@@ -256,7 +290,7 @@ export function HeroSection({
                 </div>
 
                 <div className="mx-auto w-full max-w-2xl pe-4 pb-4 sm:pe-5 sm:pb-5">
-                    <SpotlightBoard spotlight={spotlight} />
+                    <SpotlightBoard spotlight={spotlight} locale={locale} />
                 </div>
             </div>
         </section>

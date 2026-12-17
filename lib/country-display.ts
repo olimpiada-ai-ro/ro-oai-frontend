@@ -5,7 +5,10 @@ import type { County } from '@/lib/types';
  * Prefer the browser's localized region names while keeping API-provided names
  * as a reliable fallback for older runtimes and uncommon country codes.
  */
-export function getCountryDisplayName(country: Country, locale: string): string {
+export function getCountryDisplayName(
+    country: Pick<Country, 'code' | 'name' | 'nameRo'>,
+    locale: string,
+): string {
     try {
         const localizedName = new Intl.DisplayNames([locale], { type: 'region' }).of(
             country.code.toUpperCase(),

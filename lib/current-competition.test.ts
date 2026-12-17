@@ -28,9 +28,9 @@ describe('current competition state', () => {
         );
 
         await expect(loadCurrentCompetitionState()).resolves.toEqual({
+            testAccess: false,
+            identityPresentation: null,
             isAnyCompetitionOngoing: true,
-            // An older backend does not say why practice is closed.
-            competitionModeScope: null,
             isProfileConfirmed: true,
             participantName: null,
             avatar: null,
@@ -39,28 +39,35 @@ describe('current competition state', () => {
         });
     });
 
-    it('keeps why practice is closed for the caller, and nothing when it is open', async () => {
-        const answer = (body: object) =>
-            mocks.fetchApi.mockResolvedValueOnce(
-                new Response(JSON.stringify(body), { status: 200 }),
-            );
+    it('uses the server presentation independently of competition access', async () => {
+        mocks.fetchApi.mockResolvedValue(
+            Response.json({
+                testAccess: false,
+                identityPresentation: {
+                    badgeIcon: 'SHIELD_CHECK',
+                    title: { name: 'Mentor', color: 'GREEN' },
+                    usernameStyle: { color: 'GREEN' },
+                },
+            }),
+        );
+        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
+            identityPresentation: {
+                badgeIcon: 'SHIELD_CHECK',
+                title: { name: 'Mentor' },
+                usernameStyle: { color: 'GREEN' },
+            },
+            testAccess: false,
+        });
+    });
 
-        answer({ isAnyCompetitionOngoing: true, competitionModeScope: 'EVERYONE' });
+    it('keeps test access separate from global competition mode', async () => {
+        mocks.fetchApi.mockResolvedValue(
+            Response.json({ isAnyCompetitionOngoing: true, testAccess: true }),
+        );
         await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
-            competitionModeScope: 'EVERYONE',
-        });
-        answer({ isAnyCompetitionOngoing: true, competitionModeScope: 'PARTICIPANTS' });
-        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
-            competitionModeScope: 'PARTICIPANTS',
-        });
-        answer({ isAnyCompetitionOngoing: true, competitionModeScope: 'SOMETHING_NEW' });
-        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
-            competitionModeScope: null,
-        });
-        answer({ isAnyCompetitionOngoing: false, competitionModeScope: 'EVERYONE' });
-        await expect(loadCurrentCompetitionState()).resolves.toMatchObject({
-            isAnyCompetitionOngoing: false,
-            competitionModeScope: null,
+            testAccess: true,
+            isAnyCompetitionOngoing: true,
+            identityPresentation: null,
         });
     });
 

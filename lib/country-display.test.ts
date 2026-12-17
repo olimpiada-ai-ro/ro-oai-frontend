@@ -24,6 +24,18 @@ describe('country display helpers', () => {
         expect(getCountryDisplayName(algeria, 'fr')).toBe('Algérie');
     });
 
+    it('needs no more than the code and the name, which is all a ranking has', () => {
+        expect(getCountryDisplayName({ code: 'CZ', name: 'Czech Republic' }, 'en')).toBe('Czechia');
+        expect(getCountryDisplayName({ code: 'cz', name: 'Czech Republic' }, 'ka')).toBe('ჩეხეთი');
+    });
+
+    it("keeps the API's names where the browser knows none", () => {
+        const atlantis = { code: 'XQ', name: 'Atlantis', nameRo: 'Atlantida' };
+        expect(getCountryDisplayName(atlantis, 'ro')).toBe('Atlantida');
+        expect(getCountryDisplayName(atlantis, 'de')).toBe('Atlantis');
+        expect(getCountryDisplayName({ code: '??', name: 'Atlantis' }, 'de')).toBe('Atlantis');
+    });
+
     it('includes counties only for Romanian institutions', () => {
         expect(getInstitutionLocationLabel({ country: romania, county: bucharest }, 'ro')).toBe(
             'București, România',

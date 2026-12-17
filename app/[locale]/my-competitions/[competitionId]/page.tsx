@@ -5,6 +5,8 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { getMyHostedCompetition } from '@/lib/competition-hosting';
 import type { Locale } from '@/lib/types';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 
 type Props = { params: Promise<{ locale: string; competitionId: string }> };
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -61,7 +63,13 @@ export default async function HostedCompetitionOverviewPage({ params }: Props) {
                     <h2 className="mt-2 text-2xl font-bold tracking-[-0.035em] text-[var(--platform-ink)]">
                         {t('organizer.overview.title')}
                     </h2>
-                    <p className="mt-3 max-w-[68ch] text-sm leading-6 text-[var(--platform-ink-muted)]">
+                    <p
+                        dir={textDirection(
+                            competition.shortDescription,
+                            getLocaleDirection(locale),
+                        )}
+                        className="mt-3 max-w-[68ch] text-sm leading-6 text-[var(--platform-ink-muted)]"
+                    >
                         {competition.shortDescription || t('organizer.overview.noDescription')}
                     </p>
                     <dl className="mt-7 border-y border-[var(--platform-line-strong)]">

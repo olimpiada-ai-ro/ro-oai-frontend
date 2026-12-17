@@ -57,8 +57,7 @@ export default function GlobalError({
         import(`@/locales/${nextLocale}.json`)
             .then((module) => {
                 const translatedCopy = module.default?.errors?.serverError as
-                    | Partial<ErrorCopy>
-                    | undefined;
+                    Partial<ErrorCopy> | undefined;
 
                 if (active && translatedCopy) {
                     setCopy((current) => ({ ...current, ...translatedCopy }));

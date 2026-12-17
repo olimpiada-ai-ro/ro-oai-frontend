@@ -19,6 +19,8 @@ import {
     type ProblemProposal,
     type ProblemProposalPage,
 } from '@/lib/problem-proposals';
+import { getLocaleDirection } from '@/lib/i18n-config';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 
 function formatDate(value: string, locale: Locale): string {
@@ -69,6 +71,7 @@ export function ProblemProposalsWorkspace({
     locale: Locale;
 }) {
     const t = useTranslations('problemProposals');
+    const page = getLocaleDirection(locale);
     const proposals = proposalPage.content;
     const inReview = proposals.filter((proposal) => proposal.status === 'PENDING').length;
     const needsWork = proposals.filter(
@@ -108,7 +111,7 @@ export function ProblemProposalsWorkspace({
                         </p>
                     </div>
                     <div className="px-3 pe-0">
-                        <p className="font-mono text-2xl font-bold tabular-nums text-[var(--platform-coral)]">
+                        <p className="font-mono text-2xl font-bold tabular-nums text-[var(--platform-coral-strong)]">
                             {needsWork}
                         </p>
                         <p className="mt-1 text-xs text-[var(--platform-ink-muted)]">
@@ -207,17 +210,23 @@ export function ProblemProposalsWorkspace({
                                             {t(`difficulty.${proposal.difficulty}`)} ·{' '}
                                             {proposal.evaluationType}
                                         </p>
-                                        <h3 className="mt-2 text-pretty text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)] sm:text-2xl">
+                                        <h3
+                                            dir={textDirection(proposal.title, page)}
+                                            className="mt-2 text-pretty text-xl font-bold tracking-[-0.025em] text-[var(--platform-ink)] group-hover:text-[var(--platform-violet-strong)] dark:group-hover:text-[var(--platform-violet)] sm:text-2xl"
+                                        >
                                             {proposal.title || t('untitled')}
                                         </h3>
-                                        <p className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--platform-ink-muted)]">
+                                        <p
+                                            dir={textDirection(proposal.shortDescription, page)}
+                                            className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--platform-ink-muted)]"
+                                        >
                                             {proposal.shortDescription || t('noSummary')}
                                         </p>
                                     </div>
                                     <div>
                                         <p className="inline-flex min-h-8 items-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-paper)] px-2.5 text-xs font-bold text-[var(--platform-ink)]">
                                             <StatusIcon
-                                                className="h-3.5 w-3.5 text-[var(--platform-coral)]"
+                                                className="h-3.5 w-3.5 text-[var(--platform-coral-strong)]"
                                                 aria-hidden="true"
                                             />
                                             {t(`status.${proposal.status}`)}

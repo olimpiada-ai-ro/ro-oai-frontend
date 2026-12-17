@@ -505,11 +505,146 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "bearbeitbarer Markdown-Text"
+        },
+        "toolbar": {
+            "undo": "Rückgängig ({shortcut})",
+            "redo": "Wiederholen ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Blocktyp",
+                "selectBlockTypeTooltip": "Blocktyp wählen"
+            },
+            "blockTypes": {
+                "paragraph": "Absatz",
+                "quote": "Zitat",
+                "heading": "Überschrift {level}"
+            },
+            "bold": "Fett",
+            "removeBold": "Fettschrift entfernen",
+            "italic": "Kursiv",
+            "removeItalic": "Kursivschrift entfernen",
+            "underline": "Unterstrichen",
+            "removeUnderline": "Unterstreichung entfernen",
+            "strikethrough": "Durchgestrichen",
+            "removeStrikethrough": "Durchstreichung entfernen",
+            "inlineCode": "Code im Text",
+            "removeInlineCode": "Code-Format entfernen",
+            "toggleGroup": "Schaltflächengruppe",
+            "bulletedList": "Aufzählung",
+            "numberedList": "Nummerierte Liste",
+            "checkList": "Checkliste",
+            "richText": "Visueller Editor",
+            "source": "Markdown",
+            "image": "Bild einfügen",
+            "link": "Link einfügen",
+            "table": "Tabelle einfügen",
+            "codeBlock": "Codeblock einfügen",
+            "thematicBreak": "Trennlinie einfügen"
+        },
+        "codeBlock": {
+            "language": "Sprache des Codeblocks",
+            "selectLanguage": "Sprache des Codeblocks wählen",
+            "inlineLanguage": "Sprache"
+        },
+        "codeblock": {
+            "delete": "Codeblock löschen",
+            "continueAfter": "Nach dem Codeblock weiterschreiben",
+            "continueAfterHint": "Erstellt einen Absatz nach dem Codeblock. Tastenkürzel: Ctrl oder Command + Enter."
+        },
+        "createLink": {
+            "url": "Webadresse (URL)",
+            "urlPlaceholder": "Webadresse auswählen oder einfügen",
+            "text": "Linktext",
+            "textTooltip": "Der Text, der anstelle der Adresse angezeigt wird",
+            "title": "Titel des Links",
+            "titleTooltip": "Titel, der erscheint, wenn der Mauszeiger auf dem Link steht",
+            "saveTooltip": "Link speichern",
+            "cancelTooltip": "Änderung abbrechen"
+        },
+        "linkPreview": {
+            "open": "{url} in einem neuen Tab öffnen",
+            "edit": "Link bearbeiten",
+            "copyToClipboard": "Link kopieren",
+            "copied": "Kopiert!",
+            "remove": "Link entfernen"
+        },
+        "imageEditor": {
+            "deleteImage": "Bild entfernen",
+            "editImage": "Bild bearbeiten"
+        },
+        "uploadImage": {
+            "dialogTitle": "Bild hochladen",
+            "description": "Wählen Sie eine PNG- oder JPEG-Datei mit höchstens 1 MB.",
+            "uploadInstructions": "PNG- oder JPEG-Bild von Ihrem Gerät hochladen",
+            "alt": "Alternativtext",
+            "title": "Titel (optional)",
+            "fileRequired": "Wählen Sie ein Bild aus, bevor Sie fortfahren.",
+            "uploadError": "Das Bild konnte nicht hochgeladen werden.",
+            "uploading": "Wird hochgeladen...",
+            "add": "Bild hinzufügen"
+        },
+        "table": {
+            "deleteTable": "Tabelle löschen",
+            "columnMenu": "Spaltenmenü",
+            "textAlignment": "Textausrichtung",
+            "alignLeft": "Linksbündig",
+            "alignCenter": "Zentriert",
+            "alignRight": "Rechtsbündig",
+            "insertColumnLeft": "Spalte links einfügen",
+            "insertColumnRight": "Spalte rechts einfügen",
+            "deleteColumn": "Diese Spalte löschen",
+            "rowMenu": "Zeilenmenü",
+            "insertRowAbove": "Zeile darüber einfügen",
+            "insertRowBelow": "Zeile darunter einfügen",
+            "deleteRow": "Diese Zeile löschen",
+            "addColumn": "Spalte hinzufügen",
+            "addRow": "Zeile hinzufügen"
+        },
+        "dialogControls": {
+            "save": "Speichern",
+            "cancel": "Abbrechen"
+        },
+        "code": {
+            "area": "Code",
+            "find": "Suchen",
+            "replaceWith": "Ersetzen durch",
+            "next": "nächster",
+            "previous": "vorheriger",
+            "all": "alle",
+            "matchCase": "Groß-/Kleinschreibung beachten",
+            "regexp": "Regex",
+            "byWord": "ganze Wörter",
+            "replace": "ersetzen",
+            "replaceAll": "alle ersetzen",
+            "close": "schließen",
+            "currentMatch": "aktueller Treffer",
+            "onLine": "in Zeile",
+            "replacedMatch": "Treffer in Zeile {line} ersetzt",
+            "replacedMatches": "ersetzte Treffer: {count}",
+            "goToLine": "Gehe zu Zeile",
+            "go": "OK",
+            "foldLine": "Zeile einklappen",
+            "unfoldLine": "Zeile ausklappen",
+            "foldedCode": "eingeklappter Code",
+            "unfold": "ausklappen",
+            "foldedLines": "Eingeklappte Zeilen",
+            "unfoldedLines": "Ausgeklappte Zeilen",
+            "to": "bis",
+            "selectionDeleted": "Markierter Text gelöscht",
+            "completions": "Vorschläge",
+            "controlCharacter": "Steuerzeichen",
+            "diagnostics": "Probleme",
+            "noDiagnostics": "Keine Probleme"
+        }
+    },
     "header": {
         "openMenu": "Menü öffnen",
         "closeMenu": "Menü schließen",
         "changeLanguage": "Sprache ändern",
-        "userMenu": "Benutzermenü"
+        "userMenu": "Benutzermenü",
+        "liveCompetitions": "Läuft: {count}"
     },
     "learningMaterials": {
         "badge": "Neu",
@@ -540,7 +675,7 @@
         "subtitle": "Erkunde und löse Machine-Learning-Herausforderungen. Teste deine Modelle und steige in der Rangliste auf.",
         "ctaExplore": "Aufgaben erkunden",
         "oniaTitle": "Bereite dich auf die ONIA {season} vor",
-        "oniaSubtitle": "Echte Machine-Learning-Aufgaben, automatisch bewertet und auf Rumänisch erklärt. Kostenlos, von deinem ersten Modell bis zum Nationalteam.",
+        "oniaSubtitle": "Echte Machine-Learning-Aufgaben, automatisch bewertet und auf Rumänisch erklärt. Kostenlos für Schüler, Studierende und Berufstätige, von deinem ersten Modell bis zum Nationalteam.",
         "ctaPractice": "Jetzt üben",
         "entryPathsLabel": "Wähle deinen Weg",
         "oniaStages": {
@@ -794,7 +929,7 @@
     },
     "leaderboard": {
         "title": "Globale Rangliste",
-        "subtitle": "Top-Teilnehmer aus allen Machine-Learning-Herausforderungen",
+        "subtitle": "Zwei Ranglisten: das Rating, aus den Wettbewerben, und die Punkte, aus den Aufgaben.",
         "fullLeaderboard": "Vollständige Rangliste",
         "fullLeaderboardDesc": "Alle Teilnehmer nach Gesamtpunktzahl sortiert",
         "rank": "Rang",
@@ -855,8 +990,8 @@
         },
         "seasonSection": {
             "title": "Rangliste der Saison {season}",
-            "institutionDescription": "Die Schüler dieser Schule, nach ihren seit dem 1. September gesammelten Punkten.",
-            "countyDescription": "Schüler aus diesem Bezirk, nach ihren seit dem 1. September gesammelten Punkten.",
+            "institutionDescription": "Teilnehmer dieser Einrichtung, nach den Punkten, die sie seit dem 1. September erzielt haben.",
+            "countyDescription": "Teilnehmer aus diesem Bezirk, nach den Punkten, die sie seit dem 1. September erzielt haben.",
             "empty": "Hier hat in dieser Saison noch niemand Punkte.",
             "error": "Wir konnten die Saisonrangliste nicht laden."
         }
@@ -938,6 +1073,8 @@
         "privacySettingsDesc": "Kontrolliere deine Datenschutz- und Datenfreigabe-Präferenzen.",
         "publicProfile": "Öffentliches Profil",
         "publicProfileDesc": "Mache dein Profil für andere Benutzer sichtbar",
+        "searchEngineIndexing": "In Suchmaschinen anzeigen",
+        "searchEngineIndexingDesc": "Erlaube Google und anderen Suchmaschinen, dein öffentliches Profil aufzuführen. Nach dem Ausschalten kann es einige Wochen dauern, bis es aus den Ergebnissen verschwindet.",
         "showInLeaderboard": "In Rangliste anzeigen",
         "showInLeaderboardDesc": "Zeige deine Platzierung in öffentlichen Ranglisten an",
         "shareSubmissionHistory": "Einreichungsverlauf teilen",
@@ -973,6 +1110,24 @@
             "saved": "Gespeichert.",
             "saveError": "Das konnten wir nicht speichern. Versuche es erneut."
         },
+        "discord": {
+            "generate": "Erstelle hier auf MLCompete einen Code und kopiere ihn. Er gilt fünf Minuten.",
+            "expiresAt": "Kopiere den Code unten. Er läuft um {time} ab.",
+            "instructions": "Gib in #mlcompete <command>/link</command> ein und wähle den Befehl von ONIA. Füge den Code ins Feld <field>code</field> ein und drücke die Eingabetaste. Poste den Code nie im Chat.",
+            "description": "<command>/progress</command> veröffentlicht deine Ergebnisse im Kanal. Mit <command>private:True</command> siehst nur du sie. Über <share>Share</share> kannst du sie anschließend teilen.",
+            "commands": "Antworten auf <command>/challenge</command> und <command>/help</command> sind öffentlich. Mit <command>/unlink</command> trennst du die Konten.",
+            "retention": "MLCompete speichert deine Discord-ID, solange die Konten verknüpft sind.",
+            "join": "Dem ONIA-Server beitreten",
+            "guide": "Anleitung für MLCompete und Academia AI",
+            "create": "Code erstellen",
+            "check": "Status prüfen",
+            "linked": "Verknüpft",
+            "unlinked": "Nicht verknüpft",
+            "unlink": "Verknüpfung aufheben",
+            "expired": "Der Code ist abgelaufen. Prüfe den Status oder erstelle einen neuen Code.",
+            "copyFailed": "Wähle den Code aus und kopiere ihn manuell.",
+            "error": "Die Discord-Verknüpfung konnte nicht aktualisiert werden. Versuche es erneut."
+        },
         "emailVisibility": {
             "title": "E-Mail in deinem Profil",
             "description": "Deine E-Mail-Adresse ist für andere Benutzer standardmäßig ausgeblendet. Aktiviere dies nur, wenn Personen, die dein Profil öffnen, eine Kontaktadresse sehen sollen.",
@@ -995,7 +1150,7 @@
             "enabledSince": "Aktiviert seit {date}",
             "resend": "Link erneut senden",
             "resent": "Wir haben einen neuen Bestätigungslink gesendet.",
-            "tooSoon": "Warte eine Minute, bevor du eine weitere E-Mail sendest.",
+            "tooSoon": "Du kannst eine E-Mail pro Minute und höchstens 10 in 24 Stunden senden. Versuche es später erneut.",
             "saveError": "Die E-Mail-Sichtbarkeit konnte nicht gespeichert werden. Versuche es erneut."
         },
         "consentGeneralAnouncements": "Allgemeine Ankündigungen",
@@ -1592,13 +1747,17 @@
             "title": "Neueste Wettbewerbe",
             "subtitle": "Erkunde die neuesten Machine-Learning-Wettbewerbe",
             "viewAll": "Alle Wettbewerbe ansehen"
+        },
+        "live": {
+            "title": "Läuft gerade",
+            "subtitle": "Gerade geöffnet. Mach mit, reiche deine Lösungen ein und steige in der Rangliste auf, solange noch Zeit ist."
         }
     },
     "competitionMode": {
-        "title": "Du nimmst an einer Runde im Wettbewerbsmodus teil",
+        "title": "Die Plattform ist im Wettbewerbsmodus",
         "badge": "Läuft",
-        "description": "Bis zum Ende der Runde ist das Üben für dich gesperrt, weil du an einer Runde im Wettbewerbsmodus teilnimmst. Sobald die Runde endet, ist wieder alles verfügbar.",
-        "closedLabel": "Bis dahin für dich gesperrt",
+        "description": "Der Wettbewerbsmodus ist aktiv. Das Üben ist für alle gesperrt, ob angemeldet oder nicht, bis der Modus deaktiviert wird.",
+        "closedLabel": "Bis dahin gesperrt",
         "closed": {
             "problems": "Aufgaben",
             "path": "ONIA-Lernpfad",
@@ -1606,13 +1765,7 @@
             "editorials": "Editorials",
             "articles": "Artikel"
         },
-        "open": "Deine Runde und die Wettbewerbsseite bleiben geöffnet.",
-        "visitor": {
-            "title": "Die Plattform ist im Wettbewerbsmodus",
-            "description": "Gerade läuft eine Runde im Wettbewerbsmodus, und das Üben ist bis zu ihrem Ende gesperrt. Sobald die Runde endet, ist wieder alles verfügbar.",
-            "closedLabel": "Bis dahin gesperrt",
-            "open": "Die Wettbewerbsseite bleibt geöffnet."
-        }
+        "open": "Die Wettbewerbsseite bleibt geöffnet."
     },
     "competitionSeries": {
         "eyebrow": "Wettbewerbsserie",
@@ -2077,7 +2230,9 @@
             "RARE": "Selten",
             "EPIC": "Episch",
             "LEGENDARY": "Legendär"
-        }
+        },
+        "levelNote": "Jeder Erfolg gibt dir XP, und XP erhöhen dein Level. Das Rating ist davon getrennt: Es kommt nur aus gewerteten Runden.",
+        "levelNoteLink": "Was ist der Unterschied?"
     },
     "level": {
         "level": "Level",
@@ -2089,11 +2244,11 @@
         "viewAchievements": "Erfolge ansehen",
         "maxLevel": "Max. Level",
         "maxLevelAchieved": "Maximales Level erreicht!",
-        "tierNovice": "Anfänger",
-        "tierApprentice": "Lehrling",
-        "tierExpert": "Experte",
-        "tierMaster": "Meister",
-        "tierLegend": "Legende",
+        "tierNovice": "Bronze",
+        "tierApprentice": "Silber",
+        "tierExpert": "Gold",
+        "tierMaster": "Platin",
+        "tierLegend": "Diamant",
         "levelUp": "Level-Aufstieg!",
         "newLevel": "Du hast Level {level} erreicht!",
         "tierChange": "Neue Stufe: {tier}!",
@@ -2111,11 +2266,11 @@
             "tierReached": "Du hast die {tier} Stufe erreicht!"
         },
         "tiers": {
-            "NOVICE": "Anfänger",
-            "APPRENTICE": "Lehrling",
-            "EXPERT": "Experte",
-            "MASTER": "Meister",
-            "LEGEND": "Legende"
+            "NOVICE": "Bronze",
+            "APPRENTICE": "Silber",
+            "EXPERT": "Gold",
+            "MASTER": "Platin",
+            "LEGEND": "Diamant"
         },
         "tierDescriptions": {
             "NOVICE": "Level 1-10: Beginn deiner Reise",
@@ -3571,28 +3726,172 @@
         }
     },
     "rating": {
-        "tiers": {
-            "PERCEPTRON": "Perzeptron",
-            "NETWORK": "Netzwerk",
-            "ENSEMBLE": "Ensemble",
-            "TRANSFORMER": "Transformer",
-            "SINGULARITY": "Singularität"
+        "titles": {
+            "NOVICE": "Anfänger",
+            "APPRENTICE": "Lehrling",
+            "PRACTITIONER": "Praktiker",
+            "SPECIALIST": "Spezialist",
+            "EXPERT": "Experte",
+            "CANDIDATE_MASTER": "Meisterkandidat",
+            "MASTER": "Meister",
+            "GRANDMASTER": "Großmeister"
         },
-        "title": "Rating",
-        "description": "Wird nach jeder gewerteten Runde aktualisiert: Es steigt, wenn du besser abschneidest als erwartet, und sinkt, wenn du schlechter abschneidest.",
         "unrated": "Noch kein Rating",
-        "unratedHint": "Dein Rating erscheint nach der ersten gewerteten Runde, an der du teilnimmst.",
+        "unratedHint": "Dein Rating erscheint nach der ersten gewerteten Runde, an der du teilnimmst. Alle starten bei {start}.",
         "unratedHintOther": "Das Rating erscheint nach der ersten gewerteten Runde.",
-        "current": "Aktuelles Rating",
-        "peak": "Höchstwert",
-        "contests": "{count, plural, one {# Runde} other {# Runden}}",
-        "nextTier": "Noch {points} Punkte bis {tier}.",
-        "topTier": "Die höchste Stufe.",
-        "chartLabel": "Rating nach jeder Runde",
-        "history": "Letzte Runden",
-        "place": "{rank} von {fieldSize}",
         "loadError": "Wir konnten das Rating nicht laden.",
-        "start": "Vor der ersten gewerteten Runde"
+        "current": "Aktuelles Rating",
+        "sinceLastRound": "seit der letzten Runde",
+        "firstRating": "erstes Rating",
+        "peak": "Höchstwert",
+        "place": "Platz",
+        "placeAmong": "von {count}",
+        "placeTop": "Top {percent}%",
+        "placeHidden": "nicht in den Ranglisten",
+        "rounds": "Runden",
+        "roundsRated": "gewertet",
+        "bestRound": "Beste Runde",
+        "performance": "Leistung",
+        "nextTitleLabel": "Bis zum nächsten Titel",
+        "nextTitle": "{points, plural, one {Noch # Punkt} other {Noch # Punkte}} bis {title}",
+        "topTitle": "Der höchste Titel",
+        "chartLabel": "Das Rating nach jeder Runde, über den Titeln dargestellt",
+        "chartStart": "Start",
+        "chartStartHint": "Hier starten alle, vor der ersten gewerteten Runde",
+        "legendRating": "Rating",
+        "legendPerformance": "Leistung in der Runde",
+        "legendRange": "Geschätzter Bereich",
+        "tipPlace": "Platz",
+        "tipChange": "Änderung",
+        "tipRange": "Bereich",
+        "historyTitle": "Die Runden, eine nach der anderen",
+        "colRound": "Runde",
+        "colPlace": "Platz",
+        "colChange": "Änderung",
+        "colRating": "Rating",
+        "placeOf": "{rank} von {fieldSize}",
+        "countsHalf": "zählt halb",
+        "became": "wurde {title}",
+        "startsAs": "startet als {title}",
+        "deltaUp": "{points, plural, one {# Punkt} other {# Punkte}} mehr",
+        "deltaDown": "{points, plural, one {# Punkt} other {# Punkte}} weniger",
+        "deltaNone": "keine Änderung",
+        "board": {
+            "heading": "Rating-Rangliste",
+            "description": "Alle mit mindestens einer gewerteten Runde, nach Rating sortiert.",
+            "ratedCount": "{count, plural, one {# Teilnehmer mit Rating} other {# Teilnehmer mit Rating}}",
+            "colPlace": "Platz",
+            "colUser": "Benutzer",
+            "colRating": "Rating",
+            "colRounds": "Runden",
+            "colLast": "Letzte Runde",
+            "colPeak": "Höchstwert",
+            "distributionTitle": "Wie sich die Ratings verteilen",
+            "distributionHint": "Wie viele Teilnehmer es pro 100 Punkte gibt. Fahre über eine Säule oder tippe sie an, um den Titel zu sehen.",
+            "distributionYou": "Du · {rating}",
+            "binLabel": "{from}–{to}: {count, plural, =0 {keine Teilnehmer} one {# Teilnehmer} other {# Teilnehmer}}",
+            "empty": "Noch niemand hat ein Rating",
+            "emptyHint": "Ratings erscheinen nach der ersten gewerteten Runde.",
+            "you": "du",
+            "colLevel": "Level",
+            "titleCount": "{count, plural, =0 {Noch niemand} one {# Teilnehmer} other {# Teilnehmer}}",
+            "titleShare": "{percent} aller Teilnehmer"
+        },
+        "round": {
+            "rated": "Gewertete Runde",
+            "ratedHint": "Die Endergebnisse verändern das Rating der Teilnehmer.",
+            "ratedHalf": "Gewertete Runde, zählt halb",
+            "ratedHalfHint": "Die Endergebnisse verändern das Rating der Teilnehmer, nur halb so stark wie bei einer vollen Runde.",
+            "colPerformance": "Leistung",
+            "colChange": "Rating-Änderung",
+            "newTitle": "neuer Titel: {title}",
+            "firstRating": "erstes Rating"
+        },
+        "guide": {
+            "eyebrow": "So funktioniert es",
+            "title": "Rating und Level",
+            "lead": "Auf MLCompete kannst du auf zwei Wegen wachsen. Dein Rating und dein Titel zeigen, wie gut du im Wettbewerb bist. Deine Punkte, dein XP und dein Level zeigen, wie viel Erfahrung du gesammelt hast. Beides ist für alle da: Schüler, Studierende und Berufstätige.",
+            "ladderTitle": "Die Titel",
+            "ladderLead": "Alle 200 Punkte ein neuer Titel. Jeder hat sein eigenes Zeichen, sodass man sie auch ohne Farben unterscheiden kann.",
+            "ladderColTitle": "Titel",
+            "ladderColFrom": "Rating",
+            "ladderColStudents": "Teilnehmer aktuell",
+            "ladderFrom": "ab {rating}",
+            "ladderBelow": "unter {rating}",
+            "rulesTitle": "Die Rating-Regeln in Kürze",
+            "ruleStartTitle": "Alle starten bei {start}",
+            "ruleStartBody": "Deine ersten Runden bringen dich schnell dorthin, wo du hingehörst. Solange sich das System bei dir noch nicht sicher ist, zeigt es das vorsichtige Ende seiner Schätzung an, deshalb steigt die Zahl, je öfter du teilnimmst.",
+            "rulePerformanceTitle": "Jede Runde ergibt eine Leistung",
+            "rulePerformanceBody": "Das ist das Rating, bei dem dein Platz in dieser Runde genau dem erwarteten entsprochen hätte, gemessen an den anderen Teilnehmern. Dein Rating bewegt sich auf deine Leistung zu.",
+            "ruleBoundedTitle": "Eine schlechte Runde wirft dich nicht um",
+            "ruleBoundedBody": "Je mehr Runden du hast, desto weniger kann dich eine einzelne Runde verschieben: höchstens etwa 70 Punkte, wenn du regelmäßig mitmachst.",
+            "ruleCompeteTitle": "Es ändert sich nur, wenn du antrittst",
+            "ruleCompeteBody": "Dein Rating sinkt nie, während du pausierst, und Üben außerhalb gewerteter Runden ändert es nicht.",
+            "ruleRoundsTitle": "Welche Runden zählen",
+            "ruleRoundsBody": "Als gewertet markierte Runden zählen, sobald ihre Endrangliste öffentlich ist. Dein Platz darin entscheidet, vor wem du ins Ziel gekommen bist. Lockere Runden zählen halb.",
+            "faqTitle": "Fragen",
+            "faqDownQuestion": "Warum ist mein Rating gesunken, obwohl ich in der oberen Hälfte gelandet bin?",
+            "faqDownAnswer": "Das Rating vergleicht deinen Platz mit dem, der nach deinem Rating und denen der anderen zu erwarten war. Wenn in diesem Teilnehmerfeld ein besserer Platz von dir erwartet wurde, kann auch ein solides Ergebnis darunter liegen.",
+            "faqFirstQuestion": "Warum ändert sich in der ersten Runde so viel?",
+            "faqFirstAnswer": "Davor weiß das System nichts über dich. Schon eine Runde verrät ihm viel, deshalb sind die ersten Änderungen groß und die späteren klein.",
+            "faqRangeQuestion": "Was ist der geschätzte Bereich im Diagramm?",
+            "faqRangeAnswer": "Wie sicher sich das System bei dir ist. Der Bereich ist anfangs breit und wird mit jeder Runde enger. Dein Rating liegt an seinem vorsichtigen Ende.",
+            "faqTiesQuestion": "Zählen Gleichstände?",
+            "faqTiesAnswer": "Teilnehmer mit demselben Platz in der Endrangliste liegen gleichauf: Keiner hat den anderen überholt.",
+            "faqEarlyQuestion": "Ich habe eine Runde früh beendet. Zählt sie?",
+            "faqEarlyAnswer": "Ja. Alle in der Endrangliste zählen, außer disqualifizierten Teilnehmern.",
+            "faqPastQuestion": "Kann sich ein früheres Rating ändern?",
+            "faqPastAnswer": "Selten. Die Ratings werden aus den Endranglisten neu berechnet, daher aktualisiert die Korrektur einer älteren Runde, etwa eine Disqualifikation, auch die Ratings danach.",
+            "formula": "Die Formel ist Elo-MMR, 2021 von Aram Ebtekar und Paul Liu veröffentlicht.",
+            "boardLink": "Zur Rating-Rangliste",
+            "compareTitle": "Was ist der Unterschied?",
+            "compareShows": "Was es zeigt",
+            "compareShowsCompetition": "Wie gut du im Wettbewerb gegen andere abschneidest",
+            "compareShowsPractice": "Wie viel Erfahrung du gesammelt hast",
+            "compareFrom": "Woher es kommt",
+            "compareFromCompetition": "Dein Platz in gewerteten Runden",
+            "compareFromPractice": "Punkte: dein bestes Ergebnis bei jeder Aufgabe. XP: deine Erfolge",
+            "compareMoves": "Wie es sich verändert",
+            "compareMovesCompetition": "Steigt oder sinkt nach jeder Runde",
+            "compareMovesPractice": "Wächst in deinem Tempo",
+            "compareReach": "Wie weit es reicht",
+            "compareReachCompetition": "8 Titel ({first} – {last})",
+            "compareReachPractice": "50 Level ({first} – {last})",
+            "compareGrow": "So kommst du weiter",
+            "compareGrowCompetition": "Nimm an gewerteten Runden teil",
+            "compareGrowPractice": "Löse Aufgaben und sammle Erfolge",
+            "compareNote": "Das Training bereitet dich auf die Runden vor, und die Runden zeigen dir, woran du als Nächstes arbeiten kannst.",
+            "levelsTitle": "Die Level",
+            "levelsLead": "Jeder Erfolg gibt dir XP: deine erste gelöste Aufgabe, eine Serie von Tagen, ein veröffentlichter Artikel. XP erhöhen dein Level, von 1 bis 50.",
+            "levelsColTier": "Stufe",
+            "levelsColLevels": "Level",
+            "faqEveryoneQuestion": "Für wen ist das Rating?",
+            "faqEveryoneAnswer": "Für alle: Schüler, Studierende oder Berufstätige. Nur die Ergebnisse in gewerteten Runden zählen. Manche Runden, etwa die der Olympiade, sind nur für Schüler, an allen anderen kann jeder teilnehmen."
+        },
+        "tracks": {
+            "label": "Rangliste wählen",
+            "difference": "Rating oder Level: Was ist der Unterschied?",
+            "competition": "Wettbewerb",
+            "competitionWhat": "Rating und Titel",
+            "competitionHint": "Wettbewerbsleistung. Sie kommt nur aus gewerteten Runden und steigt oder sinkt nach jeder davon.",
+            "practice": "Training",
+            "practiceWhat": "Punkte, XP und Level",
+            "practiceHint": "Gesammelte Erfahrung. Sie kommt aus Aufgaben und Erfolgen, wächst mit der Zeit und verändert das Rating nicht.",
+            "practiceHeading": "Trainings-Rangliste",
+            "practiceDescription": "Punkte aus dem besten Ergebnis bei jeder Aufgabe. Sie verändern das Rating nicht.",
+            "nextLevel": "Noch {xp} XP bis Level {level}",
+            "nextLevelLabel": "Zum nächsten Level",
+            "points": "Punkte",
+            "pointsPlace": "Platz nach Punkten"
+        },
+        "nextRound": {
+            "upcoming": "Nächste gewertete Runde",
+            "running": "Gewertete Runde läuft",
+            "starts": "Beginnt: {date}",
+            "ends": "Endet: {date}",
+            "open": "Runde ansehen"
+        },
+        "chartTitle": "Rating-Verlauf"
     },
     "siteSwitcher": {
         "label": "Websites der Olimpiada AI",
@@ -4056,5 +4355,23 @@
             "eyebrow": "Regeln der Plattform"
         },
         "englishNotice": "Dieses Rechtsdokument ist derzeit nur auf Englisch verfügbar. Für Rückfragen oder eine barrierefreie Fassung wende dich an <email>contact@olimpiada-ai.ro</email>."
+    },
+    "leaders": {
+        "title": "Die Besten auf MLCompete",
+        "subtitle": "Die Ersten bei den Wettbewerben, nach Rating, und die Ersten bei den Aufgaben, nach Punkten. Der nächste Platz könnte deiner sein.",
+        "competitors": "Top {count} bei den Wettbewerben",
+        "competitorsLink": "Rangliste nach Rating",
+        "solvers": "Top {count} bei den Aufgaben",
+        "solversLink": "Rangliste nach Punkten",
+        "place": "Platz {place}:",
+        "solved": "{count, plural, one {# Aufgabe gelöst} other {# Aufgaben gelöst}}",
+        "points": "{count, plural, one {Punkt} other {Punkte}}",
+        "invite": "Das könntest du sein",
+        "inviteCompetition": "Nimm an einer Runde teil und steig in die Rangliste ein.",
+        "inviteCompetitionCta": "Wettbewerbe ansehen",
+        "inviteProblems": "Löse eine Aufgabe und sammle gleich Punkte.",
+        "inviteProblemsCta": "Aufgabe auswählen",
+        "pause": "Scrollen anhalten",
+        "play": "Scrollen starten"
     }
 }

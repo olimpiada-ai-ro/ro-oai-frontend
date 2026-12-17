@@ -1,5 +1,8 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
+import { OwnDirection } from '@/components/own-direction';
+import { useDirection } from '@radix-ui/react-direction';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
@@ -32,6 +35,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { cancelMembershipRequest, getMyMembershipRequests } from '@/lib/api';
 import { getInstitutionLocationLabel } from '@/lib/country-display';
+import { isolated, textDirection } from '@/lib/text-direction';
 import type { InstitutionType, MembershipRequest, RequestStatus } from '@/lib/types';
 import { useLocale } from '@/hooks/use-locale';
 import { useRouter } from '@/i18n/routing';
@@ -45,6 +49,7 @@ const requestDialogClassName = cn(
 
 export function MyRequestsView() {
     const t = useTranslations();
+    const page = useDirection();
     const { locale } = useLocale();
     const { status } = useSession();
     const router = useRouter();
@@ -95,9 +100,11 @@ export function MyRequestsView() {
         } catch (cancelError) {
             toast.error(t('myRequests.cancelError'), {
                 description:
-                    cancelError instanceof Error
-                        ? cancelError.message
-                        : t('myRequests.cancelErrorDescription'),
+                    cancelError instanceof Error ? (
+                        <OwnDirection>{cancelError.message}</OwnDirection>
+                    ) : (
+                        t('myRequests.cancelErrorDescription')
+                    ),
             });
         } finally {
             setCancelling(false);
@@ -195,7 +202,7 @@ export function MyRequestsView() {
                 className="mt-8"
                 icon={AlertTriangle}
                 title={t('myRequests.error')}
-                description={error}
+                description={<OwnDirection>{error}</OwnDirection>}
                 action={
                     <Button
                         type="button"
@@ -290,7 +297,17 @@ export function MyRequestsView() {
                                                 {t('myRequests.processedBy')}
                                             </dt>
                                             <dd className="mt-1 font-semibold text-[var(--platform-ink)]">
-                                                {request.processedByUsername ?? request.processedBy}
+                                                <bdi>
+                                                    <InlineUserName
+                                                        name={
+                                                            request.processedByUsername ??
+                                                            request.processedBy
+                                                        }
+                                                        identityPresentation={
+                                                            request.processedByIdentityPresentation
+                                                        }
+                                                    />
+                                                </bdi>
                                             </dd>
                                         </div>
                                     ) : null}
@@ -301,7 +318,10 @@ export function MyRequestsView() {
                                         <p className="font-semibold text-[var(--platform-ink)]">
                                             {t('myRequests.notes')}
                                         </p>
-                                        <p className="mt-2 whitespace-pre-wrap text-[var(--platform-ink-muted)]">
+                                        <p
+                                            dir={textDirection(request.notes, page)}
+                                            className="mt-2 whitespace-pre-wrap text-[var(--platform-ink-muted)]"
+                                        >
                                             {request.notes}
                                         </p>
                                     </div>
@@ -343,7 +363,10 @@ export function MyRequestsView() {
                         <AlertDialogTitle>{t('myRequests.cancelDialog.title')}</AlertDialogTitle>
                         <AlertDialogDescription className="text-[oklch(0.46_0.035_284)] dark:text-[oklch(0.72_0.025_288)]">
                             {t('myRequests.cancelDialog.description', {
-                                institution: selectedRequest?.institution.name || '',
+                                institution: isolated(
+                                    selectedRequest?.institution.name || '',
+                                    page,
+                                ),
                             })}
                         </AlertDialogDescription>
                     </AlertDialogHeader>

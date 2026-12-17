@@ -1,4 +1,4 @@
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 import createNextIntlPlugin from 'next-intl/plugin';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,12 +46,14 @@ const nextConfig = {
         imageSizes: [32, 48, 64, 96, 128, 256, 384],
         // Minimize layout shift with proper sizing
         minimumCacheTTL: 14400,
-        // Allow external image domains if needed
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: '**',
-            },
+        // The optimizer serves the two logos and nothing else: the header and footer show
+        // them, and the backend's emails link `/_next/image?url=%2Flogo-dark.png&w=256&q=75`.
+        // No remote host is allowed. It used to fetch from any `https` host, so anybody could
+        // have the server download and decode an image of their choosing. Articles show their
+        // uploaded images through the site's own `/article-media/` route instead.
+        localPatterns: [
+            { pathname: '/logo.png', search: '' },
+            { pathname: '/logo-dark.png', search: '' },
         ],
     },
     output: 'standalone',
@@ -62,13 +64,9 @@ const nextConfig = {
     // Performance optimizations
     compiler: {
         removeConsole: process.env.NODE_ENV === 'production',
-        // Sentry's own bundleSizeOptimizations reach only webpack builds. This build uses
-        // Turbopack, so the SDK's debug statements are dropped here instead: it guards them
-        // behind __SENTRY_DEBUG__ (Q-11). Sentry's `debug` option stops working; nothing else
-        // changes in what is reported.
-        define: {
-            __SENTRY_DEBUG__: 'false',
-        },
+        // No `define` of `__SENTRY_DEBUG__` here (Q-11): Next.js writes every define as JSON,
+        // so `'false'` arrived as the string "false", which is true, and the SDK's debug code
+        // stayed in the bundle. Since 10.77.1 the SDK sets it to `false` for Turbopack itself.
     },
     // Reduce bundle size
     cacheComponents: false,

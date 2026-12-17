@@ -15,6 +15,9 @@ export const IDENTITY_FONTS = ['DEFAULT', 'DISPLAY', 'SERIF', 'MONO'] as const;
 
 export const IDENTITY_EFFECTS = ['NONE', 'SHIMMER', 'GLITTER', 'GLOW'] as const;
 
+export const IDENTITY_BADGE_ICONS = ['SHIELD_CHECK'] as const;
+export type IdentityBadgeIcon = (typeof IDENTITY_BADGE_ICONS)[number];
+
 export const IDENTITY_PREFIX_EMOJIS = [
     'NONE',
     'CROWN',
@@ -53,11 +56,13 @@ export type PublicUsernameStyle = {
 export type IdentityPresentation = {
     title: PublicUserTitle;
     usernameStyle: PublicUsernameStyle;
+    badgeIcon?: IdentityBadgeIcon;
 };
 
 export type IdentityPresentationSurface =
     | 'PROFILE'
     | 'AUTHOR'
+    | 'COMMUNITY'
     | 'GLOBAL_LEADERBOARD'
     | 'PROBLEM_LEADERBOARD'
     | 'CASUAL_COMPETITION_LEADERBOARD'
@@ -66,6 +71,7 @@ export type IdentityPresentationSurface =
 const PRESENTATION_SURFACES = new Set<IdentityPresentationSurface>([
     'PROFILE',
     'AUTHOR',
+    'COMMUNITY',
     'GLOBAL_LEADERBOARD',
     'PROBLEM_LEADERBOARD',
     'CASUAL_COMPETITION_LEADERBOARD',
@@ -101,7 +107,9 @@ export function normalizeIdentityPresentation(value: unknown): IdentityPresentat
 
     if (!presentation || !title || !usernameStyle || !name) return null;
 
+    const badgeIcon = IDENTITY_BADGE_ICONS.find((icon) => icon === presentation.badgeIcon);
     return {
+        ...(badgeIcon ? { badgeIcon } : {}),
         title: {
             id:
                 typeof title.id === 'number' && Number.isFinite(title.id)

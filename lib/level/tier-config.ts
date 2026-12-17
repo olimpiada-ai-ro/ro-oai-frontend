@@ -36,10 +36,13 @@ export type TierConfig = {
 /**
  * Tier styling configuration for all level tiers.
  * Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 7.1, 7.3
+ *
+ * The tiers are named after their metals. The keys keep the names they had before the
+ * rating got its titles (task RT-02), which now own "Expert" and "Master".
  */
 export const TIER_CONFIG: Record<LevelTier, TierConfig> = {
     NOVICE: {
-        name: 'Novice',
+        name: 'Bronze',
         color: '#CD7F32',
         bgGradient: 'from-amber-700 to-amber-900',
         icon: '🥉',
@@ -51,7 +54,7 @@ export const TIER_CONFIG: Record<LevelTier, TierConfig> = {
         hasAnimatedEffects: false,
     },
     APPRENTICE: {
-        name: 'Apprentice',
+        name: 'Silver',
         color: '#C0C0C0',
         bgGradient: 'from-slate-400 to-slate-600',
         icon: '🥈',
@@ -63,7 +66,7 @@ export const TIER_CONFIG: Record<LevelTier, TierConfig> = {
         hasAnimatedEffects: false,
     },
     EXPERT: {
-        name: 'Expert',
+        name: 'Gold',
         color: '#FFD700',
         bgGradient: 'from-yellow-400 to-yellow-600',
         icon: '🥇',
@@ -75,10 +78,10 @@ export const TIER_CONFIG: Record<LevelTier, TierConfig> = {
         hasAnimatedEffects: true,
     },
     MASTER: {
-        name: 'Master',
+        name: 'Platinum',
         color: '#E5E4E2',
         bgGradient: 'from-cyan-200 to-blue-400',
-        icon: '💎',
+        icon: '🏆',
         glowColor: 'rgba(103, 232, 249, 0.6)',
         cssClass: 'platinum',
         borderColor: '#67E8F9',
@@ -87,10 +90,10 @@ export const TIER_CONFIG: Record<LevelTier, TierConfig> = {
         hasAnimatedEffects: true,
     },
     LEGEND: {
-        name: 'Legend',
+        name: 'Diamond',
         color: 'transparent',
         bgGradient: 'from-purple-500 via-pink-500 to-orange-500',
-        icon: '👑',
+        icon: '💎',
         glowColor: 'rgba(168, 85, 247, 0.7)',
         cssClass: 'prismatic',
         borderColor: '#A855F7',

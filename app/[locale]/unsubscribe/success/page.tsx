@@ -46,7 +46,10 @@ export default function UnsubscribeSuccessPage() {
                         >
                             <Link href="/">
                                 {t('goHome')}
-                                <ArrowRight className="ms-2 h-4 w-4" aria-hidden="true" />
+                                <ArrowRight
+                                    className="ms-2 h-4 w-4 rtl:rotate-180"
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     </div>

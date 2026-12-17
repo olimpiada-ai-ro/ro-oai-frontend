@@ -1,11 +1,14 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import * as React from 'react';
 import { Lock, Sparkles } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { textDirection } from '@/lib/text-direction';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import { AchievementIcon } from './achievement-icon';
 import type {
     Achievement,
     UserAchievement,
@@ -94,21 +97,21 @@ const rarityStyles: Record<
 const sizeStyles = {
     sm: {
         card: 'p-3',
-        icon: 'w-10 h-10 text-2xl',
+        icon: 'h-12 w-12 sm:h-14 sm:w-14',
         title: 'text-sm font-medium',
         description: 'text-xs',
         badge: 'text-[10px] px-1.5 py-0.5',
     },
     md: {
         card: 'p-4',
-        icon: 'w-14 h-14 text-3xl',
+        icon: 'h-16 w-16 sm:h-20 sm:w-20',
         title: 'text-base font-semibold',
         description: 'text-sm',
         badge: 'text-xs px-2 py-0.5',
     },
     lg: {
         card: 'p-5',
-        icon: 'w-18 h-18 text-4xl',
+        icon: 'h-20 w-20 sm:h-24 sm:w-24',
         title: 'text-lg font-bold',
         description: 'text-base',
         badge: 'text-sm px-2.5 py-1',
@@ -126,6 +129,8 @@ export interface AchievementCardProps {
     size?: 'sm' | 'md' | 'lg';
     /** Whether to show progress bar for locked achievements */
     showProgress?: boolean;
+    /** Optional unlock rate or comparison badge, laid out alongside the XP reward. */
+    footerBadge?: React.ReactNode;
     /** Click handler for selection */
     onSelect?: () => void;
     /** Whether the card is currently selected */
@@ -142,7 +147,7 @@ export interface AchievementCardProps {
  * - Compact, stable interaction feedback without decorative animation
  * - Progress bar for locked achievements
  * - "Almost There" indicator for progress >= 80%
- * - Lock icon overlay for unearned achievements
+ * - Lock indicator for unearned achievements
  * - Responsive size variants (sm, md, lg)
  * - Accessibility support with proper ARIA attributes
  *
@@ -161,12 +166,14 @@ export function AchievementCard({
     progress,
     size = 'md',
     showProgress = true,
+    footerBadge,
     onSelect,
     isSelected = false,
     className,
 }: AchievementCardProps) {
     const t = useTranslations('achievements');
     const format = useFormatter();
+    const page = useDirection();
     const isUnlocked = !!userAchievement;
     const rarity = achievement.rarity;
     const styles = rarityStyles[rarity];
@@ -186,7 +193,7 @@ export function AchievementCard({
     const isAlmostThere = !isUnlocked && progressPercent >= 80;
     const accessibleLabel = `${achievementName}, ${rarityText}, ${isUnlocked ? t('unlocked') : t('locked')}`;
     const cardClassName = cn(
-        'achievement-register-card relative h-full border bg-card text-card-foreground transition-[border-color,box-shadow,transform] duration-200',
+        'achievement-register-card relative flex h-full min-w-0 flex-col border bg-card text-card-foreground transition-[border-color,box-shadow,transform] duration-200',
         sizeStyle.card,
         !isUnlocked && 'border-dashed',
         isSelected && 'ring-2 ring-[var(--platform-violet,hsl(var(--primary)))] ring-offset-2',
@@ -201,42 +208,31 @@ export function AchievementCard({
                 className={cn('absolute inset-x-0 top-0 h-1', styles.swatch)}
                 aria-hidden="true"
             />
-            {/* Lock overlay for unearned achievements */}
-            {!isUnlocked && (
-                <div className="absolute end-2 top-3 z-10" aria-hidden="true">
-                    <Lock className="h-4 w-4 text-[var(--platform-ink-muted)]" />
-                </div>
-            )}
-
             <div className="flex gap-3 pt-1">
-                {/* Achievement Icon */}
-                <div
-                    className={cn(
-                        'flex shrink-0 items-center justify-center border border-border bg-muted/40',
-                        sizeStyle.icon,
-                        !isUnlocked && 'grayscale',
-                    )}
-                >
-                    {achievement.iconUrl ? (
-                        <img
-                            src={achievement.iconUrl}
-                            alt=""
-                            className="h-full w-full object-contain"
-                            aria-hidden="true"
-                        />
-                    ) : (
-                        <span aria-hidden="true">🏆</span>
-                    )}
-                </div>
+                <AchievementIcon
+                    src={achievement.iconUrl}
+                    className={cn(sizeStyle.icon, 'shrink-0', !isUnlocked && 'saturate-[0.7]')}
+                />
 
                 {/* Content */}
                 <div className="flex-1 min-w-0 space-y-1">
-                    {/* Header with name and rarity badge */}
                     <div className="flex items-start justify-between gap-2">
-                        <h3 className={cn(sizeStyle.title, 'truncate')}>{achievementName}</h3>
+                        <h3
+                            className={cn(sizeStyle.title, 'leading-snug [overflow-wrap:anywhere]')}
+                        >
+                            {achievementName}
+                        </h3>
+                        {!isUnlocked && (
+                            <Lock
+                                aria-hidden="true"
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--platform-ink-muted)]"
+                            />
+                        )}
+                    </div>
+                    <div>
                         <Badge
                             variant="outline"
-                            className={cn(sizeStyle.badge, styles.badge, 'flex-shrink-0')}
+                            className={cn(sizeStyle.badge, styles.badge, 'max-w-full')}
                             aria-label={rarityText}
                         >
                             {/* Non-color rarity indicator: icon */}
@@ -252,12 +248,13 @@ export function AchievementCard({
                                     />
                                 ))}
                             </span>
-                            <span>{rarityText}</span>
+                            <span className="[overflow-wrap:anywhere]">{rarityText}</span>
                         </Badge>
                     </div>
 
                     {/* Description */}
                     <p
+                        dir={textDirection(achievementDescription, page)}
                         className={cn(
                             sizeStyle.description,
                             'line-clamp-2 text-[var(--platform-ink-muted)]',
@@ -269,13 +266,13 @@ export function AchievementCard({
                     {/* Progress section for locked achievements */}
                     {!isUnlocked && showProgress && progress && (
                         <div className="space-y-1 pt-1">
-                            <div className="flex items-center justify-between text-xs">
+                            <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs">
                                 <span className="text-[var(--platform-ink-muted)]">
                                     {format.number(progress.currentValue)} /{' '}
                                     {format.number(progress.targetValue)}
                                 </span>
                                 {isAlmostThere && (
-                                    <span className="flex items-center gap-1 text-yellow-600 dark:text-yellow-400 font-medium">
+                                    <span className="flex items-center gap-1 text-yellow-800 dark:text-yellow-400 font-medium">
                                         <Sparkles className="h-3 w-3" />
                                         {t('almostThere')}
                                     </span>
@@ -294,20 +291,24 @@ export function AchievementCard({
                             />
                         </div>
                     )}
-
-                    {/* XP reward */}
+                </div>
+            </div>
+            {(achievement.xpReward > 0 || footerBadge) && (
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
                     {achievement.xpReward > 0 && (
-                        <div
+                        <span
+                            dir="auto"
                             className={cn(
                                 sizeStyle.description,
-                                'pt-1 text-[var(--platform-ink-muted)]',
+                                'text-[var(--platform-ink-muted)]',
                             )}
                         >
                             {t('xpReward', { xp: format.number(achievement.xpReward) })}
-                        </div>
+                        </span>
                     )}
+                    {footerBadge && <div className="ms-auto">{footerBadge}</div>}
                 </div>
-            </div>
+            )}
         </>
     );
 

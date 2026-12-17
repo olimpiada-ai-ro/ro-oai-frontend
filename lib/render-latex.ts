@@ -1,5 +1,7 @@
 import katex from 'katex';
 
+import { tokenizeHtml } from '@/lib/html-tokens';
+
 const KATEX_OPTIONS = {
     throwOnError: false,
     output: 'htmlAndMathml' as const,
@@ -51,6 +53,7 @@ function escapeHtmlAttribute(value: string): string {
     return value
         .replace(/&/g, '&amp;')
         .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 }
@@ -79,7 +82,8 @@ function renderExpression(latex: string, displayMode: boolean): string {
 
 /**
  * Processes an HTML string, rendering LaTeX delimiters into KaTeX HTML.
- * Skips content inside <pre>, <code>, <script>, <style>, <textarea> tags.
+ * Only text is rendered: never tags, their attributes or comments, nor the content of
+ * <pre>, <code>, <svg>, <math>, <script>, <style>, <textarea> and the like.
  * Works in both server and client environments (no DOM dependency).
  * @param tooltip - Optional translated tooltip text for formulas (e.g. "Click to copy formula")
  */
@@ -93,34 +97,22 @@ export function renderLatex(html: string, tooltip?: string): string {
 
     const result: string[] = [];
     let skipDepth = 0;
-    let pos = 0;
-    const tagRegex = /<\/?([a-zA-Z][a-zA-Z0-9]*)[^>]*>/g;
-    let tagMatch: RegExpExecArray | null;
 
-    while ((tagMatch = tagRegex.exec(html)) !== null) {
-        const textBefore = html.slice(pos, tagMatch.index);
-        if (textBefore) {
-            result.push(skipDepth > 0 ? textBefore : processText(textBefore));
+    // Tags are found as a browser finds them, so that a `>` in a quoted attribute value does not
+    // end one and its value is never taken for text.
+    for (const token of tokenizeHtml(html)) {
+        const source = html.slice(token.start, token.end);
+        if (token.type === 'text') {
+            result.push(skipDepth > 0 ? source : processText(source));
+            continue;
         }
 
-        const fullTag = tagMatch[0];
-        const tagName = tagMatch[1];
-        result.push(fullTag);
-
-        if (SKIP_TAGS.test(tagName)) {
-            if (fullTag.startsWith('</')) {
-                skipDepth = Math.max(0, skipDepth - 1);
-            } else if (!fullTag.endsWith('/>')) {
-                skipDepth++;
-            }
+        result.push(source);
+        if (token.type === 'startTag' && SKIP_TAGS.test(token.name) && !token.selfClosing) {
+            skipDepth++;
+        } else if (token.type === 'endTag' && SKIP_TAGS.test(token.name)) {
+            skipDepth = Math.max(0, skipDepth - 1);
         }
-
-        pos = tagMatch.index + fullTag.length;
-    }
-
-    const remaining = html.slice(pos);
-    if (remaining) {
-        result.push(skipDepth > 0 ? remaining : processText(remaining));
     }
 
     return result.join('');

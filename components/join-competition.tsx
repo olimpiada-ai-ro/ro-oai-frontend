@@ -1,6 +1,8 @@
 'use client';
 
+import { isolated, textDirection } from '@/lib/text-direction';
 import type { BasicCompetitionUserResponse } from '@/lib/types';
+import { useDirection } from '@radix-ui/react-direction';
 import { FormEvent, useState, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { fetchApi } from '@/lib/api';
@@ -17,6 +19,7 @@ import { ArrowLeft, Trophy } from 'lucide-react';
 
 import { PlatformPageShell, PlatformPageHeader } from '@/components/platform-page-shell';
 import { OrganizerDataConsentChoice } from '@/components/competition-organizer-data-consent';
+import { OwnDirection } from '@/components/own-direction';
 import type { CompetitionOrganizerDataConsent } from '@/lib/competition-hosting';
 
 export type JoinCompetitionProps = {
@@ -62,6 +65,7 @@ export function JoinCompetition({ competition, organizerDataConsent }: JoinCompe
     );
     const router = useRouter();
     const t = useTranslations('join');
+    const page = useDirection();
     const tRequired = useTranslations('requiredFields');
 
     const handleRequiredFieldChange = (field: keyof RequiredFieldsUpdateRequest, value: string) => {
@@ -216,12 +220,13 @@ export function JoinCompetition({ competition, organizerDataConsent }: JoinCompe
     const header = (
         <PlatformPageHeader
             title={competition.name}
+            titleDir={textDirection(competition.name, page)}
             eyebrow={t('title')}
             icon={Trophy}
             description={
                 competition.inviteLinkOnly
                     ? t('inviteLinkRequired')
-                    : t('description', { name: competition.name })
+                    : t('description', { name: isolated(competition.name, page) })
             }
             aside={competition.antiCheatEnabled ? <AntiCheatBadge enabled size="md" /> : null}
         />
@@ -274,7 +279,7 @@ export function JoinCompetition({ competition, organizerDataConsent }: JoinCompe
                             <div className="space-y-5 border-t border-[var(--platform-line)] pt-6">
                                 <p className="max-w-2xl text-sm font-medium leading-6 text-[var(--platform-ink-muted)]">
                                     {tRequired('dialog.description', {
-                                        competitionName: competition.name,
+                                        competitionName: isolated(competition.name, page),
                                     })}
                                 </p>
 
@@ -292,7 +297,7 @@ export function JoinCompetition({ competition, organizerDataConsent }: JoinCompe
                             <div className="space-y-4 border-t border-[var(--platform-line)] pt-6">
                                 <p className="text-sm font-medium leading-6 text-[var(--platform-ink-muted)]">
                                     {tRequired('dialog.description', {
-                                        competitionName: competition.name,
+                                        competitionName: isolated(competition.name, page),
                                     })}
                                 </p>
                                 <div className="space-y-2">
@@ -327,7 +332,7 @@ export function JoinCompetition({ competition, organizerDataConsent }: JoinCompe
                             className="border border-red-500/35 bg-red-500/10 p-3 text-sm font-medium text-red-700 dark:text-red-300"
                             role="alert"
                         >
-                            {error}
+                            <OwnDirection>{error}</OwnDirection>
                         </p>
                     ) : null}
 

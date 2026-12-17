@@ -72,7 +72,7 @@ describe('competition invitation consent', () => {
         expect(mocks.replace).toHaveBeenCalledWith('/competitions/42');
     });
 
-    it('collects only the configured fields when redeeming a shared competition link', async () => {
+    it('submits only the configured fields from a translated shared-link form', async () => {
         render(
             <CompetitionInvitation
                 invitationHandle="safe-handle"
@@ -99,7 +99,14 @@ describe('competition invitation consent', () => {
         fireEvent.change(screen.getByLabelText('fields.phone'), {
             target: { value: '0700000000' },
         });
-        fireEvent.click(screen.getByRole('button', { name: 'accept' }));
+        const accept = screen.getByRole('button', { name: 'accept' });
+        const label = document.createTreeWalker(accept, NodeFilter.SHOW_TEXT).nextNode() as Text;
+        const translation = document.createElement('font');
+        translation.textContent = 'Accept invitation';
+        label.replaceWith(translation);
+        fireEvent.click(accept);
+        expect(accept).toBeDisabled();
+        expect(accept).toHaveTextContent('accepting');
         await waitFor(() =>
             expect(mocks.redeemStoredCompetitionInvitation).toHaveBeenCalledWith(
                 'safe-handle',

@@ -102,6 +102,73 @@ describe('sensitive telemetry scrubbing', () => {
         ).toBeNull();
     });
 
+    it('drops the cookies and credential headers Sentry copies from the request', () => {
+        // The shape Sentry 10 gave a transaction for a signed-in page view (seen 9 Dec 2026).
+        const transaction = {
+            request: {
+                url: 'https://platform.example/ro/problems/374',
+                cookies: { 'next-auth.session-token': 'session-secret', theme: 'cookie-secret' },
+                headers: {
+                    cookie: 'next-auth.session-token=session-secret; theme=cookie-secret',
+                    Authorization: 'Bearer bearer-secret',
+                    'Proxy-Authorization': 'Basic proxy-secret',
+                    'set-cookie': 'next-auth.session-token=session-secret',
+                    // What the middleware sets, as Next.js passes it on to the page.
+                    'x-middleware-set-cookie': 'next-auth.session-token=session-secret; Path=/',
+                    host: 'platform.example',
+                    'user-agent': 'curl/8.7.1',
+                },
+            },
+            contexts: {
+                trace: {
+                    data: {
+                        'http.request.header.cookie.theme': 'cookie-secret',
+                        'http.request.header.cookie.next_auth.session_token': '[Filtered]',
+                        'http.request.header.authorization': '[Filtered]',
+                        'http.response.header.set_cookie': 'next-auth.session-token=session-secret',
+                        'http.request.header.x_middleware_set_cookie':
+                            'next-auth.session-token=session-secret',
+                        'http.request.header.user_agent': 'curl/8.7.1',
+                        'http.route': '/[locale]/problems/[id]',
+                    },
+                },
+            },
+            spans: [
+                {
+                    data: {
+                        'http.request.header.cookie': 'theme=cookie-secret',
+                        'http.method': 'GET',
+                    },
+                },
+            ],
+        };
+
+        const scrubbed = scrubOrDropSensitiveEvent(transaction);
+
+        expect(scrubbed?.request).toEqual({
+            url: 'https://platform.example/ro/problems/374',
+            headers: { host: 'platform.example', 'user-agent': 'curl/8.7.1' },
+        });
+        expect(scrubbed?.contexts.trace.data).toEqual({
+            'http.request.header.user_agent': 'curl/8.7.1',
+            'http.route': '/[locale]/problems/[id]',
+        });
+        expect(scrubbed?.spans).toEqual([{ data: { 'http.method': 'GET' } }]);
+        expect(JSON.stringify(scrubbed)).not.toContain('secret');
+        // The event Sentry holds stays as it was: the scrubber works on a copy.
+        expect(transaction.request.cookies.theme).toBe('cookie-secret');
+    });
+
+    it('leaves events without request data as they are', () => {
+        const event = { message: 'Rendering failed', tags: { route: '/ro' } };
+        expect(scrubOrDropSensitiveEvent(event)).toEqual(event);
+        expect(
+            scrubOrDropSensitiveEvent({ request: { url: 'https://platform.example/ro' } }),
+        ).toEqual({
+            request: { url: 'https://platform.example/ro' },
+        });
+    });
+
     it('suppresses analytics on the competition invitation landing route before token exchange', () => {
         expect(shouldSuppressInvitationAnalytics('/ro/competition-invitations/accept')).toBe(true);
         expect(

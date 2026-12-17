@@ -108,4 +108,31 @@ describe('CountryListView', () => {
         });
         expect(screen.getByRole('link', { name: /Romania/i })).toBeTruthy();
     });
+
+    it.each([
+        ['olanda', 'the Romanian name of the API'],
+        ['holland', 'its everyday name'],
+    ])('finds a country by "%s", %s, like the country selector', async (typed) => {
+        getCountryOverviewsMock.mockResolvedValue([
+            ...countryOverviews,
+            {
+                ...countryOverviews[1],
+                country: {
+                    code: 'NL',
+                    name: 'Netherlands',
+                    nameRo: 'Olanda',
+                    flagEmoji: '🇳🇱',
+                },
+            },
+        ]);
+        const user = userEvent.setup();
+        render(<CountryListView />);
+        await screen.findByRole('link', { name: /Netherlands/i });
+
+        await user.type(screen.getByLabelText('Search countries'), typed);
+
+        const links = screen.getAllByRole('link');
+        expect(links).toHaveLength(1);
+        expect(links[0].getAttribute('href')).toBe('/countries/NL');
+    });
 });

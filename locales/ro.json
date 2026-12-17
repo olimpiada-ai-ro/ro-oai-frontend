@@ -505,11 +505,146 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "Text Markdown editabil"
+        },
+        "toolbar": {
+            "undo": "Anulează ({shortcut})",
+            "redo": "Refă ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Tipul blocului",
+                "selectBlockTypeTooltip": "Alege tipul blocului"
+            },
+            "blockTypes": {
+                "paragraph": "Paragraf",
+                "quote": "Citat",
+                "heading": "Titlu {level}"
+            },
+            "bold": "Aldin",
+            "removeBold": "Elimină formatarea aldină",
+            "italic": "Cursiv",
+            "removeItalic": "Elimină formatarea cursivă",
+            "underline": "Subliniat",
+            "removeUnderline": "Elimină sublinierea",
+            "strikethrough": "Tăiat",
+            "removeStrikethrough": "Elimină tăierea",
+            "inlineCode": "Cod în text",
+            "removeInlineCode": "Elimină formatarea de cod",
+            "toggleGroup": "Grup de butoane",
+            "bulletedList": "Listă cu marcatori",
+            "numberedList": "Listă numerotată",
+            "checkList": "Listă de verificare",
+            "richText": "Editor vizual",
+            "source": "Markdown",
+            "image": "Adaugă imagine",
+            "link": "Adaugă link",
+            "table": "Adaugă tabel",
+            "codeBlock": "Adaugă bloc de cod",
+            "thematicBreak": "Adaugă separator"
+        },
+        "codeBlock": {
+            "language": "Limbajul blocului de cod",
+            "selectLanguage": "Alege limbajul blocului de cod",
+            "inlineLanguage": "Limbaj"
+        },
+        "codeblock": {
+            "delete": "Șterge blocul de cod",
+            "continueAfter": "Continuă după bloc",
+            "continueAfterHint": "Creează un paragraf după blocul de cod. Poți folosi și Ctrl sau Command + Enter."
+        },
+        "createLink": {
+            "url": "Adresa web (URL)",
+            "urlPlaceholder": "Alege sau lipește o adresă web",
+            "text": "Textul linkului",
+            "textTooltip": "Textul afișat în locul adresei",
+            "title": "Titlul linkului",
+            "titleTooltip": "Titlul care apare când ții cursorul pe link",
+            "saveTooltip": "Salvează linkul",
+            "cancelTooltip": "Anulează modificarea"
+        },
+        "linkPreview": {
+            "open": "Deschide {url} într-o filă nouă",
+            "edit": "Editează linkul",
+            "copyToClipboard": "Copiază linkul",
+            "copied": "Copiat!",
+            "remove": "Elimină linkul"
+        },
+        "imageEditor": {
+            "deleteImage": "Elimină imaginea",
+            "editImage": "Editează imaginea"
+        },
+        "uploadImage": {
+            "dialogTitle": "Adaugă o imagine",
+            "description": "Alege un fișier PNG sau JPEG de maximum 1 MB.",
+            "uploadInstructions": "Încarcă o imagine de pe dispozitiv",
+            "alt": "Text alternativ",
+            "title": "Titlu opțional",
+            "fileRequired": "Alege o imagine înainte de a continua.",
+            "uploadError": "Imaginea nu a putut fi încărcată.",
+            "uploading": "Se încarcă...",
+            "add": "Adaugă imaginea"
+        },
+        "table": {
+            "deleteTable": "Șterge tabelul",
+            "columnMenu": "Meniul coloanei",
+            "textAlignment": "Alinierea textului",
+            "alignLeft": "Aliniază la stânga",
+            "alignCenter": "Aliniază la centru",
+            "alignRight": "Aliniază la dreapta",
+            "insertColumnLeft": "Adaugă o coloană la stânga",
+            "insertColumnRight": "Adaugă o coloană la dreapta",
+            "deleteColumn": "Șterge această coloană",
+            "rowMenu": "Meniul rândului",
+            "insertRowAbove": "Adaugă un rând deasupra",
+            "insertRowBelow": "Adaugă un rând dedesubt",
+            "deleteRow": "Șterge acest rând",
+            "addColumn": "Adaugă o coloană",
+            "addRow": "Adaugă un rând"
+        },
+        "dialogControls": {
+            "save": "Salvează",
+            "cancel": "Anulează"
+        },
+        "code": {
+            "area": "Cod",
+            "find": "Caută",
+            "replaceWith": "Înlocuiește cu",
+            "next": "următoarea",
+            "previous": "precedenta",
+            "all": "toate",
+            "matchCase": "diferențiază majusculele",
+            "regexp": "regex",
+            "byWord": "cuvinte întregi",
+            "replace": "înlocuiește",
+            "replaceAll": "înlocuiește tot",
+            "close": "închide",
+            "currentMatch": "potrivirea curentă",
+            "onLine": "pe linia",
+            "replacedMatch": "potrivirea de pe linia {line} a fost înlocuită",
+            "replacedMatches": "potriviri înlocuite: {count}",
+            "goToLine": "Mergi la linia",
+            "go": "OK",
+            "foldLine": "Restrânge linia",
+            "unfoldLine": "Extinde linia",
+            "foldedCode": "cod restrâns",
+            "unfold": "extinde",
+            "foldedLines": "Linii restrânse: de la",
+            "unfoldedLines": "Linii extinse: de la",
+            "to": "până la",
+            "selectionDeleted": "Textul selectat a fost șters",
+            "completions": "Sugestii",
+            "controlCharacter": "Caracter de control",
+            "diagnostics": "Probleme în cod",
+            "noDiagnostics": "Nicio problemă în cod"
+        }
+    },
     "header": {
         "openMenu": "Deschide meniul",
         "closeMenu": "Închide meniul",
         "changeLanguage": "Schimbă limba",
-        "userMenu": "Meniu utilizator"
+        "userMenu": "Meniu utilizator",
+        "liveCompetitions": "În desfășurare: {count}"
     },
     "learningMaterials": {
         "badge": "Nou",
@@ -540,7 +675,7 @@
         "subtitle": "Învață prin practică: antrenează modele, rezolvă provocări reale și urcă în clasament.",
         "ctaExplore": "Explorează problemele",
         "oniaTitle": "Pregătește-te pentru ONIA {season}",
-        "oniaSubtitle": "Probleme reale de machine learning, evaluate automat și explicate în română. Gratuit, de la primul tău model până la Lot.",
+        "oniaSubtitle": "Probleme reale de machine learning, evaluate automat și explicate în română. Gratuit pentru elevi, studenți și profesioniști, de la primul tău model până la Lot.",
         "ctaPractice": "Începe să exersezi",
         "entryPathsLabel": "Alege-ți drumul",
         "oniaStages": {
@@ -794,7 +929,7 @@
     },
     "leaderboard": {
         "title": "Clasament global",
-        "subtitle": "Cei mai buni participanți din toate provocările de învățare automată",
+        "subtitle": "Două clasamente: ratingul, din competiții, și punctele, din probleme.",
         "fullLeaderboard": "Clasament complet",
         "fullLeaderboardDesc": "Toți participanții ordonați după scorul total",
         "rank": "Loc",
@@ -855,8 +990,8 @@
         },
         "seasonSection": {
             "title": "Clasamentul sezonului {season}",
-            "institutionDescription": "Elevii acestei școli, după punctele câștigate de la 1 septembrie.",
-            "countyDescription": "Elevii din acest județ, după punctele câștigate de la 1 septembrie.",
+            "institutionDescription": "Participanții din această instituție, după punctele câștigate de la 1 septembrie.",
+            "countyDescription": "Participanții din acest județ, după punctele câștigate de la 1 septembrie.",
             "empty": "Nimeni de aici nu are încă puncte în acest sezon.",
             "error": "Nu am putut încărca clasamentul sezonului."
         }
@@ -890,6 +1025,8 @@
         "privacySettingsDesc": "Controlează confidențialitatea și preferințele de partajare a datelor.",
         "publicProfile": "Profil public",
         "publicProfileDesc": "Fă profilul tău vizibil pentru alți utilizatori",
+        "searchEngineIndexing": "Afișează în motoarele de căutare",
+        "searchEngineIndexingDesc": "Permite ca Google și alte motoare de căutare să îți listeze profilul public. După ce dezactivezi opțiunea, poate dura câteva săptămâni până dispare din rezultate.",
         "showInLeaderboard": "Afișează în clasament",
         "showInLeaderboardDesc": "Afișează clasarea ta în clasamentele publice",
         "shareSubmissionHistory": "Partajează istoricul soluțiilor",
@@ -897,7 +1034,7 @@
         "publicEmail": "Email public",
         "publicEmailDesc": "Fă email-ul tău vizibil pentru alți utilizatori",
         "publicName": "Nume public",
-        "publicNameDesc": "Fă prenumele și numele de familie vizibile pentru alți utilizatori",
+        "publicNameDesc": "Afișează prenumele și numele pe profilul tău. Astfel poți fi găsit după nume, aici și în motoarele de căutare.",
         "practice": {
             "title": "Ritmul tău de exersare",
             "description": "Un rezumat pe email o dată pe săptămână, rezumatul de după fiecare rundă și seria pe care o urmărești în panoul Astăzi.",
@@ -925,6 +1062,24 @@
             "saved": "Salvat.",
             "saveError": "Nu am putut salva. Încearcă din nou."
         },
+        "discord": {
+            "generate": "Generează codul aici, pe MLCompete, și copiază-l. Ai cinci minute să-l folosești.",
+            "expiresAt": "Copiază codul de mai jos. Expiră la {time}.",
+            "instructions": "Pe serverul ONIA, în #mlcompete, scrie <command>/link</command> și alege comanda aplicației ONIA. Lipește codul în câmpul <field>code</field> și apasă Enter. Nu trimite codul în chat.",
+            "description": "<command>/progress</command> îți publică rezultatele în canal. Alege <command>private:True</command> ca să le vezi doar tu. Dacă vrei să le publici apoi, apasă <share>Distribuie</share>.",
+            "commands": "Răspunsurile la <command>/challenge</command> și <command>/help</command> sunt publice. Cu <command>/unlink</command> deconectezi conturile.",
+            "retention": "MLCompete păstrează ID-ul tău de Discord cât timp conturile sunt conectate.",
+            "join": "Intră pe serverul ONIA",
+            "guide": "Ghid pentru MLCompete și Academia AI",
+            "create": "Generează codul de conectare",
+            "check": "Verifică legătura",
+            "linked": "Conturi conectate",
+            "unlinked": "Conturile nu sunt conectate.",
+            "unlink": "Deconectează conturile",
+            "expired": "Codul a expirat. Dacă nu ai conectat conturile, generează un cod nou.",
+            "copyFailed": "Selectează codul și copiază-l manual.",
+            "error": "Nu am putut actualiza legătura dintre conturi. Mai încearcă o dată."
+        },
         "emailVisibility": {
             "title": "Emailul pe profil",
             "description": "Emailul tău este ascuns implicit pentru ceilalți utilizatori. Activează opțiunea doar dacă vrei ca cei care îți deschid profilul să vadă o adresă de contact.",
@@ -947,7 +1102,7 @@
             "enabledSince": "Activat din {date}",
             "resend": "Trimite din nou linkul",
             "resent": "Am trimis un nou link de confirmare.",
-            "tooSoon": "Așteaptă un minut înainte să trimiți alt email.",
+            "tooSoon": "Poți trimite un email pe minut și cel mult 10 în 24 de ore. Încearcă mai târziu.",
             "saveError": "Nu am putut salva vizibilitatea emailului. Încearcă din nou."
         },
         "consentGeneralAnouncements": "Anunțuri Generale",
@@ -1544,13 +1699,17 @@
             "title": "Competiții în prim-plan",
             "subtitle": "Descoperă rundele importante și urmărește calendarul competițional.",
             "viewAll": "Vezi toate competițiile"
+        },
+        "live": {
+            "title": "În desfășurare acum",
+            "subtitle": "Sunt deschise chiar acum. Intră, trimite soluții și urcă în clasament cât mai e timp."
         }
     },
     "competitionMode": {
-        "title": "Ești într-o rundă în mod competiție",
+        "title": "Platforma este în mod competiție",
         "badge": "În desfășurare",
-        "description": "Până la sfârșitul rundei, exersarea este închisă pentru tine, pentru că participi la o rundă care se desfășoară în mod competiție. După ce runda se încheie, totul redevine disponibil.",
-        "closedLabel": "Închise pentru tine până atunci",
+        "description": "Modul competiție este activ. Antrenamentul este închis pentru toată lumea, autentificat sau nu, până la dezactivarea modului.",
+        "closedLabel": "Închise cât timp modul este activ",
         "closed": {
             "problems": "Probleme",
             "path": "Drumul ONIA",
@@ -1558,13 +1717,7 @@
             "editorials": "Editoriale",
             "articles": "Articole"
         },
-        "open": "Runda ta și pagina de competiții rămân deschise.",
-        "visitor": {
-            "title": "Platforma este în mod competiție",
-            "description": "Se desfășoară o rundă în mod competiție, iar până la sfârșitul ei exersarea este închisă. După ce runda se încheie, totul redevine disponibil.",
-            "closedLabel": "Închise până atunci",
-            "open": "Pagina de competiții rămâne deschisă."
-        }
+        "open": "Pagina de competiții rămâne deschisă."
     },
     "competitionSeries": {
         "eyebrow": "Serie de competiții",
@@ -2077,7 +2230,9 @@
             "RARE": "Rar",
             "EPIC": "Epic",
             "LEGENDARY": "Legendar"
-        }
+        },
+        "levelNote": "Fiecare realizare îți dă XP, iar XP-ul îți crește nivelul. Ratingul este separat: vine doar din rundele cu rating.",
+        "levelNoteLink": "Care e diferența?"
     },
     "level": {
         "level": "Nivel",
@@ -2089,11 +2244,11 @@
         "viewAchievements": "Vezi Realizările",
         "maxLevel": "Nivel Maxim",
         "maxLevelAchieved": "Nivel Maxim Atins!",
-        "tierNovice": "Novice",
-        "tierApprentice": "Ucenic",
-        "tierExpert": "Expert",
-        "tierMaster": "Maestru",
-        "tierLegend": "Legendă",
+        "tierNovice": "Bronz",
+        "tierApprentice": "Argint",
+        "tierExpert": "Aur",
+        "tierMaster": "Platină",
+        "tierLegend": "Diamant",
         "levelUp": "Nivel Nou!",
         "newLevel": "Ai atins Nivelul {level}!",
         "tierChange": "Rang Nou: {tier}!",
@@ -2111,11 +2266,11 @@
             "tierReached": "Ai atins rangul {tier}!"
         },
         "tiers": {
-            "NOVICE": "Novice",
-            "APPRENTICE": "Ucenic",
-            "EXPERT": "Expert",
-            "MASTER": "Maestru",
-            "LEGEND": "Legendă"
+            "NOVICE": "Bronz",
+            "APPRENTICE": "Argint",
+            "EXPERT": "Aur",
+            "MASTER": "Platină",
+            "LEGEND": "Diamant"
         },
         "tierDescriptions": {
             "NOVICE": "Nivelurile 1-10: Începutul călătoriei",
@@ -2962,8 +3117,12 @@
                 "title": "Alege cum vrei să începi",
                 "description": "Poți solicita doar competiția sau poți include de la început propuneri de probleme pentru verificare."
             },
-            "details": { "title": "Detaliile competiției" },
-            "settings": { "title": "Program și setări" },
+            "details": {
+                "title": "Detaliile competiției"
+            },
+            "settings": {
+                "title": "Program și setări"
+            },
             "problems": {
                 "title": "Probleme",
                 "withProblems": "Trebuie să trimiți la verificare cel puțin o problemă asociată înainte de a trimite această cerere de găzduire.",
@@ -3567,28 +3726,172 @@
         }
     },
     "rating": {
-        "tiers": {
-            "PERCEPTRON": "Perceptron",
-            "NETWORK": "Rețea",
-            "ENSEMBLE": "Ansamblu",
-            "TRANSFORMER": "Transformer",
-            "SINGULARITY": "Singularitate"
+        "titles": {
+            "NOVICE": "Începător",
+            "APPRENTICE": "Ucenic",
+            "PRACTITIONER": "Practician",
+            "SPECIALIST": "Specialist",
+            "EXPERT": "Expert",
+            "CANDIDATE_MASTER": "Candidat Maestru",
+            "MASTER": "Maestru",
+            "GRANDMASTER": "Mare Maestru"
         },
-        "title": "Rating",
-        "description": "Se actualizează după fiecare rundă cu rating: urci când termini peste așteptări, cobori când termini sub ele.",
         "unrated": "Fără rating încă",
-        "unratedHint": "Ratingul apare după prima rundă cu rating la care participi.",
+        "unratedHint": "Ratingul apare după prima rundă cu rating la care participi. Toată lumea pornește de la {start}.",
         "unratedHintOther": "Ratingul apare după prima rundă cu rating.",
-        "current": "Rating actual",
-        "peak": "Maxim",
-        "contests": "{count, plural, one {# rundă} few {# runde} other {# de runde}}",
-        "nextTier": "Încă {points} puncte până la {tier}.",
-        "topTier": "Cel mai înalt nivel.",
-        "chartLabel": "Evoluția ratingului, rundă cu rundă",
-        "history": "Ultimele runde",
-        "place": "locul {rank} din {fieldSize}",
         "loadError": "Nu am putut încărca ratingul.",
-        "start": "Înainte de prima rundă cu rating"
+        "current": "Rating actual",
+        "sinceLastRound": "față de runda trecută",
+        "firstRating": "primul rating",
+        "peak": "Maxim",
+        "place": "Loc",
+        "placeAmong": "din {count}",
+        "placeTop": "primii {percent}%",
+        "placeHidden": "nu apare în clasamente",
+        "rounds": "Runde",
+        "roundsRated": "cu rating",
+        "bestRound": "Cea mai bună rundă",
+        "performance": "Performanță",
+        "nextTitleLabel": "Până la titlul următor",
+        "nextTitle": "{points, plural, one {Încă un punct} few {Încă # puncte} other {Încă # de puncte}} până la {title}",
+        "topTitle": "Cel mai înalt titlu",
+        "chartLabel": "Ratingul după fiecare rundă, desenat peste titluri",
+        "chartStart": "Start",
+        "chartStartHint": "De aici pornește toată lumea, înainte de prima rundă cu rating",
+        "legendRating": "Rating",
+        "legendPerformance": "Performanța din rundă",
+        "legendRange": "Intervalul estimat",
+        "tipPlace": "Loc",
+        "tipChange": "Schimbare",
+        "tipRange": "Interval",
+        "historyTitle": "Rundele, una câte una",
+        "colRound": "Runda",
+        "colPlace": "Loc",
+        "colChange": "Schimbare",
+        "colRating": "Rating",
+        "placeOf": "{rank} din {fieldSize}",
+        "countsHalf": "contează pe jumătate",
+        "became": "a devenit {title}",
+        "startsAs": "pornește ca {title}",
+        "deltaUp": "{points, plural, one {a urcat un punct} few {a urcat # puncte} other {a urcat # de puncte}}",
+        "deltaDown": "{points, plural, one {a coborât un punct} few {a coborât # puncte} other {a coborât # de puncte}}",
+        "deltaNone": "neschimbat",
+        "board": {
+            "heading": "Clasamentul după rating",
+            "description": "Toți cei care au cel puțin o rundă cu rating, în ordinea ratingului.",
+            "ratedCount": "{count, plural, one {# participant cu rating} few {# participanți cu rating} other {# de participanți cu rating}}",
+            "colPlace": "Loc",
+            "colUser": "Utilizator",
+            "colRating": "Rating",
+            "colRounds": "Runde",
+            "colLast": "Ultima rundă",
+            "colPeak": "Maxim",
+            "distributionTitle": "Cum sunt împărțite ratingurile",
+            "distributionHint": "Câți participanți sunt la fiecare 100 de puncte. Treci peste o coloană sau atinge-o ca să vezi titlul.",
+            "distributionYou": "Tu · {rating}",
+            "binLabel": "{from}–{to}: {count, plural, =0 {niciun participant} one {# participant} few {# participanți} other {# de participanți}}",
+            "empty": "Nimeni nu are încă rating",
+            "emptyHint": "Ratingurile apar după prima rundă cu rating.",
+            "you": "tu",
+            "colLevel": "Nivel",
+            "titleCount": "{count, plural, =0 {Încă nimeni} one {# participant} few {# participanți} other {# de participanți}}",
+            "titleShare": "{percent} din total"
+        },
+        "round": {
+            "rated": "Rundă cu rating",
+            "ratedHint": "Rezultatele finale schimbă ratingul participanților.",
+            "ratedHalf": "Rundă cu rating, contează pe jumătate",
+            "ratedHalfHint": "Rezultatele finale schimbă ratingul participanților, pe jumătate cât o rundă obișnuită.",
+            "colPerformance": "Performanță",
+            "colChange": "Schimbare de rating",
+            "newTitle": "titlu nou: {title}",
+            "firstRating": "primul rating"
+        },
+        "guide": {
+            "eyebrow": "Cum funcționează",
+            "title": "Rating și nivel",
+            "lead": "Pe MLCompete crești pe două căi. Ratingul și titlul arată cât de bine concurezi. Punctele și nivelul arată câtă experiență ai strâns. Amândouă sunt pentru toată lumea: elevi, studenți și profesioniști.",
+            "ladderTitle": "Titlurile",
+            "ladderLead": "Un titlu la fiecare 200 de puncte. Fiecare are semnul lui, așa că le deosebești și fără culoare.",
+            "ladderColTitle": "Titlu",
+            "ladderColFrom": "Rating",
+            "ladderColStudents": "Participanți acum",
+            "ladderFrom": "de la {rating}",
+            "ladderBelow": "sub {rating}",
+            "rulesTitle": "Regulile ratingului, pe scurt",
+            "ruleStartTitle": "Toată lumea pornește de la {start}",
+            "ruleStartBody": "Primele runde te duc repede acolo unde îți e locul. Cât timp sistemul nu e încă sigur pe tine, îți arată capătul prudent al estimării, așa că numărul urcă pe măsură ce participi.",
+            "rulePerformanceTitle": "Fiecare rundă îți dă o performanță",
+            "rulePerformanceBody": "Este ratingul la care locul tău din runda aceea ar fi fost exact cel așteptat, ținând cont de ceilalți participanți. Ratingul tău se mută spre performanță.",
+            "ruleBoundedTitle": "O rundă proastă nu te dărâmă",
+            "ruleBoundedBody": "Cu cât ai mai multe runde, cu atât o singură rundă te poate muta mai puțin: cel mult vreo 70 de puncte când concurezi constant.",
+            "ruleCompeteTitle": "Se schimbă doar când concurezi",
+            "ruleCompeteBody": "Ratingul nu scade cât timp lipsești, iar antrenamentul din afara rundelor cu rating nu îl schimbă.",
+            "ruleRoundsTitle": "Ce runde contează",
+            "ruleRoundsBody": "Rundele marcate „cu rating” contează după ce clasamentul lor final devine public. Locul tău din el stabilește pe cine ai depășit. Rundele relaxate contează pe jumătate.",
+            "faqTitle": "Întrebări",
+            "faqDownQuestion": "De ce mi-a scăzut ratingul, deși am terminat în prima jumătate?",
+            "faqDownAnswer": "Ratingul compară locul tău cu cel așteptat după ratingul tău și al celorlalți. Dacă în runda aceea se aștepta de la tine un loc mai bun, și un rezultat decent poate fi sub așteptări.",
+            "faqFirstQuestion": "De ce schimbă prima rundă atât de mult?",
+            "faqFirstAnswer": "Înainte de ea sistemul nu știe nimic despre tine. O singură rundă îi spune deja mult, așa că primele schimbări sunt mari, iar cele de mai târziu mici.",
+            "faqRangeQuestion": "Ce este intervalul estimat din grafic?",
+            "faqRangeAnswer": "Cât de sigur este sistemul în privința ta. Intervalul e larg la început și se îngustează cu fiecare rundă. Ratingul tău stă la capătul lui prudent.",
+            "faqTiesQuestion": "Contează egalitățile?",
+            "faqTiesAnswer": "Participanții cu același loc în clasamentul final sunt la egalitate: niciunul nu l-a depășit pe celălalt.",
+            "faqEarlyQuestion": "Am încheiat o rundă mai devreme. Contează?",
+            "faqEarlyAnswer": "Da. Contează toți cei din clasamentul final, mai puțin participanții descalificați.",
+            "faqPastQuestion": "Se poate schimba un rating din trecut?",
+            "faqPastAnswer": "Rar. Ratingurile se recalculează din clasamentele finale, așa că o corectură la o rundă veche, cum ar fi o descalificare, schimbă și ratingurile de după ea.",
+            "formula": "Formula este Elo-MMR, publicată de Aram Ebtekar și Paul Liu în 2021.",
+            "boardLink": "Vezi clasamentul după rating",
+            "compareTitle": "Care e diferența?",
+            "compareShows": "Ce arată",
+            "compareShowsCompetition": "Cât de bine concurezi față de ceilalți",
+            "compareShowsPractice": "Câtă experiență ai strâns",
+            "compareFrom": "De unde vine",
+            "compareFromCompetition": "Locul tău în rundele cu rating",
+            "compareFromPractice": "Punctele: cel mai bun scor la fiecare problemă. XP-ul: realizările",
+            "compareMoves": "Cum se mișcă",
+            "compareMovesCompetition": "Urcă sau coboară după fiecare rundă",
+            "compareMovesPractice": "Crește în ritmul tău",
+            "compareReach": "Până unde ajunge",
+            "compareReachCompetition": "8 titluri ({first} – {last})",
+            "compareReachPractice": "50 de niveluri ({first} – {last})",
+            "compareGrow": "Cum avansezi",
+            "compareGrowCompetition": "Participă la rundele cu rating",
+            "compareGrowPractice": "Rezolvă probleme și strânge realizări",
+            "compareNote": "Antrenamentul te pregătește pentru runde, iar rundele îți arată ce mai ai de exersat.",
+            "levelsTitle": "Nivelurile",
+            "levelsLead": "Fiecare realizare îți dă XP: prima problemă rezolvată, o serie de zile la rând, un articol publicat. XP-ul îți crește nivelul, de la 1 la 50.",
+            "levelsColTier": "Treaptă",
+            "levelsColLevels": "Niveluri",
+            "faqEveryoneQuestion": "Pentru cine este ratingul?",
+            "faqEveryoneAnswer": "Pentru oricine: elevi, studenți sau profesioniști. Contează doar rezultatele din rundele cu rating. Unele runde, cum sunt cele ale olimpiadei, sunt numai pentru elevi, iar la celelalte poate participa oricine."
+        },
+        "tracks": {
+            "label": "Alege clasamentul",
+            "difference": "Rating sau nivel: care e diferența?",
+            "competition": "Competiție",
+            "competitionWhat": "Rating și titlu",
+            "competitionHint": "Performanța competitivă. Vine doar din rundele cu rating și urcă sau coboară după fiecare.",
+            "practice": "Antrenament",
+            "practiceWhat": "Puncte, XP și nivel",
+            "practiceHint": "Experiența acumulată. Vine din probleme și realizări, crește în timp și nu schimbă ratingul.",
+            "practiceHeading": "Clasamentul de antrenament",
+            "practiceDescription": "Puncte din cel mai bun scor la fiecare problemă. Nu schimbă ratingul.",
+            "nextLevel": "Încă {xp} XP până la nivelul {level}",
+            "nextLevelLabel": "Până la nivelul următor",
+            "points": "Puncte",
+            "pointsPlace": "Loc după puncte"
+        },
+        "nextRound": {
+            "upcoming": "Următoarea rundă cu rating",
+            "running": "Rundă cu rating în desfășurare",
+            "starts": "Începe: {date}",
+            "ends": "Se încheie: {date}",
+            "open": "Vezi runda"
+        },
+        "chartTitle": "Evoluția ratingului"
     },
     "siteSwitcher": {
         "label": "Site-urile Olimpiadei de Inteligență Artificială",
@@ -4052,5 +4355,23 @@
             "eyebrow": "Regulile platformei"
         },
         "englishNotice": "Acest document juridic este disponibil momentan doar în limba engleză. Pentru clarificări sau o copie accesibilă, scrie la <email>contact@olimpiada-ai.ro</email>."
+    },
+    "leaders": {
+        "title": "Cei mai buni pe MLCompete",
+        "subtitle": "Primii la competiții, după rating, și primii la probleme, după puncte. Următorul loc poate fi al tău.",
+        "competitors": "Top {count} la competiții",
+        "competitorsLink": "Clasamentul după rating",
+        "solvers": "Top {count} la probleme",
+        "solversLink": "Clasamentul după puncte",
+        "place": "Locul {place}:",
+        "solved": "{count, plural, one {# problemă rezolvată} few {# probleme rezolvate} other {# de probleme rezolvate}}",
+        "points": "{count, plural, one {punct} few {puncte} other {puncte}}",
+        "invite": "Aici poți fi tu",
+        "inviteCompetition": "Participă la o rundă și intră în clasament.",
+        "inviteCompetitionCta": "Vezi competițiile",
+        "inviteProblems": "Rezolvă o problemă și primești puncte pe loc.",
+        "inviteProblemsCta": "Alege o problemă",
+        "pause": "Oprește defilarea",
+        "play": "Pornește defilarea"
     }
 }

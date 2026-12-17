@@ -1,6 +1,8 @@
 'use client';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { AdminTestBadge } from '@/components/admin-test-notice';
+import { OwnDirection } from '@/components/own-direction';
 import { Button } from '@/components/ui/button';
 import { formatTime } from '@/lib/i18n-formatting';
 import type { Locale, Submission } from '@/lib/types';
@@ -44,6 +46,7 @@ export function SubmissionStatus({ submission, error, onCloseAction }: Submissio
                 <h2 className="text-xl font-bold tracking-[-0.03em]">
                     {isSuccess ? t('success') : t('failed')}
                 </h2>
+                {submission?.adminTest && <AdminTestBadge />}
                 <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
                     {isSuccess ? t('successMessage') : t('failedMessage')}
                 </p>
@@ -63,12 +66,14 @@ export function SubmissionStatus({ submission, error, onCloseAction }: Submissio
                 ) : (
                     <Alert variant="destructive" className="rounded-none bg-red-500/10">
                         <AlertCircleIcon className="h-4 w-4" aria-hidden="true" />
-                        <AlertDescription>{error || t('uploadError')}</AlertDescription>
+                        <AlertDescription>
+                            <OwnDirection>{error || t('uploadError')}</OwnDirection>
+                        </AlertDescription>
                     </Alert>
                 )}
 
                 {!!submission && (
-                    <dl className="grid grid-cols-2 divide-x divide-[oklch(0.79_0.04_289)] border-y border-[oklch(0.79_0.04_289)] dark:divide-[oklch(0.34_0.055_287)] dark:border-[oklch(0.34_0.055_287)]">
+                    <dl className="grid grid-cols-2 divide-x rtl:divide-x-reverse divide-[oklch(0.79_0.04_289)] border-y border-[oklch(0.79_0.04_289)] dark:divide-[oklch(0.34_0.055_287)] dark:border-[oklch(0.34_0.055_287)]">
                         <div className="px-3 py-3">
                             <dt className="text-[0.68rem] font-bold uppercase tracking-[0.08em] text-muted-foreground">
                                 {t('submissionId')}

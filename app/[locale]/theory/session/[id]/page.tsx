@@ -78,7 +78,7 @@ async function TheorySessionPage({ params }: { params: Promise<{ locale: string;
                     action={
                         closed ? (
                             <Link href="/" className={platformSecondaryButton}>
-                                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                                <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                                 {t('backHome')}
                             </Link>
                         ) : (
@@ -103,7 +103,7 @@ async function TheorySessionPage({ params }: { params: Promise<{ locale: string;
                     href="/theory"
                     className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--platform-violet-strong)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                 >
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                     {t('backToTrainer')}
                 </Link>
             </p>

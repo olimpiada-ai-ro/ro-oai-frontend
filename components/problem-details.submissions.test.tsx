@@ -1,3 +1,4 @@
+import { DirectionProvider } from '@radix-ui/react-direction';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
@@ -16,6 +17,8 @@ const mocks = vi.hoisted(() => ({
     getSubmissions: vi.fn(),
     fetchPendingSubmissions: vi.fn(),
     fetchSubmissionAllowance: vi.fn(),
+    trackProblem: vi.fn(),
+    notifications: [] as Submission[],
 }));
 
 // The three lazily loaded parts: only the reminder to choose submissions has a message.
@@ -55,9 +58,11 @@ vi.mock('@/lib/analytics', () => ({
     AnalyticsEvents: new Proxy({}, { get: (_target, name) => String(name) }),
 }));
 vi.mock('@/lib/funnel-events', () => ({ reportDatasetDownload: vi.fn() }));
-vi.mock('@/hooks/use-gtm-tracker', () => ({ useGTMTracker: () => ({ trackProblem: vi.fn() }) }));
+vi.mock('@/hooks/use-gtm-tracker', () => ({
+    useGTMTracker: () => ({ trackProblem: mocks.trackProblem }),
+}));
 vi.mock('@/components/submission-notification-provider', () => ({
-    useSubmissionNotifications: () => ({ notifications: [] }),
+    useSubmissionNotifications: () => ({ notifications: mocks.notifications }),
 }));
 // The parts of the page this test is not about.
 vi.mock('@/components/comments-section', () => ({ CommentsSection: () => null }));
@@ -154,9 +159,12 @@ function queue(
     };
 }
 
-function renderPage(props: { problem: Problem; submissions: Page<Submission> | null }) {
+function renderPage(
+    props: { problem: Problem; submissions: Page<Submission> | null },
+    locale = 'ro',
+) {
     return render(
-        <NextIntlClientProvider locale="ro" messages={roMessages} timeZone="Europe/Bucharest">
+        <NextIntlClientProvider locale={locale} messages={roMessages} timeZone="Europe/Bucharest">
             <ProblemDetails {...props} />
         </NextIntlClientProvider>,
     );
@@ -170,9 +178,125 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         mocks.getSubmissions.mockReset();
         mocks.fetchPendingSubmissions.mockReset();
         mocks.fetchSubmissionAllowance.mockReset();
+        mocks.trackProblem.mockReset();
+        mocks.notifications = [];
         mocks.fetchPendingSubmissions.mockResolvedValue(queue([], 0));
         mocks.fetchSubmissionAllowance.mockResolvedValue(null);
         window.localStorage.clear();
+    });
+
+    it('shows both admin test scores before the round without selection controls', async () => {
+        mocks.tab = 'submissions';
+        renderPage({
+            problem: problem({
+                testAccess: true,
+                competitionStartTime: '2099-12-04T08:00:00Z',
+                isInOngoingCompetition: false,
+            }),
+            submissions: submissions(
+                [{ ...submission(41, 'EVALUATED'), adminTest: true, finalScore: 97.5 }],
+                1,
+            ),
+        });
+
+        const row = within((await screen.findByText('41')).closest('tr')!);
+        expect(row.getByText('Test ADMIN')).toBeInTheDocument();
+        expect(row.getByText('80,00')).toBeInTheDocument();
+        expect(row.getByText('97,50')).toBeInTheDocument();
+        expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+        expect(mocks.trackProblem).not.toHaveBeenCalled();
+    });
+
+    it('refreshes admin test results from personal history on a scoreless socket update', async () => {
+        mocks.tab = 'submissions';
+        mocks.fetchPendingSubmissions.mockResolvedValue(
+            queue([{ id: 41, position: 1, etaSeconds: 30 }]),
+        );
+        mocks.notifications = [{ ...submission(41, 'EVALUATED'), adminTest: true, score: null }];
+        mocks.getSubmissions.mockResolvedValue(
+            submissions([{ ...submission(41, 'EVALUATED'), adminTest: true, finalScore: 97.5 }], 1),
+        );
+        renderPage({
+            problem: problem({ testAccess: true }),
+            submissions: submissions([{ ...submission(41, 'PROCESSING'), adminTest: true }], 1),
+        });
+
+        expect(await screen.findByText('97,50')).toBeInTheDocument();
+        expect(screen.getByText('80,00')).toBeInTheDocument();
+        expect(mocks.getSubmissions).toHaveBeenCalledWith(203, 0);
+        expect(mocks.getSubmissions).toHaveBeenCalledTimes(1);
+        expect(mocks.trackProblem).not.toHaveBeenCalled();
+    });
+
+    it('uploads an admin test without source, quotas, participation flags or tracking', async () => {
+        const user = userEvent.setup();
+        mocks.fetchApi.mockResolvedValue(
+            Response.json({ ...submission(41, 'PROCESSING'), adminTest: true }),
+        );
+        mocks.getSubmissions.mockResolvedValue(submissions([], 0));
+        renderPage({
+            problem: problem({ testAccess: true, submissionsUsed: 3 }),
+            submissions: submissions([], 0),
+        });
+
+        expect(await screen.findByText('Test ADMIN')).toBeInTheDocument();
+        expect(screen.queryByText(/Trimiteri rămase/)).not.toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+        await user.upload(
+            document.getElementById('dropzone-file') as HTMLInputElement,
+            new File(['PK'], 'predictii.zip', { type: 'application/zip' }),
+        );
+        await user.click(
+            await screen.findByRole('button', { name: /Trimite pentru evaluare|Trimite oricum/ }),
+        );
+        expect(await screen.findByText('Trimitere primită')).toBeInTheDocument();
+        expect(mocks.fetchApi).toHaveBeenCalledWith(
+            expect.stringMatching(/\/problems\/203\/submissions$/),
+            { method: 'POST', body: expect.any(FormData) },
+        );
+        expect([...mocks.fetchApi.mock.calls[0][1].body.keys()]).toEqual(['file']);
+        expect(mocks.fetchSubmissionAllowance).not.toHaveBeenCalled();
+        expect(mocks.trackProblem).not.toHaveBeenCalled();
+    });
+
+    it('runs the title by all its words, whatever it begins with', async () => {
+        render(
+            <DirectionProvider dir="rtl">
+                <NextIntlClientProvider locale="ro" messages={roMessages} timeZone="UTC">
+                    <ProblemDetails
+                        problem={problem({ title: 'DialectRO: סיווג ניבים של השפה הרומנית' })}
+                        submissions={null}
+                    />
+                </NextIntlClientProvider>
+            </DirectionProvider>,
+        );
+        const title = await screen.findByText(/^DialectRO/);
+        expect(title.closest('h1')).not.toBeNull();
+        expect(title).toHaveAttribute('dir', 'rtl');
+
+        // The round's name in the two sentences about it, and the names of the files chosen,
+        // set apart from the words around them.
+        const [start, end] = [0x2066, 0x2069].map((code) => String.fromCharCode(code));
+        const apart = (text: string) => `${start}${text}${end}`;
+        expect(document.body.textContent).toContain(`${apart('ONIA 2026, etapa națională')}`);
+        expect(
+            screen.getAllByText((text) => text.includes(apart('ONIA 2026, etapa națională'))),
+        ).toHaveLength(2);
+        const user = userEvent.setup();
+        await user.upload(
+            document.getElementById('dropzone-file') as HTMLInputElement,
+            new File(['PK'], 'predictii (1).zip', { type: 'application/zip' }),
+        );
+        await user.upload(
+            document.getElementById('source-file') as HTMLInputElement,
+            new File(['print(1)'], 'solutie.py', { type: 'text/x-python' }),
+        );
+        expect(document.getElementById('submission-file-constraints')!.textContent).toContain(
+            apart('predictii (1).zip'),
+        );
+        expect(document.getElementById('source-file-constraints')!.textContent).toContain(
+            apart('solutie.py'),
+        );
     });
 
     it("counts the submissions left from the round's own count", async () => {
@@ -218,6 +342,23 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         await screen.findByText('Trimiteri rămase 8/10');
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
+
+    it.each([1, 3, 10])(
+        'skips the selection reminder after submission %i in a casual round',
+        async (used) => {
+            renderPage({
+                problem: problem({
+                    competitionType: 'CASUAL',
+                    submissionsUsed: used,
+                    submissionsLeft: 10 - used,
+                }),
+                submissions: submissions([submission(1, 'EVALUATED')], used),
+            });
+
+            await screen.findByText(`Trimiteri rămase ${10 - used}/10`);
+            expect(screen.queryByText(roMessages.problems.competitionSubmissionAlert)).toBeNull();
+        },
+    );
 
     it('says when the round stops taking submissions', async () => {
         renderPage({ problem: problem(), submissions: submissions([], 0) });
@@ -284,6 +425,22 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         expect(mocks.fetchPendingSubmissions).toHaveBeenCalledWith(203);
     });
 
+    it('marks what is out of view of the list, which comes after the page', async () => {
+        const user = userEvent.setup();
+        renderPage({
+            problem: problem(),
+            submissions: submissions([submission(30, 'EVALUATED')], 1),
+        });
+        expect(screen.queryByRole('table')).not.toBeInTheDocument();
+
+        // The address follows the tab.
+        mocks.tab = 'submissions';
+        await user.click(await screen.findByRole('tab', { name: /Trimiteri/ }));
+        // Nothing is laid out here, so nothing is out of view: the end has been reached.
+        const table = await screen.findByRole('table');
+        expect(table.closest('.table-scroll-container')).toHaveClass('scrolled-end');
+    });
+
     it('shows the plain "Se evaluează..." for a stuck submission and leaves the list alone', async () => {
         mocks.tab = 'submissions';
         // Waiting for more than six hours: listed, but with no place and no wait.
@@ -296,15 +453,17 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         });
 
         const row = (await screen.findByText('31')).closest('tr') as HTMLElement;
-        await waitFor(() => expect(mocks.fetchPendingSubmissions).toHaveBeenCalled());
+        // A new submission would still join the queue behind the others. Once this shows, the
+        // queue's answer is on the page, and what it means for the row can be checked.
+        await waitFor(() =>
+            expect(screen.getByRole('status')).toHaveTextContent(
+                'Coada de evaluare: aproximativ 2 minute',
+            ),
+        );
         expect(within(row).getByText('Se evaluează...')).toBeInTheDocument();
         expect(within(row).queryByText(/Locul/)).not.toBeInTheDocument();
         // It did not leave the queue, so there is nothing to read again.
         expect(mocks.getSubmissions).not.toHaveBeenCalled();
-        // A new submission would still join the queue behind the others.
-        expect(await screen.findByRole('status')).toHaveTextContent(
-            'Coada de evaluare: aproximativ 2 minute',
-        );
     });
 
     it('keeps "Se evaluează..." for a waiting row the queue does not list, and reloads the list', async () => {
@@ -376,5 +535,84 @@ describe('submissions left and the evaluation queue on the problem page (R-09)',
         // Meanwhile a notebook sent one more: the server's count wins.
         answerCount({ used: 6, left: 4, closeAt: '2099-12-04T11:55:00Z' });
         expect(await screen.findByText('Trimiteri rămase 4/10')).toBeInTheDocument();
+    });
+});
+
+describe('when a submission was sent, in the table of submissions', () => {
+    beforeEach(() => {
+        mocks.status = 'authenticated';
+        mocks.tab = 'submissions';
+        mocks.notifications = [];
+        mocks.fetchPendingSubmissions.mockResolvedValue(queue([], 0));
+    });
+
+    /** The date and the time of the only submission, in the cell after its number. */
+    async function sent(locale: string): Promise<HTMLElement[]> {
+        renderPage(
+            {
+                problem: problem(),
+                submissions: submissions(
+                    [
+                        {
+                            ...submission(57, 'EVALUATED'),
+                            submittedAt: new Date(2026, 11, 11, 17, 40),
+                        },
+                    ],
+                    1,
+                ),
+            },
+            locale,
+        );
+        const number = (await screen.findByText('57')).closest('td') as HTMLElement;
+        return [...number.nextElementSibling!.querySelectorAll('span')];
+    }
+
+    it.each([
+        ['ro', '11.12.2026', '17:40'],
+        ['en', '12/11/26', '5:40 PM'],
+        ['de', '11.12.26', '17:40'],
+        ['ka', '11.12.26', '17:40'],
+        ['ar', '11/12/2026', '5:40 م'],
+    ])('is written the way %s readers write it', async (locale, date, time) => {
+        const texts = (await sent(locale)).map((line) =>
+            line.textContent!.replace(/\p{Cf}/gu, '').replace(/\s/gu, ' '),
+        );
+        expect(texts).toEqual([date, time]);
+    });
+
+    it('runs in its own direction, and a date with spaces stays on one line', async () => {
+        const [date, time] = await sent('ar');
+        expect(date).toHaveAttribute('dir', 'auto');
+        expect(time).toHaveAttribute('dir', 'auto');
+        expect(date).toHaveClass('whitespace-nowrap');
+    });
+});
+
+describe('the scores on the problem page', () => {
+    beforeEach(() => {
+        mocks.status = 'authenticated';
+        mocks.tab = 'submissions';
+        mocks.notifications = [];
+        mocks.fetchPendingSubmissions.mockResolvedValue(queue([], 0));
+    });
+
+    it.each([
+        ['ro', '92,5%', '92,50', '7,05'],
+        ['en', '92.5%', '92.50', '7.05'],
+        ['de', '92,5%', '92,50', '7,05'],
+    ])("have the decimal separator of the page's language: %s", async (locale, best, ...row) => {
+        renderPage(
+            {
+                problem: problem({ lastAttemptedScore: 92.5 }),
+                submissions: submissions(
+                    [{ ...submission(57, 'EVALUATED'), score: 92.5, finalScore: 7.05 }],
+                    1,
+                ),
+            },
+            locale,
+        );
+        const cells = within((await screen.findByText('57')).closest('tr')!);
+        for (const score of row) expect(cells.getByText(score)).toBeInTheDocument();
+        expect(screen.getByText(best)).toBeInTheDocument();
     });
 });

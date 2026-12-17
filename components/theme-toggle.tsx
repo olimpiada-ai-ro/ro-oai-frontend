@@ -14,7 +14,7 @@ import {
 import { useEffect, useState } from 'react';
 import { AnalyticsEvents } from '@/lib/analytics/events';
 import { trackEventLater } from '@/lib/analytics/later';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import {
     headerControlClassName,
@@ -31,8 +31,6 @@ type ThemeToggleProps = {
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
     const t = useTranslations('settings');
-    const locale = useLocale();
-    const direction = locale === 'ar' || locale === 'he' ? 'rtl' : 'ltr';
     const { uiTheme, colorMode, resolvedColorMode, setInterfaceTheme, setColorMode, syncStatus } =
         useAppearance();
     const [mounted, setMounted] = useState(false);
@@ -98,7 +96,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     const CurrentThemeIcon = resolvedColorMode === 'dark' ? MoonIcon : SunIcon;
 
     return (
-        <DropdownMenu modal={false} dir={direction}>
+        <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
                 <button
                     type="button"

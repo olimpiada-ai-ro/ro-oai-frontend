@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -9,6 +10,7 @@ import { PlatformPageHeader, PlatformPageShell } from '@/components/platform-pag
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
 import { EmailVisibilityError, verifyPublicEmail } from '@/lib/email-visibility';
+import { isolated } from '@/lib/text-direction';
 
 type VerifyState =
     | { kind: 'verifying' }
@@ -21,6 +23,7 @@ type VerifyState =
 /** Confirms a profile contact address from the single-use link sent to it. */
 export function PublicEmailVerifyView() {
     const t = useTranslations('publicEmailVerify');
+    const page = useDirection();
     const searchParams = useSearchParams();
     const [state, setState] = useState<VerifyState>({ kind: 'verifying' });
     // The token works once; React may run effects twice in development.
@@ -56,7 +59,7 @@ export function PublicEmailVerifyView() {
             ? t('verifying')
             : state.kind === 'success'
               ? state.username
-                  ? t('success', { username: state.username })
+                  ? t('success', { username: isolated(state.username, page) })
                   : t('successNoUser')
               : t(state.kind);
 
@@ -80,7 +83,10 @@ export function PublicEmailVerifyView() {
                         <Button asChild className="min-h-11 rounded-none">
                             <Link href="/">
                                 {t('goHome')}
-                                <ArrowRight className="ms-2 h-4 w-4" aria-hidden="true" />
+                                <ArrowRight
+                                    className="ms-2 h-4 w-4 rtl:rotate-180"
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     </div>

@@ -2,6 +2,7 @@ import { ArrowLeft, CalendarDays, ExternalLink, UsersRound } from 'lucide-react'
 import { getTranslations } from 'next-intl/server';
 
 import { ArticleAuthors } from '@/components/articles/article-authors';
+import { InlineProblemAuthors } from '@/components/inline-problem-authors';
 import { ArticleContent } from '@/components/articles/article-content';
 import { ArticleKindVisual } from '@/components/articles/article-kind-visual';
 import { EditorialReadTracker } from '@/components/editorial/editorial-read-tracker';
@@ -9,7 +10,9 @@ import { ArticleSolutionPanel } from '@/components/articles/article-solution-pan
 import { PlatformPageShell } from '@/components/platform-page-shell';
 import { Link } from '@/i18n/routing';
 import type { ArticleDetail } from '@/lib/articles';
+import { getLocaleDirection } from '@/lib/i18n-config';
 import { formatProblemAuthorList } from '@/lib/problem-authors';
+import { textDirection } from '@/lib/text-direction';
 import type { Locale } from '@/lib/types';
 
 function formatDate(value: string | null, locale: Locale): string | null {
@@ -33,6 +36,7 @@ export async function ArticleDetailView({
     locale: Locale;
 }) {
     const t = await getTranslations({ locale, namespace: 'articles' });
+    const page = getLocaleDirection(locale);
     const publishedLabel = formatDate(article.publishedAt, locale);
     const kindLabel =
         article.kind === 'PROBLEM_EDITORIAL' ? t('kinds.problemEditorial') : t('kinds.general');
@@ -68,10 +72,16 @@ export async function ArticleDetailView({
                             </span>
                         ) : null}
                     </div>
-                    <h1 className="mt-6 max-w-[19ch] text-balance text-4xl font-bold leading-[1.04] tracking-[-0.055em] text-[var(--platform-ink)] sm:text-5xl lg:text-6xl">
+                    <h1
+                        dir={textDirection(article.title, page)}
+                        className="mt-6 max-w-[19ch] text-balance text-4xl font-bold leading-[1.04] tracking-[-0.055em] text-[var(--platform-ink)] sm:text-5xl lg:text-6xl"
+                    >
                         {article.title}
                     </h1>
-                    <p className="mt-6 max-w-[65ch] text-pretty text-lg leading-8 text-[var(--platform-ink-muted)]">
+                    <p
+                        dir={textDirection(article.excerpt, page)}
+                        className="mt-6 max-w-[65ch] text-pretty text-lg leading-8 text-[var(--platform-ink-muted)]"
+                    >
                         {article.excerpt}
                     </p>
                     <ArticleAuthors
@@ -96,13 +106,22 @@ export async function ArticleDetailView({
                             {t('detail.relatedProblem')}
                         </p>
                         <p className="mt-2 text-lg font-bold text-[var(--platform-ink)]">
-                            #{article.problem.id} {article.problem.title}
+                            #{article.problem.id}{' '}
+                            <bdi dir={textDirection(article.problem.title, page)}>
+                                {article.problem.title}
+                            </bdi>
                         </p>
                         {problemAuthorNames ? (
                             <p className="mt-2 flex items-start gap-2 text-sm leading-6 text-[var(--platform-ink-muted)]">
                                 <UsersRound className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
                                 <span>
-                                    {t('detail.problemAuthors', { names: problemAuthorNames })}
+                                    <InlineProblemAuthors
+                                        authors={article.problem.authors}
+                                        locale={locale}
+                                        formatNames={(names) =>
+                                            t('detail.problemAuthors', { names })
+                                        }
+                                    />
                                 </span>
                             </p>
                         ) : null}

@@ -505,11 +505,146 @@
             }
         }
     },
+    "richTextEditor": {
+        "contentArea": {
+            "editableMarkdown": "redaguojamas Markdown tekstas"
+        },
+        "toolbar": {
+            "undo": "Anuliuoti ({shortcut})",
+            "redo": "Perdaryti ({shortcut})",
+            "blockTypeSelect": {
+                "placeholder": "Bloko tipas",
+                "selectBlockTypeTooltip": "Pasirinkti bloko tipą"
+            },
+            "blockTypes": {
+                "paragraph": "Pastraipa",
+                "quote": "Citata",
+                "heading": "Antraštė {level}"
+            },
+            "bold": "Paryškintas",
+            "removeBold": "Pašalinti paryškinimą",
+            "italic": "Kursyvas",
+            "removeItalic": "Pašalinti kursyvą",
+            "underline": "Pabrauktas",
+            "removeUnderline": "Pašalinti pabraukimą",
+            "strikethrough": "Perbrauktas",
+            "removeStrikethrough": "Pašalinti perbraukimą",
+            "inlineCode": "Kodas tekste",
+            "removeInlineCode": "Pašalinti kodo formatavimą",
+            "toggleGroup": "Mygtukų grupė",
+            "bulletedList": "Ženklintasis sąrašas",
+            "numberedList": "Numeruotasis sąrašas",
+            "checkList": "Kontrolinis sąrašas",
+            "richText": "Vizualinis redaktorius",
+            "source": "Markdown",
+            "image": "Įterpti paveikslėlį",
+            "link": "Įterpti nuorodą",
+            "table": "Įterpti lentelę",
+            "codeBlock": "Įterpti kodo bloką",
+            "thematicBreak": "Įterpti skiriamąją liniją"
+        },
+        "codeBlock": {
+            "language": "Kodo bloko kalba",
+            "selectLanguage": "Pasirinkti kodo bloko kalbą",
+            "inlineLanguage": "Kalba"
+        },
+        "codeblock": {
+            "delete": "Ištrinti kodo bloką",
+            "continueAfter": "Tęsti po kodo bloko",
+            "continueAfterHint": "Sukuria pastraipą po kodo bloko. Taip pat galite paspausti Ctrl arba Command + Enter."
+        },
+        "createLink": {
+            "url": "Interneto adresas (URL)",
+            "urlPlaceholder": "Pasirinkite arba įklijuokite interneto adresą",
+            "text": "Nuorodos tekstas",
+            "textTooltip": "Tekstas, rodomas vietoj nuorodos adreso",
+            "title": "Nuorodos pavadinimas",
+            "titleTooltip": "Pavadinimas, rodomas užvedus žymeklį ant nuorodos",
+            "saveTooltip": "Išsaugoti nuorodą",
+            "cancelTooltip": "Atšaukti pakeitimą"
+        },
+        "linkPreview": {
+            "open": "Atidaryti {url} naujame skirtuke",
+            "edit": "Redaguoti nuorodą",
+            "copyToClipboard": "Kopijuoti nuorodą",
+            "copied": "Nukopijuota!",
+            "remove": "Pašalinti nuorodą"
+        },
+        "imageEditor": {
+            "deleteImage": "Pašalinti paveikslėlį",
+            "editImage": "Redaguoti paveikslėlį"
+        },
+        "uploadImage": {
+            "dialogTitle": "Įkelti paveikslėlį",
+            "description": "Pasirinkite PNG arba JPEG failą, ne didesnį nei 1 MB.",
+            "uploadInstructions": "Įkelkite PNG arba JPEG paveikslėlį iš savo įrenginio",
+            "alt": "Alternatyvusis tekstas",
+            "title": "Pavadinimas (neprivaloma)",
+            "fileRequired": "Prieš tęsdami pasirinkite paveikslėlį.",
+            "uploadError": "Nepavyko įkelti paveikslėlio.",
+            "uploading": "Įkeliama...",
+            "add": "Pridėti paveikslėlį"
+        },
+        "table": {
+            "deleteTable": "Ištrinti lentelę",
+            "columnMenu": "Stulpelio meniu",
+            "textAlignment": "Teksto lygiavimas",
+            "alignLeft": "Lygiuoti kairėje",
+            "alignCenter": "Centruoti",
+            "alignRight": "Lygiuoti dešinėje",
+            "insertColumnLeft": "Įterpti stulpelį kairėje",
+            "insertColumnRight": "Įterpti stulpelį dešinėje",
+            "deleteColumn": "Ištrinti šį stulpelį",
+            "rowMenu": "Eilutės meniu",
+            "insertRowAbove": "Įterpti eilutę viršuje",
+            "insertRowBelow": "Įterpti eilutę apačioje",
+            "deleteRow": "Ištrinti šią eilutę",
+            "addColumn": "Pridėti stulpelį",
+            "addRow": "Pridėti eilutę"
+        },
+        "dialogControls": {
+            "save": "Išsaugoti",
+            "cancel": "Atšaukti"
+        },
+        "code": {
+            "area": "Kodas",
+            "find": "Ieškoti",
+            "replaceWith": "Pakeisti į",
+            "next": "kitas",
+            "previous": "ankstesnis",
+            "all": "visi",
+            "matchCase": "skirti raidžių dydį",
+            "regexp": "regex",
+            "byWord": "ištisi žodžiai",
+            "replace": "pakeisti",
+            "replaceAll": "pakeisti visus",
+            "close": "uždaryti",
+            "currentMatch": "dabartinis rezultatas",
+            "onLine": "eilutėje",
+            "replacedMatch": "rezultatas eilutėje {line} pakeistas",
+            "replacedMatches": "pakeista rezultatų: {count}",
+            "goToLine": "Eiti į eilutę",
+            "go": "Gerai",
+            "foldLine": "Sutraukti eilutę",
+            "unfoldLine": "Išskleisti eilutę",
+            "foldedCode": "sutrauktas kodas",
+            "unfold": "išskleisti",
+            "foldedLines": "Sutrauktos eilutės nuo",
+            "unfoldedLines": "Išskleistos eilutės nuo",
+            "to": "iki",
+            "selectionDeleted": "Pažymėtas tekstas ištrintas",
+            "completions": "Pasiūlymai",
+            "controlCharacter": "Valdymo simbolis",
+            "diagnostics": "Problemos",
+            "noDiagnostics": "Problemų nėra"
+        }
+    },
     "header": {
         "openMenu": "Atidaryti meniu",
         "closeMenu": "Uždaryti meniu",
         "changeLanguage": "Keisti kalbą",
-        "userMenu": "Vartotojo meniu"
+        "userMenu": "Vartotojo meniu",
+        "liveCompetitions": "Vyksta: {count}"
     },
     "learningMaterials": {
         "badge": "Naujas",
@@ -540,7 +675,7 @@
         "subtitle": "Tyrinėkite ir spręskite mašininio mokymosi iššūkius. Testuokite savo modelius ir kopkite lyderių lentelėje.",
         "ctaExplore": "Tyrinėti užduotis",
         "oniaTitle": "Pasiruoškite ONIA {season}",
-        "oniaSubtitle": "Tikros mašininio mokymosi užduotys, vertinamos automatiškai ir paaiškintos rumunų kalba. Nemokamai – nuo pirmojo modelio iki nacionalinės komandos.",
+        "oniaSubtitle": "Tikros mašininio mokymosi užduotys, vertinamos automatiškai ir paaiškintos rumunų kalba. Nemokamai moksleiviams, studentams ir profesionalams – nuo pirmojo modelio iki nacionalinės komandos.",
         "ctaPractice": "Pradėti praktikuotis",
         "entryPathsLabel": "Pasirinkite savo kelią",
         "oniaStages": {
@@ -794,7 +929,7 @@
     },
     "leaderboard": {
         "title": "Pasaulinė lyderių lentelė",
-        "subtitle": "Geriausi dalyviai iš visų mašininio mokymosi iššūkių",
+        "subtitle": "Dvi lyderių lentelės: reitingas, iš varžybų, ir taškai, iš užduočių.",
         "fullLeaderboard": "Pilna lyderių lentelė",
         "fullLeaderboardDesc": "Visi dalyviai surikiuoti pagal bendrą rezultatą",
         "rank": "Vieta",
@@ -855,8 +990,8 @@
         },
         "seasonSection": {
             "title": "{season} sezono lyderių lentelė",
-            "institutionDescription": "Šios mokyklos mokiniai pagal nuo rugsėjo 1 d. surinktus taškus.",
-            "countyDescription": "Šios apskrities mokiniai pagal nuo rugsėjo 1 d. surinktus taškus.",
+            "institutionDescription": "Šios institucijos dalyviai pagal taškus, uždirbtus nuo rugsėjo 1 d.",
+            "countyDescription": "Šios apskrities dalyviai pagal taškus, uždirbtus nuo rugsėjo 1 d.",
             "empty": "Šį sezoną čia dar niekas neturi taškų.",
             "error": "Nepavyko įkelti sezono lyderių lentelės."
         }
@@ -938,6 +1073,8 @@
         "privacySettingsDesc": "Valdykite savo privatumą ir duomenų dalijimosi nuostatas.",
         "publicProfile": "Viešas profilis",
         "publicProfileDesc": "Padaryti jūsų profilį matomą kitiems vartotojams",
+        "searchEngineIndexing": "Rodyti paieškos sistemose",
+        "searchEngineIndexingDesc": "Leiskite „Google“ ir kitoms paieškos sistemoms rodyti jūsų viešą profilį. Išjungus gali praeiti kelios savaitės, kol jis dings iš rezultatų.",
         "showInLeaderboard": "Rodyti lyderių lentelėje",
         "showInLeaderboardDesc": "Rodyti jūsų reitingą viešose lyderių lentelėse",
         "shareSubmissionHistory": "Dalintis pateikimų istorija",
@@ -973,6 +1110,24 @@
             "saved": "Išsaugota.",
             "saveError": "Nepavyko išsaugoti. Bandykite dar kartą."
         },
+        "discord": {
+            "generate": "Čia, MLCompete platformoje, sukurk kodą ir jį nukopijuok. Jis galioja penkias minutes.",
+            "expiresAt": "Nukopijuok žemiau pateiktą kodą. Jis galioja iki {time}.",
+            "instructions": "Kanale #mlcompete įvesk <command>/link</command> ir pasirink ONIA komandą. Įklijuok kodą į lauką <field>code</field> ir paspausk Enter. Nesiųsk kodo pokalbyje.",
+            "description": "<command>/progress</command> paskelbia tavo rezultatus kanale. Pasirink <command>private:True</command>, kad juos matytum tik tu. Vėliau gali juos paskelbti mygtuku <share>Share</share>.",
+            "commands": "Atsakymai į <command>/challenge</command> ir <command>/help</command> yra vieši. Norėdamas atsieti paskyras, naudok <command>/unlink</command>.",
+            "retention": "MLCompete saugo tavo „Discord“ ID, kol paskyros susietos.",
+            "join": "Prisijungti prie ONIA serverio",
+            "guide": "MLCompete ir Academia AI vadovas",
+            "create": "Sukurti kodą",
+            "check": "Tikrinti būseną",
+            "linked": "Susieta",
+            "unlinked": "Nesusieta",
+            "unlink": "Atsieti",
+            "expired": "Kodas nebegalioja. Patikrink būseną arba sukurk naują kodą.",
+            "copyFailed": "Pažymėk kodą ir nukopijuok jį rankiniu būdu.",
+            "error": "Nepavyko atnaujinti ryšio su „Discord“. Bandyk dar kartą."
+        },
         "emailVisibility": {
             "title": "El. paštas jūsų profilyje",
             "description": "Pagal numatytuosius nustatymus jūsų el. paštas nuo kitų vartotojų paslėptas. Įjunkite šią parinktį tik tada, jei norite, kad jūsų profilį atidarę žmonės matytų kontaktinį adresą.",
@@ -995,7 +1150,7 @@
             "enabledSince": "Įjungta nuo {date}",
             "resend": "Siųsti nuorodą dar kartą",
             "resent": "Išsiuntėme naują patvirtinimo nuorodą.",
-            "tooSoon": "Prieš siųsdami kitą laišką, palaukite minutę.",
+            "tooSoon": "Galite siųsti po vieną laišką per minutę ir ne daugiau kaip 10 per 24 valandas. Bandykite vėliau.",
             "saveError": "Nepavyko išsaugoti el. pašto matomumo. Bandykite dar kartą."
         },
         "consentGeneralAnouncements": "Bendrieji pranešimai",
@@ -1592,13 +1747,17 @@
             "title": "Naujausios varžybos",
             "subtitle": "Tyrinėkite naujausias mašininio mokymosi varžybas",
             "viewAll": "Peržiūrėti visas varžybas"
+        },
+        "live": {
+            "title": "Vyksta dabar",
+            "subtitle": "Jos atviros šiuo metu. Prisijunkite, pateikite savo sprendimus ir kilkite lyderių lentelėje, kol dar yra laiko."
         }
     },
     "competitionMode": {
-        "title": "Dalyvaujate ture, vykstančiame varžybų režimu",
+        "title": "Platforma veikia varžybų režimu",
         "badge": "Vyksta",
-        "description": "Kol turas nesibaigė, praktika jums uždaryta, nes dalyvaujate ture, vykstančiame varžybų režimu. Turui pasibaigus, viskas vėl bus pasiekiama.",
-        "closedLabel": "Iki tol jums uždaryta",
+        "description": "Varžybų režimas įjungtas. Praktika uždaryta visiems, prisijungusiems ir neprisijungusiems, kol režimas bus išjungtas.",
+        "closedLabel": "Iki tol uždaryta",
         "closed": {
             "problems": "Užduotys",
             "path": "ONIA kelias",
@@ -1606,13 +1765,7 @@
             "editorials": "Redakciniai straipsniai",
             "articles": "Straipsniai"
         },
-        "open": "Jūsų turas ir varžybų puslapis lieka atviri.",
-        "visitor": {
-            "title": "Platforma veikia varžybų režimu",
-            "description": "Vyksta turas varžybų režimu, todėl praktika uždaryta, kol jis pasibaigs. Turui pasibaigus, viskas vėl bus pasiekiama.",
-            "closedLabel": "Iki tol uždaryta",
-            "open": "Varžybų puslapis lieka atviras."
-        }
+        "open": "Varžybų puslapis lieka atviras."
     },
     "competitionSeries": {
         "eyebrow": "Varžybų serija",
@@ -2077,7 +2230,9 @@
             "RARE": "Retas",
             "EPIC": "Epinis",
             "LEGENDARY": "Legendinis"
-        }
+        },
+        "levelNote": "Kiekvienas pasiekimas duoda XP, o XP kelia jūsų lygį. Reitingas atskiras: jis gaunamas tik iš reitinguojamų turų.",
+        "levelNoteLink": "Kuo skiriasi?"
     },
     "level": {
         "level": "Lygis",
@@ -2089,11 +2244,11 @@
         "viewAchievements": "Peržiūrėti pasiekimus",
         "maxLevel": "Maksimalus lygis",
         "maxLevelAchieved": "Maksimalus lygis pasiektas!",
-        "tierNovice": "Naujokas",
-        "tierApprentice": "Mokinys",
-        "tierExpert": "Ekspertas",
-        "tierMaster": "Meistras",
-        "tierLegend": "Legenda",
+        "tierNovice": "Bronza",
+        "tierApprentice": "Sidabras",
+        "tierExpert": "Auksas",
+        "tierMaster": "Platina",
+        "tierLegend": "Deimantas",
         "levelUp": "Lygis pakeltas!",
         "newLevel": "Pasiekėte {level} lygį!",
         "tierChange": "Naujas rangas: {tier}!",
@@ -2111,11 +2266,11 @@
             "tierReached": "Pasiekėte {tier} rangą!"
         },
         "tiers": {
-            "NOVICE": "Naujokas",
-            "APPRENTICE": "Mokinys",
-            "EXPERT": "Ekspertas",
-            "MASTER": "Meistras",
-            "LEGEND": "Legenda"
+            "NOVICE": "Bronza",
+            "APPRENTICE": "Sidabras",
+            "EXPERT": "Auksas",
+            "MASTER": "Platina",
+            "LEGEND": "Deimantas"
         },
         "tierDescriptions": {
             "NOVICE": "1-10 lygiai: Pradedate savo kelionę",
@@ -3571,28 +3726,172 @@
         }
     },
     "rating": {
-        "tiers": {
-            "PERCEPTRON": "Perceptronas",
-            "NETWORK": "Tinklas",
-            "ENSEMBLE": "Ansamblis",
-            "TRANSFORMER": "Transformeris",
-            "SINGULARITY": "Singuliarumas"
+        "titles": {
+            "NOVICE": "Naujokas",
+            "APPRENTICE": "Pameistrys",
+            "PRACTITIONER": "Praktikas",
+            "SPECIALIST": "Specialistas",
+            "EXPERT": "Ekspertas",
+            "CANDIDATE_MASTER": "Meistro kandidatas",
+            "MASTER": "Meistras",
+            "GRANDMASTER": "Didmeistris"
         },
-        "title": "Reitingas",
-        "description": "Atnaujinamas po kiekvieno reitinguojamo turo: kyla, kai pasirodote geriau nei tikėtasi, ir krenta, kai pasirodote prasčiau.",
         "unrated": "Reitingo dar nėra",
-        "unratedHint": "Jūsų reitingas atsiras po pirmojo reitinguojamo turo, kuriame dalyvausite.",
+        "unratedHint": "Jūsų reitingas atsiras po pirmojo reitinguojamo turo, kuriame dalyvausite. Visi pradeda nuo {start}.",
         "unratedHintOther": "Reitingas atsiras po pirmojo reitinguojamo turo.",
-        "current": "Dabartinis reitingas",
-        "peak": "Aukščiausias",
-        "contests": "{count, plural, one {# turas} few {# turai} many {# turo} other {# turų}}",
-        "nextTier": "Iki lygio „{tier}“ liko taškų: {points}.",
-        "topTier": "Aukščiausias lygis.",
-        "chartLabel": "Reitingas po kiekvieno turo",
-        "history": "Paskutiniai turai",
-        "place": "{rank} iš {fieldSize}",
         "loadError": "Nepavyko įkelti reitingo.",
-        "start": "Prieš pirmąjį reitinguojamą turą"
+        "current": "Dabartinis reitingas",
+        "sinceLastRound": "nuo paskutinio turo",
+        "firstRating": "pirmasis reitingas",
+        "peak": "Aukščiausias",
+        "place": "Vieta",
+        "placeAmong": "iš {count}",
+        "placeTop": "geriausi {percent}%",
+        "placeHidden": "nėra lyderių lentelėse",
+        "rounds": "Turai",
+        "roundsRated": "reitinguojami",
+        "bestRound": "Geriausias turas",
+        "performance": "Pasirodymas",
+        "nextTitleLabel": "Iki kito titulo",
+        "nextTitle": "{points, plural, one {# taškas} few {# taškai} many {# taško} other {# taškų}} iki titulo „{title}“",
+        "topTitle": "Aukščiausias titulas",
+        "chartLabel": "Reitingas po kiekvieno turo, nubrėžtas virš titulų",
+        "chartStart": "Pradžia",
+        "chartStartHint": "Nuo čia pradeda visi, prieš pirmąjį reitinguojamą turą",
+        "legendRating": "Reitingas",
+        "legendPerformance": "Pasirodymas ture",
+        "legendRange": "Numatomas intervalas",
+        "tipPlace": "Vieta",
+        "tipChange": "Pokytis",
+        "tipRange": "Intervalas",
+        "historyTitle": "Turai po vieną",
+        "colRound": "Turas",
+        "colPlace": "Vieta",
+        "colChange": "Pokytis",
+        "colRating": "Reitingas",
+        "placeOf": "{rank} iš {fieldSize}",
+        "countsHalf": "skaičiuojamas perpus",
+        "became": "naujas titulas: {title}",
+        "startsAs": "pradinis titulas: {title}",
+        "deltaUp": "padidėjo {points, plural, one {# tašku} few {# taškais} many {# taško} other {# taškų}}",
+        "deltaDown": "sumažėjo {points, plural, one {# tašku} few {# taškais} many {# taško} other {# taškų}}",
+        "deltaNone": "nepasikeitė",
+        "board": {
+            "heading": "Reitingų lentelė",
+            "description": "Visi, turintys bent vieną reitinguojamą turą, pagal reitingą.",
+            "ratedCount": "{count, plural, one {# reitinguojamas dalyvis} few {# reitinguojami dalyviai} many {# reitinguojamo dalyvio} other {# reitinguojamų dalyvių}}",
+            "colPlace": "Vieta",
+            "colUser": "Vartotojas",
+            "colRating": "Reitingas",
+            "colRounds": "Turai",
+            "colLast": "Paskutinis turas",
+            "colPeak": "Aukščiausias",
+            "distributionTitle": "Kaip pasiskirstę reitingai",
+            "distributionHint": "Kiek dalyvių tenka kiekvienam 100 taškų. Užveskite pelę ant stulpelio arba palieskite jį, kad pamatytumėte titulą.",
+            "distributionYou": "Jūs · {rating}",
+            "binLabel": "{from}–{to}: {count, plural, =0 {dalyvių nėra} one {# dalyvis} few {# dalyviai} many {# dalyvio} other {# dalyvių}}",
+            "empty": "Dar niekas neturi reitingo",
+            "emptyHint": "Reitingai atsiranda po pirmojo reitinguojamo turo.",
+            "you": "jūs",
+            "colLevel": "Lygis",
+            "titleCount": "{count, plural, =0 {Kol kas nieko} one {# dalyvis} few {# dalyviai} many {# dalyvio} other {# dalyvių}}",
+            "titleShare": "{percent} visų dalyvių"
+        },
+        "round": {
+            "rated": "Reitinguojamas turas",
+            "ratedHint": "Galutiniai rezultatai keičia dalyvių reitingus.",
+            "ratedHalf": "Reitinguojamas turas, skaičiuojamas perpus",
+            "ratedHalfHint": "Galutiniai rezultatai keičia dalyvių reitingus perpus mažiau nei pilnas turas.",
+            "colPerformance": "Pasirodymas",
+            "colChange": "Reitingo pokytis",
+            "newTitle": "naujas titulas: {title}",
+            "firstRating": "pirmasis reitingas"
+        },
+        "guide": {
+            "eyebrow": "Kaip tai veikia",
+            "title": "Reitingas ir lygis",
+            "lead": "MLCompete galite tobulėti dviem būdais. Reitingas ir titulas rodo, kaip gerai varžotės. Taškai, XP ir lygis rodo, kiek patirties sukaupėte. Abu skirti visiems: moksleiviams, studentams ir profesionalams.",
+            "ladderTitle": "Titulai",
+            "ladderLead": "Vienas titulas kas 200 taškų. Kiekvienas turi savo ženklą, todėl juos galima atskirti ir be spalvų.",
+            "ladderColTitle": "Titulas",
+            "ladderColFrom": "Reitingas",
+            "ladderColStudents": "Dalyvių dabar",
+            "ladderFrom": "nuo {rating}",
+            "ladderBelow": "žemiau {rating}",
+            "rulesTitle": "Reitingo taisyklės trumpai",
+            "ruleStartTitle": "Visi pradeda nuo {start}",
+            "ruleStartBody": "Pirmieji turai greitai priartina jus prie jūsų lygio. Kol sistema dar nėra tikra dėl jūsų, ji rodo atsargų įvertinimo galą, todėl skaičius auga jums dalyvaujant.",
+            "rulePerformanceTitle": "Kiekvienas turas duoda pasirodymą",
+            "rulePerformanceBody": "Tai reitingas, prie kurio jūsų vieta tame ture būtų buvusi lygiai tokia, kokios tikėtasi, atsižvelgiant į kitus dalyvius. Jūsų reitingas juda link jūsų pasirodymo.",
+            "ruleBoundedTitle": "Vienas prastas turas jūsų nenuskandina",
+            "ruleBoundedBody": "Kuo daugiau turų turite, tuo mažiau vienas turas gali jus pajudinti: daugiausia apie 70 taškų, kai varžotės reguliariai.",
+            "ruleCompeteTitle": "Keičiasi tik tada, kai varžotės",
+            "ruleCompeteBody": "Jūsų reitingas nekrenta, kol jūsų nėra, o treniruotės už reitinguojamų turų jo nekeičia.",
+            "ruleRoundsTitle": "Kurie turai skaičiuojami",
+            "ruleRoundsBody": "Reitinguojamais pažymėti turai skaičiuojami, kai paskelbiama jų galutinė lyderių lentelė. Jūsų vieta joje lemia, ką aplenkėte. Laisvi turai skaičiuojami perpus.",
+            "faqTitle": "Klausimai",
+            "faqDownQuestion": "Kodėl reitingas nukrito, nors patekau į geriausią pusę?",
+            "faqDownAnswer": "Reitingas lygina jūsų vietą su tikėtina pagal jūsų ir kitų reitingus. Jei tokioje dalyvių grupėje iš jūsų tikėtasi aukštesnės vietos, net neblogas rezultatas gali būti žemiau jos.",
+            "faqFirstQuestion": "Kodėl pirmasis turas pakeičia tiek daug?",
+            "faqFirstAnswer": "Prieš jį sistema apie jus nieko nežino. Net vienas turas jai daug pasako, todėl pirmieji pokyčiai dideli, o vėlesni maži.",
+            "faqRangeQuestion": "Kas yra numatomas intervalas diagramoje?",
+            "faqRangeAnswer": "Tai, kiek sistema tikra dėl jūsų. Pradžioje intervalas platus ir siaurėja po kiekvieno turo. Jūsų reitingas yra jo atsargiame gale.",
+            "faqTiesQuestion": "Ar skaičiuojamos lygiosios?",
+            "faqTiesAnswer": "Dalyviai, galutinėje lyderių lentelėje užėmę tą pačią vietą, yra lygūs: nė vienas nebaigė aukščiau už kitą.",
+            "faqEarlyQuestion": "Jei baigiu turą anksčiau, ar jis skaičiuojamas?",
+            "faqEarlyAnswer": "Taip. Skaičiuojami visi galutinėje lyderių lentelėje esantys dalyviai, išskyrus diskvalifikuotus.",
+            "faqPastQuestion": "Ar gali pasikeisti ankstesnis reitingas?",
+            "faqPastAnswer": "Retai. Reitingai perskaičiuojami iš galutinių lyderių lentelių, todėl seno turo pataisymas, pavyzdžiui, diskvalifikacija, atnaujina ir po jo einančius reitingus.",
+            "formula": "Formulė yra Elo-MMR, kurią 2021 m. paskelbė Aram Ebtekar ir Paul Liu.",
+            "boardLink": "Žiūrėti reitingų lentelę",
+            "compareTitle": "Kuo skiriasi?",
+            "compareShows": "Ką rodo",
+            "compareShowsCompetition": "Kaip gerai varžotės su kitais",
+            "compareShowsPractice": "Kiek patirties sukaupėte",
+            "compareFrom": "Iš ko gaunama",
+            "compareFromCompetition": "Jūsų vieta reitinguojamuose turuose",
+            "compareFromPractice": "Taškai: geriausias jūsų rezultatas kiekvienoje užduotyje. XP: jūsų pasiekimai",
+            "compareMoves": "Kaip kinta",
+            "compareMovesCompetition": "Kyla arba krenta po kiekvieno turo",
+            "compareMovesPractice": "Auga jūsų tempu",
+            "compareReach": "Iki kur galima pakilti",
+            "compareReachCompetition": "8 titulai ({first} – {last})",
+            "compareReachPractice": "50 lygių ({first} – {last})",
+            "compareGrow": "Kaip pakilti",
+            "compareGrowCompetition": "Dalyvaukite reitinguojamuose turuose",
+            "compareGrowPractice": "Spręskite užduotis ir rinkite pasiekimus",
+            "compareNote": "Treniruotės paruošia turams, o turai parodo, prie ko dirbti toliau.",
+            "levelsTitle": "Lygiai",
+            "levelsLead": "Kiekvienas pasiekimas duoda XP: pirmoji išspręsta užduotis, dienų serija, paskelbtas straipsnis. XP kelia jūsų lygį nuo 1 iki 50.",
+            "levelsColTier": "Rangas",
+            "levelsColLevels": "Lygiai",
+            "faqEveryoneQuestion": "Kam skirtas reitingas?",
+            "faqEveryoneAnswer": "Visiems: moksleiviams, studentams ar profesionalams. Svarbūs tik rezultatai reitinguojamuose turuose. Kai kurie turai, pavyzdžiui, olimpiados, skirti tik moksleiviams, o kituose gali dalyvauti bet kas."
+        },
+        "tracks": {
+            "label": "Pasirinkite lyderių lentelę",
+            "difference": "Reitingas ar lygis: kuo skiriasi?",
+            "competition": "Varžybos",
+            "competitionWhat": "Reitingas ir titulas",
+            "competitionHint": "Varžymosi rezultatai. Gaunami tik iš reitinguojamų turų ir po kiekvieno jų kyla arba krenta.",
+            "practice": "Treniruotės",
+            "practiceWhat": "Taškai, XP ir lygis",
+            "practiceHint": "Sukaupta patirtis. Gaunama iš užduočių ir pasiekimų, laikui bėgant auga ir nekeičia reitingo.",
+            "practiceHeading": "Treniruočių lyderių lentelė",
+            "practiceDescription": "Taškai už geriausią rezultatą kiekvienoje užduotyje. Jie nekeičia reitingo.",
+            "nextLevel": "Dar {xp} XP iki {level} lygio",
+            "nextLevelLabel": "Iki kito lygio",
+            "points": "Taškai",
+            "pointsPlace": "Vieta pagal taškus"
+        },
+        "nextRound": {
+            "upcoming": "Kitas reitinguojamas turas",
+            "running": "Vyksta reitinguojamas turas",
+            "starts": "Prasideda: {date}",
+            "ends": "Baigiasi: {date}",
+            "open": "Peržiūrėti turą"
+        },
+        "chartTitle": "Reitingo istorija"
     },
     "siteSwitcher": {
         "label": "Olimpiada AI svetainės",
@@ -4056,5 +4355,23 @@
             "eyebrow": "Platformos taisyklės"
         },
         "englishNotice": "Šiuo metu šis teisinis dokumentas pateikiamas anglų kalba. Jei reikia paaiškinimų ar prieinamo formato kopijos, rašykite adresu <email>contact@olimpiada-ai.ro</email>."
+    },
+    "leaders": {
+        "title": "Geriausi MLCompete",
+        "subtitle": "Pirmieji varžybose pagal reitingą ir pirmieji užduotyse pagal taškus. Kita vieta gali būti jūsų.",
+        "competitors": "Top {count} varžybose",
+        "competitorsLink": "Lyderių lentelė pagal reitingą",
+        "solvers": "Top {count} užduotyse",
+        "solversLink": "Lyderių lentelė pagal taškus",
+        "place": "{place} vieta:",
+        "solved": "{count, plural, one {# išspręsta užduotis} few {# išspręstos užduotys} many {# išspręstos užduoties} other {# išspręstų užduočių}}",
+        "points": "{count, plural, one {taškas} few {taškai} many {taško} other {taškų}}",
+        "invite": "Čia galite būti jūs",
+        "inviteCompetition": "Dalyvaukite ture ir patekite į lyderių lentelę.",
+        "inviteCompetitionCta": "Žiūrėti varžybas",
+        "inviteProblems": "Išspręskite užduotį ir iškart gaukite taškų.",
+        "inviteProblemsCta": "Pasirinkti užduotį",
+        "pause": "Sustabdyti slinkimą",
+        "play": "Paleisti slinkimą"
     }
 }

@@ -22,6 +22,8 @@ import {
 import { AchievementCard } from '@/components/achievements/achievement-card';
 import { AchievementLeaderboard } from '@/components/achievements/achievement-leaderboard';
 import { UserComparisonView } from '@/components/achievements/user-comparison-view';
+import { OwnDirection } from '@/components/own-direction';
+import { Link } from '@/i18n/routing';
 import {
     fetchAchievements,
     fetchUserAchievements,
@@ -214,7 +216,7 @@ export default function AchievementsPage() {
                     className="mt-8"
                     icon={AlertTriangle}
                     title={t('errorLoading')}
-                    description={error}
+                    description={<OwnDirection>{error}</OwnDirection>}
                 />
             </PlatformPageShell>
         );
@@ -228,6 +230,16 @@ export default function AchievementsPage() {
                 title={t('pageTitle')}
                 description={t('pageDescription')}
             />
+
+            <p className="mt-6 max-w-none text-sm leading-6 text-[var(--platform-ink-muted)]">
+                {t('levelNote')}{' '}
+                <Link
+                    href="/rating"
+                    className="whitespace-nowrap font-semibold text-[var(--platform-violet)] underline-offset-4 hover:underline"
+                >
+                    {t('levelNoteLink')}
+                </Link>
+            </p>
 
             {userId && (
                 <dl className="mt-8 grid grid-cols-2 border-y border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] md:grid-cols-4">
@@ -461,24 +473,23 @@ function AchievementCardWithUnlockPercentage({
     });
 
     return (
-        <div className="relative">
-            <AchievementCard
-                achievement={achievement}
-                userAchievement={userAchievement}
-                progress={progress}
-                size="md"
-                showProgress
-            />
-            {/* Global unlock percentage badge */}
-            <Badge
-                variant="secondary"
-                className="absolute bottom-3 end-3 rounded-md border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-xs text-[var(--platform-ink)]"
-                title={t('unlockedBy', { percentage: unlockedPercentage })}
-            >
-                <Users className="me-1 h-3 w-3" />
-                {unlockedPercentageWithSymbol}
-            </Badge>
-        </div>
+        <AchievementCard
+            achievement={achievement}
+            userAchievement={userAchievement}
+            progress={progress}
+            size="md"
+            showProgress
+            footerBadge={
+                <Badge
+                    variant="secondary"
+                    className="rounded-md border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)] text-xs text-[var(--platform-ink)]"
+                    title={t('unlockedBy', { percentage: unlockedPercentage })}
+                >
+                    <Users className="me-1 h-3 w-3" />
+                    {unlockedPercentageWithSymbol}
+                </Badge>
+            }
+        />
     );
 }
 

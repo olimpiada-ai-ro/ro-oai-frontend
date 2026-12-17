@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ArticleApiError, type OwnedArticle } from '@/lib/articles';
@@ -504,10 +504,13 @@ describe('ArticleEditor contributor safeguards', () => {
         fireEvent.change(screen.getByLabelText('fields.title.label'), {
             target: { value: 'Saved title' },
         });
-        fireEvent.click(screen.getByRole('button', { name: 'editor.save' }));
+        // The guard is taken away in an effect, a moment after "saved" shows. act() waits for both.
+        await act(async () => {
+            fireEvent.click(screen.getByRole('button', { name: 'editor.save' }));
+        });
 
-        await waitFor(() => expect(mocks.saveArticleDraft).toHaveBeenCalledOnce());
-        await waitFor(() => expect(screen.getByText('editor.saved')).toBeInTheDocument());
+        expect(mocks.saveArticleDraft).toHaveBeenCalledOnce();
+        expect(screen.getByText('editor.saved')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('link', { name: 'editor.back' }));
 
         expect(screen.queryByText('dialogs.leave.title')).not.toBeInTheDocument();
@@ -622,7 +625,10 @@ describe('ArticleEditor contributor safeguards', () => {
 
         fireEvent.click(screen.getByRole('tab', { name: 'editor.previewTab' }));
         await waitFor(() => expect(mocks.previewArticleMarkdown).toHaveBeenCalledOnce());
-        fireEvent.click(screen.getByRole('button', { name: 'editor.preview' }));
+        // It is disabled until the first preview is there.
+        const previewAgain = screen.getByRole('button', { name: 'editor.preview' });
+        await waitFor(() => expect(previewAgain).toBeEnabled());
+        fireEvent.click(previewAgain);
 
         await waitFor(() => expect(mocks.previewArticleMarkdown).toHaveBeenCalledTimes(2));
         expect(mocks.previewArticleMarkdown).toHaveBeenLastCalledWith('# Complete article', 42);

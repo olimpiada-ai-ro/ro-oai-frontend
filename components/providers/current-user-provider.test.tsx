@@ -20,6 +20,7 @@ vi.mock('@/lib/api', () => ({
 }));
 
 import { CurrentUserProvider, useCurrentUser } from '@/components/providers/current-user-provider';
+import { PROFILE_BIO_MAX_LENGTH } from '@/lib/profile-bio';
 
 function CurrentUserProbe() {
     const context = useCurrentUser();
@@ -128,6 +129,6 @@ describe('CurrentUserProvider', () => {
         );
 
         await waitFor(() => expect(screen.getByTestId('profile-status').textContent).toBe('ready'));
-        expect(screen.getByTestId('bio-length').textContent).toBe('500');
+        expect(screen.getByTestId('bio-length').textContent).toBe(String(PROFILE_BIO_MAX_LENGTH));
     });
 });

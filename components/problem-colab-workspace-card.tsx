@@ -1,5 +1,6 @@
 'use client';
 
+import { trackLater } from '@/lib/analytics/later';
 import { useEffect, useId, useMemo, useState } from 'react';
 import {
     CheckIcon,
@@ -153,6 +154,11 @@ export function ProblemColabWorkspaceCard({
 
             await navigator.clipboard.writeText(code);
             setCopyState('copied');
+            void trackLater('content_copy', {
+                eventCategory: 'problem',
+                contentType: 'colab_code',
+                problemId: String(problemId),
+            });
         } catch {
             setCopyState('manual');
         }
@@ -196,7 +202,13 @@ export function ProblemColabWorkspaceCard({
             return;
         }
 
-        let googleAccessToken = '';
+        void trackLater('colab_launch', {
+            eventCategory: 'problem',
+            problemId: String(problemId),
+            method: 'one_click',
+        });
+
+        let googleAccessToken: string;
         let navigating = false;
         setError(null);
         setWorkspace(null);
@@ -246,6 +258,7 @@ export function ProblemColabWorkspaceCard({
         } catch (launchError) {
             setError(launchErrorMessage(launchError));
         } finally {
+            // eslint-disable-next-line no-useless-assignment -- on purpose: the token leaves this scope once used, also when the launch fails
             googleAccessToken = '';
             if (!navigating) setLaunchStage('idle');
         }

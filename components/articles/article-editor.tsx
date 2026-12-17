@@ -1,5 +1,6 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import {
     type KeyboardEvent as ReactKeyboardEvent,
     useCallback,
@@ -23,13 +24,14 @@ import {
     Trash2,
     Undo2,
 } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
 import { ArticleContent } from '@/components/articles/article-content';
 import { ArticleRichTextEditor } from '@/components/articles/article-rich-text-editor';
 import { ArticleSubmissionSelector } from '@/components/articles/article-submission-selector';
 import { ProblemSearchCombobox } from '@/components/articles/problem-search-combobox';
+import { OwnDirection } from '@/components/own-direction';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -65,6 +67,7 @@ import {
     type ArticleImage,
     type OwnedArticle,
 } from '@/lib/articles';
+import { textDirection } from '@/lib/text-direction';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@/lib/types';
 
 type EditorFields = {
@@ -80,9 +83,7 @@ type EditorFields = {
 };
 
 type SelectedProblem =
-    | (ArticleProblemReference & { isCurrentUserAuthor?: boolean })
-    | ArticleProblemOption
-    | null;
+    (ArticleProblemReference & { isCurrentUserAuthor?: boolean }) | ArticleProblemOption | null;
 
 type RecoveryDraft = {
     baseVersion: number | null;
@@ -182,8 +183,8 @@ export function ArticleEditor({
     currentUserId?: string | null;
 }) {
     const t = useTranslations('writing');
+    const page = useDirection();
     const tLanguages = useTranslations('languages');
-    const uiLocale = useLocale();
     const router = useRouter();
     const [article, setArticle] = useState(initialArticle);
     const [images, setImages] = useState<ArticleImage[]>(initialArticle?.images ?? []);
@@ -271,9 +272,9 @@ export function ArticleEditor({
                                   problem.isCurrentUserAuthor === true ||
                                   Boolean(
                                       currentUserId &&
-                                          problem.authors?.some(
-                                              (author) => author.userId === currentUserId,
-                                          ),
+                                      problem.authors?.some(
+                                          (author) => author.userId === currentUserId,
+                                      ),
                                   ),
                           }
                         : selectedProblemFromReference(
@@ -774,14 +775,17 @@ export function ArticleEditor({
                                 <FilePenLine className="h-4 w-4" aria-hidden="true" />
                                 {article ? t('editor.editEyebrow') : t('editor.newEyebrow')}
                             </p>
-                            <h1 className="mt-3 text-balance text-3xl font-bold tracking-[-0.045em] text-[var(--platform-ink)] sm:text-4xl">
+                            <h1
+                                dir={textDirection(fields.title, page)}
+                                className="mt-3 text-balance text-3xl font-bold tracking-[-0.045em] text-[var(--platform-ink)] sm:text-4xl"
+                            >
                                 {fields.title || t('editor.untitledTitle')}
                             </h1>
                         </div>
                         <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[var(--platform-ink-muted)]">
                             <span className="inline-flex min-h-8 items-center gap-2 border border-[var(--platform-line-strong)] px-2.5">
                                 {dirty ? (
-                                    <Clock3 className="h-3.5 w-3.5 text-[var(--platform-coral)]" />
+                                    <Clock3 className="h-3.5 w-3.5 text-[var(--platform-coral-strong)]" />
                                 ) : (
                                     <Check className="h-3.5 w-3.5 text-[var(--platform-violet)]" />
                                 )}
@@ -807,7 +811,7 @@ export function ArticleEditor({
                     >
                         <p className="flex items-start gap-2">
                             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                            {error}
+                            <OwnDirection>{error}</OwnDirection>
                         </p>
                         {hasConflict ? (
                             <button
@@ -836,14 +840,26 @@ export function ArticleEditor({
                         <strong className="text-[var(--platform-ink)]">
                             {t('editor.changesRequestedTitle')}
                         </strong>{' '}
-                        {pendingRequest.reviewerMessage || t('editor.changesRequestedDescription')}
+                        {pendingRequest.reviewerMessage ? (
+                            <bdi dir={textDirection(pendingRequest.reviewerMessage, page)}>
+                                {pendingRequest.reviewerMessage}
+                            </bdi>
+                        ) : (
+                            t('editor.changesRequestedDescription')
+                        )}
                     </div>
                 ) : null}
 
                 {pendingRequest?.status === 'REJECTED' ? (
                     <div className="border border-red-300 bg-red-50 p-4 text-sm leading-6 text-red-900 dark:border-red-800 dark:bg-red-950/30 dark:text-red-200">
                         <strong>{t('editor.rejectedTitle')}</strong>{' '}
-                        {pendingRequest.reviewerMessage || t('editor.rejectedDescription')}
+                        {pendingRequest.reviewerMessage ? (
+                            <bdi dir={textDirection(pendingRequest.reviewerMessage, page)}>
+                                {pendingRequest.reviewerMessage}
+                            </bdi>
+                        ) : (
+                            t('editor.rejectedDescription')
+                        )}
                     </div>
                 ) : null}
 
@@ -1061,7 +1077,6 @@ export function ArticleEditor({
                                 disabled={isReadOnly || busy === 'save' || busy === 'action'}
                                 labelId="article-markdown-label"
                                 placeholder={t('fields.markdown.placeholder')}
-                                locale={uiLocale}
                                 onError={() => setError(t('errors.editorParse'))}
                             />
                             <div

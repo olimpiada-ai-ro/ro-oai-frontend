@@ -5,7 +5,6 @@ import {
     SimpleLeaderboardEntry,
 } from '@/lib/types';
 import type { Metadata } from 'next';
-import dynamic from 'next/dynamic';
 import { AlertTriangle, RotateCcw, Trophy } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -31,11 +30,8 @@ import {
     type CompetitionOrganizerDataConsent,
 } from '@/lib/competition-hosting';
 import { withMessages } from '@/lib/page-messages';
-
-const PageTransition = dynamic(
-    () => import('@/components/page-transition').then((mod) => ({ default: mod.PageTransition })),
-    { loading: () => <div /> },
-);
+import { isValidCompetitionId } from '@/lib/competition-route-id';
+import { WithoutEntranceAnimations } from '@/components/without-entrance-animations';
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -47,9 +43,11 @@ export async function generateMetadata({
 }: {
     params: Promise<{ id: string }>;
 }): Promise<Metadata> {
+    const id = (await paramsPromise).id;
+    if (!isValidCompetitionId(id)) notFound();
+
     const locale = await getServerLocale();
     const t = await getTranslations({ locale, namespace: 'competitions.list' });
-    const id = (await paramsPromise).id;
     const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/competitions/${encodeURIComponent(id)}`;
 
     try {
@@ -108,6 +106,8 @@ export async function generateMetadata({
 
 async function CompetitionDetailsPage({ params }: PageProps) {
     const { id } = await params;
+    if (!isValidCompetitionId(id)) notFound();
+
     const [t, tCommon, locale] = await Promise.all([
         getTranslations('competitions.list'),
         getTranslations('common'),
@@ -160,7 +160,7 @@ async function CompetitionDetailsPage({ params }: PageProps) {
 
     if (!competition) {
         return (
-            <PageTransition>
+            <WithoutEntranceAnimations>
                 <PlatformPageShell>
                     <PlatformPageHeader
                         eyebrow={t('title')}
@@ -183,7 +183,7 @@ async function CompetitionDetailsPage({ params }: PageProps) {
                         }
                     />
                 </PlatformPageShell>
-            </PageTransition>
+            </WithoutEntranceAnimations>
         );
     }
 
@@ -203,7 +203,7 @@ async function CompetitionDetailsPage({ params }: PageProps) {
     // Finished competitions can be re-run as a timed simulation (task T-07).
     let simulationState: SimulationState | null = null;
     let signedIn = false;
-    if (Date.parse(competition.endTime) < Date.now()) {
+    if (!competition.testAccess && Date.parse(competition.endTime) < Date.now()) {
         const [session, state] = await Promise.all([
             getServerSession(authOptions),
             fetchSimulationState(competition.id),
@@ -237,8 +237,10 @@ async function CompetitionDetailsPage({ params }: PageProps) {
 
     return (
         <>
-            <StructuredData data={[competitionSchema, breadcrumbSchema]} />
-            <PageTransition>
+            {!competition.testAccess && (
+                <StructuredData data={[competitionSchema, breadcrumbSchema]} />
+            )}
+            <WithoutEntranceAnimations>
                 <CompetitionDetailsWithOnboarding
                     competition={competition}
                     leaderboard={mappedLeaderboard}
@@ -247,7 +249,7 @@ async function CompetitionDetailsPage({ params }: PageProps) {
                     simulationState={simulationState}
                     signedIn={signedIn}
                 />
-            </PageTransition>
+            </WithoutEntranceAnimations>
         </>
     );
 }

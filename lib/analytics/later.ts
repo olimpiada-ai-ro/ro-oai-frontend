@@ -13,3 +13,16 @@ export function trackEventLater(event: AnalyticsEvent): Promise<void> {
             console.error('[Analytics] Could not load the tracker', error);
         });
 }
+
+/**
+ * The short form of `trackEventLater`, for the usual case: a name and what it is about.
+ *
+ *     void trackLater('hint_reveal', { problemId, hintPosition: 2 });
+ *
+ * Where the event happened and for whom is added by the tracker (see `context.ts`), so
+ * the caller gives only what the action itself is about. No names, usernames, email
+ * addresses or free text that somebody typed about a person.
+ */
+export function trackLater(name: string, properties?: Record<string, unknown>): Promise<void> {
+    return trackEventLater({ name, properties });
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import { m } from 'framer-motion';
-import { Sparkles, Trophy, X } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { CSSProperties, FocusEvent, KeyboardEvent } from 'react';
 
@@ -10,6 +10,7 @@ import { isRTLLocale } from '@/lib/i18n-config';
 import type { AchievementRarity, Locale, UserAchievement } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
+import { AchievementIcon } from './achievement-icon';
 import { useReducedMotion } from './use-reduced-motion';
 
 export interface AchievementNotificationToastProps {
@@ -28,34 +29,28 @@ export interface AchievementNotificationToastProps {
 type RarityTone = {
     accent: string;
     badge: string;
-    icon: string;
 };
 
 const rarityTones: Record<AchievementRarity, RarityTone> = {
     COMMON: {
         accent: 'bg-[var(--platform-line-strong)]',
         badge: 'border-[var(--platform-line-strong)] bg-[var(--platform-paper-strong)]',
-        icon: 'bg-[var(--platform-paper-strong)] text-[var(--platform-violet)]',
     },
     UNCOMMON: {
         accent: 'bg-emerald-600 dark:bg-emerald-400',
         badge: 'border-emerald-700/50 bg-emerald-100/70 dark:border-emerald-300/50 dark:bg-emerald-950/45',
-        icon: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200',
     },
     RARE: {
         accent: 'bg-[var(--platform-violet)]',
         badge: 'border-[var(--platform-violet)] bg-[color-mix(in_oklch,var(--platform-violet)_10%,var(--platform-paper))]',
-        icon: 'bg-[var(--platform-violet)] text-[var(--platform-on-accent)]',
     },
     EPIC: {
         accent: 'bg-[var(--platform-coral)]',
         badge: 'border-[var(--platform-coral)] bg-[color-mix(in_oklch,var(--platform-coral)_13%,var(--platform-paper))]',
-        icon: 'bg-[var(--platform-coral)] text-[var(--platform-on-accent)]',
     },
     LEGENDARY: {
         accent: 'bg-[var(--platform-citron)]',
         badge: 'border-[var(--platform-violet)] bg-[var(--platform-citron)] text-[var(--platform-on-accent)]',
-        icon: 'bg-[var(--platform-citron)] text-[var(--platform-on-accent)]',
     },
 };
 
@@ -147,25 +142,11 @@ export function AchievementNotificationToast({
         >
             <div className={cn('h-1 w-full', tone.accent)} aria-hidden="true" />
 
-            <div className="grid grid-cols-[3.25rem_minmax(0,1fr)_2.75rem] gap-x-3 p-4">
-                <div
-                    className={cn(
-                        'row-span-2 grid h-12 w-12 place-items-center border border-[var(--platform-line-strong)] text-xl',
-                        tone.icon,
-                    )}
-                    aria-hidden="true"
-                >
-                    {achievement.iconUrl ? (
-                        // Achievement icons are configured by the platform API and can be remote.
-                        <img
-                            src={achievement.iconUrl}
-                            alt=""
-                            className="h-full w-full object-contain p-1.5"
-                        />
-                    ) : (
-                        <Trophy className="h-5 w-5" />
-                    )}
-                </div>
+            <div className="grid grid-cols-[auto_minmax(0,1fr)_2.75rem] gap-x-3 p-4">
+                <AchievementIcon
+                    src={achievement.iconUrl}
+                    className="row-span-2 h-14 w-14 sm:h-16 sm:w-16"
+                />
 
                 <div className="min-w-0 self-center">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">

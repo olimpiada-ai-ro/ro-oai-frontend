@@ -206,7 +206,10 @@ export function TheoryQuizPlayer({
                                     className={platformPrimaryButton}
                                 >
                                     {t('player.seeResults')}
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                    <ArrowRight
+                                        className="h-4 w-4 rtl:rotate-180"
+                                        aria-hidden="true"
+                                    />
                                 </button>
                             ) : (
                                 <button
@@ -215,7 +218,10 @@ export function TheoryQuizPlayer({
                                     className={platformPrimaryButton}
                                 >
                                     {t('player.next')}
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                    <ArrowRight
+                                        className="h-4 w-4 rtl:rotate-180"
+                                        aria-hidden="true"
+                                    />
                                 </button>
                             )}
                         </div>

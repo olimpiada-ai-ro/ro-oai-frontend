@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
+import { LiveDot } from '@/components/live/live-dot';
 
 function StatusPillInner({ startIso, endIso }: { startIso: string; endIso: string }) {
     const t = useTranslations('competitions.status');
@@ -37,6 +38,7 @@ function StatusPillInner({ startIso, endIso }: { startIso: string; endIso: strin
             className="min-h-7 whitespace-nowrap rounded-none border-orange-600/35 bg-orange-400/20 px-2.5 text-xs font-semibold text-orange-800 shadow-none dark:border-orange-400/40 dark:bg-orange-400/20 dark:text-orange-100"
             aria-label={t('ongoing')}
         >
+            <LiveDot className="me-1.5 h-1.5 w-1.5" />
             {t('ongoing')}
         </Badge>
     );

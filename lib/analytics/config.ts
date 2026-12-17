@@ -235,6 +235,8 @@ export const ANALYTICS_CONSTANTS = {
 
     // Limits
     MAX_EVENT_PROPERTIES: 50,
+    /** How many events are kept while the tracker is not started; the oldest go first. */
+    MAX_HELD_EVENTS: 50,
     MAX_PROPERTY_VALUE_LENGTH: 500,
     MAX_EVENTS_PER_BATCH: 20,
 

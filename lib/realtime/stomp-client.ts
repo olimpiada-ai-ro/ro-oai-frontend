@@ -19,6 +19,11 @@ let notificationsCallback: null | SubscriptionCallback = null;
 let disqualificationCallback: null | SubscriptionCallback = null;
 let antiCheatCallback: null | SubscriptionCallback = null;
 
+/** Told each time the connection is made again: what was sent while there was none never arrives. */
+const reconnectListeners = new Set<() => void>();
+/** Whether this page has had a connection before, with this client or one it replaced. */
+let connectedBefore = false;
+
 function releaseClientIfIdle() {
     if (
         submissionsCallback !== null ||
@@ -54,6 +59,12 @@ function getStompClient(token: string): Client {
         client = new Client({
             brokerURL,
             reconnectDelay: 3000,
+            // A connection that has been silent for 20 s, the server's heartbeats included, is
+            // given up. It is dropped at once: Chrome would wait another minute for a dead
+            // connection to confirm its end before a new one could be made.
+            discardWebsocketOnCommFailure: true,
+            // An attempt that no server answers within 10 s, as one that hangs, is made again.
+            connectionTimeout: 10_000,
             connectHeaders: currentToken ? { Authorization: `Bearer ${currentToken}` } : {},
             onConnect: () => {
                 const submissionsDestination = '/user/notifications/submissions';
@@ -98,6 +109,17 @@ function getStompClient(token: string): Client {
                         console.error('[WS] Failed to process anti-cheat message', err);
                     }
                 });
+
+                if (connectedBefore) {
+                    reconnectListeners.forEach((listener) => {
+                        try {
+                            listener();
+                        } catch (err) {
+                            console.error('[WS] Failed to handle the reconnection', err);
+                        }
+                    });
+                }
+                connectedBefore = true;
             },
             onStompError: (frame) => {
                 console.error('[WS] STOMP error', frame.headers['message'], frame.body);
@@ -159,6 +181,17 @@ export function setAntiCheatCallback(callback: SubscriptionCallback, token: stri
             antiCheatCallback = null;
             releaseClientIfIdle();
         }
+    };
+}
+
+/**
+ * Calls `listener` each time the connection comes back after it was lost, or after it was
+ * replaced for a new token. Returns the function that stops it.
+ */
+export function onReconnect(listener: () => void) {
+    reconnectListeners.add(listener);
+    return () => {
+        reconnectListeners.delete(listener);
     };
 }
 

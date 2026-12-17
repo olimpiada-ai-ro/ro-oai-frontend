@@ -5,8 +5,9 @@ import { AlertTriangle, LogIn, RotateCcw, Route } from 'lucide-react';
 import { fetchApi } from '@/lib/api';
 import { authOptions } from '@/lib/auth';
 import { generatePathMetadata } from '@/lib/seo/page-metadata';
-import { getServerLocale } from '@/lib/i18n-server';
+import { getServerLocale, getServerLocaleDirection } from '@/lib/i18n-server';
 import { fetchPath, localizePath, startOptions } from '@/lib/onia-path';
+import { isolated } from '@/lib/text-direction';
 import {
     PlatformEmptyState,
     PlatformPageHeader,
@@ -74,18 +75,22 @@ export default async function PathPage() {
                         </Link>
                     }
                 />
-                <PathLibrary entries={library} />
+                <PathLibrary entries={library} locale={locale} />
             </PlatformPageShell>
         );
     }
 
     const signedIn = !!session;
+    const direction = getServerLocaleDirection(locale);
     const options = startOptions(path.modules).map((option) => ({
         week: option.week,
         label: t('startOption', {
             week: option.week,
             position: option.position,
-            title: localizePath({ ...option, summary: null, summaryEn: null }, locale).title,
+            title: isolated(
+                localizePath({ ...option, summary: null, summaryEn: null }, locale).title,
+                direction,
+            ),
         }),
     }));
     const formLabels = {
@@ -151,7 +156,10 @@ export default async function PathPage() {
                                     <p className="mt-1 text-sm text-[var(--platform-ink-muted-strong)]">
                                         {t('scheduled', {
                                             position: scheduled.position,
-                                            title: localizePath(scheduled, locale).title,
+                                            title: isolated(
+                                                localizePath(scheduled, locale).title,
+                                                direction,
+                                            ),
                                         })}
                                     </p>
                                 )}
@@ -222,7 +230,7 @@ export default async function PathPage() {
                 )}
             </section>
 
-            <PathLibrary entries={library} />
+            <PathLibrary entries={library} locale={locale} />
         </PlatformPageShell>
     );
 }

@@ -329,7 +329,7 @@ export function TheorySimulationPlayer({
                         disabled={index === 0}
                         className={platformSecondaryButton}
                     >
-                        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                        <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                         {t('simulation.previous')}
                     </button>
                     <button
@@ -339,7 +339,7 @@ export function TheorySimulationPlayer({
                         className={platformSecondaryButton}
                     >
                         {t('simulation.next')}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                     </button>
                 </div>
             </section>

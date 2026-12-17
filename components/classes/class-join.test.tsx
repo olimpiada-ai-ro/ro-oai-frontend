@@ -86,6 +86,19 @@ describe('joining a class through its link (T-16)', () => {
         expect(window.sessionStorage.getItem('class-join-token')).toBeNull();
     });
 
+    it('shows the teacher title inside the localized preview', async () => {
+        mocks.previewJoin.mockResolvedValue({
+            ...preview,
+            teacherIdentityPresentation: {
+                title: { name: 'Platform staff' },
+                usernameStyle: { color: 'CYAN' },
+            },
+        });
+        renderJoin();
+        expect(await screen.findByText('Maria Popescu')).toHaveClass('user-identity-color--cyan');
+        expect(screen.getByTestId('user-identity-title')).toHaveTextContent('Platform staff');
+    });
+
     it('asks a visitor to sign in and keeps the link for this tab', async () => {
         mocks.status = 'unauthenticated';
         mocks.previewJoin.mockResolvedValue(preview);

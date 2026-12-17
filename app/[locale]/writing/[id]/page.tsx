@@ -42,4 +42,7 @@ async function EditArticlePage({ params }: Props) {
     }
 }
 
-export default withMessages(['articles', 'languages', 'writing'], EditArticlePage);
+export default withMessages(
+    ['articles', 'languages', 'richTextEditor', 'writing'],
+    EditArticlePage,
+);

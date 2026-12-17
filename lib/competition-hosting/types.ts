@@ -1,12 +1,8 @@
 import type { ProblemProposal } from '@/lib/problem-proposals';
+import type { IdentityPresentation } from '@/lib/identity-presentation';
 
 export type CompetitionHostingRequestStatus =
-    | 'DRAFT'
-    | 'PENDING'
-    | 'CHANGES_REQUESTED'
-    | 'APPROVED'
-    | 'REJECTED'
-    | 'CANCELLED';
+    'DRAFT' | 'PENDING' | 'CHANGES_REQUESTED' | 'APPROVED' | 'REJECTED' | 'CANCELLED';
 
 export type HostedCompetitionLifecycle = 'UPCOMING' | 'ONGOING' | 'ENDED';
 export type HostedCompetitionAccess = 'PRIVATE' | 'PUBLIC';
@@ -154,6 +150,7 @@ export type HostedCompetitionInput = Pick<
 
 export type HostedCompetitionParticipant = {
     id: number;
+    identityPresentation?: IdentityPresentation | null;
     username: string | null;
     displayName: string;
     sharePersonalDataWithOrganizer: boolean;
@@ -178,6 +175,7 @@ export type CompetitionInvitationDeliveryStatus = 'QUEUED' | 'SENT' | 'FAILED';
 
 export type CompetitionParticipantInvitation = {
     id: string;
+    identityPresentation?: IdentityPresentation | null;
     recipientType: 'PLATFORM_USER' | 'EMAIL';
     userId: string | null;
     username: string | null;
@@ -198,6 +196,7 @@ export type CompetitionParticipantInvitation = {
 
 export type CompetitionInviteeOption = {
     userId: string;
+    identityPresentation?: IdentityPresentation | null;
     username: string;
     displayName: string;
     avatar: string | null;

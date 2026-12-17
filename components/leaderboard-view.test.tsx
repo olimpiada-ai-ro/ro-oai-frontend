@@ -1,10 +1,11 @@
 import '@testing-library/jest-dom/vitest';
 
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
+    locale: 'en',
     trackLeaderboard: vi.fn(),
     trackEvent: vi.fn(),
 }));
@@ -19,7 +20,7 @@ vi.mock('next/font/google', () => ({
 }));
 
 vi.mock('next-intl', () => ({
-    useLocale: () => 'en',
+    useLocale: () => mocks.locale,
     useTranslations:
         (namespace: string) => (key: string, values?: Record<string, number | string>) => {
             if (namespace === 'problems' && key === 'loadMore') return 'Load more';
@@ -52,6 +53,7 @@ vi.mock('@/i18n/routing', () => ({
 }));
 
 import { LeaderboardView } from '@/components/leaderboard-view';
+import type { RoundRatingChange } from '@/lib/rating';
 import type { GenericLeaderboardEntry } from '@/lib/types';
 import type { IdentityPresentation } from '@/lib/identity-presentation';
 
@@ -156,5 +158,211 @@ describe('LeaderboardView identity fairness', () => {
 
         rerender(<LeaderboardView leaderboard={[decoratedEntry]} simple />);
         expect(screen.queryByText('IOAI 2026 Champion')).not.toBeInTheDocument();
+    });
+});
+
+describe('LeaderboardView ordered by a metric', () => {
+    const entries = leaderboard.slice(0, 2).map((entry, index) => ({ ...entry, metric: index }));
+
+    it('names the metric and marks the column that decides', () => {
+        render(
+            <LeaderboardView
+                leaderboard={entries}
+                simple
+                showMetric
+                metricName="RMSE"
+                metricOrder="ascending"
+            />,
+        );
+
+        expect(screen.getByRole('columnheader', { name: 'RMSE' })).toHaveAttribute(
+            'aria-sort',
+            'ascending',
+        );
+        expect(screen.getByRole('columnheader', { name: 'score' })).not.toHaveAttribute(
+            'aria-sort',
+        );
+        // On a phone only the first columns are in view.
+        expect(screen.getAllByRole('columnheader').map((header) => header.textContent)).toEqual([
+            'rank',
+            'user',
+            'RMSE',
+            'score',
+        ]);
+        expect(
+            within(screen.getAllByRole('row')[2])
+                .getAllByRole('cell')
+                .slice(-2)
+                .map((cell) => cell.textContent),
+        ).toEqual(['1', '999.00']);
+    });
+
+    it('marks nothing when points decide', () => {
+        render(<LeaderboardView leaderboard={entries} simple showMetric />);
+
+        expect(screen.getByRole('columnheader', { name: 'metric' })).not.toHaveAttribute(
+            'aria-sort',
+        );
+    });
+});
+
+describe('LeaderboardView with ratings', () => {
+    const rated: GenericLeaderboardEntry[] = [
+        { ...leaderboard[0], rating: 1294, ratingTitle: 'APPRENTICE' },
+        { ...leaderboard[1], rating: 2259, ratingTitle: 'MASTER' },
+        { ...leaderboard[2] },
+        // A backend from before the titles: a rating on another scale, and no title.
+        { ...leaderboard[3], rating: 874 },
+    ];
+    const order = () =>
+        screen
+            .getAllByRole('row')
+            .slice(1)
+            .map((row) => within(row).getByRole('link').textContent);
+
+    it('shows a rating that comes with its title, and no other', () => {
+        render(
+            <LeaderboardView leaderboard={rated} identitySurface="GLOBAL_LEADERBOARD" showRating />,
+        );
+
+        const rows = screen.getAllByRole('row').slice(1);
+        expect(within(rows[1]).getByText('2259').parentElement).toHaveAttribute(
+            'data-rating-title',
+            'MASTER',
+        );
+        expect(rows[3]).not.toHaveTextContent('874');
+        expect(within(rows[3]).getByText('—')).toBeInTheDocument();
+    });
+
+    it('can be ordered by rating, students without one last', async () => {
+        const user = userEvent.setup();
+        render(
+            <LeaderboardView leaderboard={rated} identitySurface="GLOBAL_LEADERBOARD" showRating />,
+        );
+        expect(order()).toEqual([1, 2, 3, 4].map((place) => `participant-${place}`));
+
+        await user.click(screen.getByRole('button', { name: 'sortByRating' }));
+        expect(order()).toEqual([2, 1, 3, 4].map((place) => `participant-${place}`));
+    });
+});
+
+describe('LeaderboardView after a rated round', () => {
+    const change = (userId: string, over: Partial<RoundRatingChange>): RoundRatingChange => ({
+        userId,
+        rank: 1,
+        performance: 2464,
+        ratingBefore: 1899,
+        ratingAfter: 2101,
+        delta: 202,
+        titleBefore: 'EXPERT',
+        titleAfter: 'CANDIDATE_MASTER',
+        ...over,
+    });
+    const changes = new Map(
+        [
+            change('user-1', {}),
+            change('user-2', {
+                performance: 1500,
+                ratingBefore: 1860,
+                ratingAfter: 1842,
+                delta: -18,
+                titleAfter: 'EXPERT',
+            }),
+            change('user-3', {
+                ratingBefore: null,
+                ratingAfter: 1276,
+                delta: 276,
+                titleBefore: null,
+            }),
+        ].map((entry) => [entry.userId, entry]),
+    );
+
+    it('adds everyone’s performance and rating change', () => {
+        render(
+            <LeaderboardView
+                leaderboard={leaderboard.slice(0, 4)}
+                simple
+                ratingChanges={changes}
+            />,
+        );
+
+        expect(screen.getAllByRole('columnheader').map((header) => header.textContent)).toEqual(
+            expect.arrayContaining(['round.colPerformance', 'round.colChange']),
+        );
+        const cells = screen
+            .getAllByRole('row')
+            .slice(1)
+            .map((row) =>
+                within(row)
+                    .getAllByRole('cell')
+                    .slice(-2)
+                    .map((cell) => cell.textContent),
+            );
+        expect(cells[0][0]).toBe('2464');
+        expect(cells[0][1]).toContain('+202');
+        expect(cells[0][1]).toContain('2101');
+        expect(cells[0][1]).toContain('round.newTitle');
+        expect(cells[1][1]).toContain('−18');
+        expect(cells[1][1]).not.toContain('round.newTitle');
+        // A first rating is a starting point, not a gain.
+        expect(cells[2][1]).toContain('round.firstRating');
+        expect(cells[2][1]).not.toContain('+276');
+        // A participant the round did not rate, such as a disqualified one.
+        expect(cells[3]).toEqual(['—', '—']);
+    });
+
+    it('stays as it was without changes', () => {
+        render(
+            <LeaderboardView
+                leaderboard={leaderboard.slice(0, 2)}
+                simple
+                ratingChanges={new Map()}
+            />,
+        );
+        expect(screen.queryByText('round.colChange')).not.toBeInTheDocument();
+    });
+});
+
+describe('LeaderboardView dates', () => {
+    afterEach(() => {
+        mocks.locale = 'en';
+    });
+
+    /** The date and the time of the only result on a board that says when it was reached. */
+    const attained = (locale: string) => {
+        mocks.locale = locale;
+        render(
+            <LeaderboardView
+                leaderboard={[
+                    {
+                        ...leaderboard[0],
+                        attainedAt: new Date(2026, 11, 11, 17, 40).toISOString(),
+                    },
+                ]}
+                simple
+                showAttainedAt
+            />,
+        );
+        return [...screen.getAllByRole('cell').at(-1)!.children] as HTMLElement[];
+    };
+
+    it.each([
+        ['ro', '11.12.2026', '17:40'],
+        ['en', '12/11/26', '5:40 PM'],
+        ['de', '11.12.26', '17:40'],
+        ['ka', '11.12.26', '17:40'],
+        ['ar', '11/12/2026', '5:40 م'],
+    ])('are written the way %s readers write them', (locale, date, time) => {
+        const texts = attained(locale).map((line) =>
+            line.textContent!.replace(/\p{Cf}/gu, '').replace(/\s/gu, ' '),
+        );
+        expect(texts).toEqual([date, time]);
+    });
+
+    it('run in their own direction, and a date with spaces stays on one line', () => {
+        const [date, time] = attained('ar');
+        expect(date.querySelector('bdi')).toHaveTextContent(date.textContent!.trim());
+        expect(time.querySelector('bdi')).toHaveTextContent(time.textContent!.trim());
+        expect(date).toHaveClass('whitespace-nowrap');
     });
 });

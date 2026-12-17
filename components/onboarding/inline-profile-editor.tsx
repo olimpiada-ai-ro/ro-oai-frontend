@@ -10,8 +10,10 @@ import { AlertCircle, Loader2, RefreshCw, Save, X } from 'lucide-react';
 import { UserProfile, Country } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { limitProfileBio, PROFILE_BIO_MAX_LENGTH } from '@/lib/profile-bio';
+import { keepOnOneLine } from '@/lib/profile-text';
 import { CountrySelector } from '@/components/country-selector';
 import { fetchApi } from '@/lib/api';
+import { getCountryDisplayName } from '@/lib/country-display';
 import {
     getMissingOnboardingProfileFields,
     type OnboardingProfileUpdate,
@@ -155,7 +157,10 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
                         className="text-sm font-bold text-[var(--platform-ink)]"
                     >
                         {t('fields.username')}
-                        <span className="ms-1 text-[var(--platform-coral)]" aria-hidden="true">
+                        <span
+                            className="ms-1 text-[var(--platform-coral-strong)]"
+                            aria-hidden="true"
+                        >
                             *
                         </span>
                     </Label>
@@ -189,7 +194,10 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
                             className="text-sm font-bold text-[var(--platform-ink)]"
                         >
                             {t('fields.firstName')}
-                            <span className="ms-1 text-[var(--platform-coral)]" aria-hidden="true">
+                            <span
+                                className="ms-1 text-[var(--platform-coral-strong)]"
+                                aria-hidden="true"
+                            >
                                 *
                             </span>
                         </Label>
@@ -224,7 +232,10 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
                             className="text-sm font-bold text-[var(--platform-ink)]"
                         >
                             {t('fields.lastName')}
-                            <span className="ms-1 text-[var(--platform-coral)]" aria-hidden="true">
+                            <span
+                                className="ms-1 text-[var(--platform-coral-strong)]"
+                                aria-hidden="true"
+                            >
                                 *
                             </span>
                         </Label>
@@ -259,14 +270,17 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
                 <div className="space-y-2">
                     <Label htmlFor="bio" className="text-sm font-bold text-[var(--platform-ink)]">
                         {t('fields.bio')}
-                        <span className="ms-1 text-[var(--platform-coral)]" aria-hidden="true">
+                        <span
+                            className="ms-1 text-[var(--platform-coral-strong)]"
+                            aria-hidden="true"
+                        >
                             *
                         </span>
                     </Label>
                     <Textarea
                         id="bio"
                         value={formData.bio}
-                        onChange={(e) => handleChange('bio', e.target.value)}
+                        onChange={(e) => handleChange('bio', keepOnOneLine(e.target.value))}
                         placeholder={t('fields.bio')}
                         disabled={isSaving}
                         required
@@ -298,7 +312,10 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
                         className="text-sm font-bold text-[var(--platform-ink)]"
                     >
                         {t('fields.location')}
-                        <span className="ms-1 text-[var(--platform-coral)]" aria-hidden="true">
+                        <span
+                            className="ms-1 text-[var(--platform-coral-strong)]"
+                            aria-hidden="true"
+                        >
                             *
                         </span>
                     </Label>
@@ -329,7 +346,10 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
                     <Label htmlFor="onboarding-country" className="text-sm font-medium">
                         {tSettings('country')}
                         {!userProfile.institution && (
-                            <span className="ms-1 text-[var(--platform-coral)]" aria-hidden="true">
+                            <span
+                                className="ms-1 text-[var(--platform-coral-strong)]"
+                                aria-hidden="true"
+                            >
                                 *
                             </span>
                         )}
@@ -357,7 +377,7 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
                         >
                             <span className="flex items-start gap-2 text-sm font-medium text-[var(--platform-ink)]">
                                 <AlertCircle
-                                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--platform-coral)]"
+                                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--platform-coral-strong)]"
                                     aria-hidden="true"
                                 />
                                 {countriesError}
@@ -376,7 +396,7 @@ export function InlineProfileEditor({ userProfile, onSave, onCancel }: InlinePro
                     {userProfile.institution && userProfile.institution.country && (
                         <p className="text-sm text-muted-foreground">
                             {tSettings('institutionCountry')}:{' '}
-                            {userProfile.institution.country.name}{' '}
+                            {getCountryDisplayName(userProfile.institution.country, locale)}{' '}
                             {userProfile.institution.country.flagEmoji}
                         </p>
                     )}

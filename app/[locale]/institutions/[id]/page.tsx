@@ -1,17 +1,12 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
-import { InstitutionDetailView } from '@/components/institution-detail-view';
+import { InstitutionDetailView, InstitutionLoadError } from '@/components/institution-detail-view';
 import { PlatformPageShell } from '@/components/platform-page-shell';
-import { getInstitutionById } from '@/lib/api';
-import { getCountryDisplayName } from '@/lib/country-display';
-import { getMessages, getServerLocale } from '@/lib/i18n-server';
-import { getCanonicalUrl } from '@/lib/seo/canonical';
-import {
-    generateInstitutionOgImageUrl,
-    getFallbackOgImageUrl,
-    SUPPORTED_LOCALES,
-} from '@/lib/seo/config';
-import { generateMetadata as generateSeoMetadata } from '@/lib/seo/metadata';
+import { getSession } from '@/lib/auth';
+import { loadInstitution, parseInstitutionId } from '@/lib/institution-detail';
+import { fetchSeasonBoard } from '@/lib/season-leaderboard';
+import { generateInstitutionMetadata } from '@/lib/seo/page-metadata';
 import { withMessages } from '@/lib/page-messages';
 
 type InstitutionDetailPageProps = {
@@ -19,83 +14,42 @@ type InstitutionDetailPageProps = {
 };
 
 export async function generateMetadata({ params }: InstitutionDetailPageProps): Promise<Metadata> {
-    const [{ id, locale }, messages] = await Promise.all([
-        params,
-        getServerLocale().then(getMessages),
-    ]);
-    const institutionId = Number(id);
-    const fallbackTitle = messages.institutions?.title || 'Institutions';
-
-    if (!Number.isInteger(institutionId) || institutionId <= 0) {
-        return generateSeoMetadata({
-            title: `${fallbackTitle} - MLCompete`,
-            description: messages.institutions?.description || 'Browse educational institutions.',
-            image: getFallbackOgImageUrl(),
-            type: 'website',
-            locale,
-            alternateLocales: SUPPORTED_LOCALES.filter((candidate) => candidate !== locale),
-            canonicalUrl: getCanonicalUrl(`/institutions/${id}`, locale),
-            noindex: true,
-            nofollow: true,
-        });
-    }
-
-    try {
-        const institution = await getInstitutionById(institutionId);
-        const countryName = institution.country
-            ? getCountryDisplayName(institution.country, locale)
-            : '';
-        const location =
-            institution.country?.code === 'RO'
-                ? [institution.county?.name, countryName].filter(Boolean).join(', ')
-                : countryName;
-        const description =
-            institution.description ||
-            `${messages.institutions?.description || fallbackTitle}. ${location}.`;
-
-        return generateSeoMetadata({
-            title: `${institution.name} - MLCompete`,
-            description,
-            keywords: [
-                institution.name,
-                countryName,
-                'educational institution',
-                'MLCompete',
-            ].filter(Boolean),
-            image: generateInstitutionOgImageUrl(institution.name, {
-                countryCode: institution.country?.code,
-                location,
-            }),
-            type: 'website',
-            locale,
-            alternateLocales: SUPPORTED_LOCALES.filter((candidate) => candidate !== locale),
-            canonicalUrl: getCanonicalUrl(`/institutions/${institutionId}`, locale),
-        });
-    } catch {
-        return generateSeoMetadata({
-            title: `${fallbackTitle} - MLCompete`,
-            description: messages.institutions?.description || 'Browse educational institutions.',
-            image: getFallbackOgImageUrl(),
-            type: 'website',
-            locale,
-            alternateLocales: SUPPORTED_LOCALES.filter((candidate) => candidate !== locale),
-            canonicalUrl: getCanonicalUrl(`/institutions/${institutionId}`, locale),
-            noindex: true,
-        });
-    }
+    const { id, locale } = await params;
+    return generateInstitutionMetadata(id, locale);
 }
 
+/**
+ * A school's page. The server reads the school and its season leaderboard, so that the HTML
+ * holds them; a school that does not exist is not found.
+ */
 async function InstitutionDetailPage({ params }: InstitutionDetailPageProps) {
-    const { id } = await params;
-    const institutionId = Number(id);
+    const { id, locale } = await params;
+    const institutionId = parseInstitutionId(id);
+    if (institutionId === null) notFound();
+
+    const [loaded, seasonBoard, session] = await Promise.all([
+        loadInstitution(institutionId),
+        // Without it the page still shows the school; the browser then reads the board.
+        fetchSeasonBoard(locale, { institutionId }).catch((error: unknown) => {
+            console.error('[Institution] Failed to load the season leaderboard:', error);
+            return null;
+        }),
+        getSession(),
+    ]);
+    if (loaded.kind === 'not-found') notFound();
 
     return (
         <PlatformPageShell>
-            <InstitutionDetailView
-                institutionId={
-                    Number.isInteger(institutionId) && institutionId > 0 ? institutionId : null
-                }
-            />
+            {loaded.kind === 'found' ? (
+                <InstitutionDetailView
+                    institution={loaded.institution}
+                    seasonBoard={seasonBoard}
+                    locale={locale}
+                    signedIn={Boolean(session?.id)}
+                />
+            ) : (
+                <InstitutionLoadError institutionId={institutionId} locale={locale} />
+            )}
         </PlatformPageShell>
     );
 }

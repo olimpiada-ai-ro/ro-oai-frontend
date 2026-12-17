@@ -25,6 +25,8 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 
 import { useCompetitionData } from '@/components/competition-data-provider';
+import { LiveDot } from '@/components/live/live-dot';
+import { useLiveCompetitions } from '@/hooks/use-live-competitions';
 import { signInWithKeycloak } from '@/lib/keycloak-sign-in';
 import {
     headerActiveControlClassName,
@@ -71,12 +73,27 @@ const NotificationBadge = dynamic(
     { ssr: false },
 );
 
+/**
+ * The name a navigation link's clicks are counted under: `nav_problems` for `/problems`,
+ * `nav_my_competitions` for `/my-competitions`. From the address, so that it is the same
+ * in every language.
+ */
+function navigationTrackId(href: string): string {
+    const name = href
+        .replace(/^\/+/, '')
+        .replace(/[^a-z0-9]+/gi, '_')
+        .toLowerCase();
+    return `nav_${name || 'home'}`;
+}
+
 type NavigationItem = {
     href: string;
     label: string;
     /** Compact label for the desktop bar; menus always show the full label. */
     shortLabel?: string;
     icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+    /** Said after the label when something runs there now, such as "Live now: 2". */
+    liveLabel?: string;
 };
 
 const mobileAuthButtonClassName =
@@ -124,6 +141,8 @@ function DesktopNavigationLink({
         <Link
             href={destination}
             aria-current={active ? 'page' : undefined}
+            data-track={navigationTrackId(item.href)}
+            data-track-section="header_nav"
             className={cn(
                 'inline-flex h-10 shrink-0 items-center gap-2 rounded-sm border px-2.5 text-[0.8125rem] font-semibold leading-none tracking-[-0.01em] transition-colors duration-150',
                 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--header-focus)]',
@@ -134,6 +153,12 @@ function DesktopNavigationLink({
         >
             <Icon className="h-4 w-4" aria-hidden="true" />
             <span>{item.shortLabel ?? item.label}</span>
+            {item.liveLabel ? (
+                <>
+                    <LiveDot className="-ms-0.5 self-start" />
+                    <span className="sr-only">({item.liveLabel})</span>
+                </>
+            ) : null}
         </Link>
     );
 }
@@ -197,6 +222,8 @@ function PlatformDirectory({
                             <Link
                                 href={destinationFor(item.href)}
                                 aria-current={active ? 'page' : undefined}
+                                data-track={navigationTrackId(item.href)}
+                                data-track-section="header_more_menu"
                                 className={cn(
                                     headerMenuItemClassName,
                                     'group flex items-center gap-3',
@@ -207,7 +234,7 @@ function PlatformDirectory({
                                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                                 <span className="min-w-0 flex-1 font-semibold">{item.label}</span>
                                 <ChevronRight
-                                    className="h-4 w-4 shrink-0 opacity-45 rtl:rotate-180"
+                                    className="h-4 w-4 shrink-0 opacity-75 rtl:rotate-180"
                                     aria-hidden="true"
                                 />
                             </Link>
@@ -237,6 +264,8 @@ function MobileNavigationLink({
             href={destination}
             aria-current={active ? 'page' : undefined}
             onClick={onNavigate}
+            data-track={navigationTrackId(item.href)}
+            data-track-section="mobile_menu"
             className={cn(
                 'group flex min-h-14 items-center gap-3 rounded-sm border px-3 py-2.5 text-sm transition-colors duration-150',
                 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--header-focus)]',
@@ -256,8 +285,14 @@ function MobileNavigationLink({
                 <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1 font-semibold">{item.label}</span>
+            {item.liveLabel ? (
+                <span className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[var(--header-ink-muted-strong)]">
+                    <LiveDot />
+                    {item.liveLabel}
+                </span>
+            ) : null}
             <ChevronRight
-                className="h-4 w-4 shrink-0 opacity-45 rtl:rotate-180"
+                className="h-4 w-4 shrink-0 opacity-75 rtl:rotate-180"
                 aria-hidden="true"
             />
         </Link>
@@ -270,6 +305,7 @@ export function Header() {
     const locale = useLocale();
     const t = useTranslations();
     const { authenticated, isProfileConfirmed, isAnyCompetitionOngoing } = useCompetitionData();
+    const liveCount = useLiveCompetitions().live.length;
 
     const isUsernameMissing = authenticated && !isProfileConfirmed;
     const isRtl = RTL_LOCALES.has(locale);
@@ -293,6 +329,8 @@ export function Header() {
                 href: '/competitions',
                 label: t('navigation.competitions'),
                 icon: Trophy,
+                liveLabel:
+                    liveCount > 0 ? t('header.liveCompetitions', { count: liveCount }) : undefined,
             },
             '/leaderboard': {
                 href: '/leaderboard',
@@ -337,7 +375,7 @@ export function Header() {
             directoryItems: groups.directory.map((href) => itemsByHref[href]),
             allItems: groups.mobile.map((href) => itemsByHref[href]),
         };
-    }, [isAnyCompetitionOngoing, t]);
+    }, [isAnyCompetitionOngoing, liveCount, t]);
 
     const destinationFor = (href: string) => (isUsernameMissing ? '/profile/confirm' : href);
 
@@ -417,7 +455,7 @@ export function Header() {
                             side={isRtl ? 'left' : 'right'}
                             closeLabel={t('common.close')}
                             className={cn(
-                                'site-mobile-menu !flex !w-[min(100vw,26rem)] max-w-none flex-col gap-0 overflow-hidden border-[var(--header-accent)] bg-[var(--header-surface)] p-0 text-[var(--header-ink)] shadow-none [&>button:last-child]:hidden',
+                                'site-mobile-menu !flex !w-[min(100vw,26rem)] max-w-none sm:max-w-none flex-col gap-0 overflow-hidden border-[var(--header-accent)] bg-[var(--header-surface)] p-0 text-[var(--header-ink)] shadow-none [&>button:last-child]:hidden',
                                 platformSans.className,
                             )}
                         >
@@ -476,6 +514,8 @@ export function Header() {
                                             setIsOpen(false);
                                             void signInWithKeycloak({ locale, register: true });
                                         }}
+                                        data-track="auth_create_account"
+                                        data-track-section="mobile_menu"
                                         className={cn(
                                             mobileAuthButtonClassName,
                                             headerActiveControlClassName,
@@ -490,6 +530,8 @@ export function Header() {
                                             setIsOpen(false);
                                             void signInWithKeycloak({ locale });
                                         }}
+                                        data-track="auth_login"
+                                        data-track-section="mobile_menu"
                                         className={mobileAuthButtonClassName}
                                     >
                                         <LogIn className="h-4 w-4" aria-hidden="true" />

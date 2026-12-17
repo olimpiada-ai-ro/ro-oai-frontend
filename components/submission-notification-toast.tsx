@@ -1,9 +1,14 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, X, XCircle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { AdminTestBadge } from '@/components/admin-test-notice';
+import { Link } from '@/i18n/routing';
+import { formatShortScore } from '@/lib/i18n-formatting';
 
+import { textDirection } from '@/lib/text-direction';
 import type { Submission } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -37,8 +42,10 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
         autoDismissDuration = 10000,
         zIndex = 70,
     }) {
+        const locale = useLocale();
         const tStatus = useTranslations('submissionStatus');
         const tDetails = useTranslations('submissionDetails');
+        const page = useDirection();
         const [isHovered, setIsHovered] = useState(false);
         const [hasFocus, setHasFocus] = useState(false);
         const [documentHidden, setDocumentHidden] = useState(false);
@@ -150,8 +157,10 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                     </span>
 
                     <div className="min-w-0 pt-0.5">
+                        {submission?.adminTest && <AdminTestBadge />}
                         <p className="text-sm font-extrabold tracking-[-0.015em]">{statusTitle}</p>
                         <p
+                            dir={textDirection(problemTitle, page)}
                             className="mt-1 truncate text-sm font-medium text-[oklch(0.39_0.045_285)] dark:text-[oklch(0.76_0.028_292)]"
                             title={problemTitle}
                         >
@@ -170,6 +179,7 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
 
                     <div className="col-start-2 col-span-2 min-w-0">
                         {submission &&
+                            !submission.adminTest &&
                             isSuccess &&
                             (submission.score != null ||
                                 submission.finalScore != null ||
@@ -182,7 +192,7 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                                                 {tDetails('score')}
                                             </dt>
                                             <dd className="font-mono font-bold tabular-nums">
-                                                {submission.score}
+                                                {formatShortScore(submission.score, locale)}
                                             </dd>
                                         </div>
                                     ) : null}
@@ -192,7 +202,7 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                                                 {tDetails('finalScore')}
                                             </dt>
                                             <dd className="font-mono font-bold tabular-nums">
-                                                {submission.finalScore}
+                                                {formatShortScore(submission.finalScore, locale)}
                                             </dd>
                                         </div>
                                     ) : null}
@@ -201,7 +211,10 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                                             <dt className="font-semibold text-muted-foreground">
                                                 {tDetails('metric')}
                                             </dt>
-                                            <dd className="font-mono font-bold tabular-nums">
+                                            <dd
+                                                dir="auto"
+                                                className="font-mono font-bold tabular-nums"
+                                            >
                                                 {submission.metric}
                                             </dd>
                                         </div>
@@ -211,7 +224,10 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                                             <dt className="font-semibold text-muted-foreground">
                                                 {tDetails('finalMetric')}
                                             </dt>
-                                            <dd className="font-mono font-bold tabular-nums">
+                                            <dd
+                                                dir="auto"
+                                                className="font-mono font-bold tabular-nums"
+                                            >
                                                 {submission.finalMetric}
                                             </dd>
                                         </div>
@@ -221,6 +237,7 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
 
                         {submission?.evaluationMessage ? (
                             <p
+                                dir={textDirection(submission.evaluationMessage, page)}
                                 className="mb-3 line-clamp-2 text-xs leading-5 text-muted-foreground"
                                 title={submission.evaluationMessage}
                             >
@@ -232,15 +249,26 @@ export const SubmissionNotificationToast = React.memo<SubmissionNotificationToas
                             </p>
                         ) : null}
 
-                        <button
-                            type="button"
-                            onClick={() => onViewDetails(submissionId)}
-                            className="inline-flex min-h-11 items-center gap-2 border-b-2 border-current px-1 text-sm font-bold text-[oklch(0.43_0.235_291)] transition-colors hover:text-[oklch(0.34_0.22_291)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(0.43_0.235_291)] focus-visible:ring-offset-2 dark:text-[oklch(0.78_0.12_292)]"
-                            aria-label={`${tDetails('details')}: ${problemTitle}`}
-                        >
-                            {tDetails('details')}
-                            <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                        </button>
+                        {submission?.adminTest ? (
+                            <Link
+                                href={`/problems/${submission.problemId}?tab=submissions`}
+                                onClick={handleDismiss}
+                                className="inline-flex min-h-11 items-center gap-2 border-b-2 border-current text-sm font-bold"
+                            >
+                                {tDetails('details')}
+                                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                            </Link>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={() => onViewDetails(submissionId)}
+                                className="inline-flex min-h-11 items-center gap-2 border-b-2 border-current px-1 text-sm font-bold text-[oklch(0.43_0.235_291)] transition-colors hover:text-[oklch(0.34_0.22_291)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(0.43_0.235_291)] focus-visible:ring-offset-2 dark:text-[oklch(0.78_0.12_292)]"
+                                aria-label={`${tDetails('details')}: ${problemTitle}`}
+                            >
+                                {tDetails('details')}
+                                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                            </button>
+                        )}
                     </div>
                 </div>
             </article>

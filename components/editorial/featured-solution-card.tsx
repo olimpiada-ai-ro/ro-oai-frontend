@@ -1,5 +1,7 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
+import { InlineUserName } from '@/components/inline-user-name';
 import { useState } from 'react';
 import { Link } from '@/i18n/routing';
 import { UserAvatar } from '@/components/user-avatar';
@@ -11,6 +13,7 @@ import type { FeaturedSolutionResponse, SourceFileResponse } from '@/lib/types';
 import { useTranslations } from 'next-intl';
 import { formatRankBadge } from './editorial-author-utils';
 import { getProfileUrl } from '@/lib/profile-utils';
+import { textDirection } from '@/lib/text-direction';
 
 type FeaturedSolutionCardProps = {
     solution: FeaturedSolutionResponse;
@@ -28,6 +31,7 @@ export function FeaturedSolutionCard({
     defaultExpanded = false,
 }: FeaturedSolutionCardProps) {
     const t = useTranslations('editorial');
+    const page = useDirection();
     const [isExpanded, setIsExpanded] = useState(defaultExpanded);
     const hasSourceFiles = solution.sourceFiles && solution.sourceFiles.length > 0;
     const sourceRegionId = `featured-solution-${solution.id}-files`;
@@ -57,10 +61,15 @@ export function FeaturedSolutionCard({
                             <div className="flex flex-wrap items-center gap-2">
                                 <Link
                                     href={getProfileUrl(solution.userId, solution.username)}
+                                    dir="auto"
                                     className="inline-flex min-h-11 min-w-0 items-center truncate font-semibold text-[var(--platform-violet-strong)] underline decoration-[var(--platform-coral)] decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--platform-focus)] dark:text-[var(--platform-violet)]"
                                     data-testid="solution-author-link"
                                 >
-                                    {solution.username}
+                                    <InlineUserName
+                                        name={solution.username}
+                                        identityPresentation={solution.identityPresentation}
+                                        surface="AUTHOR"
+                                    />
                                 </Link>
 
                                 {/* Rank badge */}
@@ -100,6 +109,7 @@ export function FeaturedSolutionCard({
 
                 {solution.description && (
                     <p
+                        dir={textDirection(solution.description, page)}
                         className="max-w-[70ch] px-4 pb-5 text-sm leading-6 text-[var(--platform-ink-muted)] sm:px-6"
                         data-testid="solution-description"
                     >
@@ -142,7 +152,10 @@ function SourceFileBlock({ file }: SourceFileBlockProps) {
                         className="h-4 w-4 shrink-0 text-[var(--platform-violet)]"
                         aria-hidden="true"
                     />
-                    <span className="min-w-0 truncate text-sm font-semibold text-[var(--platform-ink)]">
+                    <span
+                        dir="auto"
+                        className="min-w-0 truncate text-sm font-semibold text-[var(--platform-ink)]"
+                    >
                         {file.fileLabel || file.fileName}
                     </span>
                     <Badge

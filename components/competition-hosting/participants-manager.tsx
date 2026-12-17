@@ -1,5 +1,7 @@
 'use client';
 
+import { InlineUserName } from '@/components/inline-user-name';
+import { OwnDirection } from '@/components/own-direction';
 import { useEffect, useId, useRef, useState } from 'react';
 import {
     AlertCircle,
@@ -39,6 +41,7 @@ import { Link, useRouter } from '@/i18n/routing';
 import {
     CompetitionHostingApiError,
     getHostedCompetitionInvitations,
+    INVITEE_SEARCH_MIN_LENGTH,
     inviteHostedCompetitionParticipant,
     removeHostedCompetitionParticipant,
     resendHostedCompetitionInvitation,
@@ -181,7 +184,7 @@ export function ParticipantsManager({
             !canInviteParticipants ||
             mode !== 'PLATFORM_USER' ||
             selected ||
-            query.trim().length < 2
+            query.trim().length < INVITEE_SEARCH_MIN_LENGTH
         ) {
             setResults([]);
             setSearching(false);
@@ -481,9 +484,19 @@ export function ParticipantsManager({
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="block truncate text-sm font-bold">
-                                                    {selected.displayName}
+                                                    <bdi>
+                                                        <InlineUserName
+                                                            name={selected.displayName}
+                                                            identityPresentation={
+                                                                selected.identityPresentation
+                                                            }
+                                                        />
+                                                    </bdi>
                                                 </span>
-                                                <span className="block truncate text-xs text-[var(--platform-ink-muted)]">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate text-xs text-[var(--platform-ink-muted)]"
+                                                >
                                                     @{selected.username}
                                                 </span>
                                             </span>
@@ -527,7 +540,8 @@ export function ParticipantsManager({
                                                     aria-hidden="true"
                                                 />
                                             ) : null}
-                                            {query.trim().length >= 2 && !searching ? (
+                                            {query.trim().length >= INVITEE_SEARCH_MIN_LENGTH &&
+                                            !searching ? (
                                                 <ul
                                                     id={resultsId}
                                                     role="listbox"
@@ -542,6 +556,7 @@ export function ParticipantsManager({
                                                             >
                                                                 <button
                                                                     type="button"
+                                                                    aria-label={`${initials(user.displayName)} ${user.displayName} @${user.username}`}
                                                                     onClick={() => {
                                                                         setSelected(user);
                                                                         setResults([]);
@@ -554,9 +569,21 @@ export function ParticipantsManager({
                                                                     </span>
                                                                     <span>
                                                                         <span className="block text-sm font-bold">
-                                                                            {user.displayName}
+                                                                            <bdi>
+                                                                                <InlineUserName
+                                                                                    name={
+                                                                                        user.displayName
+                                                                                    }
+                                                                                    identityPresentation={
+                                                                                        user.identityPresentation
+                                                                                    }
+                                                                                />
+                                                                            </bdi>
                                                                         </span>
-                                                                        <span className="block text-xs text-[var(--platform-ink-muted)]">
+                                                                        <span
+                                                                            dir="auto"
+                                                                            className="block text-xs text-[var(--platform-ink-muted)]"
+                                                                        >
                                                                             @{user.username}
                                                                         </span>
                                                                     </span>
@@ -634,7 +661,7 @@ export function ParticipantsManager({
                                         className="mt-0.5 h-4 w-4 shrink-0"
                                         aria-hidden="true"
                                     />
-                                    {error}
+                                    <OwnDirection>{error}</OwnDirection>
                                 </p>
                             ) : null}
                             <button
@@ -720,11 +747,23 @@ export function ParticipantsManager({
                                             </span>
                                             <div className="min-w-0">
                                                 <p className="truncate text-sm font-bold text-[var(--platform-ink)]">
-                                                    {invitation.displayName ||
-                                                        invitation.maskedEmail ||
-                                                        invitation.username}
+                                                    <bdi>
+                                                        <InlineUserName
+                                                            name={
+                                                                invitation.displayName ||
+                                                                invitation.maskedEmail ||
+                                                                invitation.username
+                                                            }
+                                                            identityPresentation={
+                                                                invitation.identityPresentation
+                                                            }
+                                                        />
+                                                    </bdi>
                                                 </p>
-                                                <p className="mt-1 truncate text-xs text-[var(--platform-ink-muted)]">
+                                                <p
+                                                    dir="auto"
+                                                    className="mt-1 truncate text-xs text-[var(--platform-ink-muted)]"
+                                                >
                                                     {invitation.username
                                                         ? `@${invitation.username}`
                                                         : invitation.maskedEmail}
@@ -895,21 +934,38 @@ export function ParticipantsManager({
                                 return (
                                     <li
                                         key={participant.id}
-                                        className={cn(
-                                            'grid min-h-24 gap-4 border-b border-[var(--platform-line)] px-2 py-4 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start',
-                                            participant.disabled && 'opacity-55',
-                                        )}
+                                        className="grid min-h-24 gap-4 border-b border-[var(--platform-line)] px-2 py-4 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start"
                                     >
                                         <div className="min-w-0">
                                             <div className="flex min-w-0 items-center gap-3">
-                                                <span className="grid h-10 w-10 shrink-0 place-items-center bg-[var(--platform-violet)] text-xs font-bold text-white dark:text-[var(--platform-on-accent)]">
+                                                <span
+                                                    className={cn(
+                                                        'grid h-10 w-10 shrink-0 place-items-center bg-[var(--platform-violet)] text-xs font-bold text-white dark:text-[var(--platform-on-accent)]',
+                                                        // Only the picture fades: the name and the details stay readable.
+                                                        participant.disabled && 'opacity-55',
+                                                    )}
+                                                >
                                                     {initials(participant.displayName)}
                                                 </span>
                                                 <div className="min-w-0">
                                                     <p className="truncate text-sm font-bold text-[var(--platform-ink)]">
-                                                        {participant.displayName}
+                                                        <bdi>
+                                                            <InlineUserName
+                                                                name={participant.displayName}
+                                                                identityPresentation={
+                                                                    participant.identityPresentation
+                                                                }
+                                                            />
+                                                        </bdi>
                                                     </p>
-                                                    <p className="mt-1 truncate text-xs text-[var(--platform-ink-muted)]">
+                                                    <p
+                                                        dir={
+                                                            participant.username
+                                                                ? 'auto'
+                                                                : undefined
+                                                        }
+                                                        className="mt-1 truncate text-xs text-[var(--platform-ink-muted)]"
+                                                    >
                                                         {participant.username
                                                             ? `@${participant.username}`
                                                             : t('participants.list.external')}
@@ -928,7 +984,10 @@ export function ParticipantsManager({
                                                                     `participants.list.personalFields.${field.key}`,
                                                                 )}
                                                             </dt>
-                                                            <dd className="break-words text-[var(--platform-ink)]">
+                                                            <dd
+                                                                dir="auto"
+                                                                className="break-words text-[var(--platform-ink)]"
+                                                            >
                                                                 {field.value}
                                                             </dd>
                                                         </div>
@@ -986,14 +1045,14 @@ export function ParticipantsManager({
                                                             />
                                                         </button>
                                                     </AlertDialogTrigger>
-                                                    <AlertDialogContent className="rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)]">
+                                                    <AlertDialogContent className="platform-overlay-surface rounded-none border-[var(--platform-line-strong)] bg-[var(--platform-paper)] text-[var(--platform-ink)]">
                                                         <AlertDialogHeader>
                                                             <AlertDialogTitle>
                                                                 {t('participants.remove.title', {
                                                                     name: participant.displayName,
                                                                 })}
                                                             </AlertDialogTitle>
-                                                            <AlertDialogDescription>
+                                                            <AlertDialogDescription className="text-[var(--platform-ink-muted)]">
                                                                 {participant.hasSubmissions
                                                                     ? t(
                                                                           'participants.remove.withSubmissions',

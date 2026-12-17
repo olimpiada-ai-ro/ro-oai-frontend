@@ -1,10 +1,12 @@
 'use client';
 
+import { useDirection } from '@radix-ui/react-direction';
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ArrowUpRight, Clock3, Trophy } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
+import { textDirection } from '@/lib/text-direction';
 
 type CompetitionModeBannerProps = {
     competition: {
@@ -15,6 +17,7 @@ type CompetitionModeBannerProps = {
         joined: boolean;
     };
     serverNow: string;
+    testAccess?: boolean;
 };
 
 function getRemainingTime(endTime: string, now: number) {
@@ -42,12 +45,17 @@ function getRelativeTimeLabel(locale: string, difference: number): string {
     return new Intl.RelativeTimeFormat(locale, { numeric: 'always' }).format(value, selected.unit);
 }
 
-export function CompetitionModeBanner({ competition, serverNow }: CompetitionModeBannerProps) {
+export function CompetitionModeBanner({
+    competition,
+    serverNow,
+    testAccess,
+}: CompetitionModeBannerProps) {
     const tStatus = useTranslations('competitions.status');
     const tDetails = useTranslations('competitions.details');
     const tDates = useTranslations('competitions.dates');
     const tList = useTranslations('competitions.list');
     const locale = useLocale();
+    const page = useDirection();
     const [now, setNow] = useState(() => new Date(serverNow).getTime());
 
     useEffect(() => {
@@ -92,11 +100,17 @@ export function CompetitionModeBanner({ competition, serverNow }: CompetitionMod
                             <span className="sr-only">{accessibleTimer}</span>
                         </span>
                     </div>
-                    <h2 className="mt-4 text-pretty text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl">
+                    <h2
+                        dir={textDirection(competition.name, page)}
+                        className="mt-4 text-pretty text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl"
+                    >
                         {competition.name}
                     </h2>
                     {competition.description && (
-                        <p className="mt-2 line-clamp-2 max-w-3xl text-sm leading-6 text-[color:var(--home-paper-muted)]">
+                        <p
+                            dir={textDirection(competition.description, page)}
+                            className="mt-2 line-clamp-2 max-w-3xl text-sm leading-6 text-[color:var(--home-paper-muted)]"
+                        >
                             {competition.description}
                         </p>
                     )}
@@ -106,9 +120,9 @@ export function CompetitionModeBanner({ competition, serverNow }: CompetitionMod
                     href={`/competitions/${competition.id}`}
                     className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[var(--home-citron)] px-5 py-3 font-semibold text-[var(--home-on-accent)] outline-none transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[var(--home-coral)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--home-violet)] active:translate-y-0"
                 >
-                    {competition.joined ? tList('view') : tDetails('join')}
+                    {testAccess || competition.joined ? tList('view') : tDetails('join')}
                     <ArrowUpRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-rotate-90"
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-rotate-90 rtl:group-hover:-translate-x-0.5"
                         aria-hidden="true"
                     />
                 </Link>

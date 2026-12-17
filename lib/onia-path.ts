@@ -99,9 +99,7 @@ export type PathModuleDetail = PathModuleSummary & {
 };
 
 export type PathModuleResult =
-    | { kind: 'found'; module: PathModuleDetail }
-    | { kind: 'not-found' }
-    | { kind: 'error' };
+    { kind: 'found'; module: PathModuleDetail } | { kind: 'not-found' } | { kind: 'error' };
 
 const MODULE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
