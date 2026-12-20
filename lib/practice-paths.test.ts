@@ -12,6 +12,16 @@ describe('practice paths', () => {
         vi.unstubAllEnvs();
     });
 
+    it.each([
+        ['ro', '/ro/cursuri/python-start'],
+        ['en', '/en/courses/python-start'],
+        ['fr', '/en/courses/python-start'],
+    ])('links directly to the Academy course for %s', (locale, path) => {
+        expect(getPracticePaths(null, locale)[0].secondary.href).toBe(
+            'https://ai-academia.ro' + path,
+        );
+    });
+
     it('parses only a positive whole problem id', () => {
         expect(parseFirstProblemId(' 371 ')).toBe(371);
         for (const value of [undefined, null, '', '0', '-4', '3.5', 'abc', '12;drop']) {

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { WizardBanner } from './wizard-banner';
 import { WizardProgress } from './wizard-progress';
@@ -66,6 +66,7 @@ export function OnboardingWizard({
 }: OnboardingWizardProps) {
     // GTM tracking hook
     const { trackOnboarding } = useGTMTracker();
+    const locale = useLocale();
     const t = useTranslations('onboarding');
     const tCommon = useTranslations('common');
     const pathname = usePathname();
@@ -326,7 +327,10 @@ export function OnboardingWizard({
         }
     };
 
-    const practicePaths = useMemo(() => getPracticePaths(firstProblemId), [firstProblemId]);
+    const practicePaths = useMemo(
+        () => getPracticePaths(firstProblemId, locale),
+        [firstProblemId, locale],
+    );
 
     const handleCompleteAction = async () => {
         await handleDismiss();
