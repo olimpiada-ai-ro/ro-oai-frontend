@@ -226,7 +226,7 @@ export async function HomeContent({
                     });
     }
     const firstProblemId = parseFirstProblemId(process.env.FIRST_PROBLEM_ID);
-    const practicePaths = getPracticePaths(firstProblemId);
+    const practicePaths = getPracticePaths(firstProblemId, locale);
 
     const primaryHref = primaryOngoingCompetition
         ? `/competitions/${primaryOngoingCompetition.id}`

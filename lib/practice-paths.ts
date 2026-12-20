@@ -8,7 +8,7 @@ export type PracticeLevel = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
 export const PRACTICE_LEVELS: PracticeLevel[] = ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'];
 
 /** "Primii pași în Python", the first course of the AI Academy. */
-export const ACADEMY_PYTHON_URL = 'https://ai-academia.ro/cursuri/python-start';
+export const ACADEMY_PYTHON_URL = 'https://ai-academia.ro/ro/cursuri/python-start';
 /** The curated set of the ONIA 2026 local stage, grades 9–10 and 11–12 (task T-06). */
 export const ONIA_LOCAL_STAGE_SET_SLUG = 'onia-2026-etapa-locala';
 /** "IOAI 2026 — Arena Avansată de Antrenament". */
@@ -45,7 +45,7 @@ export function parseFirstProblemId(value: string | null | undefined): number | 
     return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-export function getPracticePaths(firstProblemId: number | null): PracticePath[] {
+export function getPracticePaths(firstProblemId: number | null, locale = 'ro'): PracticePath[] {
     const oniaLocalSet = `/problem-sets/${ONIA_LOCAL_STAGE_SET_SLUG}`;
 
     return [
@@ -54,7 +54,14 @@ export function getPracticePaths(firstProblemId: number | null): PracticePath[] 
             primary: firstProblemId
                 ? { kind: 'firstProblem', href: `/problems/${firstProblemId}`, external: false }
                 : { kind: 'easyProblems', href: '/problems?difficulty=Easy', external: false },
-            secondary: { kind: 'academyPython', href: ACADEMY_PYTHON_URL, external: true },
+            secondary: {
+                kind: 'academyPython',
+                href:
+                    locale === 'ro'
+                        ? ACADEMY_PYTHON_URL
+                        : 'https://ai-academia.ro/en/courses/python-start',
+                external: true,
+            },
         },
         {
             level: 'INTERMEDIATE',
