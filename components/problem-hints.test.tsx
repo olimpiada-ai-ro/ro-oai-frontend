@@ -70,9 +70,9 @@ describe('ProblemHintsSection (T-18)', () => {
 
     it('asks visitors to sign in and keeps the hints closed during a simulation', () => {
         const { unmount } = renderHints({ ...closed, lock: 'SIGN_IN' });
-        expect(
-            screen.getByRole('link', { name: 'Autentifică-te ca să le deschizi' }),
-        ).toHaveAttribute('href', '/login?callbackUrl=%2Fro%2Fproblems%2F42');
+        const login = screen.getByRole('link', { name: 'Autentifică-te ca să le deschizi' });
+        expect(login).toHaveAttribute('href', '/login?callbackUrl=%2Fro%2Fproblems%2F42');
+        expect(login).toHaveAttribute('rel', 'nofollow');
         expect(screen.queryByRole('button')).not.toBeInTheDocument();
         unmount();
 

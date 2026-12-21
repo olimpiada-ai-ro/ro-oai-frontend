@@ -126,6 +126,7 @@ export function ProblemHintsSection({
                         {t('signInPrompt')}{' '}
                         <Link
                             href={`/login?callbackUrl=${encodeURIComponent(pathname)}`}
+                            rel="nofollow"
                             className="font-bold text-[var(--platform-violet-strong)] underline underline-offset-4 dark:text-[var(--platform-violet)]"
                         >
                             {t('signIn')}

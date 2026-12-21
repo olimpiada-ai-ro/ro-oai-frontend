@@ -3,6 +3,41 @@ import { describe, expect, it } from 'vitest';
 import { normalizeAuthoredHtmlAnchorTargets } from '@/lib/normalize-authored-html';
 
 describe('normalizeAuthoredHtmlAnchorTargets', () => {
+    it('keeps study links in the reader’s language with their queries and fragments', () => {
+        const html =
+            '<a href="https://platform.olimpiada-ai.ro/roadmap/programa#onia">Syllabus</a>' +
+            '<a href="/problems?page=1&amp;size=20">Exercises</a>' +
+            '<a href="https://platform.olimpiada-ai.ro/problems/3">Iris</a>' +
+            '<a href="#section" id="section"></a>';
+        const result = normalizeAuthoredHtmlAnchorTargets(html, 'en');
+        expect(result).toBe(
+            '<a href="https://platform.olimpiada-ai.ro/en/roadmap/programa#onia">Syllabus</a>' +
+                '<a href="/en/problems?page=1&amp;size=20">Exercises</a>' +
+                '<a href="https://platform.olimpiada-ai.ro/en/problems/3">Iris</a>' +
+                '<a id="section" tabindex="-1" aria-hidden="true"></a>',
+        );
+        expect(normalizeAuthoredHtmlAnchorTargets(result, 'en')).toBe(result);
+    });
+
+    it('leaves explicit editions, external links, downloads and embedded examples untouched', () => {
+        const html = [
+            '<a href="/ro/roadmap/programa">RO</a>',
+            '<a href="https://example.org/problems">Other catalog</a>',
+            '<a href="https://platform.olimpiada-ai.ro.example.org/problems">Other site</a>',
+            '<a href="/roadmap/notes.pdf">PDF</a>',
+            '<a href="/problems/3/files">Files</a>',
+            '<p title=\'<a href="/problems">\'>Example</p>',
+            '<!-- <a href="/roadmap/programa"> -->',
+        ].join('');
+        expect(normalizeAuthoredHtmlAnchorTargets(html, 'en')).toBe(html);
+        const link = '<a href="/problems">All</a>';
+        expect(normalizeAuthoredHtmlAnchorTargets(link)).toBe(link);
+        expect(normalizeAuthoredHtmlAnchorTargets(link, 'invalid')).toBe(link);
+        expect(normalizeAuthoredHtmlAnchorTargets(link, 'de')).toBe(
+            '<a href="/de/problems">All</a>',
+        );
+    });
+
     it('keeps the id target but removes empty self-links from the tab order', () => {
         const result = normalizeAuthoredHtmlAnchorTargets(
             '<h2><a href="#section-one" id="section-one"></a>Section one</h2>',

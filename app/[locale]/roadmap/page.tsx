@@ -141,6 +141,7 @@ export default async function PathPage() {
                             </div>
                             <Link
                                 href={`/login?callbackUrl=${encodeURIComponent(`/${locale}/roadmap`)}`}
+                                rel="nofollow"
                                 className="inline-flex min-h-11 items-center justify-center gap-2 border border-[var(--platform-line-strong)] bg-[var(--platform-violet)] px-5 text-sm font-bold text-white shadow-[3px_3px_0_var(--platform-line)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2 dark:text-[var(--platform-on-accent)]"
                             >
                                 <LogIn className="h-4 w-4" aria-hidden="true" />

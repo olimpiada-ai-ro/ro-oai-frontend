@@ -277,6 +277,7 @@ export function CompetitionSimulationCard({
                     {!signedIn ? (
                         <Link
                             href={`/login?callbackUrl=${encodeURIComponent(pathname)}`}
+                            rel="nofollow"
                             className="inline-flex min-h-11 items-center gap-2 bg-[var(--platform-violet)] px-4 py-2 text-sm font-bold text-white shadow-[3px_3px_0_var(--platform-citron)] hover:bg-[var(--platform-violet-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)] focus-visible:ring-offset-2 dark:text-[var(--platform-on-accent)]"
                         >
                             {t('signIn')}

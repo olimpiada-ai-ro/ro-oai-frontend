@@ -87,6 +87,7 @@ async function TheoryPage() {
                         </div>
                         <Link
                             href={`/login?callbackUrl=${encodeURIComponent(`/${locale}/theory`)}`}
+                            rel="nofollow"
                             className={`${platformPrimaryButton} shrink-0`}
                         >
                             <LogIn className="h-4 w-4" aria-hidden="true" />
