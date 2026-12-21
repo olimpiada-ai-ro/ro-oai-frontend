@@ -109,9 +109,13 @@ describe('Onboarding Country Property Tests', () => {
          */
         test.prop([countryArb], { numRuns: 100 })(
             'user with institution should have display country from institution',
-            (institutionCountry) => {
-                const institution = fc.sample(institutionArb(institutionCountry), 1)[0];
-                const userProfile = fc.sample(userProfileArb(institution, undefined), 1)[0];
+            async (institutionCountry) => {
+                const [institution] = await fc.sample(institutionArb(institutionCountry), {
+                    numRuns: 1,
+                });
+                const [userProfile] = await fc.sample(userProfileArb(institution, undefined), {
+                    numRuns: 1,
+                });
 
                 const displayCountry = getDisplayCountry(userProfile);
 
@@ -124,9 +128,13 @@ describe('Onboarding Country Property Tests', () => {
 
         test.prop([countryArb], { numRuns: 100 })(
             'profile with institution should be complete without explicit country',
-            (institutionCountry) => {
-                const institution = fc.sample(institutionArb(institutionCountry), 1)[0];
-                const userProfile = fc.sample(userProfileArb(institution, undefined), 1)[0];
+            async (institutionCountry) => {
+                const [institution] = await fc.sample(institutionArb(institutionCountry), {
+                    numRuns: 1,
+                });
+                const [userProfile] = await fc.sample(userProfileArb(institution, undefined), {
+                    numRuns: 1,
+                });
 
                 // Profile should be complete even without explicit country
                 // because institution provides the country
@@ -137,9 +145,13 @@ describe('Onboarding Country Property Tests', () => {
 
         test.prop([countryArb, countryArb], { numRuns: 100 })(
             'user country should override institution country when both exist',
-            (institutionCountry, userCountry) => {
-                const institution = fc.sample(institutionArb(institutionCountry), 1)[0];
-                const userProfile = fc.sample(userProfileArb(institution, userCountry), 1)[0];
+            async (institutionCountry, userCountry) => {
+                const [institution] = await fc.sample(institutionArb(institutionCountry), {
+                    numRuns: 1,
+                });
+                const [userProfile] = await fc.sample(userProfileArb(institution, userCountry), {
+                    numRuns: 1,
+                });
 
                 const displayCountry = getDisplayCountry(userProfile);
 
@@ -191,8 +203,10 @@ describe('Onboarding Country Property Tests', () => {
 
         test.prop([countryArb], { numRuns: 100 })(
             'profile without institution but with country should be complete',
-            (country) => {
-                const userProfile = fc.sample(userProfileArb(undefined, country), 1)[0];
+            async (country) => {
+                const [userProfile] = await fc.sample(userProfileArb(undefined, country), {
+                    numRuns: 1,
+                });
 
                 const isComplete = isOnboardingProfileComplete(userProfile);
 
@@ -203,8 +217,10 @@ describe('Onboarding Country Property Tests', () => {
 
         test.prop([countryArb], { numRuns: 100 })(
             'validation should pass when submitting with country and no institution',
-            (country) => {
-                const userProfile = fc.sample(userProfileArb(undefined, undefined), 1)[0];
+            async (country) => {
+                const [userProfile] = await fc.sample(userProfileArb(undefined, undefined), {
+                    numRuns: 1,
+                });
 
                 // Submit with country code
                 const validation = validateProfileForSubmission(userProfile, {
@@ -219,7 +235,7 @@ describe('Onboarding Country Property Tests', () => {
     });
 
     describe('Known Examples', () => {
-        test('Romanian user with Romanian institution should show Romanian country', () => {
+        test('Romanian user with Romanian institution should show Romanian country', async () => {
             const romaniaCountry: Country = {
                 code: 'RO',
                 name: 'Romania',
@@ -237,15 +253,19 @@ describe('Onboarding Country Property Tests', () => {
                 createdAt: new Date('2026-01-01'),
             };
 
-            const userProfile = fc.sample(userProfileArb(romanianInstitution, undefined), 1)[0];
+            const [userProfile] = await fc.sample(userProfileArb(romanianInstitution, undefined), {
+                numRuns: 1,
+            });
 
             const displayCountry = getDisplayCountry(userProfile);
             expect(displayCountry?.code).toBe('RO');
             expect(displayCountry?.name).toBe('Romania');
         });
 
-        test('User without institution must have country to be complete', () => {
-            const userProfile = fc.sample(userProfileArb(undefined, undefined), 1)[0];
+        test('User without institution must have country to be complete', async () => {
+            const [userProfile] = await fc.sample(userProfileArb(undefined, undefined), {
+                numRuns: 1,
+            });
             const profileWithoutCountry = { ...userProfile, country: undefined };
 
             expect(isOnboardingProfileComplete(profileWithoutCountry)).toBe(false);
