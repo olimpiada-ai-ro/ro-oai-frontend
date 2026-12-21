@@ -181,9 +181,9 @@ describe('CompetitionSimulationCard (task T-07)', () => {
 
     it('sends visitors to sign in and says when another simulation runs', () => {
         const { unmount } = renderCard(state, false);
-        expect(
-            screen.getByRole('link', { name: 'Autentifică-te ca să începi o simulare' }),
-        ).toHaveAttribute('href', '/login?callbackUrl=%2Fro%2Fcompetitions%2F12');
+        const login = screen.getByRole('link', { name: 'Autentifică-te ca să începi o simulare' });
+        expect(login).toHaveAttribute('href', '/login?callbackUrl=%2Fro%2Fcompetitions%2F12');
+        expect(login).toHaveAttribute('rel', 'nofollow');
         unmount();
 
         renderCard({ ...state, runningElsewhereCompetitionId: 15 });

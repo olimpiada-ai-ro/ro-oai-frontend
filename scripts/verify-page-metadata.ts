@@ -131,11 +131,11 @@ async function verifyPageMetadata() {
             console.log('   ✅ @type: WebSite');
         }
 
-        if (!websiteSchema.potentialAction) {
-            console.error('   ❌ WebSite schema missing potentialAction (search)');
+        if (!websiteSchema.name || !websiteSchema.url || websiteSchema.inLanguage !== 'en') {
+            console.error('   ❌ WebSite schema missing its name, URL or language');
             allPassed = false;
         } else {
-            console.log('   ✅ Search action present');
+            console.log('   ✅ Site name, URL and language present');
         }
     } catch (error) {
         console.error('   ❌ Error generating website schema:', error);

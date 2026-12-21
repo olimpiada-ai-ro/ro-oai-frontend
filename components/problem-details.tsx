@@ -312,8 +312,9 @@ export function ProblemDetails({
                 problemContent.longDescription
                     .replace(/<h1(?=\s|>)/gi, '<h2')
                     .replace(/<\/h1\s*>/gi, '</h2>'),
+                locale,
             ),
-        [problemContent.longDescription],
+        [problemContent.longDescription, locale],
     );
     const onLatexClick = useMemo(() => createLatexClickHandler(tCommon('latexCopied')), [tCommon]);
     const onLatexKeyDown = useMemo(

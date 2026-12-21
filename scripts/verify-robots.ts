@@ -56,27 +56,25 @@ try {
 console.log('\n🚫 Test 3: Path Disallow Rules');
 console.log('-'.repeat(60));
 
-// Import environment check
-import { isProduction } from '../lib/seo/config';
-
-const inProduction = isProduction();
-console.log(`   Environment: ${inProduction ? 'Production' : 'Development/Staging'}`);
-
-// In non-production, all paths should be disallowed
-// In production, only private routes should be disallowed
+// Public sign-in and settings pages must be crawlable to expose their noindex.
 const testPaths = [
-    { path: '/', shouldBeDisallowedInProd: false },
-    { path: '/problems', shouldBeDisallowedInProd: false },
-    { path: '/api/auth/signin', shouldBeDisallowedInProd: true },
-    { path: '/settings', shouldBeDisallowedInProd: true },
-    { path: '/profile/confirm', shouldBeDisallowedInProd: true },
-    { path: '/problems?page=2', shouldBeDisallowedInProd: true },
+    { path: '/', blocked: false },
+    { path: '/problems', blocked: false },
+    { path: '/api/auth/signin', blocked: true },
+    { path: '/ro/settings', blocked: false },
+    { path: '/ro/profile/confirm', blocked: false },
+    { path: '/problems?page=2', blocked: true },
+    { path: '/ro/login?callbackUrl=/ro/competitions/12', blocked: false },
+    { path: '/en/login?callbackUrl=%2Fen%2Fsettings', blocked: true },
+    { path: '/pl/institutions?countryCode=RO&countyId=15', blocked: false },
+    { path: '/ro/problems?page=1&size=20&tag=metric-f1', blocked: false },
+    { path: '/ro/problems?search=python', blocked: true },
 ];
 
 let pathTestsPassed = 0;
 for (const test of testPaths) {
     const isDisallowed = isPathDisallowed(test.path);
-    const expectedDisallowed = inProduction ? test.shouldBeDisallowedInProd : true;
+    const expectedDisallowed = test.blocked;
     const passed = isDisallowed === expectedDisallowed;
 
     if (passed) {
@@ -107,7 +105,9 @@ const metaTagTests = [
 
 for (const test of metaTagTests) {
     const metaTag = getRobotsMetaTag(test.path);
-    console.log(`   ${test.description} (${test.path}): ${metaTag || 'No meta tag (indexable)'}`);
+    console.log(
+        `   ${test.description} (${test.path}): ${metaTag || 'Check page metadata for indexing policy'}`,
+    );
 }
 
 // ============================================================================
@@ -122,10 +122,7 @@ try {
     const formatted = formatRobotsTxt(config);
 
     console.log('✅ Robots.txt formatted successfully');
-    console.log('\nGenerated robots.txt content:');
-    console.log('─'.repeat(60));
-    console.log(formatted);
-    console.log('─'.repeat(60));
+    console.log(`Generated ${Buffer.byteLength(formatted)} bytes`);
 } catch (error) {
     console.error('❌ Failed to format robots.txt:', error);
     process.exit(1);
@@ -140,12 +137,12 @@ console.log('-'.repeat(60));
 
 const config = generateRobotsConfig();
 for (const rule of config.rules) {
-    console.log(`\n   User-agent: ${rule.userAgent}`);
+    console.log(`\n   User-agent: ${[rule.userAgent].flat().join(', ')}`);
     if (rule.allow) {
-        console.log(`   - Allow: ${rule.allow.join(', ')}`);
+        console.log(`   - Allow rules: ${rule.allow.length}`);
     }
     if (rule.disallow) {
-        console.log(`   - Disallow: ${rule.disallow.join(', ')}`);
+        console.log(`   - Disallow rules: ${rule.disallow.length}`);
     }
     if (rule.crawlDelay) {
         console.log(`   - Crawl-delay: ${rule.crawlDelay}`);
@@ -157,5 +154,6 @@ for (const rule of config.rules) {
 // ============================================================================
 
 console.log('\n' + '='.repeat(60));
+if (pathTestsPassed !== testPaths.length) process.exit(1);
 console.log('✅ All robots.txt verification tests completed successfully!');
 console.log('='.repeat(60));

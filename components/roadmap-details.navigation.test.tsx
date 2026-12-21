@@ -76,6 +76,15 @@ describe('RoadmapDetails navigation', () => {
         });
     });
 
+    it('links directly to the syllabus in the current locale from authored notes', () => {
+        const html = '<a href="https://platform.olimpiada-ai.ro/roadmap/programa">Programa</a>';
+        render(<RoadmapDetails page={{ ...page, html }} tree={tree} />);
+        expect(screen.getByRole('link', { name: 'Programa' })).toHaveAttribute(
+            'href',
+            'https://platform.olimpiada-ai.ro/ro/roadmap/programa',
+        );
+    });
+
     it('closes and resets the mobile navigation when the selected page changes', () => {
         const { container, rerender } = render(<RoadmapDetails page={page} tree={tree} />);
         const mobileNavigation = container.querySelector('details');

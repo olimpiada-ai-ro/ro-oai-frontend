@@ -175,8 +175,9 @@ export default function RoadmapDetails({
         () =>
             normalizeAuthoredHtmlAnchorTargets(
                 page.html.replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>'),
+                locale,
             ),
-        [page.html],
+        [page.html, locale],
     );
     // Counts the times the formatted lesson entered the document, for the effects that read
     // its elements: when formatting finishes after a navigation, it replaces them.
