@@ -117,6 +117,47 @@ function bird() {
     );
 }
 
+function newYearSubmission() {
+    const rays = 'M26 7V14M26 36V43M8 25H15M37 25H44';
+    const sparks = 'M13 12L18 17M34 33L39 38M13 38L18 33M34 17L39 12';
+    // The plane and firework cover the ticks at three and eleven.
+    const ticks = [0, 1, 2, 4, 5, 6, 7, 8, 9, 10]
+        .map((hour) =>
+            turn(
+                hour * 30,
+                60,
+                67,
+                hour % 3 === 0 ? line('M60 30V36', '#ffe875', 5) : line('M60 30V33', '#d2c2ff', 3),
+            ),
+        )
+        .join('');
+    return (
+        circle(60, 67, 53, 'goldMetal', ink, 4.5) +
+        line('M15 54A47 47 0 0 1 85 27', paper, 2.5) +
+        circle(60, 67, 43, 'violetDark', ink, 3.5) +
+        ticks +
+        // The minute hand is two minutes shy of midnight.
+        line('M60 67L52 33', ink, 7) +
+        line('M60 67L52 33', paper, 3.5) +
+        path('M60 41L66 50L63 65H57L54 50Z', 'gold', ink, 2.5) +
+        circle(60, 67, 7, 'gold', ink, 3.5) +
+        circle(60, 67, 2, ink) +
+        circle(26, 25, 12, ink) +
+        line(rays + sparks, ink, 8) +
+        line(rays, '#ffe36b', 3.8) +
+        line(sparks, '#ff789b', 3.8) +
+        sparkle(26, 25, 8, paper) +
+        star(100, 19, 13) +
+        sparkle(117, 35, 7, '#c7abff', ink) +
+        sparkle(41, 79, 6, '#bbecff') +
+        path('M53 88L122 54L99 117L84 101L69 113L70 96Z', 'ice', ink, 4.5) +
+        path('M53 88L122 54L70 96Z', paper, ink, 3) +
+        path('M70 96L122 54L80 96L69 113Z', 'violet', ink, 3) +
+        path('M80 96L122 54L99 117Z', 'ice', ink, 3) +
+        line('M87 95L110 70', paper, 3)
+    );
+}
+
 export const daily = {
     'streak-7': flame(7, 'red', 'gold', 1),
     'streak-14': flame(14, 'pink', 'red', 2),
@@ -124,4 +165,5 @@ export const daily = {
     'streak-100': flame(100, 'blue', 'ice', 4),
     'early-bird': bird(),
     'night-owl': owl(),
+    'new-year-submission-2027': newYearSubmission(),
 };

@@ -24,6 +24,7 @@ import { AchievementLeaderboard } from '@/components/achievements/achievement-le
 import { UserComparisonView } from '@/components/achievements/user-comparison-view';
 import { OwnDirection } from '@/components/own-direction';
 import { Link } from '@/i18n/routing';
+import { filterBySearch } from '@/lib/search-text';
 import {
     fetchAchievements,
     fetchUserAchievements,
@@ -38,7 +39,7 @@ import type {
     AchievementRarity,
     AchievementLeaderboardEntry,
 } from '@/lib/types';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 
 type SortOption = 'rarity' | 'name' | 'unlockPercentage';
 type ViewTab = 'browse' | 'leaderboard' | 'compare';
@@ -57,6 +58,7 @@ export default function AchievementsPage() {
     const { data: session } = useSession();
     const userId = session?.id;
     const t = useTranslations('achievements');
+    const locale = useLocale();
     const format = useFormatter();
 
     // State
@@ -138,14 +140,14 @@ export default function AchievementsPage() {
             filtered = filtered.filter((a) => a.rarity === rarityFilter);
         }
 
-        // Search filter
+        // Match the text on the card as well as the original catalog entry.
         if (searchQuery.trim()) {
-            const query = searchQuery.toLowerCase();
-            filtered = filtered.filter(
-                (a) =>
-                    a.name.toLowerCase().includes(query) ||
-                    a.description.toLowerCase().includes(query),
-            );
+            filtered = filterBySearch(filtered, searchQuery, locale, (a) => [
+                t.has(`names.${a.code}`) ? t(`names.${a.code}`) : undefined,
+                t.has(`descriptions.${a.code}`) ? t(`descriptions.${a.code}`) : undefined,
+                a.name,
+                a.description,
+            ]);
         }
 
         // Sort
@@ -167,7 +169,7 @@ export default function AchievementsPage() {
         }
 
         return sorted;
-    }, [achievements, categoryFilter, rarityFilter, searchQuery, sortBy]);
+    }, [achievements, categoryFilter, rarityFilter, searchQuery, sortBy, locale, t]);
 
     // Statistics
     const stats = React.useMemo(() => {
